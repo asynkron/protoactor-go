@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        go_version: ['1.25.2']
+        go_version: ['1.26.0']
     # services:
     #   redis:
     #     image: redis:5.0-alpine
