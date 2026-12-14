@@ -380,8 +380,7 @@ message Response {
 }
 ```
 
-Notice: always use "gogoslick_out" instead of "go_out" when generating proto code. "gogoslick_out" will create type
-names which will be used during serialization.
+Notice: use `--go_out=. --go_opt=paths=source_relative` (`google.golang.org/protobuf`) when generating proto code.
 
 For more examples, see the example folder in this repository.
 

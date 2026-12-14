@@ -63,10 +63,8 @@ Once you have this, you can generate your code using the protobuf `protoc` compi
 **Windows**
 
 ```batch
-#generate messages
-protoc -I=. -I=%GOPATH%\src --gogoslick_out=. protos.proto
-#generate grains 
-protoc -I=. -I=%GOPATH%\src --gorleans_out=. protos.proto 
+#generate messages and grains
+protoc -I=. --go_out=. --go_opt=paths=source_relative --go-grain_out=. --go-grain_opt=paths=source_relative protos.proto
 ```
 
 ## Implementing
