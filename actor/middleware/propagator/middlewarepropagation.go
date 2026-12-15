@@ -51,6 +51,12 @@ func (propagator *MiddlewarePropagator) WithContextDecorator(decorators ...actor
 // all propagated middleware and decorators without mutating the caller's Props.
 func (propagator *MiddlewarePropagator) SpawnMiddleware(next actor.SpawnFunc) actor.SpawnFunc {
 	return func(actorSystem *actor.ActorSystem, id string, props *actor.Props, parentContext actor.SpawnerContext) (pid *actor.PID, e error) {
+		if len(propagator.spawnMiddleware) == 0 &&
+			len(propagator.senderMiddleware) == 0 &&
+			len(propagator.receiverMiddleware) == 0 &&
+			len(propagator.contextDecorators) == 0 {
+			return next(actorSystem, id, props, parentContext)
+		}
 		cloned := props.Clone()
 		if len(propagator.spawnMiddleware) > 0 {
 			cloned.Configure(actor.WithSpawnMiddleware(propagator.spawnMiddleware...))

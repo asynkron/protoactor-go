@@ -15,11 +15,10 @@ var activeSpan = sync.Map{}
 
 // getActiveSpan retrieves the span associated with the actor PID, if any.
 func getActiveSpan(pid *actor.PID) trace.Span {
-	k, ok := keyForPID(pid)
-	if !ok {
+	if pid == nil {
 		return nil
 	}
-	value, loaded := activeSpan.Load(k)
+	value, loaded := activeSpan.Load(pid)
 	if !loaded {
 		return nil
 	}
@@ -29,14 +28,14 @@ func getActiveSpan(pid *actor.PID) trace.Span {
 }
 
 func clearActiveSpan(pid *actor.PID) {
-	if k, ok := keyForPID(pid); ok {
-		activeSpan.Delete(k)
+	if pid != nil {
+		activeSpan.Delete(pid)
 	}
 }
 
 func setActiveSpan(pid *actor.PID, span trace.Span) {
-	if k, ok := keyForPID(pid); ok {
-		activeSpan.Store(k, span)
+	if pid != nil {
+		activeSpan.Store(pid, span)
 	}
 }
 

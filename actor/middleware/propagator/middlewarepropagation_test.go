@@ -100,4 +100,27 @@ func TestPropagator_SharedPropsDoesNotAmplify(t *testing.T) {
 	// Without cloning Props, spawnCalls would grow exponentially (2^25) and receiveCalls quadratically.
 	assert.Equal(t, int32(numSpawns), spawnCalls.Load())
 	assert.Equal(t, int32(numSpawns), receiveCalls.Load())
+
+	// Verify sharedChildProps was not mutated by propagation: spawning it directly must not trigger propagated middleware.
+	plainChild := system.Root.Spawn(sharedChildProps)
+	res, err = system.Root.RequestFuture(plainChild, "ping", time.Second).Result()
+	assert.NoError(t, err)
+	assert.Equal(t, "ok", res)
+	_ = system.Root.StopFuture(plainChild).Wait()
+	assert.Equal(t, int32(numSpawns), receiveCalls.Load())
+}
+
+func TestPropagator_EmptyFastPath(t *testing.T) {
+	system := actor.NewActorSystem()
+	root := actor.NewRootContext(system, nil).WithSpawnMiddleware(New().SpawnMiddleware)
+	pid := root.Spawn(actor.PropsFromFunc(func(c actor.Context) {
+		if _, ok := c.Message().(string); ok {
+			c.Respond("ok")
+		}
+	}))
+	defer func() { _ = root.StopFuture(pid).Wait() }()
+
+	res, err := root.RequestFuture(pid, "ping", time.Second).Result()
+	assert.NoError(t, err)
+	assert.Equal(t, "ok", res)
 }
