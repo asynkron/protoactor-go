@@ -41,11 +41,15 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 
 	var startedCount atomic.Int32
 	parentSpanIDCh := make(chan int, 1)
+	childStartSpanIDs := make(chan int, 25)
 
 	childProps := actor.PropsFromFunc(func(c actor.Context) {
 		switch c.Message().(type) {
 		case *actor.Started:
 			startedCount.Add(1)
+			if s, ok := getActiveSpan(c.Self()).(*mocktracer.MockSpan); ok && s != nil {
+				childStartSpanIDs <- s.SpanContext.SpanID
+			}
 		case string:
 			c.Respond("pong")
 		}
@@ -84,13 +88,18 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 	parentSpanID := <-parentSpanIDCh
 	require.NotZero(t, parentSpanID)
 
-	linkedChildren := 0
+	finishedByID := make(map[int]*mocktracer.MockSpan)
 	for _, s := range mt.FinishedSpans() {
-		if s.ParentID == parentSpanID {
-			linkedChildren++
-		}
+		finishedByID[s.SpanContext.SpanID] = s
 	}
-	assert.GreaterOrEqual(t, linkedChildren, 20, "all spawned children must link to the parent span")
+
+	require.Equal(t, 20, len(childStartSpanIDs))
+	for i := 0; i < 20; i++ {
+		childID := <-childStartSpanIDs
+		s, ok := finishedByID[childID]
+		require.True(t, ok, "child Started span must be finished")
+		assert.Equal(t, parentSpanID, s.ParentID)
+	}
 
 	// Also verify panic during *actor.Stopping does not leak stoppingSpans.
 	panicOnStop := root.Spawn(actor.PropsFromFunc(func(c actor.Context) {
@@ -154,21 +163,45 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 	_ = root1.StopFuture(p1).Wait()
 	_ = root2.StopFuture(p2).Wait()
 
-	// Verify actor restart does not leak spans or panic.
+	// Verify actor restart of a parent-spawned child clears parentSpanExt after first Started and does not leak spans.
 	var panickedOnce atomic.Bool
-	restarted := root1.Spawn(actor.PropsFromFunc(func(c actor.Context) {
-		if msg, ok := c.Message().(string); ok {
+	var childStarts atomic.Int32
+	childStartParentIDs := make(chan int, 4)
+	restartingChildProps := actor.PropsFromFunc(func(c actor.Context) {
+		switch msg := c.Message().(type) {
+		case *actor.Started:
+			childStarts.Add(1)
+			if s, ok := getActiveSpan(c.Self()).(*mocktracer.MockSpan); ok && s != nil {
+				childStartParentIDs <- s.ParentID
+			}
+		case string:
 			if msg == "crash" && panickedOnce.CompareAndSwap(false, true) {
 				panic("transient failure")
 			}
 			c.Respond("recovered")
 		}
+	})
+	spawnParent := root1.Spawn(actor.PropsFromFunc(func(c actor.Context) {
+		if _, ok := c.Message().(string); ok {
+			child := c.Spawn(restartingChildProps)
+			c.Respond(child)
+		}
 	}))
-	root1.Send(restarted, "crash")
-	res, err := root1.RequestFuture(restarted, "check", 2*time.Second).Result()
+	rawChild, err := root1.RequestFuture(spawnParent, "spawn", 2*time.Second).Result()
+	require.NoError(t, err)
+	spawnedChild := rawChild.(*actor.PID)
+
+	root1.Send(spawnedChild, "crash")
+	res, err := root1.RequestFuture(spawnedChild, "check", 2*time.Second).Result()
 	require.NoError(t, err)
 	assert.Equal(t, "recovered", res)
-	_ = root1.StopFuture(restarted).Wait()
+	assert.Equal(t, int32(2), childStarts.Load())
+	firstParentID := <-childStartParentIDs
+	secondParentID := <-childStartParentIDs
+	assert.NotZero(t, firstParentID, "initial child Started span must link to parent")
+	assert.Zero(t, secondParentID, "restarted child must not reuse cleared parentSpanExt")
+
+	_ = root1.StopFuture(spawnParent).Wait()
 
 	require.Eventually(t, func() bool {
 		return syncMapLen(&activeSpan) == 0 && syncMapLen(&stoppingSpans) == 0

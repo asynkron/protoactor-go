@@ -1,6 +1,7 @@
 package opentelemetry
 
 import (
+	"context"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -38,7 +39,7 @@ func setupInMemoryOTel(t *testing.T) *tracetest.InMemoryExporter {
 	t.Cleanup(func() {
 		otel.SetTracerProvider(prevTP)
 		otel.SetTextMapPropagator(prevProp)
-		_ = tp.Shutdown(t.Context())
+		_ = tp.Shutdown(context.Background())
 	})
 	return exporter
 }
@@ -95,21 +96,26 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 
 	_ = root.StopFuture(parent).Wait()
 
-	// Verify parent -> child span linking via exported spans.
+	// Verify each child's *actor.Started span specifically links to the parent span via parentSpanExt.
 	parentSC := <-parentSpawnSpanID
 	require.True(t, parentSC.IsValid())
 
 	spans := exporter.GetSpans()
 	require.NotEmpty(t, spans)
 
-	linkedChildren := 0
+	spansByID := make(map[trace.SpanID]tracetest.SpanStub, len(spans))
 	for _, s := range spans {
-		if s.Parent.SpanID() == parentSC.SpanID() && s.SpanContext.TraceID() == parentSC.TraceID() {
-			linkedChildren++
-		}
+		spansByID[s.SpanContext.SpanID()] = s
 	}
-	assert.GreaterOrEqual(t, linkedChildren, 20, "all spawned children must link their Started/message spans to the parent span")
-	assert.Equal(t, 20, len(childStartContexts))
+
+	require.Equal(t, 20, len(childStartContexts))
+	for i := 0; i < 20; i++ {
+		childSC := <-childStartContexts
+		stub, ok := spansByID[childSC.SpanID()]
+		require.True(t, ok, "child Started span must be exported")
+		assert.Equal(t, parentSC.TraceID(), stub.SpanContext.TraceID())
+		assert.Equal(t, parentSC.SpanID(), stub.Parent.SpanID())
+	}
 
 	// Also verify panic during *actor.Stopping does not leak stoppingSpans.
 	panicOnStop := root.Spawn(actor.PropsFromFunc(func(c actor.Context) {
@@ -176,21 +182,45 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 	_ = root1.StopFuture(p1).Wait()
 	_ = root2.StopFuture(p2).Wait()
 
-	// Verify actor restart does not leak spans or panic.
+	// Verify actor restart of a parent-spawned child clears parentSpanExt after first Started and does not leak spans.
 	var panickedOnce atomic.Bool
-	restarted := root1.Spawn(actor.PropsFromFunc(func(c actor.Context) {
-		if msg, ok := c.Message().(string); ok {
+	var childStarts atomic.Int32
+	childStartSpanCh := make(chan trace.SpanContext, 4)
+	restartingChildProps := actor.PropsFromFunc(func(c actor.Context) {
+		switch msg := c.Message().(type) {
+		case *actor.Started:
+			childStarts.Add(1)
+			if s := getActiveSpan(c.Self()); s != nil {
+				childStartSpanCh <- s.SpanContext()
+			}
+		case string:
 			if msg == "crash" && panickedOnce.CompareAndSwap(false, true) {
 				panic("transient failure")
 			}
 			c.Respond("recovered")
 		}
+	})
+	var spawnedChild *actor.PID
+	spawnParent := root1.Spawn(actor.PropsFromFunc(func(c actor.Context) {
+		if _, ok := c.Message().(string); ok {
+			child := c.Spawn(restartingChildProps)
+			c.Respond(child)
+		}
 	}))
-	root1.Send(restarted, "crash")
-	res, err := root1.RequestFuture(restarted, "check", 2*time.Second).Result()
+	rawChild, err := root1.RequestFuture(spawnParent, "spawn", 2*time.Second).Result()
+	require.NoError(t, err)
+	spawnedChild = rawChild.(*actor.PID)
+
+	root1.Send(spawnedChild, "crash")
+	res, err := root1.RequestFuture(spawnedChild, "check", 2*time.Second).Result()
 	require.NoError(t, err)
 	assert.Equal(t, "recovered", res)
-	_ = root1.StopFuture(restarted).Wait()
+	assert.Equal(t, int32(2), childStarts.Load())
+	firstStart := <-childStartSpanCh
+	secondStart := <-childStartSpanCh
+	assert.NotEqual(t, firstStart.TraceID(), secondStart.TraceID(), "restarted child must not reuse cleared parentSpanExt")
+
+	_ = root1.StopFuture(spawnParent).Wait()
 
 	require.Eventually(t, func() bool {
 		return syncMapLen(&activeSpan) == 0 && syncMapLen(&stoppingSpans) == 0

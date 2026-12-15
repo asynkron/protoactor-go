@@ -29,4 +29,26 @@ func TestProps_Clone(t *testing.T) {
 	if len(p.contextDecorator) != 0 || len(p2.contextDecorator) != 1 {
 		t.Errorf("Clone mutated original contextDecorator: orig=%d clone=%d", len(p.contextDecorator), len(p2.contextDecorator))
 	}
+
+	// Verify 3-index cap clamping prevents backing-array aliasing when cap > len.
+	var callsOrig, callsClone int
+	base := PropsFromFunc(func(_ Context) {})
+	base.Configure(WithOnInit(func(_ Context) {}))
+	base.Configure(WithOnInit(func(_ Context) {}))
+	base.Configure(WithOnInit(func(_ Context) {})) // len=3, cap=4
+	if cap(base.onInit) <= len(base.onInit) {
+		t.Fatalf("expected spare capacity on base.onInit, got len=%d cap=%d", len(base.onInit), cap(base.onInit))
+	}
+	cloned := base.Clone(WithOnInit(func(_ Context) { callsClone++ }))
+	base.Configure(WithOnInit(func(_ Context) { callsOrig++ }))
+
+	for _, fn := range base.onInit {
+		fn(nil)
+	}
+	for _, fn := range cloned.onInit {
+		fn(nil)
+	}
+	if callsOrig != 1 || callsClone != 1 {
+		t.Errorf("backing array aliased across Clone: callsOrig=%d callsClone=%d", callsOrig, callsClone)
+	}
 }
