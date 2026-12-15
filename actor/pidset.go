@@ -32,6 +32,9 @@ func (p *PIDSet) ensureInit() {
 }
 
 func (p *PIDSet) indexOf(v *PID) int {
+	if v == nil {
+		return -1
+	}
 	if idx, ok := p.lookup[p.key(v)]; ok {
 		return idx
 	}
@@ -41,12 +44,18 @@ func (p *PIDSet) indexOf(v *PID) int {
 
 // Contains reports whether v is present in the set.
 func (p *PIDSet) Contains(v *PID) bool {
+	if v == nil {
+		return false
+	}
 	_, ok := p.lookup[p.key(v)]
 	return ok
 }
 
 // Add adds the element v to the set.
 func (p *PIDSet) Add(v *PID) {
+	if v == nil {
+		return
+	}
 	p.ensureInit()
 	if p.Contains(v) {
 		return
@@ -58,6 +67,9 @@ func (p *PIDSet) Add(v *PID) {
 
 // Remove removes v from the set and returns true if them element existed.
 func (p *PIDSet) Remove(v *PID) bool {
+	if v == nil {
+		return false
+	}
 	p.ensureInit()
 	i := p.indexOf(v)
 	if i == -1 {

@@ -5,9 +5,7 @@ import (
 	"errors"
 	"log/slog"
 	"sync"
-	"sync/atomic"
 	"time"
-	"unsafe"
 
 	"github.com/asynkron/protoactor-go/metrics"
 	"go.opentelemetry.io/otel/metric"
@@ -32,6 +30,7 @@ type Future interface {
 }
 
 // newFuture creates and returns a new future with a timeout of duration d.
+// A negative duration disables the timeout.
 func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
 	ref := &futureProcess{future{actorSystem: actorSystem, cond: sync.NewCond(&sync.Mutex{})}}
 	id := actorSystem.ProcessRegistry.NextID()
@@ -56,19 +55,13 @@ func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
 	ref.pid = pid
 
 	if d >= 0 {
-		tp := time.AfterFunc(d, func() {
-			ref.cond.L.Lock()
-			if ref.done {
-				ref.cond.L.Unlock()
-
-				return
-			}
-			ref.err = ErrTimeout
-			ref.cond.L.Unlock()
-			ref.instrument()
-			ref.Stop(pid)
-		})
-		atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(&ref.t)), unsafe.Pointer(tp))
+		ref.cond.L.Lock()
+		if !ref.done {
+			ref.t = time.AfterFunc(d, func() {
+				ref.complete(pid, nil, ErrTimeout)
+			})
+		}
+		ref.cond.L.Unlock()
 	}
 
 	return &ref.future
@@ -101,62 +94,68 @@ func (f *future) PID() *PID {
 func (f *future) PipeTo(pids ...*PID) {
 	f.cond.L.Lock()
 	f.pipes = append(f.pipes, pids...)
+	var toSend []*PID
+	var res interface{}
+	var err error
 	// for an already completed future, force push the result to targets.
 	if f.done {
-		f.sendToPipes()
+		toSend = f.pipes
+		f.pipes = nil
+		res = f.result
+		err = f.err
 	}
 	f.cond.L.Unlock()
+
+	f.sendToPipes(toSend, res, err)
 }
 
-func (f *future) sendToPipes() {
-	if f.pipes == nil {
+func (f *future) sendToPipes(pipes []*PID, res interface{}, err error) {
+	if len(pipes) == 0 {
 		return
 	}
 
 	var m interface{}
-	if f.err != nil {
-		m = f.err
+	if err != nil {
+		m = err
 	} else {
-		m = f.result
+		m = res
 	}
 
-	for _, pid := range f.pipes {
-		pid.sendUserMessage(f.actorSystem, m)
+	for _, pid := range pipes {
+		if pid != nil {
+			pid.sendUserMessage(f.actorSystem, m)
+		}
 	}
-
-	f.pipes = nil
-}
-
-func (f *future) wait() {
-	f.cond.L.Lock()
-	for !f.done {
-		f.cond.Wait()
-	}
-	f.cond.L.Unlock()
 }
 
 // Result waits for the future to resolve.
 func (f *future) Result() (interface{}, error) {
-	f.wait()
+	f.cond.L.Lock()
+	for !f.done {
+		f.cond.Wait()
+	}
+	res, err := f.result, f.err
+	f.cond.L.Unlock()
 
-	return f.result, f.err
+	return res, err
 }
 
+// Wait blocks until the future resolves and returns the error, if any.
 func (f *future) Wait() error {
-	f.wait()
-
-	return f.err
+	_, err := f.Result()
+	return err
 }
 
 func (f *future) continueWith(continuation func(res interface{}, err error)) {
 	f.cond.L.Lock()
-	defer f.cond.L.Unlock() // use defer as the continuation co
-	// uld blow up
 	if f.done {
-		continuation(f.result, f.err)
-	} else {
-		f.completions = append(f.completions, continuation)
+		res, err := f.result, f.err
+		f.cond.L.Unlock()
+		continuation(res, err)
+		return
 	}
+	f.completions = append(f.completions, continuation)
+	f.cond.L.Unlock()
 }
 
 // futureProcess is a struct carrying a response PID and a channel where the response is placed.
@@ -167,27 +166,51 @@ type futureProcess struct {
 var _ Process = &futureProcess{}
 
 func (ref *futureProcess) SendUserMessage(pid *PID, message interface{}) {
-	defer ref.instrument()
-
 	_, msg, _ := UnwrapEnvelope(message)
 
 	if _, ok := msg.(*DeadLetterResponse); ok {
-		ref.result = nil
-		ref.err = ErrDeadLetter
-	} else {
-		ref.result = msg
+		ref.complete(pid, nil, ErrDeadLetter)
+		return
 	}
-
-	ref.Stop(pid)
+	ref.complete(pid, msg, nil)
 }
 
 func (ref *futureProcess) SendSystemMessage(pid *PID, message interface{}) {
-	defer ref.instrument()
-	ref.result = message
-	ref.Stop(pid)
+	ref.complete(pid, message, nil)
 }
 
-func (ref *futureProcess) instrument() {
+func (ref *futureProcess) complete(pid *PID, res interface{}, err error) {
+	ref.cond.L.Lock()
+	if ref.done {
+		ref.cond.L.Unlock()
+		return
+	}
+
+	ref.result = res
+	ref.err = err
+	ref.done = true
+
+	tp := ref.t
+	ref.t = nil
+	pipes := ref.pipes
+	ref.pipes = nil
+	completions := ref.completions
+	ref.completions = nil
+
+	if tp != nil {
+		tp.Stop()
+	}
+
+	ref.actorSystem.ProcessRegistry.Remove(pid)
+	ref.cond.Broadcast()
+	ref.cond.L.Unlock()
+
+	ref.instrument(err)
+	ref.sendToPipes(pipes, res, err)
+	ref.runCompletions(completions, res, err)
+}
+
+func (ref *futureProcess) instrument(err error) {
 	if ref.actorSystem.Config.MetricsEnabled {
 		sysMetrics, ok := ref.actorSystem.Extensions.Get(extensionID).(*Metrics)
 		if ok && sysMetrics.Enabled() {
@@ -196,7 +219,7 @@ func (ref *futureProcess) instrument() {
 
 			instruments := sysMetrics.metrics.Get(metrics.InternalActorMetrics)
 			if instruments != nil {
-				switch ref.err {
+				switch err {
 				case nil:
 					// The future completed successfully.
 					instruments.FuturesCompletedCount.Add(ctx, 1, metric.WithAttributes(labels...))
@@ -214,36 +237,32 @@ func (ref *futureProcess) Stop(pid *PID) {
 	ref.cond.L.Lock()
 	if ref.done {
 		ref.cond.L.Unlock()
-
 		return
 	}
 
 	ref.done = true
-	tp := (*time.Timer)(atomic.LoadPointer((*unsafe.Pointer)(unsafe.Pointer(&ref.t))))
+	res, err := ref.result, ref.err
+	tp := ref.t
+	ref.t = nil
+	pipes := ref.pipes
+	ref.pipes = nil
+	completions := ref.completions
+	ref.completions = nil
 
 	if tp != nil {
 		tp.Stop()
 	}
 
 	ref.actorSystem.ProcessRegistry.Remove(pid)
-
-	ref.sendToPipes()
-	ref.runCompletions()
+	ref.cond.Broadcast()
 	ref.cond.L.Unlock()
-	ref.cond.Signal()
+
+	ref.sendToPipes(pipes, res, err)
+	ref.runCompletions(completions, res, err)
 }
 
-// TODO: we could replace "pipes" with this
-// instead of pushing PIDs to pipes, we could push wrapper funcs that tells the pid
-// as a completion, that would unify the model.
-func (f *future) runCompletions() {
-	if f.completions == nil {
-		return
+func (f *future) runCompletions(completions []func(res interface{}, err error), res interface{}, err error) {
+	for _, c := range completions {
+		c(res, err)
 	}
-
-	for _, c := range f.completions {
-		c(f.result, f.err)
-	}
-
-	f.completions = nil
 }

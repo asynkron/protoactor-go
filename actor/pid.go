@@ -25,6 +25,10 @@ type PID struct {
 
 //goland:noinspection GoReceiverNames
 func (pid *PID) ref(actorSystem *ActorSystem) Process {
+	if pid == nil {
+		return actorSystem.DeadLetter
+	}
+
 	p := (*Process)(atomic.LoadPointer((*unsafe.Pointer)(unsafe.Pointer(&pid.p))))
 	if p != nil {
 		if l, ok := (*p).(*ActorProcess); ok && atomic.LoadInt32(&l.dead) == 1 {
@@ -58,8 +62,8 @@ func (pid *PID) sendSystemMessage(actorSystem *ActorSystem, message interface{})
 //
 //goland:noinspection GoReceiverNames.
 func (pid *PID) Equal(other *PID) bool {
-	if pid != nil && other == nil {
-		return false
+	if pid == nil || other == nil {
+		return pid == other
 	}
 
 	return pid.Id == other.Id && pid.Address == other.Address && pid.RequestId == other.RequestId

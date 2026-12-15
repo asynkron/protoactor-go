@@ -30,7 +30,9 @@ func (ref *process) SendUserMessage(pid *actor.PID, message interface{}) {
 		return
 	}
 	if _, ok := msg.(ManagementMessage); !ok {
-		ref.state.RouteMessage(message)
+		if ref.state != nil {
+			ref.state.RouteMessage(message)
+		}
 	} else {
 		r, _ := ref.actorSystem.ProcessRegistry.Get(ref.router)
 		// Always send the original message to the router actor,
@@ -42,6 +44,9 @@ func (ref *process) SendUserMessage(pid *actor.PID, message interface{}) {
 func (ref *process) SendSystemMessage(pid *actor.PID, message interface{}) {
 	switch msg := message.(type) {
 	case *actor.Watch:
+		if msg.Watcher == nil {
+			return
+		}
 		if atomic.LoadInt32(&ref.stopping) == 1 {
 			if r, ok := ref.actorSystem.ProcessRegistry.Get(msg.Watcher); ok {
 				r.SendSystemMessage(msg.Watcher, &actor.Terminated{Who: pid})
@@ -53,6 +58,9 @@ func (ref *process) SendSystemMessage(pid *actor.PID, message interface{}) {
 		ref.mu.Unlock()
 
 	case *actor.Unwatch:
+		if msg.Watcher == nil {
+			return
+		}
 		ref.mu.Lock()
 		ref.watchers.Remove(msg.Watcher)
 		ref.mu.Unlock()
@@ -60,25 +68,30 @@ func (ref *process) SendSystemMessage(pid *actor.PID, message interface{}) {
 	case *actor.Stop:
 		term := &actor.Terminated{Who: pid}
 		ref.mu.Lock()
+		watchers := make([]*actor.PID, 0, ref.watchers.Len())
 		ref.watchers.ForEach(func(_ int, other *actor.PID) {
 			if !other.Equal(ref.parent) {
-				if r, ok := ref.actorSystem.ProcessRegistry.Get(other); ok {
-					r.SendSystemMessage(other, term)
-				}
+				watchers = append(watchers, other)
 			}
 		})
-		// Notify parent
-		if ref.parent != nil {
-			if r, ok := ref.actorSystem.ProcessRegistry.Get(ref.parent); ok {
-				r.SendSystemMessage(ref.parent, term)
+		parent := ref.parent
+		ref.mu.Unlock()
+
+		for _, other := range watchers {
+			if r, ok := ref.actorSystem.ProcessRegistry.Get(other); ok {
+				r.SendSystemMessage(other, term)
 			}
 		}
-		ref.mu.Unlock()
+		// Notify parent
+		if parent != nil {
+			if r, ok := ref.actorSystem.ProcessRegistry.Get(parent); ok {
+				r.SendSystemMessage(parent, term)
+			}
+		}
 
 	default:
 		r, _ := ref.actorSystem.ProcessRegistry.Get(ref.router)
 		r.SendSystemMessage(pid, message)
-
 	}
 }
 

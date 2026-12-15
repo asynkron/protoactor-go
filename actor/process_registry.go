@@ -1,6 +1,7 @@
 package actor
 
 import (
+	"sync"
 	"sync/atomic"
 
 	murmur32 "github.com/twmb/murmur3"
@@ -15,6 +16,7 @@ type ProcessRegistryValue struct {
 	Address        string
 	LocalPIDs      *SliceMap
 	RemoteHandlers []AddressResolver
+	remoteMu       sync.RWMutex
 }
 
 // SliceMap is a sharded map for storing local PIDs.
@@ -36,7 +38,7 @@ func newSliceMap() *SliceMap {
 // GetBucket returns the shard bucket for the given key.
 func (s *SliceMap) GetBucket(key string) cmap.ConcurrentMap {
 	hash := murmur32.Sum32([]byte(key))
-	index := int(hash) % len(s.LocalPIDs)
+	index := int(hash % uint32(len(s.LocalPIDs)))
 
 	return s.LocalPIDs[index]
 }
@@ -59,7 +61,9 @@ type AddressResolver func(*PID) (Process, bool)
 
 // RegisterAddressResolver adds a resolver for remote addresses.
 func (pr *ProcessRegistryValue) RegisterAddressResolver(handler AddressResolver) {
+	pr.remoteMu.Lock()
 	pr.RemoteHandlers = append(pr.RemoteHandlers, handler)
+	pr.remoteMu.Unlock()
 }
 
 const (
@@ -103,6 +107,10 @@ func (pr *ProcessRegistryValue) Add(process Process, id string) (*PID, bool) {
 
 // Remove deletes the process with the given PID from the registry.
 func (pr *ProcessRegistryValue) Remove(pid *PID) {
+	if pid == nil {
+		return
+	}
+
 	bucket := pr.LocalPIDs.GetBucket(pid.Id)
 
 	ref, _ := bucket.Pop(pid.Id)
@@ -118,7 +126,11 @@ func (pr *ProcessRegistryValue) Get(pid *PID) (Process, bool) {
 	}
 
 	if pid.Address != localAddress && pid.Address != pr.Address {
-		for _, handler := range pr.RemoteHandlers {
+		pr.remoteMu.RLock()
+		handlers := pr.RemoteHandlers
+		pr.remoteMu.RUnlock()
+
+		for _, handler := range handlers {
 			ref, ok := handler(pid)
 			if ok {
 				return ref, true

@@ -39,6 +39,12 @@ const (
 	running
 )
 
+const maxMessageBatchDepth = 32
+
+type droppingQueue interface {
+	PushDropping(interface{}) bool
+}
+
 type defaultMailbox struct {
 	userMailbox     queue
 	systemMailbox   *mpsc.Queue
@@ -52,21 +58,27 @@ type defaultMailbox struct {
 }
 
 func (m *defaultMailbox) PostUserMessage(message interface{}) {
-	// is it a raw batch message?
-	if batch, ok := message.(MessageBatch); ok {
-		messages := batch.GetMessages()
+	m.postUserMessage(message, 0)
+}
 
-		for _, msg := range messages {
-			m.PostUserMessage(msg)
-		}
-	}
-
-	if env, ok := message.(*MessageEnvelope); ok {
-		if batch, ok := env.Message.(MessageBatch); ok {
+func (m *defaultMailbox) postUserMessage(message interface{}, depth int) {
+	if depth < maxMessageBatchDepth {
+		// is it a raw batch message?
+		if batch, ok := message.(MessageBatch); ok {
 			messages := batch.GetMessages()
 
 			for _, msg := range messages {
-				m.PostUserMessage(msg)
+				m.postUserMessage(msg, depth+1)
+			}
+		}
+
+		if env, ok := message.(*MessageEnvelope); ok {
+			if batch, ok := env.Message.(MessageBatch); ok {
+				messages := batch.GetMessages()
+
+				for _, msg := range messages {
+					m.postUserMessage(msg, depth+1)
+				}
 			}
 		}
 	}
@@ -75,8 +87,14 @@ func (m *defaultMailbox) PostUserMessage(message interface{}) {
 	for _, ms := range m.middlewares {
 		ms.MessagePosted(message)
 	}
-	m.userMailbox.Push(message)
-	atomic.AddInt32(&m.userMessages, 1)
+	if dq, ok := m.userMailbox.(droppingQueue); ok {
+		if !dq.PushDropping(message) {
+			atomic.AddInt32(&m.userMessages, 1)
+		}
+	} else {
+		m.userMailbox.Push(message)
+		atomic.AddInt32(&m.userMessages, 1)
+	}
 	m.schedule()
 }
 

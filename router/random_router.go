@@ -2,6 +2,7 @@ package router
 
 import (
 	"math/rand"
+	"sync/atomic"
 
 	"github.com/asynkron/protoactor-go/actor"
 )
@@ -15,7 +16,7 @@ type randomPoolRouter struct {
 }
 
 type randomRouterState struct {
-	routees *actor.PIDSet
+	routees atomic.Pointer[actor.PIDSet]
 	sender  actor.SenderContext
 }
 
@@ -24,24 +25,36 @@ func (state *randomRouterState) SetSender(sender actor.SenderContext) {
 }
 
 func (state *randomRouterState) SetRoutees(routees *actor.PIDSet) {
-	state.routees = routees
+	if routees == nil {
+		state.routees.Store(actor.NewPIDSet())
+		return
+	}
+	state.routees.Store(routees.Clone())
 }
 
 func (state *randomRouterState) GetRoutees() *actor.PIDSet {
-	return state.routees
+	r := state.routees.Load()
+	if r == nil {
+		return actor.NewPIDSet()
+	}
+	return r.Clone()
 }
 
 func (state *randomRouterState) RouteMessage(message interface{}) {
-	pid := randomRoutee(state.routees)
-	state.sender.Send(pid, message)
+	pid := randomRoutee(state.routees.Load())
+	if pid != nil && state.sender != nil {
+		state.sender.Send(pid, message)
+	}
 }
 
+// NewRandomPool creates Props for a pool router using random routing.
 func NewRandomPool(size int, opts ...actor.PropsOption) *actor.Props {
 	return (&actor.Props{}).
 		Configure(actor.WithSpawnFunc(spawner(&randomPoolRouter{PoolRouter{PoolSize: size}}))).
 		Configure(opts...)
 }
 
+// NewRandomGroup creates Props for a group router using random routing.
 func NewRandomGroup(routees ...*actor.PID) *actor.Props {
 	return (&actor.Props{}).Configure(actor.WithSpawnFunc(spawner(&randomGroupRouter{GroupRouter{Routees: actor.NewPIDSet(routees...)}})))
 }
@@ -55,8 +68,13 @@ func (config *randomGroupRouter) CreateRouterState() State {
 }
 
 func randomRoutee(routees *actor.PIDSet) *actor.PID {
+	if routees == nil {
+		return nil
+	}
 	l := routees.Len()
+	if l == 0 {
+		return nil
+	}
 	r := rand.Intn(l)
-	pid := routees.Get(r)
-	return pid
+	return routees.Get(r)
 }

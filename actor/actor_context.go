@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"runtime/debug"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -25,6 +26,7 @@ const (
 
 type actorContextExtras struct {
 	children            PIDSet
+	receiveTimeoutMu    sync.Mutex
 	receiveTimeoutTimer *time.Timer
 	rs                  *RestartStatistics
 	stash               *linkedliststack.Stack
@@ -53,32 +55,41 @@ func (ctxExt *actorContextExtras) restartStats() *RestartStatistics {
 }
 
 func (ctxExt *actorContextExtras) initReceiveTimeoutTimer(timer *time.Timer) {
+	ctxExt.receiveTimeoutMu.Lock()
 	ctxExt.receiveTimeoutTimer = timer
+	ctxExt.receiveTimeoutMu.Unlock()
 }
 
 func (ctxExt *actorContextExtras) resetReceiveTimeoutTimer(time time.Duration) {
-	if ctxExt.receiveTimeoutTimer == nil {
-		return
+	ctxExt.receiveTimeoutMu.Lock()
+	if ctxExt.receiveTimeoutTimer != nil {
+		ctxExt.receiveTimeoutTimer.Reset(time)
 	}
-
-	ctxExt.receiveTimeoutTimer.Reset(time)
+	ctxExt.receiveTimeoutMu.Unlock()
 }
 
 func (ctxExt *actorContextExtras) stopReceiveTimeoutTimer() {
-	if ctxExt.receiveTimeoutTimer == nil {
-		return
+	ctxExt.receiveTimeoutMu.Lock()
+	if ctxExt.receiveTimeoutTimer != nil {
+		ctxExt.receiveTimeoutTimer.Stop()
 	}
-
-	ctxExt.receiveTimeoutTimer.Stop()
+	ctxExt.receiveTimeoutMu.Unlock()
 }
 
 func (ctxExt *actorContextExtras) killReceiveTimeoutTimer() {
-	if ctxExt.receiveTimeoutTimer == nil {
-		return
+	ctxExt.receiveTimeoutMu.Lock()
+	if ctxExt.receiveTimeoutTimer != nil {
+		ctxExt.receiveTimeoutTimer.Stop()
+		ctxExt.receiveTimeoutTimer = nil
 	}
+	ctxExt.receiveTimeoutMu.Unlock()
+}
 
-	ctxExt.receiveTimeoutTimer.Stop()
-	ctxExt.receiveTimeoutTimer = nil
+func (ctxExt *actorContextExtras) hasReceiveTimeoutTimer() bool {
+	ctxExt.receiveTimeoutMu.Lock()
+	active := ctxExt.receiveTimeoutTimer != nil
+	ctxExt.receiveTimeoutMu.Unlock()
+	return active
 }
 
 func (ctxExt *actorContextExtras) addChild(pid *PID) {
@@ -230,7 +241,7 @@ func (ctx *actorContext) SetReceiveTimeout(d time.Duration) {
 	ctx.extras.stopReceiveTimeoutTimer()
 
 	if d > 0 {
-		if ctx.extras.receiveTimeoutTimer == nil {
+		if !ctx.extras.hasReceiveTimeoutTimer() {
 			ctx.extras.initReceiveTimeoutTimer(time.AfterFunc(d, ctx.receiveTimeoutHandler))
 		} else {
 			ctx.extras.resetReceiveTimeoutTimer(d)
@@ -239,7 +250,7 @@ func (ctx *actorContext) SetReceiveTimeout(d time.Duration) {
 }
 
 func (ctx *actorContext) CancelReceiveTimeout() {
-	if ctx.extras == nil || ctx.extras.receiveTimeoutTimer == nil {
+	if ctx.extras == nil || !ctx.extras.hasReceiveTimeoutTimer() {
 		return
 	}
 
@@ -248,9 +259,13 @@ func (ctx *actorContext) CancelReceiveTimeout() {
 }
 
 func (ctx *actorContext) receiveTimeoutHandler() {
-	if ctx.extras != nil && ctx.extras.receiveTimeoutTimer != nil {
-		ctx.CancelReceiveTimeout()
-		ctx.Send(ctx.self, receiveTimeoutMessage)
+	if atomic.LoadInt32(&ctx.state) == stateStopped {
+		return
+	}
+	if ctx.extras != nil && ctx.extras.hasReceiveTimeoutTimer() {
+		// Deliver directly to self without invoking actorContext.Send or mutating
+		// actorContext fields from the timer goroutine.
+		ctx.self.sendUserMessage(ctx.actorSystem, receiveTimeoutMessage)
 	}
 }
 
@@ -267,16 +282,14 @@ func (ctx *actorContext) Forward(pid *PID) {
 
 func (ctx *actorContext) ReenterAfter(f Future, cont func(res interface{}, err error)) {
 	concrete := f.(*future)
-	wrapper := func() {
-		cont(concrete.result, concrete.err)
-	}
-
 	message := ctx.messageOrEnvelope
 	// invoke the callback when the future completes
-	concrete.continueWith(func(_ interface{}, _ error) {
+	concrete.continueWith(func(res interface{}, err error) {
 		// send the wrapped callback as a continuation message to self
 		ctx.self.sendSystemMessage(ctx.actorSystem, &continuation{
-			f:       wrapper,
+			f: func() {
+				cont(res, err)
+			},
 			message: message,
 		})
 	})
@@ -483,6 +496,10 @@ func (ctx *actorContext) InvokeUserMessage(md interface{}) {
 	if atomic.LoadInt32(&ctx.state) == stateStopped {
 		// already stopped
 		return
+	}
+
+	if md == receiveTimeoutMessage {
+		ctx.CancelReceiveTimeout()
 	}
 
 	influenceTimeout := true

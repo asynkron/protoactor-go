@@ -1,6 +1,7 @@
 package actor
 
 import (
+	"container/list"
 	"log/slog"
 	"time"
 )
@@ -19,17 +20,24 @@ func DeduplicationContext(fn Deduplicator, ttl time.Duration) ContextDecorator {
 				Context: next(ctx),
 				dedup:   fn,
 				ttl:     ttl,
-				seen:    make(map[string]time.Time),
+				seen:    make(map[string]*list.Element),
+				order:   list.New(),
 			}
 		}
 	}
+}
+
+type dedupEntry struct {
+	key      string
+	lastSeen time.Time
 }
 
 type dedupContext struct {
 	Context
 	dedup Deduplicator
 	ttl   time.Duration
-	seen  map[string]time.Time
+	seen  map[string]*list.Element
+	order *list.List
 }
 
 // Receive intercepts incoming messages and drops duplicates. The entry
@@ -40,23 +48,36 @@ func (d *dedupContext) Receive(envelope *MessageEnvelope) {
 
 	key := d.dedup(envelope.Message)
 	if key != "" {
-		if last, exists := d.seen[key]; exists {
-			if now.Sub(last) < d.ttl {
-				d.seen[key] = now
+		if elem, exists := d.seen[key]; exists {
+			entry := elem.Value.(*dedupEntry)
+			if now.Sub(entry.lastSeen) < d.ttl {
+				entry.lastSeen = now
+				d.order.MoveToBack(elem)
 				d.Logger().Info("Request de-duplicated", slog.String("key", key))
 				return
 			}
+			entry.lastSeen = now
+			d.order.MoveToBack(elem)
+		} else {
+			elem := d.order.PushBack(&dedupEntry{key: key, lastSeen: now})
+			d.seen[key] = elem
 		}
-		d.seen[key] = now
 	}
 
 	d.Context.Receive(envelope)
 }
 
 func (d *dedupContext) cleanup(now time.Time) {
-	for k, t := range d.seen {
-		if now.Sub(t) >= d.ttl {
-			delete(d.seen, k)
+	for {
+		front := d.order.Front()
+		if front == nil {
+			return
 		}
+		entry := front.Value.(*dedupEntry)
+		if now.Sub(entry.lastSeen) < d.ttl {
+			return
+		}
+		d.order.Remove(front)
+		delete(d.seen, entry.key)
 	}
 }
