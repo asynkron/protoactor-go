@@ -133,24 +133,27 @@ func (p *Provider) init(c *cluster.Cluster, isMember bool) error {
 	}
 
 	memberID := c.ActorSystem.ID
-	if memberID == "" {
-		return errors.New("actor system ID must not be empty")
-	}
-	if errs := validation.IsValidLabelValue(memberID); len(errs) > 0 {
-		return fmt.Errorf("invalid actor system ID %q for kubernetes label value: %s", memberID, strings.Join(errs, "; "))
-	}
-
-	knownKinds := c.GetClusterKinds()
-	if len(knownKinds) == 0 && len(c.Config.Kinds) > 0 {
-		knownKinds = make([]string, 0, len(c.Config.Kinds))
-		for k := range c.Config.Kinds {
-			knownKinds = append(knownKinds, k)
+	var knownKinds []string
+	if isMember {
+		if memberID == "" {
+			return errors.New("actor system ID must not be empty")
 		}
-	}
-	for _, kind := range knownKinds {
-		labelKey := labelKindPrefix + kind
-		if errs := validation.IsQualifiedName(labelKey); len(errs) > 0 {
-			return fmt.Errorf("invalid cluster kind %q for kubernetes label key %q: %s", kind, labelKey, strings.Join(errs, "; "))
+		if errs := validation.IsValidLabelValue(memberID); len(errs) > 0 {
+			return fmt.Errorf("invalid actor system ID %q for kubernetes label value: %s", memberID, strings.Join(errs, "; "))
+		}
+
+		knownKinds = c.GetClusterKinds()
+		if len(knownKinds) == 0 && len(c.Config.Kinds) > 0 {
+			knownKinds = make([]string, 0, len(c.Config.Kinds))
+			for k := range c.Config.Kinds {
+				knownKinds = append(knownKinds, k)
+			}
+		}
+		for _, kind := range knownKinds {
+			labelKey := labelKindPrefix + kind
+			if errs := validation.IsQualifiedName(labelKey); len(errs) > 0 {
+				return fmt.Errorf("invalid cluster kind %q for kubernetes label key %q: %s", kind, labelKey, strings.Join(errs, "; "))
+			}
 		}
 	}
 
@@ -289,6 +292,11 @@ func (p *Provider) startClusterMonitor(c *cluster.Cluster) error {
 	}
 
 	p.mu.Lock()
+	if p.shutdown {
+		p.mu.Unlock()
+		c.ActorSystem.Root.Stop(monitor)
+		return ErrProviderShuttingDown
+	}
 	p.clusterMonitor = monitor
 	p.mu.Unlock()
 	return nil
@@ -376,7 +384,7 @@ func (p *Provider) startWatchingCluster() error {
 			default:
 			}
 
-			connected, err := p.watchPods(ctx, selector)
+			healthy, err := p.watchPods(ctx, selector)
 			if err == nil {
 				return
 			}
@@ -386,7 +394,7 @@ func (p *Provider) startWatchingCluster() error {
 				return
 			}
 
-			if connected {
+			if healthy {
 				backoff = p.retryInitialBackoff
 			}
 
@@ -400,9 +408,10 @@ func (p *Provider) startWatchingCluster() error {
 			case <-timer.C:
 			}
 
-			backoff *= 2
-			if backoff > p.retryMaxBackoff {
+			if backoff > p.retryMaxBackoff/2 {
 				backoff = p.retryMaxBackoff
+			} else {
+				backoff *= 2
 			}
 		}
 	}()
@@ -433,10 +442,13 @@ func (p *Provider) watchPods(ctx context.Context, selector string) (bool, error)
 
 	clusterPods := make(map[types.UID]*v1.Pod, len(podList.Items))
 	for i := range podList.Items {
-		pod := podList.Items[i].DeepCopy()
-		if pod.Labels[LabelCluster] == p.clusterName {
+		if podList.Items[i].Labels[LabelCluster] == p.clusterName {
+			pod := podList.Items[i].DeepCopy()
 			clusterPods[pod.UID] = pod
 		}
+	}
+	if ctx.Err() != nil {
+		return false, nil
 	}
 	p.publishTopology(clusterPods)
 
@@ -452,6 +464,7 @@ func (p *Provider) watchPods(ctx context.Context, selector string) (bool, error)
 	}
 	defer watcher.Stop()
 
+	watchStarted := time.Now()
 	p.cluster.Logger().Info("Pod watcher started")
 
 	for {
@@ -460,13 +473,14 @@ func (p *Provider) watchPods(ctx context.Context, selector string) (bool, error)
 			return true, nil
 		case event, ok := <-watcher.ResultChan():
 			if !ok {
-				return true, fmt.Errorf("pod watcher channel closed abruptly")
+				p.cluster.Logger().Info("Pod watcher channel closed, will reconnect")
+				return time.Since(watchStarted) >= p.retryInitialBackoff, fmt.Errorf("pod watcher channel closed")
 			}
 
 			if event.Type == watch.Error {
 				watchErr := apierrors.FromObject(event.Object)
 				p.cluster.Logger().Error("Pod watcher received error event", slog.Any("error", watchErr))
-				return true, watchErr
+				return time.Since(watchStarted) >= p.retryInitialBackoff, watchErr
 			}
 
 			if event.Type == watch.Bookmark {
@@ -548,7 +562,7 @@ func mapPodsToMembers(clusterPods map[types.UID]*v1.Pod, logger *slog.Logger) []
 	seenMemberIDs := make(map[string]types.UID, len(pods))
 
 	for _, clusterPod := range pods {
-		if clusterPod.DeletionTimestamp != nil {
+		if !clusterPod.DeletionTimestamp.IsZero() {
 			logger.Debug("Skipping terminating pod", slog.String("podName", clusterPod.Name))
 			continue
 		}

@@ -15,9 +15,7 @@ type k8sClusterMonitorActor struct {
 
 	retryMu            sync.Mutex
 	registerBackoff    time.Duration
-	watchBackoff       time.Duration
 	registerRetryTimer *time.Timer
-	watchRetryTimer    *time.Timer
 }
 
 func (kcm *k8sClusterMonitorActor) Receive(ctx actor.Context) { kcm.Behavior.Receive(ctx) }
@@ -43,7 +41,7 @@ func (kcm *k8sClusterMonitorActor) init(ctx actor.Context) {
 		ctx.Logger().Info("Registered service to k8s")
 
 	case *DeregisterMember:
-		kcm.stopRetryTimers()
+		kcm.stopRetryTimer()
 		ctx.Logger().Debug("Deregistering service from k8s")
 		timeout := getTimeout(ctx, kcm)
 
@@ -60,24 +58,18 @@ func (kcm *k8sClusterMonitorActor) init(ctx actor.Context) {
 		}
 
 		if err := kcm.startWatchingCluster(); err != nil {
-			if kcm.isShutdown() {
-				return
-			}
-			delay := kcm.nextWatchBackoff()
-			ctx.Logger().Error("Failed to start watching k8s cluster, will retry", slog.Any("error", err), slog.Duration("backoff", delay))
-			kcm.scheduleWatchRetry(ctx, r, delay)
+			ctx.Logger().Error("Failed to start watching k8s cluster", slog.Any("error", err))
 			return
 		}
-		kcm.resetWatchBackoff()
 		ctx.Logger().Info("k8s cluster started to being watched")
 
 	case *StopWatchingCluster:
-		kcm.stopRetryTimers()
+		kcm.stopRetryTimer()
 		kcm.stopWatchingCluster()
 		ctx.Respond(&StopWatchingClusterResponse{})
 
 	case *actor.Stopping, *actor.Stopped:
-		kcm.stopRetryTimers()
+		kcm.stopRetryTimer()
 	}
 }
 
@@ -89,9 +81,10 @@ func (kcm *k8sClusterMonitorActor) nextRegisterBackoff() time.Duration {
 		kcm.registerBackoff = kcm.retryInitialBackoff
 	}
 	delay := kcm.registerBackoff
-	kcm.registerBackoff *= 2
-	if kcm.registerBackoff > kcm.retryMaxBackoff {
+	if kcm.registerBackoff > kcm.retryMaxBackoff/2 {
 		kcm.registerBackoff = kcm.retryMaxBackoff
+	} else {
+		kcm.registerBackoff *= 2
 	}
 	return delay
 }
@@ -119,55 +112,13 @@ func (kcm *k8sClusterMonitorActor) scheduleRegisterRetry(ctx actor.Context, msg 
 	})
 }
 
-func (kcm *k8sClusterMonitorActor) nextWatchBackoff() time.Duration {
-	kcm.retryMu.Lock()
-	defer kcm.retryMu.Unlock()
-
-	if kcm.watchBackoff <= 0 {
-		kcm.watchBackoff = kcm.retryInitialBackoff
-	}
-	delay := kcm.watchBackoff
-	kcm.watchBackoff *= 2
-	if kcm.watchBackoff > kcm.retryMaxBackoff {
-		kcm.watchBackoff = kcm.retryMaxBackoff
-	}
-	return delay
-}
-
-func (kcm *k8sClusterMonitorActor) resetWatchBackoff() {
-	kcm.retryMu.Lock()
-	defer kcm.retryMu.Unlock()
-	kcm.watchBackoff = 0
-}
-
-func (kcm *k8sClusterMonitorActor) scheduleWatchRetry(ctx actor.Context, msg *StartWatchingCluster, delay time.Duration) {
-	self := ctx.Self()
-	root := ctx.ActorSystem().Root
-
-	kcm.retryMu.Lock()
-	defer kcm.retryMu.Unlock()
-
-	if kcm.watchRetryTimer != nil {
-		kcm.watchRetryTimer.Stop()
-	}
-	kcm.watchRetryTimer = time.AfterFunc(delay, func() {
-		if !kcm.isShutdown() {
-			root.Send(self, msg)
-		}
-	})
-}
-
-func (kcm *k8sClusterMonitorActor) stopRetryTimers() {
+func (kcm *k8sClusterMonitorActor) stopRetryTimer() {
 	kcm.retryMu.Lock()
 	defer kcm.retryMu.Unlock()
 
 	if kcm.registerRetryTimer != nil {
 		kcm.registerRetryTimer.Stop()
 		kcm.registerRetryTimer = nil
-	}
-	if kcm.watchRetryTimer != nil {
-		kcm.watchRetryTimer.Stop()
-		kcm.watchRetryTimer = nil
 	}
 }
 

@@ -344,6 +344,31 @@ func TestMapPodsToMembers_ValidationAndDuplicateMemberID(t *testing.T) {
 	assert.Equal(t, []string{"a", "b"}, members[0].Kinds)
 }
 
+func waitForTopology(t *testing.T, ch <-chan *cluster.ClusterTopology, pred func(*cluster.ClusterTopology) bool) *cluster.ClusterTopology {
+	t.Helper()
+	deadline := time.After(2 * time.Second)
+	for {
+		select {
+		case topo := <-ch:
+			if pred(topo) {
+				return topo
+			}
+		case <-deadline:
+			t.Fatal("timed out waiting for expected cluster topology")
+			return nil
+		}
+	}
+}
+
+func topologyHasMember(topo *cluster.ClusterTopology, id string) bool {
+	for _, m := range topo.Members {
+		if m.Id == id {
+			return true
+		}
+	}
+	return false
+}
+
 func TestWatchPods_ListResyncPurgesGhostPodsAndHandlesWatchError(t *testing.T) {
 	now := time.Now()
 	podA := newTestPod("pod-a", "actors-ns", "uid-a", "10.0.0.1", now, map[string]string{
@@ -389,9 +414,9 @@ func TestWatchPods_ListResyncPurgesGhostPodsAndHandlesWatchError(t *testing.T) {
 	defer func() { _ = p.Shutdown(true) }()
 
 	// Initial List should discover both podA and podB.
-	require.Eventually(t, func() bool {
-		return c.MemberList.Length() == 2
-	}, 2*time.Second, 10*time.Millisecond)
+	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
+		return len(topo.Members) == 2 && topologyHasMember(topo, "member-a") && topologyHasMember(topo, "member-b")
+	})
 
 	// Delete podB from API server WITHOUT delivering a watch.Deleted event,
 	// then send a watch.Error event to force a reconnect + List resync.
@@ -404,10 +429,44 @@ func TestWatchPods_ListResyncPurgesGhostPodsAndHandlesWatchError(t *testing.T) {
 	})
 
 	// After reconnect + List resync, ghost podB must be purged and only podA remains.
+	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
+		return len(topo.Members) == 1 && topologyHasMember(topo, "member-a") && !topologyHasMember(topo, "member-b")
+	})
 	require.Eventually(t, func() bool {
-		return c.MemberList.Length() == 1 && c.MemberList.ContainsMemberID("member-a") && !c.MemberList.ContainsMemberID("member-b")
+		return watchCount.Load() >= 2
 	}, 2*time.Second, 10*time.Millisecond)
-	assert.GreaterOrEqual(t, watchCount.Load(), int32(2))
+}
+
+func TestWatchPods_ImmediateWatchErrorBacksOff(t *testing.T) {
+	client := fake.NewSimpleClientset()
+	var watchAttempts atomic.Int32
+	client.PrependWatchReactor("pods", func(k8stesting.Action) (bool, watch.Interface, error) {
+		watchAttempts.Add(1)
+		fw := watch.NewFakeWithChanSize(1, false)
+		fw.Error(&metav1.Status{
+			Status:  metav1.StatusFailure,
+			Message: "immediate watch error",
+			Code:    500,
+		})
+		return true, fw, nil
+	})
+
+	p, err := NewWithClient(client,
+		WithNamespace("actors-ns"),
+		WithRetryBackoff(40*time.Millisecond, 200*time.Millisecond),
+	)
+	require.NoError(t, err)
+
+	c := newClusterForTest("prod-cluster", "10.0.0.1:8080", p, disthash.New())
+	require.NoError(t, p.StartClient(c))
+	defer func() { _ = p.Shutdown(true) }()
+
+	// With exponential backoff (40ms -> 80ms -> 160ms), in 220ms there should be 3-4 attempts,
+	// not 6+ attempts as if backoff were reset to 40ms on every immediate watch.Error.
+	time.Sleep(220 * time.Millisecond)
+	attempts := watchAttempts.Load()
+	assert.GreaterOrEqual(t, attempts, int32(2))
+	assert.LessOrEqual(t, attempts, int32(4))
 }
 
 func TestWatchPods_RelabeledPodRemovedFromCluster(t *testing.T) {
@@ -429,12 +488,19 @@ func TestWatchPods_RelabeledPodRemovedFromCluster(t *testing.T) {
 	require.NoError(t, err)
 
 	c := newClusterForTest("cluster-a", "10.0.0.1:8080", p, disthash.New())
+	topologies := make(chan *cluster.ClusterTopology, 16)
+	c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
+		if topo, ok := evt.(*cluster.ClusterTopology); ok {
+			topologies <- topo
+		}
+	})
+
 	require.NoError(t, p.StartClient(c))
 	defer func() { _ = p.Shutdown(true) }()
 
-	require.Eventually(t, func() bool {
-		return c.MemberList.Length() == 1 && c.MemberList.ContainsMemberID("member-a")
-	}, 2*time.Second, 10*time.Millisecond)
+	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
+		return len(topo.Members) == 1 && topologyHasMember(topo, "member-a")
+	})
 
 	// Simulate podA being relabeled to another cluster: kube-apiserver emits Deleted
 	// carrying the pod's new cluster label.
@@ -442,9 +508,9 @@ func TestWatchPods_RelabeledPodRemovedFromCluster(t *testing.T) {
 	relabeled.Labels[LabelCluster] = "cluster-b"
 	fakeWatch.Delete(relabeled)
 
-	require.Eventually(t, func() bool {
-		return c.MemberList.Length() == 0
-	}, 2*time.Second, 10*time.Millisecond)
+	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
+		return len(topo.Members) == 0
+	})
 }
 
 func TestMonitorActor_RegisterRetryUsesBackoffAndStopsOnShutdown(t *testing.T) {
@@ -468,12 +534,10 @@ func TestMonitorActor_RegisterRetryUsesBackoffAndStopsOnShutdown(t *testing.T) {
 	c := newClusterForTest("prod-cluster", "10.0.0.1:8080", p, disthash.New())
 	require.NoError(t, p.StartMember(c))
 
-	// Wait ~150ms: with 30ms -> 60ms -> 120ms backoff, attempts should be small (<= 5),
-	// not hundreds/thousands as with a zero-delay tight retry loop.
-	time.Sleep(150 * time.Millisecond)
-	attemptsBeforeShutdown := getAttempts.Load()
-	assert.GreaterOrEqual(t, attemptsBeforeShutdown, int32(2))
-	assert.LessOrEqual(t, attemptsBeforeShutdown, int32(6))
+	require.Eventually(t, func() bool {
+		return getAttempts.Load() >= 2
+	}, 2*time.Second, 10*time.Millisecond)
+	assert.LessOrEqual(t, getAttempts.Load(), int32(6))
 
 	start := time.Now()
 	require.NoError(t, p.Shutdown(true))
