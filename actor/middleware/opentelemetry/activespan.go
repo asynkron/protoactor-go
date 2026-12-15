@@ -15,22 +15,29 @@ var activeSpan = sync.Map{}
 
 // getActiveSpan retrieves the span associated with the actor PID, if any.
 func getActiveSpan(pid *actor.PID) trace.Span {
-	value, ok := activeSpan.Load(pid)
+	k, ok := keyForPID(pid)
 	if !ok {
+		return nil
+	}
+	value, loaded := activeSpan.Load(k)
+	if !loaded {
 		return nil
 	}
 
 	span, _ := value.(trace.Span)
-
 	return span
 }
 
 func clearActiveSpan(pid *actor.PID) {
-	activeSpan.Delete(pid)
+	if k, ok := keyForPID(pid); ok {
+		activeSpan.Delete(k)
+	}
 }
 
 func setActiveSpan(pid *actor.PID, span trace.Span) {
-	activeSpan.Store(pid, span)
+	if k, ok := keyForPID(pid); ok {
+		activeSpan.Store(k, span)
+	}
 }
 
 // GetActiveSpan exposes the active span for a given actor.Context.
@@ -39,8 +46,7 @@ func GetActiveSpan(ctx actor.Context) trace.Span {
 	span := getActiveSpan(ctx.Self())
 	if span == nil {
 		// TODO: Fix finding the real span always or handle no-span better on receiving side
-		bctx, newSpan := otel.Tracer("protoactor/middleware").Start(context.Background(), fmt.Sprintf("%T/%s", ctx.Actor(), actor.MessageType(ctx.Message())))
-		_ = bctx
+		_, newSpan := otel.Tracer("protoactor/middleware").Start(context.Background(), fmt.Sprintf("%T/%s", ctx.Actor(), actor.MessageType(ctx.Message())))
 		span = newSpan
 	}
 
