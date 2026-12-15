@@ -47,6 +47,7 @@ type droppingQueue interface {
 
 type defaultMailbox struct {
 	userMailbox     queue
+	droppingMailbox droppingQueue
 	systemMailbox   *mpsc.Queue
 	schedulerStatus int32
 	userMessages    int32
@@ -87,8 +88,8 @@ func (m *defaultMailbox) postUserMessage(message interface{}, depth int) {
 	for _, ms := range m.middlewares {
 		ms.MessagePosted(message)
 	}
-	if dq, ok := m.userMailbox.(droppingQueue); ok {
-		if !dq.PushDropping(message) {
+	if m.droppingMailbox != nil {
+		if !m.droppingMailbox.PushDropping(message) {
 			atomic.AddInt32(&m.userMessages, 1)
 		}
 	} else {

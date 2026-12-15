@@ -13,9 +13,10 @@ func TestEventStream_UnsubscribeDoubleAndCrossStreamDoesNotCorrupt(t *testing.T)
 	es2 := NewEventStream()
 
 	var sub2Count atomic.Int32
+	var otherCount atomic.Int32
 	sub1 := es1.Subscribe(func(interface{}) {})
 	sub2 := es1.Subscribe(func(interface{}) { sub2Count.Add(1) })
-	otherSub := es2.Subscribe(func(interface{}) {})
+	otherSub := es2.Subscribe(func(interface{}) { otherCount.Add(1) })
 
 	es1.Unsubscribe(sub1)
 	assert.Equal(t, int32(1), es1.Length())
@@ -26,10 +27,13 @@ func TestEventStream_UnsubscribeDoubleAndCrossStreamDoesNotCorrupt(t *testing.T)
 		es1.Unsubscribe(sub1)
 	})
 
-	// Unsubscribing a subscription belonging to another EventStream must not corrupt es1.
+	// Unsubscribing a subscription belonging to another EventStream must not corrupt es1 or deactivate otherSub.
 	assert.NotPanics(t, func() {
 		es1.Unsubscribe(otherSub)
 	})
+	assert.True(t, otherSub.IsActive())
+	es2.Publish("other")
+	assert.Equal(t, int32(1), otherCount.Load())
 
 	assert.Equal(t, int32(1), es1.Length())
 	es1.Publish("hello")

@@ -1,7 +1,6 @@
 package actor
 
 import (
-	"container/list"
 	"log/slog"
 	"time"
 )
@@ -20,8 +19,7 @@ func DeduplicationContext(fn Deduplicator, ttl time.Duration) ContextDecorator {
 				Context: next(ctx),
 				dedup:   fn,
 				ttl:     ttl,
-				seen:    make(map[string]*list.Element),
-				order:   list.New(),
+				seen:    make(map[string]*dedupEntry),
 			}
 		}
 	}
@@ -30,14 +28,17 @@ func DeduplicationContext(fn Deduplicator, ttl time.Duration) ContextDecorator {
 type dedupEntry struct {
 	key      string
 	lastSeen time.Time
+	prev     *dedupEntry
+	next     *dedupEntry
 }
 
 type dedupContext struct {
 	Context
 	dedup Deduplicator
 	ttl   time.Duration
-	seen  map[string]*list.Element
-	order *list.List
+	seen  map[string]*dedupEntry
+	head  *dedupEntry
+	tail  *dedupEntry
 }
 
 // Receive intercepts incoming messages and drops duplicates. The entry
@@ -48,19 +49,19 @@ func (d *dedupContext) Receive(envelope *MessageEnvelope) {
 
 	key := d.dedup(envelope.Message)
 	if key != "" {
-		if elem, exists := d.seen[key]; exists {
-			entry := elem.Value.(*dedupEntry)
+		if entry, exists := d.seen[key]; exists {
 			if now.Sub(entry.lastSeen) < d.ttl {
 				entry.lastSeen = now
-				d.order.MoveToBack(elem)
+				d.moveToBack(entry)
 				d.Logger().Info("Request de-duplicated", slog.String("key", key))
 				return
 			}
 			entry.lastSeen = now
-			d.order.MoveToBack(elem)
+			d.moveToBack(entry)
 		} else {
-			elem := d.order.PushBack(&dedupEntry{key: key, lastSeen: now})
-			d.seen[key] = elem
+			entry := &dedupEntry{key: key, lastSeen: now}
+			d.pushBack(entry)
+			d.seen[key] = entry
 		}
 	}
 
@@ -68,16 +69,46 @@ func (d *dedupContext) Receive(envelope *MessageEnvelope) {
 }
 
 func (d *dedupContext) cleanup(now time.Time) {
-	for {
-		front := d.order.Front()
-		if front == nil {
-			return
-		}
-		entry := front.Value.(*dedupEntry)
+	for d.head != nil {
+		entry := d.head
 		if now.Sub(entry.lastSeen) < d.ttl {
 			return
 		}
-		d.order.Remove(front)
+		d.remove(entry)
 		delete(d.seen, entry.key)
 	}
+}
+
+func (d *dedupContext) pushBack(entry *dedupEntry) {
+	entry.prev = d.tail
+	entry.next = nil
+	if d.tail != nil {
+		d.tail.next = entry
+	} else {
+		d.head = entry
+	}
+	d.tail = entry
+}
+
+func (d *dedupContext) remove(entry *dedupEntry) {
+	if entry.prev != nil {
+		entry.prev.next = entry.next
+	} else {
+		d.head = entry.next
+	}
+	if entry.next != nil {
+		entry.next.prev = entry.prev
+	} else {
+		d.tail = entry.prev
+	}
+	entry.prev = nil
+	entry.next = nil
+}
+
+func (d *dedupContext) moveToBack(entry *dedupEntry) {
+	if entry == d.tail {
+		return
+	}
+	d.remove(entry)
+	d.pushBack(entry)
 }

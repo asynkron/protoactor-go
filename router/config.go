@@ -42,7 +42,11 @@ func (config *GroupRouter) OnStarted(context actor.Context, _ *actor.Props, stat
 	routees.ForEach(func(_ int, pid *actor.PID) {
 		context.Watch(pid)
 	})
-	state.SetSender(context.ActorSystem().Root)
+	if sys := context.ActorSystem(); sys != nil {
+		state.SetSender(actor.NewRootContext(sys, nil))
+	} else {
+		state.SetSender(context)
+	}
 	state.SetRoutees(routees)
 }
 
@@ -57,7 +61,11 @@ func (config *PoolRouter) OnStarted(context actor.Context, props *actor.Props, s
 	for i := 0; i < config.PoolSize; i++ {
 		routees.Add(context.Spawn(props))
 	}
-	state.SetSender(context.ActorSystem().Root)
+	if sys := context.ActorSystem(); sys != nil {
+		state.SetSender(actor.NewRootContext(sys, nil))
+	} else {
+		state.SetSender(context)
+	}
 	state.SetRoutees(&routees)
 }
 
@@ -77,6 +85,9 @@ func spawn(actorSystem *actor.ActorSystem, id string, config RouterConfig, props
 		actorSystem: actorSystem,
 		state:       config.CreateRouterState(),
 		parent:      parentContext.Self(),
+	}
+	if ref.state != nil {
+		ref.state.SetSender(actor.NewRootContext(actorSystem, nil))
 	}
 	proxy, absent := actorSystem.ProcessRegistry.Add(ref, id)
 	if !absent {
@@ -115,7 +126,7 @@ func spawn(actorSystem *actor.ActorSystem, id string, config RouterConfig, props
 		actorSystem.ProcessRegistry.Remove(proxy)
 		return nil, err
 	}
-	ref.router = routerPID
+	ref.router.Store(routerPID)
 	wg.Wait() // wait for routerActor to start
 
 	return proxy, nil

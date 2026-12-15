@@ -28,11 +28,15 @@ type hashmapContainer struct {
 
 type consistentHashRouterState struct {
 	hmc    atomic.Pointer[hashmapContainer]
-	sender actor.SenderContext
+	sender atomic.Pointer[actor.SenderContext]
 }
 
 func (state *consistentHashRouterState) SetSender(sender actor.SenderContext) {
-	state.sender = sender
+	if sender == nil {
+		state.sender.Store(nil)
+		return
+	}
+	state.sender.Store(&sender)
 }
 
 func (state *consistentHashRouterState) SetRoutees(routees *actor.PIDSet) {
@@ -81,8 +85,9 @@ func (state *consistentHashRouterState) RouteMessage(message interface{}) {
 			log.Printf("[ROUTING] Consistent has router failed to derminate routee: %v", key)
 			return
 		}
-		if routee, ok := hmc.routeeMap[node]; ok && state.sender != nil {
-			state.sender.Send(routee, message)
+		senderPtr := state.sender.Load()
+		if routee, ok := hmc.routeeMap[node]; ok && senderPtr != nil && *senderPtr != nil {
+			(*senderPtr).Send(routee, message)
 		} else {
 			log.Println("[ROUTING] Consistent router failed to resolve node", node)
 		}

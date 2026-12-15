@@ -17,11 +17,15 @@ type roundRobinPoolRouter struct {
 type roundRobinState struct {
 	index   atomic.Uint64
 	routees atomic.Pointer[actor.PIDSet]
-	sender  actor.SenderContext
+	sender  atomic.Pointer[actor.SenderContext]
 }
 
 func (state *roundRobinState) SetSender(sender actor.SenderContext) {
-	state.sender = sender
+	if sender == nil {
+		state.sender.Store(nil)
+		return
+	}
+	state.sender.Store(&sender)
 }
 
 func (state *roundRobinState) SetRoutees(routees *actor.PIDSet) {
@@ -42,8 +46,9 @@ func (state *roundRobinState) GetRoutees() *actor.PIDSet {
 
 func (state *roundRobinState) RouteMessage(message interface{}) {
 	pid := roundRobinRoutee(&state.index, state.routees.Load())
-	if pid != nil && state.sender != nil {
-		state.sender.Send(pid, message)
+	senderPtr := state.sender.Load()
+	if pid != nil && senderPtr != nil && *senderPtr != nil {
+		(*senderPtr).Send(pid, message)
 	}
 }
 

@@ -17,11 +17,15 @@ type randomPoolRouter struct {
 
 type randomRouterState struct {
 	routees atomic.Pointer[actor.PIDSet]
-	sender  actor.SenderContext
+	sender  atomic.Pointer[actor.SenderContext]
 }
 
 func (state *randomRouterState) SetSender(sender actor.SenderContext) {
-	state.sender = sender
+	if sender == nil {
+		state.sender.Store(nil)
+		return
+	}
+	state.sender.Store(&sender)
 }
 
 func (state *randomRouterState) SetRoutees(routees *actor.PIDSet) {
@@ -42,8 +46,9 @@ func (state *randomRouterState) GetRoutees() *actor.PIDSet {
 
 func (state *randomRouterState) RouteMessage(message interface{}) {
 	pid := randomRoutee(state.routees.Load())
-	if pid != nil && state.sender != nil {
-		state.sender.Send(pid, message)
+	senderPtr := state.sender.Load()
+	if pid != nil && senderPtr != nil && *senderPtr != nil {
+		(*senderPtr).Send(pid, message)
 	}
 }
 

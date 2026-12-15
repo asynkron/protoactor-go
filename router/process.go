@@ -11,7 +11,7 @@ import (
 // optimization avoids serializing router messages through an actor
 type process struct {
 	parent      *actor.PID
-	router      *actor.PID
+	router      atomic.Pointer[actor.PID]
 	state       State
 	mu          sync.Mutex
 	watchers    actor.PIDSet
@@ -33,8 +33,8 @@ func (ref *process) SendUserMessage(pid *actor.PID, message interface{}) {
 		if ref.state != nil {
 			ref.state.RouteMessage(message)
 		}
-	} else {
-		r, _ := ref.actorSystem.ProcessRegistry.Get(ref.router)
+	} else if routerPID := ref.router.Load(); routerPID != nil {
+		r, _ := ref.actorSystem.ProcessRegistry.Get(routerPID)
 		// Always send the original message to the router actor,
 		// since if the message is enveloped, the sender need to get a response.
 		r.SendUserMessage(pid, message)
@@ -47,13 +47,14 @@ func (ref *process) SendSystemMessage(pid *actor.PID, message interface{}) {
 		if msg.Watcher == nil {
 			return
 		}
+		ref.mu.Lock()
 		if atomic.LoadInt32(&ref.stopping) == 1 {
+			ref.mu.Unlock()
 			if r, ok := ref.actorSystem.ProcessRegistry.Get(msg.Watcher); ok {
 				r.SendSystemMessage(msg.Watcher, &actor.Terminated{Who: pid})
 			}
 			return
 		}
-		ref.mu.Lock()
 		ref.watchers.Add(msg.Watcher)
 		ref.mu.Unlock()
 
@@ -90,8 +91,10 @@ func (ref *process) SendSystemMessage(pid *actor.PID, message interface{}) {
 		}
 
 	default:
-		r, _ := ref.actorSystem.ProcessRegistry.Get(ref.router)
-		r.SendSystemMessage(pid, message)
+		if routerPID := ref.router.Load(); routerPID != nil {
+			r, _ := ref.actorSystem.ProcessRegistry.Get(routerPID)
+			r.SendSystemMessage(pid, message)
+		}
 	}
 }
 
@@ -100,7 +103,9 @@ func (ref *process) Stop(pid *actor.PID) {
 		return
 	}
 
-	_ = ref.actorSystem.Root.StopFuture(ref.router).Wait()
+	if routerPID := ref.router.Load(); routerPID != nil {
+		_ = ref.actorSystem.Root.StopFuture(routerPID).Wait()
+	}
 	ref.actorSystem.ProcessRegistry.Remove(pid)
 	ref.SendSystemMessage(pid, &actor.Stop{})
 }
@@ -110,7 +115,9 @@ func (ref *process) Poison(pid *actor.PID) {
 		return
 	}
 
-	_ = ref.actorSystem.Root.PoisonFuture(ref.router).Wait()
+	if routerPID := ref.router.Load(); routerPID != nil {
+		_ = ref.actorSystem.Root.PoisonFuture(routerPID).Wait()
+	}
 	ref.actorSystem.ProcessRegistry.Remove(pid)
 	ref.SendSystemMessage(pid, &actor.Stop{})
 }

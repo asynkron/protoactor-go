@@ -7,15 +7,30 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestZipkinTracer_NilHeaderDoesNotPanic(t *testing.T) {
+type nilHeaderSenderContext struct {
+	actor.SenderContext
+}
+
+func (nilHeaderSenderContext) MessageHeader() actor.ReadonlyMessageHeader {
+	return nil
+}
+
+func TestZipkinTracer_NilHeaderAndNilEnvelopeDoNotPanic(t *testing.T) {
 	sys := actor.NewActorSystem()
-	called := false
+	called := 0
 	mw := ZipkinTracer(func(_ actor.SenderContext, _ *actor.PID, _ *actor.MessageEnvelope) {
-		called = true
+		called++
 	})
 
+	// Context returning nil MessageHeader must not panic.
 	assert.NotPanics(t, func() {
-		mw(sys.Root, actor.NewPID("nonhost", "target"), actor.WrapEnvelope("hello"))
+		mw(nilHeaderSenderContext{SenderContext: sys.Root}, actor.NewPID("nonhost", "target"), actor.WrapEnvelope("hello"))
 	})
-	assert.True(t, called)
+
+	// Nil envelope must not panic.
+	assert.NotPanics(t, func() {
+		mw(sys.Root, actor.NewPID("nonhost", "target"), nil)
+	})
+
+	assert.Equal(t, 2, called)
 }

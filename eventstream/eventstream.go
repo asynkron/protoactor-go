@@ -45,6 +45,7 @@ func (es *EventStream) SubscribeWithPredicate(handler Handler, p Predicate) *Sub
 
 func (es *EventStream) subscribe(handler Handler, p Predicate) *Subscription {
 	sub := &Subscription{
+		es:      es,
 		handler: handler,
 		p:       p,
 		active:  1,
@@ -62,7 +63,7 @@ func (es *EventStream) subscribe(handler Handler, p Predicate) *Subscription {
 
 // Unsubscribe removes the subscription from the EventStream.
 func (es *EventStream) Unsubscribe(sub *Subscription) {
-	if sub == nil {
+	if sub == nil || sub.es != es {
 		return
 	}
 
@@ -123,6 +124,7 @@ func (es *EventStream) Length() int32 {
 //
 // It can be passed to Unsubscribe when the observer is no longer interested in receiving messages.
 type Subscription struct {
+	es      *EventStream
 	id      int32
 	handler Handler
 	p       Predicate

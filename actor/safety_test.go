@@ -103,6 +103,7 @@ func TestFuture_DoesNotOverwriteAfterCompletion(t *testing.T) {
 func TestReceiveTimeout_DoesNotInvokeSenderMiddlewareFromTimer(t *testing.T) {
 	sys := NewActorSystem()
 	timedOut := make(chan struct{}, 2)
+	var senderMiddlewareCalls atomic.Int32
 
 	props := PropsFromFunc(func(ctx Context) {
 		switch ctx.Message().(type) {
@@ -113,6 +114,7 @@ func TestReceiveTimeout_DoesNotInvokeSenderMiddlewareFromTimer(t *testing.T) {
 		}
 	}, WithSenderMiddleware(func(next SenderFunc) SenderFunc {
 		return func(c SenderContext, target *PID, envelope *MessageEnvelope) {
+			senderMiddlewareCalls.Add(1)
 			// Accessing MessageHeader from a timer goroutine previously raced or panicked.
 			_ = c.MessageHeader()
 			next(c, target, envelope)
@@ -127,6 +129,37 @@ func TestReceiveTimeout_DoesNotInvokeSenderMiddlewareFromTimer(t *testing.T) {
 	case <-time.After(2 * time.Second):
 		t.Fatal("expected ReceiveTimeout message")
 	}
+	assert.Equal(t, int32(0), senderMiddlewareCalls.Load())
+}
+
+func TestReceiveTimeout_StaleTriggerIgnored(t *testing.T) {
+	sys := NewActorSystem()
+	var timeoutCount atomic.Int32
+	ready := make(chan struct{})
+
+	props := PropsFromFunc(func(ctx Context) {
+		switch ctx.Message().(type) {
+		case *Started:
+			ctx.SetReceiveTimeout(500 * time.Millisecond)
+			ctx.CancelReceiveTimeout()
+			close(ready)
+		case *ReceiveTimeout:
+			timeoutCount.Add(1)
+		case string:
+			ctx.Respond("ok")
+		}
+	})
+
+	pid := sys.Root.Spawn(props)
+	defer func() { _ = sys.Root.StopFuture(pid).Wait() }()
+	<-ready
+
+	// Inject a stale generation trigger directly; it must be dropped.
+	pid.sendUserMessage(sys, receiveTimeoutTriggered{gen: 1})
+	res, err := sys.Root.RequestFuture(pid, "ping", time.Second).Result()
+	require.NoError(t, err)
+	assert.Equal(t, "ok", res)
+	assert.Equal(t, int32(0), timeoutCount.Load())
 }
 
 func TestPIDAndPIDSet_NilSafety(t *testing.T) {
@@ -152,13 +185,19 @@ func TestPIDAndPIDSet_NilSafety(t *testing.T) {
 	})
 }
 
-func TestThrottler_NonPositivePeriodDoesNotPanic(t *testing.T) {
+func TestThrottler_NonPositivePeriodAndNilCallbackDoNotPanic(t *testing.T) {
 	assert.NotPanics(t, func() {
 		th1 := NewThrottle(5, 0, nil)
 		assert.Equal(t, Open, th1())
 
 		th2 := NewThrottleWithLogger(nil, 5, -time.Second, nil)
 		assert.Equal(t, Open, th2())
+
+		th3 := NewThrottle(1, 20*time.Millisecond, nil)
+		assert.Equal(t, Closing, th3())
+		assert.Equal(t, Closed, th3())
+		time.Sleep(40 * time.Millisecond)
+		assert.Equal(t, Closing, th3())
 	})
 }
 
@@ -176,7 +215,7 @@ func TestDeduplicationContext_CleanupAndExpiry(t *testing.T) {
 			return s
 		}
 		return ""
-	}, 40*time.Millisecond)))
+	}, 150*time.Millisecond)))
 
 	pid := sys.Root.Spawn(props)
 	defer func() { _ = sys.Root.StopFuture(pid).Wait() }()
@@ -192,7 +231,7 @@ func TestDeduplicationContext_CleanupAndExpiry(t *testing.T) {
 	assert.Equal(t, int32(2), res)
 
 	// After TTL expires, key-1 should be processed again.
-	time.Sleep(60 * time.Millisecond)
+	time.Sleep(200 * time.Millisecond)
 	res, err = sys.Root.RequestFuture(pid, "key-1", time.Second).Result()
 	require.NoError(t, err)
 	assert.Equal(t, int32(3), res)

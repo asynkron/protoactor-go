@@ -90,10 +90,14 @@ func bounded(size int, dropping bool, mailboxStats ...MailboxMiddleware) Mailbox
 			dropping:    dropping,
 		}
 
-		return &defaultMailbox{
+		mb := &defaultMailbox{
 			systemMailbox: mpsc.New(),
 			userMailbox:   q,
 			middlewares:   mailboxStats,
 		}
+		if dropping {
+			mb.droppingMailbox = q
+		}
+		return mb
 	}
 }

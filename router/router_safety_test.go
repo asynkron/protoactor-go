@@ -67,17 +67,30 @@ func TestBroadcastRouter_ClonesMessageEnvelopeHeaders(t *testing.T) {
 	sys := actor.NewActorSystem()
 	var received atomic.Int32
 	done := make(chan struct{}, 2)
+	var mu sync.Mutex
+	seenEnvs := make([]*actor.MessageEnvelope, 0, 2)
 
-	props := NewBroadcastPool(2, actor.WithFunc(func(ctx actor.Context) {
-		if _, ok := ctx.Message().(string); ok {
-			// Mutate envelope headers concurrently across routees.
-			if env := actor.WrapEnvelope(ctx.Message()); env != nil {
-				env.SetHeader("worker", ctx.Self().Id)
+	props := NewBroadcastPool(
+		2,
+		actor.WithReceiverMiddleware(func(next actor.ReceiverFunc) actor.ReceiverFunc {
+			return func(ctx actor.ReceiverContext, env *actor.MessageEnvelope) {
+				if _, ok := env.Message.(string); ok {
+					// Mutate the actual delivered envelope headers concurrently across routees.
+					env.SetHeader("worker", ctx.Self().Id)
+					mu.Lock()
+					seenEnvs = append(seenEnvs, env)
+					mu.Unlock()
+				}
+				next(ctx, env)
 			}
-			received.Add(1)
-			done <- struct{}{}
-		}
-	}))
+		}),
+		actor.WithFunc(func(ctx actor.Context) {
+			if _, ok := ctx.Message().(string); ok {
+				received.Add(1)
+				done <- struct{}{}
+			}
+		}),
+	)
 
 	r := sys.Root.Spawn(props)
 	defer func() { _ = sys.Root.StopFuture(r).Wait() }()
@@ -96,8 +109,41 @@ func TestBroadcastRouter_ClonesMessageEnvelopeHeaders(t *testing.T) {
 		}
 	}
 	assert.Equal(t, int32(2), received.Load())
+	assert.Len(t, seenEnvs, 2)
+	assert.NotSame(t, env, seenEnvs[0])
+	assert.NotSame(t, env, seenEnvs[1])
+	assert.NotSame(t, seenEnvs[0], seenEnvs[1])
 	assert.Equal(t, "abc", env.Header.Get("trace"))
 	assert.Equal(t, "", env.Header.Get("worker"))
+}
+
+func TestRouter_DoesNotReRunRootSenderMiddleware(t *testing.T) {
+	sys := actor.NewActorSystem()
+	var rootSenderCalls atomic.Int32
+	sys.Root = sys.Root.WithSenderMiddleware(func(next actor.SenderFunc) actor.SenderFunc {
+		return func(c actor.SenderContext, target *actor.PID, envelope *actor.MessageEnvelope) {
+			if _, ok := envelope.Message.(string); ok {
+				rootSenderCalls.Add(1)
+			}
+			next(c, target, envelope)
+		}
+	})
+
+	done := make(chan struct{}, 1)
+	r := sys.Root.Spawn(NewRoundRobinPool(1, actor.WithFunc(func(ctx actor.Context) {
+		if _, ok := ctx.Message().(string); ok {
+			done <- struct{}{}
+		}
+	})))
+	defer func() { _ = sys.Root.StopFuture(r).Wait() }()
+
+	sys.Root.Send(r, "ping")
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("timed out waiting for routee")
+	}
+	assert.Equal(t, int32(1), rootSenderCalls.Load())
 }
 
 func TestRouter_ConcurrentRoutingAndRouteeUpdates(_ *testing.T) {

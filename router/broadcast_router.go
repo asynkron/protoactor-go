@@ -2,6 +2,7 @@
 package router
 
 import (
+	"maps"
 	"sync/atomic"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -17,11 +18,15 @@ type broadcastPoolRouter struct {
 
 type broadcastRouterState struct {
 	routees atomic.Pointer[actor.PIDSet]
-	sender  actor.SenderContext
+	sender  atomic.Pointer[actor.SenderContext]
 }
 
 func (state *broadcastRouterState) SetSender(sender actor.SenderContext) {
-	state.sender = sender
+	if sender == nil {
+		state.sender.Store(nil)
+		return
+	}
+	state.sender.Store(&sender)
 }
 
 func (state *broadcastRouterState) SetRoutees(routees *actor.PIDSet) {
@@ -42,11 +47,19 @@ func (state *broadcastRouterState) GetRoutees() *actor.PIDSet {
 
 func (state *broadcastRouterState) RouteMessage(message interface{}) {
 	routees := state.routees.Load()
-	if routees == nil || state.sender == nil {
+	senderPtr := state.sender.Load()
+	if routees == nil || senderPtr == nil || *senderPtr == nil {
+		return
+	}
+	sender := *senderPtr
+	if routees.Len() == 1 {
+		if pid := routees.Get(0); pid != nil {
+			sender.Send(pid, message)
+		}
 		return
 	}
 	routees.ForEach(func(_ int, pid *actor.PID) {
-		state.sender.Send(pid, cloneBroadcastMessage(message))
+		sender.Send(pid, cloneBroadcastMessage(message))
 	})
 }
 
@@ -55,15 +68,14 @@ func cloneBroadcastMessage(message interface{}) interface{} {
 	if !ok || env == nil {
 		return message
 	}
-	var header map[string]string
-	if env.Header != nil {
-		header = env.Header.ToMap()
-	}
-	return &actor.MessageEnvelope{
-		Header:  header,
+	cp := &actor.MessageEnvelope{
 		Message: env.Message,
 		Sender:  env.Sender,
 	}
+	if len(env.Header) > 0 {
+		cp.Header = maps.Clone(env.Header)
+	}
+	return cp
 }
 
 // NewBroadcastPool creates Props for a pool router that broadcasts messages to all routees.

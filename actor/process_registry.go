@@ -16,7 +16,8 @@ type ProcessRegistryValue struct {
 	Address        string
 	LocalPIDs      *SliceMap
 	RemoteHandlers []AddressResolver
-	remoteMu       sync.RWMutex
+	remoteMu       sync.Mutex
+	remoteSnapshot atomic.Pointer[[]AddressResolver]
 }
 
 // SliceMap is a sharded map for storing local PIDs.
@@ -62,7 +63,11 @@ type AddressResolver func(*PID) (Process, bool)
 // RegisterAddressResolver adds a resolver for remote addresses.
 func (pr *ProcessRegistryValue) RegisterAddressResolver(handler AddressResolver) {
 	pr.remoteMu.Lock()
-	pr.RemoteHandlers = append(pr.RemoteHandlers, handler)
+	next := make([]AddressResolver, len(pr.RemoteHandlers)+1)
+	copy(next, pr.RemoteHandlers)
+	next[len(pr.RemoteHandlers)] = handler
+	pr.RemoteHandlers = next
+	pr.remoteSnapshot.Store(&next)
 	pr.remoteMu.Unlock()
 }
 
@@ -126,14 +131,12 @@ func (pr *ProcessRegistryValue) Get(pid *PID) (Process, bool) {
 	}
 
 	if pid.Address != localAddress && pid.Address != pr.Address {
-		pr.remoteMu.RLock()
-		handlers := pr.RemoteHandlers
-		pr.remoteMu.RUnlock()
-
-		for _, handler := range handlers {
-			ref, ok := handler(pid)
-			if ok {
-				return ref, true
+		if snap := pr.remoteSnapshot.Load(); snap != nil {
+			for _, handler := range *snap {
+				ref, ok := handler(pid)
+				if ok {
+					return ref, true
+				}
 			}
 		}
 

@@ -29,6 +29,14 @@ type Future interface {
 	Wait() error
 }
 
+type futureState uint8
+
+const (
+	futurePending futureState = iota
+	futureCompleting
+	futureDone
+)
+
 // newFuture creates and returns a new future with a timeout of duration d.
 // A negative duration disables the timeout.
 func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
@@ -56,9 +64,9 @@ func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
 
 	if d >= 0 {
 		ref.cond.L.Lock()
-		if !ref.done {
+		if ref.state == futurePending {
 			ref.t = time.AfterFunc(d, func() {
-				ref.complete(pid, nil, ErrTimeout)
+				ref.complete(pid, nil, ErrTimeout, true)
 			})
 		}
 		ref.cond.L.Unlock()
@@ -77,7 +85,7 @@ type future struct {
 	pid         *PID
 	cond        *sync.Cond
 	// protected by cond
-	done        bool
+	state       futureState
 	result      interface{}
 	err         error
 	t           *time.Timer
@@ -92,21 +100,20 @@ func (f *future) PID() *PID {
 
 // PipeTo forwards the result or error of the future to the specified pids.
 func (f *future) PipeTo(pids ...*PID) {
-	f.cond.L.Lock()
-	f.pipes = append(f.pipes, pids...)
-	var toSend []*PID
-	var res interface{}
-	var err error
-	// for an already completed future, force push the result to targets.
-	if f.done {
-		toSend = f.pipes
-		f.pipes = nil
-		res = f.result
-		err = f.err
+	if len(pids) == 0 {
+		return
 	}
+
+	f.cond.L.Lock()
+	if f.state == futurePending {
+		f.pipes = append(f.pipes, pids...)
+		f.cond.L.Unlock()
+		return
+	}
+	res, err := f.result, f.err
 	f.cond.L.Unlock()
 
-	f.sendToPipes(toSend, res, err)
+	f.sendToPipes(pids, res, err)
 }
 
 func (f *future) sendToPipes(pipes []*PID, res interface{}, err error) {
@@ -131,7 +138,7 @@ func (f *future) sendToPipes(pipes []*PID, res interface{}, err error) {
 // Result waits for the future to resolve.
 func (f *future) Result() (interface{}, error) {
 	f.cond.L.Lock()
-	for !f.done {
+	for f.state != futureDone {
 		f.cond.Wait()
 	}
 	res, err := f.result, f.err
@@ -148,7 +155,7 @@ func (f *future) Wait() error {
 
 func (f *future) continueWith(continuation func(res interface{}, err error)) {
 	f.cond.L.Lock()
-	if f.done {
+	if f.state == futureDone {
 		res, err := f.result, f.err
 		f.cond.L.Unlock()
 		continuation(res, err)
@@ -169,44 +176,54 @@ func (ref *futureProcess) SendUserMessage(pid *PID, message interface{}) {
 	_, msg, _ := UnwrapEnvelope(message)
 
 	if _, ok := msg.(*DeadLetterResponse); ok {
-		ref.complete(pid, nil, ErrDeadLetter)
+		ref.complete(pid, nil, ErrDeadLetter, true)
 		return
 	}
-	ref.complete(pid, msg, nil)
+	ref.complete(pid, msg, nil, true)
 }
 
 func (ref *futureProcess) SendSystemMessage(pid *PID, message interface{}) {
-	ref.complete(pid, message, nil)
+	ref.complete(pid, message, nil, true)
 }
 
-func (ref *futureProcess) complete(pid *PID, res interface{}, err error) {
+func (ref *futureProcess) complete(pid *PID, res interface{}, err error, recordMetrics bool) {
 	ref.cond.L.Lock()
-	if ref.done {
+	if ref.state != futurePending {
 		ref.cond.L.Unlock()
 		return
 	}
 
 	ref.result = res
 	ref.err = err
-	ref.done = true
+	ref.state = futureCompleting
 
 	tp := ref.t
 	ref.t = nil
 	pipes := ref.pipes
 	ref.pipes = nil
-	completions := ref.completions
-	ref.completions = nil
 
 	if tp != nil {
 		tp.Stop()
 	}
 
 	ref.actorSystem.ProcessRegistry.Remove(pid)
+	ref.cond.L.Unlock()
+
+	// Record metrics and deliver to pipes before waking Result()/Wait() callers so
+	// waiters observe completed side effects while still avoiding holding cond.L
+	// during external sends.
+	if recordMetrics {
+		ref.instrument(err)
+	}
+	ref.sendToPipes(pipes, res, err)
+
+	ref.cond.L.Lock()
+	completions := ref.completions
+	ref.completions = nil
+	ref.state = futureDone
 	ref.cond.Broadcast()
 	ref.cond.L.Unlock()
 
-	ref.instrument(err)
-	ref.sendToPipes(pipes, res, err)
 	ref.runCompletions(completions, res, err)
 }
 
@@ -235,30 +252,14 @@ func (ref *futureProcess) instrument(err error) {
 
 func (ref *futureProcess) Stop(pid *PID) {
 	ref.cond.L.Lock()
-	if ref.done {
+	if ref.state != futurePending {
 		ref.cond.L.Unlock()
 		return
 	}
-
-	ref.done = true
 	res, err := ref.result, ref.err
-	tp := ref.t
-	ref.t = nil
-	pipes := ref.pipes
-	ref.pipes = nil
-	completions := ref.completions
-	ref.completions = nil
-
-	if tp != nil {
-		tp.Stop()
-	}
-
-	ref.actorSystem.ProcessRegistry.Remove(pid)
-	ref.cond.Broadcast()
 	ref.cond.L.Unlock()
 
-	ref.sendToPipes(pipes, res, err)
-	ref.runCompletions(completions, res, err)
+	ref.complete(pid, res, err, false)
 }
 
 func (f *future) runCompletions(completions []func(res interface{}, err error), res interface{}, err error) {
