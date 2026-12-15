@@ -1,27 +1,30 @@
 package opentelemetry
 
 import (
-	"sync"
-
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/ctxext"
 	"go.opentelemetry.io/otel/trace"
 )
 
-var parentSpans = sync.Map{}
+var parentSpanExtID = ctxext.NextContextExtensionID()
 
-func getAndClearParentSpan(pid *actor.PID) trace.Span {
-	value, ok := parentSpans.Load(pid)
-	if !ok {
-		return nil
-	}
-
-	parentSpans.Delete(pid)
-
-	span, _ := value.(trace.Span)
-
-	return span
+type parentSpanExt struct {
+	span trace.Span
 }
 
-func setParentSpan(pid *actor.PID, span trace.Span) {
-	parentSpans.Store(pid, span)
+func (*parentSpanExt) ExtensionID() ctxext.ContextExtensionID {
+	return parentSpanExtID
+}
+
+func getAndClearParentSpan(ctx actor.ExtensionContext) trace.Span {
+	if ctx == nil {
+		return nil
+	}
+	ext, ok := ctx.Get(parentSpanExtID).(*parentSpanExt)
+	if !ok || ext == nil {
+		return nil
+	}
+	span := ext.span
+	ext.span = nil
+	return span
 }

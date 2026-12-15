@@ -10,22 +10,36 @@ import (
 var stoppingSpans = sync.Map{}
 
 func getAndClearStoppingSpan(pid *actor.PID) trace.Span {
-	value, ok := stoppingSpans.Load(pid)
-	if !ok {
+	if pid == nil {
 		return nil
 	}
-	stoppingSpans.Delete(pid)
-	return value.(trace.Span)
+	value, loaded := stoppingSpans.LoadAndDelete(pid)
+	if !loaded {
+		return nil
+	}
+	span, _ := value.(trace.Span)
+	return span
 }
 
 func getStoppingSpan(pid *actor.PID) trace.Span {
-	value, ok := stoppingSpans.Load(pid)
-	if !ok {
+	if pid == nil {
 		return nil
 	}
-	return value.(trace.Span)
+	value, loaded := stoppingSpans.Load(pid)
+	if !loaded {
+		return nil
+	}
+	span, _ := value.(trace.Span)
+	return span
 }
 
 func setStoppingSpan(pid *actor.PID, span trace.Span) {
-	stoppingSpans.Store(pid, span)
+	if pid == nil {
+		return
+	}
+	if prev, loaded := stoppingSpans.Swap(pid, span); loaded {
+		if prevSpan, ok := prev.(trace.Span); ok && prevSpan != nil {
+			prevSpan.End()
+		}
+	}
 }
