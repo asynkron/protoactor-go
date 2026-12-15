@@ -19,17 +19,26 @@ func DeduplicationContext(fn Deduplicator, ttl time.Duration) ContextDecorator {
 				Context: next(ctx),
 				dedup:   fn,
 				ttl:     ttl,
-				seen:    make(map[string]time.Time),
+				seen:    make(map[string]*dedupEntry),
 			}
 		}
 	}
+}
+
+type dedupEntry struct {
+	key      string
+	lastSeen time.Time
+	prev     *dedupEntry
+	next     *dedupEntry
 }
 
 type dedupContext struct {
 	Context
 	dedup Deduplicator
 	ttl   time.Duration
-	seen  map[string]time.Time
+	seen  map[string]*dedupEntry
+	head  *dedupEntry
+	tail  *dedupEntry
 }
 
 // Receive intercepts incoming messages and drops duplicates. The entry
@@ -40,23 +49,66 @@ func (d *dedupContext) Receive(envelope *MessageEnvelope) {
 
 	key := d.dedup(envelope.Message)
 	if key != "" {
-		if last, exists := d.seen[key]; exists {
-			if now.Sub(last) < d.ttl {
-				d.seen[key] = now
+		if entry, exists := d.seen[key]; exists {
+			if now.Sub(entry.lastSeen) < d.ttl {
+				entry.lastSeen = now
+				d.moveToBack(entry)
 				d.Logger().Info("Request de-duplicated", slog.String("key", key))
 				return
 			}
+			entry.lastSeen = now
+			d.moveToBack(entry)
+		} else {
+			entry := &dedupEntry{key: key, lastSeen: now}
+			d.pushBack(entry)
+			d.seen[key] = entry
 		}
-		d.seen[key] = now
 	}
 
 	d.Context.Receive(envelope)
 }
 
 func (d *dedupContext) cleanup(now time.Time) {
-	for k, t := range d.seen {
-		if now.Sub(t) >= d.ttl {
-			delete(d.seen, k)
+	for d.head != nil {
+		entry := d.head
+		if now.Sub(entry.lastSeen) < d.ttl {
+			return
 		}
+		d.remove(entry)
+		delete(d.seen, entry.key)
 	}
+}
+
+func (d *dedupContext) pushBack(entry *dedupEntry) {
+	entry.prev = d.tail
+	entry.next = nil
+	if d.tail != nil {
+		d.tail.next = entry
+	} else {
+		d.head = entry
+	}
+	d.tail = entry
+}
+
+func (d *dedupContext) remove(entry *dedupEntry) {
+	if entry.prev != nil {
+		entry.prev.next = entry.next
+	} else {
+		d.head = entry.next
+	}
+	if entry.next != nil {
+		entry.next.prev = entry.prev
+	} else {
+		d.tail = entry.prev
+	}
+	entry.prev = nil
+	entry.next = nil
+}
+
+func (d *dedupContext) moveToBack(entry *dedupEntry) {
+	if entry == d.tail {
+		return
+	}
+	d.remove(entry)
+	d.pushBack(entry)
 }
