@@ -29,15 +29,16 @@ type receiveTimeoutTriggered struct {
 }
 
 type actorContextExtras struct {
-	children            PIDSet
-	receiveTimeoutMu    sync.Mutex
-	receiveTimeoutTimer *time.Timer
-	receiveTimeoutGen   uint64
-	rs                  *RestartStatistics
-	stash               *linkedliststack.Stack
-	watchers            PIDSet
-	context             Context
-	extensions          *ctxext.ContextExtensions
+	children              PIDSet
+	receiveTimeoutMu      sync.Mutex
+	receiveTimeoutTimer   *time.Timer
+	receiveTimeoutGen     uint64
+	receiveTimeoutStopped bool
+	rs                    *RestartStatistics
+	stash                 *linkedliststack.Stack
+	watchers              PIDSet
+	context               Context
+	extensions            *ctxext.ContextExtensions
 }
 
 func newActorContextExtras(context Context) *actorContextExtras {
@@ -62,10 +63,16 @@ func (ctxExt *actorContextExtras) restartStats() *RestartStatistics {
 func (ctxExt *actorContextExtras) armReceiveTimeoutTimer(d time.Duration, fn func(gen uint64)) {
 	ctxExt.receiveTimeoutMu.Lock()
 	if ctxExt.receiveTimeoutTimer != nil {
-		ctxExt.receiveTimeoutTimer.Stop()
+		if ctxExt.receiveTimeoutStopped || ctxExt.receiveTimeoutTimer.Stop() {
+			ctxExt.receiveTimeoutStopped = false
+			ctxExt.receiveTimeoutTimer.Reset(d)
+			ctxExt.receiveTimeoutMu.Unlock()
+			return
+		}
 	}
 	ctxExt.receiveTimeoutGen++
 	gen := ctxExt.receiveTimeoutGen
+	ctxExt.receiveTimeoutStopped = false
 	ctxExt.receiveTimeoutTimer = time.AfterFunc(d, func() {
 		fn(gen)
 	})
@@ -74,10 +81,26 @@ func (ctxExt *actorContextExtras) armReceiveTimeoutTimer(d time.Duration, fn fun
 
 func (ctxExt *actorContextExtras) resetReceiveTimeoutTimer(d time.Duration, fn func(gen uint64)) {
 	ctxExt.receiveTimeoutMu.Lock()
-	if ctxExt.receiveTimeoutTimer != nil {
-		ctxExt.receiveTimeoutTimer.Stop()
+	if ctxExt.receiveTimeoutTimer != nil && ctxExt.receiveTimeoutStopped {
+		// Common path: timer was cleanly stopped before message processing; reuse it with 0 allocations.
+		ctxExt.receiveTimeoutStopped = false
+		ctxExt.receiveTimeoutTimer.Reset(d)
+	} else if ctxExt.receiveTimeoutTimer != nil {
+		// Timer was armed during message processing; reuse it if it has not fired yet.
+		if ctxExt.receiveTimeoutTimer.Stop() {
+			ctxExt.receiveTimeoutTimer.Reset(d)
+		} else {
+			ctxExt.receiveTimeoutGen++
+			gen := ctxExt.receiveTimeoutGen
+			ctxExt.receiveTimeoutTimer = time.AfterFunc(d, func() {
+				fn(gen)
+			})
+		}
+	} else {
+		// Previous timer fired concurrently with stopReceiveTimeoutTimer; create a fresh generation.
 		ctxExt.receiveTimeoutGen++
 		gen := ctxExt.receiveTimeoutGen
+		ctxExt.receiveTimeoutStopped = false
 		ctxExt.receiveTimeoutTimer = time.AfterFunc(d, func() {
 			fn(gen)
 		})
@@ -88,8 +111,14 @@ func (ctxExt *actorContextExtras) resetReceiveTimeoutTimer(d time.Duration, fn f
 func (ctxExt *actorContextExtras) stopReceiveTimeoutTimer() {
 	ctxExt.receiveTimeoutMu.Lock()
 	if ctxExt.receiveTimeoutTimer != nil {
-		ctxExt.receiveTimeoutTimer.Stop()
-		ctxExt.receiveTimeoutGen++
+		if ctxExt.receiveTimeoutTimer.Stop() {
+			// Cleanly stopped before firing; keep timer & generation for 0-alloc Reset.
+			ctxExt.receiveTimeoutStopped = true
+		} else if !ctxExt.receiveTimeoutStopped {
+			// Timer already fired; invalidate its generation so any in-flight tick is dropped.
+			ctxExt.receiveTimeoutTimer = nil
+			ctxExt.receiveTimeoutGen++
+		}
 	}
 	ctxExt.receiveTimeoutMu.Unlock()
 }
@@ -100,13 +129,14 @@ func (ctxExt *actorContextExtras) killReceiveTimeoutTimer() {
 		ctxExt.receiveTimeoutTimer.Stop()
 		ctxExt.receiveTimeoutTimer = nil
 	}
+	ctxExt.receiveTimeoutStopped = false
 	ctxExt.receiveTimeoutGen++
 	ctxExt.receiveTimeoutMu.Unlock()
 }
 
 func (ctxExt *actorContextExtras) isReceiveTimeoutGenActive(gen uint64) bool {
 	ctxExt.receiveTimeoutMu.Lock()
-	active := ctxExt.receiveTimeoutTimer != nil && ctxExt.receiveTimeoutGen == gen
+	active := ctxExt.receiveTimeoutTimer != nil && !ctxExt.receiveTimeoutStopped && ctxExt.receiveTimeoutGen == gen
 	ctxExt.receiveTimeoutMu.Unlock()
 	return active
 }
@@ -114,11 +144,12 @@ func (ctxExt *actorContextExtras) isReceiveTimeoutGenActive(gen uint64) bool {
 func (ctxExt *actorContextExtras) consumeReceiveTimeoutGen(gen uint64) bool {
 	ctxExt.receiveTimeoutMu.Lock()
 	defer ctxExt.receiveTimeoutMu.Unlock()
-	if ctxExt.receiveTimeoutTimer == nil || ctxExt.receiveTimeoutGen != gen {
+	if ctxExt.receiveTimeoutTimer == nil || ctxExt.receiveTimeoutStopped || ctxExt.receiveTimeoutGen != gen {
 		return false
 	}
 	ctxExt.receiveTimeoutTimer.Stop()
 	ctxExt.receiveTimeoutTimer = nil
+	ctxExt.receiveTimeoutStopped = false
 	ctxExt.receiveTimeoutGen++
 	return true
 }

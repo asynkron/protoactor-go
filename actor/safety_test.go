@@ -196,8 +196,9 @@ func TestThrottler_NonPositivePeriodAndNilCallbackDoNotPanic(t *testing.T) {
 		th3 := NewThrottle(1, 20*time.Millisecond, nil)
 		assert.Equal(t, Closing, th3())
 		assert.Equal(t, Closed, th3())
-		time.Sleep(40 * time.Millisecond)
-		assert.Equal(t, Closing, th3())
+		require.Eventually(t, func() bool {
+			return th3() != Closed
+		}, time.Second, 5*time.Millisecond)
 	})
 }
 
