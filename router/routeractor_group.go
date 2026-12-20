@@ -7,19 +7,23 @@ import (
 )
 
 type groupRouterActor struct {
-	props  *actor.Props
-	config RouterConfig
-	state  State
-	wg     *sync.WaitGroup
+	props     *actor.Props
+	config    RouterConfig
+	state     State
+	wg        *sync.WaitGroup
+	startOnce sync.Once
 }
 
 func (a *groupRouterActor) Receive(context actor.Context) {
 	switch m := context.Message().(type) {
 	case *actor.Started:
 		a.config.OnStarted(context, a.props, a.state)
-		a.wg.Done()
+		a.startOnce.Do(a.wg.Done)
 
 	case *AddRoutee:
+		if m.PID == nil {
+			return
+		}
 		r := a.state.GetRoutees()
 		if r.Contains(m.PID) {
 			return
@@ -29,6 +33,9 @@ func (a *groupRouterActor) Receive(context actor.Context) {
 		a.state.SetRoutees(r)
 
 	case *RemoveRoutee:
+		if m.PID == nil {
+			return
+		}
 		r := a.state.GetRoutees()
 		if !r.Contains(m.PID) {
 			return
