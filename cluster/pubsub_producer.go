@@ -454,7 +454,9 @@ type boundedChannel[T any] struct {
 func (b *boundedChannel[T]) tryWrite(msg T) bool {
 	select {
 	case b.c <- msg:
+		b.cond.L.Lock()
 		b.cond.Broadcast()
+		b.cond.L.Unlock()
 		return true
 	case <-b.quit:
 		return false
@@ -508,8 +510,10 @@ func (b *boundedChannel[T]) waitToRead() {
 
 //lint:ignore U1000 used via interface
 func (b *boundedChannel[T]) broadcast() {
+	b.cond.L.Lock()
 	b.left.Store(true)
 	b.cond.Broadcast()
+	b.cond.L.Unlock()
 }
 
 // newBoundedChannel creates a new bounded channel with the given capacity.
@@ -540,7 +544,9 @@ func (u *unboundedChannel[T]) tryWrite(msg T) bool {
 		return false
 	default:
 		u.queue.Push(msg)
+		u.cond.L.Lock()
 		u.cond.Broadcast()
+		u.cond.L.Unlock()
 		return true
 	}
 }
@@ -552,7 +558,6 @@ func (u *unboundedChannel[T]) tryRead() (T, bool) {
 	if tmp == nil {
 		return msg, false
 	}
-	u.cond.Broadcast()
 	return tmp.(T), true
 }
 
@@ -590,8 +595,10 @@ func (u *unboundedChannel[T]) waitToRead() {
 
 //lint:ignore U1000 used via interface
 func (u *unboundedChannel[T]) broadcast() {
+	u.cond.L.Lock()
 	u.left.Store(true)
 	u.cond.Broadcast()
+	u.cond.L.Unlock()
 }
 
 // newUnboundedChannel creates a new unbounded channel.

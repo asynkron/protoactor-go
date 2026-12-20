@@ -11,6 +11,7 @@ import (
 
 	"github.com/asynkron/protoactor-go/actor"
 	clustermetrics "github.com/asynkron/protoactor-go/cluster/metrics"
+	"github.com/asynkron/protoactor-go/eventstream"
 	"github.com/asynkron/protoactor-go/extensions"
 	"github.com/asynkron/protoactor-go/remote"
 )
@@ -28,6 +29,7 @@ type Cluster struct {
 	IdentityLookup IdentityLookup
 	kinds          map[string]*ActivatedKind
 	context        Context
+	topologySub    *eventstream.Subscription
 
 	metrics        *clustermetrics.ClusterMetrics
 	metricsEnabled bool
@@ -67,7 +69,7 @@ func New(actorSystem *actor.ActorSystem, config *Config) *Cluster {
 }
 
 func (c *Cluster) subscribeToTopologyEvents() {
-	c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
+	c.topologySub = c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
 		if clusterTopology, ok := evt.(*ClusterTopology); ok {
 			for _, member := range clusterTopology.Left {
 				c.PidCache.RemoveByMember(member)
@@ -97,12 +99,18 @@ func (c *Cluster) ExtensionID() extensions.ExtensionID {
 
 //goland:noinspection GoUnusedExportedFunction
 func GetCluster(actorSystem *actor.ActorSystem) *Cluster {
-	c := actorSystem.Extensions.Get(extensionID)
+	if actorSystem == nil || actorSystem.Extensions == nil {
+		return nil
+	}
+	c, _ := actorSystem.Extensions.Get(extensionID).(*Cluster)
 
-	return c.(*Cluster)
+	return c
 }
 
 func (c *Cluster) GetBlockedMembers() set.Set[string] {
+	if c.Remote == nil {
+		return set.NewImmutable[string]()
+	}
 	return c.Remote.BlockList().BlockedMembers()
 }
 
@@ -164,19 +172,32 @@ func (c *Cluster) StartClient() {
 }
 
 func (c *Cluster) Shutdown(graceful bool) {
-	c.Gossip.SetState(GracefullyLeftKey, &emptypb.Empty{})
+	if c.Gossip != nil {
+		c.Gossip.SetState(GracefullyLeftKey, &emptypb.Empty{})
+	}
 	c.ActorSystem.Shutdown()
+	if c.topologySub != nil {
+		c.ActorSystem.EventStream.Unsubscribe(c.topologySub)
+		c.topologySub = nil
+	}
 	if graceful {
-		_ = c.Config.ClusterProvider.Shutdown(graceful)
-		c.IdentityLookup.Shutdown()
+		if c.Config.ClusterProvider != nil {
+			_ = c.Config.ClusterProvider.Shutdown(graceful)
+		}
+		if c.IdentityLookup != nil {
+			c.IdentityLookup.Shutdown()
+		}
 		// This is to wait ownership transferring complete.
 		time.Sleep(time.Millisecond * 2000)
 		c.MemberList.stopMemberList()
-		c.IdentityLookup.Shutdown()
-		c.Gossip.Shutdown()
+		if c.Gossip != nil {
+			c.Gossip.Shutdown()
+		}
 	}
 
-	c.Remote.Shutdown(graceful)
+	if c.Remote != nil {
+		c.Remote.Shutdown(graceful)
+	}
 
 	address := c.ActorSystem.Address()
 	c.Logger().Info("Stopped Proto.Actor cluster", slog.String("address", address))
@@ -185,6 +206,9 @@ func (c *Cluster) Shutdown(graceful bool) {
 // Get resolves the PID for the given identity and kind.
 // It returns nil if the kind is not registered or the activation fails.
 func (c *Cluster) Get(identity string, kind string) *actor.PID {
+	if c == nil || c.IdentityLookup == nil {
+		return nil
+	}
 	return c.IdentityLookup.Get(NewClusterIdentity(identity, kind))
 }
 

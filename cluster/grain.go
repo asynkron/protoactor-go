@@ -15,13 +15,8 @@ type GrainCallConfig struct {
 
 type GrainCallOption func(config *GrainCallConfig)
 
-var defaultGrainCallOptions *GrainCallConfig
-
 func DefaultGrainCallConfig(cluster *Cluster) *GrainCallConfig {
-	if defaultGrainCallOptions == nil {
-		defaultGrainCallOptions = NewGrainCallOptions(cluster)
-	}
-	return defaultGrainCallOptions
+	return NewGrainCallOptions(cluster)
 }
 
 func NewGrainCallOptions(cluster *Cluster) *GrainCallConfig {
@@ -32,7 +27,7 @@ func NewGrainCallOptions(cluster *Cluster) *GrainCallConfig {
 		Timeout:    cluster.Config.RequestTimeoutTime,
 		RetryAction: func(i int) int {
 			i++
-			time.Sleep(time.Duration(i * i * 50))
+			time.Sleep(time.Duration(i*i*50) * time.Millisecond)
 			return i
 		},
 	}

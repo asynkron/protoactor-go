@@ -1,70 +1,71 @@
 package cluster
 
 import (
+	"sync"
+
 	"github.com/asynkron/protoactor-go/actor"
-	cmap "github.com/orcaman/concurrent-map"
 )
+
+type pidCacheKey struct {
+	identity string
+	kind     string
+}
 
 // PidCacheValue stores actor PIDs for quick lookups.
 type PidCacheValue struct {
-        cache cmap.ConcurrentMap
+	mu    sync.RWMutex
+	cache map[pidCacheKey]*actor.PID
 }
 
 // NewPidCache constructs a new PID cache.
 func NewPidCache() *PidCacheValue {
-        pidCache := &PidCacheValue{
-                cache: cmap.New(),
-        }
-
-        return pidCache
-}
-
-func key(identity string, kind string) string {
-	return identity + "." + kind
+	return &PidCacheValue{
+		cache: make(map[pidCacheKey]*actor.PID),
+	}
 }
 
 func (c *PidCacheValue) Get(identity string, kind string) (*actor.PID, bool) {
-	k := key(identity, kind)
-	v, ok := c.cache.Get(k)
-
+	c.mu.RLock()
+	pid, ok := c.cache[pidCacheKey{identity: identity, kind: kind}]
+	c.mu.RUnlock()
 	if !ok {
 		return nil, false
 	}
-
-	return v.(*actor.PID), true
+	return pid, true
 }
 
 func (c *PidCacheValue) Set(identity string, kind string, pid *actor.PID) {
-	k := key(identity, kind)
-	c.cache.Set(k, pid)
+	c.mu.Lock()
+	c.cache[pidCacheKey{identity: identity, kind: kind}] = pid
+	c.mu.Unlock()
 }
 
 func (c *PidCacheValue) RemoveByValue(identity string, kind string, pid *actor.PID) {
-	k := key(identity, kind)
-
-        c.cache.RemoveCb(k, func(_ string, v interface{}, exists bool) bool {
-                if !exists {
-                        return false
-                }
-
-		existing, _ := v.(*actor.PID)
-
-		return existing.Equal(pid)
-	})
+	k := pidCacheKey{identity: identity, kind: kind}
+	c.mu.Lock()
+	if existing, exists := c.cache[k]; exists && existing.Equal(pid) {
+		delete(c.cache, k)
+	}
+	c.mu.Unlock()
 }
 
 func (c *PidCacheValue) Remove(identity string, kind string) {
-	k := key(identity, kind)
-	c.cache.Remove(k)
+	c.mu.Lock()
+	delete(c.cache, pidCacheKey{identity: identity, kind: kind})
+	c.mu.Unlock()
 }
 
 func (c *PidCacheValue) RemoveByMember(member *Member) {
+	if member == nil {
+		return
+	}
 	addr := member.Address()
 
-	for item := range c.cache.IterBuffered() {
-		pid, _ := item.Val.(*actor.PID)
-		if pid.Address == addr {
-			c.cache.Remove(item.Key)
+	c.mu.Lock()
+	for k, pid := range c.cache {
+		if pid != nil && pid.Address == addr {
+			delete(c.cache, k)
 		}
 	}
+	c.mu.Unlock()
 }

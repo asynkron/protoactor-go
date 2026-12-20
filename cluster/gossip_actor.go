@@ -14,6 +14,12 @@ import (
 // that takes no space in memory.
 type empty struct{}
 
+// localClusterTopology wraps a ClusterTopology in an unexported non-protobuf struct
+// so internal actors cannot be spoofed with forged remote *ClusterTopology messages.
+type localClusterTopology struct {
+	topology *ClusterTopology
+}
+
 // Actor used to send gossip messages around
 type GossipActor struct {
 	gossipRequestTimeout time.Duration
@@ -65,8 +71,10 @@ func (ga *GossipActor) Receive(ctx actor.Context) {
 		ga.onAddConsensusCheck(r)
 	case *RemoveConsensusCheck:
 		ga.onRemoveConsensusCheck(r)
+	case localClusterTopology:
+		ga.onClusterTopology(r.topology)
 	case *ClusterTopology:
-		ga.onClusterTopology(r)
+		ctx.Logger().Warn("GossipActor ignored untrusted raw ClusterTopology message", slog.Any("sender", ctx.Sender()))
 	case *GossipResponse:
 		ctx.Logger().Error("GossipResponse should not be received by GossipActor") // it should be a response to a request
 	default:
@@ -93,30 +101,27 @@ func (ga *GossipActor) onGetGossipStateKey(r *GetGossipStateRequest, ctx actor.C
 }
 
 func (ga *GossipActor) onGossipRequest(r *GossipRequest, ctx actor.Context) {
+	if r == nil {
+		ctx.Respond(&GossipResponse{})
+		return
+	}
 	if ga.throttler() == actor.Open {
 		ctx.Logger().Debug("OnGossipRequest", slog.Any("sender", ctx.Sender()))
 	}
+
+	c := GetCluster(ctx.ActorSystem())
+	if c == nil || r.FromMemberId == "" ||
+		(c.Remote != nil && c.Remote.BlockList().IsBlocked(r.FromMemberId)) ||
+		!c.MemberList.ContainsMemberID(r.FromMemberId) {
+		ctx.Logger().Warn("Got gossip request from unknown or blocked member", slog.String("MemberId", r.FromMemberId))
+
+		// nothing to send, do not provide sender or state payload
+		ctx.Respond(&GossipResponse{})
+
+		return
+	}
+
 	ga.ReceiveState(r.State, ctx)
-
-	if !GetCluster(ctx.ActorSystem()).MemberList.ContainsMemberID(r.FromMemberId) {
-		ctx.Logger().Warn("Got gossip request from unknown member", slog.String("MemberId", r.FromMemberId))
-
-		// nothing to send, do not provide sender or state payload
-		// ctx.Respond(&GossipResponse{State: &GossipState{Members: make(map[string]*GossipState_GossipMemberState)}})
-		ctx.Respond(&GossipResponse{})
-
-		return
-	}
-
-	memberState := ga.gossip.GetMemberStateDelta(r.FromMemberId)
-	if !memberState.HasState {
-		ctx.Logger().Warn("Got gossip request from member, but no state was found", slog.String("MemberId", r.FromMemberId))
-
-		// nothing to send, do not provide sender or state payload
-		ctx.Respond(&GossipResponse{})
-
-		return
-	}
 
 	ctx.Respond(&GossipResponse{})
 
@@ -184,7 +189,7 @@ func (ga *GossipActor) sendGossipForMember(member *Member, memberStateDelta *Mem
 	// for timeout, blocking other gossips from getting through
 
 	msg := GossipRequest{
-		FromMemberId: member.Id,
+		FromMemberId: ctx.ActorSystem().ID,
 		State:        memberStateDelta.State,
 	}
 	future := ctx.RequestFuture(pid, &msg, ga.gossipRequestTimeout)

@@ -10,11 +10,15 @@ import (
 	"golang.org/x/exp/maps"
 )
 
-const TopicActorKind = "prototopic"
+const (
+	TopicActorKind      = "prototopic"
+	minTopicIdleTimeout = time.Second
+)
 
 // TopicActor manages subscriptions and publishes messages for a topic.
 type TopicActor struct {
 	topic                string
+	initialized          bool
 	subscribers          map[subscribeIdentityStruct]*SubscriberIdentity
 	subscriptionStore    KeyValueStore[*Subscribers]
 	topologySubscription *eventstream.Subscription
@@ -51,23 +55,31 @@ func (t *TopicActor) Receive(c actor.Context) {
 		t.onPubSubBatch(c, msg)
 	case *NotifyAboutFailingSubscribersRequest:
 		t.onNotifyAboutFailingSubscribers(c, msg)
+	case localClusterTopology:
+		t.onClusterTopologyChanged(c, msg.topology)
 	case *ClusterTopology:
-		t.onClusterTopologyChanged(c, msg)
+		c.Logger().Warn("TopicActor ignored untrusted raw ClusterTopology message", slog.Any("sender", c.Sender()))
 	}
 }
 
 func (t *TopicActor) onStarted(c actor.Context) {
-	t.topic = GetClusterIdentity(c).Identity
-	t.topologySubscription = c.ActorSystem().EventStream.Subscribe(func(evt interface{}) {
+	if ci := GetClusterIdentity(c); ci != nil {
+		t.topic = ci.Identity
+	}
+	self := c.Self()
+	system := c.ActorSystem()
+	t.topologySubscription = system.EventStream.Subscribe(func(evt interface{}) {
 		if clusterTopology, ok := evt.(*ClusterTopology); ok {
-			c.Send(c.Self(), clusterTopology)
+			system.Root.Send(self, localClusterTopology{topology: clusterTopology})
 		}
 	})
 
 	sub := t.loadSubscriptions(t.topic, c.Logger())
 	if sub.Subscribers != nil {
 		for _, subscriber := range sub.Subscribers {
-			t.subscribers[newSubscribeIdentityStruct(subscriber)] = subscriber
+			if key, ok := newSubscribeIdentityStruct(subscriber); ok {
+				t.subscribers[key] = subscriber
+			}
 		}
 	}
 	t.unsubscribeSubscribersOnMembersThatLeft(c)
@@ -87,11 +99,15 @@ func (t *TopicActor) onReceiveTimeout(c actor.Context) {
 }
 
 func (t *TopicActor) onInitialize(c actor.Context, msg *Initialize) {
-	if msg.IdleTimeout != nil {
+	if !t.initialized && msg != nil && msg.IdleTimeout != nil {
 		duration := msg.IdleTimeout.AsDuration()
 		if duration > 0 {
+			if duration < minTopicIdleTimeout {
+				duration = minTopicIdleTimeout
+			}
 			c.SetReceiveTimeout(duration)
 		}
+		t.initialized = true
 	}
 	c.Respond(&Acknowledge{})
 }
@@ -103,6 +119,10 @@ type pidAndSubscriber struct {
 
 // onPubSubBatch handles a PubSubBatch message, sends the message to all subscribers
 func (t *TopicActor) onPubSubBatch(c actor.Context, batch *PubSubBatch) {
+	if batch == nil {
+		c.Respond(&PublishResponse{})
+		return
+	}
 	// map subscribers to map[address][](pid, subscriber)
 	members := make(map[string][]pidAndSubscriber)
 	for _, identity := range t.subscribers {
@@ -155,17 +175,21 @@ func (t *TopicActor) getClusterIdentityPid(c actor.Context, identity *ClusterIde
 
 // onNotifyAboutFailingSubscribers handles a NotifyAboutFailingSubscribersRequest message
 func (t *TopicActor) onNotifyAboutFailingSubscribers(c actor.Context, msg *NotifyAboutFailingSubscribersRequest) {
-	t.unsubscribeUnreachablePidSubscribers(c, msg.InvalidDeliveries)
-	t.logDeliveryErrors(msg.InvalidDeliveries, c.Logger())
+	if msg != nil {
+		t.unsubscribeUnreachablePidSubscribers(c, msg.InvalidDeliveries)
+		t.logDeliveryErrors(msg.InvalidDeliveries, c.Logger())
+	}
 	c.Respond(&NotifyAboutFailingSubscribersResponse{})
 }
 
 // logDeliveryErrors logs the delivery errors in one log line
 func (t *TopicActor) logDeliveryErrors(reports []*SubscriberDeliveryReport, logger *slog.Logger) {
 	if len(reports) > 0 || t.shouldThrottle() == actor.Open {
-		subscribers := make([]string, len(reports))
-		for i, report := range reports {
-			subscribers[i] = report.Subscriber.String()
+		subscribers := make([]string, 0, len(reports))
+		for _, report := range reports {
+			if report != nil && report.Subscriber != nil {
+				subscribers = append(subscribers, report.Subscriber.String())
+			}
 		}
 		logger.Error("Topic following subscribers could not process the batch", slog.String("topic", t.topic), slog.Any("subscribers", subscribers))
 	}
@@ -175,8 +199,13 @@ func (t *TopicActor) logDeliveryErrors(reports []*SubscriberDeliveryReport, logg
 func (t *TopicActor) unsubscribeUnreachablePidSubscribers(c actor.Context, allInvalidDeliveryReports []*SubscriberDeliveryReport) {
 	subscribers := make([]subscribeIdentityStruct, 0, len(allInvalidDeliveryReports))
 	for _, r := range allInvalidDeliveryReports {
+		if r == nil || r.Subscriber == nil {
+			continue
+		}
 		if r.Subscriber.GetPid() != nil && r.Status == DeliveryStatus_SubscriberNoLongerReachable {
-			subscribers = append(subscribers, newSubscribeIdentityStruct(r.Subscriber))
+			if key, ok := newSubscribeIdentityStruct(r.Subscriber); ok {
+				subscribers = append(subscribers, key)
+			}
 		}
 	}
 	t.removeSubscribers(subscribers, c.Logger())
@@ -184,10 +213,15 @@ func (t *TopicActor) unsubscribeUnreachablePidSubscribers(c actor.Context, allIn
 
 // onClusterTopologyChanged handles a ClusterTopology message
 func (t *TopicActor) onClusterTopologyChanged(ctx actor.Context, msg *ClusterTopology) {
+	if msg == nil {
+		return
+	}
 	if len(msg.Left) > 0 {
 		addressMap := make(map[string]struct{})
 		for _, member := range msg.Left {
-			addressMap[member.Address()] = struct{}{}
+			if member != nil {
+				addressMap[member.Address()] = struct{}{}
+			}
 		}
 
 		subscribersThatLeft := make([]subscribeIdentityStruct, 0, len(msg.Left))
@@ -274,13 +308,35 @@ func (t *TopicActor) saveSubscriptionsInTopicActor(logger *slog.Logger) {
 }
 
 func (t *TopicActor) onUnsubscribe(c actor.Context, msg *UnsubscribeRequest) {
-	delete(t.subscribers, newSubscribeIdentityStruct(msg.Subscriber))
-	t.saveSubscriptionsInTopicActor(c.Logger())
+	if msg != nil {
+		if key, ok := newSubscribeIdentityStruct(msg.Subscriber); ok {
+			delete(t.subscribers, key)
+			t.saveSubscriptionsInTopicActor(c.Logger())
+		}
+	}
 	c.Respond(&UnsubscribeResponse{})
 }
 
 func (t *TopicActor) onSubscribe(c actor.Context, msg *SubscribeRequest) {
-	t.subscribers[newSubscribeIdentityStruct(msg.Subscriber)] = msg.Subscriber
+	if msg == nil {
+		c.Respond(&SubscribeResponse{})
+		return
+	}
+	key, ok := newSubscribeIdentityStruct(msg.Subscriber)
+	if !ok {
+		c.Logger().Warn("TopicActor ignored invalid SubscribeRequest with missing subscriber identity", slog.String("topic", t.topic))
+		c.Respond(&SubscribeResponse{})
+		return
+	}
+	if pid := msg.Subscriber.GetPid(); pid != nil && pid.Address != "" {
+		if cl := GetCluster(c.ActorSystem()); cl != nil && cl.MemberList != nil && cl.MemberList.Length() > 0 && !cl.MemberList.containsAddress(pid.Address) {
+			c.Logger().Warn("TopicActor rejected PID subscriber from unknown member address",
+				slog.String("topic", t.topic), slog.String("address", pid.Address))
+			c.Respond(&SubscribeResponse{})
+			return
+		}
+	}
+	t.subscribers[key] = msg.Subscriber
 	c.Logger().Debug("Topic subscribed", slog.String("topic", t.topic), slog.Any("subscriber", msg.Subscriber))
 	t.saveSubscriptionsInTopicActor(c.Logger())
 	c.Respond(&SubscribeResponse{})
@@ -324,16 +380,23 @@ type subscribeIdentityStruct struct {
 	clusterIdentity clusterIdentityStruct
 }
 
-// newSubscriberIdentityStruct creates a new subscriberIdentityStruct from a *SubscriberIdentity
-func newSubscribeIdentityStruct(subscriberIdentity *SubscriberIdentity) subscribeIdentityStruct {
-	if subscriberIdentity.GetPid() != nil {
+// newSubscribeIdentityStruct creates a new subscribeIdentityStruct from a *SubscriberIdentity.
+// Returns false if subscriberIdentity is nil or has neither PID nor ClusterIdentity set.
+func newSubscribeIdentityStruct(subscriberIdentity *SubscriberIdentity) (subscribeIdentityStruct, bool) {
+	if subscriberIdentity == nil {
+		return subscribeIdentityStruct{}, false
+	}
+	if pid := subscriberIdentity.GetPid(); pid != nil {
 		return subscribeIdentityStruct{
 			isPID: true,
-			pid:   newPidStruct(subscriberIdentity.GetPid()),
-		}
+			pid:   newPidStruct(pid),
+		}, true
 	}
-	return subscribeIdentityStruct{
-		isPID:           false,
-		clusterIdentity: newClusterIdentityStruct(subscriberIdentity.GetClusterIdentity()),
+	if ci := subscriberIdentity.GetClusterIdentity(); ci != nil {
+		return subscribeIdentityStruct{
+			isPID:           false,
+			clusterIdentity: newClusterIdentityStruct(ci),
+		}, true
 	}
+	return subscribeIdentityStruct{}, false
 }

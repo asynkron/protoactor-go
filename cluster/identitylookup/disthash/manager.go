@@ -16,6 +16,12 @@ const (
 	PartitionActivatorActorName = "partition-activator"
 )
 
+// localClusterTopology wraps a ClusterTopology in an unexported non-protobuf struct
+// so placementActor cannot be spoofed with forged remote *ClusterTopology messages.
+type localClusterTopology struct {
+	topology *clustering.ClusterTopology
+}
+
 // Manager coordinates partition ownership and routing for virtual actors.
 type Manager struct {
 	cluster        *clustering.Cluster
@@ -23,6 +29,7 @@ type Manager struct {
 	placementActor *actor.PID
 	rdvMutex       sync.RWMutex
 	rdv            *clustering.Rendezvous
+	stopOnce       sync.Once
 }
 
 func newPartitionManager(c *clustering.Cluster) *Manager {
@@ -51,15 +58,25 @@ func (pm *Manager) Start() {
 
 // Stop terminates the placement actor and unsubscribes from topology events.
 func (pm *Manager) Stop() {
-	system := pm.cluster.ActorSystem
-	system.EventStream.Unsubscribe(pm.topologySub)
-
-	err := system.Root.PoisonFuture(pm.placementActor).Wait()
-	if err != nil {
-		pm.cluster.Logger().Error("Failed to shutdown partition placement actor", slog.Any("error", err))
+	if pm == nil {
+		return
 	}
+	pm.stopOnce.Do(func() {
+		system := pm.cluster.ActorSystem
+		if pm.topologySub != nil {
+			system.EventStream.Unsubscribe(pm.topologySub)
+			pm.topologySub = nil
+		}
 
-	pm.cluster.Logger().Info("Stopped PartitionManager")
+		if pm.placementActor != nil {
+			err := system.Root.PoisonFuture(pm.placementActor).Wait()
+			if err != nil {
+				pm.cluster.Logger().Error("Failed to shutdown partition placement actor", slog.Any("error", err))
+			}
+		}
+
+		pm.cluster.Logger().Info("Stopped PartitionManager")
+	})
 }
 
 // PidOfActivatorActor returns the PID of the partition activator on the given node.
@@ -68,32 +85,54 @@ func (pm *Manager) PidOfActivatorActor(addr string) *actor.PID {
 }
 
 func (pm *Manager) onClusterTopology(tplg *clustering.ClusterTopology) {
+	if tplg == nil {
+		return
+	}
 	pm.rdvMutex.Lock()
-	defer pm.rdvMutex.Unlock()
 
-	// gather member addresses to provide a concise summary log while
+	// gather non-nil members and addresses to provide a concise summary log while
 	// keeping detailed member data available at debug level
-	memberAddrs := make([]string, len(tplg.Members))
-	for i, m := range tplg.Members {
+	validMembers := make([]*clustering.Member, 0, len(tplg.Members))
+	memberAddrs := make([]string, 0, len(tplg.Members))
+	for _, m := range tplg.Members {
+		if m == nil {
+			continue
+		}
+		validMembers = append(validMembers, m)
 		addr := m.Host + ":" + strconv.Itoa(int(m.Port))
 		pm.cluster.Logger().Debug("Topology member", slog.String("id", m.Id), slog.String("address", addr), slog.String("kinds", strings.Join(m.Kinds, ",")))
-		memberAddrs[i] = addr
+		memberAddrs = append(memberAddrs, addr)
 	}
 	// log the overall topology change in a single info log
 	pm.cluster.Logger().Info("onClusterTopology", slog.Uint64("topology-hash", tplg.TopologyHash), slog.Int("member-count", len(memberAddrs)), slog.String("members", strings.Join(memberAddrs, ",")))
 
 	pm.rdv = clustering.NewRendezvous()
-	pm.rdv.UpdateMembers(tplg.Members)
-	pm.cluster.ActorSystem.Root.Send(pm.placementActor, tplg)
+	pm.rdv.UpdateMembers(validMembers)
+	placementActor := pm.placementActor
+	pm.rdvMutex.Unlock()
+
+	if placementActor != nil {
+		pm.cluster.ActorSystem.Root.Send(placementActor, localClusterTopology{topology: tplg})
+	}
+}
+
+func (pm *Manager) getOwner(identity *clustering.ClusterIdentity) string {
+	if pm == nil || identity == nil {
+		return ""
+	}
+	pm.rdvMutex.RLock()
+	ownerAddress := pm.rdv.GetByClusterIdentity(identity)
+	pm.rdvMutex.RUnlock()
+	return ownerAddress
 }
 
 // Get resolves the PID responsible for the given cluster identity.
 // Returns nil if the cluster kind is unknown or activation failed.
 func (pm *Manager) Get(identity *clustering.ClusterIdentity) *actor.PID {
-	pm.rdvMutex.RLock()
-	defer pm.rdvMutex.RUnlock()
-
-	ownerAddress := pm.rdv.GetByClusterIdentity(identity)
+	if pm == nil || identity == nil {
+		return nil
+	}
+	ownerAddress := pm.getOwner(identity)
 
 	if ownerAddress == "" {
 		return nil

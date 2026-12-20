@@ -8,9 +8,12 @@ import (
 	"github.com/asynkron/protoactor-go/remote"
 )
 
+const maxConcurrentFailureNotifications = 16
+
 type PubSubMemberDeliveryActor struct {
 	subscriberTimeout time.Duration
 	shouldThrottle    actor.ShouldThrottle
+	notifySem         chan struct{}
 }
 
 func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.Logger) *PubSubMemberDeliveryActor {
@@ -19,11 +22,15 @@ func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.
 		shouldThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, i int32) {
 			logger.Warn("[PubSubMemberDeliveryActor] Throttled logs", slog.Int("count", int(i)))
 		}),
+		notifySem: make(chan struct{}, maxConcurrentFailureNotifications),
 	}
 }
 
 func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 	if batch, ok := c.Message().(*DeliverBatchRequest); ok {
+		if batch == nil || batch.PubSubBatch == nil || batch.Subscribers == nil {
+			return
+		}
 		topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}
 		siList := batch.Subscribers.Subscribers
 
@@ -35,6 +42,9 @@ func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 		}
 		futureList := make([]futureWithIdentity, 0, len(siList))
 		for _, identity := range siList {
+			if identity == nil {
+				continue
+			}
 			f := p.DeliverBatch(c, topicBatch, identity)
 			if f != nil {
 				futureList = append(futureList, futureWithIdentity{future: f, identity: identity})
@@ -72,16 +82,36 @@ func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 			}
 		}
 
-		if len(invalidDeliveries) > 0 {
+		if len(invalidDeliveries) > 0 && batch.Topic != "" && !c.ActorSystem().IsStopped() {
 			cluster := GetCluster(c.ActorSystem())
-			// we use cluster.Call to locate the topic actor in the cluster
-			_, _ = cluster.Request(batch.Topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: invalidDeliveries})
+			if cluster != nil {
+				// Bound concurrent asynchronous notifications so sustained subscriber failures
+				// cannot spawn unbounded goroutines or block the delivery actor mailbox.
+				select {
+				case p.notifySem <- struct{}{}:
+					topic := batch.Topic
+					go func() {
+						defer func() { <-p.notifySem }()
+						if cluster.ActorSystem.IsStopped() {
+							return
+						}
+						_, _ = cluster.Request(topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: invalidDeliveries}, WithRetryCount(1))
+					}()
+				default:
+					if p.shouldThrottle() == actor.Open {
+						c.Logger().Warn("PubSubMemberDeliveryActor dropped failing-subscriber notification: concurrency limit reached", slog.String("topic", batch.Topic))
+					}
+				}
+			}
 		}
 	}
 }
 
 // DeliverBatch delivers PubSubAutoRespondBatch to SubscriberIdentity.
 func (p *PubSubMemberDeliveryActor) DeliverBatch(c actor.Context, batch *PubSubAutoRespondBatch, s *SubscriberIdentity) actor.Future {
+	if s == nil {
+		return nil
+	}
 	if pid := s.GetPid(); pid != nil {
 		return p.DeliverToPid(c, batch, pid)
 	}
@@ -91,16 +121,34 @@ func (p *PubSubMemberDeliveryActor) DeliverBatch(c actor.Context, batch *PubSubA
 	return nil
 }
 
-// DeliverToPid delivers PubSubAutoRespondBatch to PID.
+// DeliverToPid delivers PubSubAutoRespondBatch to a local PID on this member.
 func (p *PubSubMemberDeliveryActor) DeliverToPid(c actor.Context, batch *PubSubAutoRespondBatch, pid *actor.PID) actor.Future {
+	if pid == nil {
+		return nil
+	}
+	localAddr := c.ActorSystem().Address()
+	if pid.Address != "" && localAddr != "" && pid.Address != localAddr {
+		if p.shouldThrottle() == actor.Open {
+			c.Logger().Warn("PubSubMemberDeliveryActor refused to deliver to non-local PID",
+				slog.String("pid", pid.String()), slog.String("localAddress", localAddr))
+		}
+		return nil
+	}
 	return c.RequestFuture(pid, batch, p.subscriberTimeout)
 }
 
 // DeliverToClusterIdentity delivers PubSubAutoRespondBatch to ClusterIdentity.
 func (p *PubSubMemberDeliveryActor) DeliverToClusterIdentity(c actor.Context, batch *PubSubAutoRespondBatch, ci *ClusterIdentity) actor.Future {
+	if ci == nil {
+		return nil
+	}
 	cluster := GetCluster(c.ActorSystem())
-	// deliver to virtual actor
-	// delivery should always be possible, since a virtual actor always exists
+	if cluster == nil {
+		return nil
+	}
 	pid := cluster.Get(ci.Identity, ci.Kind)
+	if pid == nil {
+		return nil
+	}
 	return c.RequestFuture(pid, batch, p.subscriberTimeout)
 }

@@ -13,11 +13,17 @@ type IdentityLookup struct {
 
 // Get returns the PID for the given cluster identity if it exists.
 func (p *IdentityLookup) Get(clusterIdentity *cluster.ClusterIdentity) *actor.PID {
+	if p.partitionManager == nil {
+		return nil
+	}
 	return p.partitionManager.Get(clusterIdentity)
 }
 
 // RemovePid removes a PID from the cluster identity registry.
 func (p *IdentityLookup) RemovePid(clusterIdentity *cluster.ClusterIdentity, pid *actor.PID) {
+	if p.partitionManager == nil {
+		return
+	}
 	activationTerminated := &cluster.ActivationTerminated{
 		Pid:             pid,
 		ClusterIdentity: clusterIdentity,
@@ -33,7 +39,9 @@ func (p *IdentityLookup) Setup(cluster *cluster.Cluster, _ []string, _ bool) {
 
 // Shutdown stops the underlying partition manager.
 func (p *IdentityLookup) Shutdown() {
-	p.partitionManager.Stop()
+	if p.partitionManager != nil {
+		p.partitionManager.Stop()
+	}
 }
 
 // New creates a new distributed hash identity lookup implementation.

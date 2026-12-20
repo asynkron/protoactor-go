@@ -21,6 +21,7 @@ type placementActor struct {
 	cluster          *clustering.Cluster
 	partitionManager *Manager
 	actors           map[string]GrainMeta
+	pidToKey         map[string]string
 }
 
 func newPlacementActor(c *clustering.Cluster, pm *Manager) *placementActor {
@@ -28,6 +29,7 @@ func newPlacementActor(c *clustering.Cluster, pm *Manager) *placementActor {
 		cluster:          c,
 		partitionManager: pm,
 		actors:           map[string]GrainMeta{},
+		pidToKey:         map[string]string{},
 	}
 }
 
@@ -44,23 +46,34 @@ func (p *placementActor) Receive(ctx actor.Context) {
 		p.onTerminated(msg)
 	case *clustering.ActivationRequest:
 		p.onActivationRequest(msg, ctx)
+	case localClusterTopology:
+		p.onClusterTopology(msg.topology, ctx)
 	case *clustering.ClusterTopology:
-		p.onClusterTopology(msg, ctx)
+		ctx.Logger().Warn("PlacementActor ignored untrusted raw ClusterTopology message", slog.Any("sender", ctx.Sender()))
 	default:
 		ctx.Logger().Error("Invalid message", slog.Any("message", msg), slog.Any("sender", ctx.Sender()))
 	}
 }
 
 func (p *placementActor) onTerminated(msg *actor.Terminated) {
-	found, key, meta := p.pidToMeta(msg.Who)
+	if msg == nil || msg.Who == nil {
+		return
+	}
+	key, found := p.pidToKey[msg.Who.Id]
 	if !found {
 		// actor was not tracked; log and skip cleanup
 		p.cluster.Logger().Warn("Terminated actor not found", slog.Any("pid", msg.Who))
 		return
 	}
+	meta, ok := p.actors[key]
+	if !ok {
+		delete(p.pidToKey, msg.Who.Id)
+		return
+	}
 
-	clusterKind := p.cluster.GetClusterKind(meta.ID.Kind)
-	clusterKind.Dec()
+	if clusterKind := p.cluster.GetClusterKind(meta.ID.Kind); clusterKind != nil {
+		clusterKind.Dec()
+	}
 
 	p.updateVirtualActorsGauge()
 
@@ -70,7 +83,8 @@ func (p *placementActor) onTerminated(msg *actor.Terminated) {
 	}
 	p.partitionManager.cluster.MemberList.BroadcastEvent(activationTerminated, true)
 
-	delete(p.actors, *key)
+	delete(p.actors, key)
+	delete(p.pidToKey, msg.Who.Id)
 }
 
 func (p *placementActor) onStopping(ctx actor.Context) {
@@ -89,6 +103,22 @@ func (p *placementActor) onStopping(ctx actor.Context) {
 }
 
 func (p *placementActor) onActivationRequest(msg *clustering.ActivationRequest, ctx actor.Context) {
+	if msg == nil || msg.ClusterIdentity == nil || msg.ClusterIdentity.Identity == "" || msg.ClusterIdentity.Kind == "" {
+		ctx.Logger().Error("Invalid activation request with missing ClusterIdentity")
+		ctx.Respond(&clustering.ActivationResponse{Failed: true})
+		return
+	}
+
+	if owner := p.partitionManager.getOwner(msg.ClusterIdentity); owner != "" && owner != p.cluster.ActorSystem.Address() {
+		ctx.Logger().Warn("Rejected activation request for identity owned by another member",
+			slog.String("identity", msg.ClusterIdentity.Identity),
+			slog.String("kind", msg.ClusterIdentity.Kind),
+			slog.String("owner", owner),
+			slog.String("me", p.cluster.ActorSystem.Address()))
+		ctx.Respond(&clustering.ActivationResponse{Failed: true})
+		return
+	}
+
 	key := msg.ClusterIdentity.AsKey()
 	meta, found := p.actors[key]
 	if found {
@@ -127,6 +157,7 @@ func (p *placementActor) onActivationRequest(msg *clustering.ActivationRequest, 
 		ID:  msg.ClusterIdentity,
 		PID: pid,
 	}
+	p.pidToKey[pid.Id] = key
 
 	response := &clustering.ActivationResponse{
 		Pid: pid,
@@ -142,18 +173,18 @@ func (p *placementActor) updateVirtualActorsGauge() {
 	p.cluster.Metrics().VirtualActorsCount.Set(p.cluster.VirtualActorCount())
 }
 
-func (p *placementActor) pidToMeta(pid *actor.PID) (bool, *string, *GrainMeta) {
-	for k, v := range p.actors {
-		if v.PID == pid {
-			return true, &k, &v
+func (p *placementActor) onClusterTopology(msg *clustering.ClusterTopology, ctx actor.Context) {
+	if msg == nil {
+		return
+	}
+	validMembers := make([]*clustering.Member, 0, len(msg.Members))
+	for _, m := range msg.Members {
+		if m != nil {
+			validMembers = append(validMembers, m)
 		}
 	}
-	return false, nil, nil
-}
-
-func (p *placementActor) onClusterTopology(msg *clustering.ClusterTopology, ctx actor.Context) {
 	rdv := clustering.NewRendezvous()
-	rdv.UpdateMembers(msg.Members)
+	rdv.UpdateMembers(validMembers)
 	myAddress := p.cluster.ActorSystem.Address()
 	for identity, meta := range p.actors {
 		ownerAddress := rdv.GetByIdentity(identity)

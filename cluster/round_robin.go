@@ -3,7 +3,7 @@ package cluster
 import "sync/atomic"
 
 type SimpleRoundRobin struct {
-	val int32
+	val atomic.Uint64
 	m   MemberStrategy
 }
 
@@ -20,6 +20,6 @@ func (r *SimpleRoundRobin) GetByRoundRobin() string {
 	if l == 1 {
 		return members[0].Address()
 	}
-	nv := atomic.AddInt32(&r.val, 1)
-	return members[int(nv)%l].Address()
+	nv := r.val.Add(1)
+	return members[int(nv%uint64(l))].Address()
 }
