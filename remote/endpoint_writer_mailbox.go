@@ -119,6 +119,12 @@ func (m *endpointWriterMailbox) UserMessageCount() int {
 }
 
 func endpointWriterMailboxProducer(batchSize, initialSize int) actor.MailboxProducer {
+	if batchSize <= 0 {
+		batchSize = 1000
+	}
+	if initialSize <= 0 {
+		initialSize = defaultEndpointWriterQueueSize
+	}
 	return func() actor.Mailbox {
 		userMailbox := goring.New(int64(initialSize))
 		systemMailbox := mpsc.New()

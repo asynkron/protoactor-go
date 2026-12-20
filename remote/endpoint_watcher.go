@@ -39,12 +39,18 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		state.initialize()
 
 	case *remoteTerminate:
-		// delete the watch entries
-		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
-			pidSet.Remove(msg.Watchee)
-			if pidSet.Len() == 0 {
-				delete(state.watched, msg.Watcher.Id)
-			}
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
+		// Only forward Terminated if msg.Watcher was actively watching msg.Watchee.
+		pidSet, ok := state.watched[msg.Watcher.Id]
+		if !ok || !pidSet.Remove(msg.Watchee) {
+			state.remote.Logger().Warn("EndpointWatcher ignored unrequested remoteTerminate",
+				slog.String("watcher", msg.Watcher.Id), slog.Any("watchee", msg.Watchee))
+			return
+		}
+		if pidSet.Len() == 0 {
+			delete(state.watched, msg.Watcher.Id)
 		}
 
 		terminated := &actor.Terminated{

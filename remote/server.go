@@ -5,6 +5,7 @@ import (
 	"io"
 	"log/slog"
 	"net"
+	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/extensions"
@@ -15,7 +16,10 @@ import (
 	"google.golang.org/grpc/grpclog"
 )
 
-var extensionID = extensions.NextExtensionID()
+var (
+	extensionID    = extensions.NextExtensionID()
+	grpcLoggerOnce sync.Once
+)
 
 // Remote enables communication between actors across network boundaries.
 type Remote struct {
@@ -71,7 +75,9 @@ func (r *Remote) BlockList() *BlockList { return r.blocklist }
 
 // Start the remote server.
 func (r *Remote) Start() {
-	grpclog.SetLoggerV2(grpclog.NewLoggerV2(io.Discard, io.Discard, io.Discard))
+	grpcLoggerOnce.Do(func() {
+		grpclog.SetLoggerV2(grpclog.NewLoggerV2(io.Discard, io.Discard, io.Discard))
+	})
 	lis, err := net.Listen("tcp", r.config.Address())
 	if err != nil {
 		panic(fmt.Errorf("failed to listen: %v", err))
@@ -91,7 +97,13 @@ func (r *Remote) Start() {
 	r.edpManager = newEndpointManager(r)
 	r.edpManager.start()
 
-	r.s = grpc.NewServer(r.config.ServerOptions...)
+	serverOpts := make([]grpc.ServerOption, 0, len(r.config.ServerOptions)+1)
+	if r.config.MaxConcurrentStreams > 0 {
+		serverOpts = append(serverOpts, grpc.MaxConcurrentStreams(r.config.MaxConcurrentStreams))
+	}
+	serverOpts = append(serverOpts, r.config.ServerOptions...)
+
+	r.s = grpc.NewServer(serverOpts...)
 	r.edpReader = newEndpointReader(r)
 	RegisterRemotingServer(r.s, r.edpReader)
 	r.Logger().Info("Starting Proto.Actor server", slog.String("address", address))

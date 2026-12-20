@@ -2,20 +2,29 @@ package remote
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/credentials/insecure"
+)
+
+const (
+	defaultEndpointWriterQueueSize = 1024
+	defaultMaxBatchEnvelopes       = 10000
+	defaultHandshakeTimeout        = 10 * time.Second
+	defaultMaxConcurrentStreams    = 1024
 )
 
 func defaultConfig() *Config {
 	return &Config{
 		AdvertisedHost:           "",
-		DialOptions:              []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())},
 		EndpointWriterBatchSize:  1000,
 		EndpointManagerBatchSize: 1000,
-		EndpointWriterQueueSize:  1000000,
-		EndpointManagerQueueSize: 1000000,
+		EndpointWriterQueueSize:  defaultEndpointWriterQueueSize,
+		EndpointManagerQueueSize: defaultEndpointWriterQueueSize,
+		MaxBatchEnvelopes:        defaultMaxBatchEnvelopes,
+		HandshakeTimeout:         defaultHandshakeTimeout,
+		MaxConcurrentStreams:     defaultMaxConcurrentStreams,
 		Kinds:                    make(map[string]*actor.Props),
 		MaxRetryCount:            5,
 	}
@@ -55,6 +64,9 @@ type Config struct {
 	EndpointWriterQueueSize  int
 	EndpointManagerBatchSize int
 	EndpointManagerQueueSize int
+	MaxBatchEnvelopes        int
+	HandshakeTimeout         time.Duration
+	MaxConcurrentStreams     uint32
 	Kinds                    map[string]*actor.Props
 	MaxRetryCount            int
 }

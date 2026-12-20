@@ -180,19 +180,19 @@ func (em *endpointManager) endpointEvent(evn interface{}) {
 }
 
 func (em *endpointManager) remoteTerminate(msg *remoteTerminate) {
-	if em.stopped {
+	if em.stopped || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
 	address := msg.Watchee.Address
-	endpoint := em.ensureConnected(address)
+	// Only deliver remoteTerminate to an already-established endpointWatcher; do not dial
+	// arbitrary addresses or deliver unverified Terminated events for unknown endpoints.
+	v, ok := em.connections.Load(address)
+	if !ok {
+		return
+	}
+	el := v.(*endpointLazy)
+	endpoint, _ := el.endpoint.Load().(*endpoint)
 	if endpoint == nil {
-		terminated := &actor.Terminated{
-			Who: msg.Watchee,
-			Why: actor.TerminatedReason_Stopped,
-		}
-		if ref, ok := em.remote.actorSystem.ProcessRegistry.GetLocal(msg.Watcher.Id); ok {
-			ref.SendSystemMessage(msg.Watcher, terminated)
-		}
 		return
 	}
 	em.remote.actorSystem.Root.Send(endpoint.watcher, msg)
