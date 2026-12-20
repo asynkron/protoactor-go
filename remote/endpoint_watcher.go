@@ -39,6 +39,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		state.initialize()
 
 	case *remoteTerminate:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// delete the watch entries
 		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
 			pidSet.Remove(msg.Watchee)
@@ -85,6 +88,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		ctx.Stop(ctx.Self())
 
 	case *remoteWatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// add watchee to watcher's map
 		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
 			pidSet.Add(msg.Watchee)
@@ -101,6 +107,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		state.remote.SendMessage(msg.Watchee, nil, w, nil, -1)
 
 	case *remoteUnwatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// delete the watch entries
 		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
 			pidSet.Remove(msg.Watchee)
@@ -126,6 +135,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 func (state *endpointWatcher) terminated(ctx actor.Context) {
 	switch msg := ctx.Message().(type) {
 	case *remoteWatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// try to find the watcher ExtensionID in the local actor registry
 		ref, ok := state.remote.actorSystem.ProcessRegistry.GetLocal(msg.Watcher.Id)
 

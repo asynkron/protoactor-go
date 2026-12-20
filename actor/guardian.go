@@ -52,8 +52,11 @@ type guardianProcess struct {
 
 var _ Process = &guardianProcess{}
 
-func (g *guardianProcess) SendUserMessage(_ *PID, _ interface{}) {
-	panic(errors.New("guardian actor cannot receive any user messages"))
+func (g *guardianProcess) SendUserMessage(pid *PID, message interface{}) {
+	if g.guardians != nil && g.guardians.actorSystem != nil {
+		g.guardians.actorSystem.Logger().Error("guardian actor cannot receive any user messages",
+			slog.Any("pid", pid), slog.Any("message", message))
+	}
 }
 
 func (g *guardianProcess) SendSystemMessage(_ *PID, message interface{}) {

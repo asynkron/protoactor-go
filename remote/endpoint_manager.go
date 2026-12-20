@@ -30,13 +30,20 @@ func newEndpointLazy(em *endpointManager, address string) *endpointLazy {
 func (el *endpointLazy) connect() {
 	el.manager.remote.actorSystem.Logger().Debug("connecting to remote address", slog.String("address", el.address))
 	em := el.manager
+	if em.stopped.Load() {
+		return
+	}
 	system := em.remote.actorSystem
 	rst, err := system.Root.RequestFuture(em.endpointSupervisor, el.address, -1).Result()
 	if err != nil {
 		system.Logger().Error("failed to connect to remote address", slog.String("address", el.address), slog.Any("error", err))
 		return
 	}
-	ep := rst.(*endpoint)
+	ep, ok := rst.(*endpoint)
+	if !ok || ep == nil {
+		system.Logger().Error("unexpected response when connecting to remote address", slog.String("address", el.address), slog.Any("response", rst))
+		return
+	}
 	el.Set(ep)
 }
 
@@ -65,7 +72,7 @@ type endpointManager struct {
 	endpointSub               *eventstream.Subscription
 	endpointSupervisor        *actor.PID
 	activator                 *actor.PID
-	stopped                   bool
+	stopped                   atomic.Bool
 	endpointReaderConnections *sync.Map
 }
 
@@ -73,7 +80,6 @@ func newEndpointManager(r *Remote) *endpointManager {
 	return &endpointManager{
 		connections:               &sync.Map{},
 		remote:                    r,
-		stopped:                   false,
 		endpointReaderConnections: &sync.Map{},
 	}
 }
@@ -107,21 +113,29 @@ func (em *endpointManager) waiting(timeout time.Duration) error {
 }
 
 func (em *endpointManager) stop() {
-	em.stopped = true
+	if !em.stopped.CompareAndSwap(false, true) {
+		return
+	}
 	r := em.remote
-	r.actorSystem.EventStream.Unsubscribe(em.endpointSub)
+	if em.endpointSub != nil {
+		r.actorSystem.EventStream.Unsubscribe(em.endpointSub)
+		em.endpointSub = nil
+	}
 	if err := em.stopActivator(); err != nil {
 		em.remote.Logger().Error("stop endpoint activator failed", slog.Any("error", err))
 	}
 	if err := em.stopSupervisor(); err != nil {
 		em.remote.Logger().Error("stop endpoint supervisor failed", slog.Any("error", err))
 	}
-	em.endpointSub = nil
-	em.connections = nil
+	em.connections.Range(func(key, _ interface{}) bool {
+		em.connections.Delete(key)
+		return true
+	})
 	if em.endpointReaderConnections != nil {
 		em.endpointReaderConnections.Range(func(key interface{}, value interface{}) bool {
-			channel := value.(chan bool)
-			channel <- true
+			if rs, ok := value.(*readerStream); ok {
+				rs.notifyDisconnect()
+			}
 			em.endpointReaderConnections.Delete(key)
 			return true
 		})
@@ -165,6 +179,9 @@ func (em *endpointManager) stopSupervisor() error {
 }
 
 func (em *endpointManager) endpointEvent(evn interface{}) {
+	if em.stopped.Load() {
+		return
+	}
 	switch msg := evn.(type) {
 	case *EndpointTerminatedEvent:
 		em.remote.Logger().Debug("EndpointManager received endpoint terminated event, removing endpoint", slog.Any("message", evn))
@@ -180,7 +197,7 @@ func (em *endpointManager) endpointEvent(evn interface{}) {
 }
 
 func (em *endpointManager) remoteTerminate(msg *remoteTerminate) {
-	if em.stopped {
+	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
 	address := msg.Watchee.Address
@@ -199,7 +216,7 @@ func (em *endpointManager) remoteTerminate(msg *remoteTerminate) {
 }
 
 func (em *endpointManager) remoteWatch(msg *remoteWatch) {
-	if em.stopped {
+	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
 	address := msg.Watchee.Address
@@ -218,7 +235,7 @@ func (em *endpointManager) remoteWatch(msg *remoteWatch) {
 }
 
 func (em *endpointManager) remoteUnwatch(msg *remoteUnwatch) {
-	if em.stopped {
+	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
 	address := msg.Watchee.Address
@@ -230,7 +247,10 @@ func (em *endpointManager) remoteUnwatch(msg *remoteUnwatch) {
 }
 
 func (em *endpointManager) remoteDeliver(msg *remoteDeliver) {
-	if em.stopped {
+	if msg == nil || msg.target == nil {
+		return
+	}
+	if em.stopped.Load() {
 		// send to deadletter
 		em.remote.actorSystem.EventStream.Publish(&actor.DeadLetterEvent{
 			PID:     msg.target,
@@ -253,6 +273,9 @@ func (em *endpointManager) remoteDeliver(msg *remoteDeliver) {
 }
 
 func (em *endpointManager) ensureConnected(address string) *endpoint {
+	if em.stopped.Load() {
+		return nil
+	}
 	e, ok := em.connections.Load(address)
 	if !ok {
 		el := newEndpointLazy(em, address)

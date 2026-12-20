@@ -14,16 +14,27 @@ import (
 
 // Register a known actor props by name
 func (r *Remote) Register(kind string, props *actor.Props) {
+	r.kindsMu.Lock()
 	r.kinds[kind] = props
+	r.kindsMu.Unlock()
 }
 
 // GetKnownKinds returns a slice of known actor "Kinds"
 func (r *Remote) GetKnownKinds() []string {
+	r.kindsMu.RLock()
 	keys := make([]string, 0, len(r.kinds))
 	for k := range r.kinds {
 		keys = append(keys, k)
 	}
+	r.kindsMu.RUnlock()
 	return keys
+}
+
+func (r *Remote) getKind(kind string) (*actor.Props, bool) {
+	r.kindsMu.RLock()
+	props, ok := r.kinds[kind]
+	r.kindsMu.RUnlock()
+	return props, ok
 }
 
 type activator struct {
@@ -96,15 +107,17 @@ func (a *activator) Receive(context actor.Context) {
 	case *Ping:
 		context.Respond(&Pong{})
 	case *ActorPidRequest:
-		props, exist := a.remote.kinds[msg.Kind]
+		props, exist := a.remote.getKind(msg.Kind)
 
-		// if props not exist, return error and panic
-		if !exist {
+		// If props do not exist, log and return an error response without panicking
+		// (panicking would restart the activator and stop all active remote children).
+		if !exist || props == nil {
+			context.Logger().Error("no Props found for kind", slog.String("kind", msg.Kind))
 			response := &ActorPidResponse{
 				StatusCode: ResponseStatusCodeERROR.ToInt32(),
 			}
 			context.Respond(response)
-			panic(fmt.Errorf("no Props found for kind %s", msg.Kind))
+			return
 		}
 
 		name := msg.Name
@@ -140,11 +153,11 @@ func (a *activator) Receive(context actor.Context) {
 				panic(err)
 			}
 		} else {
+			context.Logger().Error("Activator failed to spawn actor", slog.String("kind", msg.Kind), slog.String("name", name), slog.Any("error", err))
 			response := &ActorPidResponse{
 				StatusCode: ResponseStatusCodeERROR.ToInt32(),
 			}
 			context.Respond(response)
-			panic(err)
 		}
 	case actor.SystemMessage, actor.AutoReceiveMessage:
 		// ignore
