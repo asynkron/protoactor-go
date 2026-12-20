@@ -12,22 +12,28 @@ import (
 var activeSpan = sync.Map{}
 
 func getActiveSpan(pid *actor.PID) opentracing.Span {
-	value, ok := activeSpan.Load(pid)
-	if !ok {
+	if pid == nil {
+		return nil
+	}
+	value, loaded := activeSpan.Load(pid)
+	if !loaded {
 		return nil
 	}
 
 	span, _ := value.(opentracing.Span)
-
 	return span
 }
 
 func clearActiveSpan(pid *actor.PID) {
-	activeSpan.Delete(pid)
+	if pid != nil {
+		activeSpan.Delete(pid)
+	}
 }
 
 func setActiveSpan(pid *actor.PID, span opentracing.Span) {
-	activeSpan.Store(pid, span)
+	if pid != nil {
+		activeSpan.Store(pid, span)
+	}
 }
 
 // GetActiveSpan returns the span currently associated with the actor context.

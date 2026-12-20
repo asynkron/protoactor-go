@@ -34,8 +34,20 @@ func NewEventStream() *EventStream {
 
 // Subscribe attaches the given handler to the EventStream.
 func (es *EventStream) Subscribe(handler Handler) *Subscription {
+	return es.subscribe(handler, nil)
+}
+
+// SubscribeWithPredicate creates a Subscription and sets a predicate to filter messages.
+// It returns a pointer to the Subscription.
+func (es *EventStream) SubscribeWithPredicate(handler Handler, p Predicate) *Subscription {
+	return es.subscribe(handler, p)
+}
+
+func (es *EventStream) subscribe(handler Handler, p Predicate) *Subscription {
 	sub := &Subscription{
+		es:      es,
 		handler: handler,
+		p:       p,
 		active:  1,
 	}
 
@@ -49,18 +61,9 @@ func (es *EventStream) Subscribe(handler Handler) *Subscription {
 	return sub
 }
 
-// SubscribeWithPredicate creates a Subscription and sets a predicate to filter messages.
-// It returns a pointer to the Subscription.
-func (es *EventStream) SubscribeWithPredicate(handler Handler, p Predicate) *Subscription {
-	sub := es.Subscribe(handler)
-	sub.p = p
-
-	return sub
-}
-
 // Unsubscribe removes the subscription from the EventStream.
 func (es *EventStream) Unsubscribe(sub *Subscription) {
-	if sub == nil {
+	if sub == nil || sub.es != es {
 		return
 	}
 
@@ -69,9 +72,7 @@ func (es *EventStream) Unsubscribe(sub *Subscription) {
 		defer es.Unlock()
 
 		if sub.Deactivate() {
-			if es.counter == 0 {
-				es.subscriptions = nil
-
+			if es.counter == 0 || sub.id < 0 || int(sub.id) >= len(es.subscriptions) || es.subscriptions[sub.id] != sub {
 				return
 			}
 
@@ -80,6 +81,7 @@ func (es *EventStream) Unsubscribe(sub *Subscription) {
 			es.subscriptions[sub.id].id = sub.id
 			es.subscriptions[l] = nil
 			es.subscriptions = es.subscriptions[:l]
+			sub.id = -1
 			es.counter--
 
 			if es.counter == 0 {
@@ -122,6 +124,7 @@ func (es *EventStream) Length() int32 {
 //
 // It can be passed to Unsubscribe when the observer is no longer interested in receiving messages.
 type Subscription struct {
+	es      *EventStream
 	id      int32
 	handler Handler
 	p       Predicate

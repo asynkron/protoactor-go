@@ -126,21 +126,20 @@ func PropsFromFunc(f ReceiveFunc, opts ...PropsOption) *Props {
 	return p
 }
 
+// Clone returns a copy of Props with isolated middleware, decorator, and onInit slices,
+// applying any additional opts without mutating the original Props.
 func (props *Props) Clone(opts ...PropsOption) *Props {
-	cp := PropsFromProducerWithActorSystem(props.producer,
-		WithDispatcher(props.dispatcher),
-		WithMailbox(props.mailboxProducer),
-		WithContextDecorator(props.contextDecorator...),
-		WithGuardian(props.guardianStrategy),
-		WithSupervisor(props.supervisionStrategy),
-		WithReceiverMiddleware(props.receiverMiddleware...),
-		WithSenderMiddleware(props.senderMiddleware...),
-		WithSpawnFunc(props.spawner),
-		WithSpawnMiddleware(props.spawnMiddleware...),
-		WithOnInit(props.onInit...),
-	)
+	cp := *props
+	// Clamp slice capacities so appends on cp or props cannot alias backing arrays.
+	cp.receiverMiddleware = cp.receiverMiddleware[:len(cp.receiverMiddleware):len(cp.receiverMiddleware)]
+	cp.senderMiddleware = cp.senderMiddleware[:len(cp.senderMiddleware):len(cp.senderMiddleware)]
+	cp.spawnMiddleware = cp.spawnMiddleware[:len(cp.spawnMiddleware):len(cp.spawnMiddleware)]
+	cp.contextDecorator = cp.contextDecorator[:len(cp.contextDecorator):len(cp.contextDecorator)]
+	cp.onInit = cp.onInit[:len(cp.onInit):len(cp.onInit)]
 
-	cp.Configure(opts...)
+	if len(opts) > 0 {
+		cp.Configure(opts...)
+	}
 
-	return cp
+	return &cp
 }

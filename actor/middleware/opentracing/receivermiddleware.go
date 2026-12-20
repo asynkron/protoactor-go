@@ -15,7 +15,6 @@ func ReceiverMiddleware() actor.ReceiverMiddleware {
 			spanContext, err := opentracing.GlobalTracer().Extract(opentracing.TextMap, opentracing.TextMapReader(&messageHeaderReader{ReadOnlyMessageHeader: envelope.Header}))
 			if err == opentracing.ErrSpanContextNotFound {
 				c.Logger().Debug("INBOUND No spanContext found", slog.Any("self", c.Self()), slog.Any("error", err))
-				// next(c)
 			} else if err != nil {
 				c.Logger().Debug("INBOUND Error", slog.Any("self", c.Self()), slog.Any("error", err))
 				next(c, envelope)
@@ -24,7 +23,7 @@ func ReceiverMiddleware() actor.ReceiverMiddleware {
 			var span opentracing.Span
 			switch envelope.Message.(type) {
 			case *actor.Started:
-				parentSpan := getAndClearParentSpan(c.Self())
+				parentSpan := getAndClearParentSpan(c)
 				if parentSpan != nil {
 					span = opentracing.StartSpan(fmt.Sprintf("%T/%s", c.Actor(), actor.MessageType(envelope.Message)), opentracing.ChildOf(parentSpan.Context()))
 					c.Logger().Debug("INBOUND Found parent span", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
@@ -46,15 +45,26 @@ func ReceiverMiddleware() actor.ReceiverMiddleware {
 				span.SetTag("ActorType", fmt.Sprintf("%T", c.Actor()))
 				span.SetTag("MessageType", actor.MessageType(envelope.Message))
 				stoppingHandlingSpan := opentracing.StartSpan("stopping-handling", opentracing.ChildOf(span.Context()))
+				panicked := true
+				defer func() {
+					stoppingHandlingSpan.Finish()
+					if panicked {
+						if s := getAndClearStoppingSpan(c.Self()); s != nil {
+							s.Finish()
+						}
+					}
+				}()
 				next(c, envelope)
-				stoppingHandlingSpan.Finish()
+				panicked = false
 				return
 			case *actor.Stopped:
 				span = getAndClearStoppingSpan(c.Self())
+				defer func() {
+					if span != nil {
+						span.Finish()
+					}
+				}()
 				next(c, envelope)
-				if span != nil {
-					span.Finish()
-				}
 				return
 			}
 			if span == nil && spanContext == nil {

@@ -1,27 +1,30 @@
 package opentracing
 
 import (
-	"sync"
-
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/ctxext"
 	"github.com/opentracing/opentracing-go"
 )
 
-var parentSpans = sync.Map{}
+var parentSpanExtID = ctxext.NextContextExtensionID()
 
-func getAndClearParentSpan(pid *actor.PID) opentracing.Span {
-	value, ok := parentSpans.Load(pid)
-	if !ok {
-		return nil
-	}
-
-	parentSpans.Delete(pid)
-
-	span, _ := value.(opentracing.Span)
-
-	return span
+type parentSpanExt struct {
+	span opentracing.Span
 }
 
-func setParentSpan(pid *actor.PID, span opentracing.Span) {
-	parentSpans.Store(pid, span)
+func (*parentSpanExt) ExtensionID() ctxext.ContextExtensionID {
+	return parentSpanExtID
+}
+
+func getAndClearParentSpan(ctx actor.ExtensionContext) opentracing.Span {
+	if ctx == nil {
+		return nil
+	}
+	ext, ok := ctx.Get(parentSpanExtID).(*parentSpanExt)
+	if !ok || ext == nil {
+		return nil
+	}
+	span := ext.span
+	ext.span = nil
+	return span
 }

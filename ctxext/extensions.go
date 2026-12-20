@@ -35,14 +35,23 @@ func NextContextExtensionID() ContextExtensionID {
 
 // Get retrieves the ContextExtension associated with id.
 func (ex *ContextExtensions) Get(id ContextExtensionID) ContextExtension {
+	if id < 0 || int(id) >= len(ex.extensions) {
+		return nil
+	}
 	return ex.extensions[id]
 }
 
 // Set registers the extension in the collection, growing the slice if needed.
 func (ex *ContextExtensions) Set(extension ContextExtension) {
-	id := int32(extension.ExtensionID())
-	if id >= int32(len(ex.extensions)) {
-		newExtensions := make([]ContextExtension, id*2)
+	if extension == nil {
+		return
+	}
+	id := int(extension.ExtensionID())
+	if id < 0 {
+		return
+	}
+	if id >= len(ex.extensions) {
+		newExtensions := make([]ContextExtension, (id+1)*2)
 		copy(newExtensions, ex.extensions)
 		ex.extensions = newExtensions
 	}
