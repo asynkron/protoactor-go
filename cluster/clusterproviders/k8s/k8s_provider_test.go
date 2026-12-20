@@ -125,7 +125,7 @@ func TestRegisterMultipleMembers(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
 	defer cancel()
 
-	pods, err := p.client.CoreV1().Pods(p.retrieveNamespace()).List(ctx, metav1.ListOptions{})
+	pods, err := p.client.CoreV1().Pods(p.namespace).List(ctx, metav1.ListOptions{})
 	assert.NoError(err)
 	assert.Equal(pods.Size(), len(members))
 }
@@ -169,5 +169,6 @@ func TestUpdateMemberState_DoesNotReregisterAfterShutdown(t *testing.T) {
 	err = p.Shutdown(true)
 	assert.NoError(err)
 
-	assert.Equal(ProviderShuttingDownError, err)
+	err = p.StartMember(c)
+	assert.Equal(ErrProviderShuttingDown, err)
 }
