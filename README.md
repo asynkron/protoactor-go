@@ -120,7 +120,8 @@ Run `make quality` from the repository root, or `make.cmd quality` on Windows wi
 Both run vet and short tests for all packages in the root Go module. No Docker services are required.
 Example modules with their own `go.mod` and provider integration tests remain separate.
 
-Faktorial runs the same Go command from [the verification manifest](.faktorial/main-verify.json).
+Faktorial uses `make worktree` to download dependencies in the assigned checkout.
+It runs the same Go quality command from [the verification manifest](.faktorial/main-verify.json).
 When `FAKTORIAL_QUALITY_EVIDENCE_DIR` is set, the runner writes `go-tests.quality-evidence.json`
 there with test counts, durations and failed test identities. A failed test returns a nonzero exit code.
 

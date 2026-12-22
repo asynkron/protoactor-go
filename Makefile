@@ -1,4 +1,4 @@
-.PHONY: all test quality
+.PHONY: all test quality worktree
 
 all: build
 
@@ -11,6 +11,10 @@ build:
 quality:
 	@go run ./internal/quality
 
+# Faktorial runs setup from the main checkout for the assigned worktree.
+FAKTORIAL_WORKTREE_PATH ?= .
+worktree:
+	@go -C "$(FAKTORIAL_WORKTREE_PATH)" mod download
 
 # {{{ test
 
