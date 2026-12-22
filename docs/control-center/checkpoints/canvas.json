@@ -1,0 +1,12 @@
+{
+  "cursor": {
+    "through_utc": "2026-12-22T15:29:23.7967074Z",
+    "versions": {
+      "46d5959d205485e1d8e0c278": "a94b2cdebf1b3d0bde96be85"
+    }
+  },
+  "fact_id": "canvas-20261222t152923z",
+  "observed_at": "2026-12-22T15:29:23.7967074Z",
+  "schema_version": "canvas.v1",
+  "source": "canvas"
+}
