@@ -1,0 +1,270 @@
+{
+  "data": {
+    "daemon_detail": "retained",
+    "db_spans_ns": [],
+    "rows": [
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 259821506,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 250367945,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 224551978,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 217732855,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 215164514,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 210936606,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 209680491,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 201772866,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 200132427,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 196589561,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 178160800,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 176581300,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 157413000,
+        "missing_parents": 0
+      },
+      {
+        "service": "projectgateway",
+        "max_span_ns": 148675780,
+        "missing_parents": 0
+      },
+      {
+        "service": "projectgateway",
+        "max_span_ns": 147747795,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 146349900,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 144581600,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 131114100,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 130749900,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 117628400,
+        "missing_parents": 0
+      },
+      {
+        "service": "projectgateway",
+        "max_span_ns": 115940929,
+        "missing_parents": 0
+      },
+      {
+        "service": "projectgateway",
+        "max_span_ns": 114896313,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 68138200,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 66688600,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 62366500,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 61809800,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 57538234,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 56082400,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 55867500,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-agent",
+        "max_span_ns": 54097600,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 46970218,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 17363396,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 14980899,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 13413243,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 13071768,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 13009529,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 12914877,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 12798003,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 11100186,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 10172067,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 9954695,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 9814120,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 9804278,
+        "missing_parents": 1
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 9685905,
+        "missing_parents": 1
+      },
+      {
+        "service": "other",
+        "max_span_ns": 9642724,
+        "missing_parents": 0
+      },
+      {
+        "service": "faktorial-daemon",
+        "max_span_ns": 9489376,
+        "missing_parents": 1
+      }
+    ],
+    "traces_truncated": true
+  },
+  "limitations": "Capped and potentially sampled. Longest spans cannot establish request latency or fleet percentiles. Only the slowest observed daemon trace contributes database spans.",
+  "observed_at": "2026-12-22T23:53:56.482369296Z",
+  "query": {
+    "duration": "30m",
+    "duration_basis": "max_span_duration",
+    "field": "timing.max_span_duration_nano",
+    "gap_ns": 28689851799272,
+    "limit": 50,
+    "newest_retained_time_unix_nano": "1797983636448611193",
+    "oldest_retained_time_unix_nano": "1797983190941589300",
+    "query_end_unix_nano": "1797983636482369296",
+    "query_start_unix_nano": "1797981836482369296",
+    "query_windows": [
+      {
+        "start_unix_nano": "1797951346630570024",
+        "end_unix_nano": "1797953146630570024"
+      },
+      {
+        "start_unix_nano": "1797981836482369296",
+        "end_unix_nano": "1797983636482369296"
+      }
+    ],
+    "retention_ttl": "1h0m0s",
+    "rows_loaded": 50,
+    "sampling_rate_state": "unknown",
+    "tool": "list_otel_traces",
+    "traces_truncated": true,
+    "volatile": true
+  },
+  "schema_version": "otel-traces.v1",
+  "source": "otel-traces"
+}
