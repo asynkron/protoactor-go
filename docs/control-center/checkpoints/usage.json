@@ -1,0 +1,9 @@
+{
+  "cursor": {
+    "requested_to": "2026-12-22T15:26:13.73671933Z"
+  },
+  "fact_id": "usage-20261222t152613z",
+  "observed_at": "2026-12-22T15:26:13.73671933Z",
+  "schema_version": "usage.v1",
+  "source": "usage"
+}
