@@ -1,0 +1,1231 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "6ef886d6ed17a3743ffe084c5696d03c3831cbcc",
+  "through_inclusive": "fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "b940caa7c07da42a9e9e21ffb98eb2d4b862e39e",
+      "committed_at": "2026-01-16T15:44:45Z",
+      "changes": [
+        {
+          "path": "examples/cluster-broadcast/go.mod",
+          "added": 11,
+          "deleted": 8
+        },
+        {
+          "path": "examples/cluster-broadcast/go.sum",
+          "added": 69,
+          "deleted": 115
+        }
+      ]
+    },
+    {
+      "sha": "caf97c729b20b012a6134e14802a182307423102",
+      "committed_at": "2026-01-16T16:23:48Z",
+      "changes": [
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.mod",
+          "added": 11,
+          "deleted": 8
+        },
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.sum",
+          "added": 69,
+          "deleted": 115
+        },
+        {
+          "path": "go.mod",
+          "added": 6,
+          "deleted": 6
+        },
+        {
+          "path": "go.sum",
+          "added": 16,
+          "deleted": 16
+        },
+        {
+          "path": "router/broadcast_router.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "router/broadcast_router_test.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "router/config.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "router/consistent_hash_router.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "router/routeractor_group.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "router/routeractor_pool.go",
+          "added": 1,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "4509d794ae4dcb0c59461d77d9593a4cb3f91fc2",
+      "committed_at": "2026-01-16T17:01:57Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "go.sum",
+          "added": 10,
+          "deleted": 10
+        }
+      ]
+    },
+    {
+      "sha": "6dde0f6e34c9e6fadca09073a4b7fe54d3a752ec",
+      "committed_at": "2026-01-16T17:21:00Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "go.sum",
+          "added": 4,
+          "deleted": 4
+        }
+      ]
+    },
+    {
+      "sha": "3b196628e30767f5f2812bd323be7f75d50264d5",
+      "committed_at": "2026-01-16T18:04:14Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "go.sum",
+          "added": 2,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "a3878dc4fe2d131a41762b20e7bd91d6f72b739f",
+      "committed_at": "2026-01-16T19:15:20Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "go.sum",
+          "added": 6,
+          "deleted": 6
+        }
+      ]
+    },
+    {
+      "sha": "ea62016db208e0fe548242d4f7a2088360f90a87",
+      "committed_at": "2026-01-18T05:18:10Z",
+      "changes": [
+        {
+          "path": "cluster/default_context.go",
+          "added": 1,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "7aba3f26c784d76b95628e3322c0d6fad5cce20e",
+      "committed_at": "2026-01-18T08:54:54Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "go.sum",
+          "added": 8,
+          "deleted": 8
+        }
+      ]
+    },
+    {
+      "sha": "7fcd073945d9bd12803b08d089f49cd5d863698b",
+      "committed_at": "2026-01-18T09:01:23Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "go.sum",
+          "added": 2,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "f2e2b9cedf05ec3b608a32bcc1f48b39ea6e4686",
+      "committed_at": "2026-01-18T09:05:21Z",
+      "changes": [
+        {
+          "path": "go.mod",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "go.sum",
+          "added": 4,
+          "deleted": 4
+        }
+      ]
+    },
+    {
+      "sha": "9182a3eb0417f1e78356578d8c241ed4e33ca07a",
+      "committed_at": "2026-01-18T09:22:58Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/etcd/config.go",
+          "added": 31,
+          "deleted": 5
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+          "added": 12,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "2e47680661bcdd48873c273cff6a9a84b913cc12",
+      "committed_at": "2026-01-18T09:34:05Z",
+      "changes": [
+        {
+          "path": "remote/endpoint_manager.go",
+          "added": 50,
+          "deleted": 4
+        }
+      ]
+    },
+    {
+      "sha": "288962e52f3f59533c8f463fc31f98b8d5d39e41",
+      "committed_at": "2026-01-18T09:40:27Z",
+      "changes": [
+        {
+          "path": "examples/cluster-pubsub/go.mod",
+          "added": 26,
+          "deleted": 27
+        },
+        {
+          "path": "examples/cluster-pubsub/go.sum",
+          "added": 64,
+          "deleted": 61
+        }
+      ]
+    },
+    {
+      "sha": "57e88ae63dc3720358bbcc1a92b3cf6cff90bf45",
+      "committed_at": "2026-12-20T09:00:26Z",
+      "changes": [
+        {
+          "path": "actor/middleware/opentelemetry/activespan.go",
+          "added": 12,
+          "deleted": 7
+        },
+        {
+          "path": "actor/middleware/opentelemetry/middlewarepropagation.go",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/parentspan.go",
+          "added": 18,
+          "deleted": 15
+        },
+        {
+          "path": "actor/middleware/opentelemetry/receivermiddleware.go",
+          "added": 18,
+          "deleted": 7
+        },
+        {
+          "path": "actor/middleware/opentelemetry/spawnmiddleware.go",
+          "added": 17,
+          "deleted": 5
+        },
+        {
+          "path": "actor/middleware/opentelemetry/stoppingspan.go",
+          "added": 22,
+          "deleted": 8
+        },
+        {
+          "path": "actor/middleware/opentelemetry/tracing_test.go",
+          "added": 227,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentracing/activespan.go",
+          "added": 11,
+          "deleted": 5
+        },
+        {
+          "path": "actor/middleware/opentracing/parentspan.go",
+          "added": 18,
+          "deleted": 15
+        },
+        {
+          "path": "actor/middleware/opentracing/receivermiddleware.go",
+          "added": 16,
+          "deleted": 6
+        },
+        {
+          "path": "actor/middleware/opentracing/spawnmiddleware.go",
+          "added": 17,
+          "deleted": 6
+        },
+        {
+          "path": "actor/middleware/opentracing/stoppingspan.go",
+          "added": 22,
+          "deleted": 8
+        },
+        {
+          "path": "actor/middleware/opentracing/tracing_test.go",
+          "added": 208,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/propagator/middlewarepropagation.go",
+          "added": 25,
+          "deleted": 10
+        },
+        {
+          "path": "actor/middleware/propagator/middlewarepropagation_test.go",
+          "added": 81,
+          "deleted": 0
+        },
+        {
+          "path": "actor/props_opts.go",
+          "added": 15,
+          "deleted": 16
+        },
+        {
+          "path": "actor/props_test.go",
+          "added": 45,
+          "deleted": 2
+        },
+        {
+          "path": "ctxext/extensions.go",
+          "added": 12,
+          "deleted": 3
+        },
+        {
+          "path": "ctxext/extensions_test.go",
+          "added": 37,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "ca9d911786325cf24dc2939dfd39a4d4e63c9b68",
+      "committed_at": "2026-12-20T09:00:40Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 122,
+          "deleted": 42
+        },
+        {
+          "path": "actor/bounded.go",
+          "added": 40,
+          "deleted": 3
+        },
+        {
+          "path": "actor/deadletter.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "actor/deduplication_context.go",
+          "added": 61,
+          "deleted": 9
+        },
+        {
+          "path": "actor/future.go",
+          "added": 106,
+          "deleted": 86
+        },
+        {
+          "path": "actor/mailbox.go",
+          "added": 32,
+          "deleted": 13
+        },
+        {
+          "path": "actor/middleware/protozip/outbound_middleware.go",
+          "added": 5,
+          "deleted": 5
+        },
+        {
+          "path": "actor/middleware/protozip/outbound_middleware_test.go",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "actor/pid.go",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "actor/pidset.go",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "actor/process_registry.go",
+          "added": 21,
+          "deleted": 6
+        },
+        {
+          "path": "actor/safety_test.go",
+          "added": 239,
+          "deleted": 0
+        },
+        {
+          "path": "actor/throttler.go",
+          "added": 28,
+          "deleted": 14
+        },
+        {
+          "path": "eventstream/eventstream.go",
+          "added": 16,
+          "deleted": 13
+        },
+        {
+          "path": "eventstream/eventstream_safety_test.go",
+          "added": 77,
+          "deleted": 0
+        },
+        {
+          "path": "router/broadcast_router.go",
+          "added": 52,
+          "deleted": 7
+        },
+        {
+          "path": "router/config.go",
+          "added": 48,
+          "deleted": 17
+        },
+        {
+          "path": "router/consistent_hash_router.go",
+          "added": 36,
+          "deleted": 16
+        },
+        {
+          "path": "router/process.go",
+          "added": 37,
+          "deleted": 17
+        },
+        {
+          "path": "router/random_router.go",
+          "added": 32,
+          "deleted": 9
+        },
+        {
+          "path": "router/roundrobin_router.go",
+          "added": 33,
+          "deleted": 15
+        },
+        {
+          "path": "router/router_safety_test.go",
+          "added": 186,
+          "deleted": 0
+        },
+        {
+          "path": "router/routeractor_group.go",
+          "added": 12,
+          "deleted": 5
+        },
+        {
+          "path": "router/routeractor_pool.go",
+          "added": 12,
+          "deleted": 5
+        }
+      ]
+    },
+    {
+      "sha": "bd2231709259b2a8364edda5f3f5edbbdcdac8cf",
+      "committed_at": "2026-12-20T09:00:57Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_cluster_monitor.go",
+          "added": 81,
+          "deleted": 13
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+          "added": 446,
+          "deleted": 176
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider_test.go",
+          "added": 3,
+          "deleted": 2
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider_unit_test.go",
+          "added": 550,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/options.go",
+          "added": 39,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "28b2d40bc45df8acea8133551db2a66130c06217",
+      "committed_at": "2026-12-20T09:01:12Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 1,
+          "deleted": 2
+        },
+        {
+          "path": "cluster/README.MD",
+          "added": 2,
+          "deleted": 4
+        },
+        {
+          "path": "examples/cluster-basic/go.mod",
+          "added": 15,
+          "deleted": 12
+        },
+        {
+          "path": "examples/cluster-basic/go.sum",
+          "added": 137,
+          "deleted": 173
+        },
+        {
+          "path": "examples/cluster-broadcast/go.mod",
+          "added": 7,
+          "deleted": 8
+        },
+        {
+          "path": "examples/cluster-broadcast/go.sum",
+          "added": 14,
+          "deleted": 25
+        },
+        {
+          "path": "examples/cluster-error-response/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/cluster-error-response/go.sum",
+          "added": 64,
+          "deleted": 101
+        },
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.mod",
+          "added": 7,
+          "deleted": 8
+        },
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.sum",
+          "added": 14,
+          "deleted": 25
+        },
+        {
+          "path": "examples/cluster-gossip/go.mod",
+          "added": 15,
+          "deleted": 12
+        },
+        {
+          "path": "examples/cluster-gossip/go.sum",
+          "added": 137,
+          "deleted": 173
+        },
+        {
+          "path": "examples/cluster-grain/go.mod",
+          "added": 15,
+          "deleted": 12
+        },
+        {
+          "path": "examples/cluster-grain/go.sum",
+          "added": 137,
+          "deleted": 173
+        },
+        {
+          "path": "examples/cluster-metrics/Makefile",
+          "added": 1,
+          "deleted": 2
+        },
+        {
+          "path": "examples/cluster-metrics/go.mod",
+          "added": 15,
+          "deleted": 12
+        },
+        {
+          "path": "examples/cluster-metrics/go.sum",
+          "added": 137,
+          "deleted": 173
+        },
+        {
+          "path": "examples/cluster-node-failure-opentelemetry/go.mod",
+          "added": 11,
+          "deleted": 9
+        },
+        {
+          "path": "examples/cluster-node-failure-opentelemetry/go.sum",
+          "added": 44,
+          "deleted": 61
+        },
+        {
+          "path": "examples/cluster-pubsub-batching-producer/go.mod",
+          "added": 29,
+          "deleted": 27
+        },
+        {
+          "path": "examples/cluster-pubsub-batching-producer/go.sum",
+          "added": 82,
+          "deleted": 74
+        },
+        {
+          "path": "examples/cluster-pubsub/go.mod",
+          "added": 21,
+          "deleted": 19
+        },
+        {
+          "path": "examples/cluster-pubsub/go.sum",
+          "added": 54,
+          "deleted": 49
+        },
+        {
+          "path": "examples/cluster-reentrancy/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/cluster-reentrancy/go.sum",
+          "added": 64,
+          "deleted": 101
+        },
+        {
+          "path": "examples/cluster-restartgracefully/Makefile",
+          "added": 1,
+          "deleted": 2
+        },
+        {
+          "path": "examples/remote-activate/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-activate/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-advertised-address/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-advertised-address/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-benchmark/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-benchmark/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-channels/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-channels/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-chat/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-chat/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-header/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-header/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-routing/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-routing/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "examples/remote-ssl/messages/protobuf.sh",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/remote-watch/go.mod",
+          "added": 12,
+          "deleted": 10
+        },
+        {
+          "path": "examples/remote-watch/go.sum",
+          "added": 62,
+          "deleted": 101
+        },
+        {
+          "path": "go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "remote/json_serializer.go",
+          "added": 33,
+          "deleted": 42
+        },
+        {
+          "path": "remote/serializer_test.go",
+          "added": 78,
+          "deleted": 35
+        },
+        {
+          "path": "updateproto.bat",
+          "added": 0,
+          "deleted": 11
+        }
+      ]
+    },
+    {
+      "sha": "fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+      "committed_at": "2026-12-20T09:25:50Z",
+      "changes": [
+        {
+          "path": ".github/workflows/checks.yml",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/actor-autorespond/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-autorespond/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-backpressure/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-backpressure/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-deadletter/go.mod",
+          "added": 21,
+          "deleted": 18
+        },
+        {
+          "path": "examples/actor-deadletter/go.sum",
+          "added": 62,
+          "deleted": 90
+        },
+        {
+          "path": "examples/actor-helloworld/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-helloworld/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-jaegertracing/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-jaegertracing/go.sum",
+          "added": 60,
+          "deleted": 85
+        },
+        {
+          "path": "examples/actor-lifecycleevents/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-lifecycleevents/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-logging/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-logging/go.sum",
+          "added": 62,
+          "deleted": 92
+        },
+        {
+          "path": "examples/actor-mailbox-middleware/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-mailbox-middleware/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-messagebatch/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-messagebatch/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-mixins/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-mixins/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-opentelemetry/go.mod",
+          "added": 29,
+          "deleted": 26
+        },
+        {
+          "path": "examples/actor-opentelemetry/go.sum",
+          "added": 70,
+          "deleted": 85
+        },
+        {
+          "path": "examples/actor-receive-middleware/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-receive-middleware/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-receive-timeout/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-receive-timeout/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-request-response/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-request-response/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-setbehavior/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-setbehavior/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/actor-supervision/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/actor-supervision/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/cluster-basic/go.mod",
+          "added": 24,
+          "deleted": 24
+        },
+        {
+          "path": "examples/cluster-basic/go.sum",
+          "added": 66,
+          "deleted": 74
+        },
+        {
+          "path": "examples/cluster-broadcast/go.mod",
+          "added": 28,
+          "deleted": 28
+        },
+        {
+          "path": "examples/cluster-broadcast/go.sum",
+          "added": 68,
+          "deleted": 77
+        },
+        {
+          "path": "examples/cluster-error-response/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/cluster-error-response/go.sum",
+          "added": 58,
+          "deleted": 66
+        },
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.mod",
+          "added": 28,
+          "deleted": 28
+        },
+        {
+          "path": "examples/cluster-eventstream-broadcast/go.sum",
+          "added": 68,
+          "deleted": 77
+        },
+        {
+          "path": "examples/cluster-gossip/go.mod",
+          "added": 24,
+          "deleted": 24
+        },
+        {
+          "path": "examples/cluster-gossip/go.sum",
+          "added": 66,
+          "deleted": 74
+        },
+        {
+          "path": "examples/cluster-grain/go.mod",
+          "added": 24,
+          "deleted": 24
+        },
+        {
+          "path": "examples/cluster-grain/go.sum",
+          "added": 66,
+          "deleted": 74
+        },
+        {
+          "path": "examples/cluster-metrics/go.mod",
+          "added": 24,
+          "deleted": 24
+        },
+        {
+          "path": "examples/cluster-metrics/go.sum",
+          "added": 66,
+          "deleted": 74
+        },
+        {
+          "path": "examples/cluster-node-failure-opentelemetry/go.mod",
+          "added": 23,
+          "deleted": 23
+        },
+        {
+          "path": "examples/cluster-node-failure-opentelemetry/go.sum",
+          "added": 60,
+          "deleted": 68
+        },
+        {
+          "path": "examples/cluster-pubsub-batching-producer/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/cluster-pubsub-batching-producer/go.sum",
+          "added": 58,
+          "deleted": 66
+        },
+        {
+          "path": "examples/cluster-pubsub-batching-producer/go.work",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/cluster-pubsub/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/cluster-pubsub/go.sum",
+          "added": 58,
+          "deleted": 66
+        },
+        {
+          "path": "examples/cluster-pubsub/go.work",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/cluster-reentrancy/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/cluster-reentrancy/go.sum",
+          "added": 58,
+          "deleted": 66
+        },
+        {
+          "path": "examples/cluster-restartgracefully/go.mod",
+          "added": 34,
+          "deleted": 28
+        },
+        {
+          "path": "examples/cluster-restartgracefully/go.sum",
+          "added": 148,
+          "deleted": 230
+        },
+        {
+          "path": "examples/kubernetes-sample/go.mod",
+          "added": 37,
+          "deleted": 32
+        },
+        {
+          "path": "examples/kubernetes-sample/go.sum",
+          "added": 122,
+          "deleted": 208
+        },
+        {
+          "path": "examples/opentelemetry-custom-provider/go.mod",
+          "added": 21,
+          "deleted": 17
+        },
+        {
+          "path": "examples/opentelemetry-custom-provider/go.sum",
+          "added": 62,
+          "deleted": 78
+        },
+        {
+          "path": "examples/opentelemetry/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/opentelemetry/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/persistence/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/persistence/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/remote-activate/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-activate/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-advertised-address/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-advertised-address/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-benchmark/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-benchmark/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-channels/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-channels/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-chat/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-chat/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-header/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-header/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-routing/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-routing/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/remote-ssl/go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/remote-watch/go.mod",
+          "added": 22,
+          "deleted": 22
+        },
+        {
+          "path": "examples/remote-watch/go.sum",
+          "added": 56,
+          "deleted": 64
+        },
+        {
+          "path": "examples/router-demo/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/router-demo/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/router-limitconcurrency/go.mod",
+          "added": 20,
+          "deleted": 17
+        },
+        {
+          "path": "examples/router-limitconcurrency/go.sum",
+          "added": 60,
+          "deleted": 86
+        },
+        {
+          "path": "examples/scheduler/go.mod",
+          "added": 26,
+          "deleted": 22
+        },
+        {
+          "path": "examples/scheduler/go.sum",
+          "added": 64,
+          "deleted": 62
+        },
+        {
+          "path": "go.mod",
+          "added": 36,
+          "deleted": 36
+        },
+        {
+          "path": "go.sum",
+          "added": 80,
+          "deleted": 77
+        }
+      ]
+    }
+  ]
+}
