@@ -1,0 +1,86 @@
+{
+  "data": [
+    {
+      "scope": "faktorial.project.http",
+      "category": "other",
+      "count": 786
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "other",
+      "count": 36
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "span",
+      "count": 34
+    },
+    {
+      "scope": "faktorial/hosting",
+      "category": "span",
+      "count": 12
+    },
+    {
+      "scope": "faktorial/native-store",
+      "category": "span",
+      "count": 4
+    },
+    {
+      "scope": "github.com/XSAM/otelsql",
+      "category": "span",
+      "count": 358
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent",
+      "category": "span",
+      "count": 84
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "span",
+      "count": 138
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/orchestrator/web",
+      "category": "span",
+      "count": 374
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "other",
+      "count": 5
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "span",
+      "count": 1138
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "other",
+      "count": 514
+    }
+  ],
+  "limitations": "Retained histogram only. Truncation, eviction and gaps limit comparisons. Export rows never contribute to totals.",
+  "observed_at": "2026-12-22T15:25:23.587427142Z",
+  "query": {
+    "buckets": 48,
+    "duration": "30m",
+    "end_unix_nano": "1797953123587427142",
+    "export_truncated": true,
+    "limit": 1,
+    "query_windows": [
+      {
+        "start_unix_nano": "1797951323587427142",
+        "end_unix_nano": "1797953123587427142"
+      }
+    ],
+    "retention": "1h0m0s",
+    "source_truncated": true,
+    "start_unix_nano": "1797951323587427142",
+    "tool": "search_otel_logs",
+    "volatile": true
+  },
+  "schema_version": "otel-logs.v1",
+  "source": "otel-logs"
+}
