@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through fd022e45e7 · 2026-12-20",
+  "summary": "Across 157 distinct paths, 18 commits added 9365 lines and deleted 8083. Changes outside docs/ appeared in 18 commits. \"go.mod\" changed in 10 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-fd022e45e73b2fb5652b0363ab89e1523f5ac520.json",
+      "label": "Commit paths and line counts · b940caa7c0 to fd022e45e7"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "6ef886d6ed17a3743ffe084c5696d03c3831cbcc",
+    "commit_count": 18,
+    "commits_outside_docs": 18,
+    "distinct_paths": 157,
+    "lines_added": 9365,
+    "lines_deleted": 8083,
+    "observed_at": "2026-12-20T09:25:50Z",
+    "through_inclusive": "fd022e45e73b2fb5652b0363ab89e1523f5ac520"
+  }
+}
