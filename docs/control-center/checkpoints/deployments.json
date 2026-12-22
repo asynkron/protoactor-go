@@ -1,0 +1,11 @@
+{
+  "cursor": {
+    "observed_revisions": [
+      "ca854863924795584270ed97cf6827a178e5398e"
+    ]
+  },
+  "fact_id": "deployments-20261222t153014z",
+  "observed_at": "2026-12-22T15:30:14.080348946Z",
+  "schema_version": "deployments.v1",
+  "source": "deployments"
+}

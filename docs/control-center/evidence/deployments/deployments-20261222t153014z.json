@@ -1,0 +1,32 @@
+{
+  "data": {
+    "conflicting_span_count": 0,
+    "coverage": "partial",
+    "first_parent_distance": {
+      "ca854863924795584270ed97cf6827a178e5398e": -1
+    },
+    "identified_span_count": 210,
+    "missing_span_count": 0,
+    "observed_from": "2026-12-22T15:26:32.174288151Z",
+    "observed_revisions": [
+      "ca854863924795584270ed97cf6827a178e5398e"
+    ],
+    "observed_to": "2026-12-22T15:30:13.710378009Z",
+    "sampling_state": "unknown",
+    "selected_span_count": 210,
+    "source_head": "fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+    "state": "non_comparable",
+    "truncated": true
+  },
+  "limitations": "Observed revisions do not establish rollout times, fleet convergence or availability. A negative distance indicates a revision outside known first-parent history.",
+  "observed_at": "2026-12-22T15:30:14.080348946Z",
+  "query": {
+    "days": 1,
+    "limit": 1,
+    "requested_from": "2026-12-22T00:00:00Z",
+    "requested_to": "2026-12-22T15:30:14.080348946Z",
+    "tool": "get_api_usage"
+  },
+  "schema_version": "deployments.v1",
+  "source": "deployments"
+}

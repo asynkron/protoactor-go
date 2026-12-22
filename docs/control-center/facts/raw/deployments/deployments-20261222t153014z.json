@@ -1,0 +1,25 @@
+{
+  "component": "Deployments",
+  "evidence": [
+    {
+      "label": "Deployments · 2026-12-22T15:30:14.080348946Z",
+      "path": "docs/control-center/evidence/deployments/deployments-20261222t153014z.json"
+    }
+  ],
+  "id": "deployments-20261222t153014z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "comparability": "non_comparable",
+    "identified_spans": 210,
+    "observed_at": "2026-12-22T15:30:14.080348946Z",
+    "revisions": [
+      "ca854863924795584270ed97cf6827a178e5398e"
+    ]
+  },
+  "schema_version": "fact.v2",
+  "source_type": "deployments",
+  "state": "observed",
+  "summary": "1 serving revisions identified in 210 retained spans.",
+  "title": "Deployments · 2026-12-22 15:30 UTC"
+}
