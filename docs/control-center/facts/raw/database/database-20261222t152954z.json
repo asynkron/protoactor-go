@@ -1,0 +1,30 @@
+{
+  "component": "Database usage",
+  "evidence": [
+    {
+      "label": "Database usage · 2026-12-22T15:29:54.22436304Z",
+      "path": "docs/control-center/evidence/database/database-20261222t152954z.json"
+    }
+  ],
+  "id": "database-20261222t152954z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "bytes_per_query": 402.71119133574007,
+    "bytes_per_second": 11004.275836654277,
+    "delta": {
+      "calls": 269,
+      "errors": 0,
+      "queries": 277,
+      "received_bytes": 111551
+    },
+    "largest_cumulative_bytes": 1416633,
+    "observed_at": "2026-12-22T15:29:54.22436304Z",
+    "seconds": 10.137059599
+  },
+  "schema_version": "fact.v2",
+  "source_type": "database",
+  "state": "observed",
+  "summary": "The serving process received 111551 protocol bytes over 10.14 seconds with 277 query attempts and 0 errors.",
+  "title": "Database usage · 2026-12-22 15:29 UTC"
+}

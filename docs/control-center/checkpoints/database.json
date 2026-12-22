@@ -1,0 +1,10 @@
+{
+  "cursor": {
+    "epoch": "2acc85eea9d8036aa094",
+    "observed_at": "2026-12-22T15:29:54.22436304Z"
+  },
+  "fact_id": "database-20261222t152954z",
+  "observed_at": "2026-12-22T15:29:54.22436304Z",
+  "schema_version": "database.v1",
+  "source": "database"
+}

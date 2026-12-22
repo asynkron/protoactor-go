@@ -1,0 +1,281 @@
+{
+  "data": {
+    "after": {
+      "at": "2026-12-22T15:29:54.22436304Z",
+      "calls": 36899,
+      "errors": 9,
+      "queries": 34731,
+      "received_bytes": 8742154
+    },
+    "before": {
+      "at": "2026-12-22T15:29:44.087303441Z",
+      "calls": 36630,
+      "errors": 9,
+      "queries": 34454,
+      "received_bytes": 8630603
+    },
+    "top_interval": [
+      {
+        "after": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "HostedWorkerAvailability",
+          "calls": 251,
+          "queries": 251,
+          "errors": 0,
+          "received_bytes": 951299,
+          "query_duration_seconds": 2.6890896760000005
+        },
+        "before": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "HostedWorkerAvailability",
+          "calls": 248,
+          "queries": 248,
+          "errors": 0,
+          "received_bytes": 923927,
+          "query_duration_seconds": 2.6547442090000004
+        },
+        "delta": {
+          "calls": 3,
+          "errors": 0,
+          "queries": 3,
+          "received_bytes": 27372
+        },
+        "interval_mean_ms": 11.448489000000023,
+        "operation": "HostedWorkerAvailability",
+        "repository": "tasks.nativeworker.Store"
+      },
+      {
+        "after": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "Heartbeat",
+          "calls": 221,
+          "queries": 1768,
+          "errors": 0,
+          "received_bytes": 378354,
+          "query_duration_seconds": 17.460270942000008
+        },
+        "before": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "Heartbeat",
+          "calls": 219,
+          "queries": 1752,
+          "errors": 0,
+          "received_bytes": 364606,
+          "query_duration_seconds": 17.307799927
+        },
+        "delta": {
+          "calls": 2,
+          "errors": 0,
+          "queries": 16,
+          "received_bytes": 13748
+        },
+        "interval_mean_ms": 9.529438437500426,
+        "operation": "Heartbeat",
+        "repository": "tasks.nativeworker.Store"
+      },
+      {
+        "after": {
+          "repository": "tasks.taskstate.Store",
+          "operation": "ListQueueProjectionContext",
+          "calls": 91,
+          "queries": 91,
+          "errors": 0,
+          "received_bytes": 208532,
+          "query_duration_seconds": 15.522578023000005
+        },
+        "before": {
+          "repository": "tasks.taskstate.Store",
+          "operation": "ListQueueProjectionContext",
+          "calls": 89,
+          "queries": 88,
+          "errors": 0,
+          "received_bytes": 196114,
+          "query_duration_seconds": 14.909275889000005
+        },
+        "delta": {
+          "calls": 2,
+          "errors": 0,
+          "queries": 3,
+          "received_bytes": 12418
+        },
+        "interval_mean_ms": 204.43404466666652,
+        "operation": "ListQueueProjectionContext",
+        "repository": "tasks.taskstate.Store"
+      },
+      {
+        "after": {
+          "repository": "postgresql.Provider",
+          "operation": "unattributed",
+          "calls": 0,
+          "queries": 3811,
+          "errors": 0,
+          "received_bytes": 1053353,
+          "query_duration_seconds": 47.137900653999985
+        },
+        "before": {
+          "repository": "postgresql.Provider",
+          "operation": "unattributed",
+          "calls": 0,
+          "queries": 3767,
+          "errors": 0,
+          "received_bytes": 1042779,
+          "query_duration_seconds": 46.593288232999996
+        },
+        "delta": {
+          "calls": 0,
+          "errors": 0,
+          "queries": 44,
+          "received_bytes": 10574
+        },
+        "interval_mean_ms": 12.37755502272703,
+        "operation": "unattributed",
+        "repository": "postgresql.Provider"
+      },
+      {
+        "after": {
+          "repository": "settings.automation.AutomationReader",
+          "operation": "ListAutomationChildrenContext",
+          "calls": 129,
+          "queries": 129,
+          "errors": 0,
+          "received_bytes": 298587,
+          "query_duration_seconds": 1.4282102809999997
+        },
+        "before": {
+          "repository": "settings.automation.AutomationReader",
+          "operation": "ListAutomationChildrenContext",
+          "calls": 125,
+          "queries": 125,
+          "errors": 0,
+          "received_bytes": 289327,
+          "query_duration_seconds": 1.3859956909999998
+        },
+        "delta": {
+          "calls": 4,
+          "errors": 0,
+          "queries": 4,
+          "received_bytes": 9260
+        },
+        "interval_mean_ms": 10.553647499999986,
+        "operation": "ListAutomationChildrenContext",
+        "repository": "settings.automation.AutomationReader"
+      }
+    ],
+    "top_since_reset": [
+      {
+        "after": {
+          "repository": "settings.automation.Registry",
+          "operation": "List",
+          "calls": 51,
+          "queries": 51,
+          "errors": 0,
+          "received_bytes": 1416633,
+          "query_duration_seconds": 0.666048413
+        },
+        "before": {
+          "repository": "settings.automation.Registry",
+          "operation": "List",
+          "calls": 51,
+          "queries": 51,
+          "errors": 0,
+          "received_bytes": 1416633,
+          "query_duration_seconds": 0.666048413
+        },
+        "delta": {
+          "calls": 0,
+          "errors": 0,
+          "queries": 0,
+          "received_bytes": 0
+        },
+        "operation": "List",
+        "repository": "settings.automation.Registry"
+      },
+      {
+        "after": {
+          "repository": "postgresql.Provider",
+          "operation": "unattributed",
+          "calls": 0,
+          "queries": 3811,
+          "errors": 0,
+          "received_bytes": 1053353,
+          "query_duration_seconds": 47.137900653999985
+        },
+        "before": {
+          "repository": "postgresql.Provider",
+          "operation": "unattributed",
+          "calls": 0,
+          "queries": 3767,
+          "errors": 0,
+          "received_bytes": 1042779,
+          "query_duration_seconds": 46.593288232999996
+        },
+        "delta": {
+          "calls": 0,
+          "errors": 0,
+          "queries": 44,
+          "received_bytes": 10574
+        },
+        "interval_mean_ms": 12.37755502272703,
+        "operation": "unattributed",
+        "repository": "postgresql.Provider"
+      },
+      {
+        "after": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "HostedWorkerAvailability",
+          "calls": 251,
+          "queries": 251,
+          "errors": 0,
+          "received_bytes": 951299,
+          "query_duration_seconds": 2.6890896760000005
+        },
+        "before": {
+          "repository": "tasks.nativeworker.Store",
+          "operation": "HostedWorkerAvailability",
+          "calls": 248,
+          "queries": 248,
+          "errors": 0,
+          "received_bytes": 923927,
+          "query_duration_seconds": 2.6547442090000004
+        },
+        "delta": {
+          "calls": 3,
+          "errors": 0,
+          "queries": 3,
+          "received_bytes": 27372
+        },
+        "interval_mean_ms": 11.448489000000023,
+        "operation": "HostedWorkerAvailability",
+        "repository": "tasks.nativeworker.Store"
+      }
+    ]
+  },
+  "limitations": "Includes diagnostic traffic. Protocol bytes are not billing. Query duration is a per-call mean for matched operation pairs. New operations contribute only cumulative values.",
+  "observed_at": "2026-12-22T15:29:54.22436304Z",
+  "query": {
+    "epoch": "2acc85eea9d8036aa094",
+    "measurement": "postgresql_protocol_received",
+    "reset_at": "2026-12-22T15:03:37.872760085Z",
+    "runtime": "b2c6c1c05accbb808cd1",
+    "scope": "serving_process",
+    "started_at": "2026-12-22T15:03:37.827835957Z",
+    "supported": [
+      "calls",
+      "queries",
+      "received_bytes",
+      "errors",
+      "items.query_duration_seconds",
+      "otlp_export_enabled"
+    ],
+    "temporality": "cumulative",
+    "tool": "get_database_usage",
+    "unavailable": [
+      "billing_bytes",
+      "cluster_totals",
+      "otlp_receipt",
+      "project_exclusive_totals"
+    ]
+  },
+  "schema_version": "database.v1",
+  "source": "database"
+}
