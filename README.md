@@ -116,12 +116,17 @@ Windows users can use Cygwin to run make: [www.cygwin.com](https://www.cygwin.co
 
 ## Testing
 
-This command exectutes all tests in the repository except for consul integration tests (you need consul for running
-those tests). We also skip directories that don't contain any tests.
+Run `make quality` from the repository root, or `make.cmd quality` on Windows with Go installed.
+Both run vet and short tests for all packages in the root Go module. No Docker services are required.
+Example modules with their own `go.mod` and provider integration tests remain separate.
 
-```
-go test `go list ./... | grep -v "/examples/" | grep -v "/persistence" | grep -v "/scheduler"`
-```
+Faktorial uses `make worktree` to download dependencies in the assigned checkout.
+It runs the same Go quality command from [the verification manifest](.faktorial/main-verify.json).
+When `FAKTORIAL_QUALITY_EVIDENCE_DIR` is set, the runner writes `go-tests.quality-evidence.json`
+there with test counts, durations and failed test identities. A failed test returns a nonzero exit code.
+
+For the provider integration suite, start the services with `docker compose up -d` and run `make test2` as in CI.
+
 ## Hello world
 
 ```go
