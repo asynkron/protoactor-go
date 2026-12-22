@@ -16,14 +16,20 @@ Missing Docker, occupied ports, or unhealthy services fail quality rather than
 silently switching to short tests. Kubernetes integration tests retain their
 existing environment-based skips when no Kubernetes service is configured.
 
-On Windows, Docker Desktop must be running with its Linux engine available to
-the verifier's user account. If Compose reports that
-`//./pipe/dockerDesktopLinuxEngine` does not exist, start the installed Docker
-Desktop app (or use `docker desktop start`) and wait until `docker version`
-reports a server version. Then request a new native quality run. This startup
-failure occurs before tests execute; revive warnings earlier in the log do not
-establish a lint command failure. Do not remove service checks or enable short
-tests to bypass an unavailable daemon.
+The runner probes the selected Docker engine before creating any Compose
+resources and requires a Linux server. On Windows, if that probe fails and the
+current context selects `//./pipe/dockerDesktopLinuxEngine`, it starts the
+installed Docker Desktop with `docker desktop start --timeout 120` and checks
+readiness again. This happens inside the native quality run; a daemon observed
+in an earlier agent session does not establish verifier readiness. Explicit
+`DOCKER_HOST` overrides and other Docker contexts require their configured
+daemon to be available; the runner never changes contexts or engine mode.
+
+If automatic startup fails, start Docker Desktop as the verifier's user and
+wait until `docker version` reports a server version before requesting native
+quality again. Daemon readiness failures occur before tests execute; revive
+warnings earlier in the log do not establish a lint command failure. Missing
+prerequisites remain failures rather than silently switching to short tests.
 
 `make lint`, `.\make.cmd lint`, and canonical quality share the same revive
 command, formatter, and existing `@latest` tool version policy. Nested modules

@@ -1,11 +1,16 @@
 package main
 
 import (
+	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
+	"strings"
+	"time"
 )
 
 func runLint() error {
@@ -25,6 +30,9 @@ func runCommand(name string, args ...string) error {
 }
 
 func startServices() (func() error, error) {
+	if err := ensureDocker(); err != nil {
+		return nil, err
+	}
 	// A unique project owns only this invocation's containers. Never shut down
 	// the developer's default Compose project or reuse its service data.
 	dir, err := os.MkdirTemp("", "protoactor-quality-")
@@ -42,4 +50,42 @@ func startServices() (func() error, error) {
 		return nil, errors.Join(err, cleanup())
 	}
 	return cleanup, nil
+}
+
+func ensureDocker() error {
+	osType, err := dockerOutput("info", "--format", "{{.OSType}}")
+	if err != nil && runtime.GOOS == "windows" && os.Getenv("DOCKER_HOST") == "" {
+		// Only start the installed local Desktop engine selected by the current
+		// context. Never switch contexts or start Desktop for a remote daemon.
+		endpoint, contextErr := dockerOutput("context", "inspect", "--format", "{{.Endpoints.docker.Host}}")
+		if contextErr != nil {
+			return errors.Join(err, contextErr)
+		}
+		if endpoint == "npipe:////./pipe/dockerDesktopLinuxEngine" {
+			if startErr := runCommand("docker", "desktop", "start", "--timeout", "120"); startErr != nil {
+				return errors.Join(err, startErr)
+			}
+			osType, err = dockerOutput("info", "--format", "{{.OSType}}")
+		}
+	}
+	if err != nil {
+		return fmt.Errorf("Docker engine unavailable; start the configured Linux daemon before quality: %w", err)
+	}
+	if osType != "linux" {
+		return fmt.Errorf("quality services require a Linux Docker engine, got %q", osType)
+	}
+	return nil
+}
+
+func dockerOutput(args ...string) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "docker", args...)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	output, err := cmd.Output()
+	if err != nil {
+		return "", fmt.Errorf("docker %v: %w: %s", args, err, strings.TrimSpace(stderr.String()))
+	}
+	return strings.TrimSpace(string(output)), nil
 }
