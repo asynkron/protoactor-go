@@ -1,0 +1,207 @@
+// Command quality runs the root module's short tests and vet checks.
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"time"
+)
+
+type counts struct {
+	Total   int `json:"total"`
+	Passed  int `json:"passed"`
+	Failed  int `json:"failed"`
+	Skipped int `json:"skipped"`
+}
+
+type testID struct {
+	Suite string `json:"suite"`
+	Test  string `json:"test"`
+}
+
+type observation struct {
+	testID
+	Status        string `json:"status"`
+	DurationNanos int64  `json:"duration_nanos"`
+}
+
+type results struct {
+	Counts       counts        `json:"counts"`
+	Failures     []testID      `json:"failures,omitempty"`
+	Observations []observation `json:"observations"`
+}
+
+func main() {
+	var report results
+	err := report.run()
+	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
+		err = errors.Join(err, writeEvidence(dir, report, err))
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	c := report.Counts
+	fmt.Printf("Go tests: %d passed, %d failed, %d skipped\n", c.Passed, c.Failed, c.Skipped)
+	if c.Failed > 0 {
+		os.Exit(1)
+	}
+}
+
+func (r *results) run() error {
+	cmd := exec.Command("go", "test", "-json", "-short", "-vet=all", "-timeout=60s", "./...")
+	cmd.Stderr = os.Stderr
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+	if err := cmd.Start(); err != nil {
+		return err
+	}
+	err = r.collect(stdout, os.Stdout)
+	stdout.Close()
+	waitErr := cmd.Wait()
+	if err != nil {
+		return err
+	}
+	if r.Counts.Failed == 0 {
+		return waitErr
+	}
+	// Only a normal test failure can supply comparable baseline evidence.
+	if exit, ok := waitErr.(*exec.ExitError); !ok || exit.ExitCode() != 1 {
+		return fmt.Errorf("unexpected go test exit with %d failures: %v", r.Counts.Failed, waitErr)
+	}
+	return nil
+}
+
+// Package events delimit the stream but never count as tests. A build or
+// package failure without a failed test cannot be compared to a test baseline.
+func (r *results) collect(input io.Reader, log io.Writer) error {
+	decoder := json.NewDecoder(input)
+	type packageRun struct {
+		running map[string]bool
+		failed  bool
+		output  bytes.Buffer
+	}
+	packages := make(map[string]*packageRun)
+	var problem error
+	for {
+		var event struct {
+			Action, Package, Test, Output string
+			Elapsed                       float64
+		}
+		err := decoder.Decode(&event)
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return fmt.Errorf("decode go test output: %w", err)
+		}
+		id := testID{event.Package, event.Test}
+		pkg := packages[id.Suite]
+		switch event.Action {
+		case "build-output":
+			fmt.Fprint(log, event.Output)
+		case "build-fail":
+			problem = errors.New("go test reported a build failure")
+		case "start":
+			if pkg != nil || id.Suite == "" || id.Test != "" {
+				return fmt.Errorf("unexpected package start for %v", id)
+			}
+			packages[id.Suite] = &packageRun{running: make(map[string]bool)}
+		case "output":
+			if pkg != nil {
+				// Keep only the last 64 KiB of diagnostics per active package.
+				pkg.output.WriteString(event.Output)
+				if excess := pkg.output.Len() - 64*1024; excess > 0 {
+					pkg.output.Next(excess)
+				}
+			}
+		case "run":
+			if pkg == nil || id.Test == "" || pkg.running[id.Test] {
+				return fmt.Errorf("unexpected test start for %v", id)
+			}
+			pkg.running[id.Test] = true
+		case "pass", "fail", "skip":
+			if pkg == nil || id.Test != "" && !pkg.running[id.Test] {
+				return fmt.Errorf("unexpected %s for %v", event.Action, id)
+			}
+			if id.Test == "" {
+				if event.Action == "fail" {
+					fmt.Fprint(log, pkg.output.String())
+				}
+				if len(pkg.running) != 0 || (event.Action == "fail") != pkg.failed {
+					problem = fmt.Errorf("incomplete test results for package %s", id.Suite)
+				}
+				delete(packages, id.Suite)
+				continue
+			}
+			delete(pkg.running, id.Test)
+			r.record(id, event.Action, event.Elapsed)
+			if event.Action == "fail" {
+				pkg.failed = true
+				fmt.Fprintf(log, "FAIL %s %s\n", id.Suite, id.Test)
+			}
+		}
+	}
+	if problem != nil {
+		return problem
+	}
+	if len(packages) != 0 || r.Counts.Total == 0 {
+		return errors.New("go test produced incomplete or empty results")
+	}
+	return nil
+}
+
+func (r *results) record(id testID, action string, elapsed float64) {
+	item := observation{testID: id, DurationNanos: int64(elapsed * float64(time.Second))}
+	r.Counts.Total++
+	switch action {
+	case "pass":
+		item.Status = "passed"
+		r.Counts.Passed++
+	case "skip":
+		item.Status = "skipped"
+		r.Counts.Skipped++
+	case "fail":
+		item.Status = "failed"
+		r.Counts.Failed++
+		r.Failures = append(r.Failures, id)
+	}
+	r.Observations = append(r.Observations, item)
+}
+
+func writeEvidence(dir string, report results, problem error) error {
+	envelope := map[string]any{
+		"schema_version": "quality-evidence.v1",
+		"producer_id":    "go-tests",
+		"kind":           "test-results",
+		"payload_schema": "test-results.v1",
+	}
+	if problem == nil {
+		envelope["status"] = "complete"
+		envelope["payload"] = report
+	} else {
+		envelope["status"] = "translation_failed"
+		envelope["reason"] = problem.Error()
+	}
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	file, err := os.CreateTemp(dir, ".go-tests-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(file.Name())
+	err = json.NewEncoder(file).Encode(envelope)
+	if err = errors.Join(err, file.Close()); err != nil {
+		return err
+	}
+	return os.Rename(file.Name(), filepath.Join(dir, "go-tests.quality-evidence.json"))
+}

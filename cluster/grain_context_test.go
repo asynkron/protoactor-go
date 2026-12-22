@@ -7,6 +7,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/testkit"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // Test that a virtual actor (cluster kind) can access its ClusterIdentity via the
@@ -14,6 +15,7 @@ import (
 func TestVirtualActorContextHasClusterIdentity(t *testing.T) {
 	cp := newInmemoryProvider()
 	probe := testkit.NewTestProbe()
+	var probePID *actor.PID
 
 	kindName := "kind"
 	actorID := "myactor"
@@ -23,28 +25,29 @@ func TestVirtualActorContextHasClusterIdentity(t *testing.T) {
 	kind := NewKind(kindName, actor.PropsFromFunc(func(ctx actor.Context) {
 		switch ctx.Message().(type) {
 		case *ClusterInit:
-			probe.Context().Send(probe.Context().Self(), GetClusterIdentity(ctx))
-			probe.Context().Send(probe.Context().Self(), GetCluster(ctx.ActorSystem()))
+			ctx.Send(probePID, GetClusterIdentity(ctx))
+			ctx.Send(probePID, GetCluster(ctx.ActorSystem()))
 		}
 	}))
 
 	c := newClusterForTest("mycluster", cp, WithKinds(kind))
 	c.StartMember()
+	defer c.Shutdown(true)
 	cp.publishClusterTopologyEvent()
 
-	c.ActorSystem.Root.Spawn(actor.PropsFromProducer(func() actor.Actor { return probe }))
+	// Spawn returns a usable PID before the probe processes Started.
+	probePID = c.ActorSystem.Root.Spawn(actor.PropsFromProducer(func() actor.Actor { return probe }))
 
 	pid := c.Get(actorID, kindName)
-	assert.NotNil(t, pid)
+	require.NotNil(t, pid)
 
 	ci, err := testkit.GetNextMessageOf[*ClusterIdentity](probe, time.Second)
-	assert.NoError(t, err)
-	assert.NotNil(t, ci)
+	require.NoError(t, err)
+	require.NotNil(t, ci)
 	assert.Equal(t, actorID, ci.Identity)
 	assert.Equal(t, kindName, ci.Kind)
 
 	cl, err := testkit.GetNextMessageOf[*Cluster](probe, time.Second)
-	assert.NoError(t, err)
-	assert.NotNil(t, cl)
-	assert.Equal(t, c, cl)
+	require.NoError(t, err)
+	assert.Same(t, c, cl)
 }
