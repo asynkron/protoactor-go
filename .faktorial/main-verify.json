@@ -1,0 +1,15 @@
+{
+  "schema_version": "main-verify.v2",
+  "name": "Go quality",
+  "commands": ["go run ./internal/quality"],
+  "timeout": "15m",
+  "evidence": [
+    {
+      "command": "go run ./internal/quality",
+      "producer_id": "go-tests",
+      "kind": "test-results",
+      "payload_schema": "test-results.v1",
+      "required": true
+    }
+  ]
+}
