@@ -71,7 +71,7 @@ func (p *inmemoryProvider) StartClient(c *Cluster) error {
 	return nil
 }
 
-func (p *inmemoryProvider) Shutdown(graceful bool) error {
+func (p *inmemoryProvider) Shutdown(_ bool) error {
 	delete(p.members, p.self.Id)
 
 	return nil
@@ -106,11 +106,11 @@ func (l *fakeIdentityLookup) RemovePid(identity *ClusterIdentity, pid *actor.PID
 	}
 }
 
-func (lu *fakeIdentityLookup) Setup(cluster *Cluster, kinds []string, isClient bool) {
-	lu.cluster = cluster
+func (l *fakeIdentityLookup) Setup(cluster *Cluster, _ []string, _ bool) {
+	l.cluster = cluster
 }
 
-func (lu *fakeIdentityLookup) Shutdown() {
+func (l *fakeIdentityLookup) Shutdown() {
 }
 
 func newClusterForTest(name string, cp ClusterProvider, opts ...ConfigOption) *Cluster {

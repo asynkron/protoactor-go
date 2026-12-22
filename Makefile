@@ -1,4 +1,4 @@
-.PHONY: all test
+.PHONY: all test quality worktree
 
 all: build
 
@@ -8,10 +8,17 @@ proto:
 build:
 	@go build ./...
 
+quality:
+	@go run ./internal/quality
+
+# Faktorial runs setup from the main checkout for the assigned worktree.
+FAKTORIAL_WORKTREE_PATH ?= .
+worktree:
+	@go -C "$(FAKTORIAL_WORKTREE_PATH)" mod download
 
 # {{{ test
 
-PACKAGES := $(shell go list ./... | grep -v "/examples/" | grep -v "/persistence" | grep -v "/scheduler")
+PACKAGES = $(shell go list ./... | grep -v "/examples/" | grep -v "/persistence" | grep -v "/scheduler")
 
 
 
@@ -43,7 +50,7 @@ bench:
 
 # {{{ benchmark
 
-packages_benchmark := $(shell go list ./... | grep -v "/log")
+packages_benchmark = $(shell go list ./... | grep -v "/log")
 
 benchmark:
 	go test -benchmem -run=^$ $(packages_benchmark) -bench ^Benchmark$(t).*$

@@ -1,75 +1,54 @@
 package automanaged
 
 import (
+	"sync"
 	"testing"
 	"time"
 
-	"github.com/asynkron/protoactor-go/cluster/identitylookup/disthash"
-
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/cluster"
+	"github.com/asynkron/protoactor-go/cluster/identitylookup/disthash"
 	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestMemberList_Broadcast(t *testing.T) {
-	c := startNode()
-	defer c.Shutdown(true)
-
-	var receivedEvent *cluster.GrainRequest
-
-	for i := 1; i < 20; i++ { // retry several times as we don't know when the cluster will be ready
-		var ok bool
-		if receivedEvent, ok = trySendAndReceiveMessage(t, c, 0xBEEF); ok {
-			break
-		}
-	}
-
-	assert.Equal(t, int32(0xBEEF), receivedEvent.MethodIndex)
-}
-
-func startNode() *cluster.Cluster {
 	system := actor.NewActorSystem()
+	config := cluster.Configure("my-cluster", New(), disthash.New(), remote.Configure("127.0.0.1", 0))
+	c := cluster.New(system, config)
 
-	provider := New()
-	config := remote.Configure("localhost", 0)
-
-	lookup := disthash.New()
-	clusterConfig := cluster.Configure("my-cluster", provider, lookup, config)
-	cluster := cluster.New(system, clusterConfig)
-
-	cluster.StartMember()
-
-	return cluster
-}
-
-func subscribe(c *cluster.Cluster) (events <-chan *cluster.GrainRequest, cancel func()) {
-	eventChan := make(chan *cluster.GrainRequest, 1)
-
-	subscription := c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
-		if event, ok := evt.(*cluster.GrainRequest); ok {
-			eventChan <- event
+	// Discovery may retry after StartMember returns. Wait for our own join before broadcasting.
+	joined := make(chan struct{})
+	markJoined := sync.OnceFunc(func() { close(joined) })
+	events := make(chan *cluster.GrainRequest, 1)
+	subscription := system.EventStream.Subscribe(func(evt any) {
+		switch event := evt.(type) {
+		case *cluster.ClusterTopology:
+			for _, member := range event.Joined {
+				if member.Id == system.ID {
+					markJoined()
+				}
+			}
+		case *cluster.GrainRequest:
+			events <- event
 		}
 	})
 
-	return eventChan, func() { c.ActorSystem.EventStream.Unsubscribe(subscription) }
-}
-
-func trySendAndReceiveMessage(t *testing.T, c *cluster.Cluster, methodIndex int32) (receivedEvent *cluster.GrainRequest, ok bool) {
-	events, cancel := subscribe(c)
-
-	time.Sleep(500 * time.Millisecond)
-
-	c.MemberList.BroadcastEvent(&cluster.GrainRequest{MethodIndex: methodIndex}, true)
+	c.StartMember()
+	defer c.Shutdown(true)
+	defer system.EventStream.Unsubscribe(subscription)
 
 	select {
-	case receivedEvent = <-events:
-		ok = true
-	case <-time.After(1 * time.Second):
-		t.Error("Timed out waiting for the event to arrive")
+	case <-joined:
+	case <-time.After(5 * time.Second):
+		t.Fatal("local member did not join the cluster")
 	}
 
-	cancel()
-
-	return
+	c.MemberList.BroadcastEvent(&cluster.GrainRequest{MethodIndex: 0xBEEF}, true)
+	select {
+	case received := <-events:
+		assert.Equal(t, int32(0xBEEF), received.MethodIndex)
+	case <-time.After(time.Second):
+		t.Fatal("local member did not receive the broadcast")
+	}
 }
