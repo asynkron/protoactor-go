@@ -1,0 +1,84 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "runs": [
+      {
+        "duration_ms": 2522,
+        "finished_at": "2026-12-22T15:27:00.519179Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "unknown",
+        "record_id": 12402,
+        "revision": "1e6fdb9cbc357503c8d0c25ff0281f722844ba9e",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 2598,
+        "finished_at": "2026-12-22T15:26:36.58233Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "unknown",
+        "record_id": 12401,
+        "revision": "eeb45e8345aff2ffa3934c8fda4f3b84a47a2b5c",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 2507,
+        "finished_at": "2026-12-22T15:26:09.53913Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "unknown",
+        "record_id": 12400,
+        "revision": "28267b1126a3ba5482104b06b3dece06a2db9018",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 1974,
+        "finished_at": "2026-12-22T15:25:45.611293Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "unknown",
+        "record_id": 12399,
+        "revision": "94e45377b852108422eb781620fd1b394881d2fb",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 2655,
+        "finished_at": "2026-12-22T15:25:22.686601Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "unknown",
+        "record_id": 12398,
+        "revision": "b03de480e87419d8da3d262b2c6eda9e968166be",
+        "state": "fail"
+      }
+    ],
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 12402,
+      "source_origin": "durable_quality_run_fallback",
+      "timed_events": 0,
+      "truncated": false
+    }
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+  "observed_at": "2026-12-22T15:27:01.906143324Z",
+  "query": {
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 5
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
