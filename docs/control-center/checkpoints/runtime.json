@@ -1,0 +1,10 @@
+{
+  "cursor": {
+    "epoch": "add68bd9474b5e5947e5",
+    "observed_at": "2026-12-22T15:27:29.691202528Z"
+  },
+  "fact_id": "runtime-20261222t152729z",
+  "observed_at": "2026-12-22T15:27:29.691202528Z",
+  "schema_version": "runtime.v1",
+  "source": "runtime"
+}

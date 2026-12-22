@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "at": "2026-12-22T15:27:24.621937352Z",
+      "goroutines": 83,
+      "heap_alloc_bytes": 68262696,
+      "heap_in_use_bytes": 84303872,
+      "num_gc": 49,
+      "process_cpu_percent": 3.8,
+      "process_rss_bytes": 164364288,
+      "stack_in_use_bytes": 1540096
+    },
+    {
+      "at": "2026-12-22T15:27:29.691202528Z",
+      "goroutines": 82,
+      "heap_alloc_bytes": 73608584,
+      "heap_in_use_bytes": 88178688,
+      "num_gc": 49,
+      "process_cpu_percent": 3.8,
+      "process_rss_bytes": 164368384,
+      "stack_in_use_bytes": 1540096
+    }
+  ],
+  "limitations": "Two instantaneous readings from one serving process. Missing fields are unknown. An increase alone cannot establish a leak.",
+  "observed_at": "2026-12-22T15:27:29.691202528Z",
+  "query": {
+    "epoch": "add68bd9474b5e5947e5",
+    "mode": "lightweight",
+    "reset_at": "2026-12-22T15:03:38.860901075Z",
+    "runtime": "b2c6c1c05accbb808cd1",
+    "scope": "serving_process",
+    "started_at": "2026-12-22T15:03:37.827835957Z",
+    "supported": [
+      "host",
+      "history",
+      "host.process_cpu_percent",
+      "host.process_rss_bytes"
+    ],
+    "tool": "get_project_runtime_metrics",
+    "unavailable": [
+      "worker_resources"
+    ]
+  },
+  "schema_version": "runtime.v1",
+  "source": "runtime"
+}

@@ -1,0 +1,31 @@
+{
+  "component": "Runtime resources",
+  "evidence": [
+    {
+      "label": "Runtime resources · 2026-12-22T15:27:29.691202528Z",
+      "path": "docs/control-center/evidence/runtime/runtime-20261222t152729z.json"
+    }
+  ],
+  "id": "runtime-20261222t152729z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "delta": {
+      "goroutines": -1,
+      "heap_alloc_bytes": 5345888,
+      "heap_in_use_bytes": 3874816,
+      "num_gc": 0,
+      "process_rss_bytes": 4096,
+      "stack_in_use_bytes": 0
+    },
+    "latest_cpu_percent": 3.8,
+    "latest_rss_bytes": 164368384,
+    "observed_at": "2026-12-22T15:27:29.691202528Z",
+    "seconds": 5.069265176
+  },
+  "schema_version": "fact.v2",
+  "source_type": "runtime",
+  "state": "observed",
+  "summary": "Two process readings 5.07 seconds apart covered 0 garbage collections. Resident memory changed by +4096 bytes.",
+  "title": "Runtime resources · 2026-12-22 15:27 UTC"
+}
