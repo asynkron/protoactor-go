@@ -4,6 +4,7 @@ package cluster
 
 import (
 	"log/slog"
+	"sync"
 	"time"
 
 	"github.com/asynkron/gofun/set"
@@ -26,7 +27,7 @@ type GossipActor struct {
 	gossip               *Informer
 
 	// Cache each active member's gossip actor name after discovery.
-	peerActors map[string]string
+	peerActors *sync.Map
 
 	throttler actor.ShouldThrottle
 }
@@ -39,7 +40,7 @@ func NewGossipActor(requestTimeout time.Duration, myID string, getBlockedMembers
 	gossipActor := GossipActor{
 		gossipRequestTimeout: requestTimeout,
 		gossip:               informer,
-		peerActors:           make(map[string]string),
+		peerActors:           new(sync.Map),
 	}
 
 	gossipActor.throttler = actor.NewThrottleWithLogger(logger, 3, 60*time.Second, func(logger *slog.Logger, counter int32) {
@@ -80,11 +81,12 @@ func (ga *GossipActor) Receive(ctx actor.Context) {
 		if r.ClusterTopology != nil {
 			ga.gossip.setLocalMemberID(localMemberID(r.Members, ctx.ActorSystem()))
 			ga.gossip.UpdateClusterTopology(r.ClusterTopology)
-			for id := range ga.peerActors {
-				if _, active := ga.gossip.activeMemberIDs[id]; !active {
-					delete(ga.peerActors, id)
+			ga.peerActors.Range(func(id, _ any) bool {
+				if _, active := ga.gossip.activeMemberIDs[id.(string)]; !active {
+					ga.peerActors.Delete(id)
 				}
-			}
+				return true
+			})
 		}
 	case *ClusterTopology:
 		// Only the local provider may change membership.
@@ -125,10 +127,10 @@ func (ga *GossipActor) onGossipRequest(memberID string, state *GossipState, lega
 	rejected := state == nil || cluster == nil || !cluster.acceptsGossip(memberID, ctx.Sender())
 	if !rejected {
 		if legacy {
-			ga.peerActors[memberID] = legacyGossipActorName
+			ga.rememberPeer(memberID, legacyGossipActorName)
 			state = translateGossipKeys(state, currentGossipKeys)
 		} else {
-			ga.peerActors[memberID] = DefaultGossipActorName
+			ga.rememberPeer(memberID, DefaultGossipActorName)
 		}
 		ga.ReceiveState(state, ctx)
 	}
@@ -205,18 +207,25 @@ func (ga *GossipActor) discoverGossipActor(member *Member, delta *MemberStateDel
 			return
 		}
 		if _, ok := res.(*actor.Touched); err == nil && ok {
-			ga.peerActors[member.Id] = name
+			ga.rememberPeer(member.Id, name)
 			ga.sendGossipForMember(member, delta, ctx)
 		}
 	})
 }
 
+func (ga *GossipActor) rememberPeer(id, name string) {
+	if current, _ := ga.peerActors.Load(id); current != name {
+		ga.peerActors.Store(id, name)
+	}
+}
+
 func (ga *GossipActor) sendGossipForMember(member *Member, delta *MemberStateDelta, ctx actor.Context) {
-	name := ga.peerActors[member.Id]
-	if name == "" {
+	value, ok := ga.peerActors.Load(member.Id)
+	if !ok {
 		ga.discoverGossipActor(member, delta, DefaultGossipActorName, ctx)
 		return
 	}
+	name := value.(string)
 	if ga.throttler() == actor.Open {
 		ctx.Logger().Debug("Sending GossipRequest", slog.String("MemberId", member.Id))
 	}
@@ -232,7 +241,7 @@ func (ga *GossipActor) sendGossipForMember(member *Member, delta *MemberStateDel
 	ctx.ReenterAfter(future, func(res any, err error) {
 		if err != nil {
 			if err == actor.ErrDeadLetter {
-				delete(ga.peerActors, member.Id)
+				ga.peerActors.CompareAndDelete(member.Id, name)
 			}
 			ctx.Logger().Debug("Gossip request failed", slog.String("memberID", member.Id), slog.Any("error", err))
 			return

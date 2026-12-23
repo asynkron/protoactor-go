@@ -291,17 +291,19 @@ func TestEndpointReader_ProtectsInfrastructureActorsAndBatchLimits(t *testing.T)
 	})
 	defer sys.EventStream.Unsubscribe(sub)
 
-	err = r.edpReader.onMessageBatch(&MessageBatch{
-		TypeNames: []string{"cluster.ClusterTopology", "app.CustomBroadcast"},
-		Targets:   []string{"eventstream"},
-		Envelopes: []*MessageEnvelope{
-			{Target: 0, TypeId: 0, SerializerId: 1, MessageData: []byte(`{}`)},
-			{Target: 0, TypeId: 1, SerializerId: 1, MessageData: []byte(`{}`)},
-		},
-	})
-	require.NoError(t, err)
+	for _, target := range []string{"eventstream", "$eventstream"} {
+		err = r.edpReader.onMessageBatch(&MessageBatch{
+			TypeNames: []string{"cluster.ClusterTopology", "app.CustomBroadcast"},
+			Targets:   []string{target},
+			Envelopes: []*MessageEnvelope{
+				{Target: 0, TypeId: 0, SerializerId: 1, MessageData: []byte(`{}`)},
+				{Target: 0, TypeId: 1, SerializerId: 1, MessageData: []byte(`{}`)},
+			},
+		})
+		require.NoError(t, err)
+	}
 	assert.Equal(t, int32(0), topologyEvents.Load())
-	assert.Equal(t, int32(1), customEvents.Load())
+	assert.Equal(t, int32(2), customEvents.Load())
 }
 
 func TestEndpointWatcher_IgnoresUnrequestedRemoteTerminate(t *testing.T) {
@@ -407,8 +409,15 @@ func (w *watchRegistration) MessageReceived(message any) {
 }
 
 func TestRemoteWatchAddressAlias(t *testing.T) {
-	for _, host := range []string{"127.0.0.1", "localhost"} {
-		t.Run(host, func(t *testing.T) {
+	for _, tc := range []struct {
+		name, host   string
+		connectFirst bool
+	}{
+		{"advertised", "127.0.0.1", false},
+		{"alias", "localhost", false},
+		{"alias_with_advertised_connection", "localhost", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
 			start := func() *actor.ActorSystem {
 				sys := actor.NewActorSystem()
 				t.Cleanup(sys.Shutdown)
@@ -419,10 +428,22 @@ func TestRemoteWatchAddressAlias(t *testing.T) {
 			}
 			server, client := start(), start()
 			notice := &watchRegistration{registered: make(chan struct{}, 1)}
-			target := server.Root.Spawn(actor.PropsFromFunc(func(actor.Context) {}, actor.WithMailbox(actor.Unbounded(notice))))
+			target := server.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
+				if _, ok := ctx.Message().(*ActorPidRequest); ok {
+					ctx.Respond(&ActorPidResponse{Pid: ctx.Self()})
+				}
+			}, actor.WithMailbox(actor.Unbounded(notice))))
+			if tc.connectFirst {
+				// Traffic to the advertised address creates an independent
+				// endpoint whose watcher has no record of the alias watch.
+				pid := actor.NewPID(server.Address(), target.Id)
+				reply, err := client.Root.RequestFuture(pid, &ActorPidRequest{}, 5*time.Second).Result()
+				require.NoError(t, err)
+				require.IsType(t, &ActorPidResponse{}, reply)
+			}
 			_, port, err := net.SplitHostPort(server.Address())
 			require.NoError(t, err)
-			watched := actor.NewPID(net.JoinHostPort(host, port), target.Id)
+			watched := actor.NewPID(net.JoinHostPort(tc.host, port), target.Id)
 			terminated := make(chan *actor.Terminated, 1)
 			watcher := client.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
 				switch msg := ctx.Message().(type) {

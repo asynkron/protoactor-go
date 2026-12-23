@@ -16,10 +16,11 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func endpointWriterProducer(remote *Remote, address string, config *Config) actor.Producer {
+func endpointWriterProducer(remote *Remote, lazy *endpointLazy, config *Config) actor.Producer {
 	return func() actor.Actor {
 		return &endpointWriter{
-			address: address,
+			address: lazy.address,
+			lazy:    lazy,
 			config:  config,
 			remote:  remote,
 		}
@@ -29,6 +30,7 @@ func endpointWriterProducer(remote *Remote, address string, config *Config) acto
 type endpointWriter struct {
 	config       *Config
 	address      string
+	lazy         *endpointLazy
 	conn         *grpc.ClientConn
 	stream       Remoting_ReceiveClient
 	streamCancel context.CancelFunc
@@ -133,11 +135,8 @@ func (state *endpointWriter) initializeInternal() error {
 	state.stream = stream
 	state.streamCancel = cancel
 	established = true
-	if manager := state.remote.edpManager; manager != nil && response.MemberId != "" {
-		if entry, ok := manager.connections.Load(state.address); ok {
-			memberID := response.MemberId
-			entry.(*endpointLazy).peerID.Store(&memberID)
-		}
+	if state.lazy != nil {
+		state.lazy.setPeerID(response.MemberId)
 	}
 
 	go func() {

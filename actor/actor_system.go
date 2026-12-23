@@ -101,7 +101,9 @@ func NewActorSystemWithConfig(config *Config) *ActorSystem {
 	SubscribeSupervision(system)
 	system.Extensions.Register(NewMetrics(system, config.MetricsProvider))
 
-	system.ProcessRegistry.Add(NewEventStreamProcess(system), "eventstream")
+	stream := NewEventStreamProcess(system)
+	system.ProcessRegistry.Add(stream, "eventstream")
+	system.ProcessRegistry.Add(stream, "$eventstream") // Proto.Actor .NET
 	system.stopper = make(chan struct{})
 
 	system.Logger().Info("actor system started", slog.String("id", system.ID))

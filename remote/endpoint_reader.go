@@ -22,7 +22,7 @@ import (
 // reserved: user actors named guardian-service must keep normal semantics.
 func isProtectedInfrastructurePID(id string) bool {
 	switch id {
-	case "activator", "EndpointSupervisor", "deadletter", "eventstream", "$gossip", "gossip", "partition-activator", "$pubsub-delivery":
+	case "activator", "EndpointSupervisor", "deadletter", "eventstream", "$eventstream", "$gossip", "gossip", "partition-activator", "$pubsub-delivery":
 		return true
 	}
 	return strings.HasPrefix(id, "EndpointSupervisor/")
@@ -264,7 +264,7 @@ func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerCon
 				s.remote.Logger().Warn("EndpointReader blocked remote PoisonPill targeting protected infrastructure actor", slog.String("pid", target.Id))
 				continue
 			}
-			if target.Id == "eventstream" && typeName == "cluster.ClusterTopology" {
+			if (target.Id == "eventstream" || target.Id == "$eventstream") && typeName == "cluster.ClusterTopology" {
 				s.remote.Logger().Warn("EndpointReader blocked remote ClusterTopology targeting local eventstream")
 				continue
 			}

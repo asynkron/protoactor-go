@@ -42,8 +42,9 @@ type Gossiper struct {
 	cluster *Cluster
 
 	// The actor PID
-	pid       *actor.PID
-	legacyPID *actor.PID
+	pid        *actor.PID
+	legacyPID  *actor.PID
+	peerActors sync.Map // member ID to discovered gossip actor name, also used by BroadcastEvent
 
 	// Channel use to stop the gossip loop
 	close                chan struct{}
@@ -282,7 +283,7 @@ func (g *Gossiper) StartGossiping() error {
 	var err error
 	g.cluster.Logger().Info("Starting gossip")
 	g.pid, err = g.cluster.ActorSystem.Root.SpawnNamed(actor.PropsFromProducerWithActorSystem(func(system *actor.ActorSystem) actor.Actor {
-		return NewGossipActor(
+		ga := NewGossipActor(
 			g.cluster.Config.GossipRequestTimeout,
 			g.cluster.ActorSystem.ID,
 			func() set.Set[string] {
@@ -292,6 +293,8 @@ func (g *Gossiper) StartGossiping() error {
 			g.cluster.Config.GossipMaxSend,
 			system,
 		)
+		ga.peerActors = &g.peerActors
+		return ga
 	}), g.GossipActorName)
 	if err != nil {
 		g.cluster.Logger().Error("Failed to start gossip actor", slog.Any("error", err))

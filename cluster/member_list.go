@@ -67,9 +67,9 @@ func (ml *MemberList) stopMemberList() {
 
 // InitializeTopologyConsensus registers a consensus check for the cluster topology hash.
 func (ml *MemberList) InitializeTopologyConsensus() {
-	ml.topologyConsensus = ml.cluster.Gossip.RegisterConsensusCheck(TopologyKey, func(any *anypb.Any) (uint64, error) {
+	ml.topologyConsensus = ml.cluster.Gossip.RegisterConsensusCheck(TopologyKey, func(value *anypb.Any) (uint64, error) {
 		var topology ClusterTopology
-		if err := any.UnmarshalTo(&topology); err != nil {
+		if err := value.UnmarshalTo(&topology); err != nil {
 			ml.cluster.Logger().Error("could not unpack topology message", slog.Any("error", err))
 			return 0, err
 		}
@@ -280,7 +280,15 @@ func (ml *MemberList) BroadcastEvent(message interface{}, includeSelf bool) {
 			continue
 		}
 
-		pid := actor.NewPID(m.Address(), "eventstream")
+		// New Go peers and Proto.Cluster share the prefixed process name.
+		// Before discovery use the name understood by older Go members.
+		name := "eventstream"
+		if g := ml.cluster.Gossip; g != nil {
+			if gossipName, _ := g.peerActors.Load(m.Id); gossipName == DefaultGossipActorName {
+				name = "$eventstream"
+			}
+		}
+		pid := actor.NewPID(m.Address(), name)
 		ml.cluster.ActorSystem.Root.Send(pid, message)
 	}
 }

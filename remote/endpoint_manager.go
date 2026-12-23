@@ -3,6 +3,7 @@ package remote
 import (
 	"context"
 	"log/slog"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -12,7 +13,7 @@ import (
 )
 
 type endpointLazy struct {
-	peerID   atomic.Pointer[string]
+	peerID   string // protected by manager.peersMu
 	unloaded atomic.Bool
 	once     sync.Once
 	endpoint atomic.Value
@@ -35,7 +36,7 @@ func (el *endpointLazy) connect() {
 		return
 	}
 	system := em.remote.actorSystem
-	response, err := system.Root.RequestFuture(em.endpointSupervisor, el.address, -1).Result()
+	response, err := system.Root.RequestFuture(em.endpointSupervisor, el, -1).Result()
 	if err != nil {
 		system.Logger().Error("failed to connect to remote address", slog.String("address", el.address), slog.Any("error", err))
 		return
@@ -58,6 +59,31 @@ func (el *endpointLazy) Get() *endpoint {
 	return ep
 }
 
+// setPeerID indexes all addresses used to reach a peer. Termination delivery
+// reads snapshots outside the lock, so never overwrite an existing slice.
+func (el *endpointLazy) setPeerID(id string) {
+	em := el.manager
+	em.peersMu.Lock()
+	defer em.peersMu.Unlock()
+	if el.peerID == id || em.stopped.Load() {
+		return
+	}
+	if old := el.peerID; old != "" {
+		peers := em.peers[old]
+		if len(peers) == 1 {
+			delete(em.peers, old)
+		} else {
+			i := slices.Index(peers, el)
+			em.peers[old] = slices.Delete(slices.Clone(peers), i, i+1)
+		}
+		el.peerID = ""
+	}
+	if id != "" && !el.unloaded.Load() {
+		el.peerID = id
+		em.peers[id] = append(em.peers[id], el)
+	}
+}
+
 type endpoint struct {
 	writer  *actor.PID
 	watcher *actor.PID
@@ -71,6 +97,8 @@ type endpointManager struct {
 	ctx                       context.Context
 	cancel                    context.CancelFunc
 	connections               *sync.Map
+	peersMu                   sync.RWMutex
+	peers                     map[string][]*endpointLazy
 	remote                    *Remote
 	endpointSub               *eventstream.Subscription
 	endpointSupervisor        *actor.PID
@@ -85,6 +113,7 @@ func newEndpointManager(r *Remote) *endpointManager {
 		ctx:                       ctx,
 		cancel:                    cancel,
 		connections:               &sync.Map{},
+		peers:                     make(map[string][]*endpointLazy),
 		remote:                    r,
 		endpointReaderConnections: &sync.Map{},
 	}
@@ -135,6 +164,9 @@ func (em *endpointManager) stop() {
 		em.remote.Logger().Error("stop endpoint supervisor failed", slog.Any("error", err))
 	}
 	em.connections.Clear()
+	em.peersMu.Lock()
+	clear(em.peers)
+	em.peersMu.Unlock()
 	if em.endpointReaderConnections != nil {
 		em.endpointReaderConnections.Range(func(key interface{}, value interface{}) bool {
 			if rs, ok := value.(*readerStream); ok {
@@ -204,35 +236,34 @@ func (em *endpointManager) remoteTerminate(msg *remoteTerminate, peer *ServerCon
 	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
-	// Only existing connections may carry a termination. The writer learns
-	// the peer ID before sending a watch. The peer may advertise a different
-	// address from the one used to dial it, e.g. 127.0.0.1 instead of localhost.
-	deliver := func(lazy *endpointLazy) {
+	// A peer reports its advertised address, even for watches registered via
+	// another address. Each watcher checks its own active registrations.
+	em.peersMu.RLock()
+	var endpoints []*endpointLazy
+	if peer.GetAddress() == msg.Watchee.Address {
+		endpoints = em.peers[peer.GetMemberId()]
+	}
+	// A peer that omitted its ID on the outbound handshake can only be
+	// matched by the exact address. Never accept a known, different ID.
+	if entry, ok := em.connections.Load(msg.Watchee.Address); ok {
+		lazy := entry.(*endpointLazy)
+		if lazy.peerID == "" || (len(endpoints) == 0 && lazy.peerID == peer.GetMemberId()) {
+			endpoints = append(slices.Clone(endpoints), lazy)
+		}
+	}
+	em.peersMu.RUnlock()
+	for _, lazy := range endpoints {
 		ep, _ := lazy.endpoint.Load().(*endpoint)
 		if ep == nil || lazy.unloaded.Load() {
-			return
-		}
-		id := lazy.peerID.Load()
-		if id != nil && *id != peer.GetMemberId() {
-			return
+			continue
 		}
 		if lazy.address == msg.Watchee.Address {
 			em.remote.actorSystem.Root.Send(ep.watcher, msg)
-		} else if id != nil && *id != "" && peer.GetAddress() == msg.Watchee.Address {
+		} else {
 			watchee := actor.NewPID(lazy.address, msg.Watchee.Id)
 			watchee.RequestId = msg.Watchee.RequestId
 			em.remote.actorSystem.Root.Send(ep.watcher, &remoteTerminate{Watcher: msg.Watcher, Watchee: watchee})
 		}
-	}
-	if entry, ok := em.connections.Load(msg.Watchee.Address); ok {
-		deliver(entry.(*endpointLazy))
-		return
-	}
-	if peer.GetMemberId() != "" && peer.GetAddress() == msg.Watchee.Address {
-		em.connections.Range(func(_, value any) bool {
-			deliver(value.(*endpointLazy))
-			return true
-		})
 	}
 }
 
@@ -316,6 +347,7 @@ func (em *endpointManager) removeEndpoint(msg *EndpointTerminatedEvent) {
 	if ok {
 		le := v.(*endpointLazy)
 		if le.unloaded.CompareAndSwap(false, true) {
+			le.setPeerID("")
 			em.connections.Delete(msg.Address)
 			ep := le.Get()
 			if ep == nil {
@@ -339,10 +371,11 @@ func newEndpointSupervisor(remote *Remote) actor.Actor {
 }
 
 func (state *endpointSupervisor) Receive(ctx actor.Context) {
-	if address, ok := ctx.Message().(string); ok {
+	if lazy, ok := ctx.Message().(*endpointLazy); ok {
+		address := lazy.address
 		ctx.Logger().Debug("EndpointSupervisor spawning EndpointWriter and EndpointWatcher", slog.String("address", address))
 		e := &endpoint{
-			writer:  state.spawnEndpointWriter(state.remote, address, ctx),
+			writer:  state.spawnEndpointWriter(state.remote, lazy, ctx),
 			watcher: state.spawnEndpointWatcher(state.remote, address, ctx),
 		}
 		ctx.Logger().Debug("id", slog.String("ewr", e.writer.Id), slog.String("ewa", e.watcher.Id))
@@ -359,9 +392,9 @@ func (state *endpointSupervisor) HandleFailure(actorSystem *actor.ActorSystem, s
 	supervisor.StopChildren(child)
 }
 
-func (state *endpointSupervisor) spawnEndpointWriter(remote *Remote, address string, ctx actor.Context) *actor.PID {
+func (state *endpointSupervisor) spawnEndpointWriter(remote *Remote, lazy *endpointLazy, ctx actor.Context) *actor.PID {
 	props := actor.
-		PropsFromProducer(endpointWriterProducer(remote, address, remote.config),
+		PropsFromProducer(endpointWriterProducer(remote, lazy, remote.config),
 			actor.WithMailbox(endpointWriterMailboxProducer(remote.config.EndpointWriterBatchSize, remote.config.EndpointWriterQueueSize)))
 	pid := ctx.Spawn(props)
 	return pid
