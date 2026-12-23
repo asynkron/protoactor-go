@@ -1,4 +1,4 @@
-.PHONY: all test quality worktree lint
+.PHONY: all test quality worktree
 
 all: build
 

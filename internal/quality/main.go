@@ -54,10 +54,17 @@ func main() {
 		}
 		return
 	}
+
 	var report results
 	// Run tests even when lint fails, but never publish complete acceptance
 	// evidence when a required lint or service prerequisite failed.
-	err := errors.Join(lintErr, report.run())
+	err := lintErr
+	environment, cleanup, testErr := startServices()
+	if testErr == nil {
+		testErr = report.run(environment)
+		err = errors.Join(err, cleanup())
+	}
+	err = errors.Join(err, testErr)
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
 		err = errors.Join(err, writeEvidence(dir, report, err))
 	}
@@ -72,33 +79,31 @@ func main() {
 	}
 }
 
-func (r *results) run() (problem error) {
-	cleanup, err := prepareServices()
-	if err != nil {
-		return err
-	}
-	defer func() { problem = errors.Join(problem, cleanup()) }()
+func (r *results) run(environment []string) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
 	var problems []error
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
-		if err := r.runModule(module); err != nil {
+		if err := r.runModule(module, environment); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
 	return errors.Join(problems...)
 }
 
-func (r *results) runModule(module string) error {
+func (r *results) runModule(module string, environment []string) error {
 	before := r.Counts
-	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all", "-timeout=60s"}
+	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all"}
 	if module == "." {
-		args = append(args, "-count=1", "-timeout=5m")
+		// Packages share fixed integration-test ports, so run them serially.
+		// Disable caching so each run exercises its own service instances.
+		args = append(args, "-count=1", "-p=1", "-timeout=10m")
 	} else {
-		args = append(args, "-short")
+		args = append(args, "-short", "-timeout=60s")
 	}
 	cmd := exec.Command("go", append(args, "./...")...)
+	cmd.Env = append(os.Environ(), environment...)
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {

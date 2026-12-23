@@ -1,6 +1,7 @@
 package zk
 
 import (
+	"os"
 	"testing"
 	"time"
 
@@ -14,13 +15,6 @@ import (
 
 type ZookeeperTestSuite struct {
 	suite.Suite
-}
-
-func (suite *ZookeeperTestSuite) SetupTest() {
-
-}
-
-func (suite *ZookeeperTestSuite) TearDownTest() {
 }
 
 func TestZookeeperTestSuite(t *testing.T) {
@@ -41,7 +35,11 @@ func (cs *ClusterAndSystem) Shutdown() {
 }
 
 func (suite *ZookeeperTestSuite) start(name string, opts ...cluster.ConfigOption) *ClusterAndSystem {
-	cp, err := New([]string{`localhost:8000`})
+	endpoint := os.Getenv("PROTOACTOR_TEST_ZK_ADDR")
+	if endpoint == "" {
+		endpoint = "localhost:8000"
+	}
+	cp, err := New([]string{endpoint})
 	suite.Require().NoError(err)
 	remoteConfig := remote.Configure("localhost", 0)
 	config := cluster.Configure(name, cp, disthash.New(), remoteConfig, opts...)

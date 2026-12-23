@@ -56,10 +56,12 @@ func TestEndpointReaderConnectionCleanup(t *testing.T) {
 		{name: "manager shutdown", err: io.EOF, shutdown: true},
 	} {
 		t.Run(scenario.name, func(t *testing.T) {
-			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-			defer cancel()
 			remote := NewRemote(actor.NewActorSystem(), Configure("localhost", 0))
 			remote.edpManager = newEndpointManager(remote)
+			// Bound reader execution, without charging actor-system setup against
+			// the transport harness deadline.
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
 			stream := &controlledReaderStream{
 				ctx: ctx, reading: make(chan struct{}), received: make(chan error, 1), sent: make(chan *RemoteMessage, 1),
 			}

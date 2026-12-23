@@ -3,6 +3,7 @@ package etcd
 import (
 	"fmt"
 	"net"
+	"os"
 	"strconv"
 	"testing"
 	"time"
@@ -11,14 +12,25 @@ import (
 	"github.com/asynkron/protoactor-go/cluster"
 	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/assert"
+	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
+func newIntegrationProvider() (*Provider, error) {
+	endpoint := os.Getenv("PROTOACTOR_TEST_ETCD_ADDR")
+	if endpoint == "" {
+		return New()
+	}
+	return NewWithConfig("/protoactor", clientv3.Config{
+		Endpoints: []string{endpoint}, DialTimeout: 5 * time.Second,
+	})
+}
+
 func newClusterForTest(name string, addr string, cp cluster.ClusterProvider) *cluster.Cluster {
-	host, _port, err := net.SplitHostPort(addr)
+	host, portText, err := net.SplitHostPort(addr)
 	if err != nil {
 		panic(err)
 	}
-	port, _ := strconv.Atoi(_port)
+	port, _ := strconv.Atoi(portText)
 	remoteConfig := remote.Configure(host, port)
 	config := cluster.Configure(name, cp, nil, remoteConfig)
 
@@ -39,8 +51,10 @@ func TestStartMember(t *testing.T) {
 
 	a := assert.New(t)
 
-	p, err := New()
-	a.NoError(err)
+	p, err := newIntegrationProvider()
+	if err != nil {
+		t.Fatal(err)
+	}
 	defer func() { _ = p.Shutdown(true) }()
 
 	c := newClusterForTest("test_etcd_provider", "127.0.0.1:8000", p)
@@ -107,38 +121,37 @@ func TestStartMember_Multiple(t *testing.T) {
 
 	t.Cleanup(func() {
 		for i := range p {
-			_ = p[i].Shutdown(true)
+			if p[i] != nil {
+				_ = p[i].Shutdown(true)
+			}
 		}
 	})
 
 	for i, member := range members {
 		addr := fmt.Sprintf("%s:%d", member.host, member.port)
-		p[i], err = New()
-		a.NoError(err)
+		p[i], err = newIntegrationProvider()
+		if err != nil {
+			t.Fatal(err)
+		}
 
 		c := newClusterForTest(member.cluster, addr, p[i])
 		err := p[i].StartMember(c)
 		a.NoError(err)
 	}
 
-	isNodesEqual := func(nodes []*Node) bool {
-		for _, node := range nodes {
-			for _, member := range members {
-				if node.Host == member.host && node.Port == member.port {
-					return true
-				}
-			}
-		}
-
-		return false
+	wantAddresses := make([]string, len(members))
+	for i, member := range members {
+		wantAddresses[i] = net.JoinHostPort(member.host, strconv.Itoa(member.port))
 	}
 
 	for i := range p {
 		nodes, err := p[i].fetchNodes()
 		a.NoError(err)
-		a.Equal(len(members), len(nodes))
-		flag := isNodesEqual(nodes)
-		a.Truef(flag, "Member not found - %+v", p[i].self)
+		addresses := make([]string, len(nodes))
+		for i, node := range nodes {
+			addresses[i] = net.JoinHostPort(node.Host, strconv.Itoa(node.Port))
+		}
+		a.ElementsMatch(wantAddresses, addresses)
 	}
 }
 

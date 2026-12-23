@@ -5,7 +5,23 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	murmur32 "github.com/twmb/murmur3"
 )
+
+func TestSliceMapGetBucketHighBitHash(t *testing.T) {
+	const key = "foo"
+	// Murmur3 x86-32 of "foo" is 0xf6a5c420, whose high bit is set.
+	if hash := murmur32.Sum32([]byte(key)); hash != 0xf6a5c420 {
+		t.Fatalf("unexpected fixture hash: %#x", hash)
+	}
+
+	buckets := newSliceMap()
+	buckets.GetBucket(key).Set(key, "value")
+	value, ok := buckets.LocalPIDs[32].Get(key)
+	if !ok || value != "value" {
+		t.Fatalf("key was not stored in bucket 32: value=%v, found=%v", value, ok)
+	}
+}
 
 func TestUint64ToId(t *testing.T) {
 	cases := []struct {
