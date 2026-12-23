@@ -10,10 +10,13 @@ import (
 )
 
 const (
-	defaultEndpointWriterQueueSize = 1024
-	defaultMaxBatchEnvelopes       = 10000
-	defaultHandshakeTimeout        = 10 * time.Second
-	defaultMaxConcurrentStreams    = 1024
+	// Fit eight default batches without resizing during a burst. The ring
+	// still grows on demand and starts at 128 KiB on 64-bit systems.
+	defaultEndpointWriterQueueSize  = 8192
+	defaultEndpointManagerQueueSize = 1024
+	defaultMaxBatchEnvelopes        = 10000
+	defaultHandshakeTimeout         = 10 * time.Second
+	defaultMaxConcurrentStreams     = 1024
 )
 
 func defaultConfig() *Config {
@@ -22,7 +25,7 @@ func defaultConfig() *Config {
 		EndpointWriterBatchSize:  1000,
 		EndpointManagerBatchSize: 1000,
 		EndpointWriterQueueSize:  defaultEndpointWriterQueueSize,
-		EndpointManagerQueueSize: defaultEndpointWriterQueueSize,
+		EndpointManagerQueueSize: defaultEndpointManagerQueueSize,
 		MaxBatchEnvelopes:        defaultMaxBatchEnvelopes,
 		HandshakeTimeout:         defaultHandshakeTimeout,
 		MaxConcurrentStreams:     defaultMaxConcurrentStreams,
