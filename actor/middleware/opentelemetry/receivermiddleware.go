@@ -3,7 +3,6 @@ package opentelemetry
 import (
 	"context"
 	"fmt"
-	"log/slog"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel"
@@ -11,84 +10,67 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-// ReceiverMiddleware extracts OpenTelemetry span context from incoming messages and manages actor receive spans.
+// ReceiverMiddleware extracts incoming trace context and exposes each new receive
+// span through message-local headers and the actor's context extension.
 func ReceiverMiddleware() actor.ReceiverMiddleware {
 	return func(next actor.ReceiverFunc) actor.ReceiverFunc {
 		return func(c actor.ReceiverContext, envelope *actor.MessageEnvelope) {
-			ctx := otel.GetTextMapPropagator().Extract(context.Background(), messageEnvelopeCarrier{envelope})
-			sc := trace.SpanContextFromContext(ctx)
-			if !sc.IsValid() {
-				c.Logger().Debug("INBOUND No spanContext found", slog.Any("self", c.Self()))
-			}
-			var span trace.Span
+			state := ensureSpanState(c)
+			propagator := otel.GetTextMapPropagator()
+			ctx := propagator.Extract(context.Background(), messageEnvelopeCarrier{envelope})
+			name := fmt.Sprintf("%T/%s", c.Actor(), actor.MessageType(envelope.Message))
 			switch envelope.Message.(type) {
 			case *actor.Started:
-				parentSpan := getAndClearParentSpan(c)
-				if parentSpan != nil {
-					ctx = trace.ContextWithSpan(ctx, parentSpan)
-					c.Logger().Debug("INBOUND Found parent span", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
-				} else {
-					c.Logger().Debug("INBOUND No parent span", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
+				if parent := getAndClearParentSpan(c); parent != nil {
+					ctx = trace.ContextWithSpan(ctx, parent)
 				}
 			case *actor.Stopping:
-				var parentSpan trace.Span
-				if c.Parent() != nil {
-					parentSpan = getStoppingSpan(c.Parent())
-				}
-				parentCtx := ctx
-				if parentSpan != nil {
-					parentCtx = trace.ContextWithSpan(parentCtx, parentSpan)
-				}
-				parentCtx, span = otel.Tracer("protoactor/middleware").Start(parentCtx, fmt.Sprintf("%T/stopping", c.Actor()))
-				setStoppingSpan(c.Self(), span)
-				span.SetAttributes(attribute.String("ActorPID", c.Self().String()), attribute.String("ActorType", fmt.Sprintf("%T", c.Actor())), attribute.String("MessageType", actor.MessageType(envelope.Message)))
-				_, stoppingHandlingSpan := otel.Tracer("protoactor/middleware").Start(parentCtx, "stopping-handling")
-				panicked := true
-				defer func() {
-					stoppingHandlingSpan.End()
-					if panicked {
-						if s := getAndClearStoppingSpan(c.Self()); s != nil {
-							s.End()
-						}
+				if state.parent != nil {
+					if parent := state.parent.get(); parent != nil {
+						ctx = trace.ContextWithSpan(ctx, parent)
 					}
-				}()
-				next(c, envelope)
-				panicked = false
+				}
+				var shutdown trace.Span
+				ctx, shutdown = otel.Tracer("protoactor/middleware").Start(ctx, fmt.Sprintf("%T/stopping", c.Actor()))
+				setSpanAttributes(shutdown, c, envelope)
+				state.stopping.set(shutdown)
+				// Successful shutdown ends at actor finalization, after children and
+				// Stopped delivery, even if another middleware filters Stopped.
+				invokeStopping(c, envelope, next, state, ctx)
 				return
 			case *actor.Stopped:
-				span = getAndClearStoppingSpan(c.Self())
-				defer func() {
-					if span != nil {
-						span.End()
-					}
-				}()
-				next(c, envelope)
-				return
-			}
-
-			if span == nil {
-				if !sc.IsValid() {
-					c.Logger().Debug("INBOUND No spanContext. Starting new span", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
-				} else {
-					c.Logger().Debug("INBOUND Starting span from parent", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
+				if shutdown := state.stopping.get(); shutdown != nil {
+					ctx = trace.ContextWithSpan(ctx, shutdown)
 				}
-				_, span = otel.Tracer("protoactor/middleware").Start(ctx, fmt.Sprintf("%T/%s", c.Actor(), actor.MessageType(envelope.Message)))
 			}
-
-			setActiveSpan(c.Self(), span)
-			span.SetAttributes(
-				attribute.String("ActorPID", c.Self().String()),
-				attribute.String("ActorType", fmt.Sprintf("%T", c.Actor())),
-				attribute.String("MessageType", actor.MessageType(envelope.Message)),
-			)
-
-			defer func() {
-				c.Logger().Debug("INBOUND Finishing span", slog.Any("self", c.Self()), slog.Any("actor", c.Actor()), slog.Any("message", envelope.Message))
-				span.End()
-				clearActiveSpan(c.Self())
-			}()
-
-			next(c, envelope)
+			ctx, span := otel.Tracer("protoactor/middleware").Start(ctx, name)
+			invokeReceive(c, envelope, next, state, ctx, span)
 		}
 	}
+}
+
+func invokeStopping(c actor.ReceiverContext, envelope *actor.MessageEnvelope, next actor.ReceiverFunc, state *spanState, ctx context.Context) {
+	completed := false
+	defer func() {
+		if !completed {
+			state.stopping.end()
+		}
+	}()
+	ctx, span := otel.Tracer("protoactor/middleware").Start(ctx, "stopping-handling")
+	invokeReceive(c, envelope, next, state, ctx, span)
+	completed = true
+}
+
+func invokeReceive(c actor.ReceiverContext, envelope *actor.MessageEnvelope, next actor.ReceiverFunc, state *spanState, ctx context.Context, span trace.Span) {
+	previous := state.active
+	state.active = span
+	defer func() { state.active = previous; span.End() }()
+	setSpanAttributes(span, c, envelope)
+	inbound := copyEnvelope(envelope)
+	otel.GetTextMapPropagator().Inject(ctx, messageEnvelopeCarrier{inbound})
+	next(c, inbound)
+}
+
+func setSpanAttributes(span trace.Span, ctx actor.ReceiverContext, envelope *actor.MessageEnvelope) {
+	span.SetAttributes(attribute.String("ActorPID", ctx.Self().String()), attribute.String("ActorType", fmt.Sprintf("%T", ctx.Actor())), attribute.String("MessageType", actor.MessageType(envelope.Message)))
 }

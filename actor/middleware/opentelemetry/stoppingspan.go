@@ -3,43 +3,33 @@ package opentelemetry
 import (
 	"sync"
 
-	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/trace"
 )
 
-var stoppingSpans = sync.Map{}
-
-func getAndClearStoppingSpan(pid *actor.PID) trace.Span {
-	if pid == nil {
-		return nil
-	}
-	value, loaded := stoppingSpans.LoadAndDelete(pid)
-	if !loaded {
-		return nil
-	}
-	span, _ := value.(trace.Span)
-	return span
+type shutdownSpan struct {
+	mu   sync.Mutex
+	span trace.Span
 }
 
-func getStoppingSpan(pid *actor.PID) trace.Span {
-	if pid == nil {
-		return nil
-	}
-	value, loaded := stoppingSpans.Load(pid)
-	if !loaded {
-		return nil
-	}
-	span, _ := value.(trace.Span)
-	return span
+func (s *shutdownSpan) get() trace.Span {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.span
 }
 
-func setStoppingSpan(pid *actor.PID, span trace.Span) {
-	if pid == nil {
-		return
-	}
-	if prev, loaded := stoppingSpans.Swap(pid, span); loaded {
-		if prevSpan, ok := prev.(trace.Span); ok && prevSpan != nil {
-			prevSpan.End()
-		}
+func (s *shutdownSpan) set(span trace.Span) {
+	s.end()
+	s.mu.Lock()
+	s.span = span
+	s.mu.Unlock()
+}
+
+func (s *shutdownSpan) end() {
+	s.mu.Lock()
+	span := s.span
+	s.span = nil
+	s.mu.Unlock()
+	if span != nil {
+		span.End()
 	}
 }

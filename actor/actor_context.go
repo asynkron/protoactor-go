@@ -780,7 +780,14 @@ func (ctx *actorContext) restart() {
 
 func (ctx *actorContext) finalizeStop() {
 	ctx.actorSystem.ProcessRegistry.Remove(ctx.self)
-	ctx.InvokeUserMessage(stoppedMessage)
+	func() {
+		defer func() {
+			if ctx.extras != nil {
+				ctx.extras.extensions.Finalize()
+			}
+		}()
+		ctx.InvokeUserMessage(stoppedMessage)
+	}()
 
 	otherStopped := &Terminated{Who: ctx.self}
 	// Notify watchers

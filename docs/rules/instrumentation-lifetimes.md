@@ -5,11 +5,20 @@ locks before invoking a logger or another user-supplied callback: handlers may
 block or reenter the registry. Preserve first-registration-wins identity,
 including a registered nil value.
 
-Tie active tracing state to the actual actor PID object, not just its address and
-ID, which can coincide across actor systems. End receive spans and remove active
-state during panic unwinding as well as normal return. A normal stopping span
-lives until Stopped; a failed stopping handler must release it during unwinding.
-Callers own fallback spans created outside an active instrumented handler.
+Keep live tracing spans in actor context extensions, without PID registries.
+Access extension collections only on their owning actor. Share a synchronized
+shutdown slot with children rather than reading a parent's mutable context.
+End receive spans and clear active state during panic unwinding as well as
+normal return. A normal stopping span covers child termination and Stopped
+delivery; actor extension finalization must finish it even if middleware filters
+Stopped. A failed stopping handler releases it during unwinding. Callers own
+fallback spans created outside an active instrumented handler.
+
+Copy envelopes as well as headers before propagator injection. Replacing Header
+on a caller-owned envelope still mutates caller-owned state. Propagate only
+metadata selected by installed middleware; root local headers do not imply
+arbitrary forwarding. See [extension finalization](../adrs/0002-actor-extension-finalization.md)
+and the [OpenTelemetry usage guide](../../actor/middleware/opentelemetry/README.md).
 
 Instrumentation tests must observe the handler running before asserting cleanup.
 Use the real middleware with a synchronous downstream callback and the SDK's

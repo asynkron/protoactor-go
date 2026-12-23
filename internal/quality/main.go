@@ -92,10 +92,10 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
 	var problems []error
-	// Keep race acceptance at the Future's owning package while retaining the
-	// full ordinary suite below. Separate counts avoid duplicate test identities.
+	// Keep race acceptance at Future and tracing middleware ownership boundaries.
+	// Retain the full ordinary suite below; separate counts avoid duplicate test identities.
 	var raceReport results
-	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor"}); err != nil {
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip"}); err != nil {
 		problems = append(problems, fmt.Errorf("actor race tests: %w", err))
 	}
 	if raceReport.Counts.Failed > 0 {
