@@ -5,20 +5,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
-	"os/exec"
 	"time"
 )
-
-func runCommand(name string, arguments ...string) error {
-	cmd := exec.Command(name, arguments...)
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("%s %v: %w", name, arguments, err)
-	}
-	return nil
-}
 
 func checkConsulLeader(endpoint string) error {
 	client := &http.Client{Timeout: 5 * time.Second}

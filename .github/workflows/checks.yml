@@ -34,6 +34,8 @@ jobs:
           find ./examples -name go.mod -execdir sh -c 'go mod tidy && go build ./...' \;
       - name: run testcases
         run: make test2
+      - name: test 32-bit registry bucket selection
+        run: GOARCH=386 go test ./actor -run '^TestSliceMapGetBucketHighBitHash$' -count=1
       - name: benchmark
         run: make bench
       - name: linter
