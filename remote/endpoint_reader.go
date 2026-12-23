@@ -2,6 +2,7 @@ package remote
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 
@@ -123,27 +124,39 @@ func (s *endpointReader) OnConnectRequest(stream Remoting_ReceiveServer, c *Conn
 	return false, nil
 }
 
-func (s *endpointReader) onMessageBatch(m *MessageBatch) error {
-	var (
-		sender *actor.PID
-		target *actor.PID
-	)
+func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
+	if batch == nil {
+		return errors.New("nil message batch")
+	}
 
-	for _, envelope := range m.Envelopes {
+	for i, envelope := range batch.Envelopes {
+		if envelope == nil {
+			return fmt.Errorf("nil envelope at index %d", i)
+		}
+		// Validate peer-supplied references before indexing, cloning or decoding.
+		// Sender zero is the no-sender sentinel; other sender indexes are one-based.
+		if envelope.Sender < 0 || int64(envelope.Sender) > int64(len(batch.Senders)) {
+			return fmt.Errorf("envelope %d: invalid sender index %d", i, envelope.Sender)
+		}
+		if envelope.Sender > 0 && batch.Senders[envelope.Sender-1] == nil {
+			return fmt.Errorf("envelope %d: nil sender at index %d", i, envelope.Sender)
+		}
+		if envelope.Target < 0 || int64(envelope.Target) >= int64(len(batch.Targets)) {
+			return fmt.Errorf("envelope %d: invalid target index %d", i, envelope.Target)
+		}
+		if envelope.TypeId < 0 || int64(envelope.TypeId) >= int64(len(batch.TypeNames)) {
+			return fmt.Errorf("envelope %d: invalid type index %d", i, envelope.TypeId)
+		}
 		data := envelope.MessageData
 
-		sender = deserializeSender(envelope.Sender, envelope.SenderRequestId, m.Senders)
-		target = deserializeTarget(envelope.Target, envelope.TargetRequestId, m.Targets, s.remote.actorSystem.Address())
-		if target == nil {
-			s.remote.Logger().Error("EndpointReader received message with unknown target", slog.Int("target", int(envelope.Target)), slog.Int("targetRequestId", int(envelope.TargetRequestId)))
-			return errors.New("unknown target")
-		}
+		sender := deserializeSender(envelope.Sender, envelope.SenderRequestId, batch.Senders)
+		target := deserializeTarget(envelope.Target, envelope.TargetRequestId, batch.Targets, s.remote.actorSystem.Address())
 
-		typeName := m.TypeNames[envelope.TypeId]
+		typeName := batch.TypeNames[envelope.TypeId]
 		if s.remote.metricsEnabled {
-			_ctx := context.Background()
+			ctx := context.Background()
 			attrs := append(actor.SystemLabels(s.remote.actorSystem), attribute.String("messagetype", typeName))
-			s.remote.metrics.RemoteDeserializedMessageCount.Add(_ctx, 1, metric.WithAttributes(attrs...))
+			s.remote.metrics.RemoteDeserializedMessageCount.Add(ctx, 1, metric.WithAttributes(attrs...))
 		}
 
 		message, err := Deserialize(data, typeName, envelope.SerializerId)
@@ -202,11 +215,11 @@ func (s *endpointReader) onMessageBatch(m *MessageBatch) error {
 	return nil
 }
 
-func deserializeSender(index int32, requestID uint32, arr []*actor.PID) *actor.PID {
+func deserializeSender(index int32, requestID uint32, senders []*actor.PID) *actor.PID {
 	if index == 0 {
 		return nil
 	}
-	pid := arr[index-1]
+	pid := senders[index-1]
 
 	// if request id is used, clone the PID first so we don't corrupt the lookup
 	if requestID > 0 {
@@ -216,8 +229,8 @@ func deserializeSender(index int32, requestID uint32, arr []*actor.PID) *actor.P
 	return pid
 }
 
-func deserializeTarget(index int32, requestID uint32, arr []string, address string) *actor.PID {
-	pid := actor.NewPID(address, arr[index])
+func deserializeTarget(index int32, requestID uint32, targets []string, address string) *actor.PID {
+	pid := actor.NewPID(address, targets[index])
 	pid.RequestId = requestID
 	return pid
 }
