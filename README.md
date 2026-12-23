@@ -116,16 +116,38 @@ Windows users can use Cygwin to run make: [www.cygwin.com](https://www.cygwin.co
 
 ## Testing
 
-Run `make quality` from the repository root, or `make.cmd quality` on Windows with Go installed.
-Both run vet and short tests for all packages in the root Go module. No Docker services are required.
-Example modules with their own `go.mod` and provider integration tests remain separate.
+Run `make quality` from the repository root, or `.\make.cmd quality` on Windows.
+Go and ready local integration services, or a running Docker engine with Compose v2,
+are required. The canonical runner:
+
+- Runs the same revive v1.15.0 lint check as `make lint`, with its existing default warning policy.
+- Borrows ready local Consul, etcd, and ZooKeeper services and starts missing
+  services in an isolated Compose project that it removes after the run.
+- Checks service readiness, including a nonempty Consul leader at
+  `http://127.0.0.1:8500/v1/status/leader`.
+- Runs uncached full tests and vet for every package in the root Go module, including
+  provider integration tests, with no `-short` filter.
+
+The Compose file supplies Consul 1.21.4 in dev mode and service health checks.
+Ports 8500, 8600/udp, 2379, 2380, and 8000 must be available for these services.
+Services remain running for subsequent checks; use `docker compose down` when finished.
+To inspect readiness, use `docker compose ps` and `docker compose logs consul`.
+The documented standalone Consul prerequisite is `consul agent -dev`; its leader
+endpoint must return a nonempty JSON string. Canonical quality uses Compose to
+provide that prerequisite together with the other provider services.
+
+Example modules with their own `go.mod` remain separate. Kubernetes integration
+tests retain their existing environment-based skips when no cluster is configured.
 
 Faktorial uses `make worktree` to download dependencies in the assigned checkout.
 It runs the same Go quality command from [the verification manifest](.faktorial/main-verify.json).
 When `FAKTORIAL_QUALITY_EVIDENCE_DIR` is set, the runner writes `go-tests.quality-evidence.json`
-there with test counts, durations and failed test identities. A failed test returns a nonzero exit code.
+there with test counts, durations and failed test identities. A failed test, lint
+invocation, service startup, or Consul readiness check returns a nonzero exit code.
+Incomplete setup or lint execution cannot produce complete passing test evidence.
 
-For the provider integration suite, start the services with `docker compose up -d` and run `make test2` as in CI.
+`make lint` runs just revive and does not start services. It reports existing lint
+warnings without turning them into errors, matching the prior lint target.
 
 ## Hello world
 

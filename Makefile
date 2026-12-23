@@ -8,8 +8,8 @@ proto:
 build:
 	@go build ./...
 
-# Repository lint, full root tests, and short tests in three benchmark modules, with vet.
-# Required services are prepared automatically; interactive examples are not run.
+# Revive, full root-module tests, and short tests in three benchmark modules, with vet.
+# Starts service prerequisites; does not run interactive examples or race detection.
 quality:
 	@go run ./internal/quality
 
@@ -39,7 +39,7 @@ test-race:
 	@go test $(PACKAGES) -timeout=30s -race
 
 lint:
-	@go run ./internal/quality -lint-only
+	@go run ./internal/quality -lint
 
 vet:
 	@go vet $(PACKAGES)

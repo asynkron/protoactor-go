@@ -1,4 +1,4 @@
-// Command quality runs repository lint, full root tests, and short benchmark tests with vet.
+// Command quality runs revive, full root-module tests, short benchmark-module tests, and vet checks.
 package main
 
 import (
@@ -39,8 +39,13 @@ type results struct {
 }
 
 func main() {
-	lintOnly := flag.Bool("lint-only", false, "run repository lint without tests or services")
+	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
+	flag.BoolVar(lintOnly, "lint-only", false, "run repository lint without tests or services")
 	flag.Parse()
+	if flag.NArg() != 0 {
+		flag.Usage()
+		os.Exit(2)
+	}
 	lintErr := runLint()
 	if *lintOnly {
 		if lintErr != nil {
@@ -50,6 +55,8 @@ func main() {
 		return
 	}
 	var report results
+	// Run tests even when lint fails, but never publish complete acceptance
+	// evidence when a required lint or service prerequisite failed.
 	err := errors.Join(lintErr, report.run())
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
 		err = errors.Join(err, writeEvidence(dir, report, err))
@@ -85,10 +92,13 @@ func (r *results) run() (problem error) {
 
 func (r *results) runModule(module string) error {
 	before := r.Counts
-	cmd := exec.Command("go", "-C", module, "test", "-mod=readonly", "-json", "-short", "-vet=all", "-timeout=60s", "./...")
+	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all", "-timeout=60s"}
 	if module == "." {
-		cmd = exec.Command("go", "test", "-json", "-count=1", "-vet=all", "-timeout=5m", "./...")
+		args = append(args, "-count=1", "-timeout=5m")
+	} else {
+		args = append(args, "-short")
 	}
+	cmd := exec.Command("go", append(args, "./...")...)
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
