@@ -225,3 +225,25 @@ script is required by this task.
 No Faktorial Runtime Notes section was present. A bounded naming scan of
 actor/remote/testkit context files and the touched cluster code led only to
 cluster-local naming/comment fixes; no cross-owner naming cleanup was made.
+
+### Native verification follow-up
+
+Run `b9732d4e-cb3a-4986-8f09-177cbe8048ad-build-dnrpsa19d4wk-quality`
+verified candidate `00f76bff744337178ad16afa650f1c8be4f1027e` against base
+`cde86f33a3c996aa13d6e5021dd5bd667d0b22a4` and failed with 295 passed,
+one failed and three skipped observations. The retained native log identifies
+TestDefaultContextRequestLogBudget exiting its synctest root goroutine while
+the last request's rearmed throttle timer was still blocked. Fake time stops
+when that root exits, so the timer could no longer complete. This was a test
+lifecycle defect; it is not evidence that the logging budget assertions failed
+or that the whole cluster suite passed.
+
+The test now defers a fake-clock drain through the longest configured period,
+with synctest.Wait before and after it. This installs and completes all pending
+one-shot timers while the root is alive, including on assertion failure. It
+preserves the error/warning, isolation and period-reset assertions; it adds no
+wall-clock delay, relaxed deadline, production change or test deletion.
+Preparation subsequently merged base `9e0cfba1f9d1625985b497786ad860be5b029d23`
+without changing the failing test or throttle source. Acceptance for the
+repaired candidate remains pending ordinary native quality; no local tests,
+typechecks, lint or quality were executed during this repair.

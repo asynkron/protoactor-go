@@ -15,6 +15,16 @@ import (
 
 func TestDefaultContextRequestLogBudget(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
+		const shortPeriod = time.Minute
+		const longPeriod = 2 * shortPeriod
+		defer func() {
+			// The last request rearms a one-shot throttle timer. Fake time stops
+			// when this goroutine exits, so finish every timer first, even if an
+			// assertion calls FailNow. Wait ensures timers have been installed.
+			synctest.Wait()
+			time.Sleep(longPeriod)
+			synctest.Wait()
+		}()
 		var output bytes.Buffer
 		logger := slog.New(slog.NewJSONHandler(&output, &slog.HandlerOptions{Level: slog.LevelWarn}))
 		newContext := func(limit int, period time.Duration) *Cluster {
@@ -30,10 +40,10 @@ func TestDefaultContextRequestLogBudget(t *testing.T) {
 			c.context = newDefaultClusterContext(c)
 			return c
 		}
-		first := newContext(2, time.Minute)
-		second := newContext(1, 2*time.Minute)
+		first := newContext(2, shortPeriod)
+		second := newContext(1, longPeriod)
 		unlimited := newContext(0, 0)
-		failed := newContext(2, time.Minute)
+		failed := newContext(2, shortPeriod)
 		request := func(ctx Context, identity string) {
 			t.Helper()
 			// An expired deadline exercises failure logging without lookup or sleeps.
@@ -73,12 +83,12 @@ func TestDefaultContextRequestLogBudget(t *testing.T) {
 
 		// Fake time proves each configured period, without a wall-clock assertion.
 		synctest.Wait()
-		time.Sleep(time.Minute)
+		time.Sleep(shortPeriod)
 		synctest.Wait()
 		request(first, "first")
 		request(second, "second")
 		logs("WARN:first")
-		time.Sleep(time.Minute)
+		time.Sleep(shortPeriod)
 		synctest.Wait()
 		request(second, "second")
 		logs("WARN:second")
