@@ -1,4 +1,4 @@
-// Command quality runs revive, full root-module tests, short benchmark-module tests, and vet checks.
+// Command quality runs the repository checks or a separate root-module coverage pass.
 package main
 
 import (
@@ -39,12 +39,20 @@ type results struct {
 }
 
 func main() {
+	coverage := flag.Bool("coverage", false, "measure root-module test coverage")
 	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
 	flag.BoolVar(lintOnly, "lint-only", false, "run repository lint without tests or services")
 	flag.Parse()
-	if flag.NArg() != 0 {
+	if flag.NArg() != 0 || (*coverage && *lintOnly) {
 		flag.Usage()
 		os.Exit(2)
+	}
+	if *coverage {
+		if err := runCoverage(os.Getenv("FAKTORIAL_COVERAGE_OUTPUT_DIR")); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
 	}
 	lintErr := runLint()
 	if *lintOnly {
@@ -85,20 +93,23 @@ func (r *results) run(environment []string) error {
 	// their interactive or million-message main programs.
 	var problems []error
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
-		if err := r.runModule(module, environment); err != nil {
+		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
 	return errors.Join(problems...)
 }
 
-func (r *results) runModule(module string, environment []string) error {
+func (r *results) runModule(module string, environment []string, profile string) error {
 	before := r.Counts
 	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all"}
 	if module == "." {
 		// Packages share fixed integration-test ports, so run them serially.
 		// Disable caching so each run exercises its own service instances.
 		args = append(args, "-count=1", "-p=1", "-timeout=10m")
+		if profile != "" {
+			args = append(args, "-covermode=atomic", "-coverprofile="+profile)
+		}
 	} else {
 		args = append(args, "-short", "-timeout=60s")
 	}
