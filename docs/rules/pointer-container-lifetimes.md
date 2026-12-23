@@ -17,3 +17,17 @@ slot/reference observations and membership/reuse behavior. Do not rely on GC
 timing, finalizer deadlines or a global allocation threshold. PIDSet's
 Remove/Clear tests observe its existing borrowed Values storage; Behavior and
 the internal MPSC/ring queues also clear consumed entries.
+
+Persistence deletion must also release obsolete payloads without renumbering
+surviving events. When replay callbacks may mutate the provider, capture a stable
+view under its lock and invoke callbacks after unlocking. Do not retain entries
+merely to answer missing-state reads. InMemoryProvider copies surviving event
+references on deletion and copies a replay view before calling user code.
+
+Bound asynchronous admission before spawning work; an unbounded mailbox or a
+goroutine per pending item merely moves retention to another owner. A recovery
+barrier must belong to the shared provider when an actor replacement obtains a
+new state. Cancellation must release a timer's owned waiter or avoid owning one;
+stopping a timer alone does not wake a goroutine receiving from its channel.
+Cancel an actor incarnation's timer on Restarting, not only Stopped: replacement
+creates a new actor instance without a Stopped notification to the old one.
