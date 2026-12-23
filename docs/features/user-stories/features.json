@@ -91,6 +91,110 @@
       "user_story_documents": [
         "docs/features/user-stories/F1-US1.md"
       ]
+    },
+    {
+      "id": "F2",
+      "document": "docs/features/middleware-propagation.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Reuse child actor Props while receiving replies and applying configured propagation once per relevant child operation.",
+        "current_limitations": "Props.Clone isolates subsequent slice appends, not arbitrary actor or closure state. Configure before use; concurrent configuration is not established as safe. Sender/decorator variants and deep descendant chains are source-reviewed without dedicated evidence mapped here.",
+        "entry_points": [
+          "middleware-propagator:go:New:New",
+          "middleware-propagator:go:MiddlewarePropagator.WithItselfForwarded:MiddlewarePropagator.WithItselfForwarded",
+          "middleware-propagator:go:MiddlewarePropagator.WithSpawnMiddleware:MiddlewarePropagator.WithSpawnMiddleware",
+          "middleware-propagator:go:MiddlewarePropagator.WithSenderMiddleware:MiddlewarePropagator.WithSenderMiddleware",
+          "middleware-propagator:go:MiddlewarePropagator.WithReceiverMiddleware:MiddlewarePropagator.WithReceiverMiddleware",
+          "middleware-propagator:go:MiddlewarePropagator.WithContextDecorator:MiddlewarePropagator.WithContextDecorator",
+          "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
+          "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware"
+        ],
+        "failure_behavior": "An empty propagator delegates to the next spawner unchanged; a configured propagator returns the next spawner's PID and error without retry.",
+        "recovery": "Correct middleware or spawning errors at their owner; register SpawnMiddleware on the spawning context and use WithItselfForwarded when descendants must propagate.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/middleware/propagator/middlewarepropagation.go",
+          "actor/props_opts.go",
+          "actor/root_context.go"
+        ],
+        "principal_states": [
+          "propagator configured before spawning",
+          "cloned Props passed to next spawner",
+          "original Props available for reuse"
+        ],
+        "outcome_signals": [
+          "Repeated child requests return ok.",
+          "Configured spawn and string receiver callbacks remain one per child in the reviewed reuse scenario.",
+          "A subsequent direct spawn from the original Props receives a reply without a propagated receiver callback."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F2-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F2-US1",
+          "title": "Reuse child Props without cumulative propagation",
+          "role": "actor application developer",
+          "action": "Configure and register middleware propagation, then spawn multiple children from the same Props.",
+          "benefit": "Keep expected child replies and propagation behavior without mutating the shared configuration.",
+          "status": "current",
+          "preconditions": [
+            "An ActorSystem and reusable child Props are available.",
+            "The propagator is configured before spawning and registered through RootContext.WithSpawnMiddleware."
+          ],
+          "flow": [
+            "Create a propagator with New and configure the required middleware or decorators.",
+            "Enable WithItselfForwarded to carry propagation into descendant spawns.",
+            "Register the propagator's SpawnMiddleware with RootContext.WithSpawnMiddleware and spawn a parent.",
+            "Spawn children repeatedly from the same child Props and request replies; propagation configures a clone each time.",
+            "Reuse the original Props through a plain root without inherited receiver callbacks."
+          ],
+          "variants": [
+            "With no configured propagation, the next spawner receives the original Props unchanged.",
+            "Spawn, sender, receiver middleware and context decorators are supported configuration categories; recursive propagation is opt-in."
+          ],
+          "expected_outcome": "Children reply, configured callbacks do not accumulate across repeated spawns, and the original Props remains reusable.",
+          "failure_behavior": "Spawner errors pass through without retry. Without WithItselfForwarded, propagation does not automatically continue through descendants.",
+          "recovery": "Fix the failing spawner or middleware, or complete the propagator registration before spawning again.",
+          "entry_point_refs": [
+            "middleware-propagator:go:New:New",
+            "middleware-propagator:go:MiddlewarePropagator.WithItselfForwarded:MiddlewarePropagator.WithItselfForwarded",
+            "middleware-propagator:go:MiddlewarePropagator.WithSpawnMiddleware:MiddlewarePropagator.WithSpawnMiddleware",
+            "middleware-propagator:go:MiddlewarePropagator.WithSenderMiddleware:MiddlewarePropagator.WithSenderMiddleware",
+            "middleware-propagator:go:MiddlewarePropagator.WithReceiverMiddleware:MiddlewarePropagator.WithReceiverMiddleware",
+            "middleware-propagator:go:MiddlewarePropagator.WithContextDecorator:MiddlewarePropagator.WithContextDecorator",
+            "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
+            "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware"
+          ],
+          "source_anchors": [
+            "actor/middleware/propagator/middlewarepropagation.go",
+            "actor/props_opts.go",
+            "actor/root_context.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/middleware/propagator/middlewarepropagation_test.go",
+              "name": "TestPropagator_SharedPropsDoesNotAmplify",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "25 sequential child spawns from shared Props reply ok, bounded spawn/receiver callbacks do not accumulate, and later plain-root reuse replies without inherited receiver callbacks. Test source reviewed; no execution claimed."
+            },
+            {
+              "path": "actor/middleware/propagator/middlewarepropagation_test.go",
+              "name": "TestPropagator_EmptyFastPath",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A root registered with an empty propagator can spawn an actor that replies ok. Original pointer delegation is source-reviewed, not asserted by this test. Test source reviewed; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

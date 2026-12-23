@@ -30,6 +30,42 @@
         "kubernetes-start-member",
         "kubernetes-start-client"
       ]
+    },
+    {
+      "name": "Reusable child Props with middleware propagation",
+      "description": "Propagate configured middleware and decorators through cloned child Props so repeated spawns can reuse the original Props without accumulating callbacks.",
+      "document": "docs/features/middleware-propagation.md",
+      "reviewed_against_source": "2026-12-23",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/middleware/propagator/middlewarepropagation.go",
+          "description": "Configures propagation, delegates empty configuration unchanged, and clones Props before attaching propagated chains."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "Props.Clone clamps slice capacities to isolate subsequent appends; Props options build middleware chains."
+        },
+        {
+          "path": "actor/root_context.go",
+          "description": "RootContext.WithSpawnMiddleware registers the propagator at the root spawn boundary."
+        }
+      ],
+      "slice_refs": [
+        "middleware-propagator",
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "middleware-propagator:go:New:New",
+        "middleware-propagator:go:MiddlewarePropagator.WithItselfForwarded:MiddlewarePropagator.WithItselfForwarded",
+        "middleware-propagator:go:MiddlewarePropagator.WithSpawnMiddleware:MiddlewarePropagator.WithSpawnMiddleware",
+        "middleware-propagator:go:MiddlewarePropagator.WithSenderMiddleware:MiddlewarePropagator.WithSenderMiddleware",
+        "middleware-propagator:go:MiddlewarePropagator.WithReceiverMiddleware:MiddlewarePropagator.WithReceiverMiddleware",
+        "middleware-propagator:go:MiddlewarePropagator.WithContextDecorator:MiddlewarePropagator.WithContextDecorator",
+        "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
+        "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware"
+      ]
     }
   ]
 }

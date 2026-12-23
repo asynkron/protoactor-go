@@ -1,12 +1,18 @@
 # Feature inventory
 
-This is a deliberately bounded inventory, initially covering only Kubernetes
-provider namespace resolution from merged change `bd223170`. It is not a list
-of every Proto.Actor capability.
+This is a deliberately bounded inventory covering Kubernetes provider namespace
+resolution from merged change `bd223170` and reusable child Props with middleware
+propagation from merged change `57e88ae6`. It is not a list of every Proto.Actor
+capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
 Its stable feature identity is `F1`, with story `F1-US1` in the
 [story inventory](user-stories/README.md).
+
+| Feature | Document | Current story |
+| --- | --- | --- |
+| F1 | [Kubernetes namespace resolution](kubernetes-namespace.md) | [F1-US1](user-stories/F1-US1.md) |
+| F2 | [Reusable child Props with middleware propagation](middleware-propagation.md) | [F2-US1](user-stories/F2-US1.md) |
 
 ## Manifest structure
 
@@ -40,14 +46,17 @@ their exact `document` path. Empty reference arrays are supported.
 
 ## Maintenance and identities
 
-No prior feature manifests or published identities were found in the tracked
-checkout or available Git history when this foundation was created. `F1` and
-`F1-US1` are newly authored identities, not recovered historical assignments.
+The foundation allocated `F1` and `F1-US1` to Kubernetes namespace resolution.
+The middleware propagation review allocated `F2` and `F2-US1` after checking
+the current inventory and available all-ref history; the prior records remain.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
 feature/story number. Preserve backend entry point and slice IDs while their
 public API and owner remain the same.
+
+New Go entry-point IDs use `owner:protocol:method:path`, with the source symbol
+as method and path. Existing published entry-point IDs retain their identities.
 
 No maintained feature generator was found. Edit only affected records and their
 documents, and validate all three manifests with the native operation. That
