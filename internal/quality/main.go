@@ -109,6 +109,10 @@ func (r *results) runModule(module string, environment []string, profile string)
 		args = append(args, "-count=1", "-p=1", "-timeout=10m")
 		if profile != "" {
 			args = append(args, "-covermode=atomic", "-coverprofile="+profile)
+		} else {
+			// The ordinary gate must detect races in actor request/response
+			// publication as well as assert the resulting values.
+			args = append(args, "-race")
 		}
 	} else {
 		args = append(args, "-short", "-timeout=60s")

@@ -46,41 +46,101 @@ func TestBoundedDropping_DoesNotSpinAfterDrop(t *testing.T) {
 	}
 }
 
-func TestFuture_BroadcastMultipleWaiters(t *testing.T) {
+// futureWaiterLock observes when Result releases the lock in cond.Wait. The
+// responder stays gated until every reader has registered for the broadcast.
+type futureWaiterLock struct {
+	sync.Mutex
+	waiting chan struct{}
+}
+
+// Unlock releases the mutex and reports waiter readiness without blocking sends.
+func (l *futureWaiterLock) Unlock() {
+	l.Mutex.Unlock()
+	select {
+	case l.waiting <- struct{}{}:
+	default:
+	}
+}
+
+// TestFuture_RequestFutureRespondMultipleWaiters protects actor-to-actor response
+// publication and broadcast to readers already blocked on the same Future.
+func TestFuture_RequestFutureRespondMultipleWaiters(t *testing.T) {
 	sys := NewActorSystem()
-	f := NewFuture(sys, 2*time.Second)
+	defer sys.Shutdown()
 
 	const waiters = 5
-	var wg sync.WaitGroup
-	wg.Add(waiters)
-	results := make(chan interface{}, waiters)
+	lock := &futureWaiterLock{waiting: make(chan struct{}, waiters)}
+	releaseResponse := make(chan struct{})
+	var releaseOnce sync.Once
+	release := func() { releaseOnce.Do(func() { close(releaseResponse) }) }
+	defer release()
+	response := &struct{ value string }{value: "response from actor"}
+	type outcome struct {
+		message interface{}
+		err     error
+	}
+	results := make(chan outcome, waiters)
+	futureReady := make(chan Future, 1)
 
-	for i := 0; i < waiters; i++ {
+	responder := sys.Root.Spawn(PropsFromFunc(func(ctx Context) {
+		if _, ok := ctx.Message().(string); ok {
+			<-releaseResponse
+			ctx.Respond(response)
+		}
+	}))
+	defer sys.Root.Stop(responder)
+	requester := sys.Root.Spawn(PropsFromFunc(func(ctx Context) {
+		if _, ok := ctx.Message().(string); ok {
+			pending := ctx.RequestFuture(responder, "request", -1)
+			// With the timer disabled and response gated, no other goroutine can
+			// access the future until it is published below.
+			pending.(*future).cond.L = lock
+			futureReady <- pending
+			message, err := pending.Result()
+			results <- outcome{message, err}
+		}
+	}))
+	defer sys.Root.Stop(requester)
+	sys.Root.Send(requester, "start")
+
+	// This deadline only bounds a hung regression; it asserts no response speed.
+	deadline := time.NewTimer(10 * time.Second)
+	defer deadline.Stop()
+	var pending Future
+	select {
+	case pending = <-futureReady:
+	case <-deadline.C:
+		t.Fatal("requester did not create its future")
+	}
+
+	for i := 1; i < waiters; i++ {
 		go func() {
-			defer wg.Done()
-			res, err := f.Result()
-			if err == nil {
-				results <- res
-			}
+			message, err := pending.Result()
+			results <- outcome{message, err}
 		}()
 	}
 
-	time.Sleep(20 * time.Millisecond)
-	sys.Root.Send(f.PID(), "ok")
-
-	done := make(chan struct{})
-	go func() {
-		wg.Wait()
-		close(done)
-	}()
-
-	select {
-	case <-done:
-	case <-time.After(2 * time.Second):
-		t.Fatal("timed out waiting for all Future waiters to wake up")
+	for i := 0; i < waiters; i++ {
+		select {
+		case <-lock.waiting:
+		case <-deadline.C:
+			t.Fatal("Future readers did not enter their waits")
+		}
 	}
+	release()
 
-	assert.Len(t, results, waiters)
+	for i := 0; i < waiters; i++ {
+		select {
+		case result := <-results:
+			require.NoError(t, result.err)
+			assert.Same(t, response, result.message)
+		case <-deadline.C:
+			t.Fatal("responding actor did not wake every Future reader")
+		}
+	}
+	message, err := pending.Result()
+	require.NoError(t, err)
+	assert.Same(t, response, message)
 }
 
 func TestFuture_DoesNotOverwriteAfterCompletion(t *testing.T) {
@@ -98,6 +158,49 @@ func TestFuture_DoesNotOverwriteAfterCompletion(t *testing.T) {
 	res, err := f.Result()
 	require.NoError(t, err)
 	assert.Equal(t, "first", res)
+}
+
+// TestFuture_ConcurrentCompletionKeepsWinningResult protects the winning response
+// against competing responses and later user or system deliveries.
+func TestFuture_ConcurrentCompletionKeepsWinningResult(t *testing.T) {
+	sys := NewActorSystem()
+	defer sys.Shutdown()
+	pending := NewFuture(sys, -1)
+	process, ok := sys.ProcessRegistry.Get(pending.PID())
+	require.True(t, ok)
+	completion, ok := process.(*futureProcess)
+	require.True(t, ok)
+
+	start := make(chan struct{})
+	done := make(chan struct{}, 2)
+	for _, message := range []string{"first", "second"} {
+		go func(message string) {
+			<-start
+			completion.SendUserMessage(pending.PID(), message)
+			done <- struct{}{}
+		}(message)
+	}
+	close(start)
+	deadline := time.NewTimer(10 * time.Second)
+	defer deadline.Stop()
+	for i := 0; i < 2; i++ {
+		select {
+		case <-done:
+		case <-deadline.C:
+			t.Fatal("competing Future completions did not finish")
+		}
+	}
+
+	winner, err := pending.Result()
+	require.NoError(t, err)
+	require.Contains(t, []string{"first", "second"}, winner)
+	// Retain the process reference so late deliveries reach the completion
+	// guard even after the winning response removed it from the registry.
+	completion.SendUserMessage(pending.PID(), &DeadLetterResponse{})
+	completion.SendSystemMessage(pending.PID(), "late system message")
+	message, err := pending.Result()
+	require.NoError(t, err)
+	assert.Equal(t, winner, message)
 }
 
 func TestReceiveTimeout_DoesNotInvokeSenderMiddlewareFromTimer(t *testing.T) {
