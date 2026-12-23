@@ -9,20 +9,21 @@ This simple Go example demonstrates a basic "Hello World" scenario using the Pro
 The program defines a `hello` message struct and a `helloActor` actor type. The actor receives a `hello` message and logs a greeting to the console. This example is designed to be an entry point for understanding how actors receive and process messages in Proto.Actor.
 
 ## Setup
-Ensure the following are installed to run this example:
-- Go programming environment
-- Proto.Actor for Go
-
-To install Proto.Actor, use the command:
-```bash
-go get -u github.com/asynkron/protoactor-go
-```
+Install Go and clone this repository. This example has its own Go module with a
+`replace` directive pointing to the repository root, so it uses the Proto.Actor
+source in this checkout. `go run` downloads the required dependencies.
 
 ## Running the Example
 
-```bash
-go run main.go
+From the repository root:
+
+```sh
+cd examples/actor-helloworld
+go run .
 ```
+
+The [program](main.go) logs a Hello greeting with `who=Roger` and waits for Enter
+to exit. If your terminal is already in this example directory, run only `go run .`.
 
 ## Additional Notes
 - The `helloActor` struct implements the `Receive` method, which is triggered upon message arrival.
