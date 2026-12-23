@@ -24,6 +24,7 @@ _testmain.go
 *.exe
 *.test
 *.prof
+/coverage/
 .idea/*
 
 ## Ignore Visual Studio temporary files, build results, and
