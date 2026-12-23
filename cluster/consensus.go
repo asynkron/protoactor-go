@@ -18,6 +18,7 @@ type consensusResult struct {
 	value     interface{}
 }
 
+// ConsensusHandler exposes the latest result of a registered consensus check.
 type ConsensusHandler interface {
 	GetID() string
 	TryGetConsensus(context.Context) (interface{}, bool)
@@ -28,6 +29,7 @@ type gossipConsensusHandler struct {
 	result *consensusResult
 }
 
+// NewGossipConsensusHandler creates a handler without an established consensus.
 func NewGossipConsensusHandler() *gossipConsensusHandler {
 	handler := gossipConsensusHandler{
 		ID: uuid.New().String(),
@@ -40,8 +42,10 @@ func NewGossipConsensusHandler() *gossipConsensusHandler {
 	return &handler
 }
 
+// GetID returns the registration identity of the handler.
 func (hdl *gossipConsensusHandler) GetID() string { return hdl.ID }
 
+// TryGetConsensus returns the current consensus value and whether it is valid.
 func (hdl *gossipConsensusHandler) TryGetConsensus(context.Context) (interface{}, bool) {
 	// wait until our result is available
 	hdl.result.Lock()
@@ -50,18 +54,18 @@ func (hdl *gossipConsensusHandler) TryGetConsensus(context.Context) (interface{}
 	return hdl.result.value, hdl.result.consensus
 }
 
+// TrySetConsensus publishes a consensus value synchronously.
 func (hdl *gossipConsensusHandler) TrySetConsensus(consensus interface{}) {
 	hdl.result.Lock()
-	go func() {
-		defer hdl.result.Unlock()
-
-		hdl.result.value = consensus
-		hdl.result.consensus = true
-	}()
+	defer hdl.result.Unlock()
+	hdl.result.value = consensus
+	hdl.result.consensus = true
 }
 
+// TryResetConsensus invalidates and releases the previous consensus value.
 func (hdl *gossipConsensusHandler) TryResetConsensus() {
-	// this is a noop for now need to discuss the right
-	// approach for check waiting in Go as might be another
-	// way of expressing this
+	hdl.result.Lock()
+	defer hdl.result.Unlock()
+	hdl.result.value = nil
+	hdl.result.consensus = false
 }

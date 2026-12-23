@@ -2,9 +2,11 @@
 package consul
 
 import (
+	"context"
 	"fmt"
 	"log/slog"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -24,8 +26,7 @@ var ProviderShuttingDownError = ErrProviderShuttingDown
 // Provider integrates Consul as a cluster provider for Proto.Actor.
 type Provider struct {
 	cluster            *cluster.Cluster
-	deregistered       bool
-	shutdown           bool
+	shutdown           atomic.Bool
 	id                 string
 	clusterName        string
 	address            string
@@ -35,10 +36,12 @@ type Provider struct {
 	client             *api.Client
 	ttl                time.Duration
 	refreshTTL         time.Duration
-	updateTTLWaitGroup sync.WaitGroup
+	ctx                context.Context
+	cancel             context.CancelFunc
+	monitorDone        chan struct{}
+	stopOnce           sync.Once
 	deregisterCritical time.Duration
 	blockingWaitTime   time.Duration
-	clusterError       error
 	pid                *actor.PID
 	consulConfig       *api.Config
 }
@@ -69,6 +72,9 @@ func NewWithConfig(consulConfig *api.Config, opts ...Option) (*Provider, error) 
 }
 
 func (p *Provider) init(c *cluster.Cluster) error {
+	if p.shutdown.Load() {
+		return ErrProviderShuttingDown
+	}
 	knownKinds := c.GetClusterKinds()
 	clusterName := c.Config.Name
 	memberID := c.ActorSystem.ID
@@ -84,6 +90,7 @@ func (p *Provider) init(c *cluster.Cluster) error {
 	p.address = host
 	p.port = port
 	p.knownKinds = knownKinds
+	p.ctx, p.cancel = context.WithCancel(context.Background())
 	return nil
 }
 
@@ -98,6 +105,7 @@ func (p *Provider) StartMember(c *cluster.Cluster) error {
 		return newProviderActor(p)
 	}), "consul-provider")
 	if err != nil {
+		p.cancel()
 		p.cluster.Logger().Error("Failed to start consul-provider actor", slog.Any("error", err))
 		return err
 	}
@@ -111,40 +119,41 @@ func (p *Provider) StartClient(c *cluster.Cluster) error {
 		return err
 	}
 	p.blockingStatusChange()
+	if err := p.ctx.Err(); err != nil {
+		return err
+	}
 	p.monitorMemberStatusChanges()
 	return nil
 }
 
 // DeregisterMember removes the provider's service registration from Consul.
 func (p *Provider) DeregisterMember() error {
-	err := p.deregisterService()
-	if err != nil {
-		fmt.Println(err)
-		return err
-	}
-	p.deregistered = true
-	return nil
+	return p.deregisterService()
 }
 
 // Shutdown stops the provider and its internal actor.
 func (p *Provider) Shutdown(_ bool) error {
-	if p.shutdown {
-		return nil
-	}
-	p.shutdown = true
-	if p.pid != nil {
-		if err := p.cluster.ActorSystem.Root.StopFuture(p.pid).Wait(); err != nil {
-			p.cluster.Logger().Error("Failed to stop consul-provider actor", slog.Any("error", err))
+	p.stopOnce.Do(func() {
+		p.shutdown.Store(true)
+		if p.cancel != nil {
+			p.cancel()
 		}
-		p.pid = nil
-	}
+		if p.pid != nil {
+			if err := p.cluster.ActorSystem.Root.StopFuture(p.pid).Wait(); err != nil {
+				p.cluster.Logger().Error("Failed to stop consul-provider actor", slog.Any("error", err))
+			}
+			p.pid = nil
+		}
+		if p.monitorDone != nil {
+			<-p.monitorDone
+		}
+	})
 
 	return nil
 }
 
 func blockingUpdateTTL(p *Provider) error {
-	p.clusterError = p.client.Agent().UpdateTTL("service:"+p.id, "", api.HealthPassing)
-	return p.clusterError
+	return p.client.Agent().UpdateTTLOpts("service:"+p.id, "", api.HealthPassing, (&api.QueryOptions{}).WithContext(p.ctx))
 }
 
 func (p *Provider) registerService() error {
@@ -162,11 +171,13 @@ func (p *Provider) registerService() error {
 			TTL:                            p.ttl.String(),
 		},
 	}
-	return p.client.Agent().ServiceRegister(s)
+	return p.client.Agent().ServiceRegisterOpts(s, (api.ServiceRegisterOpts{}).WithContext(p.ctx))
 }
 
 func (p *Provider) deregisterService() error {
-	return p.client.Agent().ServiceDeregister(p.id)
+	ctx, cancel := context.WithTimeout(context.Background(), p.ttl)
+	defer cancel()
+	return p.client.Agent().ServiceDeregisterOpts(p.id, (&api.QueryOptions{}).WithContext(ctx))
 }
 
 // call this directly after registering the service
@@ -175,14 +186,18 @@ func (p *Provider) blockingStatusChange() {
 }
 
 func (p *Provider) notifyStatuses() {
-	statuses, meta, err := p.client.Health().Service(p.clusterName, "", false, &api.QueryOptions{
+	statuses, meta, err := p.client.Health().Service(p.clusterName, "", false, (&api.QueryOptions{
 		WaitIndex: p.index,
 		WaitTime:  p.blockingWaitTime,
-	})
-	p.cluster.Logger().Info("Consul health check")
+	}).WithContext(p.ctx))
 
 	if err != nil {
-		p.cluster.Logger().Error("notifyStatues", slog.Any("error", err))
+		if p.ctx.Err() == nil {
+			p.cluster.Logger().Error("Consul health query failed", slog.Any("error", err))
+		}
+		return
+	}
+	if p.ctx.Err() != nil {
 		return
 	}
 	p.index = meta.LastIndex
@@ -212,9 +227,19 @@ func (p *Provider) notifyStatuses() {
 }
 
 func (p *Provider) monitorMemberStatusChanges() {
+	p.monitorDone = make(chan struct{})
 	go func() {
-		for !p.shutdown {
+		defer close(p.monitorDone)
+		for p.ctx.Err() == nil {
 			p.notifyStatuses()
+			// Also pace immediate errors and zero-index responses.
+			timer := time.NewTimer(p.refreshTTL)
+			select {
+			case <-p.ctx.Done():
+				timer.Stop()
+				return
+			case <-timer.C:
+			}
 		}
 	}()
 }

@@ -2,6 +2,7 @@
 package automanaged
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -9,8 +10,6 @@ import (
 	"net/http"
 	"sync"
 	"time"
-
-	"golang.org/x/net/context"
 
 	"github.com/asynkron/protoactor-go/cluster"
 	"github.com/labstack/echo/v4"
@@ -42,6 +41,10 @@ type AutoManagedProvider struct {
 	shutdownMutex              sync.Mutex
 	deregisteredMutex          sync.Mutex
 	activeProviderRunningMutex sync.Mutex
+	ctx                        context.Context
+	cancel                     context.CancelFunc
+	monitorDone                chan struct{}
+	serverDone                 chan struct{}
 }
 
 // New creates a AutoManagedProvider that connects locally
@@ -93,6 +96,9 @@ func NewWithTesting(refreshTTL time.Duration, autoManPort int, activeProvider *e
 }
 
 func (p *AutoManagedProvider) init(cluster *cluster.Cluster) error {
+	if p.isShutdown() {
+		return fmt.Errorf("automanaged cluster provider is shut down")
+	}
 	host, port, err := cluster.ActorSystem.GetHostPort()
 	if err != nil {
 		return err
@@ -105,6 +111,7 @@ func (p *AutoManagedProvider) init(cluster *cluster.Cluster) error {
 	p.deregistered = false
 	p.shutdown = false
 	p.cluster = cluster
+	p.ctx, p.cancel = context.WithCancel(context.Background())
 	return nil
 }
 
@@ -140,24 +147,41 @@ func (p *AutoManagedProvider) DeregisterMember() error {
 // Shutdown set the shutdown to true preventing anymore TTL updates.
 func (p *AutoManagedProvider) Shutdown(_ bool) error {
 	p.shutdownMutex.Lock()
-	defer p.shutdownMutex.Unlock()
-
 	p.shutdown = true
-	if err := p.activeProvider.Close(); err != nil {
-		return err
+	p.shutdownMutex.Unlock()
+	if p.cancel != nil {
+		p.cancel()
 	}
-	return nil
+	p.activeProviderRunningMutex.Lock()
+	var err error
+	if p.activeProvider != nil {
+		if p.activeProvider.Listener != nil {
+			_ = p.activeProvider.Listener.Close()
+		}
+		err = p.activeProvider.Close()
+	}
+	p.activeProviderRunningMutex.Unlock()
+	if p.monitorDone != nil {
+		<-p.monitorDone
+	}
+	if p.serverDone != nil {
+		<-p.serverDone
+	}
+	p.httpClient.CloseIdleConnections()
+	return err
 }
 
 // UpdateTTL sets up an endpoint to respond to other members
 func (p *AutoManagedProvider) UpdateTTL() {
 	p.activeProviderRunningMutex.Lock()
+	defer p.activeProviderRunningMutex.Unlock()
 	running := p.activeProviderRunning
-	p.activeProviderRunningMutex.Unlock()
 
-	if (p.isShutdown() || p.isDeregistered()) && running {
-		if err := p.activeProvider.Close(); err != nil {
-			p.cluster.Logger().Error("failed to close active provider", slog.Any("error", err))
+	if p.isShutdown() || p.isDeregistered() {
+		if running {
+			if err := p.activeProvider.Close(); err != nil {
+				p.cluster.Logger().Error("failed to close active provider", slog.Any("error", err))
+			}
 		}
 		return
 	}
@@ -176,13 +200,26 @@ func (p *AutoManagedProvider) UpdateTTL() {
 			return context.JSON(http.StatusOK, p.getCurrentNode())
 		})
 	}
+	appURI := fmt.Sprintf("0.0.0.0:%d", p.autoManagePort)
+	listener, err := net.Listen("tcp", appURI)
+	if err != nil {
+		p.clusterTTLErrorMutex.Lock()
+		p.clusterTTLError = err
+		p.clusterTTLErrorMutex.Unlock()
+		p.cluster.Logger().Error("Failed to listen for automanaged health queries", slog.Any("error", err))
+		return
+	}
+	// Publish the listener before starting Serve so Shutdown can close it even
+	// when the server goroutine has not been scheduled yet.
+	p.activeProvider.Listener = listener
+	p.activeProviderRunning = true
+	done := make(chan struct{})
+	p.serverDone = done
 	go func() {
-		p.activeProviderRunningMutex.Lock()
-		p.activeProviderRunning = true
-		p.activeProviderRunningMutex.Unlock()
-
-		appURI := fmt.Sprintf("0.0.0.0:%d", p.autoManagePort)
-		p.cluster.Logger().Error("Automanaged server stopping..!", slog.Any("error", p.activeProvider.Start(appURI)))
+		defer close(done)
+		if err := p.activeProvider.Start(appURI); err != nil && err != http.ErrServerClosed && !p.isShutdown() {
+			p.cluster.Logger().Error("Automanaged health server stopped", slog.Any("error", err))
+		}
 
 		p.activeProviderRunningMutex.Lock()
 		p.activeProviderRunning = false
@@ -193,9 +230,18 @@ func (p *AutoManagedProvider) UpdateTTL() {
 // MonitorMemberStatusChanges creates a go routine that continuously checks other members
 func (p *AutoManagedProvider) monitorMemberStatusChanges() {
 	if !p.monitoringStatus {
+		p.monitorDone = make(chan struct{})
 		go func() {
+			defer close(p.monitorDone)
 			for !p.isShutdown() && !p.isDeregistered() {
 				p.monitorStatuses()
+				timer := time.NewTimer(p.refreshTTL)
+				select {
+				case <-p.ctx.Done():
+					timer.Stop()
+					return
+				case <-timer.C:
+				}
 			}
 		}()
 	}
@@ -238,7 +284,9 @@ func (p *AutoManagedProvider) monitorStatuses() {
 	if err != nil && len(autoManagedNodes) == 0 {
 		p.cluster.Logger().Error("Failure reaching nodes", slog.Any("error", err))
 		p.clusterMonitorError = err
-		time.Sleep(p.refreshTTL)
+		return
+	}
+	if p.ctx.Err() != nil {
 		return
 	}
 	// we should probably check if the cluster needs to be updated.
@@ -262,13 +310,12 @@ func (p *AutoManagedProvider) monitorStatuses() {
 	p.clusterMonitorError = nil
 	// publish the current cluster topology onto the event stream
 	p.cluster.MemberList.UpdateClusterTopology(members)
-	time.Sleep(p.refreshTTL)
 }
 
 // checkNodes pings all the nodes and returns the new cluster topology
 func (p *AutoManagedProvider) checkNodes() ([]*NodeModel, error) {
 	allNodes := make([]*NodeModel, len(p.hosts))
-	g, _ := errgroup.WithContext(context.Background())
+	var g errgroup.Group
 
 	for idx, host := range p.hosts {
 		idx, host := idx, host // https://golang.org/doc/faq#closures_and_goroutines
@@ -276,7 +323,7 @@ func (p *AutoManagedProvider) checkNodes() ([]*NodeModel, error) {
 		// Calling go funcs to execute the node check
 		g.Go(func() error {
 			url := fmt.Sprintf("http://%s/_health", host)
-			req, err := http.NewRequest("GET", url, nil)
+			req, err := http.NewRequestWithContext(p.ctx, http.MethodGet, url, nil)
 			if err != nil {
 				p.cluster.Logger().Error("Couldn't request node health status", slog.Any("error", err), slog.String("autoManMemberUrl", url))
 				return err
