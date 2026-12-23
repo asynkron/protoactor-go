@@ -11,18 +11,18 @@ const DefaultWaitTimeout = time.Second * 5
 
 // WaitUntil repeatedly checks cond until it returns true or the timeout is reached.
 func WaitUntil(t testing.TB, cond func() bool, errorMsg string, timeout time.Duration) {
-	after := time.After(timeout)
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
 
-	for {
+	for !cond() {
 		select {
-		case <-after:
+		case <-timer.C:
 			t.Error(errorMsg)
 			debug.PrintStack()
-		default:
-			if cond() {
-				return
-			}
-			time.Sleep(100 * time.Millisecond)
+			return
+		case <-ticker.C:
 		}
 	}
 }

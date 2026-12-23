@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -29,6 +30,7 @@ func newState() actor.Actor {
 	return &state{}
 }
 
+// Receive divides the sum workload among owned children and combines replies.
 func (s *state) Receive(ctx actor.Context) {
 	switch msg := ctx.Message().(type) {
 	case *request:
@@ -40,7 +42,7 @@ func (s *state) Receive(ctx actor.Context) {
 		s.replies = msg.div
 		s.replyTo = ctx.Sender()
 		for i := 0; i < msg.div; i++ {
-			child := ctx.ActorSystem().Root.Spawn(props)
+			child := ctx.Spawn(props)
 			ctx.Request(child, &request{
 				num:  msg.num + i*(msg.size/msg.div),
 				size: msg.size / msg.div,
@@ -57,47 +59,66 @@ func (s *state) Receive(ctx actor.Context) {
 }
 
 var (
-	cpuprofile = flag.String("cpuprofile", "", "write cpu profile to file")
-	memprofile = flag.String("memprofile", "", "write mem profile to file")
+	cpuProfile = flag.String("cpuprofile", "", "write cpu profile to file")
+	memProfile = flag.String("memprofile", "", "write mem profile to file")
 )
 
 func main() {
 	flag.Parse()
-	if *cpuprofile != "" {
-		f, err := os.Create(*cpuprofile)
-		if err != nil {
-			log.Fatal(err)
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() (err error) {
+	if *cpuProfile != "" {
+		file, createErr := os.Create(*cpuProfile)
+		if createErr != nil {
+			return createErr
 		}
-		_ = pprof.StartCPUProfile(f)
+		defer func() { err = errors.Join(err, file.Close()) }()
+		if err := pprof.StartCPUProfile(file); err != nil {
+			return err
+		}
 		defer pprof.StopCPUProfile()
 	}
-	// runtime.GOMAXPROCS(runtime.NumCPU())
-	// runtime.GC()
 
 	for i := 0; i < 10; i++ {
 		system := actor.NewActorSystem()
-		rootContext := system.Root
-
-		start := time.Now()
-		pid := rootContext.Spawn(props)
-		res, _ := rootContext.RequestFuture(pid, &request{
+		result, elapsed, err := runIteration(system, &request{
 			num:  0,
 			size: 1000000,
 			div:  10,
-		}, 10*time.Second).Result()
-		result := res.(int)
-
-		took := time.Since(start)
-		fmt.Printf("Result: %d in %d ms.\n", result, took.Nanoseconds()/1e6)
-	}
-
-	if *memprofile != "" {
-		f, err := os.Create(*memprofile)
+		})
+		system.Shutdown()
 		if err != nil {
-			log.Fatal(err)
+			return err
 		}
-		_ = pprof.WriteHeapProfile(f)
-		_ = f.Close()
-		return
+		fmt.Printf("Result: %d in %d ms.\n", result, elapsed.Milliseconds())
 	}
+
+	if *memProfile != "" {
+		file, err := os.Create(*memProfile)
+		if err != nil {
+			return err
+		}
+		return errors.Join(pprof.WriteHeapProfile(file), file.Close())
+	}
+	return nil
+}
+
+func runIteration(system *actor.ActorSystem, workload *request) (result int, elapsed time.Duration, err error) {
+	root := system.Root
+	start := time.Now()
+	pid := root.Spawn(props)
+	defer func() { err = errors.Join(err, root.StopFuture(pid).Wait()) }()
+	response, err := root.RequestFuture(pid, workload, 10*time.Second).Result()
+	if err != nil {
+		return 0, 0, err
+	}
+	result, ok := response.(int)
+	if !ok {
+		return 0, 0, fmt.Errorf("unexpected result %T", response)
+	}
+	return result, time.Since(start), nil
 }

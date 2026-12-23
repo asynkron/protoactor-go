@@ -1,129 +1,153 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"flag"
+	"fmt"
 	"log"
 	"os"
+	"os/signal"
 	"runtime"
 	"runtime/pprof"
-	"sync"
 	"time"
 
 	"remotebenchmark/messages"
 
-	console "github.com/asynkron/goconsole"
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/remote"
 )
 
 type localActor struct {
 	count        int
-	wgStop       *sync.WaitGroup
+	completed    chan<- struct{}
 	messageCount int
 }
 
-func (state *localActor) Receive(context actor.Context) {
-	switch context.Message().(type) {
-	case *messages.Pong:
+// Receive signals completion after the configured number of pong replies.
+func (state *localActor) Receive(ctx actor.Context) {
+	if _, ok := ctx.Message().(*messages.Pong); ok {
 		state.count++
-		if state.count%50000 == 0 {
-			log.Println(state.count)
-		}
 		if state.count == state.messageCount {
-			state.wgStop.Done()
-		}
-	}
-}
-
-func newLocalActor(stop *sync.WaitGroup, messageCount int) actor.Producer {
-	return func() actor.Actor {
-		return &localActor{
-			wgStop:       stop,
-			messageCount: messageCount,
+			close(state.completed)
 		}
 	}
 }
 
 var (
-	cpuprofile   = flag.String("cpuprofile", "", "write cpu profile to file")
+	cpuProfile   = flag.String("cpuprofile", "", "write cpu profile to file")
 	blockProfile = flag.String("blockprof", "", "execute contention profiling and save results here")
 )
 
 func main() {
 	flag.Parse()
-	if *cpuprofile != "" {
-		f, err := os.Create(*cpuprofile)
-		if err != nil {
-			log.Fatal(err)
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() (err error) {
+	if *cpuProfile != "" {
+		file, createErr := os.Create(*cpuProfile)
+		if createErr != nil {
+			return createErr
 		}
-		defer f.Close()
-		pprof.StartCPUProfile(f)
+		defer func() { err = errors.Join(err, file.Close()) }()
+		if err := pprof.StartCPUProfile(file); err != nil {
+			return err
+		}
 		defer pprof.StopCPUProfile()
 	}
-
-	// Check for lock contention profiling
 	if *blockProfile != "" {
-		prof, err := os.Create(*blockProfile)
-		if err != nil {
-			log.Fatal(err)
+		file, createErr := os.Create(*blockProfile)
+		if createErr != nil {
+			return createErr
 		}
 		runtime.SetBlockProfileRate(1)
 		defer func() {
-			pprof.Lookup("block").WriteTo(prof, 0)
+			runtime.SetBlockProfileRate(0)
+			err = errors.Join(err, pprof.Lookup("block").WriteTo(file, 0), file.Close())
 		}()
 	}
 
-	// runtime.GOMAXPROCS(runtime.NumCPU() * 1)
-	// runtime.GC()
-
-	messageCount := 1000000
-	// remote.DefaultSerializerID = 1
 	system := actor.NewActorSystem()
-	r := remote.NewRemote(system, remote.Configure("127.0.0.1", 8081 /*, remote.WithCallOptions(grpc.UseCompressor(gzip.Name))*/))
-	r.Start()
+	defer system.Shutdown()
+	transport := remote.NewRemote(system, remote.Configure("127.0.0.1", 8081))
+	transport.Start()
+	defer transport.Shutdown(true)
 
-	rootContext := system.Root
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer cancel()
+	// Ctrl+C cancels the synchronous sender. Iteration cleanup completes before
+	// the deferred transport shutdown; there is no detached benchmark loop.
+	return runBenchmark(ctx, system, transport, "127.0.0.1:12000", 1000000)
+}
 
-	run := true
-	go func() {
-		for run == true {
-			var wg sync.WaitGroup
-			props := actor.
-				PropsFromProducer(newLocalActor(&wg, messageCount),
-					actor.WithMailbox(actor.Bounded(1000000)))
-
-			pid := rootContext.Spawn(props)
-
-			pidResponse, err := r.Spawn("127.0.0.1:12000", "echo", time.Second*2000)
-			if err != nil || pidResponse.StatusCode != 0 {
-				rootContext.Stop(pid)
-				return
+func runBenchmark(ctx context.Context, system *actor.ActorSystem, transport *remote.Remote, address string, messageCount int) error {
+	for ctx.Err() == nil {
+		elapsed, err := runIteration(ctx, system, transport, address, messageCount)
+		if err != nil {
+			if ctx.Err() != nil && err == ctx.Err() {
+				return nil
 			}
-			remotePid := pidResponse.Pid
-			msg := messages.StartRemote{Sender: pid}
-			rootContext.RequestFuture(remotePid, &msg, 5*time.Second).Wait()
-			wg.Add(1)
+			return err
+		}
+		log.Printf("Completed %d ping/pong pairs in %s; %.0f messages/sec", messageCount, elapsed, float64(messageCount)*2/elapsed.Seconds())
+	}
+	return nil
+}
 
-			start := time.Now()
-			log.Println("Starting to send")
-
-			message := &messages.Ping{}
-			for i := 0; i < messageCount; i++ {
-				rootContext.Send(remotePid, message)
-			}
-
-			wg.Wait()
-			elapsed := time.Since(start)
-			log.Printf("Elapsed %s", elapsed)
-
-			x := int(float32(messageCount*2) / (float32(elapsed) / float32(time.Second)))
-			log.Printf("Msg per sec %v", x)
-			rootContext.Stop(remotePid)
-			rootContext.Stop(pid)
+func runIteration(ctx context.Context, system *actor.ActorSystem, transport *remote.Remote, address string, messageCount int) (elapsed time.Duration, err error) {
+	if messageCount <= 0 {
+		return 0, errors.New("message count must be positive")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+	if err := ctx.Err(); err != nil {
+		return 0, err
+	}
+	completed := make(chan struct{})
+	root := system.Root
+	pid := root.Spawn(actor.PropsFromProducer(func() actor.Actor {
+		return &localActor{completed: completed, messageCount: messageCount}
+	}, actor.WithMailbox(actor.Bounded(messageCount))))
+	defer func() {
+		if stopErr := root.StopFuture(pid).Wait(); stopErr != nil {
+			err = errors.Join(err, stopErr)
 		}
 	}()
-	console.ReadLine()
-	run = false
-	console.ReadLine()
-	r.Shutdown(true)
+
+	// Spawn has no context parameter. Its own timeout bounds cancellation here.
+	response, err := transport.Spawn(address, "echo", 5*time.Second)
+	if err != nil {
+		return 0, err
+	}
+	if response == nil || response.StatusCode != 0 || response.Pid == nil {
+		return 0, fmt.Errorf("remote spawn failed: %v", response)
+	}
+	remotePID := response.Pid
+	defer func() {
+		if stopErr := root.StopFuture(remotePID).Wait(); stopErr != nil {
+			err = errors.Join(err, stopErr)
+		}
+	}()
+	_, err = root.RequestFuture(remotePID, &messages.StartRemote{Sender: pid}, 5*time.Second).Result()
+	if err != nil {
+		return 0, err
+	}
+
+	start := time.Now()
+	message := &messages.Ping{}
+	for i := 0; i < messageCount; i++ {
+		if err := ctx.Err(); err != nil {
+			return 0, err
+		}
+		root.Send(remotePID, message)
+	}
+	select {
+	case <-ctx.Done():
+		return 0, ctx.Err()
+	case <-completed:
+		return time.Since(start), nil
+	}
 }
