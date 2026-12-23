@@ -1,0 +1,86 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "runs": [
+      {
+        "duration_ms": 230274,
+        "finished_at": "2026-12-23T18:28:01.424939Z",
+        "parser_status": "unparsed",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12648,
+        "revision": "36e5584ff5b33f4e24aa4c0a35a11d09364c93bd",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 136422,
+        "finished_at": "2026-12-23T15:54:28.829621Z",
+        "parser_status": "unparsed",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12636,
+        "revision": "77096b81cc4f388fd9311e7cfe57d455e6d19aaa",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 234639,
+        "finished_at": "2026-12-23T14:24:30.872587Z",
+        "parser_status": "unparsed",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12612,
+        "revision": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 295690,
+        "finished_at": "2026-12-23T13:53:56.235514Z",
+        "parser_status": "unparsed",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12601,
+        "revision": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+        "state": "pass"
+      }
+    ]
+  },
+  "limitations": "The previous sample ended at record 12402 on December 22. None of its five task runs remains in the three-day or seven-day window. This new baseline covers only the four retained default-branch runs on December 23. The number of missing runs is unknown. Record IDs do not measure losses. Per-test results were unparsed.",
+  "observed_at": "2026-12-23T18:40:04.05994854Z",
+  "query": {
+    "checkpoint_gap": {
+      "absent_record_ids": [
+        12398,
+        12399,
+        12400,
+        12401,
+        12402
+      ],
+      "complete_windows_days": [
+        3,
+        7
+      ],
+      "continuity_verified": false,
+      "first_retained_finished_at": "2026-12-23T13:53:56.235514Z",
+      "first_retained_record_id": 12601,
+      "lost_run_count": null,
+      "previous_checkpoint_sha256": "6565968cef7adc1bdb9e5bc007c68ec901172cee80f6700fe48d8a441e89c395",
+      "previous_fact_id": "quality-20261222t152701z",
+      "previous_observed_at": "2026-12-22T15:27:01.906143324Z",
+      "previous_receipt_sha256": "e5252c6872284af31cc97a7bf517f235833cee36a581b1c086b153df2f477e59",
+      "previous_record_id": 12402,
+      "reason": "No matching run remains in either complete window."
+    },
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "GET /api/metrics/quality-runs",
+    "total_count": 4
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}

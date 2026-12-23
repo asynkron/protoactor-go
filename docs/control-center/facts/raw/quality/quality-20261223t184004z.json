@@ -1,0 +1,32 @@
+{
+  "component": "Quality runs",
+  "evidence": [
+    {
+      "label": "Quality runs · 2026-12-23T18:40:04.05994854Z",
+      "path": "docs/control-center/evidence/quality/quality-20261223t184004z.json"
+    },
+    {
+      "label": "Last sample before the gap, December 22, 2026",
+      "path": "docs/control-center/evidence/quality/quality-20261222t152701z.json"
+    }
+  ],
+  "id": "quality-20261223t184004z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "failed_cases": null,
+    "longest_run_ms": 295690,
+    "longest_run_record_id": 12601,
+    "observed_at": "2026-12-23T18:40:04.05994854Z",
+    "outcomes": {
+      "passed": 4
+    },
+    "parsed_runs": 0,
+    "run_count": 4
+  },
+  "schema_version": "fact.v2",
+  "source_type": "quality",
+  "state": "observed",
+  "summary": "All four retained default-branch runs passed. The longest took 295,690 ms. This baseline starts after a gap in retention. No run overlaps the prior sample, so the number lost is unknown.",
+  "title": "Quality runs · 2026-12-23 18:40 UTC"
+}
