@@ -19,9 +19,12 @@ existing environment-based skips when no Kubernetes service is configured.
 The runner probes the selected Docker engine before creating any Compose
 resources and requires a Linux server. On Windows, if that probe fails and the
 current context selects `//./pipe/dockerDesktopLinuxEngine`, it starts the
-installed Docker Desktop with `docker desktop start --timeout 120` and checks
-readiness again. This happens inside the native quality run; a daemon observed
-in an earlier agent session does not establish verifier readiness. Explicit
+installed Docker Desktop with `docker desktop start --timeout 120`, then polls
+for a Linux server for up to two minutes. Each probe has a 15-second deadline
+bounded by the overall readiness deadline. Launch acknowledgement alone does
+not establish engine readiness. A final failure retains the last probe's stdout,
+stderr and timeout cause. This happens inside the native quality run; a daemon
+observed in an earlier agent session does not establish verifier readiness. Explicit
 `DOCKER_HOST` overrides and other Docker contexts require their configured
 daemon to be available; the runner never changes contexts or engine mode.
 

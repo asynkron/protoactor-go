@@ -65,7 +65,13 @@ func ensureDocker() error {
 			if startErr := runCommand("docker", "desktop", "start", "--timeout", "120"); startErr != nil {
 				return errors.Join(err, startErr)
 			}
-			osType, err = dockerOutput("info", "--format", "{{.OSType}}")
+			// Desktop startup acknowledges the app launch before its engine is
+			// necessarily ready. Wait for the server, not just that acknowledgement.
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+			return waitForLinuxDocker(ctx, func(ctx context.Context) (string, error) {
+				return dockerOutputContext(ctx, "info", "--format", "{{.OSType}}")
+			})
 		}
 	}
 	if err != nil {
@@ -78,14 +84,45 @@ func ensureDocker() error {
 }
 
 func dockerOutput(args ...string) (string, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	return dockerOutputContext(context.Background(), args...)
+}
+
+func waitForLinuxDocker(ctx context.Context, probe func(context.Context) (string, error)) error {
+	ticker := time.NewTicker(time.Second)
+	defer ticker.Stop()
+	var lastErr error
+	for {
+		if err := ctx.Err(); err != nil {
+			return fmt.Errorf("waiting for Docker Linux engine: %w", errors.Join(err, lastErr))
+		}
+		osType, err := probe(ctx)
+		if ctx.Err() != nil {
+			return fmt.Errorf("waiting for Docker Linux engine: %w", errors.Join(ctx.Err(), err, lastErr))
+		}
+		if err == nil {
+			if osType != "linux" {
+				return fmt.Errorf("quality services require a Linux Docker engine, got %q", osType)
+			}
+			return nil
+		}
+		lastErr = err
+		select {
+		case <-ctx.Done():
+			return fmt.Errorf("waiting for Docker Linux engine: %w", errors.Join(ctx.Err(), lastErr))
+		case <-ticker.C:
+		}
+	}
+}
+
+func dockerOutputContext(parent context.Context, args ...string) (string, error) {
+	ctx, cancel := context.WithTimeout(parent, 15*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "docker", args...)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	output, err := cmd.Output()
 	if err != nil {
-		return "", fmt.Errorf("docker %v: %w: %s", args, err, strings.TrimSpace(stderr.String()))
+		return "", fmt.Errorf("docker %v: %w; stdout=%q; stderr=%q", args, errors.Join(err, ctx.Err()), output, stderr.String())
 	}
 	return strings.TrimSpace(string(output)), nil
 }
