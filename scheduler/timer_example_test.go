@@ -8,10 +8,9 @@ import (
 	"github.com/asynkron/protoactor-go/scheduler"
 )
 
-var system = actor.NewActorSystem()
-
 // Use the timer scheduler to repeatedly send messages to an actor.
 func ExampleTimerScheduler_sendRepeatedly() {
+	system := actor.NewActorSystem()
 	done := make(chan struct{})
 
 	count := 0
