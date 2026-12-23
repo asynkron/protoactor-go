@@ -1,9 +1,9 @@
 {
   "cursor": {
-    "through_utc": "2026-12-23T09:41:46.162657499Z"
+    "through_utc": "2026-12-23T18:38:56.556762499Z"
   },
-  "fact_id": "task-history-20261223t094146z",
-  "observed_at": "2026-12-23T09:41:46.162657499Z",
+  "fact_id": "task-history-20261223t183856z",
+  "observed_at": "2026-12-23T18:38:56.556762499Z",
   "schema_version": "task-history.v1",
   "source": "task-history"
 }
