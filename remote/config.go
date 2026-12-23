@@ -2,20 +2,30 @@ package remote
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
 
+const (
+	defaultEndpointWriterQueueSize = 1024
+	defaultMaxBatchEnvelopes       = 10000
+	defaultHandshakeTimeout        = 10 * time.Second
+	defaultMaxConcurrentStreams    = 1024
+)
+
 func defaultConfig() *Config {
 	return &Config{
 		AdvertisedHost:           "",
-		DialOptions:              []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())},
 		EndpointWriterBatchSize:  1000,
 		EndpointManagerBatchSize: 1000,
-		EndpointWriterQueueSize:  1000000,
-		EndpointManagerQueueSize: 1000000,
+		EndpointWriterQueueSize:  defaultEndpointWriterQueueSize,
+		EndpointManagerQueueSize: defaultEndpointWriterQueueSize,
+		MaxBatchEnvelopes:        defaultMaxBatchEnvelopes,
+		HandshakeTimeout:         defaultHandshakeTimeout,
+		MaxConcurrentStreams:     defaultMaxConcurrentStreams,
 		Kinds:                    make(map[string]*actor.Props),
 		MaxRetryCount:            5,
 	}
@@ -25,6 +35,11 @@ func newConfig(options ...ConfigOption) *Config {
 	config := defaultConfig()
 	for _, option := range options {
 		option(config)
+	}
+	// A credentials bundle and transport credentials are mutually exclusive.
+	// Keep the original implicit transport only for a default client.
+	if len(config.DialOptions) == 0 {
+		config.DialOptions = []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 	}
 	return config
 }
@@ -55,6 +70,12 @@ type Config struct {
 	EndpointWriterQueueSize  int
 	EndpointManagerBatchSize int
 	EndpointManagerQueueSize int
-	Kinds                    map[string]*actor.Props
-	MaxRetryCount            int
+	// MaxBatchEnvelopes bounds inbound batches. A nonpositive value disables the limit.
+	MaxBatchEnvelopes int
+	// HandshakeTimeout bounds a connection attempt, including the initial response.
+	HandshakeTimeout time.Duration
+	// MaxConcurrentStreams limits gRPC streams per connection. Zero uses the gRPC default.
+	MaxConcurrentStreams uint32
+	Kinds                map[string]*actor.Props
+	MaxRetryCount        int
 }

@@ -1,6 +1,10 @@
 package remote
 
-import "google.golang.org/grpc"
+import (
+	"time"
+
+	"google.golang.org/grpc"
+)
 
 // ConfigOption configures a Remote instance.
 type ConfigOption func(config *Config)
@@ -33,24 +37,47 @@ func WithEndpointManagerQueueSize(queueSize int) ConfigOption {
 	}
 }
 
-// WithDialOptions sets the dial options for the remote
+// WithMaxBatchEnvelopes sets the maximum number of envelopes accepted per inbound MessageBatch.
+func WithMaxBatchEnvelopes(limit int) ConfigOption {
+	return func(config *Config) {
+		config.MaxBatchEnvelopes = limit
+	}
+}
+
+// WithHandshakeTimeout sets the timeout for the initial remote ConnectRequest/ConnectResponse handshake.
+func WithHandshakeTimeout(timeout time.Duration) ConfigOption {
+	return func(config *Config) {
+		config.HandshakeTimeout = timeout
+	}
+}
+
+// WithMaxConcurrentStreams sets the gRPC server MaxConcurrentStreams limit.
+func WithMaxConcurrentStreams(limit uint32) ConfigOption {
+	return func(config *Config) {
+		config.MaxConcurrentStreams = limit
+	}
+}
+
+// WithDialOptions appends dial options for the remote.
+// When supplying dial options, include transport credentials or a credentials
+// bundle. With no dial options, Configure preserves the default plaintext transport.
 func WithDialOptions(options ...grpc.DialOption) ConfigOption {
 	return func(config *Config) {
-		config.DialOptions = options
+		config.DialOptions = append(config.DialOptions, options...)
 	}
 }
 
-// WithServerOptions sets the server options for the remote
+// WithServerOptions appends server options for the remote.
 func WithServerOptions(options ...grpc.ServerOption) ConfigOption {
 	return func(config *Config) {
-		config.ServerOptions = options
+		config.ServerOptions = append(config.ServerOptions, options...)
 	}
 }
 
-// WithCallOptions sets the call options for the remote
+// WithCallOptions appends call options for the remote.
 func WithCallOptions(options ...grpc.CallOption) ConfigOption {
 	return func(config *Config) {
-		config.CallOptions = options
+		config.CallOptions = append(config.CallOptions, options...)
 	}
 }
 

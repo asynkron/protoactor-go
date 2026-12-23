@@ -1,6 +1,7 @@
 package remote
 
 import (
+	"context"
 	"log/slog"
 	"sync"
 	"sync/atomic"
@@ -11,7 +12,7 @@ import (
 )
 
 type endpointLazy struct {
-	// valueFunc func() *endpoint
+	peerID   atomic.Pointer[string]
 	unloaded atomic.Bool
 	once     sync.Once
 	endpoint atomic.Value
@@ -67,6 +68,8 @@ func (ep *endpoint) Address() string {
 }
 
 type endpointManager struct {
+	ctx                       context.Context
+	cancel                    context.CancelFunc
 	connections               *sync.Map
 	remote                    *Remote
 	endpointSub               *eventstream.Subscription
@@ -77,7 +80,10 @@ type endpointManager struct {
 }
 
 func newEndpointManager(r *Remote) *endpointManager {
+	ctx, cancel := context.WithCancel(context.Background())
 	return &endpointManager{
+		ctx:                       ctx,
+		cancel:                    cancel,
 		connections:               &sync.Map{},
 		remote:                    r,
 		endpointReaderConnections: &sync.Map{},
@@ -116,6 +122,7 @@ func (em *endpointManager) stop() {
 	if !em.stopped.CompareAndSwap(false, true) {
 		return
 	}
+	em.cancel()
 	r := em.remote
 	if em.endpointSub != nil {
 		r.actorSystem.EventStream.Unsubscribe(em.endpointSub)
@@ -193,23 +200,40 @@ func (em *endpointManager) endpointEvent(event interface{}) {
 	}
 }
 
-func (em *endpointManager) remoteTerminate(msg *remoteTerminate) {
+func (em *endpointManager) remoteTerminate(msg *remoteTerminate, peer *ServerConnection) {
 	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
 		return
 	}
-	address := msg.Watchee.Address
-	endpoint := em.ensureConnected(address)
-	if endpoint == nil {
-		terminated := &actor.Terminated{
-			Who: msg.Watchee,
-			Why: actor.TerminatedReason_Stopped,
+	// Only existing connections may carry a termination. The writer learns
+	// the peer ID before sending a watch. The peer may advertise a different
+	// address from the one used to dial it, e.g. 127.0.0.1 instead of localhost.
+	deliver := func(lazy *endpointLazy) {
+		ep, _ := lazy.endpoint.Load().(*endpoint)
+		if ep == nil || lazy.unloaded.Load() {
+			return
 		}
-		if ref, ok := em.remote.actorSystem.ProcessRegistry.GetLocal(msg.Watcher.Id); ok {
-			ref.SendSystemMessage(msg.Watcher, terminated)
+		id := lazy.peerID.Load()
+		if id != nil && *id != peer.GetMemberId() {
+			return
 		}
+		if lazy.address == msg.Watchee.Address {
+			em.remote.actorSystem.Root.Send(ep.watcher, msg)
+		} else if id != nil && *id != "" && peer.GetAddress() == msg.Watchee.Address {
+			watchee := actor.NewPID(lazy.address, msg.Watchee.Id)
+			watchee.RequestId = msg.Watchee.RequestId
+			em.remote.actorSystem.Root.Send(ep.watcher, &remoteTerminate{Watcher: msg.Watcher, Watchee: watchee})
+		}
+	}
+	if entry, ok := em.connections.Load(msg.Watchee.Address); ok {
+		deliver(entry.(*endpointLazy))
 		return
 	}
-	em.remote.actorSystem.Root.Send(endpoint.watcher, msg)
+	if peer.GetMemberId() != "" && peer.GetAddress() == msg.Watchee.Address {
+		em.connections.Range(func(_, value any) bool {
+			deliver(value.(*endpointLazy))
+			return true
+		})
+	}
 }
 
 func (em *endpointManager) remoteWatch(msg *remoteWatch) {

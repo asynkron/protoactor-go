@@ -3,7 +3,6 @@ package remote
 import (
 	"context"
 	"fmt"
-	"io"
 	"log/slog"
 	"net"
 	"runtime/debug"
@@ -16,7 +15,6 @@ import (
 	remotemetrics "github.com/asynkron/protoactor-go/remote/metrics"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/grpclog"
 	"google.golang.org/grpc/status"
 )
 
@@ -77,7 +75,6 @@ func (r *Remote) BlockList() *BlockList { return r.blocklist }
 
 // Start the remote server.
 func (r *Remote) Start() {
-	grpclog.SetLoggerV2(grpclog.NewLoggerV2(io.Discard, io.Discard, io.Discard))
 	lis, err := net.Listen("tcp", r.config.Address())
 	if err != nil {
 		panic(fmt.Errorf("failed to listen: %v", err))
@@ -97,11 +94,14 @@ func (r *Remote) Start() {
 	r.edpManager = newEndpointManager(r)
 	r.edpManager.start()
 
-	serverOpts := make([]grpc.ServerOption, 0, len(r.config.ServerOptions)+2)
+	serverOpts := make([]grpc.ServerOption, 0, len(r.config.ServerOptions)+3)
 	serverOpts = append(serverOpts,
 		grpc.ChainUnaryInterceptor(r.unaryRecoveryInterceptor),
 		grpc.ChainStreamInterceptor(r.streamRecoveryInterceptor),
 	)
+	if r.config.MaxConcurrentStreams > 0 {
+		serverOpts = append(serverOpts, grpc.MaxConcurrentStreams(r.config.MaxConcurrentStreams))
+	}
 	serverOpts = append(serverOpts, r.config.ServerOptions...)
 
 	r.s = grpc.NewServer(serverOpts...)

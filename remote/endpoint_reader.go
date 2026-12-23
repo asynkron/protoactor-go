@@ -6,15 +6,28 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"strings"
 	"sync"
 	"sync/atomic"
 
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
 )
+
+// Guardians ignore user messages and Stop themselves. Their names are not
+// reserved: user actors named guardian-service must keep normal semantics.
+func isProtectedInfrastructurePID(id string) bool {
+	switch id {
+	case "activator", "EndpointSupervisor", "deadletter", "eventstream", "gossip", "partition-activator", "$pubsub-delivery":
+		return true
+	}
+	return strings.HasPrefix(id, "EndpointSupervisor/")
+}
 
 type readerStream struct {
 	stream      Remoting_ReceiveServer
@@ -88,6 +101,8 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 		}
 	}()
 
+	var peer *ServerConnection
+
 	for {
 		msg, err := stream.Recv()
 		switch {
@@ -105,16 +120,27 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 
 		switch t := msg.MessageType.(type) {
 		case *RemoteMessage_ConnectRequest:
+			if peer != nil {
+				s.remote.Logger().Warn("EndpointReader rejected duplicate ConnectRequest on active stream")
+				return status.Error(codes.FailedPrecondition, "already connected")
+			}
 			s.remote.Logger().Debug("EndpointReader received connect request", slog.Any("message", t.ConnectRequest))
 			c := t.ConnectRequest
-			_, err := s.onConnectRequest(rs, c)
+			peer, err = s.onConnectRequest(rs, c)
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to handle connect request", slog.Any("error", err))
 				return err
 			}
 		case *RemoteMessage_MessageBatch:
+			if peer == nil {
+				s.remote.Logger().Warn("EndpointReader rejected MessageBatch before ConnectRequest handshake")
+				return status.Error(codes.FailedPrecondition, "connect request required before message batch")
+			}
+			if s.remote.BlockList().IsBlocked(peer.MemberId) {
+				return status.Error(codes.PermissionDenied, "member is blocked")
+			}
 			m := t.MessageBatch
-			err := s.onMessageBatch(m)
+			err := s.handleMessageBatch(m, peer)
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to handle message batch", slog.Any("error", err))
 				return err
@@ -127,10 +153,10 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 	}
 }
 
-func (s *endpointReader) onConnectRequest(rs *readerStream, req *ConnectRequest) (bool, error) {
+func (s *endpointReader) onConnectRequest(rs *readerStream, req *ConnectRequest) (*ServerConnection, error) {
 	conn := req.GetServerConnection()
-	if conn == nil {
-		return false, errors.New("missing server connection")
+	if conn == nil || conn.MemberId == "" {
+		return nil, status.Error(codes.InvalidArgument, "server connection with member ID required")
 	}
 	blocked := s.remote.BlockList().IsBlocked(conn.MemberId)
 	err := rs.send(&RemoteMessage{
@@ -138,12 +164,26 @@ func (s *endpointReader) onConnectRequest(rs *readerStream, req *ConnectRequest)
 			ConnectResponse: &ConnectResponse{Blocked: blocked, MemberId: s.remote.actorSystem.ID},
 		},
 	})
-	return blocked, err
+	if err != nil {
+		return nil, err
+	}
+	if blocked {
+		return nil, status.Error(codes.PermissionDenied, "member is blocked")
+	}
+	return conn, nil
 }
 
 func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
+	return s.handleMessageBatch(batch, nil)
+}
+
+func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerConnection) error {
 	if batch == nil {
 		return errors.New("nil message batch")
+	}
+
+	if cfg := s.remote.config; cfg != nil && cfg.MaxBatchEnvelopes > 0 && len(batch.Envelopes) > cfg.MaxBatchEnvelopes {
+		return status.Error(codes.ResourceExhausted, "message batch exceeds envelope limit")
 	}
 
 	for i, envelope := range batch.Envelopes {
@@ -201,17 +241,34 @@ func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
 				Watchee: msg.Who,
 				Watcher: target,
 			}
-			s.remote.edpManager.remoteTerminate(rt)
-		case actor.SystemMessage:
-			// attempt to get a local process reference
-			ref, ok := s.remote.actorSystem.ProcessRegistry.GetLocal(target.Id)
-			if !ok {
-				// drop the message if the target process does not exist
-				s.remote.Logger().Warn("EndpointReader failed to get local process", slog.String("pid", target.Id))
+			s.remote.edpManager.remoteTerminate(rt, peer)
+		case *actor.Watch, *actor.Unwatch, *actor.Stop:
+			if _, stopping := msg.(*actor.Stop); stopping && isProtectedInfrastructurePID(target.Id) {
 				continue
 			}
-			ref.SendSystemMessage(target, msg)
+			if watch, ok := msg.(*actor.Watch); ok && watch.GetWatcher() == nil {
+				continue
+			}
+			if unwatch, ok := msg.(*actor.Unwatch); ok && unwatch.GetWatcher() == nil {
+				continue
+			}
+			if ref, ok := s.remote.actorSystem.ProcessRegistry.GetLocal(target.Id); ok {
+				ref.SendSystemMessage(target, msg)
+			}
+		case actor.SystemMessage, actor.MailboxMessage:
+			// Other system messages (Restart, Failure, SuspendMailbox, ResumeMailbox) are local-only.
+			s.remote.Logger().Warn("EndpointReader rejected unsupported remote SystemMessage",
+				slog.String("pid", target.Id), slog.String("type", fmt.Sprintf("%T", msg)))
+			continue
 		default:
+			if _, isPoison := message.(*actor.PoisonPill); isPoison && isProtectedInfrastructurePID(target.Id) {
+				s.remote.Logger().Warn("EndpointReader blocked remote PoisonPill targeting protected infrastructure actor", slog.String("pid", target.Id))
+				continue
+			}
+			if target.Id == "eventstream" && typeName == "cluster.ClusterTopology" {
+				s.remote.Logger().Warn("EndpointReader blocked remote ClusterTopology targeting local eventstream")
+				continue
+			}
 			var header map[string]string
 
 			// fast path

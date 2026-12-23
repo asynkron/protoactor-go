@@ -1,5 +1,7 @@
 package remote
 
+import "errors"
+
 var (
 	// ErrUnAvailable is returned when the remote endpoint is unavailable.
 	ErrUnAvailable = &ResponseError{ResponseStatusCodeUNAVAILABLE}
@@ -11,6 +13,8 @@ var (
 	ErrDeadLetter = &ResponseError{ResponseStatusCodeDeadLetter}
 	// ErrUnknownError represents an unspecified remote error.
 	ErrUnknownError = &ResponseError{ResponseStatusCodeERROR}
+	// ErrBlocked is returned when the remote server reports that this member is blocked.
+	ErrBlocked = errors.New("remote: member is blocked")
 )
 
 // ResponseError is an error type.
