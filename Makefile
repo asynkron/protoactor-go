@@ -8,6 +8,8 @@ proto:
 build:
 	@go build ./...
 
+# Short tests with vet in the root module and three benchmark example modules.
+# This does not run interactive examples, revive, race or full service suites.
 quality:
 	@go run ./internal/quality
 

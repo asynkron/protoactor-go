@@ -4,6 +4,7 @@ package cluster_test_tool
 import (
 	"context"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -88,20 +89,20 @@ func NewBaseClusterFixture(clusterSize int, opts ...ClusterFixtureOption) *BaseC
 		GetClusterKinds:    func() []*cluster.Kind { return make([]*cluster.Kind, 0) },
 		GetClusterProvider: func() cluster.ClusterProvider { return test.NewTestProvider(test.NewInMemAgent()) },
 		Configure:          func(c *cluster.Config) *cluster.Config { return c },
-                GetIdentityLookup:  func(string) cluster.IdentityLookup { return disthash.New() },
+		GetIdentityLookup:  func(string) cluster.IdentityLookup { return disthash.New() },
 		OnDeposing:         func() {},
 	}
 	for _, opt := range opts {
 		opt(config)
 	}
 
-	fixTure := &BaseClusterFixture{
+	fixture := &BaseClusterFixture{
 		clusterSize: clusterSize,
 		clusterName: "test-cluster-" + uuid.NewString()[0:6],
 		config:      config,
 		members:     make([]*cluster.Cluster, 0),
 	}
-	return fixTure
+	return fixture
 }
 
 // Initialize initializes the cluster fixture
@@ -110,7 +111,8 @@ func (b *BaseClusterFixture) Initialize() {
 	b.members = append(b.members, nodes...)
 }
 
-// GetMembers returns the current cluster members.
+// GetMembers returns borrowed storage containing the current cluster members.
+// Membership changes invalidate the view; callers must not mutate it.
 func (b *BaseClusterFixture) GetMembers() []*cluster.Cluster {
 	return b.members
 }
@@ -129,16 +131,16 @@ func (b *BaseClusterFixture) SpawnNode() *cluster.Cluster {
 
 // RemoveNode removes the given member from the cluster.
 func (b *BaseClusterFixture) RemoveNode(node *cluster.Cluster, graceful bool) {
-	has := false
+	found := false
 	for i, member := range b.members {
 		if member == node {
-			has = true
-			b.members = append(b.members[:i], b.members[i+1:]...)
+			found = true
+			b.members = slices.Delete(b.members, i, i+1)
 			member.Shutdown(graceful)
 			break
 		}
 	}
-	if !has {
+	if !found {
 		slog.Default().Error("node not found", slog.Any("node", node))
 	}
 }
@@ -147,6 +149,7 @@ func (b *BaseClusterFixture) RemoveNode(node *cluster.Cluster, graceful bool) {
 func (b *BaseClusterFixture) ShutDown() {
 	b.config.OnDeposing()
 	b.waitForMembersToShutdown()
+	clear(b.members)
 	b.members = b.members[:0]
 }
 
@@ -162,20 +165,11 @@ func (b *BaseClusterFixture) spawnClusterNodes() []*cluster.Cluster {
 	defer cancel()
 	group := new(errgroup.Group)
 	for _, node := range nodes {
-		tmpNode := node
 		group.Go(func() error {
-			done := make(chan struct{})
-			go func() {
-				tmpNode.MemberList.TopologyConsensus(timeoutCtx)
-				close(done)
-			}()
-
-			select {
-			case <-timeoutCtx.Done():
-				return timeoutCtx.Err()
-			case <-done:
-				return nil
-			}
+			// TopologyConsensus reads the current consensus; it does not wait
+			// for convergence. Join the query rather than detaching a waiter.
+			node.MemberList.TopologyConsensus(timeoutCtx)
+			return timeoutCtx.Err()
 		})
 	}
 	err := group.Wait()
@@ -208,25 +202,13 @@ func (b *BaseClusterFixture) waitForMembersToShutdown() {
 	}
 
 	group := new(errgroup.Group)
-	timeoutCtx, cancel := context.WithTimeout(context.Background(), time.Second*1000)
-	defer cancel()
-
 	for _, member := range b.members {
-		member := member
 		group.Go(func() error {
-			done := make(chan struct{})
-			go func() {
-				slog.Default().Info("Shutting down cluster member", slog.String("member", member.ActorSystem.ID))
-				member.Shutdown(true)
-				close(done)
-			}()
-
-			select {
-			case <-timeoutCtx.Done():
-				return timeoutCtx.Err()
-			case <-done:
-				return nil
-			}
+			// Cluster shutdown has no cancellation contract. The test runner's
+			// timeout bounds a hung test; returning early would leak owned work.
+			slog.Default().Info("Shutting down cluster member", slog.String("member", member.ActorSystem.ID))
+			member.Shutdown(true)
+			return nil
 		})
 	}
 	err := group.Wait()

@@ -18,6 +18,11 @@ timing, finalizer deadlines or a global allocation threshold. PIDSet's
 Remove/Clear tests observe its existing borrowed Values storage; Behavior and
 the internal MPSC/ring queues also clear consumed entries.
 
+Cluster test fixtures likewise release vacated member references on removal
+and shutdown. Their GetMembers method returns borrowed storage; the fixture
+regression checks that storage together with surviving membership, without
+depending on garbage collection or a particular slice capacity.
+
 Persistence deletion must also release obsolete payloads without renumbering
 surviving events. When replay callbacks may mutate the provider, capture a stable
 view under its lock and invoke callbacks after unlocking. Do not retain entries
