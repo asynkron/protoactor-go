@@ -4,6 +4,7 @@ import (
 	"bytes"
 	_ "embed"
 	"strings"
+	"sync"
 	"text/template"
 
 	"github.com/asynkron/protoactor-go/protobuf/protoc-gen-go-grain/options"
@@ -14,6 +15,16 @@ var grainTemplate string
 
 //go:embed templates/error.tmpl
 var errorTemplate string
+
+// Parsed templates are immutable after construction. Each execution below owns
+// its buffer, so concurrent renders cannot mix output or retain another input.
+var parsedGrainTemplate = sync.OnceValue(func() *template.Template {
+	return template.Must(template.New("grain").Parse(strings.TrimSpace(grainTemplate)))
+})
+
+var parsedErrorTemplate = sync.OnceValue(func() *template.Template {
+	return template.Must(template.New("error").Parse(strings.TrimSpace(errorTemplate)))
+})
 
 type serviceDesc struct {
 	Name    string // Greeter
@@ -42,11 +53,7 @@ type errorsWrapper struct {
 
 func (es *errorsWrapper) execute() string {
 	buf := new(bytes.Buffer)
-	tmpl, err := template.New("error").Parse(strings.TrimSpace(errorTemplate))
-	if err != nil {
-		panic(err)
-	}
-	if err := tmpl.Execute(buf, es); err != nil {
+	if err := parsedErrorTemplate().Execute(buf, es); err != nil {
 		panic(err)
 	}
 
@@ -55,11 +62,7 @@ func (es *errorsWrapper) execute() string {
 
 func (s *serviceDesc) execute() string {
 	buf := new(bytes.Buffer)
-	tmpl, err := template.New("grain").Parse(strings.TrimSpace(grainTemplate))
-	if err != nil {
-		panic(err)
-	}
-	if err := tmpl.Execute(buf, s); err != nil {
+	if err := parsedGrainTemplate().Execute(buf, s); err != nil {
 		panic(err)
 	}
 
