@@ -7,6 +7,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -55,6 +56,9 @@ func writerSenderMiddleware(next actor.SenderFunc) actor.SenderFunc {
 }
 
 func TestEndpointWriterMailboxDeliversWithSenderMiddleware(t *testing.T) {
+	previousDefault := DefaultSerializerID
+	DefaultSerializerID = 1
+	t.Cleanup(func() { DefaultSerializerID = previousDefault })
 	system, mailbox, pid, stream := newMailboxWriter(t)
 	root := system.Root.Copy().WithSenderMiddleware(writerSenderMiddleware)
 	header := actor.WrapEnvelope(nil)
@@ -62,14 +66,17 @@ func TestEndpointWriterMailboxDeliversWithSenderMiddleware(t *testing.T) {
 	deliveries := []*remoteDeliver{
 		{message: actor.NewPID("payload", "raw"), target: &actor.PID{Address: "remote", Id: "target", RequestId: 11}},
 		{message: actor.NewPID("payload", "middleware"), target: &actor.PID{Address: "remote", Id: "target", RequestId: 12},
-			sender: &actor.PID{Address: "local", Id: "sender", RequestId: 21}, header: header.Header},
-		{message: actor.NewPID("payload", "explicit-envelope"), target: &actor.PID{Address: "remote", Id: "target", RequestId: 13}},
+			sender: &actor.PID{Address: "local", Id: "sender", RequestId: 21}, header: header.Header, serializerID: 1},
+		{message: actor.NewPID("payload", "explicit-envelope"), target: &actor.PID{Address: "remote", Id: "target", RequestId: 13}, serializerID: -1},
 	}
 
 	// Suspend/resume forms deterministic mixed batches, without timing assumptions.
 	mailbox.PostSystemMessage(&actor.SuspendMailbox{})
 	system.Root.Send(pid, deliveries[0])
 	root.Send(pid, deliveries[1])
+	// A codec error and an invalid ID must not poison later deliveries or their metadata.
+	root.Send(pid, &remoteDeliver{message: "invalid protobuf", target: deliveries[0].target})
+	root.Send(pid, &remoteDeliver{message: deliveries[0].message, target: deliveries[0].target, serializerID: -2})
 	root.Send(pid, actor.WrapEnvelope(deliveries[2]))
 	require.Empty(t, stream.messages)
 	mailbox.PostSystemMessage(&actor.ResumeMailbox{})
@@ -82,9 +89,20 @@ func TestEndpointWriterMailboxDeliversWithSenderMiddleware(t *testing.T) {
 		batch := message.GetMessageBatch()
 		for _, envelope := range batch.Envelopes {
 			delivery := deliveries[index]
-			decoded, err := Deserialize(envelope.MessageData, batch.TypeNames[envelope.TypeId], envelope.SerializerId)
+			// Decode independently of the remoting serializer registry: the bytes and
+			// envelope ID must both match the requested wire format.
+			expectedID := []int32{0, 1, 1}[index]
+			require.Equal(t, expectedID, envelope.SerializerId)
+			require.Equal(t, "actor.PID", batch.TypeNames[envelope.TypeId])
+			decoded := &actor.PID{}
+			var err error
+			if expectedID == 0 {
+				err = proto.Unmarshal(envelope.MessageData, decoded)
+			} else {
+				err = protojson.Unmarshal(envelope.MessageData, decoded)
+			}
 			require.NoError(t, err)
-			require.True(t, proto.Equal(delivery.message.(*actor.PID), decoded.(*actor.PID)))
+			require.True(t, proto.Equal(delivery.message.(*actor.PID), decoded))
 			require.Equal(t, delivery.target.Id, batch.Targets[envelope.Target])
 			require.Equal(t, delivery.target.RequestId, envelope.TargetRequestId)
 			if delivery.sender == nil {
@@ -106,6 +124,7 @@ func TestEndpointWriterMailboxDeliversWithSenderMiddleware(t *testing.T) {
 			index++
 		}
 	}
+	require.Equal(t, len(deliveries), index)
 }
 
 func TestEndpointWriterMailboxHandlesWrappedTermination(t *testing.T) {
