@@ -9,6 +9,7 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/asynkron/protoactor-go/actor"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"
 )
@@ -41,7 +42,11 @@ func gatePublisherInitialization(t *testing.T, publisher *mockPublisher, err err
 
 func testProducer(t *testing.T, capacity int, publisher *mockPublisher, opts ...BatchingProducerConfigOption) *BatchingProducer {
 	t.Helper()
-	opts = append(opts, WithBatchingProducerMaxQueueSize(capacity))
+	// These scenarios own producer lifecycle, not logging rate policy. Avoid
+	// leaving the default throttle's reset goroutine in the synctest bubble;
+	// the producer's retry timer must remain the only timer under test.
+	opts = append(opts, WithBatchingProducerMaxQueueSize(capacity),
+		WithBatchingProducerLogThrottle(func() actor.Valve { return actor.Closed }))
 	producer := NewBatchingProducer(publisher, "topic", opts...)
 	t.Cleanup(producer.Dispose)
 	return producer

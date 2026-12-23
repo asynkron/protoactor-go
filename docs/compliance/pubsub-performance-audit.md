@@ -161,6 +161,13 @@ cancellation, an entirely cancelled retry followed by useful work, initializatio
 failure and concurrent admission/shutdown. Bounded saturation is established by
 holding initialization, rather than hoping writers outrun a consumer.
 
+Lifecycle scenarios inject a stateless closed logging valve through the existing
+producer option. The default logging throttle starts an independent reset-timer
+goroutine on a publishing error; retaining it inside a synctest bubble can leave
+blocked work after the scenario exits. The producer's real retry timer and all
+admission, shutdown and receipt assertions remain exercised. Logging output and
+throttling are protected separately by the topic case below.
+
 The topic case invokes `TopicActor.Receive` with an actual slog JSON handler and
 a recording store. It checks empty/open/closed logging behavior, useful failure
 identity output and persisted unreachable-PID removal while preserving virtual
@@ -203,3 +210,14 @@ service-dependent testing, lint, or benchmarks (see the fk50 audit assignment
 plan). Native ownership does not turn these gaps into passed evidence. Consul
 availability and full service-suite results remain unknown; no extra recipe,
 timing threshold, pre-edit receipt or screenshot is required.
+
+Native verification run
+`0b1de638-70bc-4fc9-9d02-0e5c169ca174-build-dnrq7kru0t58-quality` failed on
+candidate `2b467fb7bd40eceaacc3e6ef3cde75be7b118385` in
+`TestProducerShutdownCancelsRetriesAndPendingMessages/delayed/unbounded`.
+The retained stack shows the default logging-throttle goroutine waiting on its
+ticker inside the bubble; retained command output dropped some lines and did not
+produce complete test counts. The stateless test valve addresses that timer
+lifetime without changing production throttle behavior or weakening the lifecycle
+contract. The repaired candidate still requires ordinary native quality; no local
+test execution or passing rerun is claimed here.
