@@ -102,14 +102,6 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 			state.watched[msg.Watcher.Id] = actor.NewPIDSet(msg.Watchee)
 		}
 
-		// recreate the Watch command
-		w := &actor.Watch{
-			Watcher: msg.Watcher,
-		}
-
-		// pass it off to the remote PID
-		state.remote.SendMessage(msg.Watchee, nil, w, nil, -1)
-
 	case *remoteUnwatch:
 		if msg.Watcher == nil || msg.Watchee == nil {
 			return
@@ -122,13 +114,6 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 			}
 		}
 
-		// recreate the Unwatch command
-		uw := &actor.Unwatch{
-			Watcher: msg.Watcher,
-		}
-
-		// pass it off to the remote PID
-		state.remote.SendMessage(msg.Watchee, nil, uw, nil, -1)
 	case actor.SystemMessage, actor.AutoReceiveMessage:
 		// ignore
 	default:

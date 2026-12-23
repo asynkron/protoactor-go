@@ -267,61 +267,42 @@ func (em *endpointManager) remoteTerminate(msg *remoteTerminate, peer *ServerCon
 	}
 }
 
-func (em *endpointManager) remoteWatch(msg *remoteWatch) {
-	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
-		return
-	}
-	address := msg.Watchee.Address
-	endpoint := em.ensureConnected(address)
-	if endpoint == nil {
-		terminated := &actor.Terminated{
-			Who: msg.Watchee,
-			Why: actor.TerminatedReason_AddressTerminated,
-		}
-		if ref, ok := em.remote.actorSystem.ProcessRegistry.GetLocal(msg.Watcher.Id); ok {
-			ref.SendSystemMessage(msg.Watcher, terminated)
-		}
-		return
-	}
-	em.remote.actorSystem.Root.Send(endpoint.watcher, msg)
-}
-
-func (em *endpointManager) remoteUnwatch(msg *remoteUnwatch) {
-	if em.stopped.Load() || msg == nil || msg.Watchee == nil || msg.Watcher == nil {
-		return
-	}
-	address := msg.Watchee.Address
-	endpoint := em.ensureConnected(address)
-	if endpoint == nil {
-		return
-	}
-	em.remote.actorSystem.Root.Send(endpoint.watcher, msg)
-}
-
 func (em *endpointManager) remoteDeliver(msg *remoteDeliver) {
 	if msg == nil || msg.target == nil {
 		return
 	}
-	if em.stopped.Load() {
-		// send to deadletter
-		em.remote.actorSystem.EventStream.Publish(&actor.DeadLetterEvent{
-			PID:     msg.target,
-			Message: msg.message,
-			Sender:  msg.sender,
-		})
-		return
-	}
-	address := msg.target.Address
-	endpoint := em.ensureConnected(address)
+	system := em.remote.actorSystem
+	endpoint := em.ensureConnected(msg.target.Address)
 	if endpoint == nil {
-		em.remote.actorSystem.EventStream.Publish(&actor.DeadLetterEvent{
+		if watch, ok := msg.message.(*actor.Watch); ok && watch.GetWatcher() != nil {
+			if ref, found := system.ProcessRegistry.GetLocal(watch.Watcher.Id); found {
+				ref.SendSystemMessage(watch.Watcher, &actor.Terminated{Who: msg.target, Why: actor.TerminatedReason_AddressTerminated})
+			}
+			return
+		}
+		system.EventStream.Publish(&actor.DeadLetterEvent{
 			PID:     msg.target,
 			Message: msg.message,
 			Sender:  msg.sender,
 		})
 		return
 	}
-	em.remote.actorSystem.Root.Send(endpoint.writer, msg)
+	// Both SendMessage and ordinary system messages arrive here. Queue the
+	// local registration before any reply can arrive, and put the original
+	// Watch on the same writer as a following Stop to preserve their order.
+	switch command := msg.message.(type) {
+	case *actor.Watch:
+		if command.GetWatcher() == nil {
+			return
+		}
+		system.Root.Send(endpoint.watcher, &remoteWatch{Watcher: command.Watcher, Watchee: msg.target})
+	case *actor.Unwatch:
+		if command.GetWatcher() == nil {
+			return
+		}
+		system.Root.Send(endpoint.watcher, &remoteUnwatch{Watcher: command.Watcher, Watchee: msg.target})
+	}
+	system.Root.Send(endpoint.writer, msg)
 }
 
 func (em *endpointManager) ensureConnected(address string) *endpoint {

@@ -408,6 +408,38 @@ func (w *watchRegistration) MessageReceived(message any) {
 	}
 }
 
+func TestRemoteWatchImmediatelyFollowedByStop(t *testing.T) {
+	start := func() *Remote {
+		system := actor.NewActorSystem()
+		t.Cleanup(system.Shutdown)
+		transport := NewRemote(system, Configure("127.0.0.1", 0))
+		transport.Start()
+		t.Cleanup(func() { transport.Shutdown(true) })
+		return transport
+	}
+	server, client := start(), start()
+	for _, mode := range []string{"direct", "StopFuture"} {
+		t.Run(mode, func(t *testing.T) {
+			local := server.actorSystem.Root.Spawn(actor.PropsFromFunc(func(actor.Context) {}))
+			target := actor.NewPID(server.actorSystem.Address(), local.Id)
+			var stopped actor.Future
+			if mode == "direct" {
+				stopped = actor.NewFuture(client.actorSystem, 5*time.Second)
+				client.SendMessage(target, nil, &actor.Watch{Watcher: stopped.PID()}, nil, -1)
+				client.actorSystem.Root.Stop(target)
+			} else {
+				stopped = client.actorSystem.Root.StopFuture(target)
+			}
+			result, err := stopped.Result()
+			require.NoError(t, err)
+			notice, ok := result.(*actor.Terminated)
+			require.True(t, ok)
+			require.Equal(t, actor.TerminatedReason_Stopped, notice.Why)
+			require.True(t, target.Equal(notice.Who))
+		})
+	}
+}
+
 func TestRemoteWatchAddressAlias(t *testing.T) {
 	for _, tc := range []struct {
 		name, host   string
