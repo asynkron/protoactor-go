@@ -119,7 +119,6 @@ func newClusterForTest(name string, cp ClusterProvider, opts ...ConfigOption) *C
 	cfg := Configure(name, cp, &lookup, remote.Configure("127.0.0.1", 0), opts...)
 	c := New(system, cfg)
 
-	c.MemberList = NewMemberList(c)
 	c.Config.RequestTimeoutTime = 1 * time.Second
 	c.Remote = remote.NewRemote(system, c.Config.RemoteConfig)
 	c.IdentityLookup = &lookup

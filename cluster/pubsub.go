@@ -14,7 +14,8 @@ var pubsubExtensionID = extensions.NextExtensionID()
 
 // PubSub registers and starts the cluster's member-local delivery actor.
 type PubSub struct {
-	cluster *Cluster
+	cluster  *Cluster
+	delivery *actor.PID
 }
 
 // NewPubSub creates and registers the cluster's pubsub extension.
@@ -26,16 +27,23 @@ func NewPubSub(cluster *Cluster) *PubSub {
 	return p
 }
 
-// Start the PubSubMemberDeliveryActor
+// Start registers the member-local delivery actor.
 func (p *PubSub) Start() {
 	props := actor.PropsFromProducer(func() actor.Actor {
 		return NewPubSubMemberDeliveryActor(p.cluster.Config.PubSubConfig.SubscriberTimeout, p.cluster.Logger())
 	})
-	_, err := p.cluster.ActorSystem.Root.SpawnNamed(props, PubSubDeliveryName)
+	pid, err := p.cluster.ActorSystem.Root.SpawnNamed(props, PubSubDeliveryName)
 	if err != nil {
 		panic(err) // let it crash
 	}
+	p.delivery = pid
 	p.cluster.Logger().Info("Started Cluster PubSub")
+}
+
+func (p *PubSub) stop() {
+	if p.delivery != nil {
+		_ = p.cluster.ActorSystem.Root.StopFuture(p.delivery).Wait()
+	}
 }
 
 // ExtensionID returns the pubsub actor-system extension identifier.
@@ -58,7 +66,11 @@ func newPubSubConfig() *PubSubConfig {
 	}
 }
 
-// GetPubSub returns the PubSub extension from the actor system
+// GetPubSub returns the PubSub extension, or nil if none is registered.
 func GetPubSub(system *actor.ActorSystem) *PubSub {
-	return system.Extensions.Get(pubsubExtensionID).(*PubSub)
+	if system == nil || system.Extensions == nil {
+		return nil
+	}
+	pubsub, _ := system.Extensions.Get(pubsubExtensionID).(*PubSub)
+	return pubsub
 }

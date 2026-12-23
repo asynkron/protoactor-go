@@ -2,24 +2,27 @@ package cluster
 
 import "sync/atomic"
 
+// SimpleRoundRobin rotates requests among the members of a strategy.
 type SimpleRoundRobin struct {
-	val int32
-	m   MemberStrategy
+	index    atomic.Uint64
+	strategy MemberStrategy
 }
 
-func NewSimpleRoundRobin(memberStrategy MemberStrategy) *SimpleRoundRobin {
-	return &SimpleRoundRobin{m: memberStrategy}
+// NewSimpleRoundRobin creates a selector for the supplied strategy.
+func NewSimpleRoundRobin(strategy MemberStrategy) *SimpleRoundRobin {
+	return &SimpleRoundRobin{strategy: strategy}
 }
 
+// GetByRoundRobin returns the next member's address, or "" for an empty set.
 func (r *SimpleRoundRobin) GetByRoundRobin() string {
-	members := r.m.GetAllMembers()
-	l := len(members)
-	if l == 0 {
+	members := r.strategy.GetAllMembers()
+	switch len(members) {
+	case 0:
 		return ""
-	}
-	if l == 1 {
+	case 1:
 		return members[0].Address()
+	default:
+		// Take the remainder before indexing, even on a 32-bit system.
+		return members[r.index.Add(1)%uint64(len(members))].Address()
 	}
-	nv := atomic.AddInt32(&r.val, 1)
-	return members[int(nv)%l].Address()
 }

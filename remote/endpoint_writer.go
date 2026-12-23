@@ -143,9 +143,11 @@ func (state *endpointWriter) initializeInternal() error {
 	go func() {
 		_, err := stream.Recv()
 		switch {
+		case ctx.Err() != nil:
+			// Local shutdown or a replaced stream must not tear down its successor.
+			return
 		case errors.Is(err, io.EOF):
 			state.remote.Logger().Debug("EndpointWriter stream completed", slog.String("address", state.address))
-			return
 		case err != nil:
 			state.remote.Logger().Error("EndpointWriter lost connection", slog.String("address", state.address), slog.Any("error", err))
 		default: // DisconnectRequest

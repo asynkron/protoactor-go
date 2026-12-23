@@ -67,11 +67,14 @@ func (c *PidCacheValue) Remove(identity string, kind string) {
 
 // RemoveByMember removes cached PIDs at the member's address.
 func (c *PidCacheValue) RemoveByMember(member *Member) {
+	if member == nil {
+		return
+	}
 	addr := member.Address()
 
 	for item := range c.cache.IterBuffered() {
 		pid, _ := item.Val.(*actor.PID)
-		if pid.Address == addr {
+		if pid != nil && pid.Address == addr {
 			// The snapshot may be stale; preserve a concurrently replaced PID.
 			c.cache.RemoveCb(item.Key, func(_ string, value interface{}, exists bool) bool {
 				return exists && value.(*actor.PID).Equal(pid)

@@ -3,6 +3,7 @@ package cluster
 
 import (
 	"log/slog"
+	"sync"
 	"time"
 
 	"google.golang.org/protobuf/types/known/emptypb"
@@ -11,12 +12,14 @@ import (
 
 	"github.com/asynkron/protoactor-go/actor"
 	clustermetrics "github.com/asynkron/protoactor-go/cluster/metrics"
+	"github.com/asynkron/protoactor-go/eventstream"
 	"github.com/asynkron/protoactor-go/extensions"
 	"github.com/asynkron/protoactor-go/remote"
 )
 
 var extensionID = extensions.NextExtensionID()
 
+// Cluster coordinates virtual actors, membership, remoting, and cluster pubsub.
 type Cluster struct {
 	ActorSystem    *actor.ActorSystem
 	Config         *Config
@@ -31,10 +34,15 @@ type Cluster struct {
 
 	metrics        *clustermetrics.ClusterMetrics
 	metricsEnabled bool
+
+	topologySubscription *eventstream.Subscription
+	providerStarted      bool
+	shutdownOnce         sync.Once
 }
 
 var _ extensions.Extension = &Cluster{}
 
+// New creates and registers a cluster extension for actorSystem.
 func New(actorSystem *actor.ActorSystem, config *Config) *Cluster {
 	c := &Cluster{
 		ActorSystem: actorSystem,
@@ -53,8 +61,6 @@ func New(actorSystem *actor.ActorSystem, config *Config) *Cluster {
 	c.MemberList = NewMemberList(c)
 	c.subscribeToTopologyEvents()
 
-	actorSystem.Extensions.Register(c)
-
 	var err error
 	c.Gossip, err = newGossiper(c)
 	c.PubSub = NewPubSub(c)
@@ -67,8 +73,8 @@ func New(actorSystem *actor.ActorSystem, config *Config) *Cluster {
 }
 
 func (c *Cluster) subscribeToTopologyEvents() {
-	c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
-		if clusterTopology, ok := evt.(*ClusterTopology); ok {
+	c.topologySubscription = c.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
+		if clusterTopology, ok := evt.(*ClusterTopology); ok && clusterTopology != nil {
 			for _, member := range clusterTopology.Left {
 				c.PidCache.RemoveByMember(member)
 			}
@@ -79,10 +85,13 @@ func (c *Cluster) subscribeToTopologyEvents() {
 	})
 }
 
+// MetricsEnabled reports whether cluster metrics are enabled.
 func (c *Cluster) MetricsEnabled() bool { return c.metricsEnabled }
 
+// Metrics returns this cluster's metrics instruments, if enabled.
 func (c *Cluster) Metrics() *clustermetrics.ClusterMetrics { return c.metrics }
 
+// VirtualActorCount returns the number of local virtual actors.
 func (c *Cluster) VirtualActorCount() int64 {
 	var total int64
 	for _, k := range c.kinds {
@@ -91,21 +100,29 @@ func (c *Cluster) VirtualActorCount() int64 {
 	return total
 }
 
+// ExtensionID identifies the cluster extension.
 func (c *Cluster) ExtensionID() extensions.ExtensionID {
 	return extensionID
 }
 
-//goland:noinspection GoUnusedExportedFunction
+// GetCluster returns the registered cluster, or nil if the system has none.
 func GetCluster(actorSystem *actor.ActorSystem) *Cluster {
-	c := actorSystem.Extensions.Get(extensionID)
-
-	return c.(*Cluster)
+	if actorSystem == nil || actorSystem.Extensions == nil {
+		return nil
+	}
+	cluster, _ := actorSystem.Extensions.Get(extensionID).(*Cluster)
+	return cluster
 }
 
+// GetBlockedMembers returns a snapshot of the blocked member IDs.
 func (c *Cluster) GetBlockedMembers() set.Set[string] {
+	if c.Remote == nil {
+		return set.NewImmutable[string]()
+	}
 	return c.Remote.BlockList().BlockedMembers()
 }
 
+// StartMember starts remoting and joins the cluster as a member.
 func (c *Cluster) StartMember() {
 	cfg := c.Config
 	c.Remote = remote.NewRemote(c.ActorSystem, c.Config.RemoteConfig)
@@ -121,8 +138,7 @@ func (c *Cluster) StartMember() {
 	c.IdentityLookup = cfg.IdentityLookup
 	c.IdentityLookup.Setup(c, c.GetClusterKinds(), false)
 
-	// TODO: Disable Gossip for now until API changes are done
-	// gossiper must be started whenever any topology events starts flowing
+	// Listen for topology updates before the provider publishes its initial snapshot.
 	if err := c.Gossip.StartGossiping(); err != nil {
 		panic(err)
 	}
@@ -132,10 +148,12 @@ func (c *Cluster) StartMember() {
 	if err := cfg.ClusterProvider.StartMember(c); err != nil {
 		panic(err)
 	}
+	c.providerStarted = true
 
 	time.Sleep(1 * time.Second)
 }
 
+// GetClusterKinds lists the kinds hosted on this member.
 func (c *Cluster) GetClusterKinds() []string {
 	keys := make([]string, 0, len(c.kinds))
 	for k := range c.kinds {
@@ -145,6 +163,7 @@ func (c *Cluster) GetClusterKinds() []string {
 	return keys
 }
 
+// StartClient starts a client that can locate actors without hosting kinds.
 func (c *Cluster) StartClient() {
 	cfg := c.Config
 	c.Remote = remote.NewRemote(c.ActorSystem, c.Config.RemoteConfig)
@@ -160,42 +179,71 @@ func (c *Cluster) StartClient() {
 	if err := cfg.ClusterProvider.StartClient(c); err != nil {
 		panic(err)
 	}
+	c.providerStarted = true
 	c.PubSub.Start()
 }
 
+// Shutdown stops the provider, routing and remoting once. Graceful members
+// announce their departure while they can still send gossip to peers.
 func (c *Cluster) Shutdown(graceful bool) {
-	c.Gossip.SetState(GracefullyLeftKey, &emptypb.Empty{})
-	c.ActorSystem.Shutdown()
-	if graceful {
-		_ = c.Config.ClusterProvider.Shutdown(graceful)
-		c.IdentityLookup.Shutdown()
-		// This is to wait ownership transferring complete.
-		time.Sleep(time.Millisecond * 2000)
-		c.MemberList.stopMemberList()
-		c.IdentityLookup.Shutdown()
-		c.Gossip.Shutdown()
-	}
+	c.shutdownOnce.Do(func() {
+		if graceful && c.Gossip != nil && c.Gossip.pid != nil && c.MemberList.Length() > 1 {
+			if err := c.Gossip.SetStateRequest(GracefullyLeftKey, &emptypb.Empty{}); err == nil {
+				c.Gossip.SendState()
+				// Allow two rounds as in Proto.Cluster. Bound the wait for
+				// applications that run gossip manually or at long intervals.
+				time.Sleep(2 * min(c.Config.GossipInterval, time.Second))
+			}
+		}
 
-	c.Remote.Shutdown(graceful)
-
-	address := c.ActorSystem.Address()
-	c.Logger().Info("Stopped Proto.Actor cluster", slog.String("address", address))
+		if c.providerStarted {
+			if err := c.Config.ClusterProvider.Shutdown(graceful); err != nil {
+				c.Logger().Error("Stopping cluster provider", slog.Any("error", err))
+			}
+		}
+		if c.Gossip != nil {
+			c.Gossip.Shutdown()
+		}
+		if c.PubSub != nil {
+			c.PubSub.stop()
+		}
+		if c.IdentityLookup != nil {
+			c.IdentityLookup.Shutdown()
+		}
+		if c.MemberList != nil {
+			c.MemberList.stopMemberList()
+		}
+		if c.topologySubscription != nil {
+			c.ActorSystem.EventStream.Unsubscribe(c.topologySubscription)
+		}
+		if c.Remote != nil {
+			c.Remote.Shutdown(graceful)
+		}
+		c.ActorSystem.Shutdown()
+		c.Logger().Info("Stopped Proto.Actor cluster", slog.String("address", c.ActorSystem.Address()))
+	})
 }
 
 // Get resolves the PID for the given identity and kind.
 // It returns nil if the kind is not registered or the activation fails.
 func (c *Cluster) Get(identity string, kind string) *actor.PID {
+	if c.IdentityLookup == nil {
+		return nil
+	}
 	return c.IdentityLookup.Get(NewClusterIdentity(identity, kind))
 }
 
+// Request sends a request to a virtual actor and waits for its reply.
 func (c *Cluster) Request(identity string, kind string, message interface{}, option ...GrainCallOption) (interface{}, error) {
 	return c.context.Request(identity, kind, message, option...)
 }
 
+// RequestFuture sends a request and returns its future.
 func (c *Cluster) RequestFuture(identity string, kind string, message interface{}, option ...GrainCallOption) (actor.Future, error) {
 	return c.context.RequestFuture(identity, kind, message, option...)
 }
 
+// GetClusterKind returns a hosted kind or nil if it is not registered.
 func (c *Cluster) GetClusterKind(kind string) *ActivatedKind {
 	k, ok := c.kinds[kind]
 	if !ok {
@@ -207,6 +255,7 @@ func (c *Cluster) GetClusterKind(kind string) *ActivatedKind {
 	return k
 }
 
+// TryGetClusterKind looks up a hosted kind without logging a missing kind.
 func (c *Cluster) TryGetClusterKind(kind string) (*ActivatedKind, bool) {
 	k, ok := c.kinds[kind]
 
@@ -223,14 +272,7 @@ func (c *Cluster) initKinds() {
 // ensureTopicKindRegistered ensures that the topic kind is registered in the cluster
 // if topic kind is not registered, it will be registered automatically
 func (c *Cluster) ensureTopicKindRegistered() {
-	hasTopicKind := false
-	for name := range c.kinds {
-		if name == TopicActorKind {
-			hasTopicKind = true
-			break
-		}
-	}
-	if !hasTopicKind {
+	if _, ok := c.kinds[TopicActorKind]; !ok {
 		store := &EmptyKeyValueStore[*Subscribers]{}
 
 		c.kinds[TopicActorKind] = NewKind(TopicActorKind, actor.PropsFromProducer(func() actor.Actor {
@@ -239,6 +281,7 @@ func (c *Cluster) ensureTopicKindRegistered() {
 	}
 }
 
+// Logger returns the cluster's actor system logger.
 func (c *Cluster) Logger() *slog.Logger {
 	return c.ActorSystem.Logger()
 }

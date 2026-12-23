@@ -60,9 +60,11 @@ func NewRemote(actorSystem *actor.ActorSystem, config *Config) *Remote {
 //
 //goland:noinspection GoUnusedExportedFunction
 func GetRemote(actorSystem *actor.ActorSystem) *Remote {
-	r := actorSystem.Extensions.Get(extensionID)
-
-	return r.(*Remote)
+	if actorSystem == nil || actorSystem.Extensions == nil {
+		return nil
+	}
+	r, _ := actorSystem.Extensions.Get(extensionID).(*Remote)
+	return r
 }
 
 // ExtensionID returns the unique ID of the Remote extension.
@@ -162,18 +164,19 @@ func (r *Remote) streamRecoveryInterceptor(
 // Shutdown stops the remote server. If graceful is true it waits for running
 // requests to finish.
 func (r *Remote) Shutdown(graceful bool) {
+	if r.edpReader != nil {
+		r.edpReader.suspend(true)
+	}
+	if !graceful && r.s != nil {
+		r.s.Stop()
+	}
+	if r.edpManager != nil {
+		r.edpManager.stop()
+	}
+	if r.s == nil {
+		return
+	}
 	if graceful {
-		// TODO: need more graceful
-		if r.edpReader != nil {
-			r.edpReader.suspend(true)
-		}
-		if r.edpManager != nil {
-			r.edpManager.stop()
-		}
-
-		if r.s == nil {
-			return
-		}
 		// For some reason GRPC doesn't want to stop
 		// Setup timeout as workaround but need to figure out in the future.
 		// TODO: grpc not stopping
@@ -190,8 +193,7 @@ func (r *Remote) Shutdown(graceful bool) {
 			r.s.Stop()
 			r.Logger().Info("Stopped Proto.Actor server", slog.String("err", "timeout"))
 		}
-	} else if r.s != nil {
-		r.s.Stop()
+	} else {
 		r.Logger().Info("Killed Proto.Actor server")
 	}
 }
