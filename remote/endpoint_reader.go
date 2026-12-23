@@ -37,18 +37,24 @@ func newEndpointReader(r *Remote) *endpointReader {
 	}
 }
 
+// Receive decodes incoming batches and releases the reader registration on exit.
 func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 	disconnectChan := make(chan bool, 1)
+	readerDone := make(chan struct{})
 	s.remote.edpManager.endpointReaderConnections.Store(stream, disconnectChan)
 	defer func() {
+		s.remote.edpManager.endpointReaderConnections.Delete(stream)
+		close(readerDone)
 		s.remote.Logger().Info("EndpointReader is closing")
-		close(disconnectChan)
 	}()
 
 	go func() {
-		// endpointManager sends true
-		// endpointReader sends false
-		if <-disconnectChan {
+		// The manager may have loaded this channel before unregistration. Never
+		// close a channel it can still send to; readerDone owns local completion.
+		select {
+		case <-readerDone:
+			return
+		case <-disconnectChan:
 			s.remote.Logger().Debug("EndpointReader is telling to remote that it's leaving")
 			err := stream.Send(&RemoteMessage{
 				MessageType: &RemoteMessage_DisconnectRequest{
@@ -58,9 +64,6 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to send disconnection message", slog.Any("error", err))
 			}
-		} else {
-			s.remote.edpManager.endpointReaderConnections.Delete(stream)
-			s.remote.Logger().Debug("EndpointReader removed active endpoint from endpointManager")
 		}
 	}()
 
@@ -69,7 +72,6 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 		switch {
 		case errors.Is(err, io.EOF):
 			s.remote.Logger().Info("EndpointReader stream closed")
-			disconnectChan <- false
 			return nil
 		case err != nil:
 			s.remote.Logger().Info("EndpointReader failed to read", slog.Any("error", err))
