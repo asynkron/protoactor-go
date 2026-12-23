@@ -2,27 +2,26 @@ package scheduler_test
 
 import (
 	"fmt"
-	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/scheduler"
 )
 
-var system = actor.NewActorSystem()
-
 // Use the timer scheduler to repeatedly send messages to an actor.
 func ExampleTimerScheduler_sendRepeatedly() {
-	var wg sync.WaitGroup
-
-	wg.Add(2)
+	system := actor.NewActorSystem()
+	done := make(chan struct{})
 
 	count := 0
-	props := actor.PropsFromFunc(func(c actor.Context) {
-		if v, ok := c.Message().(string); ok {
+	props := actor.PropsFromFunc(func(ctx actor.Context) {
+		// Cancellation cannot recall messages already queued for this actor.
+		if message, ok := ctx.Message().(string); ok && count < 2 {
 			count++
-			fmt.Println(count, v)
-			wg.Done()
+			fmt.Println(count, message)
+			if count == 2 {
+				close(done)
+			}
 		}
 	})
 
@@ -31,8 +30,11 @@ func ExampleTimerScheduler_sendRepeatedly() {
 	s := scheduler.NewTimerScheduler(system.Root)
 	cancel := s.SendRepeatedly(1*time.Millisecond, 1*time.Millisecond, pid, "Hello")
 
-	wg.Wait()
+	<-done
 	cancel()
+	if err := system.Root.StopFuture(pid).Wait(); err != nil {
+		panic(err)
+	}
 
 	// Output:
 	// 1 Hello

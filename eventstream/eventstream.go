@@ -19,7 +19,7 @@ type EventStream struct {
 	// slice containing our subscriptions
 	subscriptions []*Subscription
 
-	// Atomically maintained elements counter
+	// Number of registered subscriptions, protected by RWMutex.
 	counter int32
 }
 
@@ -61,37 +61,37 @@ func (es *EventStream) subscribe(handler Handler, p Predicate) *Subscription {
 	return sub
 }
 
-// Unsubscribe removes the subscription from the EventStream.
+// Unsubscribe removes the subscription, even if it is inactive.
+// Callbacks already captured by Publish may still run after Unsubscribe returns.
 func (es *EventStream) Unsubscribe(sub *Subscription) {
 	if sub == nil || sub.es != es {
 		return
 	}
 
-	if sub.IsActive() {
-		es.Lock()
-		defer es.Unlock()
+	es.Lock()
+	defer es.Unlock()
 
-		if sub.Deactivate() {
-			if es.counter == 0 || sub.id < 0 || int(sub.id) >= len(es.subscriptions) || es.subscriptions[sub.id] != sub {
-				return
-			}
+	if sub.id < 0 || int(sub.id) >= len(es.subscriptions) || es.subscriptions[sub.id] != sub {
+		return
+	}
 
-			l := es.counter - 1
-			es.subscriptions[sub.id] = es.subscriptions[l]
-			es.subscriptions[sub.id].id = sub.id
-			es.subscriptions[l] = nil
-			es.subscriptions = es.subscriptions[:l]
-			sub.id = -1
-			es.counter--
+	sub.Deactivate()
+	last := len(es.subscriptions) - 1
+	es.subscriptions[sub.id] = es.subscriptions[last]
+	es.subscriptions[sub.id].id = sub.id
+	es.subscriptions[last] = nil
+	es.subscriptions = es.subscriptions[:last]
+	sub.id = -1
+	es.counter--
 
-			if es.counter == 0 {
-				es.subscriptions = nil
-			}
-		}
+	if es.counter == 0 {
+		es.subscriptions = nil
 	}
 }
 
-// Publish sends the event to all active subscribers.
+// Publish synchronously sends the event to a snapshot of active subscribers.
+// Predicates and handlers run outside the subscription lock and may reenter the
+// stream. Concurrent publishers may invoke the same callback concurrently.
 func (es *EventStream) Publish(evt interface{}) {
 	subs := make([]*Subscription, 0, es.Length())
 	es.RLock()
@@ -132,11 +132,13 @@ type Subscription struct {
 }
 
 // Activate sets the Subscription as active. It returns true if the state changed.
+// It does not register a subscription that has been removed by Unsubscribe.
 func (s *Subscription) Activate() bool {
 	return atomic.CompareAndSwapUint32(&s.active, 0, 1)
 }
 
-// Deactivate sets the Subscription as inactive. It returns true if the state changed.
+// Deactivate pauses delivery without removing the registration. It returns true
+// if the state changed. Callbacks already captured by Publish may still run.
 func (s *Subscription) Deactivate() bool {
 	return atomic.CompareAndSwapUint32(&s.active, 1, 0)
 }

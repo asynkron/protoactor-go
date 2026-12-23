@@ -9,6 +9,7 @@ type plugin interface {
 	OnOtherMessage(actor.ReceiverContext, *actor.MessageEnvelope)
 }
 
+// Use adds a plugin's lifecycle hooks to receiver middleware.
 func Use(plugin plugin) func(next actor.ReceiverFunc) actor.ReceiverFunc {
 	return func(next actor.ReceiverFunc) actor.ReceiverFunc {
 		fn := func(context actor.ReceiverContext, env *actor.MessageEnvelope) {

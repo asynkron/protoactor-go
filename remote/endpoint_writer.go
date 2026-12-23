@@ -85,14 +85,20 @@ func (state *endpointWriter) initializeInternal() error {
 	if err != nil {
 		return err
 	}
-	state.conn = conn
-	c := NewRemotingClient(conn)
-	stream, err := c.Receive(context.Background(), state.config.CallOptions...)
+	// This attempt owns the connection until the handshake succeeds. Closing it
+	// also cancels any stream created below, including a failed handshake.
+	established := false
+	defer func() {
+		if !established {
+			_ = conn.Close()
+		}
+	}()
+	client := NewRemotingClient(conn)
+	stream, err := client.Receive(context.Background(), state.config.CallOptions...)
 	if err != nil {
 		state.remote.Logger().Error("EndpointWriter failed to create receive stream", slog.String("address", state.address), slog.Any("error", err))
 		return err
 	}
-	state.stream = stream
 
 	err = stream.Send(&RemoteMessage{
 		MessageType: &RemoteMessage_ConnectRequest{
@@ -127,37 +133,30 @@ func (state *endpointWriter) initializeInternal() error {
 		return errors.New("invalid connect response")
 	}
 
+	state.conn = conn
+	state.stream = stream
+	established = true
+
 	go func() {
-		for {
-			_, err := stream.Recv()
-			switch {
-			case errors.Is(err, io.EOF):
-				state.remote.Logger().Debug("EndpointWriter stream completed", slog.String("address", state.address))
-				return
-			case err != nil:
-				state.remote.Logger().Error("EndpointWriter lost connection", slog.String("address", state.address), slog.Any("error", err))
-				terminated := &EndpointTerminatedEvent{
-					Address: state.address,
-				}
-				state.remote.actorSystem.EventStream.Publish(terminated)
-				return
-			default: // DisconnectRequest
-				state.remote.Logger().Info("EndpointWriter got DisconnectRequest form remote", slog.String("address", state.address))
-				terminated := &EndpointTerminatedEvent{
-					Address: state.address,
-				}
-				state.remote.actorSystem.EventStream.Publish(terminated)
-			}
+		_, err := stream.Recv()
+		switch {
+		case errors.Is(err, io.EOF):
+			state.remote.Logger().Debug("EndpointWriter stream completed", slog.String("address", state.address))
+			return
+		case err != nil:
+			state.remote.Logger().Error("EndpointWriter lost connection", slog.String("address", state.address), slog.Any("error", err))
+		default: // DisconnectRequest
+			state.remote.Logger().Info("EndpointWriter got DisconnectRequest from remote", slog.String("address", state.address))
 		}
+		state.remote.actorSystem.EventStream.Publish(&EndpointTerminatedEvent{Address: state.address})
 	}()
 
 	connected := &EndpointConnectedEvent{Address: state.address}
 	state.remote.actorSystem.EventStream.Publish(connected)
 
 	if state.remote.metricsEnabled {
-		_ctx := context.Background()
 		attrs := append(actor.SystemLabels(state.remote.actorSystem), attribute.String("destinationaddress", state.address))
-		state.remote.metrics.RemoteEndpointConnectedCount.Add(_ctx, 1, metric.WithAttributes(attrs...))
+		state.remote.metrics.RemoteEndpointConnectedCount.Add(context.Background(), 1, metric.WithAttributes(attrs...))
 	}
 
 	return nil
@@ -177,15 +176,14 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 	senderNamesArr := make([]*actor.PID, 0)
 
 	var (
-		header       *MessageHeader
-		typeID       int32
-		targetID     int32
-		senderID     int32
-		serializerID int32
+		header   *MessageHeader
+		typeID   int32
+		targetID int32
+		senderID int32
 	)
 
-	for _, tmp := range msg {
-		switch unwrapped := tmp.(type) {
+	for _, item := range msg {
+		switch unwrapped := item.(type) {
 		case *EndpointTerminatedEvent, EndpointTerminatedEvent:
 			state.remote.Logger().Debug("Handling array wrapped terminate event", slog.String("address", state.address), slog.Any("message", unwrapped))
 			ctx.Stop(ctx.Self())
@@ -193,9 +191,9 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 		}
 
 		// ensure the message is a remoteDeliver before proceeding
-		rd, ok := tmp.(*remoteDeliver)
+		rd, ok := item.(*remoteDeliver)
 		if !ok {
-			state.remote.Logger().Error("EndpointWriter received unknown message", slog.Any("message", tmp))
+			state.remote.Logger().Error("EndpointWriter received unknown message", slog.Any("message", item))
 			continue
 		}
 
@@ -228,16 +226,19 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 			}
 		}
 
-		bytes, typeName, err := Serialize(message, serializerID)
+		serializerID := rd.serializerID
+		if serializerID == -1 {
+			serializerID = DefaultSerializerID
+		}
+		data, typeName, err := Serialize(message, serializerID)
 		if err != nil {
 			state.remote.Logger().Error("EndpointWriter failed to serialize message", slog.String("address", state.address), slog.Any("error", err), slog.Any("message", message))
 			continue
 		}
 
 		if state.remote.metricsEnabled {
-			_ctx := context.Background()
 			attrs := append(actor.SystemLabels(state.remote.actorSystem), attribute.String("messagetype", typeName))
-			state.remote.metrics.RemoteSerializedMessageCount.Add(_ctx, 1, metric.WithAttributes(attrs...))
+			state.remote.metrics.RemoteSerializedMessageCount.Add(context.Background(), 1, metric.WithAttributes(attrs...))
 		}
 
 		typeID, typeNamesArr = addToLookup(typeNames, typeName, typeNamesArr)
@@ -252,7 +253,7 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 
 		envelopes = append(envelopes, &MessageEnvelope{
 			MessageHeader:   header,
-			MessageData:     bytes,
+			MessageData:     data,
 			Sender:          senderID,
 			Target:          targetID,
 			TypeId:          typeID,
@@ -279,9 +280,8 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 	})
 
 	if state.remote.metricsEnabled {
-		_ctx := context.Background()
 		attrs := append(actor.SystemLabels(state.remote.actorSystem), attribute.String("destinationaddress", state.address))
-		state.remote.metrics.RemoteWriteDuration.Record(_ctx, time.Since(start).Seconds(), metric.WithAttributes(attrs...))
+		state.remote.metrics.RemoteWriteDuration.Record(context.Background(), time.Since(start).Seconds(), metric.WithAttributes(attrs...))
 	}
 
 	if err != nil {
@@ -332,6 +332,7 @@ func addToSenderLookup(m map[string]int32, pid *actor.PID, arr []*actor.PID) (in
 	return id + 1, arr
 }
 
+// Receive handles writer lifecycle events and outbound message batches.
 func (state *endpointWriter) Receive(ctx actor.Context) {
 	switch msg := ctx.Message().(type) {
 	case *actor.Started:
@@ -360,9 +361,8 @@ func (state *endpointWriter) Receive(ctx actor.Context) {
 func (state *endpointWriter) closeClientConn() {
 	state.remote.Logger().Info("EndpointWriter closing client connection", slog.String("address", state.address))
 
-	if state.remote.metricsEnabled {
-		_ctx := context.Background()
-		state.remote.metrics.RemoteEndpointDisconnectedCount.Add(_ctx, 1, metric.WithAttributes(actor.SystemLabels(state.remote.actorSystem)...))
+	if state.conn != nil && state.remote.metricsEnabled {
+		state.remote.metrics.RemoteEndpointDisconnectedCount.Add(context.Background(), 1, metric.WithAttributes(actor.SystemLabels(state.remote.actorSystem)...))
 	}
 	if state.stream != nil {
 		err := state.stream.CloseSend()
