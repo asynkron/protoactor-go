@@ -62,12 +62,43 @@ claim that those programs are absent everywhere on the host.
 
 | Trial | Intended observation | Actual outcome in this build |
 | --- | --- | --- |
-| Clamp quickstart | Ordered bounds contain the result | Source inspected; native execution pending handoff |
-| Imported clamp | Reuse a dependency theorem | Documented command retained below; native execution pending handoff |
-| Grid-game model | Safety across arbitrary finite move histories | Step/Replay and proof strategy inspected; native execution pending handoff |
+| Clamp quickstart | Ordered bounds contain the result | Native receipt records `quickstart: 1`; overall example acceptance remains incomplete |
+| Imported clamp | Reuse a dependency theorem | Native execution stopped with `context deadline exceeded`; no completed verification |
+| Grid-game model | Safety across arbitrary finite move histories | Native receipt records `grid_game: 0`; no successful verification established |
 | Grid-game wall challenge | Opening `(5,1)` gives a bounded-mode winning trace of six right moves and invalidates the original laws | Upstream-described counterexample only; neither mutation nor interactive trial run |
 
-These are **not passing or failing examples** at this handoff. Build sessions
+### Retained native execution
+
+Run `ab30d763-b99e-43f4-972d-5dbb8edf0380-build-dns4ig4xj8q8-quality`
+on candidate `4d7dd90665a2d404c7f61fedc545da8e4e9956e9` and base
+`68a8c06cd8813c367ccd643c4de14dc3f392eae5` retained 497 Go tests passed,
+zero failed and two skipped. Its example receipt identifies the pinned upstream
+and Lean versions above and records `quickstart: 1`, `imported_clamp: 0`, and
+`grid_game: 0`. The persisted error is:
+
+```text
+imported clamp: go.exe ✔ [2/13] Built clamp_import.limits.limits (5.5s): context deadline exceeded
+exit status 1
+incomplete or unrecognized Go-Lean example results
+```
+
+This establishes an attempted imported-clamp build interrupted by a deadline,
+not a counterexample or a rejected theorem. The 5.5-second progress message is
+not the total command duration. The retained log tail is truncated and reports
+dropped output; it cannot establish a more specific timeout cause. The grid
+result does not establish whether its check started. Overall verification is
+`quality_evidence_unavailable`, so these observations do not constitute accepted
+example verification. A fresh complete native result is still required.
+
+The recipe execution and its deadline belong to the native verifier, outside
+this repository's `internal/quality` runner. That runner invokes repository Go
+tests, not the upstream Lean checks. No demonstrated failing assertion warrants
+changing Behavior or deleting tests, and no deadline or acceptance condition is
+relaxed here. The execution issue is reported to the native owner for diagnosis.
+
+### Native verification request
+
+Build sessions
 may not execute builds or theorem checks. The initially missing native operation
 is now available as the closed `go-lean-example-execution` recipe. After ordinary
 quality, it checks the clamp quickstart, imported clamp and grid model at the
