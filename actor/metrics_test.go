@@ -12,11 +12,24 @@ import (
 	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 )
 
-// TestActorMetrics ensures core actor metrics record when enabled.
-func TestActorMetrics(t *testing.T) {
+func newMetricsReader(t *testing.T) (*sdkmetric.ManualReader, *sdkmetric.MeterProvider) {
+	t.Helper()
+	previous := otel.GetMeterProvider()
 	reader := sdkmetric.NewManualReader()
 	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
 	otel.SetMeterProvider(provider)
+	t.Cleanup(func() {
+		otel.SetMeterProvider(previous)
+		if err := provider.Shutdown(context.Background()); err != nil {
+			t.Errorf("shutdown metrics provider: %v", err)
+		}
+	})
+	return reader, provider
+}
+
+// TestActorMetrics ensures core actor metrics record when enabled.
+func TestActorMetrics(t *testing.T) {
+	reader, provider := newMetricsReader(t)
 	cfg := NewConfig()
 	cfg.MetricsProvider = provider
 	cfg.MetricsEnabled = true
@@ -37,6 +50,9 @@ func TestActorMetrics(t *testing.T) {
 	system.Root.Send(pid, "a")
 	system.Root.Send(pid, "b")
 	wg.Wait()
+	if err := system.Root.StopFuture(pid).Wait(); err != nil {
+		t.Fatalf("stop actor: %v", err)
+	}
 
 	var rm metricdata.ResourceMetrics
 	if err := reader.Collect(context.Background(), &rm); err != nil {
@@ -71,9 +87,7 @@ func TestActorMetrics(t *testing.T) {
 // TestActorLifecycleMetrics verifies metrics related to actor failures, restarts
 // and stops are emitted.
 func TestActorLifecycleMetrics(t *testing.T) {
-	reader := sdkmetric.NewManualReader()
-	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
-	otel.SetMeterProvider(provider)
+	reader, provider := newMetricsReader(t)
 	cfg := NewConfig()
 	cfg.MetricsProvider = provider
 	cfg.MetricsEnabled = true
@@ -98,6 +112,10 @@ func TestActorLifecycleMetrics(t *testing.T) {
 
 	system.Root.Send(pid, "fail")
 	wg.Wait()
+	// Restarting only queues the stop. Wait for lifecycle instrumentation too.
+	if err := system.Root.StopFuture(pid).Wait(); err != nil {
+		t.Fatalf("stop actor: %v", err)
+	}
 
 	var rm metricdata.ResourceMetrics
 	if err := reader.Collect(context.Background(), &rm); err != nil {
@@ -131,9 +149,7 @@ func TestActorLifecycleMetrics(t *testing.T) {
 
 // TestDeadLetterMetrics ensures dead letter messages increment the metric.
 func TestDeadLetterMetrics(t *testing.T) {
-	reader := sdkmetric.NewManualReader()
-	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
-	otel.SetMeterProvider(provider)
+	reader, provider := newMetricsReader(t)
 	cfg := NewConfig()
 	cfg.MetricsProvider = provider
 	cfg.MetricsEnabled = true

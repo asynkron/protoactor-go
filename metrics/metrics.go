@@ -13,7 +13,7 @@ const InternalActorMetrics string = "internal.actor.metrics"
 
 // ProtoMetrics manages metric instruments for actors.
 type ProtoMetrics struct {
-	mu           sync.Mutex
+	mu           sync.RWMutex
 	actorMetrics *ActorMetrics
 	knownMetrics map[string]*ActorMetrics
 	logger       *slog.Logger
@@ -35,23 +35,25 @@ func NewProtoMetrics(logger *slog.Logger) *ProtoMetrics {
 func (pm *ProtoMetrics) Instruments() *ActorMetrics { return pm.actorMetrics }
 
 // Register associates the provided metrics instance with the given key.
+// The first registration wins; later registrations for the key are logged.
 func (pm *ProtoMetrics) Register(key string, instance *ActorMetrics) {
 	pm.mu.Lock()
-	defer pm.mu.Unlock()
-	logger := pm.logger
-
 	if _, ok := pm.knownMetrics[key]; ok {
+		pm.mu.Unlock()
 		err := fmt.Errorf("could not register instance %#v of metrics, %s already registered", instance, key)
-		logger.Error(err.Error(), slog.Any("error", err))
+		pm.logger.Error(err.Error(), slog.Any("error", err))
 		return
 	}
 
 	pm.knownMetrics[key] = instance
+	pm.mu.Unlock()
 }
 
 // Get retrieves the metrics instance registered under key, or nil if none exist.
 func (pm *ProtoMetrics) Get(key string) *ActorMetrics {
+	pm.mu.RLock()
 	metrics, ok := pm.knownMetrics[key]
+	pm.mu.RUnlock()
 	if !ok {
 		logger := pm.logger
 		err := fmt.Errorf("unknown metrics for the given %s key", key)
