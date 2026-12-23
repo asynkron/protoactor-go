@@ -47,9 +47,11 @@ func TestPersistReceivePreservesReplyContextDuringSnapshot(t *testing.T) {
 	t.Cleanup(func() { require.NoError(t, actorSystem.Root.PoisonFuture(pid).Wait()) })
 
 	message := wrapperspb.String("persist before replying")
-	envelope := &actor.MessageEnvelope{Message: message}
+	future := actor.NewFuture(actorSystem, 5*time.Second)
+	envelope := &actor.MessageEnvelope{Message: message, Sender: future.PID()}
 	envelope.SetHeader("request-id", "original")
-	future := actorSystem.Root.RequestFuture(pid, envelope, 5*time.Second)
+	// RequestFuture wraps its input; send this complete envelope directly.
+	actorSystem.Root.Send(pid, envelope)
 	result, err := future.Result()
 	require.NoError(t, err)
 	reply, ok := result.(snapshotReply)
