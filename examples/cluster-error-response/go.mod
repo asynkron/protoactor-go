@@ -10,7 +10,7 @@ require (
 )
 
 require (
-	github.com/Workiva/go-datastructures v1.1.7 // indirect
+	github.com/Workiva/go-datastructures v1.1.8 // indirect
 	github.com/asynkron/gofun v0.0.0-20220329210725-34fed760f4c2 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
