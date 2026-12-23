@@ -1,0 +1,21 @@
+# Keep remote transport ownership explicit
+
+Connection establishment owns its gRPC connection and streams until the complete
+handshake succeeds. Close every failed attempt before returning or retrying;
+only an established connection transfers to actor stop/restart cleanup and its
+disconnect metric. End the receive loop after publishing a disconnect event.
+
+Unregister incoming streams on every exit. A reader must not close a shutdown
+channel whose producer may already hold a reference. Use a reader-owned
+completion signal to release its notifier independently of manager shutdown.
+
+Select the serializer separately for each delivery, resolving the remoting
+`-1` sentinel to `DefaultSerializerID` before encoding. Put that same resolved
+ID on the envelope. Preserve ordering, headers and PID request IDs when invalid
+messages are skipped.
+
+Protect these contracts at the transport/mailbox boundary with deterministic
+failure injection, actual gRPC completion and independent wire decoding.
+Deadlines may stop a hung harness; sleeps, global goroutine counts and arbitrary
+speed thresholds do not prove ownership or delivery. Codec-only round trips do
+not establish that remoting honors the requested codec.

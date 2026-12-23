@@ -6,9 +6,11 @@ import (
 )
 
 func TestAwaitConditionSuccess(t *testing.T) {
-	start := time.Now()
+	conditions := []bool{false, false, true}
 	err := AwaitConditionAsync(func() bool {
-		return time.Since(start) > 20*time.Millisecond
+		ready := conditions[0]
+		conditions = conditions[1:]
+		return ready
 	}, time.Second)
 	if err != nil {
 		t.Fatalf("expected no error: %v", err)

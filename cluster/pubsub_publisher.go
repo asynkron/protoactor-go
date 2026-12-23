@@ -9,10 +9,12 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 )
 
+// PublisherConfig configures topic initialization for a publisher.
 type PublisherConfig struct {
 	IdleTimeout time.Duration
 }
 
+// Publisher initializes topics and publishes protobuf messages or batches.
 type Publisher interface {
 	// Initialize the internal mechanisms of this publisher.
 	Initialize(ctx context.Context, topic string, config PublisherConfig) (*Acknowledge, error)
@@ -30,6 +32,7 @@ type defaultPublisher struct {
 	cluster *Cluster
 }
 
+// NewPublisher creates a publisher backed by cluster requests to topic actors.
 func NewPublisher(cluster *Cluster) Publisher {
 	return &defaultPublisher{
 		cluster: cluster,

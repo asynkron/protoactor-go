@@ -1,69 +1,101 @@
 package plugin
 
 import (
-	"log"
-	"sync/atomic"
+	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// PassivationAware is implemented by actors that manage an inactivity deadline.
 type PassivationAware interface {
 	Init(*actor.ActorSystem, *actor.PID, time.Duration)
 	Reset(time.Duration)
 	Cancel()
 }
 
+// PassivationHolder stops an actor after inactivity. It must not be copied after use.
 type PassivationHolder struct {
-	timer *time.Timer
-	done  int32
+	mu         sync.Mutex
+	timer      *time.Timer
+	deadline   time.Time
+	generation uint64
+	done       bool
 }
 
-func (state *PassivationHolder) Reset(duration time.Duration) {
-	if state.timer == nil {
-		log.Fatalf("Cannot reset passivation of a non-started actor")
+// Reset renews an active deadline. A cancelled or expired lifecycle stays stopped.
+func (holder *PassivationHolder) Reset(duration time.Duration) {
+	holder.mu.Lock()
+	defer holder.mu.Unlock()
+	if holder.timer == nil {
+		panic("cannot reset passivation of a non-started actor")
 	}
-	if atomic.LoadInt32(&state.done) == 0 {
-		state.timer.Reset(duration)
+	if !holder.done {
+		holder.deadline = time.Now().Add(duration)
+		holder.timer.Reset(duration)
 	}
 }
 
-func (state *PassivationHolder) Init(actorSystem *actor.ActorSystem, pid *actor.PID, duration time.Duration) {
-	state.timer = time.NewTimer(duration)
-	state.done = 0
-	go func() {
-		select {
-		case <-state.timer.C:
-			actorSystem.Root.Stop(pid)
-			atomic.StoreInt32(&state.done, 1)
-			break
+// Init starts a new lifecycle, cancelling any previous deadline.
+func (holder *PassivationHolder) Init(system *actor.ActorSystem, pid *actor.PID, duration time.Duration) {
+	holder.mu.Lock()
+	defer holder.mu.Unlock()
+	if holder.timer != nil {
+		holder.timer.Stop()
+	}
+	holder.generation++
+	generation := holder.generation
+	holder.done = false
+	holder.deadline = time.Now().Add(duration)
+	holder.timer = time.AfterFunc(duration, func() {
+		holder.mu.Lock()
+		defer holder.mu.Unlock()
+		if holder.done || holder.generation != generation {
+			return
 		}
-	}()
+		// Reset can renew a deadline whose previous callback is already queued.
+		if time.Now().Before(holder.deadline) {
+			return
+		}
+		holder.done = true
+		// Serialize delivery with Cancel and Init so a cancelled lifecycle
+		// cannot deliver a stop after either method returns.
+		system.Root.Stop(pid)
+	})
 }
 
-func (state *PassivationHolder) Cancel() {
-	if state.timer != nil {
-		state.timer.Stop()
+// Cancel releases the deadline and prevents Reset from reviving this lifecycle.
+// A stop already delivered before cancellation cannot be recalled.
+func (holder *PassivationHolder) Cancel() {
+	holder.mu.Lock()
+	defer holder.mu.Unlock()
+	holder.done = true
+	if holder.timer != nil {
+		holder.timer.Stop()
 	}
 }
 
+// PassivationPlugin renews actor passivation on incoming activity.
 type PassivationPlugin struct {
 	Duration time.Duration
 }
 
-func (pp *PassivationPlugin) OnStart(ctx actor.ReceiverContext) {
-	if a, ok := ctx.Actor().(PassivationAware); ok {
-		a.Init(ctx.ActorSystem(), ctx.Self(), pp.Duration)
+// OnStart initializes the actor's inactivity deadline.
+func (plugin *PassivationPlugin) OnStart(ctx actor.ReceiverContext) {
+	if aware, ok := ctx.Actor().(PassivationAware); ok {
+		aware.Init(ctx.ActorSystem(), ctx.Self(), plugin.Duration)
 	}
 }
 
-func (pp *PassivationPlugin) OnOtherMessage(ctx actor.ReceiverContext, env *actor.MessageEnvelope) {
-	if p, ok := ctx.Actor().(PassivationAware); ok {
-		switch env.Message.(type) {
-		case *actor.Stopped:
-			p.Cancel()
+// OnOtherMessage cancels passivation when an incarnation ends and renews it for
+// other activity. Restarting must cancel the old instance before replacement.
+func (plugin *PassivationPlugin) OnOtherMessage(ctx actor.ReceiverContext, envelope *actor.MessageEnvelope) {
+	if aware, ok := ctx.Actor().(PassivationAware); ok {
+		switch envelope.Message.(type) {
+		case *actor.Restarting, *actor.Stopping, *actor.Stopped:
+			aware.Cancel()
 		default:
-			p.Reset(pp.Duration)
+			aware.Reset(plugin.Duration)
 		}
 	}
 }

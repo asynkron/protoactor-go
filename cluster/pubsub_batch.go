@@ -16,6 +16,7 @@ var (
 	_ remote.RootSerialized = (*PubSubAutoRespondBatchTransport)(nil)
 )
 
+// PubSubBatch contains ordered protobuf messages to publish to a topic.
 type PubSubBatch struct {
 	Envelopes []proto.Message
 }
@@ -75,12 +76,14 @@ func (t *PubSubBatchTransport) Deserialize() (remote.RootSerializable, error) {
 	return b, nil
 }
 
+// DeliverBatchRequest forwards a topic batch to subscribers on one member.
 type DeliverBatchRequest struct {
 	Subscribers *Subscribers
 	PubSubBatch *PubSubBatch
 	Topic       string
 }
 
+// Serialize converts a delivery request to its protobuf transport.
 func (d *DeliverBatchRequest) Serialize() (remote.RootSerialized, error) {
 	rs, err := d.PubSubBatch.Serialize()
 	if err != nil {
@@ -94,6 +97,7 @@ func (d *DeliverBatchRequest) Serialize() (remote.RootSerialized, error) {
 	}, nil
 }
 
+// Deserialize reconstructs a delivery request from its protobuf transport.
 func (t *DeliverBatchRequestTransport) Deserialize() (remote.RootSerializable, error) {
 	rs, err := t.Batch.Deserialize()
 	if err != nil {
@@ -109,6 +113,7 @@ func (t *DeliverBatchRequestTransport) Deserialize() (remote.RootSerializable, e
 
 var _ actor.MessageBatch = (*PubSubAutoRespondBatch)(nil)
 
+// PubSubAutoRespondBatch unrolls messages into a subscriber mailbox with an automatic response.
 type PubSubAutoRespondBatch struct {
 	Envelopes []proto.Message
 }
