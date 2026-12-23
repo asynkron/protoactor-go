@@ -1,0 +1,33 @@
+{
+  "component": "OTel traces",
+  "evidence": [
+    {
+      "label": "OTel traces · 2026-12-23T12:33:13.806122204Z",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t123313z.json"
+    }
+  ],
+  "id": "otel-traces-20261223t123313z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "db_spans_observed": 0,
+    "excluded_traces": 0,
+    "max_span_ns": 550082452,
+    "missing_parents": 11,
+    "observed_at": "2026-12-23T12:33:13.806122204Z",
+    "p50_max_span_ns": 68941800,
+    "p95_max_span_ns": 405096301,
+    "queried_minutes_24h": 120,
+    "query_gap_minutes_24h": 1320,
+    "service_counts": {
+      "faktorial-agent": 3,
+      "faktorial-daemon": 47
+    },
+    "valid_traces": 50
+  },
+  "schema_version": "fact.v2",
+  "source_type": "otel-traces",
+  "state": "observed",
+  "summary": "In 50 traces over 30m the longest retained span took 550.08 ms.",
+  "title": "OTel traces · 2026-12-23 12:33 UTC"
+}
