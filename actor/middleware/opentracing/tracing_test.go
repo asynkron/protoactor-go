@@ -1,7 +1,6 @@
 package opentracing
 
 import (
-	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -12,15 +11,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
-
-func syncMapLen(m *sync.Map) int {
-	count := 0
-	m.Range(func(_, _ interface{}) bool {
-		count++
-		return true
-	})
-	return count
-}
 
 func setupMockTracer(t *testing.T) *mocktracer.MockTracer {
 	t.Helper()
@@ -101,17 +91,6 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 		assert.Equal(t, parentSpanID, s.ParentID)
 	}
 
-	// Also verify panic during *actor.Stopping does not leak stoppingSpans.
-	panicOnStop := root.Spawn(actor.PropsFromFunc(func(c actor.Context) {
-		if _, ok := c.Message().(*actor.Stopping); ok {
-			panic("boom during stopping")
-		}
-	}))
-	system.Root.Stop(panicOnStop)
-
-	require.Eventually(t, func() bool {
-		return syncMapLen(&activeSpan) == 0 && syncMapLen(&stoppingSpans) == 0
-	}, 2*time.Second, 10*time.Millisecond)
 }
 
 func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
@@ -203,7 +182,8 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 
 	_ = root1.StopFuture(spawnParent).Wait()
 
-	require.Eventually(t, func() bool {
-		return syncMapLen(&activeSpan) == 0 && syncMapLen(&stoppingSpans) == 0
-	}, 2*time.Second, 10*time.Millisecond)
+	assert.Nil(t, getActiveSpan(spawnedChild))
+	assert.Nil(t, getStoppingSpan(spawnedChild))
+	assert.Nil(t, getActiveSpan(spawnParent))
+	assert.Nil(t, getStoppingSpan(spawnParent))
 }

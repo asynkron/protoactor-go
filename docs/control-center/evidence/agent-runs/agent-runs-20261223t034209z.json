@@ -1,0 +1,102 @@
+{
+  "data": {
+    "receipts": [
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk63",
+        "updated_at": "2026-12-23T02:47:48.132949Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk60",
+        "updated_at": "2026-12-23T02:33:57.042089Z",
+        "usage": "unavailable"
+      }
+    ],
+    "tool_usage": {
+      "capture": {
+        "state": "partial",
+        "runs": 1,
+        "incomplete_runs": 0,
+        "unavailable_runs": 0,
+        "window_covered": false
+      },
+      "key_count": 15,
+      "keys": [
+        {
+          "count": 131,
+          "tool": "shell.cwindowssystem32windowspowershellv1-0powershell-exe.unknown"
+        },
+        {
+          "count": 85,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-read-context"
+        },
+        {
+          "count": 52,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-lsp"
+        },
+        {
+          "count": 20,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-onboarding"
+        },
+        {
+          "count": 18,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-read-file"
+        },
+        {
+          "count": 17,
+          "tool": "mcp.faktorial-cloud.submit-stage-result"
+        },
+        {
+          "count": 8,
+          "tool": "mcp.faktorial-cloud.get-task"
+        },
+        {
+          "count": 5,
+          "tool": "other"
+        },
+        {
+          "count": 2,
+          "tool": "mcp.faktorial-cloud.graph-explain-calls"
+        },
+        {
+          "count": 2,
+          "tool": "mcp.faktorial-cloud.graph-get-hierarchy"
+        }
+      ],
+      "limit": 10,
+      "omitted_count": 5,
+      "total_count": 346,
+      "window_days": 1
+    }
+  },
+  "limitations": "Closed tasks may refer to earlier work. Tool counts are independent. Unreported token and monetary values remain unknown.",
+  "observed_at": "2026-12-23T03:42:09.313947884Z",
+  "query": {
+    "days": 1,
+    "limit": 10,
+    "task_history": "task-history-20261223t033204z",
+    "tool": "task delivery receipts and get_agent_tool_usage"
+  },
+  "schema_version": "agent-runs.v1",
+  "source": "agent-runs"
+}

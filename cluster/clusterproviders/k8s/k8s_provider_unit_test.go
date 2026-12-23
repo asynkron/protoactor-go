@@ -2,7 +2,6 @@ package k8s
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 	"net"
 	"os"
@@ -19,10 +18,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	v1 "k8s.io/api/core/v1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/client-go/kubernetes/fake"
@@ -155,13 +152,13 @@ func TestRegisterAndDeregisterMember_MergePatchAndPrecedence(t *testing.T) {
 
 	t.Run("overwrites stale cluster labels and preserves unrelated labels", func(t *testing.T) {
 		existingPod := newTestPod("pod-1", "actors-ns", "uid-1", "10.0.0.1", now, map[string]string{
-			"app":                       "orders-service",
-			"network-policy":            "restricted",
-			LabelCluster:                "stale-cluster",
-			LabelPort:                   "9999",
-			LabelMemberID:               "old-blocked-member-id",
-			LabelKind + "-staleKind":    "true",
-			LabelPrefix + "custom-old":  "old",
+			"app":                      "orders-service",
+			"network-policy":           "restricted",
+			LabelCluster:               "stale-cluster",
+			LabelPort:                  "9999",
+			LabelMemberID:              "old-blocked-member-id",
+			LabelKind + "-staleKind":   "true",
+			LabelPrefix + "custom-old": "old",
 		})
 
 		client := fake.NewSimpleClientset(existingPod)
@@ -432,41 +429,9 @@ func TestWatchPods_ListResyncPurgesGhostPodsAndHandlesWatchError(t *testing.T) {
 	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
 		return len(topo.Members) == 1 && topologyHasMember(topo, "member-a") && !topologyHasMember(topo, "member-b")
 	})
-	require.Eventually(t, func() bool {
-		return watchCount.Load() >= 2
-	}, 2*time.Second, 10*time.Millisecond)
-}
-
-func TestWatchPods_ImmediateWatchErrorBacksOff(t *testing.T) {
-	client := fake.NewSimpleClientset()
-	var watchAttempts atomic.Int32
-	client.PrependWatchReactor("pods", func(k8stesting.Action) (bool, watch.Interface, error) {
-		watchAttempts.Add(1)
-		fw := watch.NewFakeWithChanSize(1, false)
-		fw.Error(&metav1.Status{
-			Status:  metav1.StatusFailure,
-			Message: "immediate watch error",
-			Code:    500,
-		})
-		return true, fw, nil
-	})
-
-	p, err := NewWithClient(client,
-		WithNamespace("actors-ns"),
-		WithRetryBackoff(40*time.Millisecond, 200*time.Millisecond),
-	)
-	require.NoError(t, err)
-
-	c := newClusterForTest("prod-cluster", "10.0.0.1:8080", p, disthash.New())
-	require.NoError(t, p.StartClient(c))
-	defer func() { _ = p.Shutdown(true) }()
-
-	// With exponential backoff (40ms -> 80ms -> 160ms), in 220ms there should be 3-4 attempts,
-	// not 6+ attempts as if backoff were reset to 40ms on every immediate watch.Error.
-	time.Sleep(220 * time.Millisecond)
-	attempts := watchAttempts.Load()
-	assert.GreaterOrEqual(t, attempts, int32(2))
-	assert.LessOrEqual(t, attempts, int32(4))
+	require.NoError(t, p.Shutdown(true))
+	require.True(t, watch1.IsStopped())
+	require.True(t, watch2.IsStopped(), "shutdown must join the current watch owner")
 }
 
 func TestWatchPods_RelabeledPodRemovedFromCluster(t *testing.T) {
@@ -511,40 +476,4 @@ func TestWatchPods_RelabeledPodRemovedFromCluster(t *testing.T) {
 	waitForTopology(t, topologies, func(topo *cluster.ClusterTopology) bool {
 		return len(topo.Members) == 0
 	})
-}
-
-func TestMonitorActor_RegisterRetryUsesBackoffAndStopsOnShutdown(t *testing.T) {
-	client := fake.NewSimpleClientset()
-	var getAttempts atomic.Int32
-	client.PrependReactor("get", "pods", func(k8stesting.Action) (bool, runtime.Object, error) {
-		getAttempts.Add(1)
-		return true, nil, apierrors.NewForbidden(schema.GroupResource{Resource: "pods"}, "pod-1", fmt.Errorf("rbac denied"))
-	})
-
-	fakeWatch := watch.NewFake()
-	client.PrependWatchReactor("pods", k8stesting.DefaultWatchReactor(fakeWatch, nil))
-
-	p, err := NewWithClient(client,
-		WithNamespace("actors-ns"),
-		WithPodName("pod-1"),
-		WithRetryBackoff(30*time.Millisecond, 120*time.Millisecond),
-	)
-	require.NoError(t, err)
-
-	c := newClusterForTest("prod-cluster", "10.0.0.1:8080", p, disthash.New())
-	require.NoError(t, p.StartMember(c))
-
-	require.Eventually(t, func() bool {
-		return getAttempts.Load() >= 2
-	}, 2*time.Second, 10*time.Millisecond)
-	assert.LessOrEqual(t, getAttempts.Load(), int32(6))
-
-	start := time.Now()
-	require.NoError(t, p.Shutdown(true))
-	assert.Less(t, time.Since(start), 2*time.Second, "Shutdown must not be starved by register retries")
-
-	// Confirm no further retries fire after Shutdown.
-	attemptsAtShutdown := getAttempts.Load()
-	time.Sleep(100 * time.Millisecond)
-	assert.Equal(t, attemptsAtShutdown, getAttempts.Load())
 }

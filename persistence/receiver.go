@@ -7,6 +7,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// Using restores persistent actors before delivering their ordinary messages.
 func Using(provider Provider) func(next actor.ReceiverFunc) actor.ReceiverFunc {
 	return func(next actor.ReceiverFunc) actor.ReceiverFunc {
 		fn := func(ctx actor.ReceiverContext, env *actor.MessageEnvelope) {

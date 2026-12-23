@@ -85,3 +85,17 @@ func TestIncompleteResultsCannotMatchBaseline(t *testing.T) {
 		})
 	}
 }
+
+func TestLaterModuleCannotHideEmptyResults(t *testing.T) {
+	var report results
+	const complete = `{"Action":"start","Package":"root"}
+		{"Action":"run","Package":"root","Test":"TestSend"}
+		{"Action":"pass","Package":"root","Test":"TestSend"}
+		{"Action":"pass","Package":"root"}`
+	if err := report.collect(strings.NewReader(complete), io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if err := report.collect(strings.NewReader(`{"Action":"start","Package":"nested"}{"Action":"skip","Package":"nested"}`), io.Discard); err == nil {
+		t.Fatal("earlier tests masked an empty nested-module result")
+	}
+}

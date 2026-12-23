@@ -2,357 +2,422 @@ package cluster
 
 import (
 	"context"
+	"errors"
 	"log/slog"
+	"sync"
 	"testing"
+	"testing/synctest"
 	"time"
 
-	"github.com/stretchr/testify/suite"
+	"github.com/asynkron/protoactor-go/actor"
+	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"
 )
 
-type PubSubBatchingProducerTestSuite struct {
-	suite.Suite
-	batchesSent []*PubSubBatch
+// Run each scenario at the public admission/receipt boundary in both queue modes.
+func testProducerQueues(t *testing.T, run func(*testing.T, int)) {
+	t.Helper()
+	for name, capacity := range map[string]int{"unbounded": 0, "bounded": 64} {
+		t.Run(name, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) { run(t, capacity) })
+		})
+	}
 }
 
-func (suite *PubSubBatchingProducerTestSuite) SetupTest() {
-	suite.batchesSent = make([]*PubSubBatch, 0)
-}
-
-func (suite *PubSubBatchingProducerTestSuite) allSentNumbersShouldEqual(batchesSent []*PubSubBatch, nums ...int) {
-	allNumbers := make([]int, 0, len(nums))
-	for _, batch := range batchesSent {
-		for _, envelope := range batch.Envelopes {
-			allNumbers = append(allNumbers, int(envelope.(*TestMessage).Number))
+func gatePublisherInitialization(t *testing.T, publisher *mockPublisher, err error) func() {
+	t.Helper()
+	gate := make(chan struct{})
+	release := sync.OnceFunc(func() { close(gate) })
+	t.Cleanup(release)
+	publisher.initialize = func(ctx context.Context) (*Acknowledge, error) {
+		select {
+		case <-gate:
+			return &Acknowledge{}, err
+		case <-ctx.Done():
+			return nil, ctx.Err()
 		}
 	}
-	suite.Assert().ElementsMatch(nums, allNumbers)
+	return release
 }
 
-func (suite *PubSubBatchingProducerTestSuite) iter(from, to int) []int {
-	nums := make([]int, 0, to-from)
-	for i := from; i < to; i++ {
-		nums = append(nums, i)
+func testProducer(t *testing.T, capacity int, publisher *mockPublisher, opts ...BatchingProducerConfigOption) *BatchingProducer {
+	t.Helper()
+	// These scenarios own producer lifecycle, not logging rate policy. Avoid
+	// leaving the default throttle's reset goroutine in the synctest bubble;
+	// the producer's retry timer must remain the only timer under test.
+	opts = append(opts, WithBatchingProducerMaxQueueSize(capacity),
+		WithBatchingProducerLogThrottle(func() actor.Valve { return actor.Closed }))
+	producer := NewBatchingProducer(publisher, "topic", opts...)
+	t.Cleanup(producer.Dispose)
+	return producer
+}
+
+func produceNumber(t *testing.T, producer *BatchingProducer, ctx context.Context, number int32) *ProduceProcessInfo {
+	t.Helper()
+	info, err := producer.Produce(ctx, &TestMessage{Number: number})
+	require.NoError(t, err)
+	return info
+}
+
+func requireReceipt(t *testing.T, info *ProduceProcessInfo) {
+	t.Helper()
+	select {
+	case <-info.Finished:
+	default:
+		t.Fatal("message has no terminal receipt")
 	}
-	return nums
 }
 
-func (suite *PubSubBatchingProducerTestSuite) record(batch *PubSubBatch) (*PublishResponse, error) {
-	b := &PubSubBatch{Envelopes: make([]proto.Message, 0, len(batch.Envelopes))}
-	b.Envelopes = append(b.Envelopes, batch.Envelopes...)
-
-	suite.batchesSent = append(suite.batchesSent, b)
-	return &PublishResponse{Status: PublishStatus_Ok}, nil
+func disposeProducer(t *testing.T, producer *BatchingProducer) {
+	t.Helper()
+	done := make(chan struct{})
+	go func() {
+		producer.Dispose()
+		close(done)
+	}()
+	// Observe blocked goroutines without advancing the retry timer.
+	synctest.Wait()
+	select {
+	case <-done:
+	default:
+		t.Fatal("producer shutdown left blocked work")
+	}
 }
 
-func (suite *PubSubBatchingProducerTestSuite) wait(_ *PubSubBatch) (*PublishResponse, error) {
-	time.Sleep(time.Second * 1)
-	return &PublishResponse{Status: PublishStatus_Ok}, nil
-}
-
-func (suite *PubSubBatchingProducerTestSuite) waitThenFail(_ *PubSubBatch) (*PublishResponse, error) {
-	time.Sleep(time.Millisecond * 500)
-	return &PublishResponse{Status: PublishStatus_Failed}, &testException{}
-}
-
-func (suite *PubSubBatchingProducerTestSuite) fail(_ *PubSubBatch) (*PublishResponse, error) {
-	return &PublishResponse{Status: PublishStatus_Failed}, &testException{}
-}
-
-func (suite *PubSubBatchingProducerTestSuite) failTimesThenSucceed(times int) func(*PubSubBatch) (*PublishResponse, error) {
-	count := 0
-	return func(batch *PubSubBatch) (*PublishResponse, error) {
-		count++
-		if count <= times {
-			return &PublishResponse{Status: PublishStatus_Failed}, &testException{}
+func TestProducerBatchesInOrder(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		var numbers []int32
+		var sizes []int
+		publisher := newMockPublisher(func(_ context.Context, batch *PubSubBatch) (*PublishResponse, error) {
+			sizes = append(sizes, len(batch.Envelopes))
+			for _, message := range batch.Envelopes {
+				numbers = append(numbers, message.(*TestMessage).Number)
+			}
+			return &PublishResponse{}, nil
+		})
+		// Make complete batches available independently of consumer scheduling.
+		release := gatePublisherInitialization(t, publisher, nil)
+		producer := testProducer(t, capacity, publisher, WithBatchingProducerBatchSize(5))
+		var infos []*ProduceProcessInfo
+		var expected []int32
+		for number := int32(0); number < 23; number++ {
+			infos = append(infos, produceNumber(t, producer, context.Background(), number))
+			expected = append(expected, number)
 		}
-		return suite.record(batch)
-	}
-}
-
-func (suite *PubSubBatchingProducerTestSuite) TestProducerSendsMessagesInBatches() {
-	producer := NewBatchingProducer(newMockPublisher(suite.record), "topic", WithBatchingProducerBatchSize(10))
-	defer producer.Dispose()
-
-	infos := make([]*ProduceProcessInfo, 0, 10000)
-	for i := 0; i < 10000; i++ {
-		info, err := producer.Produce(context.Background(), &TestMessage{Number: int32(i)})
-		suite.Assert().NoError(err)
-		infos = append(infos, info)
-	}
-	for _, info := range infos {
-		<-info.Finished
-		suite.Assert().Nil(info.Err)
-	}
-
-	anyBatchesEnvelopesCountIsGreaterThanOne := false
-	for _, batch := range suite.batchesSent {
-		if len(batch.Envelopes) > 1 {
-			anyBatchesEnvelopesCountIsGreaterThanOne = true
-			break
+		release()
+		synctest.Wait()
+		for _, info := range infos {
+			requireReceipt(t, info)
+			require.NoError(t, info.Err)
+			require.False(t, info.IsCancelled())
 		}
-	}
-	suite.Assert().True(anyBatchesEnvelopesCountIsGreaterThanOne, "messages should be batched")
-
-	allBatchesEnvelopeCountAreLessThanBatchSize := true
-	for _, batch := range suite.batchesSent {
-		if len(batch.Envelopes) > 10 {
-			allBatchesEnvelopeCountAreLessThanBatchSize = false
-			break
+		require.Equal(t, expected, numbers)
+		require.Contains(t, sizes, 5)
+		for _, size := range sizes {
+			require.LessOrEqual(t, size, 5)
 		}
-	}
-	suite.Assert().True(allBatchesEnvelopeCountAreLessThanBatchSize, "batches should not exceed configured size")
-
-	suite.allSentNumbersShouldEqual(suite.batchesSent, suite.iter(0, 10000)...)
+	})
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestPublishingThroughStoppedProducerThrows() {
-	producer := NewBatchingProducer(newMockPublisher(suite.record), "topic", WithBatchingProducerBatchSize(10))
-	producer.Dispose()
-
-	_, err := producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().ErrorIs(err, &InvalidOperationException{Topic: "topic"})
-}
-
-func (suite *PubSubBatchingProducerTestSuite) TestAllPendingTasksCompleteWhenProducerIsStopped() {
-	provider := NewBatchingProducer(newMockPublisher(suite.wait), "topic", WithBatchingProducerBatchSize(5))
-
-	infoList := make([]*ProduceProcessInfo, 0, 100)
-	for i := 0; i < 100; i++ {
-		info, err := provider.Produce(context.Background(), &TestMessage{Number: int32(i)})
-		suite.Assert().NoError(err)
-		infoList = append(infoList, info)
-	}
-
-	provider.Dispose()
-
-	for _, info := range infoList {
-		<-info.Finished
-		suite.Assert().Nil(info.Err)
-	}
-}
-
-func (suite *PubSubBatchingProducerTestSuite) TestAllPendingTasksCompleteWhenProducerFails() {
-	producer := NewBatchingProducer(newMockPublisher(suite.waitThenFail), "topic", WithBatchingProducerBatchSize(5))
-	defer producer.Dispose()
-
-	infoList := make([]*ProduceProcessInfo, 0, 100)
-	for i := 0; i < 100; i++ {
-		info, err := producer.Produce(context.Background(), &TestMessage{Number: int32(i)})
-		suite.Assert().NoError(err)
-		infoList = append(infoList, info)
-	}
-
-	for _, info := range infoList {
-		<-info.Finished
-		suite.Assert().Error(info.Err)
-	}
-}
-
-func (suite *PubSubBatchingProducerTestSuite) TestPublishingThroughFailedProducerThrows() {
-	producer := NewBatchingProducer(newMockPublisher(suite.fail), "topic", WithBatchingProducerBatchSize(10))
-	defer producer.Dispose()
-
-	info, err := producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().NoError(err)
-	<-info.Finished
-	suite.Assert().ErrorIs(info.Err, &testException{})
-
-	_, err = producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().ErrorIs(err, &InvalidOperationException{Topic: "topic"})
-}
-
-func (suite *PubSubBatchingProducerTestSuite) TestThrowsWhenQueueFull() {
-	producer := NewBatchingProducer(newMockPublisher(suite.record), "topic", WithBatchingProducerBatchSize(1), WithBatchingProducerMaxQueueSize(10))
-	defer producer.Dispose()
-
-	hasError := false
-	for i := 0; i < 20; i++ {
-		_, err := producer.Produce(context.Background(), &TestMessage{Number: int32(i)})
-		if err != nil {
-			hasError = true
-			suite.Assert().ErrorIs(err, &ProducerQueueFullException{})
+func TestProducerRejectsFullQueue(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		publisher := newMockPublisher(nil)
+		release := gatePublisherInitialization(t, publisher, nil)
+		producer := testProducer(t, 2, publisher)
+		first := produceNumber(t, producer, context.Background(), 1)
+		second := produceNumber(t, producer, context.Background(), 2)
+		rejected, err := producer.Produce(context.Background(), &TestMessage{Number: 3})
+		require.ErrorIs(t, err, &ProducerQueueFullException{})
+		requireReceipt(t, rejected)
+		require.ErrorIs(t, rejected.Err, err)
+		release()
+		synctest.Wait()
+		for _, info := range []*ProduceProcessInfo{first, second} {
+			requireReceipt(t, info)
+			require.NoError(t, info.Err)
 		}
+	})
+}
+
+func TestProducerWakesFromIdleAndRejectsAfterDisposal(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		producer := testProducer(t, capacity, newMockPublisher(nil))
+		synctest.Wait()
+		info := produceNumber(t, producer, context.Background(), 1)
+		synctest.Wait()
+		requireReceipt(t, info)
+		require.NoError(t, info.Err)
+		disposeProducer(t, producer)
+		for range 16 {
+			rejected, err := producer.Produce(context.Background(), &TestMessage{})
+			require.ErrorIs(t, err, &InvalidOperationException{})
+			requireReceipt(t, rejected)
+			require.ErrorIs(t, rejected.Err, err)
+		}
+	})
+}
+
+func TestProducerShutdownCancelsRetriesAndPendingMessages(t *testing.T) {
+	for name, decision := range map[string]*PublishingErrorDecision{
+		"immediate": RetryBatchImmediately, "delayed": RetryBatchAfter(time.Hour),
+	} {
+		t.Run(name, func(t *testing.T) {
+			testProducerQueues(t, func(t *testing.T, capacity int) {
+				retrying := make(chan struct{})
+				entered := sync.OnceFunc(func() { close(retrying) })
+				var publishingContext context.Context
+				publisher := newMockPublisher(func(ctx context.Context, _ *PubSubBatch) (*PublishResponse, error) {
+					publishingContext = ctx
+					return nil, errors.New("publish failed")
+				})
+				// For immediate retries, pause the handler until shutdown is requested.
+				// Delayed retries instead wait on the producer's actual retry timer.
+				producer := testProducer(t, capacity, publisher,
+					WithBatchingProducerOnPublishingError(func(int, error, *PubSubBatch) *PublishingErrorDecision {
+						entered()
+						if decision == RetryBatchImmediately {
+							<-publishingContext.Done()
+						}
+						return decision
+					}))
+				active := produceNumber(t, producer, context.Background(), 1)
+				<-retrying
+				synctest.Wait()
+				pending := produceNumber(t, producer, context.Background(), 2)
+				disposeProducer(t, producer)
+				for _, info := range []*ProduceProcessInfo{active, pending} {
+					requireReceipt(t, info)
+					require.True(t, info.IsCancelled())
+					require.NoError(t, info.Err)
+				}
+			})
+		})
 	}
-	suite.Assert().True(hasError)
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestCanCancelPublishingAMessage() {
-	producer := NewBatchingProducer(newMockPublisher(suite.record), "topic", WithBatchingProducerBatchSize(1), WithBatchingProducerMaxQueueSize(10))
-	defer producer.Dispose()
-
-	messageWithoutCancellation := &TestMessage{Number: 1}
-	t1, err := producer.Produce(context.Background(), messageWithoutCancellation)
-	suite.Assert().NoError(err)
-
-	ctx, cancel := context.WithCancel(context.Background())
-	t2, err := producer.Produce(ctx, &TestMessage{Number: 2})
-	cancel()
-	suite.Assert().NoError(err)
-
-	<-t1.Finished
-	suite.Assert().NoError(t1.Err)
-	<-t2.Finished
-	suite.Assert().True(t2.IsCancelled())
-
-	suite.allSentNumbersShouldEqual(suite.batchesSent, 1)
+func TestProducerRetriesAndCompletes(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		attempts := 0
+		var delivered int32
+		publisher := newMockPublisher(func(_ context.Context, batch *PubSubBatch) (*PublishResponse, error) {
+			attempts++
+			if attempts <= 3 {
+				return nil, errors.New("try again")
+			}
+			delivered = batch.Envelopes[0].(*TestMessage).Number
+			return &PublishResponse{}, nil
+		})
+		var retries []int
+		producer := testProducer(t, capacity, publisher,
+			WithBatchingProducerOnPublishingError(func(retry int, _ error, _ *PubSubBatch) *PublishingErrorDecision {
+				retries = append(retries, retry)
+				return RetryBatchImmediately
+			}))
+		info := produceNumber(t, producer, context.Background(), 42)
+		synctest.Wait()
+		requireReceipt(t, info)
+		require.NoError(t, info.Err)
+		require.Equal(t, int32(42), delivered)
+		require.Equal(t, []int{1, 2, 3}, retries)
+	})
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestCanRetryOnPublishingError() {
-	retries := make([]int, 0, 10)
-	producer := NewBatchingProducer(newMockPublisher(suite.failTimesThenSucceed(3)), "topic",
-		WithBatchingProducerBatchSize(1),
-                WithBatchingProducerOnPublishingError(func(retry int, _ error, _ *PubSubBatch) *PublishingErrorDecision {
-                        retries = append(retries, retry)
-                        return RetryBatchImmediately
-                }))
-	defer producer.Dispose()
-
-	info, err := producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().NoError(err)
-
-	<-info.Finished
-	suite.Assert().Equal([]int{1, 2, 3}, retries)
+func TestProducerFailureDecisions(t *testing.T) {
+	for _, decision := range []struct {
+		name  string
+		value *PublishingErrorDecision
+		stops bool
+	}{{"stop", FailBatchAndStop, true}, {"continue", FailBatchAndContinue, false}} {
+		t.Run(decision.name, func(t *testing.T) {
+			testProducerQueues(t, func(t *testing.T, capacity int) {
+				failure := errors.New("publish failed")
+				publisher := newMockPublisher(func(_ context.Context, batch *PubSubBatch) (*PublishResponse, error) {
+					if batch.Envelopes[0].(*TestMessage).Number == 1 {
+						return nil, failure
+					}
+					return &PublishResponse{}, nil
+				})
+				release := gatePublisherInitialization(t, publisher, nil)
+				producer := testProducer(t, capacity, publisher, WithBatchingProducerBatchSize(1),
+					WithBatchingProducerOnPublishingError(func(int, error, *PubSubBatch) *PublishingErrorDecision { return decision.value }))
+				first := produceNumber(t, producer, context.Background(), 1)
+				second := produceNumber(t, producer, context.Background(), 2)
+				release()
+				synctest.Wait()
+				requireReceipt(t, first)
+				require.ErrorIs(t, first.Err, failure)
+				requireReceipt(t, second)
+				if decision.stops {
+					require.ErrorIs(t, second.Err, failure)
+					_, err := producer.Produce(context.Background(), &TestMessage{})
+					require.ErrorIs(t, err, &InvalidOperationException{})
+				} else {
+					require.NoError(t, second.Err)
+				}
+			})
+		})
+	}
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestCanSkipBatchOnPublishingError() {
-	producer := NewBatchingProducer(newMockPublisher(suite.failTimesThenSucceed(1)), "topic",
-		WithBatchingProducerBatchSize(1),
-                WithBatchingProducerOnPublishingError(func(_ int, _ error, _ *PubSubBatch) *PublishingErrorDecision {
-                        return FailBatchAndContinue
-                }))
-	defer producer.Dispose()
-
-	t1, err := producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().NoError(err)
-
-	t2, err := producer.Produce(context.Background(), &TestMessage{Number: 2})
-	suite.Assert().NoError(err)
-
-	<-t1.Finished
-	suite.Assert().ErrorIs(t1.Err, &testException{})
-	<-t2.Finished
-	suite.Assert().NoError(t2.Err)
+func TestProducerCancellationPreservesBatchOrder(t *testing.T) {
+	for _, duringRetry := range []bool{false, true} {
+		name := "queued"
+		if duringRetry {
+			name = "retry"
+		}
+		t.Run(name, func(t *testing.T) {
+			testProducerQueues(t, func(t *testing.T, capacity int) {
+				ctx, cancel := context.WithCancel(context.Background())
+				defer cancel()
+				var numbers []int32
+				failed := false
+				publisher := newMockPublisher(func(_ context.Context, batch *PubSubBatch) (*PublishResponse, error) {
+					if duringRetry && !failed {
+						failed = true
+						cancel()
+						return nil, errors.New("retry after cancellation")
+					}
+					for _, message := range batch.Envelopes {
+						numbers = append(numbers, message.(*TestMessage).Number)
+					}
+					return &PublishResponse{}, nil
+				})
+				release := gatePublisherInitialization(t, publisher, nil)
+				producer := testProducer(t, capacity, publisher, WithBatchingProducerBatchSize(6),
+					WithBatchingProducerOnPublishingError(func(int, error, *PubSubBatch) *PublishingErrorDecision { return RetryBatchImmediately }))
+				var infos []*ProduceProcessInfo
+				for number := int32(1); number <= 6; number++ {
+					messageCtx := context.Background()
+					if number%2 == 0 {
+						messageCtx = ctx
+					}
+					infos = append(infos, produceNumber(t, producer, messageCtx, number))
+				}
+				if !duringRetry {
+					cancel()
+				}
+				release()
+				synctest.Wait()
+				for i, info := range infos {
+					requireReceipt(t, info)
+					require.NoError(t, info.Err)
+					require.Equal(t, i%2 == 1, info.IsCancelled())
+				}
+				require.Equal(t, []int32{1, 3, 5}, numbers)
+			})
+		})
+	}
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestCanStopProducerWhenRetryingInfinitely() {
-	producer := NewBatchingProducer(newMockPublisher(suite.fail), "topic",
-		WithBatchingProducerBatchSize(1),
-		WithBatchingProducerOnPublishingError(func(retry int, e error, batch *PubSubBatch) *PublishingErrorDecision {
-			return RetryBatchImmediately
-		}))
-
-	t1, err := producer.Produce(context.Background(), &TestMessage{Number: 1})
-	suite.Assert().NoError(err)
-
-	time.Sleep(50 * time.Millisecond)
-	producer.Dispose()
-	suite.Assert().True(t1.IsCancelled())
+func TestProducerFullyCancelledRetryAllowsNextBatch(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		var delivered []int32
+		publisher := newMockPublisher(func(_ context.Context, batch *PubSubBatch) (*PublishResponse, error) {
+			if batch.Envelopes[0].(*TestMessage).Number == 1 {
+				cancel()
+				return nil, errors.New("cancel this batch")
+			}
+			for _, message := range batch.Envelopes {
+				delivered = append(delivered, message.(*TestMessage).Number)
+			}
+			return &PublishResponse{}, nil
+		})
+		release := gatePublisherInitialization(t, publisher, nil)
+		producer := testProducer(t, capacity, publisher, WithBatchingProducerBatchSize(1),
+			WithBatchingProducerOnPublishingError(func(int, error, *PubSubBatch) *PublishingErrorDecision { return RetryBatchImmediately }))
+		cancelled := produceNumber(t, producer, ctx, 1)
+		next := produceNumber(t, producer, context.Background(), 2)
+		release()
+		synctest.Wait()
+		requireReceipt(t, cancelled)
+		require.True(t, cancelled.IsCancelled())
+		requireReceipt(t, next)
+		require.NoError(t, next.Err)
+		require.Equal(t, []int32{2}, delivered)
+	})
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestIfMessageIsCancelledMeanwhileRetryingItIsNotPublished() {
-	publisher := newOptionalFailureMockPublisher(true)
-	producer := NewBatchingProducer(publisher, "topic",
-		WithBatchingProducerBatchSize(1),
-		WithBatchingProducerOnPublishingError(func(retry int, e error, batch *PubSubBatch) *PublishingErrorDecision {
-			return RetryBatchImmediately
-		}))
-	defer producer.Dispose()
-	ctx, cancel := context.WithCancel(context.Background())
-	t1, err := producer.Produce(ctx, &TestMessage{Number: 1})
-	suite.Assert().NoError(err)
-
-	// give it a moment to spin
-	time.Sleep(50 * time.Millisecond)
-
-	// cancel the message publish
-	cancel()
-	<-t1.Finished
-	suite.Assert().True(t1.IsCancelled())
-
-	suite.Assert().Len(publisher.sentBatches, 0)
-	publisher.shouldFail = false
-	t2, err := producer.Produce(context.Background(), &TestMessage{Number: 2})
-	suite.Assert().NoError(err)
-	<-t2.Finished
-	suite.Assert().NoError(t2.Err)
-
-	suite.allSentNumbersShouldEqual(publisher.sentBatches, 2)
+func TestProducerInitializationFailureSettlesPendingMessages(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		failure := errors.New("initialize failed")
+		published := false
+		publisher := newMockPublisher(func(context.Context, *PubSubBatch) (*PublishResponse, error) {
+			published = true
+			return &PublishResponse{}, nil
+		})
+		release := gatePublisherInitialization(t, publisher, failure)
+		producer := testProducer(t, capacity, publisher)
+		info := produceNumber(t, producer, context.Background(), 1)
+		release()
+		synctest.Wait()
+		requireReceipt(t, info)
+		require.ErrorIs(t, info.Err, failure)
+		require.False(t, published)
+		_, err := producer.Produce(context.Background(), &TestMessage{})
+		require.ErrorIs(t, err, &InvalidOperationException{})
+		disposeProducer(t, producer)
+	})
 }
 
-func (suite *PubSubBatchingProducerTestSuite) TestCanHandlePublishTimeouts() {
-}
-
-// In order for 'go test' to run this suite, we need to create
-// a normal test function and pass our suite to suite.Run
-func TestPubSubBatchingTestSuite(t *testing.T) {
-	suite.Run(t, new(PubSubBatchingProducerTestSuite))
+func TestProducerConcurrentShutdownSettlesAdmissions(t *testing.T) {
+	testProducerQueues(t, func(t *testing.T, capacity int) {
+		publisher := newMockPublisher(func(ctx context.Context, _ *PubSubBatch) (*PublishResponse, error) {
+			<-ctx.Done()
+			return nil, ctx.Err()
+		})
+		producer := testProducer(t, capacity, publisher, WithBatchingProducerBatchSize(1))
+		active := produceNumber(t, producer, context.Background(), 1)
+		synctest.Wait()
+		type admission struct {
+			info *ProduceProcessInfo
+			err  error
+		}
+		results := make(chan admission, 32)
+		for range 32 {
+			go func() {
+				info, err := producer.Produce(context.Background(), &TestMessage{})
+				results <- admission{info, err}
+			}()
+		}
+		disposeProducer(t, producer)
+		requireReceipt(t, active)
+		for range 32 {
+			result := <-results
+			if result.err != nil {
+				require.ErrorIs(t, result.err, &InvalidOperationException{})
+			}
+			requireReceipt(t, result.info)
+		}
+	})
 }
 
 type mockPublisher struct {
-	publish func(*PubSubBatch) (*PublishResponse, error)
+	initialize func(context.Context) (*Acknowledge, error)
+	publish    func(context.Context, *PubSubBatch) (*PublishResponse, error)
 }
 
-func (m *mockPublisher) Logger() *slog.Logger {
-	return slog.Default()
-}
-
-func newMockPublisher(publish func(*PubSubBatch) (*PublishResponse, error)) *mockPublisher {
+func newMockPublisher(publish func(context.Context, *PubSubBatch) (*PublishResponse, error)) *mockPublisher {
 	return &mockPublisher{publish: publish}
 }
 
-func (m *mockPublisher) Initialize(_ context.Context, topic string, config PublisherConfig) (*Acknowledge, error) {
-	return &Acknowledge{}, nil
-}
+func (*mockPublisher) Logger() *slog.Logger { return slog.Default() }
 
-func (m *mockPublisher) PublishBatch(_ context.Context, topic string, batch *PubSubBatch, opts ...GrainCallOption) (*PublishResponse, error) {
-	return m.publish(batch)
-}
-
-func (m *mockPublisher) Publish(_ context.Context, topic string, message proto.Message, opts ...GrainCallOption) (*PublishResponse, error) {
-	return m.publish(&PubSubBatch{Envelopes: []proto.Message{message}})
-}
-
-type optionalFailureMockPublisher struct {
-	sentBatches []*PubSubBatch
-	shouldFail  bool
-}
-
-func (o *optionalFailureMockPublisher) Logger() *slog.Logger {
-	return slog.Default()
-}
-
-// newOptionalFailureMockPublisher creates a mock publisher that can be configured to fail or not
-func newOptionalFailureMockPublisher(shouldFail bool) *optionalFailureMockPublisher {
-	return &optionalFailureMockPublisher{shouldFail: shouldFail}
-}
-
-func (o *optionalFailureMockPublisher) Initialize(ctx context.Context, topic string, config PublisherConfig) (*Acknowledge, error) {
-	return &Acknowledge{}, nil
-}
-
-func (o *optionalFailureMockPublisher) PublishBatch(ctx context.Context, topic string, batch *PubSubBatch, opts ...GrainCallOption) (*PublishResponse, error) {
-	if o.shouldFail {
-		return nil, &testException{}
+func (m *mockPublisher) Initialize(ctx context.Context, _ string, _ PublisherConfig) (*Acknowledge, error) {
+	if m.initialize != nil {
+		return m.initialize(ctx)
 	}
-	copiedBatch := &PubSubBatch{Envelopes: make([]proto.Message, len(batch.Envelopes))}
-	copy(copiedBatch.Envelopes, batch.Envelopes)
+	return &Acknowledge{}, nil
+}
 
-	o.sentBatches = append(o.sentBatches, copiedBatch)
+func (m *mockPublisher) PublishBatch(ctx context.Context, _ string, batch *PubSubBatch, _ ...GrainCallOption) (*PublishResponse, error) {
+	if m.publish != nil {
+		return m.publish(ctx, batch)
+	}
 	return &PublishResponse{}, nil
 }
 
-func (o *optionalFailureMockPublisher) Publish(ctx context.Context, topic string, message proto.Message, opts ...GrainCallOption) (*PublishResponse, error) {
-	return o.PublishBatch(ctx, topic, &PubSubBatch{Envelopes: []proto.Message{message}}, opts...)
-}
-
-type testException struct{}
-
-func (t *testException) Error() string {
-	return "test exception"
-}
-
-func (t *testException) Is(err error) bool {
-	_, ok := err.(*testException)
-	return ok
+func (m *mockPublisher) Publish(ctx context.Context, topic string, message proto.Message, opts ...GrainCallOption) (*PublishResponse, error) {
+	return m.PublishBatch(ctx, topic, &PubSubBatch{Envelopes: []proto.Message{message}}, opts...)
 }

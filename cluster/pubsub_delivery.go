@@ -8,11 +8,13 @@ import (
 	"github.com/asynkron/protoactor-go/remote"
 )
 
+// PubSubMemberDeliveryActor delivers batches and reports subscriber failures to the topic.
 type PubSubMemberDeliveryActor struct {
 	subscriberTimeout time.Duration
 	shouldThrottle    actor.ShouldThrottle
 }
 
+// NewPubSubMemberDeliveryActor creates a member-local batch delivery actor.
 func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.Logger) *PubSubMemberDeliveryActor {
 	return &PubSubMemberDeliveryActor{
 		subscriberTimeout: subscriberTimeout,
@@ -22,6 +24,7 @@ func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.
 	}
 }
 
+// Receive delivers a batch to its subscribers and collects delivery reports.
 func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 	if batch, ok := c.Message().(*DeliverBatchRequest); ok {
 		topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}

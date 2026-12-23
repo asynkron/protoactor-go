@@ -174,32 +174,55 @@ func TestActorContext_Respond(t *testing.T) {
 
 func TestActorContext_Forward(t *testing.T) {
 	t.Parallel()
-	// Defined a response actor
-	// It simply responds to the string message
-	responder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
-		if m, ok := ctx.Message().(string); ok {
-			ctx.Respond(fmt.Sprintf("Got a string: %v", m))
-		}
-	}))
+	actorSystem := NewActorSystem()
+	t.Cleanup(actorSystem.Shutdown)
+	root := actorSystem.Root
+	dispatcher := NewSynchronizedDispatcher(300)
+	spawn := func(receive ReceiveFunc) *PID {
+		pid := root.Spawn(PropsFromFunc(receive, WithDispatcher(dispatcher)))
+		t.Cleanup(func() { _ = root.StopFuture(pid).Wait() })
+		return pid
+	}
 
-	// Defined a forwarder actor
-	// It simply forward the string message to responder
-	forwarder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
+	type forwardedReply struct {
+		message string
+		sender  *PID
+		trace   string
+	}
+	replies := make(chan forwardedReply, 1)
+	requester := spawn(func(ctx Context) {
+		if reply, ok := ctx.Message().(forwardedReply); ok {
+			replies <- reply
+		}
+	})
+	responder := spawn(func(ctx Context) {
+		if message, ok := ctx.Message().(string); ok {
+			var trace string
+			if header := ctx.MessageHeader(); header != nil {
+				trace = header.Get("trace")
+			}
+			ctx.Respond(forwardedReply{message: message, sender: ctx.Sender(), trace: trace})
+		}
+	})
+
+	forwarder := spawn(func(ctx Context) {
 		if _, ok := ctx.Message().(string); ok {
 			ctx.Forward(responder)
 		}
-	}))
+	})
 
-	// Send a message to the responder using Request
-	// The responder should send something back.
-	timeout := 3 * time.Millisecond
-	res, err := rootContext.RequestFuture(forwarder, "hello", timeout).Result()
-	assert.Nil(t, err)
-	assert.NotNil(t, res)
-
-	resStr, ok := res.(string)
-	assert.True(t, ok)
-	assert.Equal(t, "Got a string: hello", resStr)
+	// Synchronous dispatch completes forwarding and the reply before Send returns;
+	// this is an envelope-preservation contract, not a scheduler latency contract.
+	root.Send(forwarder, &MessageEnvelope{
+		Message: "hello",
+		Sender:  requester,
+		Header:  messageHeader{"trace": "forwarded"},
+	})
+	// Reply arrival explicitly confirms completion of the full forwarding path.
+	reply := <-replies
+	assert.Equal(t, "hello", reply.message)
+	assert.Equal(t, requester, reply.sender)
+	assert.Equal(t, "forwarded", reply.trace)
 }
 
 func BenchmarkActorContext_ProcessMessageWithMiddleware(b *testing.B) {

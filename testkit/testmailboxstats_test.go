@@ -1,12 +1,12 @@
 package testkit
 
 import (
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/stretchr/testify/require"
-	"sync"
 )
 
 func TestMailboxStatsCapturesMessages(t *testing.T) {
@@ -14,6 +14,10 @@ func TestMailboxStatsCapturesMessages(t *testing.T) {
 	stats := NewTestMailboxStats(func(msg interface{}) bool { return msg == "hi" })
 	props := actor.PropsFromFunc(func(actor.Context) {}, actor.WithMailbox(actor.Unbounded(stats)))
 	pid := system.Root.Spawn(props)
+	t.Cleanup(func() {
+		require.NoError(t, system.Root.StopFuture(pid).Wait())
+		system.Shutdown()
+	})
 
 	system.Root.Send(pid, "hi")
 	select {
@@ -22,8 +26,8 @@ func TestMailboxStatsCapturesMessages(t *testing.T) {
 		t.Fatal("timeout waiting for message")
 	}
 
-	time.Sleep(50 * time.Millisecond)
-
+	stats.mu.Lock()
+	defer stats.mu.Unlock()
 	require.Len(t, stats.Posted, 2)
 	require.Equal(t, "hi", stats.Posted[1])
 	require.Len(t, stats.Received, 2)

@@ -2,7 +2,6 @@ package protocb
 
 import (
 	"log"
-	"sync"
 
 	"github.com/couchbase/gocb"
 	"google.golang.org/protobuf/proto"
@@ -10,16 +9,21 @@ import (
 
 type cbState struct {
 	*Provider
-	wg sync.WaitGroup
 }
 
+// Restart waits for previously admitted writes, including writes submitted by a
+// previous actor incarnation through another state from the same provider.
 func (state *cbState) Restart() {
-	// wait for any pending writes to complete
-	state.wg.Wait()
+	if state.async {
+		state.writeSlot <- struct{}{}
+		<-state.writeSlot
+	}
 }
 
+// GetEvents replays consecutive events in index order. The existing Couchbase
+// range includes its end; zero end means the largest supported persisted key.
 func (state *cbState) GetEvents(actorName string, eventIndexStart int, eventIndexEnd int, callback func(event interface{})) {
-	q := gocb.NewN1qlQuery("SELECT b.* FROM `" + state.bucketName + "` b WHERE meta(b).id >= $1 and meta(b).id <= $2")
+	q := gocb.NewN1qlQuery("SELECT b.* FROM `" + state.bucketName + "` b WHERE meta(b).id >= $1 and meta(b).id <= $2 ORDER BY b.eventIndex ASC")
 	q.Consistency(gocb.RequestPlus)
 
 	// read all
@@ -55,6 +59,7 @@ func (state *cbState) GetEvents(actorName string, eventIndexStart int, eventInde
 	}
 }
 
+// GetSnapshot returns the most recent snapshot for an actor.
 func (state *cbState) GetSnapshot(actorName string) (snapshot interface{}, eventIndex int, ok bool) {
 	q := gocb.NewN1qlQuery("SELECT b.* FROM `" + state.bucketName + "` b WHERE meta(b).id >= $1 and meta(b).id <= $2 order by b.eventIndex desc limit 1")
 	q.Consistency(gocb.RequestPlus)
@@ -81,41 +86,52 @@ func (state *cbState) GetSnapshot(actorName string) (snapshot interface{}, event
 	return nil, 0, false
 }
 
+// GetSnapshotInterval returns the configured automatic snapshot interval.
 func (provider *Provider) GetSnapshotInterval() int {
 	return provider.snapshotInterval
 }
 
+// PersistEvent stores an event using the existing persisted key and envelope.
 func (state *cbState) PersistEvent(actorName string, eventIndex int, event proto.Message) {
 	key := formatEventKey(actorName, eventIndex)
 	envelope := newEnvelope(event, "event", eventIndex)
 	state.persistEnvelope(key, envelope)
 }
 
+// DeleteEvents is unsupported by this provider and panics.
 func (state *cbState) DeleteEvents(actorName string, inclusiveToIndex int) {
-	panic("implement me")
+	panic("protocb: event deletion is not supported")
 }
 
+// PersistSnapshot stores a snapshot using the existing persisted key and envelope.
 func (state *cbState) PersistSnapshot(actorName string, eventIndex int, snapshot proto.Message) {
 	key := formatSnapshotKey(actorName, eventIndex)
 	envelope := newEnvelope(snapshot, "snapshot", eventIndex)
 	state.persistEnvelope(key, envelope)
 }
 
+// DeleteSnapshots is unsupported by this provider and panics.
 func (state *cbState) DeleteSnapshots(actorName string, inclusiveToIndex int) {
-	panic("implement me")
+	panic("protocb: snapshot deletion is not supported")
 }
 
 func (state *cbState) persistEnvelope(key string, envelope *envelope) {
-	state.wg.Add(1)
+	// Admission precedes goroutine creation: slow storage applies backpressure
+	// to producers instead of accumulating an unbounded queue of write work.
+	if state.async {
+		state.writeSlot <- struct{}{}
+	}
 	persist := func() {
+		if state.async {
+			defer func() { <-state.writeSlot }()
+		}
 		_, err := state.bucket.Insert(key, envelope, 0)
 		if err != nil {
 			log.Fatal(err)
 		}
-		state.wg.Done()
 	}
 	if state.async {
-		//	state.writer.Tell(&write{fun: persist})
+		go persist()
 	} else {
 		persist()
 	}

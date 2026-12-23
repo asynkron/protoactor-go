@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"log"
 	"os"
@@ -12,16 +13,18 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// Msg is one ping or pong in the in-process workload.
 type Msg struct {
 	Sender *actor.PID
 }
+
+// Start supplies the peer PID and starts the workload.
 type Start struct {
 	Sender *actor.PID
 }
 
 type pingActor struct {
-	count        int
-	wgStop       *sync.WaitGroup
+	completed    func()
 	messageCount int
 	batch        int
 	batchSize    int
@@ -35,7 +38,7 @@ func pongActor(context actor.Context) {
 }
 
 func (state *pingActor) sendBatch(context actor.Context, sender *actor.PID) bool {
-	if state.messageCount == 0 {
+	if state.messageCount <= 0 {
 		return false
 	}
 
@@ -43,19 +46,23 @@ func (state *pingActor) sendBatch(context actor.Context, sender *actor.PID) bool
 		Sender: context.Self(),
 	}
 
-	for i := 0; i < state.batchSize; i++ {
+	batchSize := min(state.batchSize, state.messageCount)
+	for i := 0; i < batchSize; i++ {
 		context.Send(sender, m)
 	}
 
-	state.messageCount -= state.batchSize
-	state.batch = state.batchSize
+	state.messageCount -= batchSize
+	state.batch = batchSize
 	return true
 }
 
+// Receive advances batches and signals completion after the final reply.
 func (state *pingActor) Receive(context actor.Context) {
 	switch msg := context.Message().(type) {
 	case *Start:
-		state.sendBatch(context, msg.Sender)
+		if !state.sendBatch(context, msg.Sender) {
+			state.completed()
+		}
 
 	case *Msg:
 		state.batch--
@@ -64,15 +71,15 @@ func (state *pingActor) Receive(context actor.Context) {
 		}
 
 		if !state.sendBatch(context, msg.Sender) {
-			state.wgStop.Done()
+			state.completed()
 		}
 	}
 }
 
-func newPingActor(stop *sync.WaitGroup, messageCount int, batchSize int) actor.Producer {
+func newPingActor(completed func(), messageCount int, batchSize int) actor.Producer {
 	return func() actor.Actor {
 		return &pingActor{
-			wgStop:       stop,
+			completed:    completed,
 			messageCount: messageCount,
 			batchSize:    batchSize,
 		}
@@ -80,37 +87,45 @@ func newPingActor(stop *sync.WaitGroup, messageCount int, batchSize int) actor.P
 }
 
 var (
-	cpuprofile   = flag.String("cpuprofile", "", "write cpu profile to file")
+	cpuProfile   = flag.String("cpuprofile", "", "write cpu profile to file")
 	blockProfile = flag.String("blockprof", "", "execute contention profiling and save results here")
 )
 
 func main() {
 	flag.Parse()
-	if *cpuprofile != "" {
-		f, err := os.Create(*cpuprofile)
-		if err != nil {
-			log.Fatal(err)
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run() (err error) {
+	if *cpuProfile != "" {
+		file, createErr := os.Create(*cpuProfile)
+		if createErr != nil {
+			return createErr
 		}
-		pprof.StartCPUProfile(f)
+		defer func() { err = errors.Join(err, file.Close()) }()
+		if err := pprof.StartCPUProfile(file); err != nil {
+			return err
+		}
 		defer pprof.StopCPUProfile()
 	}
 
 	// Check for lock contention profiling
 	if *blockProfile != "" {
-		prof, err := os.Create(*blockProfile)
-		if err != nil {
-			log.Fatal(err)
+		file, createErr := os.Create(*blockProfile)
+		if createErr != nil {
+			return createErr
 		}
 		runtime.SetBlockProfileRate(1)
 		defer func() {
-			pprof.Lookup("block").WriteTo(prof, 0)
+			runtime.SetBlockProfileRate(0)
+			err = errors.Join(err, pprof.Lookup("block").WriteTo(file, 0), file.Close())
 		}()
 	}
 
-	// runtime.GOMAXPROCS(runtime.NumCPU())
-	// runtime.GC()
-
 	system := actor.NewActorSystem()
+	defer system.Shutdown()
 
 	var wg sync.WaitGroup
 
@@ -123,7 +138,7 @@ func main() {
 		d := actor.NewDefaultDispatcher(tp)
 
 		clientProps := actor.
-			PropsFromProducer(newPingActor(&wg, messageCount, batchSize),
+			PropsFromProducer(newPingActor(wg.Done, messageCount, batchSize),
 				actor.WithMailbox(actor.Bounded(batchSize+10)),
 				actor.WithDispatcher(d))
 		rootContext := system.Root
@@ -156,22 +171,20 @@ func main() {
 
 		wg.Wait()
 		elapsed := time.Since(start)
-		x := int(float32(messageCount*2*clientCount) / (float32(elapsed) / float32(time.Second)))
-		log.Printf("			%v			%s			%v", tp, elapsed, x)
+		messagesPerSecond := float64(messageCount) * 2 * float64(clientCount) / elapsed.Seconds()
+		log.Printf("			%v			%s			%.0f", tp, elapsed, messagesPerSecond)
 		for i := 0; i < clientCount; i++ {
 			client := clients[i]
-			rootContext.StopFuture(client).Wait()
+			err = errors.Join(err, rootContext.StopFuture(client).Wait())
 			echo := echos[i]
-			rootContext.StopFuture(echo).Wait()
+			err = errors.Join(err, rootContext.StopFuture(echo).Wait())
+		}
+		if err != nil {
+			return err
 		}
 		runtime.GC()
 		time.Sleep(2 * time.Second)
 	}
 
-	// f, err := os.Create("memprofile")
-	// if err != nil {
-	// 	log.Fatal(err)
-	// }
-	// pprof.WriteHeapProfile(f)
-	// f.Close()
+	return nil
 }

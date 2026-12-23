@@ -55,7 +55,8 @@ func WithRetryInterval(interval time.Duration) Option {
 	}
 }
 
-// WithEtcdClient sets a custom etcd client instance.
+// WithEtcdClient sets a caller-owned etcd client instance. Shutdown cancels the
+// provider's requests and streams but leaves this client open for its owner.
 func WithEtcdClient(client *clientv3.Client) Option {
 	return func(o *config) {
 		o.client = client

@@ -1,0 +1,13 @@
+{
+  "cursor": {
+    "processed": [
+      "fk63@2026-12-23T02:47:48.132949Z",
+      "fk60@2026-12-23T02:33:57.042089Z"
+    ],
+    "task_history": "task-history-20261223t033204z"
+  },
+  "fact_id": "agent-runs-20261223t034209z",
+  "observed_at": "2026-12-23T03:42:09.313947884Z",
+  "schema_version": "agent-runs.v1",
+  "source": "agent-runs"
+}

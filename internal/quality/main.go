@@ -1,4 +1,4 @@
-// Command quality runs revive, full root-module tests, and vet checks.
+// Command quality runs revive, full root-module tests, short benchmark-module tests, and vet checks.
 package main
 
 import (
@@ -75,7 +75,27 @@ func (r *results) run() error {
 	if err := prepareServices(); err != nil {
 		return err
 	}
-	cmd := exec.Command("go", "test", "-json", "-count=1", "-vet=all", "-timeout=60s", "./...")
+	// Nested modules are not included by the root ./... pattern. Keep the
+	// audited benchmark harnesses in the same native gate, without running
+	// their interactive or million-message main programs.
+	var problems []error
+	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
+		if err := r.runModule(module); err != nil {
+			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
+		}
+	}
+	return errors.Join(problems...)
+}
+
+func (r *results) runModule(module string) error {
+	before := r.Counts
+	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all", "-timeout=60s"}
+	if module == "." {
+		args = append(args, "-count=1")
+	} else {
+		args = append(args, "-short")
+	}
+	cmd := exec.Command("go", append(args, "./...")...)
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
@@ -90,12 +110,13 @@ func (r *results) run() error {
 	if err != nil {
 		return err
 	}
-	if r.Counts.Failed == 0 {
+	failures := r.Counts.Failed - before.Failed
+	if failures == 0 {
 		return waitErr
 	}
 	// Only a normal test failure can supply comparable baseline evidence.
 	if exit, ok := waitErr.(*exec.ExitError); !ok || exit.ExitCode() != 1 {
-		return fmt.Errorf("unexpected go test exit with %d failures: %v", r.Counts.Failed, waitErr)
+		return fmt.Errorf("unexpected go test exit with %d failures: %v", failures, waitErr)
 	}
 	return nil
 }
@@ -103,6 +124,7 @@ func (r *results) run() error {
 // Package events delimit the stream but never count as tests. A build or
 // package failure without a failed test cannot be compared to a test baseline.
 func (r *results) collect(input io.Reader, log io.Writer) error {
+	before := r.Counts.Total
 	decoder := json.NewDecoder(input)
 	type packageRun struct {
 		running map[string]bool
@@ -173,7 +195,7 @@ func (r *results) collect(input io.Reader, log io.Writer) error {
 	if problem != nil {
 		return problem
 	}
-	if len(packages) != 0 || r.Counts.Total == 0 {
+	if len(packages) != 0 || r.Counts.Total == before {
 		return errors.New("go test produced incomplete or empty results")
 	}
 	return nil
