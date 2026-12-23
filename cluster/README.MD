@@ -119,6 +119,9 @@ func main() {
 
 ## FAQ
 
+For etcd discovery configuration and lease recovery behavior, see the
+[etcd provider guide](clusterproviders/etcd/README.md).
+
 ### Can I use Proto.Actor Cluster in production?
 
 The Proto.Actor Cluster support is in alpha version, thus not production ready.
