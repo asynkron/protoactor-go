@@ -39,7 +39,8 @@ type results struct {
 }
 
 func main() {
-	lintOnly := flag.Bool("lint", false, "run repository lint only")
+	lintOnly := flag.Bool("lint-only", false, "run repository lint without tests or services")
+	flag.BoolVar(lintOnly, "lint", false, "alias for -lint-only")
 	flag.Parse()
 	if *lintOnly {
 		if err := runLint(); err != nil {

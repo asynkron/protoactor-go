@@ -39,7 +39,7 @@ test-race:
 	@go test $(PACKAGES) -timeout=30s -race
 
 lint:
-	@go run ./internal/quality -lint
+	@go run ./internal/quality -lint-only
 
 vet:
 	@go vet $(PACKAGES)
