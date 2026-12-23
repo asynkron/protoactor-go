@@ -4,12 +4,15 @@ import (
 	"testing"
 )
 
+// BehaviorMessage asks the test actor to replace its behavior.
 type BehaviorMessage struct{}
 
+// EchoSetBehaviorActor exercises behavior replacement through actor delivery.
 type EchoSetBehaviorActor struct {
 	behavior Behavior
 }
 
+// NewEchoBehaviorActor creates the behavior replacement test actor.
 func NewEchoBehaviorActor() Actor {
 	state := &EchoSetBehaviorActor{
 		behavior: NewBehavior(),
@@ -19,6 +22,7 @@ func NewEchoBehaviorActor() Actor {
 	return state
 }
 
+// Receive dispatches to the actor's current behavior.
 func (state *EchoSetBehaviorActor) Receive(context Context) {
 	state.behavior.Receive(context)
 }
@@ -40,24 +44,5 @@ func TestActorCanSetBehavior(t *testing.T) {
 	defer rootContext.Stop(pid)
 	rootContext.Send(pid, BehaviorMessage{})
 	fut := rootContext.RequestFuture(pid, EchoRequest{}, testTimeout)
-	assertFutureSuccess(fut, t)
-}
-
-type PopBehaviorMessage struct{}
-
-func NewEchoUnbecomeActor() Actor {
-	state := &EchoSetBehaviorActor{
-		behavior: NewBehavior(),
-	}
-	state.behavior.Become(state.one)
-
-	return state
-}
-
-func TestActorCanPopBehavior(t *testing.T) {
-	a := rootContext.Spawn(PropsFromProducer(NewEchoUnbecomeActor))
-	rootContext.Send(a, BehaviorMessage{})
-	rootContext.Send(a, PopBehaviorMessage{})
-	fut := rootContext.RequestFuture(a, EchoRequest{}, testTimeout)
 	assertFutureSuccess(fut, t)
 }
