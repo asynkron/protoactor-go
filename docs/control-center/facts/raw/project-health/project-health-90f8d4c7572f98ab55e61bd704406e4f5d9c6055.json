@@ -1,0 +1,26 @@
+{
+  "component": "Cleanup priority",
+  "evidence": [
+    {
+      "label": "Cleanup priority · 2026-12-23T14:32:10.1197661Z",
+      "path": "docs/control-center/evidence/project-health/project-health-90f8d4c7572f98ab55e61bd704406e4f5d9c6055.json"
+    }
+  ],
+  "id": "project-health-90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "files": 521,
+    "high_priority": 0,
+    "highest_score": 59.50176986456064,
+    "observed_at": "2026-12-23T14:32:10.1197661Z",
+    "revision": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+    "scored": 168,
+    "unscored": 353
+  },
+  "schema_version": "fact.v2",
+  "source_type": "project-health",
+  "state": "observed",
+  "summary": "0 of 168 scored files had high cleanup priority. 353 files had no score.",
+  "title": "Cleanup priority · 2026-12-23 14:32 UTC"
+}
