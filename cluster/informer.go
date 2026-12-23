@@ -4,15 +4,14 @@ package cluster
 
 import (
 	"fmt"
-	"google.golang.org/protobuf/types/known/anypb"
 	"log/slog"
 	"math/rand"
-	"maps"
 	"time"
 
 	"github.com/asynkron/gofun/set"
 	"github.com/asynkron/protoactor-go/actor"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 const (
@@ -64,7 +63,7 @@ func newInformer(myID string, getBlockedMembers func() set.Set[string], fanOut i
 	return &informer
 }
 
-// called when there is a cluster topology update
+// UpdateClusterTopology replaces the active members and publishes local topology state.
 func (inf *Informer) UpdateClusterTopology(topology *ClusterTopology) {
 	var others []*Member
 	for _, member := range topology.Members {
@@ -78,11 +77,17 @@ func (inf *Informer) UpdateClusterTopology(topology *ClusterTopology) {
 	for _, member := range topology.Members {
 		active[member.Id] = empty{}
 	}
+	inf.activeMemberIDs = active
 
-	inf.SetState(TopologyKey, topology)
+	inf.localSeqNumber = setKey(inf.state, TopologyKey, topology, inf.myID, inf.localSeqNumber)
+	// Membership changes affect every consensus value, including keys whose
+	// values have not changed since a member joined or left.
+	for _, check := range inf.consensusChecks.checks {
+		check.check(inf.state, inf.activeMemberIDs)
+	}
 }
 
-// sets new update key state using the given proto message
+// SetState updates a local gossip value and evaluates affected consensus checks.
 func (inf *Informer) SetState(key string, message proto.Message) {
 	inf.localSeqNumber = setKey(inf.state, key, message, inf.myID, inf.localSeqNumber)
 
@@ -105,7 +110,7 @@ func (inf *Informer) SetState(key string, message proto.Message) {
 	inf.checkConsensusKey(key)
 }
 
-// sends this informer local state to remote informers chosen randomly
+// SendState sends local state to remote informers chosen randomly
 // from the slice of other members known by this informer until gossipFanOut
 // number of sent has been reached
 func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
@@ -142,6 +147,8 @@ func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
 	}
 }
 
+// GetMemberStateDelta prepares unacknowledged values for a recipient. Call
+// CommitOffsets only after that recipient acknowledges the returned state.
 func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelta {
 	var count int
 
@@ -149,7 +156,9 @@ func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelt
 	newState := GossipState{Members: make(map[string]*GossipMemberState)}
 
 	// hashmaps in Go are random by nature so no need to randomize state.Members
-	pendingOffsets := inf.committedOffsets
+	// Only the acknowledgement callback may advance committed offsets. Keep
+	// this send's watermarks separate so failed sends remain eligible for retry.
+	pendingOffsets := make(map[string]int64)
 
 	// create a new map with gossipMaxSend entries max
 	members := make(map[string]*GossipMemberState)
@@ -211,10 +220,9 @@ func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelt
 		}
 	}
 
-	hasState := maps.Equal(inf.committedOffsets, pendingOffsets)
 	memberState := &MemberStateDelta{
 		TargetMemberID: targetMemberID,
-		HasState:       hasState,
+		HasState:       len(newState.Members) > 0,
 		State:          &newState,
 		CommitOffsets: func() {
 			inf.commitPendingOffsets(pendingOffsets)
@@ -224,7 +232,7 @@ func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelt
 	return memberState
 }
 
-// adds a new consensus checker to this informer
+// AddConsensusCheck registers a check and evaluates its initial state.
 func (inf *Informer) AddConsensusCheck(id string, check *ConsensusCheck) {
 	inf.consensusChecks.Add(id, check)
 
@@ -232,12 +240,12 @@ func (inf *Informer) AddConsensusCheck(id string, check *ConsensusCheck) {
 	check.check(inf.state, inf.activeMemberIDs)
 }
 
-// removes a consensus checker from this informer
+// RemoveConsensusCheck removes a registration and its key subscriptions.
 func (inf *Informer) RemoveConsensusCheck(id string) {
 	inf.consensusChecks.Remove(id)
 }
 
-// retrieves this informer current state for the given key
+// GetState retrieves this informer's current state for the given key.
 // returns map containing each known member id and their value
 func (inf *Informer) GetState(key string) map[string]*GossipKeyValue {
 	entries := make(map[string]*GossipKeyValue)
@@ -251,7 +259,7 @@ func (inf *Informer) GetState(key string) map[string]*GossipKeyValue {
 	return entries
 }
 
-// receives a remote informer state
+// ReceiveState merges newer remote values and evaluates affected consensus checks.
 func (inf *Informer) ReceiveState(remoteState *GossipState) []*GossipUpdate {
 	updates, newState, updatedKeys := mergeState(inf.state, remoteState)
 	if len(updates) == 0 {
@@ -268,7 +276,7 @@ func (inf *Informer) ReceiveState(remoteState *GossipState) []*GossipUpdate {
 	return updates
 }
 
-// check consensus for the given keys
+// CheckConsensus evaluates each check affected by the given keys once.
 func (inf *Informer) CheckConsensus(updatedKeys ...string) {
 	for _, consensusCheck := range inf.consensusChecks.GetByUpdatedKeys(updatedKeys) {
 		consensusCheck.check(inf.state, inf.activeMemberIDs)
@@ -294,6 +302,7 @@ func (inf *Informer) throttledLog(counter int32) {
 	inf.logger.Debug("[Gossip] Setting State", slog.Int("throttled", int(counter)))
 }
 
+// SetMapState updates an entry in the local gossip map.
 func (inf *Informer) SetMapState(stateKey string, mapKey string, value proto.Message) {
 	gmap := inf.getGossipMap(stateKey)
 	v, err := anypb.New(value)
@@ -306,6 +315,7 @@ func (inf *Informer) SetMapState(stateKey string, mapKey string, value proto.Mes
 	inf.SetState(stateKey, gmap)
 }
 
+// GetMapState returns an entry from the local gossip map.
 func (inf *Informer) GetMapState(stateKey string, mapKey string) *anypb.Any {
 	gmap := inf.getGossipMap(stateKey)
 
@@ -313,6 +323,7 @@ func (inf *Informer) GetMapState(stateKey string, mapKey string) *anypb.Any {
 	return a
 }
 
+// RemoveMapState deletes an entry from the local gossip map.
 func (inf *Informer) RemoveMapState(stateKey string, mapKey string) {
 	gmap := inf.getGossipMap(stateKey)
 
@@ -321,6 +332,7 @@ func (inf *Informer) RemoveMapState(stateKey string, mapKey string) {
 	inf.SetState(stateKey, gmap)
 }
 
+// GetMapKeys returns the keys in the local gossip map.
 func (inf *Informer) GetMapKeys(stateKey string) []string {
 	gmap := inf.getGossipMap(stateKey)
 

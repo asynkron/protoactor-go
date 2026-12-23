@@ -2,31 +2,32 @@
 
 package cluster
 
+// GossipUpdater evaluates consensus against the current gossip state and active members.
 type GossipUpdater func(*GossipState, map[string]empty)
 
-// data structure helpful to store consensus check information and behavior.
+// ConsensusCheck associates a callback with the gossip keys that affect it.
 type ConsensusCheck struct {
 	affectedKeys []string
 	check        GossipUpdater
 }
 
-// creates a new ConsensusCheck value with the given data and return it back.
+// NewConsensusCheck creates a check for the supplied gossip keys.
 func NewConsensusCheck(affectedKeys []string, check GossipUpdater) ConsensusCheck {
 	consensusCheck := ConsensusCheck{
-		affectedKeys: affectedKeys,
+		affectedKeys: append([]string(nil), affectedKeys...),
 		check:        check,
 	}
 
 	return consensusCheck
 }
 
-// acts as a storage of pointers to ConsensusCheck stored by key.
+// ConsensusChecks indexes consensus registrations by identity and gossip key.
 type ConsensusChecks struct {
 	checks                 map[string]*ConsensusCheck
 	affectedKeysByStateKey map[string]map[string]empty
 }
 
-// creates a new ConsensusChecks value and returns a pointer to it.
+// NewConsensusChecks creates an empty consensus registry.
 func NewConsensusChecks() *ConsensusChecks {
 	checks := ConsensusChecks{
 		checks:                 make(map[string]*ConsensusCheck),
@@ -36,9 +37,7 @@ func NewConsensusChecks() *ConsensusChecks {
 	return &checks
 }
 
-// iterates over all the keys stored in the set (map[string]empty) found in
-// the given key map and populates a slice of pointers to ConsensusCheck values
-// that is returned as a set of ConsensusCheck updated by the given key.
+// GetByUpdatedKey returns the checks affected by a gossip key.
 func (cc *ConsensusChecks) GetByUpdatedKey(key string) []*ConsensusCheck {
 	var result []*ConsensusCheck
 	if _, ok := cc.affectedKeysByStateKey[key]; !ok {
@@ -46,18 +45,15 @@ func (cc *ConsensusChecks) GetByUpdatedKey(key string) []*ConsensusCheck {
 	}
 
 	for id := range cc.affectedKeysByStateKey[key] {
-		if ConsensusCheck, ok := cc.checks[id]; ok {
-			result = append(result, ConsensusCheck)
+		if check, ok := cc.checks[id]; ok {
+			result = append(result, check)
 		}
 	}
 
 	return result
 }
 
-// iterate over all the keys stored in the set (map[string]empty) found in
-// the given key maps and populates a slice of pointers to ConsensusCheck values
-// that is returned as a set of ConsensusCheck updated by the given keys
-// with removed duplicates on it (as it is a "set").
+// GetByUpdatedKeys returns each affected check once, even if several keys match.
 func (cc *ConsensusChecks) GetByUpdatedKeys(keys []string) []*ConsensusCheck {
 	var result []*ConsensusCheck
 
@@ -69,11 +65,11 @@ func (cc *ConsensusChecks) GetByUpdatedKeys(keys []string) []*ConsensusCheck {
 		}
 
 		for id := range cc.affectedKeysByStateKey[key] {
-			if ConsensusCheck, ok := cc.checks[id]; ok {
+			if check, ok := cc.checks[id]; ok {
 				if _, ok := temporaryIDs[id]; !ok {
 					temporaryIDs[id] = empty{}
 
-					result = append(result, ConsensusCheck)
+					result = append(result, check)
 				}
 			}
 		}
@@ -82,9 +78,9 @@ func (cc *ConsensusChecks) GetByUpdatedKeys(keys []string) []*ConsensusCheck {
 	return result
 }
 
-// adds a new pointer to a ConsensusCheck value in the storage
-// and registers its affected by keys index.
+// Add registers a check, replacing any previous registration with the same ID.
 func (cc *ConsensusChecks) Add(id string, check *ConsensusCheck) {
+	cc.Remove(id)
 	cc.checks[id] = check
 	cc.registerAffectedKeys(id, check.affectedKeys)
 }
@@ -92,9 +88,9 @@ func (cc *ConsensusChecks) Add(id string, check *ConsensusCheck) {
 // Remove removes the given ConsensusCheck identity from the storage and
 // removes its affected by keys index if needed after cleaning.
 func (cc *ConsensusChecks) Remove(id string) {
-	if _, ok := cc.affectedKeysByStateKey[id]; ok {
-		delete(cc.affectedKeysByStateKey, id)
+	if _, ok := cc.checks[id]; ok {
 		cc.unregisterAffectedKeys(id)
+		delete(cc.checks, id)
 	}
 }
 
@@ -109,19 +105,11 @@ func (cc *ConsensusChecks) registerAffectedKeys(id string, keys []string) {
 }
 
 func (cc *ConsensusChecks) unregisterAffectedKeys(id string) {
-	var keysToDelete []string
-
-	for key, internal := range cc.affectedKeysByStateKey {
-		if _, ok := internal[id]; ok {
-			delete(cc.affectedKeysByStateKey[key], id)
-
-			if len(cc.affectedKeysByStateKey[key]) == 0 {
-				keysToDelete = append(keysToDelete, key)
-			}
+	for _, key := range cc.checks[id].affectedKeys {
+		ids := cc.affectedKeysByStateKey[key]
+		delete(ids, id)
+		if len(ids) == 0 {
+			delete(cc.affectedKeysByStateKey, key)
 		}
-	}
-
-	for _, key := range keysToDelete {
-		delete(cc.affectedKeysByStateKey, key)
 	}
 }
