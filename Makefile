@@ -8,8 +8,8 @@ proto:
 build:
 	@go build ./...
 
-# Revive, full root-module tests, and short tests in three benchmark modules, with vet.
-# Starts service prerequisites; does not run interactive examples or race detection.
+# Revive, actor race tests, full root-module tests, and short benchmark-module tests, with vet.
+# Starts service prerequisites; does not run interactive examples.
 quality:
 	@go run ./internal/quality
 

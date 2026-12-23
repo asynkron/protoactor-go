@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-closure-lead-cohorts",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Mixed closure cohorts cannot establish automation delivery speed",
+  "summary": "Two legacy issues contribute 99.992367% of the later sample's summed closure age, while seven of eleven automation children remain open. Stratify cohorts and include unfinished work before judging automation performance; neither the pooled mean nor completed-only automation ages establishes speedup or regression.",
+  "component": "Task history",
+  "derived_from": [
+    "task-history-20261223t033204z",
+    "task-history-20261223t094146z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 task-history fact at merge revision 9acd72e22bd929534ceee9e04a1222bf9a4cb984",
+      "path": "docs/control-center/facts/raw/task-history/task-history-20261223t033204z.json"
+    },
+    {
+      "label": "Original task rows at merge revision 9acd72e22bd929534ceee9e04a1222bf9a4cb984",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t033204z.json"
+    },
+    {
+      "label": "Direct level-0 task-history fact at merge revision d6a1a31263fddd33b684502c9cace2974b8f7056",
+      "path": "docs/control-center/facts/raw/task-history/task-history-20261223t094146z.json"
+    },
+    {
+      "label": "Original task rows at merge revision d6a1a31263fddd33b684502c9cace2974b8f7056",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json"
+    }
+  ],
+  "body": "Decision: stratify task cohorts and observe unfinished work before using creation-to-closure age to judge automation performance in asynkron/protoactor-go on dev and its own Faktorial project. The pooled later mean reflects legacy issue age; the completed automation subset omits most sampled automation children. Neither comparison establishes speedup, regression or a causal productivity effect.\n\nProvenance and independence: task-history-20261223t033204z and task-history-20261223t094146z are distinct level-0 observations, merged respectively at 9acd72e22bd929534ceee9e04a1222bf9a4cb984 and d6a1a31263fddd33b684502c9cace2974b8f7056. Their linked original evidence files and direct facts remain unchanged at inspected task revision 68a8c06cd8813c367ccd643c4de14dc3f392eae5. The two sets of task IDs are disjoint, so no task is counted in both records. They are independent direct records for this level-1 comparison, but use the same list_tasks/get_task collection process and are not independent controlled experiments or corroboration from distinct source types.\n\nRecomputation from original UTC timestamps: floor each closed_at minus created_at to whole seconds before aggregation, matching the direct facts. The earlier two non-automation closures have ages 6801 and 7631 seconds: sum 14432, mean and median 7216 seconds. The later fourteen rows contain six closures and eight open tasks. Sorted closure ages are 751, 2167, 2780, 2971, 53902559 and 59666653 seconds: sum 113577881, mean 18929646.8333 seconds (rounded to four decimal places), median 2875.5 seconds. These statistics describe floored ages, not exact fractional timestamp durations.\n\nCohort decomposition: the two later non-automation closures are legacy issues created in January and April 2025. Their 53902559 + 59666653 = 113569212 seconds account for 113569212 / 113577881 * 100 = 99.992367% of the later summed age (rounded to six decimal places). The four closed automation children contribute 751 + 2167 + 2780 + 2971 = 8669 seconds, with mean 2167.25 and median (2167 + 2780) / 2 = 2473.5 seconds. Eleven later rows are automation children; seven remain open with no closure timestamp. Completed-only statistics therefore exclude seven of eleven children and cannot estimate the whole cohort's eventual closure distribution. The eighth open row is a non-automation issue.\n\nSampling and coverage limits: the earlier request-UTC update window is 2026-12-23T02:32:04.6567842Z through 2026-12-23T03:32:04.6567842Z; the later window starts at 2026-12-23T03:32:04.6567842Z and ends at 2026-12-23T09:41:46.162657499Z. Both exclude fact producers and delivery notices; the later record additionally excludes question notices and build clarifications. These unequal windows select changed tasks and retain only their latest versions. Closures may predate the selected interval. They are not matched inception cohorts, complete project lifecycles or evidence about tasks outside these samples.\n\nProcess, revision and release limits: creation-to-closure age includes backlog and workflow time, not separately measured worker execution or merge latency. Execution generations differ, and PR references do not establish merges. The immutable revisions above identify evidence merges, not the revisions executed by the sampled tasks. No common execution revision, comparable workload, release verification or running-process health measurement is retained here; none can be inferred from these closure records.\n\nContrary evidence: the four recently created automation children that closed have shorter observed ages than either earlier closure. That supports the narrow observation that some recent automation work closed quickly in calendar time. Different task cohorts, changed-task sampling and seven unfinished children prevent turning that observation into an automation improvement claim. Conversely, the very large pooled later mean does not demonstrate slower execution because legacy issue age dominates it.\n\nNext discriminating measurement: compare lifecycle observations for tasks grouped by comparable origin, workload and creation cohort, explicitly retaining unfinished tasks and their observation horizon, and separately measure execution and merge timing tied to known revisions. That would distinguish backlog age, workflow delay and execution duration without selecting only completed work. No fresh collection or follow-up evaluation is performed here; Outcome Reviews owns follow-up evaluations."
+}

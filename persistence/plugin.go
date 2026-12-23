@@ -40,6 +40,10 @@ func (mixin *Mixin) Name() string {
 func (mixin *Mixin) PersistReceive(message proto.Message) {
 	mixin.providerState.PersistEvent(mixin.Name(), mixin.eventIndex, message)
 	if interval := mixin.providerState.GetSnapshotInterval(); interval > 0 && mixin.eventIndex%interval == 0 {
+		// Snapshot delivery is synchronous and replaces the current envelope.
+		// Restore it before the caller resumes, including when the callback panics.
+		current := mixin.receiver.Capture()
+		defer current.Apply()
 		mixin.receiver.Receive(&actor.MessageEnvelope{Message: &RequestSnapshot{}})
 	}
 	mixin.eventIndex++
@@ -76,5 +80,6 @@ func (mixin *Mixin) init(provider Provider, context actor.Context) {
 }
 
 type receiver interface {
+	Capture() *actor.CapturedContext
 	Receive(message *actor.MessageEnvelope)
 }
