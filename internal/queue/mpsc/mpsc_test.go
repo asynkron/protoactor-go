@@ -26,12 +26,13 @@ func TestQueue_Empty(t *testing.T) {
 	assert.False(t, q.Empty())
 }
 
-func TestQueue_PushPopOneProducer(_ *testing.T) {
+func TestQueue_PushPopOneProducer(t *testing.T) {
 	expCount := 100
 
 	var wg sync.WaitGroup
 	wg.Add(1)
 	q := New()
+	var received []interface{}
 	go func() {
 		i := 0
 		for {
@@ -40,6 +41,7 @@ func TestQueue_PushPopOneProducer(_ *testing.T) {
 				runtime.Gosched()
 				continue
 			}
+			received = append(received, r)
 			i++
 			if i == expCount {
 				wg.Done()
@@ -48,71 +50,16 @@ func TestQueue_PushPopOneProducer(_ *testing.T) {
 		}
 	}()
 
-	var val interface{} = "foo"
-
 	for i := 0; i < expCount; i++ {
-		q.Push(val)
+		q.Push(i)
 	}
 
 	wg.Wait()
+	for i, message := range received {
+		assert.Equal(t, i, message)
+	}
+	assert.True(t, q.Empty())
 }
-
-//func TestMpscQueueConsistency(t *testing.T) {
-//	max := 1000000
-//	c := runtime.NumCPU() / 2
-//	cmax := max / c
-//	var wg sync.WaitGroup
-//	wg.Add(1)
-//	q := New()
-//
-//	go func() {
-//		i := 0
-//		seen := make(map[string]string)
-//		for {
-//			r := q.Pop()
-//			if r == nil {
-//				runtime.Gosched()
-//
-//				continue
-//			}
-//			i++
-//			s, _ := r.(string)
-//			_, present := seen[s]
-//			if present {
-//				log.Printf("item have already been seen %v", s)
-//				t.FailNow()
-//			}
-//			seen[s] = s
-//			if i == cmax*c {
-//				wg.Done()
-//				return
-//			}
-//		}
-//	}()
-//
-//	for j := 0; j < c; j++ {
-//		jj := j
-//		go func() {
-//			for i := 0; i < cmax; i++ {
-//				if rand.Intn(10) == 0 {
-//					time.Sleep(time.Duration(rand.Intn(1000)))
-//				}
-//				q.Push(fmt.Sprintf("%v %v", jj, i))
-//			}
-//		}()
-//	}
-//
-//	wg.Wait()
-//	time.Sleep(500 * time.Millisecond)
-//	// queue should be empty
-//	for i := 0; i < 100; i++ {
-//		r := q.Pop()
-//		if r != nil {
-//			log.Printf("unexpected result %+v", r)
-//			t.FailNow()
-//		}
-//	}
-//}
 
 func benchmarkPushPop(count, c int) {
 	var wg sync.WaitGroup
@@ -174,6 +121,7 @@ func benchmarkChannelPushPop(count, c int) {
 			}
 		}(count / c)
 	}
+	wg.Wait()
 }
 
 func BenchmarkPushPop(b *testing.B) {
