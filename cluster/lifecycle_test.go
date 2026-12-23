@@ -27,7 +27,7 @@ func TestGossiperShutdownReleasesLoopAndTopologySubscription(t *testing.T) {
 	var forwarded atomic.Bool
 	subscription := c.ActorSystem.EventStream.Subscribe(func(event any) {
 		if dead, ok := event.(*actor.DeadLetterEvent); ok {
-			if _, ok := dead.Message.(*ClusterTopology); ok {
+			if _, ok := dead.Message.(localClusterTopology); ok {
 				forwarded.Store(true)
 			}
 		}

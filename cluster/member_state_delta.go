@@ -2,6 +2,8 @@
 
 package cluster
 
+// MemberStateDelta contains the changes awaiting one recipient's acknowledgement.
+// Call CommitOffsets only after successful delivery.
 type MemberStateDelta struct {
 	TargetMemberID string
 	HasState       bool
