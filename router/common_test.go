@@ -15,6 +15,8 @@ import (
 
 var nilPID *actor.PID
 
+var system = actor.NewActorSystem()
+
 func init() {
 	// discard all logging in tests
 	log.SetOutput(ioutil.Discard)

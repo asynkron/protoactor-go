@@ -7,16 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"go.opentelemetry.io/otel"
-	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 )
 
 // TestFutureMetrics_NoTimeoutCount ensures non-timeout errors are not counted as timeouts.
 func TestFutureMetrics_NoTimeoutCount(t *testing.T) {
-	reader := sdkmetric.NewManualReader()
-	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
-	otel.SetMeterProvider(provider)
+	reader, provider := newMetricsReader(t)
 
 	system := NewActorSystemWithConfig(&Config{
 		MetricsProvider: provider,
@@ -69,9 +65,7 @@ func TestFutureMetrics_NoTimeoutCount(t *testing.T) {
 // TestFutureMetrics_StartedAndTimeoutCount ensures started and timed out futures
 // are recorded correctly.
 func TestFutureMetrics_StartedAndTimeoutCount(t *testing.T) {
-	reader := sdkmetric.NewManualReader()
-	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
-	otel.SetMeterProvider(provider)
+	reader, provider := newMetricsReader(t)
 
 	system := NewActorSystemWithConfig(&Config{
 		MetricsProvider: provider,
@@ -89,8 +83,10 @@ func TestFutureMetrics_StartedAndTimeoutCount(t *testing.T) {
 
 	// One future that times out.
 	timeout := NewFuture(system, 50*time.Millisecond)
-	_, _ = timeout.Result()
-	time.Sleep(100 * time.Millisecond)
+	// Result returns after completion metrics are recorded.
+	if _, err := timeout.Result(); err != ErrTimeout {
+		t.Fatalf("expected timeout, got %v", err)
+	}
 
 	var rm metricdata.ResourceMetrics
 	if err := reader.Collect(context.Background(), &rm); err != nil {

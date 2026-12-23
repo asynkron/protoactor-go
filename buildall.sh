@@ -1,11 +1,13 @@
-go get ./...
+#!/usr/bin/env bash
+set -euo pipefail
 
-# shellcheck disable=SC2044
-for f in $(find . -name go.mod)
-do (cd $(dirname $f) || exit; go mod tidy)
-done
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+bash ./modtidy.sh
 
-
-for f in $(find . -name build.sh)
-do (cd $(dirname $f) || exit; echo $(dirname $f); ./build.sh)
-done
+while IFS= read -r -d '' script; do
+    (
+        cd -- "$(dirname -- "$script")"
+        printf '%s\n' "$PWD"
+        bash ./build.sh
+    )
+done < <(find . -type d \( -name .git -o -name .faktorial -o -name vendor \) -prune -o -type f -name build.sh -print0)

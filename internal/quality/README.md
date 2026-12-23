@@ -1,7 +1,9 @@
 # Canonical quality
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint and
-uncached full root-module tests with vet. Packages run serially because the
+uncached full root-module tests with vet, followed by short tests with vet in
+the actor-inprocess-benchmark, actor-spawn-benchmark and remote-benchmark example
+modules. Root packages run serially because the
 integration suites use fixed ports. Test JSON is translated into the existing
 Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
@@ -36,4 +38,6 @@ prerequisites remain failures rather than silently switching to short tests.
 
 `make lint`, `.\make.cmd lint`, and canonical quality share the same revive
 command, formatter, and existing `@latest` tool version policy. Nested modules
-under examples are outside the root module's `./...` test scope.
+under examples are outside the root module's `./...` test scope; the three
+benchmark modules are explicitly included by the runner with read-only module
+resolution. Interactive benchmark programs are not run.

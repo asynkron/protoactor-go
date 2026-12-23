@@ -1,22 +1,18 @@
-package stream
+package stream_test
 
 import (
 	"testing"
 
 	"github.com/asynkron/protoactor-go/actor"
-	"github.com/stretchr/testify/assert"
+	"github.com/asynkron/protoactor-go/stream"
 )
 
 func TestReceiveFromStream(t *testing.T) {
 	system := actor.NewActorSystem()
-	s := NewUntypedStream(system)
-	go func() {
-		rootContext := system.Root
-		rootContext.Send(s.PID(), "hello")
-		rootContext.Send(s.PID(), "you")
-	}()
-	res := <-s.C()
-	res2 := <-s.C()
-	assert.Equal(t, "hello", res.(string))
-	assert.Equal(t, "you", res2.(string))
+	s := stream.NewUntypedStream(system)
+	assertStreamDelivery(t, system, s, nil, []interface{}{"hello", 42})
+}
+
+func TestUntypedStreamClose(t *testing.T) {
+	assertStreamShutdown(t, stream.NewUntypedStream, interface{}("pending"))
 }

@@ -8,6 +8,8 @@ proto:
 build:
 	@go build ./...
 
+# Lint and full root-module tests with services, plus short tests in three
+# benchmark example modules, all with vet. Interactive examples are not run.
 quality:
 	@go run ./internal/quality
 

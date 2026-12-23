@@ -9,6 +9,7 @@ import (
 	"github.com/asynkron/protoactor-go/remote"
 )
 
+// Config defines cluster services, request defaults and membership settings.
 type Config struct {
 	Name                                         string
 	Address                                      string
@@ -31,6 +32,7 @@ type Config struct {
 	PubSubConfig                                 *PubSubConfig
 }
 
+// Configure creates cluster configuration and applies the supplied options.
 func Configure(clusterName string, clusterProvider ClusterProvider, identityLookup IdentityLookup, remoteConfig *remote.Config, options ...ConfigOption) *Config {
 	config := &Config{
 		Name:                      clusterName,
@@ -59,24 +61,25 @@ func Configure(clusterName string, clusterProvider ClusterProvider, identityLook
 	return config
 }
 
-// ToClusterContextConfig converts this cluster Config Context parameters
-// into a valid ClusterContextConfig value and returns a pointer to its memory
+// ToClusterContextConfig snapshots the request-log settings with a new throttle.
+// Reuse the result for the lifetime of the owning request context.
 func (c *Config) ToClusterContextConfig(logger *slog.Logger) *ClusterContextConfig {
 	clusterContextConfig := ClusterContextConfig{
 		RequestsLogThrottlePeriod:                    c.RequestsLogThrottlePeriod,
 		MaxNumberOfEventsInRequestLogThrottledPeriod: c.MaxNumberOfEventsInRequestLogThrottledPeriod,
 
 		requestLogThrottle: actor.NewThrottleWithLogger(logger,
-			int32(defaultMaxNumberOfEvetsInRequestLogThrottledPeriod),
-			defaultRequestsLogThrottlePeriod,
-			func(logger *slog.Logger, i int32) {
-				logger.Info("Throttled %d Request logs", slog.Int("count", int(i)))
+			int32(c.MaxNumberOfEventsInRequestLogThrottledPeriod),
+			c.RequestsLogThrottlePeriod,
+			func(logger *slog.Logger, count int32) {
+				logger.Info("Throttled request logs", slog.Int("count", int(count)))
 			},
 		),
 	}
 	return &clusterContextConfig
 }
 
+// WithClusterIdentity attaches an identity to each actor spawned from props.
 func WithClusterIdentity(props *actor.Props, ci *ClusterIdentity) *actor.Props {
 	// inject the cluster identity into the actor context
 	p := props.Clone(
