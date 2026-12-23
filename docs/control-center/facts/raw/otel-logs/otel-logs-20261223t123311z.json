@@ -1,0 +1,27 @@
+{
+  "component": "OTel logs",
+  "evidence": [
+    {
+      "label": "OTel logs · 2026-12-23T12:33:11.52010412Z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261223t123311z.json"
+    }
+  ],
+  "id": "otel-logs-20261223t123311z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "errors": 135,
+    "excluded_spans": 2341,
+    "observed_at": "2026-12-23T12:33:11.52010412Z",
+    "queried_minutes_24h": 120,
+    "query_gap_minutes_24h": 1320,
+    "timed_logs": 1980,
+    "untimed": 0,
+    "warnings": 125
+  },
+  "schema_version": "fact.v2",
+  "source_type": "otel-logs",
+  "state": "observed",
+  "summary": "The 30m histogram contained 1980 timed logs, 135 errors and 125 warnings. Excluded 2341 span events. github.com/asynkron/faktorial-go/modules/otelsink/telemetry had the most errors (96).",
+  "title": "OTel logs · 2026-12-23 12:33 UTC"
+}
