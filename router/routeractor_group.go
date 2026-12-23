@@ -14,6 +14,7 @@ type groupRouterActor struct {
 	startOnce sync.Once
 }
 
+// Receive handles group membership without taking ownership of external routees.
 func (a *groupRouterActor) Receive(context actor.Context) {
 	switch m := context.Message().(type) {
 	case *actor.Started:
@@ -60,5 +61,11 @@ func (a *groupRouterActor) Receive(context actor.Context) {
 		})
 
 		context.Respond(&Routees{PIDs: routees})
+
+	case *actor.Terminated:
+		routees := a.state.GetRoutees()
+		if routees.Remove(m.Who) {
+			a.state.SetRoutees(routees)
+		}
 	}
 }

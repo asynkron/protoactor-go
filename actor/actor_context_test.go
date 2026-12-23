@@ -180,27 +180,28 @@ func TestActorContext_Forward(t *testing.T) {
 	dispatcher := NewSynchronizedDispatcher(300)
 	spawn := func(receive ReceiveFunc) *PID {
 		pid := root.Spawn(PropsFromFunc(receive, WithDispatcher(dispatcher)))
-		t.Cleanup(func() { root.Stop(pid) })
+		t.Cleanup(func() { _ = root.StopFuture(pid).Wait() })
 		return pid
 	}
 
-	var response interface{}
-	sender := spawn(func(ctx Context) {
-		if message, ok := ctx.Message().(string); ok {
-			response = message
+	type forwardedReply struct {
+		message string
+		sender  *PID
+		trace   string
+	}
+	replies := make(chan forwardedReply, 1)
+	requester := spawn(func(ctx Context) {
+		if reply, ok := ctx.Message().(forwardedReply); ok {
+			replies <- reply
 		}
 	})
-	var receivedMessage interface{}
-	var receivedSender *PID
-	var receivedHeader string
 	responder := spawn(func(ctx Context) {
 		if message, ok := ctx.Message().(string); ok {
-			receivedMessage = message
-			receivedSender = ctx.Sender()
+			var trace string
 			if header := ctx.MessageHeader(); header != nil {
-				receivedHeader = header.Get("forward-header")
+				trace = header.Get("trace")
 			}
-			ctx.Respond("reply")
+			ctx.Respond(forwardedReply{message: message, sender: ctx.Sender(), trace: trace})
 		}
 	})
 
@@ -213,14 +214,15 @@ func TestActorContext_Forward(t *testing.T) {
 	// Synchronous dispatch completes forwarding and the reply before Send returns;
 	// this is an envelope-preservation contract, not a scheduler latency contract.
 	root.Send(forwarder, &MessageEnvelope{
-		Header:  messageHeader{"forward-header": "kept"},
 		Message: "hello",
-		Sender:  sender,
+		Sender:  requester,
+		Header:  messageHeader{"trace": "forwarded"},
 	})
-	assert.Equal(t, "hello", receivedMessage)
-	assert.True(t, sender.Equal(receivedSender), "forwarding must preserve the original sender")
-	assert.Equal(t, "kept", receivedHeader)
-	assert.Equal(t, "reply", response)
+	// Reply arrival explicitly confirms completion of the full forwarding path.
+	reply := <-replies
+	assert.Equal(t, "hello", reply.message)
+	assert.Equal(t, requester, reply.sender)
+	assert.Equal(t, "forwarded", reply.trace)
 }
 
 func BenchmarkActorContext_ProcessMessageWithMiddleware(b *testing.B) {

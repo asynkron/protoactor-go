@@ -1,6 +1,7 @@
 package eventstream_test
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/asynkron/protoactor-go/eventstream"
@@ -73,7 +74,7 @@ func TestEventStream_Subscribe_WithPredicate_IsNotCalled(t *testing.T) {
 	assert.False(t, called)
 }
 
-type Event struct {
+type benchmarkEvent struct {
 	i int
 }
 
@@ -83,19 +84,42 @@ func BenchmarkEventStream(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		for j := 0; j < 10; j++ {
 			sub := es.Subscribe(func(evt interface{}) {
-				if e := evt.(*Event); e.i != i {
+				if e := evt.(*benchmarkEvent); e.i != i {
 					b.Fatalf("expected i to be %d but its value is %d", i, e.i)
 				}
 			})
 			subs[j] = sub
 		}
 
-		es.Publish(&Event{i: i})
+		es.Publish(&benchmarkEvent{i: i})
 		for j := range subs {
 			es.Unsubscribe(subs[j])
 			if subs[j].IsActive() {
 				b.Fatal("subscription should not be active")
 			}
+		}
+	}
+}
+
+func BenchmarkEventStreamPublish(b *testing.B) {
+	for _, subscribers := range []int{0, 1, 10, 100, 1000} {
+		for _, filtered := range []bool{false, true} {
+			b.Run(fmt.Sprintf("subscribers=%d/predicate=%t", subscribers, filtered), func(b *testing.B) {
+				es := eventstream.NewEventStream()
+				for i := 0; i < subscribers; i++ {
+					if filtered {
+						es.SubscribeWithPredicate(func(interface{}) {}, func(interface{}) bool { return true })
+					} else {
+						es.Subscribe(func(interface{}) {})
+					}
+				}
+				event := &benchmarkEvent{i: 1}
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					es.Publish(event)
+				}
+			})
 		}
 	}
 }

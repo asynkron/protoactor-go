@@ -1,12 +1,18 @@
 package stream
 
-import "github.com/asynkron/protoactor-go/actor"
+import (
+	"sync"
 
-// UntypedStream converts all actor messages into a channel of empty interface.
+	"github.com/asynkron/protoactor-go/actor"
+)
+
+// UntypedStream converts application actor messages into an unbuffered channel.
 type UntypedStream struct {
 	c           chan interface{}
 	pid         *actor.PID
 	actorSystem *actor.ActorSystem
+	done        chan struct{}
+	closeOnce   sync.Once
 }
 
 // C returns the underlying receive-only channel.
@@ -19,22 +25,35 @@ func (s *UntypedStream) PID() *actor.PID {
 	return s.pid
 }
 
-// Close stops the backing actor and closes the channel.
+// Close releases blocked delivery, waits for the backing actor to terminate, and
+// closes the output. Pending messages may be discarded, and concurrent receives
+// may complete during shutdown. Repeated and concurrent calls are safe; after
+// Close returns, the output is closed. Do not call Close from the backing actor's
+// receiver middleware, since it waits for that actor.
 func (s *UntypedStream) Close() {
-	s.actorSystem.Root.Stop(s.pid)
-	close(s.c)
+	s.closeOnce.Do(func() {
+		close(s.done)
+		stopStream(s.actorSystem, s.pid)
+		close(s.c)
+	})
 }
 
-// NewUntypedStream spawns an actor that forwards all messages to a channel.
+// NewUntypedStream spawns an actor that forwards messages to an unbuffered channel,
+// excluding actor lifecycle and system messages. Close the stream when finished.
+// The actor mailbox can accumulate messages while delivery is blocked.
 func NewUntypedStream(actorSystem *actor.ActorSystem) *UntypedStream {
 	c := make(chan interface{})
+	done := make(chan struct{})
 
 	props := actor.PropsFromFunc(func(ctx actor.Context) {
 		switch msg := ctx.Message().(type) {
 		case actor.AutoReceiveMessage, actor.SystemMessage:
-		// ignore terminate
+			// Ignore lifecycle and system messages.
 		default:
-			c <- msg
+			select {
+			case c <- msg:
+			case <-done:
+			}
 		}
 	})
 	pid := actorSystem.Root.Spawn(props)
@@ -43,5 +62,6 @@ func NewUntypedStream(actorSystem *actor.ActorSystem) *UntypedStream {
 		c:           c,
 		pid:         pid,
 		actorSystem: actorSystem,
+		done:        done,
 	}
 }
