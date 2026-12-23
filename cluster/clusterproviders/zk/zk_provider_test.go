@@ -9,6 +9,7 @@ import (
 	"github.com/asynkron/protoactor-go/cluster"
 	"github.com/asynkron/protoactor-go/cluster/identitylookup/disthash"
 	"github.com/asynkron/protoactor-go/remote"
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/suite"
 )
 
@@ -24,8 +25,9 @@ func TestZookeeperTestSuite(t *testing.T) {
 }
 
 type ClusterAndSystem struct {
-	Cluster *cluster.Cluster
-	System  *actor.ActorSystem
+	Cluster           *cluster.Cluster
+	System            *actor.ActorSystem
+	twoMemberTopology <-chan *cluster.ClusterTopology
 }
 
 func (cs *ClusterAndSystem) Shutdown() {
@@ -42,65 +44,54 @@ func (suite *ZookeeperTestSuite) start(name string, opts ...cluster.ConfigOption
 	remoteConfig := remote.Configure("localhost", 0)
 	config := cluster.Configure(name, cp, disthash.New(), remoteConfig, opts...)
 	system := actor.NewActorSystem()
-	c := cluster.New(system, config)
-	c.StartMember()
-	return &ClusterAndSystem{Cluster: c, System: system}
-}
-
-func (suite *ZookeeperTestSuite) TestEmptyExecute() {
-	name := `cluster0`
-	suite.start(name).Shutdown()
-}
-
-func (suite *ZookeeperTestSuite) TestMultiNodes() {
-	started := make(chan struct{}, 2)
-	props := actor.PropsFromFunc(func(ctx actor.Context) {
-		switch ctx.Message().(type) {
-		case *actor.Started:
-			started <- struct{}{}
-		}
-	})
-	helloKind := cluster.NewKind("hello", props)
-
-	name := `cluster1`
-	c1 := suite.start(name, cluster.WithKinds(helloKind))
-	defer c1.Shutdown()
-	c2 := suite.start(name, cluster.WithKinds(helloKind))
-	defer c2.Shutdown()
-	c1.Cluster.Get(`a1`, `hello`)
-	c2.Cluster.Get(`a2`, `hello`)
-	deadline := time.NewTimer(10 * time.Second)
-	defer deadline.Stop()
-	for range 2 {
-		select {
-		case <-started:
-		case <-deadline.C:
-			suite.T().Fatal("actors did not finish starting")
-		}
-	}
-	suite.waitForTwoMembers(c1)
-	suite.waitForTwoMembers(c2)
-}
-
-func (suite *ZookeeperTestSuite) waitForTwoMembers(member *ClusterAndSystem) {
-	ready := make(chan struct{}, 1)
-	subscription := member.System.EventStream.Subscribe(func(message interface{}) {
-		if topology, ok := message.(*cluster.ClusterTopology); ok && len(topology.Members) == 2 {
+	// Subscribe before startup so neither node can publish readiness before its
+	// observer exists. Never block the provider's synchronous event publisher.
+	topologies := make(chan *cluster.ClusterTopology, 1)
+	subscription := system.EventStream.Subscribe(func(event interface{}) {
+		if topology, ok := event.(*cluster.ClusterTopology); ok && len(topology.Members) == 2 {
 			select {
-			case ready <- struct{}{}:
+			case topologies <- topology:
 			default:
 			}
 		}
 	})
-	defer member.System.EventStream.Unsubscribe(subscription)
-	if member.Cluster.MemberList.Members().Len() == 2 {
-		return
-	}
+	suite.T().Cleanup(func() { system.EventStream.Unsubscribe(subscription) })
+	c := cluster.New(system, config)
+	c.StartMember()
+	return &ClusterAndSystem{Cluster: c, System: system, twoMemberTopology: topologies}
+}
+
+func (suite *ZookeeperTestSuite) TestEmptyExecute() {
+	name := "cluster-" + uuid.NewString()
+	suite.start(name).Shutdown()
+}
+
+func (suite *ZookeeperTestSuite) TestMultiNodes() {
+	props := actor.PropsFromFunc(func(actor.Context) {})
+	helloKind := cluster.NewKind("hello", props)
+
+	// Concurrent Quality runs share ZooKeeper, but must not share membership.
+	name := "cluster-" + uuid.NewString()
+	c1 := suite.start(name, cluster.WithKinds(helloKind))
+	defer c1.Shutdown()
+	c2 := suite.start(name, cluster.WithKinds(helloKind))
+	defer c2.Shutdown()
 	deadline := time.NewTimer(10 * time.Second)
 	defer deadline.Stop()
-	select {
-	case <-ready:
-	case <-deadline.C:
-		suite.T().Fatal("cluster did not observe both members")
+	for _, node := range []*ClusterAndSystem{c1, c2} {
+		select {
+		case topology := <-node.twoMemberTopology:
+			addresses := make([]string, 0, len(topology.Members))
+			for _, member := range topology.Members {
+				addresses = append(addresses, member.Address())
+			}
+			suite.Require().ElementsMatch([]string{c1.System.Address(), c2.System.Address()}, addresses)
+		case <-deadline.C:
+			suite.T().Fatal("ZooKeeper did not publish both test members to each node")
+		}
 	}
+	// Get returns nil on activation failure; observe that public result instead
+	// of counting private Started callbacks on another goroutine.
+	suite.Require().NotNil(c1.Cluster.Get(`a1`, `hello`))
+	suite.Require().NotNil(c2.Cluster.Get(`a2`, `hello`))
 }
