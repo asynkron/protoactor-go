@@ -1,0 +1,15 @@
+{
+  "schema_version": "coverage-evidence.v1",
+  "command": "go run ./internal/quality -coverage",
+  "evidence": [
+    {
+      "producer_id": "go-coverage",
+      "kind": "coverage",
+      "payload_schema": "coverage.v1",
+      "required": true,
+      "native_format": "go-coverprofile",
+      "native_file": "go-coverprofile.out",
+      "module_path": "github.com/asynkron/protoactor-go"
+    }
+  ]
+}

@@ -57,3 +57,24 @@ Revive requires Go module download access on a cold cache. Both `-lint` and
 are outside the root module's `./...` test scope; the three benchmark modules
 are explicitly included by the runner with read-only module resolution.
 Interactive benchmark programs are not run.
+
+## Coverage
+
+Run `make coverage` or `.\make.cmd coverage` for a separate, instrumented
+pass over the root Go module. Inspect the result with
+`go tool cover -func=coverage/go-coverprofile.out`. Each package measures its
+own statements. The nested example modules have independent module paths
+and are outside this report. Use `make quality` for lint and the complete
+repository test gate.
+
+Coverage uses the same service checks, package serialization, vet and
+uncached tests as the root quality pass. The runner stages the profile
+privately. Failed tests, an entirely skipped suite, a broken result stream
+or service cleanup failure prevent publication. On failure a previous
+local profile may remain from an earlier successful run.
+
+The root `coverage-evidence.json` declares the portable worker command.
+Faktorial sets `FAKTORIAL_COVERAGE_OUTPUT_DIR` for each revision. The worker
+reads `coverage-native/go-coverprofile.out` inside that directory and binds
+the measurement to the checked-out revision. The coverage pass leaves
+ordinary test evidence and tracked source files alone.

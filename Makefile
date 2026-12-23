@@ -1,4 +1,4 @@
-.PHONY: all test quality worktree
+.PHONY: all test quality coverage worktree
 
 all: build
 
@@ -12,6 +12,9 @@ build:
 # Starts service prerequisites; does not run interactive examples or race detection.
 quality:
 	@go run ./internal/quality
+
+coverage:
+	@go run ./internal/quality -coverage
 
 # Faktorial runs setup from the main checkout for the assigned worktree.
 FAKTORIAL_WORKTREE_PATH ?= .
