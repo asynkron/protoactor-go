@@ -11,12 +11,22 @@ import (
 
 type passivatingActor struct {
 	PassivationHolder
+	started chan struct{}
 	stopped chan struct{}
 }
 
 func (a *passivatingActor) Receive(ctx actor.Context) {
-	if _, ok := ctx.Message().(*actor.Stopped); ok {
+	switch message := ctx.Message().(type) {
+	case *actor.Started:
+		if a.started != nil {
+			a.started <- struct{}{}
+		}
+	case *actor.Stopped:
 		close(a.stopped)
+	case string:
+		if message == "restart" {
+			panic("restart the actor for the lifecycle regression")
+		}
 	}
 }
 
@@ -84,5 +94,35 @@ func TestPassivationCancelAndReinitialize(t *testing.T) {
 		synctest.Wait()
 		requireRunning(t, stopped)
 		require.NoError(t, system.Root.StopFuture(pid).Wait())
+	})
+}
+
+func TestPassivationRestartDiscardsOldDeadline(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		system := actor.NewActorSystem()
+		defer system.Shutdown()
+		started := make(chan struct{}, 1)
+		stopped := make(chan struct{})
+		props := actor.PropsFromProducer(func() actor.Actor {
+			return &passivatingActor{started: started, stopped: stopped}
+		}, actor.WithReceiverMiddleware(Use(&PassivationPlugin{Duration: time.Minute})))
+		pid := system.Root.Spawn(props)
+		<-started
+		time.Sleep(40 * time.Second)
+		system.Root.Send(pid, "restart")
+		<-started // replacement has initialized its own passivation lifecycle
+		time.Sleep(40 * time.Second)
+		system.Root.Send(pid, "activity")
+		synctest.Wait()
+		time.Sleep(30 * time.Second) // past the old incarnation's deadline
+		synctest.Wait()
+		requireRunning(t, stopped)
+		time.Sleep(30 * time.Second)
+		synctest.Wait()
+		select {
+		case <-stopped:
+		default:
+			t.Fatal("replacement actor did not passivate at its renewed deadline")
+		}
 	})
 }

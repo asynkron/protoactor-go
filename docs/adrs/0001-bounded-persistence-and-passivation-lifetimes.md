@@ -21,6 +21,10 @@ goroutine waiting throughout an actor's inactivity interval. Reset reuses the
 timer, and an already queued callback observes a renewed deadline before stopping
 the actor. A stop delivered before Cancel cannot be recalled.
 
+Cancel the old holder on Restarting as well as Stopping/Stopped. Actor replacement
+creates a new holder without sending Stopped to the previous actor incarnation,
+so generation guards within a single holder cannot replace this lifecycle hook.
+
 For Couchbase async mode, use one provider-owned admission token. Acquire it
 before spawning the write goroutine and release it on completion. Restart
 acquires and releases that same token, including when called on a replacement

@@ -20,6 +20,13 @@ from Investigation at `fd022e45e73b2fb5652b0363ab89e1523f5ac520` remained presen
 Later commits had already added `make.cmd` and `internal/quality/main.go`;
 Investigation's missing-quality-entry-point observation no longer applies.
 
+The first Build handoff was rejected because the configured base advanced; no
+quality result was recorded for that handoff. The refreshed native claim merged
+base `ff8452ccaafb60ac4bee73f3616901a1561bf58b` into task head
+`5c9b1ba5cef806ebfb4b4156fd3182b2b180077d` without changing the existing fk60
+source. Follow-up source inspection also found an old-incarnation timer surviving
+actor restart; the lifecycle repair and regression described below include it.
+
 This is source evidence and authored regression coverage. Build ran formatting
 and `git diff --check`, but **did not execute tests, lint, quality, benchmarks,
 profiling, race detection or Couchbase operations**. The requested native
@@ -76,8 +83,11 @@ Cancel takes ownership cannot be recalled.
 Reset reuses the timer, with a lock and monotonic deadline calculation per
 activity. Init allocates a timer/closure, and expiration runs a callback.
 Compared with the old design this removes the long-lived waiter, but lock/time
-costs are not measured. The middleware still initializes on Started, renews on
-activity and cancels on Stopped.
+costs are not measured. The middleware initializes on Started, renews on activity
+and cancels on Restarting, Stopping and Stopped. Actor restart replaces the actor
+without sending Stopped to the previous incarnation (`actor/actor_context.go`);
+cancelling only on Stopped would leave the old instance's timer able to stop its
+replacement after the replacement had renewed its own inactivity deadline.
 
 ### Couchbase async admission and replacement-state recovery
 
@@ -202,6 +212,9 @@ The old TestPassivation used real sleeps, registry timing and a short-mode skip.
 It was replaced because scheduler timing was not an independent lifecycle
 contract. New synctest cases use virtual time and actual actor stop notification
 to cover renewal/expiration, cancellation, Reset after Cancel and repeated Init.
+A further case triggers actual supervised actor replacement, waits for its
+Started notification and renews its activity, proving the old instance's deadline
+cannot stop the replacement early.
 The synctest bubble also requires its owned goroutines to finish, exposing a
 stranded timer waiter without global goroutine-count or GC assertions.
 

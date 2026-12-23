@@ -87,11 +87,12 @@ func (plugin *PassivationPlugin) OnStart(ctx actor.ReceiverContext) {
 	}
 }
 
-// OnOtherMessage cancels passivation on shutdown and renews it for other activity.
+// OnOtherMessage cancels passivation when an incarnation ends and renews it for
+// other activity. Restarting must cancel the old instance before replacement.
 func (plugin *PassivationPlugin) OnOtherMessage(ctx actor.ReceiverContext, envelope *actor.MessageEnvelope) {
 	if aware, ok := ctx.Actor().(PassivationAware); ok {
 		switch envelope.Message.(type) {
-		case *actor.Stopped:
+		case *actor.Restarting, *actor.Stopping, *actor.Stopped:
 			aware.Cancel()
 		default:
 			aware.Reset(plugin.Duration)

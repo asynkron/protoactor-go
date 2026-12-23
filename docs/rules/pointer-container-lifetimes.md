@@ -29,3 +29,5 @@ goroutine per pending item merely moves retention to another owner. A recovery
 barrier must belong to the shared provider when an actor replacement obtains a
 new state. Cancellation must release a timer's owned waiter or avoid owning one;
 stopping a timer alone does not wake a goroutine receiving from its channel.
+Cancel an actor incarnation's timer on Restarting, not only Stopped: replacement
+creates a new actor instance without a Stopped notification to the old one.
