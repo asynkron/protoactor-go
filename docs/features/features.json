@@ -1,0 +1,35 @@
+{
+  "schema_version": "docs.features.v2",
+  "generated_from": "docs/features/README.md",
+  "features": [
+    {
+      "name": "Kubernetes provider namespace resolution",
+      "description": "Select the first nonempty trimmed explicit option, POD_NAMESPACE, or serviceaccount namespace-file value before member or client startup; fail if unresolved.",
+      "document": "docs/features/kubernetes-namespace.md",
+      "reviewed_against_source": "2026-12-23",
+      "route_scope": "Go API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "cluster/clusterproviders/k8s/options.go",
+          "description": "Trims explicit WithNamespace option."
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+          "description": "Resolves namespace before member and client startup."
+        }
+      ],
+      "slice_refs": [
+        "kubernetes-provider"
+      ],
+      "entry_point_refs": [
+        "kubernetes-new",
+        "kubernetes-new-with-config",
+        "kubernetes-new-with-client",
+        "kubernetes-with-namespace",
+        "kubernetes-start-member",
+        "kubernetes-start-client"
+      ]
+    }
+  ]
+}

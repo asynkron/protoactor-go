@@ -1,0 +1,114 @@
+{
+  "schema_version": "docs.feature-entry-points.v1",
+  "slices": [
+    {
+      "id": "kubernetes-provider",
+      "root": "cluster/clusterproviders/k8s",
+      "module": "cluster/clusterproviders/k8s/k8s_provider.go"
+    }
+  ],
+  "entry_points": [
+    {
+      "id": "kubernetes-new",
+      "protocol": "go",
+      "method": "New",
+      "path": "New",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+        "symbol": "New"
+      }
+    },
+    {
+      "id": "kubernetes-new-with-config",
+      "protocol": "go",
+      "method": "NewWithConfig",
+      "path": "NewWithConfig",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+        "symbol": "NewWithConfig"
+      }
+    },
+    {
+      "id": "kubernetes-new-with-client",
+      "protocol": "go",
+      "method": "NewWithClient",
+      "path": "NewWithClient",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+        "symbol": "NewWithClient"
+      }
+    },
+    {
+      "id": "kubernetes-with-namespace",
+      "protocol": "go",
+      "method": "WithNamespace",
+      "path": "WithNamespace",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/options.go",
+        "symbol": "WithNamespace"
+      }
+    },
+    {
+      "id": "kubernetes-start-member",
+      "protocol": "go",
+      "method": "Provider.StartMember",
+      "path": "Provider.StartMember",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+        "symbol": "Provider.StartMember"
+      }
+    },
+    {
+      "id": "kubernetes-start-client",
+      "protocol": "go",
+      "method": "Provider.StartClient",
+      "path": "Provider.StartClient",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "kubernetes-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+        "symbol": "Provider.StartClient"
+      }
+    }
+  ]
+}
