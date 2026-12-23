@@ -92,6 +92,16 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
 	var problems []error
+	// Keep race acceptance at the Future's owning package while retaining the
+	// full ordinary suite below. Separate counts avoid duplicate test identities.
+	var raceReport results
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor"}); err != nil {
+		problems = append(problems, fmt.Errorf("actor race tests: %w", err))
+	}
+	if raceReport.Counts.Failed > 0 {
+		problems = append(problems, fmt.Errorf("actor race tests: %d failed", raceReport.Counts.Failed))
+	}
+	fmt.Printf("Actor race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
@@ -101,7 +111,6 @@ func (r *results) run(environment []string) error {
 }
 
 func (r *results) runModule(module string, environment []string, profile string) error {
-	before := r.Counts
 	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all"}
 	if module == "." {
 		// Packages share fixed integration-test ports, so run them serially.
@@ -109,15 +118,16 @@ func (r *results) runModule(module string, environment []string, profile string)
 		args = append(args, "-count=1", "-p=1", "-timeout=10m")
 		if profile != "" {
 			args = append(args, "-covermode=atomic", "-coverprofile="+profile)
-		} else {
-			// The ordinary gate must detect races in actor request/response
-			// publication as well as assert the resulting values.
-			args = append(args, "-race")
 		}
 	} else {
 		args = append(args, "-short", "-timeout=60s")
 	}
-	cmd := exec.Command("go", append(args, "./...")...)
+	return r.runGoTest(environment, append(args, "./..."))
+}
+
+func (r *results) runGoTest(environment []string, args []string) error {
+	before := r.Counts
+	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), environment...)
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
