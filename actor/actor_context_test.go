@@ -174,21 +174,28 @@ func TestActorContext_Respond(t *testing.T) {
 
 func TestActorContext_Forward(t *testing.T) {
 	t.Parallel()
-	sys := NewActorSystem()
-	root := sys.Root
+	actorSystem := NewActorSystem()
+	t.Cleanup(actorSystem.Shutdown)
+	root := actorSystem.Root
+	dispatcher := NewSynchronizedDispatcher(300)
+	spawn := func(receive ReceiveFunc) *PID {
+		pid := root.Spawn(PropsFromFunc(receive, WithDispatcher(dispatcher)))
+		t.Cleanup(func() { _ = root.StopFuture(pid).Wait() })
+		return pid
+	}
+
 	type forwardedReply struct {
 		message string
 		sender  *PID
 		trace   string
 	}
 	replies := make(chan forwardedReply, 1)
-	requester := root.Spawn(PropsFromFunc(func(ctx Context) {
+	requester := spawn(func(ctx Context) {
 		if reply, ok := ctx.Message().(forwardedReply); ok {
 			replies <- reply
 		}
-	}))
-	t.Cleanup(func() { _ = root.StopFuture(requester).Wait() })
-	responder := root.Spawn(PropsFromFunc(func(ctx Context) {
+	})
+	responder := spawn(func(ctx Context) {
 		if message, ok := ctx.Message().(string); ok {
 			var trace string
 			if header := ctx.MessageHeader(); header != nil {
@@ -196,23 +203,22 @@ func TestActorContext_Forward(t *testing.T) {
 			}
 			ctx.Respond(forwardedReply{message: message, sender: ctx.Sender(), trace: trace})
 		}
-	}))
-	t.Cleanup(func() { _ = root.StopFuture(responder).Wait() })
+	})
 
-	forwarder := root.Spawn(PropsFromFunc(func(ctx Context) {
+	forwarder := spawn(func(ctx Context) {
 		if _, ok := ctx.Message().(string); ok {
 			ctx.Forward(responder)
 		}
-	}))
-	t.Cleanup(func() { _ = root.StopFuture(forwarder).Wait() })
+	})
 
+	// Synchronous dispatch completes forwarding and the reply before Send returns;
+	// this is an envelope-preservation contract, not a scheduler latency contract.
 	root.Send(forwarder, &MessageEnvelope{
 		Message: "hello",
 		Sender:  requester,
 		Header:  messageHeader{"trace": "forwarded"},
 	})
-	// Reply arrival establishes completion; the test runner bounds hangs.
-	// Forwarding has no three-millisecond latency contract.
+	// Reply arrival explicitly confirms completion of the full forwarding path.
 	reply := <-replies
 	assert.Equal(t, "hello", reply.message)
 	assert.Equal(t, requester, reply.sender)

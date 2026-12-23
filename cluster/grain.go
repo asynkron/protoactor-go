@@ -6,6 +6,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// GrainCallConfig controls request retries, timeout and sending context.
 type GrainCallConfig struct {
 	RetryCount  int
 	Timeout     time.Duration
@@ -13,17 +14,15 @@ type GrainCallConfig struct {
 	Context     actor.SenderContext
 }
 
+// GrainCallOption customizes one grain call's configuration.
 type GrainCallOption func(config *GrainCallConfig)
 
-var defaultGrainCallOptions *GrainCallConfig
-
+// DefaultGrainCallConfig returns caller-owned defaults for the given cluster.
 func DefaultGrainCallConfig(cluster *Cluster) *GrainCallConfig {
-	if defaultGrainCallOptions == nil {
-		defaultGrainCallOptions = NewGrainCallOptions(cluster)
-	}
-	return defaultGrainCallOptions
+	return NewGrainCallOptions(cluster)
 }
 
+// NewGrainCallOptions creates request options using this cluster's defaults.
 func NewGrainCallOptions(cluster *Cluster) *GrainCallConfig {
 	return &GrainCallConfig{
 		// TODO: set default in config
@@ -38,30 +37,35 @@ func NewGrainCallOptions(cluster *Cluster) *GrainCallConfig {
 	}
 }
 
+// WithTimeout sets the grain call timeout.
 func WithTimeout(timeout time.Duration) GrainCallOption {
 	return func(config *GrainCallConfig) {
 		config.Timeout = timeout
 	}
 }
 
+// WithRetryCount sets the maximum number of request attempts.
 func WithRetryCount(count int) GrainCallOption {
 	return func(config *GrainCallConfig) {
 		config.RetryCount = count
 	}
 }
 
-func WithRetryAction(act func(i int) int) GrainCallOption {
+// WithRetryAction sets the action that advances the retry counter.
+func WithRetryAction(action func(int) int) GrainCallOption {
 	return func(config *GrainCallConfig) {
-		config.RetryAction = act
+		config.RetryAction = action
 	}
 }
 
+// WithContext sets the actor context used to send the request.
 func WithContext(ctx actor.SenderContext) GrainCallOption {
 	return func(config *GrainCallConfig) {
 		config.Context = ctx
 	}
 }
 
+// ClusterInit supplies the cluster and identity to a newly started grain.
 type ClusterInit struct {
 	Identity *ClusterIdentity
 	Cluster  *Cluster

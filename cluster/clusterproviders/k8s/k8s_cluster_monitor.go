@@ -70,6 +70,7 @@ func (kcm *k8sClusterMonitorActor) init(ctx actor.Context) {
 
 	case *actor.Stopping, *actor.Stopped:
 		kcm.stopRetryTimer()
+		kcm.stopWatchingCluster()
 	}
 }
 

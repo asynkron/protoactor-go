@@ -10,6 +10,7 @@ import (
 	"golang.org/x/exp/maps"
 )
 
+// TopicActorKind identifies the virtual actor kind responsible for pubsub topics.
 const TopicActorKind = "prototopic"
 
 // TopicActor manages subscriptions and publishes messages for a topic.
@@ -162,7 +163,7 @@ func (t *TopicActor) onNotifyAboutFailingSubscribers(c actor.Context, msg *Notif
 
 // logDeliveryErrors logs the delivery errors in one log line
 func (t *TopicActor) logDeliveryErrors(reports []*SubscriberDeliveryReport, logger *slog.Logger) {
-	if len(reports) > 0 || t.shouldThrottle() == actor.Open {
+	if len(reports) > 0 && t.shouldThrottle() == actor.Open {
 		subscribers := make([]string, len(reports))
 		for i, report := range reports {
 			subscribers[i] = report.Subscriber.String()

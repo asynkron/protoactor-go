@@ -1,14 +1,15 @@
 package disthash
 
 import (
-	"github.com/asynkron/protoactor-go/actor"
-	clustering "github.com/asynkron/protoactor-go/cluster"
-	"github.com/asynkron/protoactor-go/eventstream"
 	"log/slog"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/asynkron/protoactor-go/actor"
+	clustering "github.com/asynkron/protoactor-go/cluster"
+	"github.com/asynkron/protoactor-go/eventstream"
 )
 
 const (
@@ -67,51 +68,53 @@ func (pm *Manager) PidOfActivatorActor(addr string) *actor.PID {
 	return actor.NewPID(addr, PartitionActivatorActorName)
 }
 
-func (pm *Manager) onClusterTopology(tplg *clustering.ClusterTopology) {
+func (pm *Manager) onClusterTopology(topology *clustering.ClusterTopology) {
 	pm.rdvMutex.Lock()
 	defer pm.rdvMutex.Unlock()
 
 	// gather member addresses to provide a concise summary log while
 	// keeping detailed member data available at debug level
-	memberAddrs := make([]string, len(tplg.Members))
-	for i, m := range tplg.Members {
-		addr := m.Host + ":" + strconv.Itoa(int(m.Port))
-		pm.cluster.Logger().Debug("Topology member", slog.String("id", m.Id), slog.String("address", addr), slog.String("kinds", strings.Join(m.Kinds, ",")))
+	memberAddrs := make([]string, len(topology.Members))
+	for i, member := range topology.Members {
+		addr := member.Host + ":" + strconv.Itoa(int(member.Port))
+		pm.cluster.Logger().Debug("Topology member", slog.String("id", member.Id), slog.String("address", addr), slog.String("kinds", strings.Join(member.Kinds, ",")))
 		memberAddrs[i] = addr
 	}
 	// log the overall topology change in a single info log
-	pm.cluster.Logger().Info("onClusterTopology", slog.Uint64("topology-hash", tplg.TopologyHash), slog.Int("member-count", len(memberAddrs)), slog.String("members", strings.Join(memberAddrs, ",")))
+	pm.cluster.Logger().Info("onClusterTopology", slog.Uint64("topology-hash", topology.TopologyHash), slog.Int("member-count", len(memberAddrs)), slog.String("members", strings.Join(memberAddrs, ",")))
 
 	pm.rdv = clustering.NewRendezvous()
-	pm.rdv.UpdateMembers(tplg.Members)
-	pm.cluster.ActorSystem.Root.Send(pm.placementActor, tplg)
+	pm.rdv.UpdateMembers(topology.Members)
+	pm.cluster.ActorSystem.Root.Send(pm.placementActor, topology)
 }
 
 // Get resolves the PID responsible for the given cluster identity.
 // Returns nil if the cluster kind is unknown or activation failed.
 func (pm *Manager) Get(identity *clustering.ClusterIdentity) *actor.PID {
 	pm.rdvMutex.RLock()
-	defer pm.rdvMutex.RUnlock()
-
 	ownerAddress := pm.rdv.GetByClusterIdentity(identity)
+	pm.rdvMutex.RUnlock()
+	// The owner is a routing snapshot, not an activation lease. Topology changes
+	// must progress while the request waits; existing failure/retry handling
+	// and placement topology messages handle an owner that moves or leaves.
 
 	if ownerAddress == "" {
 		return nil
 	}
 
-	identityOwnerPid := pm.PidOfActivatorActor(ownerAddress)
+	ownerPID := pm.PidOfActivatorActor(ownerAddress)
 	request := &clustering.ActivationRequest{
 		ClusterIdentity: identity,
 		RequestId:       "",
 	}
-	future := pm.cluster.ActorSystem.Root.RequestFuture(identityOwnerPid, request, 5*time.Second)
-	res, err := future.Result()
+	future := pm.cluster.ActorSystem.Root.RequestFuture(ownerPID, request, 5*time.Second)
+	result, err := future.Result()
 	if err != nil {
 		return nil
 	}
-	typed, ok := res.(*clustering.ActivationResponse)
-	if !ok || typed.Failed {
+	response, ok := result.(*clustering.ActivationResponse)
+	if !ok || response.Failed {
 		return nil
 	}
-	return typed.Pid
+	return response.Pid
 }
