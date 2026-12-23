@@ -1,7 +1,7 @@
 package zk
 
 import (
-	"sync/atomic"
+	"os"
 	"testing"
 	"time"
 
@@ -14,13 +14,6 @@ import (
 
 type ZookeeperTestSuite struct {
 	suite.Suite
-}
-
-func (suite *ZookeeperTestSuite) SetupTest() {
-
-}
-
-func (suite *ZookeeperTestSuite) TearDownTest() {
 }
 
 func TestZookeeperTestSuite(t *testing.T) {
@@ -40,7 +33,12 @@ func (cs *ClusterAndSystem) Shutdown() {
 }
 
 func (suite *ZookeeperTestSuite) start(name string, opts ...cluster.ConfigOption) *ClusterAndSystem {
-	cp, _ := New([]string{`localhost:8000`})
+	endpoint := os.Getenv("PROTOACTOR_TEST_ZK_ADDR")
+	if endpoint == "" {
+		endpoint = "localhost:8000"
+	}
+	cp, err := New([]string{endpoint})
+	suite.Require().NoError(err)
 	remoteConfig := remote.Configure("localhost", 0)
 	config := cluster.Configure(name, cp, disthash.New(), remoteConfig, opts...)
 	system := actor.NewActorSystem()
@@ -55,11 +53,11 @@ func (suite *ZookeeperTestSuite) TestEmptyExecute() {
 }
 
 func (suite *ZookeeperTestSuite) TestMultiNodes() {
-	var actorCount int32
+	started := make(chan struct{}, 2)
 	props := actor.PropsFromFunc(func(ctx actor.Context) {
 		switch ctx.Message().(type) {
 		case *actor.Started:
-			atomic.AddInt32(&actorCount, 1)
+			started <- struct{}{}
 		}
 	})
 	helloKind := cluster.NewKind("hello", props)
@@ -71,9 +69,38 @@ func (suite *ZookeeperTestSuite) TestMultiNodes() {
 	defer c2.Shutdown()
 	c1.Cluster.Get(`a1`, `hello`)
 	c2.Cluster.Get(`a2`, `hello`)
-	for actorCount != 2 {
-		time.Sleep(time.Microsecond * 5)
+	deadline := time.NewTimer(10 * time.Second)
+	defer deadline.Stop()
+	for range 2 {
+		select {
+		case <-started:
+		case <-deadline.C:
+			suite.T().Fatal("actors did not finish starting")
+		}
 	}
-	suite.Assert().Equal(2, c1.Cluster.MemberList.Members().Len(), "Expected 2 members in the cluster")
-	suite.Assert().Equal(2, c2.Cluster.MemberList.Members().Len(), "Expected 2 members in the cluster")
+	suite.waitForTwoMembers(c1)
+	suite.waitForTwoMembers(c2)
+}
+
+func (suite *ZookeeperTestSuite) waitForTwoMembers(member *ClusterAndSystem) {
+	ready := make(chan struct{}, 1)
+	subscription := member.System.EventStream.Subscribe(func(message interface{}) {
+		if topology, ok := message.(*cluster.ClusterTopology); ok && len(topology.Members) == 2 {
+			select {
+			case ready <- struct{}{}:
+			default:
+			}
+		}
+	})
+	defer member.System.EventStream.Unsubscribe(subscription)
+	if member.Cluster.MemberList.Members().Len() == 2 {
+		return
+	}
+	deadline := time.NewTimer(10 * time.Second)
+	defer deadline.Stop()
+	select {
+	case <-ready:
+	case <-deadline.C:
+		suite.T().Fatal("cluster did not observe both members")
+	}
 }

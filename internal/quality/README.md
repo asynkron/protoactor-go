@@ -12,9 +12,14 @@ lint errors also prevent publishing comparable test-only baseline evidence.
 The verifier host needs Go and Docker with Compose v2 supporting `up --wait`.
 The runner starts an isolated Compose project containing Consul 1.21.4, etcd,
 and ZooKeeper, waits for their health checks, and removes its containers and
-volumes after tests or a startup failure. Ports 8500, 2379, and 8000 on loopback
-must be free. Existing developer services are never stopped to free ports.
-Missing Docker, occupied ports, or unhealthy services fail quality rather than
+volumes after tests or a startup failure. Docker assigns a free loopback host
+port to each service, so concurrent quality projects do not compete for the
+default service ports. The runner discovers these mappings and passes
+`CONSUL_HTTP_ADDR`, `PROTOACTOR_TEST_ETCD_ADDR` and `PROTOACTOR_TEST_ZK_ADDR`
+only to its test subprocesses. Standalone provider tests retain their existing
+default endpoints when these variables are absent. Existing developer services
+are never stopped or reused. Missing Docker or unhealthy services fail quality
+rather than
 silently switching to short tests. Kubernetes integration tests retain their
 existing environment-based skips when no Kubernetes service is configured.
 

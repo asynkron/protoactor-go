@@ -3,7 +3,7 @@ services:
     image: hashicorp/consul:1.21.4
     command: agent -dev -client=0.0.0.0
     ports:
-      - "127.0.0.1:8500:8500"
+      - "127.0.0.1::8500"
     healthcheck:
       test: ["CMD", "consul", "operator", "raft", "list-peers"]
       interval: 1s
@@ -16,7 +16,7 @@ services:
       - --listen-client-urls=http://0.0.0.0:2379
       - --advertise-client-urls=http://127.0.0.1:2379
     ports:
-      - "127.0.0.1:2379:2379"
+      - "127.0.0.1::2379"
     healthcheck:
       test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
       interval: 1s
@@ -25,7 +25,7 @@ services:
   zookeeper:
     image: zookeeper:3.7
     ports:
-      - "127.0.0.1:8000:2181"
+      - "127.0.0.1::2181"
     healthcheck:
       test: ["CMD", "zkServer.sh", "status"]
       interval: 1s

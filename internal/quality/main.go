@@ -51,9 +51,9 @@ func main() {
 
 	var report results
 	err := runLint()
-	cleanup, testErr := startServices()
+	environment, cleanup, testErr := startServices()
 	if testErr == nil {
-		testErr = report.run()
+		testErr = report.run(environment)
 		err = errors.Join(err, cleanup())
 	}
 	err = errors.Join(err, testErr)
@@ -71,20 +71,20 @@ func main() {
 	}
 }
 
-func (r *results) run() error {
+func (r *results) run(environment []string) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
 	var problems []error
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
-		if err := r.runModule(module); err != nil {
+		if err := r.runModule(module, environment); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
 	return errors.Join(problems...)
 }
 
-func (r *results) runModule(module string) error {
+func (r *results) runModule(module string, environment []string) error {
 	before := r.Counts
 	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all"}
 	if module == "." {
@@ -95,6 +95,7 @@ func (r *results) runModule(module string) error {
 		args = append(args, "-short", "-timeout=60s")
 	}
 	cmd := exec.Command("go", append(args, "./...")...)
+	cmd.Env = append(os.Environ(), environment...)
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {

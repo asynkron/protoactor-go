@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -29,15 +30,15 @@ func runCommand(name string, args ...string) error {
 	return nil
 }
 
-func startServices() (func() error, error) {
+func startServices() ([]string, func() error, error) {
 	if err := ensureDocker(); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	// A unique project owns only this invocation's containers. Never shut down
 	// the developer's default Compose project or reuse its service data.
 	dir, err := os.MkdirTemp("", "protoactor-quality-")
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	args := []string{"compose", "-f", "internal/quality/compose.yml", "-p", filepath.Base(dir)}
 	cleanup := func() error {
@@ -47,9 +48,33 @@ func startServices() (func() error, error) {
 		)
 	}
 	if err := runCommand("docker", append(append([]string{}, args...), "up", "-d", "--wait", "--wait-timeout", "120")...); err != nil {
-		return nil, errors.Join(err, cleanup())
+		return nil, nil, errors.Join(err, cleanup())
 	}
-	return cleanup, nil
+	var environment []string
+	for _, service := range []struct{ name, port, variable string }{
+		{"consul", "8500", "CONSUL_HTTP_ADDR"},
+		{"etcd", "2379", "PROTOACTOR_TEST_ETCD_ADDR"},
+		{"zookeeper", "2181", "PROTOACTOR_TEST_ZK_ADDR"},
+	} {
+		output, err := dockerOutput(append(append([]string{}, args...), "port", service.name, service.port)...)
+		if err != nil {
+			return nil, nil, errors.Join(err, cleanup())
+		}
+		address, err := serviceAddress(output)
+		if err != nil {
+			return nil, nil, errors.Join(fmt.Errorf("%s port: %w", service.name, err), cleanup())
+		}
+		environment = append(environment, service.variable+"="+address)
+	}
+	return environment, cleanup, nil
+}
+
+func serviceAddress(output string) (string, error) {
+	address, err := netip.ParseAddrPort(strings.TrimSpace(output))
+	if err != nil || !address.Addr().IsLoopback() || address.Port() == 0 {
+		return "", fmt.Errorf("expected one bound loopback service address, got %q", output)
+	}
+	return address.String(), nil
 }
 
 func ensureDocker() error {

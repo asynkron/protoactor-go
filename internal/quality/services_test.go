@@ -9,6 +9,19 @@ import (
 	"time"
 )
 
+func TestServiceAddressRequiresOneBoundLoopbackEndpoint(t *testing.T) {
+	for _, address := range []string{"127.0.0.1:41023", "[::1]:41024"} {
+		if got, err := serviceAddress(address + "\n"); err != nil || got != address {
+			t.Errorf("valid service address %q: got %q, err=%v", address, got, err)
+		}
+	}
+	for _, address := range []string{"", "127.0.0.1:0", "0.0.0.0:41023", "192.0.2.1:41023", "127.0.0.1:70000", "127.0.0.1:41023\n127.0.0.1:41024"} {
+		if got, err := serviceAddress(address); err == nil {
+			t.Errorf("accepted invalid service address %q as %q", address, got)
+		}
+	}
+}
+
 func TestDockerStartupWaitsForEngineReadiness(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
