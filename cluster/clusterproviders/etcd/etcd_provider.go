@@ -318,6 +318,9 @@ func (p *Provider) handleWatchResponse(resp clientv3.WatchResponse) map[string]*
 			if !ok {
 				continue
 			}
+			// An expired lease does not mean this running member has left.
+			// Publishing its departure would permanently block its identity in
+			// MemberList, even after keepalive registers a replacement lease.
 			if p.self.Equal(node) {
 				p.cluster.Logger().Debug("Skip self.", slog.String("key", key))
 				continue
