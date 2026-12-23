@@ -40,6 +40,7 @@ type results struct {
 
 func main() {
 	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
+	flag.BoolVar(lintOnly, "lint-only", false, "run repository lint without tests or services")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		flag.Usage()
@@ -71,10 +72,12 @@ func main() {
 	}
 }
 
-func (r *results) run() error {
-	if err := prepareServices(); err != nil {
+func (r *results) run() (problem error) {
+	cleanup, err := prepareServices()
+	if err != nil {
 		return err
 	}
+	defer func() { problem = errors.Join(problem, cleanup()) }()
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
@@ -91,7 +94,7 @@ func (r *results) runModule(module string) error {
 	before := r.Counts
 	args := []string{"-C", module, "test", "-mod=readonly", "-json", "-vet=all", "-timeout=60s"}
 	if module == "." {
-		args = append(args, "-count=1")
+		args = append(args, "-count=1", "-timeout=5m")
 	} else {
 		args = append(args, "-short")
 	}

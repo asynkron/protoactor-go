@@ -117,12 +117,14 @@ Windows users can use Cygwin to run make: [www.cygwin.com](https://www.cygwin.co
 ## Testing
 
 Run `make quality` from the repository root, or `.\make.cmd quality` on Windows.
-Go and a running Docker engine with Compose v2 are required. The canonical runner:
+Go and ready local integration services, or a running Docker engine with Compose v2,
+are required. The canonical runner:
 
 - Runs the same revive v1.15.0 lint check as `make lint`, with its existing default warning policy.
-- Starts the repository's Consul, etcd, and ZooKeeper development services using
-  `docker compose up -d --wait --wait-timeout 120 consul etcd zookeeper`.
-- Checks `http://localhost:8500/v1/status/leader` for a nonempty Consul leader.
+- Borrows ready local Consul, etcd, and ZooKeeper services and starts missing
+  services in an isolated Compose project that it removes after the run.
+- Checks service readiness, including a nonempty Consul leader at
+  `http://127.0.0.1:8500/v1/status/leader`.
 - Runs uncached full tests and vet for every package in the root Go module, including
   provider integration tests, with no `-short` filter.
 

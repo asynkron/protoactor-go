@@ -10,21 +10,6 @@ import (
 	"time"
 )
 
-func runLint() error {
-	// Keep make lint and canonical quality on the same tool version and default
-	// warning policy. Go's module cache supplies the tool without a PATH install.
-	return runCommand("go", "run", "github.com/mgechev/revive@v1.15.0", "-formatter", "friendly", "./...")
-}
-
-func prepareServices() error {
-	// These are the same development services used by CI. Leave them running
-	// for subsequent verification; never tear down another run's services.
-	if err := runCommand("docker", "compose", "up", "-d", "--wait", "--wait-timeout", "120", "consul", "etcd", "zookeeper"); err != nil {
-		return fmt.Errorf("start integration services (Docker Compose is required): %w", err)
-	}
-	return checkConsulLeader("http://localhost:8500/v1/status/leader")
-}
-
 func runCommand(name string, arguments ...string) error {
 	cmd := exec.Command(name, arguments...)
 	cmd.Stdout = os.Stdout
