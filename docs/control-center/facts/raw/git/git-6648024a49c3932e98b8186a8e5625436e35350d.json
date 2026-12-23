@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-6648024a49c3932e98b8186a8e5625436e35350d",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through 6648024a49 · 2026-12-23",
+  "summary": "Across 284 distinct paths, 32 commits added 11693 lines and deleted 3495. Changes outside docs/ appeared in 30 commits. \"Makefile\" changed in 8 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-6648024a49c3932e98b8186a8e5625436e35350d.json",
+      "label": "Commit paths and line counts · fa3d7e8799 to 6648024a49"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+    "commit_count": 32,
+    "commits_outside_docs": 30,
+    "distinct_paths": 284,
+    "lines_added": 11693,
+    "lines_deleted": 3495,
+    "observed_at": "2026-12-23T15:05:45Z",
+    "through_inclusive": "6648024a49c3932e98b8186a8e5625436e35350d"
+  }
+}
