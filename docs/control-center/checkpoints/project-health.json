@@ -1,9 +1,9 @@
 {
   "cursor": {
-    "revision": "fd022e45e73b2fb5652b0363ab89e1523f5ac520"
+    "revision": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055"
   },
-  "fact_id": "project-health-fd022e45e73b2fb5652b0363ab89e1523f5ac520",
-  "observed_at": "2026-12-22T15:26:36.3876103Z",
+  "fact_id": "project-health-90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+  "observed_at": "2026-12-23T14:32:10.1197661Z",
   "schema_version": "project-health.v1",
   "source": "project-health"
 }
