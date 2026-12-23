@@ -174,32 +174,53 @@ func TestActorContext_Respond(t *testing.T) {
 
 func TestActorContext_Forward(t *testing.T) {
 	t.Parallel()
-	// Defined a response actor
-	// It simply responds to the string message
-	responder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
-		if m, ok := ctx.Message().(string); ok {
-			ctx.Respond(fmt.Sprintf("Got a string: %v", m))
-		}
-	}))
+	actorSystem := NewActorSystem()
+	t.Cleanup(actorSystem.Shutdown)
+	root := actorSystem.Root
+	dispatcher := NewSynchronizedDispatcher(300)
+	spawn := func(receive ReceiveFunc) *PID {
+		pid := root.Spawn(PropsFromFunc(receive, WithDispatcher(dispatcher)))
+		t.Cleanup(func() { root.Stop(pid) })
+		return pid
+	}
 
-	// Defined a forwarder actor
-	// It simply forward the string message to responder
-	forwarder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
+	var response interface{}
+	sender := spawn(func(ctx Context) {
+		if message, ok := ctx.Message().(string); ok {
+			response = message
+		}
+	})
+	var receivedMessage interface{}
+	var receivedSender *PID
+	var receivedHeader string
+	responder := spawn(func(ctx Context) {
+		if message, ok := ctx.Message().(string); ok {
+			receivedMessage = message
+			receivedSender = ctx.Sender()
+			if header := ctx.MessageHeader(); header != nil {
+				receivedHeader = header.Get("forward-header")
+			}
+			ctx.Respond("reply")
+		}
+	})
+
+	forwarder := spawn(func(ctx Context) {
 		if _, ok := ctx.Message().(string); ok {
 			ctx.Forward(responder)
 		}
-	}))
+	})
 
-	// Send a message to the responder using Request
-	// The responder should send something back.
-	timeout := 3 * time.Millisecond
-	res, err := rootContext.RequestFuture(forwarder, "hello", timeout).Result()
-	assert.Nil(t, err)
-	assert.NotNil(t, res)
-
-	resStr, ok := res.(string)
-	assert.True(t, ok)
-	assert.Equal(t, "Got a string: hello", resStr)
+	// Synchronous dispatch completes forwarding and the reply before Send returns;
+	// this is an envelope-preservation contract, not a scheduler latency contract.
+	root.Send(forwarder, &MessageEnvelope{
+		Header:  messageHeader{"forward-header": "kept"},
+		Message: "hello",
+		Sender:  sender,
+	})
+	assert.Equal(t, "hello", receivedMessage)
+	assert.True(t, sender.Equal(receivedSender), "forwarding must preserve the original sender")
+	assert.Equal(t, "kept", receivedHeader)
+	assert.Equal(t, "reply", response)
 }
 
 func BenchmarkActorContext_ProcessMessageWithMiddleware(b *testing.B) {
