@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-otel-attribution-limits",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "title": "Tooling telemetry cannot establish protoactor-go runtime attribution",
+  "summary": "The retained sample contains 49 usable tooling traces and three tooling log errors, with different query windows and incomplete parentage. Withhold attribution to protoactor-go request latency, error causality or release health until aligned workload evidence identifies the process, revision, correlation and sampling coverage.",
+  "component": "OTel evidence attribution",
+  "derived_from": [
+    "otel-traces-20261223t192733z",
+    "otel-logs-20261223t191724z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 trace fact at merge revision 1a891098d0baef8bd0db91b975f2f19394d451ed",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Original trace aggregates at merge revision 1a891098d0baef8bd0db91b975f2f19394d451ed",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Direct level-0 log fact at merge revision 5d566b90c5558259b31d9861df9952122b4df400",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261223t191724z.json"
+    },
+    {
+      "label": "Original log histogram at merge revision 5d566b90c5558259b31d9861df9952122b4df400",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261223t191724z.json"
+    }
+  ],
+  "body": "Decision: withhold attribution of these tooling errors and long spans to protoactor-go performance, error causality or release health. This synthesis uses only asynkron/protoactor-go dev records and its own Faktorial project. Service and instrumentation scope names identify Faktorial tooling; the records do not identify a measured protoactor-go application workload.\n\nProvenance and independence: otel-traces-20261223t192733z and otel-logs-20261223t191724z are distinct direct level-0 observations from trace aggregates and a log histogram, merged respectively at 1a891098d0baef8bd0db91b975f2f19394d451ed and 5d566b90c5558259b31d9861df9952122b4df400. Each direct fact and its linked original evidence matches the corresponding immutable merge at inspected revision 92929ae8d62884097ac86882a44ae868bef00b27. They are independent input records from different telemetry source types, not independent controlled experiments; a common telemetry pipeline and overlapping activity do not establish causal corroboration. Existing health-evidence-limits and closure-lead-cohorts syntheses address different decisions.\n\nTrace recomputation: count the original data.rows to obtain 49 usable traces: 24 faktorial-agent, 12 faktorial-daemon, 10 projectgateway and 3 other. The query loaded 50 rows, so one row is excluded from the usable aggregate. Summing missing_parents gives 18 across 16 rows with a positive count. The maximum max_span_ns is 1613924600 ns / 1000000 = 1613.9246 ms. These are retained per-trace maximum spans, not end-to-end request durations or population latency percentiles. The retained slowest observed daemon detail has an empty db_spans_ns array; absence there does not establish absence of database work in that trace, other traces or the project.\n\nLog recomputation: sum the original histogram counts by category. Other entries total 636 + 22 + 173 + 10 + 973 = 1814; error entries total 3; span entries total 116 + 44 + 236 + 24 + 4 + 230 + 348 + 189 + 402 + 1014 = 2607. Thus the retained non-span total is 1814 + 3 = 1817, with zero warning-category entries. All three errors belong to github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp. The 2607 span events are excluded from log totals; export rows do not contribute. The sanitized histogram retains no individual error payload or trace correlation, so it cannot identify error cause or connect those errors to the longest trace spans.\n\nWindow and coverage limits: the trace query covers 2026-12-23T18:57:33.437992527Z through 2026-12-23T19:27:33.437992527Z; the log query covers 2026-12-23T18:47:24.208171136Z through 2026-12-23T19:17:24.208171136Z. Both last 30 minutes, but endpoint subtraction gives 609.229821391 seconds of offset. Taking the earlier end minus the later start gives 1190.770178609 seconds of overlap. Overlap does not establish event correlation or a shared population. For each source separately, summing its four recorded, nonoverlapping query windows gives 120 minutes / 1440 minutes = 8.33% of the 24-hour query horizon, leaving 1320 minutes unqueried. Do not combine the two sources into 240 minutes of unique coverage. Queried time is not complete event coverage. Both stores are volatile with one-hour retention; trace results are capped at 50 and marked truncated, and log source/export truncation is explicit. Trace sampling rate is unknown, and the log record supplies no sampling rate. Eviction, gaps and missing parents leave completeness unknown.\n\nProcess, revision and release limits: the immutable revisions above identify evidence merges, not deployed tooling or application revisions. No known running-process/release revision, representative application request population, sampling denominator or error-to-trace correlation is retained. Tooling span duration cannot be converted into actor throughput, protoactor-go request latency, a product error rate or verified release health. Conversely, these limits do not establish healthy tooling or an absence of product problems.\n\nContrary evidence: three observed errors and finite long tooling spans do warrant a bounded tooling investigation. They are concrete observations within the retained populations, even though neither error cause nor an application performance regression is established. The selected daemon detail's lack of database spans cannot rule out database work; the separate log histogram includes otelsql span events but cannot attach them to that trace.\n\nNext discriminating measurement: aligned workload observations tied to a known process and deployed revision, with complete parentage and log/trace correlation, explicit sampling denominators and coverage/retention bounds, would distinguish tooling operations from protoactor-go application behavior and allow attributable latency and error analysis. Describe and evaluate the same workload population before drawing a release conclusion. No fresh collection, collector change or follow-up evaluation is performed here; Outcome Reviews owns follow-up evaluations."
+}
