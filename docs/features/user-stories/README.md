@@ -1,0 +1,56 @@
+# Feature and story identities
+
+This directory records the stories belonging to the bounded
+[feature inventory](../README.md). `F1` owns `F1-US1`; its filename is
+`F1-US1.md`. Feature IDs use `F` followed by a positive integer. Story IDs
+belong to their feature and use a positive `US` suffix.
+
+Keep published feature and story IDs stable. Never renumber or reuse removed
+identities; consult history before allocating an unused ID. The initial
+inventory has no recovered prior or removed identities and makes no claim to
+enumerate the entire repository.
+
+`features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
+`schema_version`, `generated_from` (`docs/features/features.json`),
+`identity_policy`, and `features`. Each feature has `id`, `document`,
+`capability`, `user_story_documents`, and `user_stories`. Its document path
+joins the shared inventory; each story document filename must match its story ID.
+
+A capability records classification, product role, customer outcome, supported
+feature IDs, roles, entry points, runtime owners, principal states, outcome
+signals, failure behavior, recovery, current limitations, and background
+component relations. A story records its ID, title, role, action, benefit,
+status, preconditions, flow, variants, expected outcome, failure behavior,
+recovery, source anchors, entry point references, and test references.
+
+Source anchors are repository paths. A test reference names `path`, `name`,
+`framework`, `evidence_type`, and `supports`. The current slice references
+existing Go test source; it does not assert an executed result. Keep structural
+validation, source inspection, test-source coverage and native execution receipts
+separate. A passing manifest validator cannot promote any of these evidence
+claims.
+
+## Classification and evidence
+
+The schema values below were supplied in the accepted fk91 operator answer,
+verified there against Faktorial `27290f77eb`,
+`docs/features/README.md` lines 3–7,
+`docs/features/user-stories/README.md` lines 12–29, and
+`docs/automation/tasks/persistent-feature-refinement.md` lines 197–202.
+
+| Field | Permitted values and meaning |
+| --- | --- |
+| `capability.classification` | `ui`: standalone user-interface behavior; `background`: services or programmatic behavior with no standalone UI; `hybrid`: both |
+| `user_stories[].status` | `current`: cited implementation already supports the behavior; `intended`: a documented target; omit removed behavior |
+| `test_references[].evidence_type` | `direct`: exercises an observable story step or outcome; `technical`: an internal invariant supporting the story |
+
+Use an empty `test_references` array for an unmapped gap. A Go test reference
+must use framework `go`, a repository-relative path, the exact declaration name,
+an evidence type, and nonempty `supports` text. Cite only inspected tests.
+Evidence type describes the relationship to the story, not whether a test ran.
+
+The namespace provider is `background` and its implemented story is `current`.
+`TestInit_FailsClosedWithoutNamespace` is direct evidence because it calls both
+public startup methods and observes namespace errors.
+`TestInit_ReadsAndTrimsNamespaceFile` is technical evidence because it calls
+internal initialization and inspects the stored namespace.
