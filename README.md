@@ -153,28 +153,18 @@ warnings without turning them into errors, matching the prior lint target.
 
 ## Hello world
 
-```go
-type Hello struct{ Who string }
-type HelloActor struct{}
+The [Hello World example](examples/actor-helloworld/main.go) creates an actor system,
+spawns an actor, and sends it a greeting message.
 
-func (state *HelloActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case Hello:
-        fmt.Printf("Hello %v\n", msg.Who)
-    }
-}
+With Go installed, run these commands from the repository root:
 
-func main() {
-    context := actor.EmptyRootContext
-    props := actor.PropsFromProducer(func() actor.Actor { return &HelloActor{} })
-    pid, err := context.Spawn(props)
-    if err != nil {
-        panic(err)
-    }
-    context.Send(pid, Hello{Who: "Roger"})
-    console.ReadLine()
-}
+```sh
+cd examples/actor-helloworld
+go run .
 ```
+
+The example logs a Hello greeting with `who=Roger` and waits for Enter to exit.
+It has its own Go module, which uses the Proto.Actor source in this checkout.
 
 ## State machines / SetBehavior, PushBehavior and PopBehavior
 
