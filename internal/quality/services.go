@@ -6,13 +6,14 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/http"
 	"os"
 	"os/exec"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/go-zookeeper/zk"
 )
 
 type service struct {
@@ -115,23 +116,24 @@ func etcdReady(url string) error {
 }
 
 func zookeeperReady() error {
-	conn, err := net.DialTimeout("tcp", "127.0.0.1:8000", time.Second)
+	conn, events, err := zk.Connect([]string{"127.0.0.1:8000"}, 3*time.Second)
 	if err != nil {
 		return err
 	}
 	defer conn.Close()
-	if err := conn.SetDeadline(time.Now().Add(time.Second)); err != nil {
-		return err
+	deadline := time.NewTimer(3 * time.Second)
+	defer deadline.Stop()
+	for {
+		select {
+		case event, ok := <-events:
+			if !ok {
+				return errors.New("ZooKeeper event stream closed before establishing a session")
+			}
+			if event.State == zk.StateHasSession {
+				return nil
+			}
+		case <-deadline.C:
+			return errors.New("ZooKeeper did not establish a session")
+		}
 	}
-	if _, err := io.WriteString(conn, "ruok"); err != nil {
-		return err
-	}
-	var response [4]byte
-	if _, err := io.ReadFull(conn, response[:]); err != nil {
-		return err
-	}
-	if string(response[:]) != "imok" {
-		return errors.New("ZooKeeper did not answer imok")
-	}
-	return nil
 }

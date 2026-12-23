@@ -12,7 +12,7 @@ The runner probes the integration services used by the root module:
 | --- | --- |
 | Consul | An elected leader at `127.0.0.1:8500` |
 | etcd | Healthy HTTP endpoint at `127.0.0.1:2379` |
-| ZooKeeper | `ruok` responds `imok` at `127.0.0.1:8000` |
+| ZooKeeper | A client session is established at `127.0.0.1:8000` |
 
 Use dedicated local test services with no production data. If a service is
 missing, Docker with the Compose plugin must be available. The runner starts
@@ -21,6 +21,8 @@ waits for readiness, and removes that project and its volumes after tests or
 startup failure. Already-ready local services are left running. Fixed ports
 match the existing provider integration tests and must be available when a
 service needs starting. Readiness failures are errors, never test skips.
+ZooKeeper readiness uses the existing Go client dependency; it does not require
+optional four-letter admin commands such as `ruok` to be enabled.
 
 The existing Kubernetes integration tests still report explicit skips outside
 a Kubernetes environment. Examples are separate Go modules and are outside the
