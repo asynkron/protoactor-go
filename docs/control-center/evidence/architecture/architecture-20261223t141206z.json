@@ -1,0 +1,358 @@
+{
+  "data": {
+    "edge_groups": [
+      {
+        "edges": 19,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "implements"
+      },
+      {
+        "edges": 10,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "imports"
+      },
+      {
+        "edges": 19,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "unknown"
+      },
+      {
+        "edges": 2,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "uses"
+      }
+    ],
+    "map": {
+      "source": "CodeGraph repository structure",
+      "revision": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+      "current_revision": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+      "generated_at": "2026-12-23T12:34:31.751817815Z",
+      "state": "stale"
+    },
+    "page_complete": false,
+    "ranked": [
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 56,
+          "merge_pressure": 0.03571428571428571,
+          "model_relations": 125,
+          "production_files": 116,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "actor",
+        "score": 97,
+        "state": "stale"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 26,
+          "merge_pressure": 0,
+          "model_relations": 30,
+          "production_files": 124,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "cluster",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 1,
+          "merge_pressure": 0,
+          "model_relations": 1,
+          "production_files": 2,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "ctxext",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 5
+        },
+        "partial": true,
+        "path": "eventstream",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 11,
+          "merge_pressure": 0,
+          "model_relations": 11,
+          "production_files": 142,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "examples",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "insufficient_components",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 1
+        },
+        "partial": true,
+        "path": "extensions",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 3,
+          "production_files": 16,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "internal",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "insufficient_components",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 1
+        },
+        "partial": true,
+        "path": "log",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 3
+        },
+        "partial": true,
+        "path": "metrics",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 6,
+          "merge_pressure": 0,
+          "model_relations": 11,
+          "production_files": 14,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "persistence",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 3,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "plugin",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 17
+        },
+        "partial": true,
+        "path": "protobuf",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 7,
+          "merge_pressure": 0,
+          "model_relations": 9,
+          "production_files": 35,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "remote",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 16,
+          "merge_pressure": 0.0625,
+          "model_relations": 23,
+          "production_files": 20,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "router",
+        "score": 95,
+        "state": "stale"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 3
+        },
+        "partial": true,
+        "path": "scheduler",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 6,
+          "tree_excess": 0
+        },
+        "partial": true,
+        "path": "stream",
+        "score": 100,
+        "state": "stale"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 8
+        },
+        "partial": true,
+        "path": "testkit",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "Makefile",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "buildall.sh",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "doc.go",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "make.cmd",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "modtidy.sh",
+        "score": null,
+        "state": "unavailable"
+      }
+    ],
+    "root_metrics": {
+      "cycle_pressure": 0,
+      "internal_dependencies": 207,
+      "merge_pressure": 0.10144927536231885,
+      "model_relations": 347,
+      "production_files": 521,
+      "tree_excess": 0
+    },
+    "root_partial": true,
+    "root_score": 93,
+    "snapshot": {
+      "code_revision": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+      "mapping_revision": "46dd6c490a76fd9181c1c007b49ac0206bec6865294d6b415002c7390178b43e:aliases=false",
+      "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+      "generated_at": "2026-12-23T12:34:31.751817815Z",
+      "observed_state": "available",
+      "observed_span_count": 1224
+    },
+    "sources": [
+      {
+        "source": "Architectural score",
+        "revision": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+        "current_revision": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+        "generated_at": "2026-12-23T12:34:31.751817815Z",
+        "state": "stale"
+      }
+    ],
+    "state": "ok",
+    "total": 22,
+    "traversal_complete": true,
+    "truncated": false,
+    "warning_count": 0
+  },
+  "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+  "observed_at": "2026-12-23T14:12:06.7514979Z",
+  "query": {
+    "clock": "request UTC",
+    "days": 30,
+    "diagram": {
+      "depth": "1",
+      "exclude_tests": true,
+      "limit": 50
+    },
+    "lens": "architecture",
+    "limit": 50,
+    "tool": "get_project_health",
+    "view": "children"
+  },
+  "schema_version": "architecture.v1",
+  "source": "architecture"
+}
