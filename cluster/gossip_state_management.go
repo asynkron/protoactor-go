@@ -70,8 +70,10 @@ func (inf *Informer) mergeState(remote *GossipState) ([]*GossipUpdate, map[strin
 				SequenceNumber:                 entry.SequenceNumber,
 				LocalTimestampUnixMilliseconds: now,
 			}
+			// Subscribers may retain or modify the event while the actor
+			// forwards the stored value to other members.
 			updates = append(updates, &GossipUpdate{
-				MemberID: id, Key: key, Value: entry.Value, SeqNumber: entry.SequenceNumber,
+				MemberID: id, Key: key, Value: proto.CloneOf(entry.Value), SeqNumber: entry.SequenceNumber,
 			})
 			updatedKeys[key] = empty{}
 		}

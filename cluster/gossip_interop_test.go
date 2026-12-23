@@ -3,6 +3,7 @@ package cluster
 import (
 	"encoding/hex"
 	"log/slog"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -10,6 +11,8 @@ import (
 	"github.com/asynkron/protoactor-go/cluster/gossip"
 	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
@@ -44,6 +47,20 @@ func TestDotNetTopologyHash(t *testing.T) {
 	second := NewMemberSet(Members{{Id: "ab"}, {Id: "c"}})
 	require.Equal(t, first.TopologyHash(), second.TopologyHash())
 	require.False(t, first.Equals(second))
+}
+
+func TestSimpleMemberIDOrderMatchesCollation(t *testing.T) {
+	ids := []string{"a", "A", "A0", "b", "Ab", "aa", "ab", "AB", "aB", "a-B", "A-b", "a-1", "a0", "a-10", "9", "2", "-"}
+	for _, id := range ids {
+		require.True(t, simpleMemberID(id), id)
+	}
+	for _, id := range []string{"a.b", "a_b", "ä", "member@localhost:123"} {
+		require.False(t, simpleMemberID(id), id)
+	}
+	want := slices.Clone(ids)
+	slices.SortStableFunc(want, collate.New(language.Und).CompareString)
+	slices.SortFunc(ids, compareMemberIDs)
+	require.Equal(t, want, ids)
 }
 
 func TestDotNetGossipWireContract(t *testing.T) {
@@ -83,6 +100,31 @@ func TestDotNetGossipWireContract(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "cluster.gossip.GossipResponse", name)
 	require.Equal(t, []byte{0x10, 0x01}, reply)
+}
+
+func TestGossipMapReuseAfterLastRemoval(t *testing.T) {
+	inf := newInformer("local", nil, 3, 50, slog.Default())
+	inf.SetMapState("orders", "first", wrapperspb.String("pending"))
+	inf.RemoveMapState("orders", "first")
+	require.Empty(t, inf.GetMapKeys("orders"))
+	inf.SetMapState("orders", "second", wrapperspb.String("ready"))
+	require.Equal(t, []string{"second"}, inf.GetMapKeys("orders"))
+	var value wrapperspb.StringValue
+	require.NoError(t, inf.GetMapState("orders", "second").UnmarshalTo(&value))
+	require.Equal(t, "ready", value.Value)
+}
+
+func TestGossipUpdateDoesNotExposeForwardedState(t *testing.T) {
+	source := newInformer("source", nil, 3, 50, slog.Default())
+	source.SetState("orders", wrapperspb.String("ready"))
+	receiver := newInformer("receiver", nil, 3, 50, slog.Default())
+	updates := receiver.ReceiveState(source.GetMemberStateDelta("receiver").State)
+	require.Len(t, updates, 1)
+	clear(updates[0].Value.Value)
+	forwarded := receiver.GetMemberStateDelta("third").State.Members["source"].Values["orders"]
+	var value wrapperspb.StringValue
+	require.NoError(t, forwarded.Value.UnmarshalTo(&value))
+	require.Equal(t, "ready", value.Value)
 }
 
 func TestGossipSnapshotAndLateAcknowledgement(t *testing.T) {

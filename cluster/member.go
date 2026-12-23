@@ -47,15 +47,55 @@ func TopologyHash(members Members) uint64 {
 	}
 
 	ids := make([]string, len(members))
+	simple := true
 	for i, member := range members {
 		ids[i] = member.GetId()
+		if simple {
+			simple = simpleMemberID(ids[i])
+		}
 	}
 	// .NET uses OrderBy on strings, so "a" precedes "B". Keep this
 	// collation separate from the byte ordering used by routing strategies.
-	order := topologyCollators.Get().(*collate.Collator)
-	slices.SortStableFunc(ids, order.CompareString)
-	topologyCollators.Put(order)
+	if simple {
+		slices.SortFunc(ids, compareMemberIDs)
+	} else {
+		order := topologyCollators.Get().(*collate.Collator)
+		slices.SortStableFunc(ids, order.CompareString)
+		topologyCollators.Put(order)
+	}
 	return uint64(topologyHash([]byte(strings.Join(ids, ""))))
+}
+
+// UUIDs and short actor system IDs only need the primary letter/digit
+// order and a case tie-breaker. Use full collation for other provider IDs.
+func simpleMemberID(id string) bool {
+	for i := 0; i < len(id); i++ {
+		c := id[i]
+		if c != '-' && c-'0' > 9 && (c|0x20)-'a' > 'z'-'a' {
+			return false
+		}
+	}
+	return true
+}
+
+func compareMemberIDs(a, b string) int {
+	caseOrder := 0
+	for i := 0; i < min(len(a), len(b)); i++ {
+		if a[i] == b[i] {
+			continue
+		}
+		// Lowercase ASCII letters. Digits and hyphens already have bit 5 set.
+		if x, y := a[i]|0x20, b[i]|0x20; x != y {
+			return int(x) - int(y)
+		}
+		if caseOrder == 0 {
+			caseOrder = int(b[i]) - int(a[i])
+		}
+	}
+	if len(a) != len(b) {
+		return len(a) - len(b)
+	}
+	return caseOrder
 }
 
 // Collators retain scratch buffers and must not be shared concurrently.

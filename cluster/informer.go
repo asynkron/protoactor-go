@@ -343,6 +343,10 @@ func (inf *Informer) SetMapState(stateKey string, mapKey string, value proto.Mes
 		return
 	}
 
+	// Decoding an empty protobuf map leaves it nil after the last removal.
+	if gmap.Items == nil {
+		gmap.Items = make(map[string]*anypb.Any)
+	}
 	gmap.Items[mapKey] = v
 
 	inf.SetState(stateKey, gmap)
@@ -378,13 +382,10 @@ func (inf *Informer) GetMapKeys(stateKey string) []string {
 }
 
 func (inf *Informer) getGossipMap(stateKey string) *GossipMap {
-	s := inf.GetState(stateKey)
-	mys := s[inf.myID]
 	gmap := &GossipMap{}
-	gmap.Items = make(map[string]*anypb.Any)
-	if mys != nil {
-		err := mys.Value.UnmarshalTo(gmap)
-		if err != nil {
+	local := inf.state.Members[inf.myID].GetValues()[stateKey]
+	if value := local.GetValue(); value != nil {
+		if err := value.UnmarshalTo(gmap); err != nil {
 			inf.logger.Error("Failed to unmarshal GossipMap", slog.Any("error", err))
 		}
 	}
