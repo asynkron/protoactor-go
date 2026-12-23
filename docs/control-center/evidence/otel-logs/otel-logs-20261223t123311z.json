@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "scope": "faktorial.portal",
+      "category": "span",
+      "count": 48
+    },
+    {
+      "scope": "faktorial.project.http",
+      "category": "other",
+      "count": 792
+    },
+    {
+      "scope": "faktorial.project.http",
+      "category": "warning",
+      "count": 2
+    },
+    {
+      "scope": "faktorial.webui",
+      "category": "error",
+      "count": 4
+    },
+    {
+      "scope": "faktorial.webui",
+      "category": "other",
+      "count": 36
+    },
+    {
+      "scope": "faktorial.webui",
+      "category": "span",
+      "count": 64
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "error",
+      "count": 2
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "other",
+      "count": 35
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "span",
+      "count": 24
+    },
+    {
+      "scope": "faktorial/hosting",
+      "category": "span",
+      "count": 144
+    },
+    {
+      "scope": "github.com/XSAM/otelsql",
+      "category": "span",
+      "count": 366
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent",
+      "category": "error",
+      "count": 10
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent",
+      "category": "span",
+      "count": 34
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "error",
+      "count": 23
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "span",
+      "count": 117
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/orchestrator/web",
+      "category": "span",
+      "count": 346
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "other",
+      "count": 5
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "span",
+      "count": 1198
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "error",
+      "count": 96
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "other",
+      "count": 852
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "warning",
+      "count": 123
+    }
+  ],
+  "limitations": "Retained histogram only. Truncation, eviction and gaps limit comparisons. Export rows never contribute to totals.",
+  "observed_at": "2026-12-23T12:33:11.52010412Z",
+  "query": {
+    "buckets": 48,
+    "duration": "30m",
+    "end_unix_nano": "1798029191520104120",
+    "export_truncated": true,
+    "gap_ns": 15004913180234,
+    "limit": 1,
+    "query_windows": [
+      {
+        "start_unix_nano": "1797951323587427142",
+        "end_unix_nano": "1797953123587427142"
+      },
+      {
+        "start_unix_nano": "1797981813552877937",
+        "end_unix_nano": "1797983613552877937"
+      },
+      {
+        "start_unix_nano": "1798010586606923886",
+        "end_unix_nano": "1798012386606923886"
+      },
+      {
+        "start_unix_nano": "1798027391520104120",
+        "end_unix_nano": "1798029191520104120"
+      }
+    ],
+    "retention": "1h0m0s",
+    "source_truncated": true,
+    "start_unix_nano": "1798027391520104120",
+    "tool": "search_otel_logs",
+    "volatile": true
+  },
+  "schema_version": "otel-logs.v1",
+  "source": "otel-logs"
+}
