@@ -16,11 +16,12 @@ tests. This is an evaluation recommendation, not an architecture change or a
 claim that Go-Lean is unsound. No Go-Lean dependency, tool registration, generated
 model, or Lean requirement is added to ordinary Proto.Actor builds.
 
-Example theorem execution remains unavailable in this evaluation. The
-recommendation rests on the documented language boundary and inspected source;
-it is not a measured assessment of proof effort, execution speed, or tool
-reliability. Revisit it after successful example trials and when a real pure
-transition core warrants extraction independently of the proof tool.
+Example theorem execution is delegated to Faktorial's native verifier and its
+results are pending at this source handoff. The recommendation rests on the
+documented language boundary and inspected source; it is not a measured
+assessment of proof effort, execution speed, or tool reliability. Revisit it
+after inspecting the example results and when a real pure transition core
+warrants extraction independently of the proof tool.
 
 ## Tool and language boundary
 
@@ -54,23 +55,32 @@ distributed-system correctness.
 The upstream repository was cloned and its HEAD resolved to the revision above.
 Its quickstart, supported-Go guide, verification guide, module/toolchain files,
 and [grid-game walkthrough](https://github.com/frederik-jatzkowski/go-lean/blob/444179bff6e300b5ff0e8667b0d597823255d369/examples/proven/grid_game/README.md)
-were read. Windows command discovery found `go.exe` and `make.exe`, but no
+were read. During the first Build stage, Windows command discovery found
+`go.exe` and `make.exe`, but no
 `elan`, `lean`, `lake`, or `consul` on PATH. This is a PATH observation, not a
 claim that those programs are absent everywhere on the host.
 
 | Trial | Intended observation | Actual outcome in this build |
 | --- | --- | --- |
-| Clamp quickstart | Ordered bounds contain the result | Source inspected; generation and theorem checking not run |
-| Imported clamp | Reuse a dependency theorem | Documented command retained below; not run |
-| Grid-game model | Safety across arbitrary finite move histories | Step/Replay and proof strategy inspected; verification not run |
+| Clamp quickstart | Ordered bounds contain the result | Source inspected; native execution pending handoff |
+| Imported clamp | Reuse a dependency theorem | Documented command retained below; native execution pending handoff |
+| Grid-game model | Safety across arbitrary finite move histories | Step/Replay and proof strategy inspected; native execution pending handoff |
 | Grid-game wall challenge | Opening `(5,1)` gives a bounded-mode winning trace of six right moves and invalidates the original laws | Upstream-described counterexample only; neither mutation nor interactive trial run |
 
-These are unavailable executable trials, **not passing or failing examples**.
-Build sessions may not execute builds or theorem checks. The current native
-verification schema offers ordinary repository quality and several unrelated
-closed recipes; none runs Go-Lean examples. Installing Elan alone would not
-provide the missing verifier operation. No diagnostic run or static source proof
-was substituted for Lean execution.
+These are **not passing or failing examples** at this handoff. Build sessions
+may not execute builds or theorem checks. The initially missing native operation
+is now available as the closed `go-lean-example-execution` recipe. After ordinary
+quality, it checks the clamp quickstart, imported clamp and grid model at the
+upstream revision above with Lean 4.36.0. Request it without commands, revisions,
+paths, toolchain overrides or other selectors:
+
+```json
+{"verification":{"profile":"run-quality","recipe":"go-lean-example-execution","target_stage":"review"}}
+```
+
+Only the verifier's returned evidence can establish which trials executed and
+their outcomes. No diagnostic run or static source proof substitutes for Lean
+execution, and checking these examples does not prove Proto.Actor's runtime.
 
 To reproduce outside this restricted build session, use an isolated directory
 and the exact revision, rather than registering a tool in Proto.Actor's module:
@@ -94,13 +104,19 @@ Install Elan using its upstream instructions first; keep the checked-out
 toolchain pin. For the standalone clamp quickstart, follow the linked guide in
 a separate module, replacing its `@latest` tool version with the exact revision
 above. Read the generated law and finish its proof companion before `verify`.
-The interactive grid driver is `go run ./examples/proven/grid_game/cmd/grid-game
--wrap`; it needs terminal input and is separate from checking the model. For the
-wall challenge, use a separate disposable copy, change only the documented cell,
-and retain both the counterexample and verification outcome. An authorized
-native example-execution capability is needed before these commands can supply
-task acceptance evidence. The commands here are reproduction instructions, not
-an invented verifier recipe or a source-state proof script.
+The interactive grid driver is:
+
+```powershell
+go run ./examples/proven/grid_game/cmd/grid-game -wrap
+```
+
+It needs terminal input and is separate from checking the model. For the
+optional wall challenge, use a separate disposable copy, change only the
+documented cell, and retain both the counterexample and verification outcome.
+The native recipe covers the three example checks named above; it does not
+establish an interactive or mutated-board trial. These shell commands are manual
+reproduction instructions, not a source-state proof script. Task acceptance
+execution belongs to the native recipe.
 
 ## Bounded Behavior applicability experiment
 
@@ -154,14 +170,19 @@ the operations and public API remain the same. A bounded naming scan covered
 Behavior. This recommendation introduces no durable architecture or policy
 change, so no ADR is created.
 
-Later commits already added `make.cmd quality` and the Makefile `quality` target;
-the Investigation's missing-entry-point observation no longer applies. Both
-delegate to `internal/quality`, whose current source runs all root-module
-packages with short-mode tests and vet enabled. It does not run the Makefile's
-Revive lint target or establish execution of tests skipped in short mode.
+Later commits added `make.cmd quality` and the Makefile `quality` target, then
+expanded the gate; the Investigation's missing-entry-point observation and the
+first Build's short-only gate description no longer apply. Both entry points
+delegate to `internal/quality`, which now runs pinned Revive lint, uncached full
+root-module tests with vet, and short tests with vet in three benchmark modules.
+It prepares required Consul, etcd and ZooKeeper services through the existing
+quality owner. See [canonical quality](../internal/quality/README.md) for service
+handling and remaining environment-based skips.
+
 The repository's lint and full-test requirements, including Consul-dependent
-suites, remain requirements; no such run is claimed here. The native owner is
-responsible for canonical quality execution using `.\make.cmd quality` on Windows.
-Its result must retain any lint, full-suite, or service-dependent coverage gaps.
-Ordinary quality does not execute the upstream Lean examples. Executable
-example evaluation and any formal-verification claim remain outstanding.
+suites, remain requirements. Native verification uses `.\make.cmd quality` on
+Windows followed by the `go-lean-example-execution` recipe. No tests, lint, builds
+or Lean checks were run in this agent session, and no passing result is claimed.
+Retain the native quality and example outcomes with this candidate when the
+worker provides them. Until then, execution results and any checked-theorem
+claim remain pending; the source/subset analysis above stands independently.
