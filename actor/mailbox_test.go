@@ -1,154 +1,129 @@
 package actor
 
 import (
-	"fmt"
-	"log"
-	"math/rand"
 	"sync"
 	"testing"
-	"time"
 
 	rbqueue "github.com/Workiva/go-datastructures/queue"
-
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-type invoker struct {
-	count int
-	max   int
-	wg    *sync.WaitGroup
+type recordingInvoker struct {
+	messages []int
 }
 
-func (i *invoker) InvokeSystemMessage(interface{}) {
-	i.count++
-	if i.count == i.max {
-		i.wg.Done()
-	}
-	if i.count > i.max {
-		log.Println("Unexpected data..")
-	}
+func (i *recordingInvoker) InvokeSystemMessage(message interface{}) {
+	i.messages = append(i.messages, message.(int))
 }
 
-func (i *invoker) InvokeUserMessage(interface{}) {
-	i.count++
-	if i.count == i.max {
-		i.wg.Done()
-	}
-	if i.count > i.max {
-		log.Println("Unexpected data..")
-	}
+func (i *recordingInvoker) InvokeUserMessage(message interface{}) {
+	i.messages = append(i.messages, message.(int))
 }
 
-func (*invoker) EscalateFailure(_ interface{}, _ interface{}) {}
+func (*recordingInvoker) EscalateFailure(reason interface{}, _ interface{}) {
+	panic(reason)
+}
 
-func TestUnboundedLockfreeMailboxUsermessageConsistency(t *testing.T) {
-	max := 1000000
-	c := 100
-	var wg sync.WaitGroup
-	wg.Add(1)
-	p := UnboundedLockfree()
-	mi := &invoker{
-		max: max,
-		wg:  &wg,
-	}
-	q := p()
-	q.RegisterHandlers(mi, NewDefaultDispatcher(300))
+// joiningDispatcher lets the test inspect delivery after all scheduled work exits.
+type joiningDispatcher struct {
+	sync.WaitGroup
+}
 
-	for j := 0; j < c; j++ {
-		cmax := max / c
-		go func(j int) {
-			for i := 0; i < cmax; i++ {
-				if rand.Intn(10) == 0 {
-					time.Sleep(time.Duration(rand.Intn(1000)))
-				}
-				q.PostUserMessage(fmt.Sprintf("%v %v", j, i))
+func (d *joiningDispatcher) Schedule(fn func()) {
+	d.Add(1)
+	go func() {
+		defer d.Done()
+		fn()
+	}()
+}
+
+func (*joiningDispatcher) Throughput() int { return 300 }
+
+func TestUnboundedLockfreeMailboxConsistency(t *testing.T) {
+	for _, systemMessages := range []bool{false, true} {
+		name := "user"
+		if systemMessages {
+			name = "system"
+		}
+		t.Run(name, func(t *testing.T) {
+			const producers, messagesPerProducer = 100, 100
+			invoker := &recordingInvoker{}
+			dispatcher := &joiningDispatcher{}
+			mailbox := UnboundedLockfree()()
+			mailbox.RegisterHandlers(invoker, dispatcher)
+			var senders sync.WaitGroup
+			start := make(chan struct{})
+			for producer := 0; producer < producers; producer++ {
+				senders.Add(1)
+				go func(producer int) {
+					defer senders.Done()
+					<-start
+					for i := 0; i < messagesPerProducer; i++ {
+						message := producer*messagesPerProducer + i
+						if systemMessages {
+							mailbox.PostSystemMessage(message)
+						} else {
+							mailbox.PostUserMessage(message)
+						}
+					}
+				}(producer)
 			}
-		}(j)
-	}
-	wg.Wait()
-	time.Sleep(1 * time.Second)
-}
-
-type sysDummy struct {
-	value string
-}
-
-func (*sysDummy) SystemMessage() {
-}
-
-func TestUnboundedLockfreeMailboxSysMessageConsistency(t *testing.T) {
-	max := 1000000
-	c := 100
-	var wg sync.WaitGroup
-	wg.Add(1)
-	p := UnboundedLockfree()
-	mi := &invoker{
-		max: max,
-		wg:  &wg,
-	}
-	q := p()
-	q.RegisterHandlers(mi, NewDefaultDispatcher(300))
-
-	for j := 0; j < c; j++ {
-		cmax := max / c
-		go func(j int) {
-			for i := 0; i < cmax; i++ {
-				if rand.Intn(10) == 0 {
-					time.Sleep(time.Duration(rand.Intn(100)))
-				}
-				q.PostSystemMessage(
-					&sysDummy{
-						value: fmt.Sprintf("%v %v", j, i),
-					})
+			close(start)
+			senders.Wait()
+			// No producer can Schedule after this point. Join the consumers too.
+			dispatcher.Wait()
+			require.Len(t, invoker.messages, producers*messagesPerProducer)
+			next := make([]int, producers)
+			for _, message := range invoker.messages {
+				require.GreaterOrEqual(t, message, 0)
+				require.Less(t, message, producers*messagesPerProducer)
+				producer := message / messagesPerProducer
+				require.Equal(t, next[producer], message%messagesPerProducer, "producer %d lost, duplicated or reordered a message", producer)
+				next[producer]++
 			}
-		}(j)
+			assert.Zero(t, mailbox.UserMessageCount())
+		})
 	}
-	wg.Wait()
-	time.Sleep(1 * time.Second)
 }
 
 func TestBoundedMailbox(t *testing.T) {
 	size := 3
-	m := boundedMailboxQueue{
+	mailbox := boundedMailboxQueue{
 		userMailbox: rbqueue.NewRingBuffer(uint64(size)),
 		dropping:    false,
 	}
-	m.Push("1")
-	m.Push("2")
-	m.Push("3")
-	assert.Equal(t, "1", m.Pop())
+	mailbox.Push("1")
+	mailbox.Push("2")
+	mailbox.Push("3")
+	assert.Equal(t, "1", mailbox.Pop())
 }
 
 func TestBoundedDroppingMailbox(t *testing.T) {
 	size := 3
-	m := boundedMailboxQueue{
+	mailbox := boundedMailboxQueue{
 		userMailbox: rbqueue.NewRingBuffer(uint64(size)),
 		dropping:    true,
 	}
-	m.Push("1")
-	m.Push("2")
-	m.Push("3")
-	m.Push("4")
-	assert.Equal(t, "2", m.Pop())
+	mailbox.Push("1")
+	mailbox.Push("2")
+	mailbox.Push("3")
+	mailbox.Push("4")
+	assert.Equal(t, "2", mailbox.Pop())
 }
 
 func TestMailboxUserMessageCount(t *testing.T) {
-	max := 10
-	c := 10
-	var wg sync.WaitGroup
-	wg.Add(1)
-	p := UnboundedLockfree()
-	mi := &invoker{
-		max: max,
-		wg:  &wg,
+	const messages = 10
+	invoker := &recordingInvoker{}
+	mailbox := UnboundedLockfree()()
+	mailbox.RegisterHandlers(invoker, NewSynchronizedDispatcher(300))
+	mailbox.PostSystemMessage(suspendMailboxMessage)
+	for i := 0; i < messages; i++ {
+		mailbox.PostUserMessage(i)
 	}
-	q := p()
-	q.RegisterHandlers(mi, NewDefaultDispatcher(300))
-
-	for j := 0; j < c; j++ {
-		q.PostUserMessage(fmt.Sprintf("%v", j))
-	}
-	assert.Equal(t, c, q.UserMessageCount())
-	wg.Wait()
-	time.Sleep(100 * time.Millisecond)
+	assert.Equal(t, messages, mailbox.UserMessageCount())
+	assert.Empty(t, invoker.messages)
+	mailbox.PostSystemMessage(resumeMailboxMessage)
+	assert.Zero(t, mailbox.UserMessageCount())
+	assert.Equal(t, []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, invoker.messages)
 }
