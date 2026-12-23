@@ -1,10 +1,11 @@
-// Command quality runs the root module's short tests and vet checks.
+// Command quality runs repository lint and the root module's full tests and vet checks.
 package main
 
 import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -38,8 +39,18 @@ type results struct {
 }
 
 func main() {
+	lintOnly := flag.Bool("lint-only", false, "run repository lint without tests or services")
+	flag.Parse()
+	lintErr := runLint()
+	if *lintOnly {
+		if lintErr != nil {
+			fmt.Fprintln(os.Stderr, lintErr)
+			os.Exit(1)
+		}
+		return
+	}
 	var report results
-	err := report.run()
+	err := errors.Join(lintErr, report.run())
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
 		err = errors.Join(err, writeEvidence(dir, report, err))
 	}
@@ -54,8 +65,13 @@ func main() {
 	}
 }
 
-func (r *results) run() error {
-	cmd := exec.Command("go", "test", "-json", "-short", "-vet=all", "-timeout=60s", "./...")
+func (r *results) run() (problem error) {
+	cleanup, err := prepareServices()
+	if err != nil {
+		return err
+	}
+	defer func() { problem = errors.Join(problem, cleanup()) }()
+	cmd := exec.Command("go", "test", "-json", "-count=1", "-vet=all", "-timeout=5m", "./...")
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
