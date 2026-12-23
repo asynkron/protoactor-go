@@ -41,6 +41,7 @@ func setActiveSpan(pid *actor.PID, span trace.Span) {
 
 // GetActiveSpan exposes the active span for a given actor.Context.
 // If no span is present a new span is started to avoid returning nil.
+// The caller must end a fallback span; an existing active span is middleware-owned.
 func GetActiveSpan(ctx actor.Context) trace.Span {
 	span := getActiveSpan(ctx.Self())
 	if span == nil {
