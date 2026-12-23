@@ -100,21 +100,24 @@ thread [Actors vs. CSP](https://www.quora.com/Go-programming-language-How-are-Ak
 
 ## Building
 
-You need to ensure that your `$GOPATH` variable is properly set.
+Install Go 1.26.0 or later, as required by [go.mod](go.mod), and Git. Clone the
+repository into a directory of your choice and build the Go module:
 
-Next, install the [standard protocol buffer implementation](https://github.com/google/protobuf) and run the following
-commands to get all the necessary tooling:
-
-```
-go get github.com/asynkron/protoactor-go/...
-cd $GOPATH/src/github.com/asynkron/protoactor-go
-go get ./...
-make
+```sh
+git clone https://github.com/asynkron/protoactor-go.git
+cd protoactor-go
+go build ./...
 ```
 
-After invoking last command you will have generated protobuf definitions and built the project.
+Go downloads the module dependencies as needed. The checkout does not need to be
+under `$GOPATH`. These commands also work on Windows without Make or Cygwin.
 
-Windows users can use Cygwin to run make: [www.cygwin.com](https://www.cygwin.com/)
+The default `make` target runs the same `go build ./...` command and uses the
+checked-in generated protobuf code. Protobuf regeneration is a separate `make proto`
+step that invokes [buildall.sh](buildall.sh). It requires Bash, `protoc`, and the Go
+generator tooling used by the individual build scripts. It also runs
+[modtidy.sh](modtidy.sh) across the repository's modules, so it can change module
+dependency files as well as generated code.
 
 ## Testing
 
