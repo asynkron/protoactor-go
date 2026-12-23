@@ -1,4 +1,4 @@
-.PHONY: all test quality worktree
+.PHONY: all test quality worktree lint
 
 all: build
 
@@ -8,8 +8,8 @@ proto:
 build:
 	@go build ./...
 
-# Short tests with vet in the root module and three benchmark example modules.
-# This does not run interactive examples, revive, race or full service suites.
+# Repository lint, full root tests, and short tests in three benchmark modules, with vet.
+# Required services are prepared automatically; interactive examples are not run.
 quality:
 	@go run ./internal/quality
 
@@ -39,8 +39,7 @@ test-race:
 	@go test $(PACKAGES) -timeout=30s -race
 
 lint:
-	@go install github.com/mgechev/revive@latest
-	@revive -formatter friendly $(PACKAGES)
+	@go run ./internal/quality -lint-only
 
 vet:
 	@go vet $(PACKAGES)

@@ -1,10 +1,11 @@
-// Command quality runs short tests with vet in the root and benchmark modules.
+// Command quality runs repository lint, full root tests, and short benchmark tests with vet.
 package main
 
 import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -38,8 +39,18 @@ type results struct {
 }
 
 func main() {
+	lintOnly := flag.Bool("lint-only", false, "run repository lint without tests or services")
+	flag.Parse()
+	lintErr := runLint()
+	if *lintOnly {
+		if lintErr != nil {
+			fmt.Fprintln(os.Stderr, lintErr)
+			os.Exit(1)
+		}
+		return
+	}
 	var report results
-	err := report.run()
+	err := errors.Join(lintErr, report.run())
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
 		err = errors.Join(err, writeEvidence(dir, report, err))
 	}
@@ -54,7 +65,12 @@ func main() {
 	}
 }
 
-func (r *results) run() error {
+func (r *results) run() (problem error) {
+	cleanup, err := prepareServices()
+	if err != nil {
+		return err
+	}
+	defer func() { problem = errors.Join(problem, cleanup()) }()
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate, without running
 	// their interactive or million-message main programs.
@@ -70,6 +86,9 @@ func (r *results) run() error {
 func (r *results) runModule(module string) error {
 	before := r.Counts
 	cmd := exec.Command("go", "-C", module, "test", "-mod=readonly", "-json", "-short", "-vet=all", "-timeout=60s", "./...")
+	if module == "." {
+		cmd = exec.Command("go", "test", "-json", "-count=1", "-vet=all", "-timeout=5m", "./...")
+	}
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
