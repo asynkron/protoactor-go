@@ -86,15 +86,30 @@ func TestJsonSerializer_InvalidInput(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func TestJsonSerializer_NilJSONMessage(t *testing.T) {
+	var message *JSONMessage
+
+	t.Run("Serialize", func(t *testing.T) {
+		_, _, err := Serialize(message, 1)
+		require.Error(t, err)
+	})
+
+	t.Run("GetTypeName", func(t *testing.T) {
+		_, err := newJSONSerializer().GetTypeName(message)
+		require.Error(t, err)
+	})
+}
+
 func TestProtobufSerializer_Serialize_PID(t *testing.T) {
 	system := actor.NewActorSystem()
 	m := system.NewLocalPID("foo")
-	b, typeName, _ := Serialize(m, 0)
+	b, typeName, err := Serialize(m, 0)
+	require.NoError(t, err)
 	res, err := Deserialize(b, typeName, 0)
+	require.NoError(t, err)
 
-	assert.Nil(t, err)
-
-	typed := res.(*actor.PID)
+	typed, ok := res.(*actor.PID)
+	require.True(t, ok)
 	assert.Equal(t, "actor.PID", typeName)
 	assert.True(t, m.Equal(typed))
 }
