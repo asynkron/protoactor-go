@@ -58,6 +58,19 @@ func TestPlacementActor_HardeningAndSpoofProtection(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "pong", reply)
 
+	// Kubernetes can publish the pod IP while the actor system advertises
+	// a DNS name. Both placement and rebalancing must recognize the local ID.
+	pm.onClusterTopology(&cluster.ClusterTopology{Members: cluster.Members{
+		{Id: sys.ID, Host: "pod-alias", Port: 8080, Kinds: []string{"worker"}},
+	}})
+	activation := &cluster.ActivationRequest{ClusterIdentity: cluster.NewClusterIdentity("worker-1", "worker")}
+	res, err = sys.Root.RequestFuture(pm.placementActor, activation, time.Second).Result()
+	require.NoError(t, err)
+	require.True(t, pid.Equal(res.(*cluster.ActivationResponse).Pid))
+	reply, err = sys.Root.RequestFuture(pid, "ping", time.Second).Result()
+	require.NoError(t, err)
+	require.Equal(t, "pong", reply)
+
 	// Update topology via manager with a remote peer owning a specific identity and verify
 	// placementActor rejects activation requests for identities owned by another member.
 	remotePeer := &cluster.Member{Id: "remote-2", Host: "127.0.0.1", Port: 65000, Kinds: []string{"worker"}}

@@ -109,11 +109,11 @@ func (p *placementActor) onActivationRequest(msg *clustering.ActivationRequest, 
 		return
 	}
 
-	if owner := p.partitionManager.getOwner(msg.ClusterIdentity); owner != p.cluster.ActorSystem.Address() {
+	if owner := p.partitionManager.getOwner(msg.ClusterIdentity); !p.isLocalOwner(owner) {
 		ctx.Logger().Warn("Rejected activation request for identity owned by another member",
 			slog.String("identity", msg.ClusterIdentity.Identity),
 			slog.String("kind", msg.ClusterIdentity.Kind),
-			slog.String("owner", owner),
+			slog.String("ownerID", owner.GetId()),
 			slog.String("me", p.cluster.ActorSystem.Address()))
 		ctx.Respond(&clustering.ActivationResponse{Failed: true})
 		return
@@ -173,10 +173,16 @@ func (p *placementActor) track(key string, identity *clustering.ClusterIdentity,
 	p.pidToKey[pid.Id] = key
 }
 
+// A provider may advertise a pod IP for a system reached by DNS, or
+// supply its own member ID for the system's advertised address.
+func (p *placementActor) isLocalOwner(owner *clustering.Member) bool {
+	system := p.cluster.ActorSystem
+	return owner != nil && (owner.Id == system.ID || owner.Address() == system.Address())
+}
+
 func (p *placementActor) onClusterTopology(routing *clustering.Rendezvous, ctx actor.Context) {
-	myAddress := p.cluster.ActorSystem.Address()
 	for _, meta := range p.actors {
-		if routing.GetByClusterIdentity(meta.ID) != myAddress {
+		if !p.isLocalOwner(routing.GetMemberByClusterIdentity(meta.ID)) {
 			ctx.Poison(meta.PID)
 		}
 	}

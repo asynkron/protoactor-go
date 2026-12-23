@@ -90,27 +90,27 @@ func (pm *Manager) onClusterTopology(topology *clustering.ClusterTopology) {
 	}
 }
 
-func (pm *Manager) getOwner(identity *clustering.ClusterIdentity) string {
+func (pm *Manager) getOwner(identity *clustering.ClusterIdentity) *clustering.Member {
 	routing := pm.rdv.Load()
 	if routing == nil || identity == nil || identity.Kind == "" || identity.Identity == "" {
-		return ""
+		return nil
 	}
-	return routing.GetByClusterIdentity(identity)
+	return routing.GetMemberByClusterIdentity(identity)
 }
 
 // Get resolves the PID responsible for the given cluster identity.
 // Returns nil if the cluster kind is unknown or activation failed.
 func (pm *Manager) Get(identity *clustering.ClusterIdentity) *actor.PID {
-	ownerAddress := pm.getOwner(identity)
+	owner := pm.getOwner(identity)
 	// The owner is a routing snapshot, not an activation lease. Topology changes
 	// must progress while the request waits; existing failure/retry handling
 	// and placement topology messages handle an owner that moves or leaves.
 
-	if ownerAddress == "" {
+	if owner == nil {
 		return nil
 	}
 
-	ownerPID := pm.PidOfActivatorActor(ownerAddress)
+	ownerPID := pm.PidOfActivatorActor(owner.Address())
 	request := &clustering.ActivationRequest{
 		ClusterIdentity: identity,
 		RequestId:       "",

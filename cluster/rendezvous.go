@@ -34,40 +34,45 @@ func NewRendezvous() *Rendezvous {
 
 // GetByClusterIdentity returns the member address responsible for the given identity.
 func (r *Rendezvous) GetByClusterIdentity(ci *ClusterIdentity) string {
+	if owner := r.GetMemberByClusterIdentity(ci); owner != nil {
+		return owner.Address()
+	}
+	return ""
+}
+
+// GetMemberByClusterIdentity returns the owning member from this routing
+// snapshot, or nil if no member hosts the kind. Treat the result as read-only.
+func (r *Rendezvous) GetMemberByClusterIdentity(ci *ClusterIdentity) *Member {
+	if ci == nil {
+		return nil
+	}
 	r.mutex.RLock()
 	defer r.mutex.RUnlock()
 
-	identity := ci.Identity
-	m := r.memberDataByKind(ci.Kind)
-
-	l := len(m)
-
-	if l == 0 {
-		return ""
-	}
-
-	if l == 1 {
-		return m[0].member.Address()
-	}
-
-	keyBytes := []byte(identity)
-
-	var maxScore uint32
-	var maxMember *memberData
-	var score uint32
-
-	for _, node := range m {
-		score = r.hash(node.hashBytes, keyBytes)
-		if score > maxScore {
-			maxScore = score
-			maxMember = node
+	var owner *memberData
+	var key []byte
+	var best uint32
+	for _, node := range r.members {
+		if !node.member.HasKind(ci.Kind) {
+			continue
+		}
+		if owner == nil {
+			owner = node
+			continue
+		}
+		// Avoid hashing or allocating a candidate slice for a single owner.
+		if key == nil {
+			key = []byte(ci.Identity)
+			best = r.hash(owner.hashBytes, key)
+		}
+		if score := r.hash(node.hashBytes, key); score > best {
+			best, owner = score, node
 		}
 	}
-
-	if maxMember == nil {
-		return ""
+	if owner == nil {
+		return nil
 	}
-	return maxMember.member.Address()
+	return owner.member
 }
 
 // GetByIdentity parses a combined kind/identity string and returns the member address.
@@ -78,16 +83,6 @@ func (r *Rendezvous) GetByIdentity(identity string) string {
 		Kind:     parts[0],
 		Identity: parts[1],
 	})
-}
-
-func (r *Rendezvous) memberDataByKind(kind string) []*memberData {
-	m := make([]*memberData, 0)
-	for _, md := range r.members {
-		if md.member.HasKind(kind) {
-			m = append(m, md)
-		}
-	}
-	return m
 }
 
 // UpdateMembers replaces the internal member list used for hashing.
