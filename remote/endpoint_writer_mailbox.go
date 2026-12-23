@@ -32,8 +32,9 @@ type endpointWriterMailbox struct {
 }
 
 func (m *endpointWriterMailbox) PostUserMessage(message interface{}) {
-	// batching mailbox only use the message part
-	m.userMailbox.Push(message)
+	// Unwrap before batching: actor contexts only unwrap the top-level message,
+	// not individual elements of the batch. Delivery metadata lives in remoteDeliver.
+	m.userMailbox.Push(actor.UnwrapEnvelopeMessage(message))
 	m.schedule()
 }
 

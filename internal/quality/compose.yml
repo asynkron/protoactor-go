@@ -1,0 +1,33 @@
+services:
+  consul:
+    image: hashicorp/consul:1.21.4
+    command: agent -dev -client=0.0.0.0
+    ports:
+      - "127.0.0.1::8500"
+    healthcheck:
+      test: ["CMD", "consul", "operator", "raft", "list-peers"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.0
+    command:
+      - /usr/local/bin/etcd
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://127.0.0.1:2379
+    ports:
+      - "127.0.0.1::2379"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
+  zookeeper:
+    image: zookeeper:3.7
+    ports:
+      - "127.0.0.1::2181"
+    healthcheck:
+      test: ["CMD", "zkServer.sh", "status"]
+      interval: 1s
+      timeout: 5s
+      retries: 60

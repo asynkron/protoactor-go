@@ -14,7 +14,7 @@ require github.com/asynkron/protoactor-go v0.0.0-20240408071539-f4cee9b2a813
 require github.com/lmittmann/tint v1.1.2
 
 require (
-	github.com/Workiva/go-datastructures v1.1.7 // indirect
+	github.com/Workiva/go-datastructures v1.1.8 // indirect
 	github.com/armon/go-metrics v0.4.1 // indirect
 	github.com/asynkron/gofun v0.0.0-20220329210725-34fed760f4c2 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect

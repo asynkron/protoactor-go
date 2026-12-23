@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-health-evidence-limits",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "title": "Retained quality and cleanup scores do not establish healthy dev",
+  "summary": "Five failed executions have unknown quality outcomes, while cleanup scores cover only 49 of 483 files (10.14%). Together these independent observations leave dev health unverified; neither zero classified verification failures nor zero high-priority scores establishes a pass or defect absence.",
+  "component": "Repository health evidence",
+  "derived_from": [
+    "quality-20261222t152701z",
+    "project-health-fd022e45e73b2fb5652b0363ab89e1523f5ac520"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 quality fact at merge revision 8ee4c470baa1980aa854178f1294d9a33389399b",
+      "path": "docs/control-center/facts/raw/quality/quality-20261222t152701z.json"
+    },
+    {
+      "label": "Original quality evidence at merge revision 8ee4c470baa1980aa854178f1294d9a33389399b",
+      "path": "docs/control-center/evidence/quality/quality-20261222t152701z.json"
+    },
+    {
+      "label": "Direct level-0 cleanup-priority fact at merge revision fe1f1b67730d67db46020a8575cedb804e89bb3f",
+      "path": "docs/control-center/facts/raw/project-health/project-health-fd022e45e73b2fb5652b0363ab89e1523f5ac520.json"
+    },
+    {
+      "label": "Original cleanup-priority evidence at merge revision fe1f1b67730d67db46020a8575cedb804e89bb3f",
+      "path": "docs/control-center/evidence/project-health/project-health-fd022e45e73b2fb5652b0363ab89e1523f5ac520.json"
+    }
+  ],
+  "body": "Decision: the retained evidence from asynkron/protoactor-go on dev and its own Faktorial project does not support declaring dev healthy or a release verified. This level-1 synthesis combines two distinct level-0 observations: native quality execution records and CodeGraph/Git cleanup-priority measurements. They inform the same decision but do not describe a shared verified revision or runtime population.\n\nQuality provenance: quality-20261222t152701z and its linked original evidence were merged at 8ee4c470baa1980aa854178f1294d9a33389399b and collected at 2026-12-22T15:27:01.906143324Z. Recounting the five retained run-quality records gives 5/5 execution states fail (100%), 5/5 quality_outcome unknown and 5/5 parser_status unknown, with zero parsed runs. Record 12402 refers to revision 1e6fdb9cbc357503c8d0c25ff0281f722844ba9e; 12401 to eeb45e8345aff2ffa3934c8fda4f3b84a47a2b5c; 12400 to 28267b1126a3ba5482104b06b3dece06a2db9018; 12399 to 94e45377b852108422eb781620fd1b394881d2fb; and 12398 to b03de480e87419d8da3d262b2c6eda9e968166be. All have population task. The raw summary's zero verification failures reflects no classified failures among zero parsed runs, not successful quality. Failure causes are absent, so five failed executions do not prove five product regressions.\n\nQuality sampling limits: the retained query covers three days with limit 50, total_count 5 and has_more false. These are retained task records, not proof of complete dev, release or running-process coverage. The bounded timing sample for record 12402 uses durable_quality_run_fallback and contains zero complete timed Go test events; zero failed timing events cannot establish passing tests or latency. Failed cases cover parsed results only, and parent and child failures may overlap. The longest execution is 2655 ms; this is not a test-performance measurement.\n\nCleanup provenance: project-health-fd022e45e73b2fb5652b0363ab89e1523f5ac520 and its linked original evidence were merged at fe1f1b67730d67db46020a8575cedb804e89bb3f and collected at 2026-12-22T15:26:36.3876103Z. The map and measurement revision is fd022e45e73b2fb5652b0363ab89e1523f5ac520, with a 30-day Git activity window. Recalculation gives 49/483 scored = 10.1449275362% (10.14%) and (483 - 49)/483 = 434/483 unscored = 89.8550724638% (89.86%). This is cleanup-score completeness, not test coverage. The root is partial, warning_count is 4, and the ranked list is truncated to ten files with partial_lower_bound evidence. CodeGraph file measurements are partial; measurements may lag main.\n\nContrary evidence and interpretation: none of the 49 scored files has high cleanup priority, with a highest score of 36.163362161858416. That is limited reassuring evidence about relative cleanup priority within the scored population, not defect absence across 483 files. Conversely, all five quality executions failed, which argues against treating the collection as a clean verification history, but unknown failure classification prevents attributing those failures to product behavior. Cleanup priority cannot establish a defect, and its absence cannot establish test success. The two collection times are close, but their different revisions, populations and measurement processes cannot be combined into a release-readiness claim.\n\nNext discriminating measurement: a parsed native quality result tied to a known dev revision, with explicit execution/parser status, observed test results and failure attribution, plus cleanup-score completeness and warning details tied to that same revision, would distinguish product failures from execution/evidence gaps and show the remaining unmeasured scope. Release and production-process health would still require evidence for those populations. No fresh sampling, collector repair or follow-up evaluation is performed or assigned here; Outcome Reviews owns follow-up evaluations."
+}

@@ -14,6 +14,7 @@ type echoActor struct {
 	sender *actor.PID
 }
 
+// Receive establishes the reply target and echoes each benchmark ping.
 func (state *echoActor) Receive(context actor.Context) {
 	switch msg := context.Message().(type) {
 	case *messages.StartRemote:
@@ -34,14 +35,11 @@ func main() {
 			actor.WithMailbox(actor.Bounded(1000000)))
 
 	system := actor.NewActorSystem()
+	defer system.Shutdown()
 	r := remote.NewRemote(system, remote.Configure("127.0.0.1", 12000 /*, remote.WithCallOptions(grpc.UseCompressor(gzip.Name))*/))
 	r.Register("echo", props)
 	r.Start()
-
-	rootContext := system.Root
-
-	rootContext.SpawnNamed(props, "remote")
+	defer r.Shutdown(true)
 
 	console.ReadLine()
-	r.Shutdown(true)
 }

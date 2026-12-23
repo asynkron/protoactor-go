@@ -7,14 +7,17 @@ import (
 	"github.com/asynkron/protoactor-go/extensions"
 )
 
+// PubSubDeliveryName is the member-local actor name used for pubsub delivery.
 const PubSubDeliveryName = "$pubsub-delivery"
 
 var pubsubExtensionID = extensions.NextExtensionID()
 
+// PubSub registers and starts the cluster's member-local delivery actor.
 type PubSub struct {
 	cluster *Cluster
 }
 
+// NewPubSub creates and registers the cluster's pubsub extension.
 func NewPubSub(cluster *Cluster) *PubSub {
 	p := &PubSub{
 		cluster: cluster,
@@ -35,10 +38,12 @@ func (p *PubSub) Start() {
 	p.cluster.Logger().Info("Started Cluster PubSub")
 }
 
+// ExtensionID returns the pubsub actor-system extension identifier.
 func (p *PubSub) ExtensionID() extensions.ExtensionID {
 	return pubsubExtensionID
 }
 
+// PubSubConfig configures subscriber delivery timeouts.
 type PubSubConfig struct {
 	// SubscriberTimeout is a timeout used when delivering a message batch to a subscriber. Default is 5s.
 	//

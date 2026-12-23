@@ -6,6 +6,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// BatchingProducerConfigOption customizes a batching producer's configuration.
 type BatchingProducerConfigOption func(config *BatchingProducerConfig)
 
 // WithBatchingProducerBatchSize sets maximum size of the published batch. Default: 2000.
@@ -41,15 +42,15 @@ func WithBatchingProducerOnPublishingError(onPublishingError PublishingErrorHand
 	}
 }
 
-// WithBatchingProducerLogThrottle sets a throttle for logging from this producer. By default, a throttle shared between all instances of
-// BatchingProducer is used, that allows for 10 events in 10 seconds.
+// WithBatchingProducerLogThrottle sets a throttle for logging from this producer.
+// Each producer defaults to a throttle with a 10-event, one-second window.
 func WithBatchingProducerLogThrottle(logThrottle actor.ShouldThrottle) BatchingProducerConfigOption {
 	return func(config *BatchingProducerConfig) {
 		config.LogThrottle = logThrottle
 	}
 }
 
-// WithBatchingProducerPublisherIdleTimeout sets an optional idle timeout which will specify to the `IPublisher` how long it should wait before invoking clean
+// WithBatchingProducerPublisherIdleTimeout sets an optional idle timeout which will specify to the Publisher how long it should wait before invoking clean
 // up code to recover resources.
 func WithBatchingProducerPublisherIdleTimeout(publisherIdleTimeout time.Duration) BatchingProducerConfigOption {
 	return func(config *BatchingProducerConfig) {
@@ -57,6 +58,7 @@ func WithBatchingProducerPublisherIdleTimeout(publisherIdleTimeout time.Duration
 	}
 }
 
+// PublishingErrorDecision specifies a retry delay or one of the shared failure decisions.
 type PublishingErrorDecision struct {
 	Delay time.Duration
 }

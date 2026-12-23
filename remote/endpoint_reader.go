@@ -2,6 +2,7 @@ package remote
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 
@@ -37,18 +38,24 @@ func newEndpointReader(r *Remote) *endpointReader {
 	}
 }
 
+// Receive decodes incoming batches and releases the reader registration on exit.
 func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 	disconnectChan := make(chan bool, 1)
+	readerDone := make(chan struct{})
 	s.remote.edpManager.endpointReaderConnections.Store(stream, disconnectChan)
 	defer func() {
+		s.remote.edpManager.endpointReaderConnections.Delete(stream)
+		close(readerDone)
 		s.remote.Logger().Info("EndpointReader is closing")
-		close(disconnectChan)
 	}()
 
 	go func() {
-		// endpointManager sends true
-		// endpointReader sends false
-		if <-disconnectChan {
+		// The manager may have loaded this channel before unregistration. Never
+		// close a channel it can still send to; readerDone owns local completion.
+		select {
+		case <-readerDone:
+			return
+		case <-disconnectChan:
 			s.remote.Logger().Debug("EndpointReader is telling to remote that it's leaving")
 			err := stream.Send(&RemoteMessage{
 				MessageType: &RemoteMessage_DisconnectRequest{
@@ -58,9 +65,6 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to send disconnection message", slog.Any("error", err))
 			}
-		} else {
-			s.remote.edpManager.endpointReaderConnections.Delete(stream)
-			s.remote.Logger().Debug("EndpointReader removed active endpoint from endpointManager")
 		}
 	}()
 
@@ -69,7 +73,6 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 		switch {
 		case errors.Is(err, io.EOF):
 			s.remote.Logger().Info("EndpointReader stream closed")
-			disconnectChan <- false
 			return nil
 		case err != nil:
 			s.remote.Logger().Info("EndpointReader failed to read", slog.Any("error", err))
@@ -121,27 +124,39 @@ func (s *endpointReader) OnConnectRequest(stream Remoting_ReceiveServer, c *Conn
 	return false, nil
 }
 
-func (s *endpointReader) onMessageBatch(m *MessageBatch) error {
-	var (
-		sender *actor.PID
-		target *actor.PID
-	)
+func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
+	if batch == nil {
+		return errors.New("nil message batch")
+	}
 
-	for _, envelope := range m.Envelopes {
+	for i, envelope := range batch.Envelopes {
+		if envelope == nil {
+			return fmt.Errorf("nil envelope at index %d", i)
+		}
+		// Validate peer-supplied references before indexing, cloning or decoding.
+		// Sender zero is the no-sender sentinel; other sender indexes are one-based.
+		if envelope.Sender < 0 || int64(envelope.Sender) > int64(len(batch.Senders)) {
+			return fmt.Errorf("envelope %d: invalid sender index %d", i, envelope.Sender)
+		}
+		if envelope.Sender > 0 && batch.Senders[envelope.Sender-1] == nil {
+			return fmt.Errorf("envelope %d: nil sender at index %d", i, envelope.Sender)
+		}
+		if envelope.Target < 0 || int64(envelope.Target) >= int64(len(batch.Targets)) {
+			return fmt.Errorf("envelope %d: invalid target index %d", i, envelope.Target)
+		}
+		if envelope.TypeId < 0 || int64(envelope.TypeId) >= int64(len(batch.TypeNames)) {
+			return fmt.Errorf("envelope %d: invalid type index %d", i, envelope.TypeId)
+		}
 		data := envelope.MessageData
 
-		sender = deserializeSender(envelope.Sender, envelope.SenderRequestId, m.Senders)
-		target = deserializeTarget(envelope.Target, envelope.TargetRequestId, m.Targets, s.remote.actorSystem.Address())
-		if target == nil {
-			s.remote.Logger().Error("EndpointReader received message with unknown target", slog.Int("target", int(envelope.Target)), slog.Int("targetRequestId", int(envelope.TargetRequestId)))
-			return errors.New("unknown target")
-		}
+		sender := deserializeSender(envelope.Sender, envelope.SenderRequestId, batch.Senders)
+		target := deserializeTarget(envelope.Target, envelope.TargetRequestId, batch.Targets, s.remote.actorSystem.Address())
 
-		typeName := m.TypeNames[envelope.TypeId]
+		typeName := batch.TypeNames[envelope.TypeId]
 		if s.remote.metricsEnabled {
-			_ctx := context.Background()
+			ctx := context.Background()
 			attrs := append(actor.SystemLabels(s.remote.actorSystem), attribute.String("messagetype", typeName))
-			s.remote.metrics.RemoteDeserializedMessageCount.Add(_ctx, 1, metric.WithAttributes(attrs...))
+			s.remote.metrics.RemoteDeserializedMessageCount.Add(ctx, 1, metric.WithAttributes(attrs...))
 		}
 
 		message, err := Deserialize(data, typeName, envelope.SerializerId)
@@ -200,11 +215,11 @@ func (s *endpointReader) onMessageBatch(m *MessageBatch) error {
 	return nil
 }
 
-func deserializeSender(index int32, requestID uint32, arr []*actor.PID) *actor.PID {
+func deserializeSender(index int32, requestID uint32, senders []*actor.PID) *actor.PID {
 	if index == 0 {
 		return nil
 	}
-	pid := arr[index-1]
+	pid := senders[index-1]
 
 	// if request id is used, clone the PID first so we don't corrupt the lookup
 	if requestID > 0 {
@@ -214,8 +229,8 @@ func deserializeSender(index int32, requestID uint32, arr []*actor.PID) *actor.P
 	return pid
 }
 
-func deserializeTarget(index int32, requestID uint32, arr []string, address string) *actor.PID {
-	pid := actor.NewPID(address, arr[index])
+func deserializeTarget(index int32, requestID uint32, targets []string, address string) *actor.PID {
+	pid := actor.NewPID(address, targets[index])
 	pid.RequestId = requestID
 	return pid
 }

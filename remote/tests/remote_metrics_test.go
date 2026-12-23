@@ -4,12 +4,11 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"sync"
 	"testing"
-	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
 	remote "github.com/asynkron/protoactor-go/remote"
-	"github.com/asynkron/protoactor-go/testkit"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
@@ -27,45 +26,74 @@ func newSystem(provider *sdkmetric.MeterProvider) *actor.ActorSystem {
 }
 
 func TestRemoteMetrics(t *testing.T) {
+	testContext := t.Context()
+	if deadline, ok := t.Deadline(); ok {
+		var cancel context.CancelFunc
+		testContext, cancel = context.WithDeadline(testContext, deadline)
+		defer cancel()
+	}
 	reader := sdkmetric.NewManualReader()
 	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
+	previousProvider := otel.GetMeterProvider()
 	otel.SetMeterProvider(provider)
+	t.Cleanup(func() {
+		otel.SetMeterProvider(previousProvider)
+		if err := provider.Shutdown(context.Background()); err != nil {
+			t.Errorf("shutdown metrics provider: %v", err)
+		}
+	})
 
 	system1 := newSystem(provider)
+	t.Cleanup(system1.Shutdown)
 	remote1 := remote.NewRemote(system1, remote.Configure("127.0.0.1", 0))
 	remote1.Start()
-	defer system1.Shutdown()
+	stopRemote1 := sync.OnceFunc(func() { remote1.Shutdown(true) })
+	t.Cleanup(stopRemote1)
 
 	system2 := newSystem(provider)
+	t.Cleanup(system2.Shutdown)
 	remote2 := remote.NewRemote(system2, remote.Configure("127.0.0.1", 0))
-	// collect mailbox stats to determine when the request is handled
-	stats := testkit.NewTestMailboxStats(func(m interface{}) bool {
-		_, ok := m.(*remote.ActorPidRequest)
-		return ok
-	})
+	handled := make(chan struct{}, 1)
 	remote2.Register("echo", actor.PropsFromFunc(func(ctx actor.Context) {
 		switch ctx.Message().(type) {
 		case *remote.ActorPidRequest:
-			// no-op
-			return
+			handled <- struct{}{}
 		}
-	}, testkit.WithReceiveStats(stats)))
+	}))
 	remote2.Start()
-	defer system2.Shutdown()
+	stopRemote2 := sync.OnceFunc(func() { remote2.Shutdown(true) })
+	t.Cleanup(stopRemote2)
 
-	resp, err := remote1.Spawn(system2.Address(), "echo", time.Second)
-	if err != nil {
-		t.Fatalf("spawn: %v", err)
+	// Exercise the real activation protocol without imposing a cold-connection
+	// latency requirement on a metrics test. Only the test runner's deadline
+	// guards hangs; a reply actor observes completion instead of a timed Future.
+	responses := make(chan *remote.ActorPidResponse, 1)
+	reply := system1.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
+		if response, ok := ctx.Message().(*remote.ActorPidResponse); ok {
+			responses <- response
+		}
+	}))
+	t.Cleanup(func() { system1.Root.Stop(reply) })
+	system1.Root.RequestWithCustomSender(remote1.ActivatorForAddress(system2.Address()), &remote.ActorPidRequest{Kind: "echo"}, reply)
+	var resp *remote.ActorPidResponse
+	select {
+	case resp = <-responses:
+	case <-testContext.Done():
+		t.Fatalf("remote activation did not complete: %v", testContext.Err())
 	}
-	if resp.Pid == nil {
-		t.Fatalf("expected pid from spawn")
+	if resp.Pid == nil || resp.StatusCode != remote.ResponseStatusCodeOK.ToInt32() {
+		t.Fatalf("remote activation failed: %v", resp)
 	}
 
 	system1.Root.Send(resp.Pid, &remote.ActorPidRequest{})
-	<-stats.Reset // wait for the remote actor to handle the request
+	select {
+	case <-handled:
+	case <-testContext.Done():
+		t.Fatalf("remote actor did not handle the request: %v", testContext.Err())
+	}
 
-	remote1.Shutdown(true)
-	remote2.Shutdown(true)
+	stopRemote1()
+	stopRemote2()
 
 	var rm metricdata.ResourceMetrics
 	if err := reader.Collect(context.Background(), &rm); err != nil {

@@ -22,8 +22,10 @@ type MemberList struct {
 
 	eventSteam        *eventstream.EventStream
 	topologyConsensus ConsensusHandler
+	membershipSub     *eventstream.Subscription
 }
 
+// NewMemberList creates an empty topology and subscribes to membership gossip.
 func NewMemberList(cluster *Cluster) *MemberList {
 	memberList := &MemberList{
 		cluster:              cluster,
@@ -31,7 +33,7 @@ func NewMemberList(cluster *Cluster) *MemberList {
 		memberStrategyByKind: make(map[string]MemberStrategy),
 		eventSteam:           cluster.ActorSystem.EventStream,
 	}
-	memberList.eventSteam.Subscribe(func(evt interface{}) {
+	memberList.membershipSub = memberList.eventSteam.Subscribe(func(evt interface{}) {
 		switch t := evt.(type) {
 		case *GossipUpdate:
 			if t.Key != "topology" {
@@ -55,7 +57,7 @@ func NewMemberList(cluster *Cluster) *MemberList {
 }
 
 func (ml *MemberList) stopMemberList() {
-	// ml.cluster.ActorSystem.EventStream.Unsubscribe(ml.membershipSub)
+	ml.eventSteam.Unsubscribe(ml.membershipSub)
 }
 
 // InitializeTopologyConsensus registers a consensus check for the cluster topology hash.
@@ -70,6 +72,7 @@ func (ml *MemberList) InitializeTopologyConsensus() {
 	})
 }
 
+// TopologyConsensus returns the current consensus topology hash, if established.
 func (ml *MemberList) TopologyConsensus(ctx context.Context) (uint64, bool) {
 	result, ok := ml.topologyConsensus.TryGetConsensus(ctx)
 	if ok {
@@ -81,6 +84,7 @@ func (ml *MemberList) TopologyConsensus(ctx context.Context) (uint64, bool) {
 	return 0, false
 }
 
+// GetActivatorMember selects an activator address for a cluster kind.
 func (ml *MemberList) GetActivatorMember(kind string, requestSourceAddress string) string {
 	ml.mutex.RLock()
 	defer ml.mutex.RUnlock()
@@ -93,14 +97,17 @@ func (ml *MemberList) GetActivatorMember(kind string, requestSourceAddress strin
 	return res
 }
 
+// Length returns the number of active members.
 func (ml *MemberList) Length() int {
 	return ml.members.Len()
 }
 
+// Members returns the current member set.
 func (ml *MemberList) Members() *MemberSet {
 	return ml.members
 }
 
+// UpdateClusterTopology applies a complete provider snapshot and publishes changes.
 func (ml *MemberList) UpdateClusterTopology(members Members) {
 	ml.mutex.Lock()
 	defer ml.mutex.Unlock()
@@ -193,6 +200,7 @@ func (ml *MemberList) getTopologyChanges(members Members) (topology *ClusterTopo
 	return topology, false, active, joined, left
 }
 
+// TerminateMember publishes endpoint termination for the supplied member.
 func (ml *MemberList) TerminateMember(m *Member) {
 	// tell the world that this endpoint should is no longer relevant
 	ml.cluster.ActorSystem.EventStream.Publish(&remote.EndpointTerminatedEvent{
@@ -200,6 +208,7 @@ func (ml *MemberList) TerminateMember(m *Member) {
 	})
 }
 
+// BroadcastEvent sends an event to current members, optionally including this node.
 func (ml *MemberList) BroadcastEvent(message interface{}, includeSelf bool) {
 	for _, m := range ml.members.members {
 		if !includeSelf && m.Id == ml.cluster.ActorSystem.ID {
@@ -211,6 +220,7 @@ func (ml *MemberList) BroadcastEvent(message interface{}, includeSelf bool) {
 	}
 }
 
+// ContainsMemberID reports whether the member is in the current topology.
 func (ml *MemberList) ContainsMemberID(memberID string) bool {
 	return ml.members.ContainsID(memberID)
 }

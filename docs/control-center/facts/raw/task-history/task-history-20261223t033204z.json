@@ -1,0 +1,33 @@
+{
+  "component": "Task history",
+  "evidence": [
+    {
+      "label": "Task history · 2026-12-23T03:32:04.6567842Z",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t033204z.json"
+    }
+  ],
+  "id": "task-history-20261223t033204z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "automation_children": 0,
+    "closed": 2,
+    "closure_lead_seconds": [
+      6801,
+      7631
+    ],
+    "confirmed_closures": 2,
+    "disputed": 0,
+    "linked_prs": 2,
+    "observed_at": "2026-12-23T03:32:04.6567842Z",
+    "open": 0,
+    "records": 2,
+    "stored_state_differences": 0,
+    "unknown_closure_time": 0
+  },
+  "schema_version": "fact.v2",
+  "source_type": "task-history",
+  "state": "observed",
+  "summary": "2 changed tasks, 2 confirmed closures and 0 disputed states.",
+  "title": "Task history · 2026-12-23 03:32 UTC"
+}

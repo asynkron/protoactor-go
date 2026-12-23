@@ -6,119 +6,178 @@ import (
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
-	"github.com/stretchr/testify/assert"
 )
 
-var system = actor.NewActorSystem()
+// deliveryContext observes the scheduler's SenderContext boundary without
+// involving an actor mailbox or duplicating actor delivery behavior.
+type deliveryContext struct {
+	actor.SenderContext
+	deliver func(request bool, pid *actor.PID, message interface{})
+}
+
+func (c *deliveryContext) Send(pid *actor.PID, message interface{}) {
+	c.deliver(false, pid, message)
+}
+
+func (c *deliveryContext) Request(pid *actor.PID, message interface{}) {
+	c.deliver(true, pid, message)
+}
 
 func TestNewTimerScheduler(t *testing.T) {
-	// Advance time only when the timer and the actor have finished processing
-	// the current tick. OS scheduling delays must not change the message count.
-	run := func(t *testing.T, name string, test func(*testing.T)) {
-		t.Run(name, func(t *testing.T) { synctest.Test(t, test) })
+	const delay = time.Second
+	const interval = 2 * time.Second
+	tests := []struct {
+		name     string
+		request  bool
+		repeated bool
+		schedule func(*TimerScheduler, *actor.PID, interface{}) CancelFunc
+	}{
+		{"send once", false, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+			return s.SendOnce(delay, pid, message)
+		}},
+		{"request once", true, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+			return s.RequestOnce(delay, pid, message)
+		}},
+		{"send repeatedly", false, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+			return s.SendRepeatedly(delay, interval, pid, message)
+		}},
+		{"request repeatedly", true, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+			return s.RequestRepeatedly(delay, interval, pid, message)
+		}},
 	}
-
-	newActor := func(t *testing.T, n int) (pid *actor.PID, ch chan struct{}) {
-		ch = make(chan struct{}, n)
-		props := actor.PropsFromFunc(func(c actor.Context) {
-			switch c.Message().(type) {
-			case string:
-				select {
-				case ch <- struct{}{}:
-				default:
-					t.Errorf("exceeeded expected count %d", n)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			for _, override := range []bool{false, true} {
+				name := "supplied sender"
+				if override {
+					name = "WithContext override"
 				}
+				t.Run(name, func(t *testing.T) {
+					synctest.Test(t, func(t *testing.T) {
+						pid := actor.NewPID("test", "target")
+						message := &struct{ value string }{"hello"}
+						calls := 0
+						sender := &deliveryContext{deliver: func(request bool, gotPID *actor.PID, gotMessage interface{}) {
+							calls++
+							if request != test.request || gotPID != pid || gotMessage != message {
+								t.Error("delivery changed dispatch, PID or message identity")
+							}
+						}}
+						s := NewTimerScheduler(sender)
+						if override {
+							unused := &deliveryContext{deliver: func(bool, *actor.PID, interface{}) {
+								t.Error("used constructor sender after WithContext override")
+							}}
+							s = NewTimerScheduler(unused, WithContext(sender))
+						}
+						cancel := test.schedule(s, pid, message)
+						defer cancel()
+						synctest.Wait()
+						if calls != 0 {
+							t.Fatal("delivered before initial delay")
+						}
+						// These are virtual timer deadlines, not wall-clock speed limits.
+						time.Sleep(delay)
+						synctest.Wait()
+						if calls != 1 {
+							t.Fatalf("initial deliveries = %d, want 1", calls)
+						}
+						time.Sleep(interval)
+						synctest.Wait()
+						want := 1
+						if test.repeated {
+							want = 2
+						}
+						if calls != want {
+							t.Fatalf("deliveries after interval = %d, want %d", calls, want)
+						}
+						cancel()
+						cancel()
+						time.Sleep(interval)
+						synctest.Wait()
+						if calls != want {
+							t.Fatal("delivered after cancellation")
+						}
+					})
+				})
 			}
-		})
-		pid = system.Root.Spawn(props)
-		t.Cleanup(func() { system.Root.Stop(pid) })
-		return pid, ch
-	}
-
-	// check verifies the number of times ch receives a message matches exp
-	// and executes once more to ensure no further messages are received
-	check := func(t *testing.T, ch chan struct{}, cancel CancelFunc, exp int) {
-		got := 0
-		for i := 0; i < exp+1; i++ {
-			select {
-			case <-ch:
-				got++
-				if got == exp {
+			t.Run("cancel before firing", func(t *testing.T) {
+				synctest.Test(t, func(t *testing.T) {
+					sender := &deliveryContext{deliver: func(bool, *actor.PID, interface{}) {
+						t.Error("cancelled schedule delivered")
+					}}
+					cancel := test.schedule(NewTimerScheduler(sender), actor.NewPID("test", "target"), "hello")
 					cancel()
-				}
-			case <-time.After(3 * time.Millisecond):
-				if got != exp {
-					assert.Fail(t, "failed to receive message")
-				}
-			}
-		}
-		cancel()
-		assert.Equal(t, exp, got)
+					cancel()
+					time.Sleep(delay + interval)
+					synctest.Wait()
+				})
+			})
+		})
 	}
+}
 
-	t.Run("does", func(t *testing.T) {
-		run(t, "send once", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 1)
-			tok := s.SendOnce(1*time.Millisecond, pid, "hello")
-
-			check(t, ch, tok, 1)
+func TestRepeatingTimerCancellationDuringDelivery(t *testing.T) {
+	for _, fromCallback := range []bool{false, true} {
+		name := "concurrent cancellation"
+		if fromCallback {
+			name = "callback cancellation"
+		}
+		t.Run(name, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				entered := make(chan struct{})
+				release := make(chan struct{})
+				var schedule *repeatingTimer
+				schedule = startTimer(0, time.Hour, func() {
+					close(entered)
+					<-release
+					if fromCallback {
+						schedule.cancel()
+						schedule.cancel()
+					}
+				})
+				defer schedule.cancel()
+				<-entered
+				if !fromCallback {
+					// Must return while delivery is blocked, without joining it.
+					schedule.cancel()
+					schedule.cancel()
+				}
+				close(release)
+				synctest.Wait()
+				// Observe the actual runtime timer resource after callback completion.
+				// No delivery-count assertion can detect a cancelled but rearmed timer.
+				if schedule.timer.Stop() {
+					t.Fatal("cancelled callback left an armed interval timer")
+				}
+			})
 		})
+	}
+}
 
-		run(t, "send repeatedly", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 5)
-			tok := s.SendRepeatedly(1*time.Millisecond, 1*time.Millisecond, pid, "hello")
-			check(t, ch, tok, 5)
+func TestRepeatingTimerFixedDelay(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const interval = time.Second
+		entered := make(chan time.Time, 2)
+		release := make(chan struct{})
+		schedule := startTimer(0, interval, func() {
+			entered <- time.Now()
+			<-release
 		})
-
-		run(t, "request once", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 1)
-			tok := s.RequestOnce(1*time.Millisecond, pid, "hello")
-
-			check(t, ch, tok, 1)
-		})
-
-		run(t, "request repeatedly", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 5)
-			tok := s.RequestRepeatedly(1*time.Millisecond, 1*time.Millisecond, pid, "hello")
-			check(t, ch, tok, 5)
-		})
-	})
-
-	t.Run("does not", func(t *testing.T) {
-		run(t, "send once", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 1)
-			cancel := s.SendOnce(1*time.Millisecond, pid, "hello")
-			cancel()
-			check(t, ch, cancel, 0)
-		})
-
-		run(t, "send repeatedly", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 5)
-			cancel := s.SendRepeatedly(1*time.Millisecond, 1*time.Millisecond, pid, "hello")
-			cancel()
-			check(t, ch, cancel, 0)
-		})
-
-		run(t, "request once", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 1)
-			cancel := s.RequestOnce(1*time.Millisecond, pid, "hello")
-			cancel()
-			check(t, ch, cancel, 0)
-		})
-
-		run(t, "request repeatedly", func(t *testing.T) {
-			s := NewTimerScheduler(system.Root)
-			pid, ch := newActor(t, 5)
-			cancel := s.RequestRepeatedly(1*time.Millisecond, 1*time.Millisecond, pid, "hello")
-			cancel()
-			check(t, ch, cancel, 0)
-		})
+		defer schedule.cancel()
+		first := <-entered
+		// Hold delivery for several virtual intervals. It must not overlap or
+		// consume the next interval while the supplied sender is still running.
+		time.Sleep(3 * interval)
+		synctest.Wait()
+		if len(entered) != 0 {
+			t.Fatal("overlapping repeating delivery")
+		}
+		close(release)
+		synctest.Wait()
+		second := <-entered
+		if second.Sub(first) != 4*interval {
+			t.Fatalf("next delivery at %v, want callback completion plus interval", second.Sub(first))
+		}
 	})
 }

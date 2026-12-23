@@ -1,11 +1,35 @@
 package main
 
 import (
+	"encoding/json"
+	"errors"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 )
+
+func TestPrerequisiteFailureCannotPublishCompleteEvidence(t *testing.T) {
+	const failure = "required prerequisite failed"
+	dir := t.TempDir()
+	report := results{Counts: counts{Total: 1, Passed: 1}}
+	if err := writeEvidence(dir, report, errors.New(failure)); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "go-tests.quality-evidence.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var envelope map[string]any
+	if err := json.Unmarshal(data, &envelope); err != nil {
+		t.Fatal(err)
+	}
+	if envelope["status"] != "translation_failed" || envelope["reason"] != failure || envelope["payload"] != nil {
+		t.Fatalf("prerequisite failure published acceptance evidence: %s", data)
+	}
+}
 
 func TestInterleavedPackages(t *testing.T) {
 	stream := strings.NewReader(`
@@ -59,5 +83,19 @@ func TestIncompleteResultsCannotMatchBaseline(t *testing.T) {
 				t.Fatalf("accepted partial result: %+v", report)
 			}
 		})
+	}
+}
+
+func TestLaterModuleCannotHideEmptyResults(t *testing.T) {
+	var report results
+	const complete = `{"Action":"start","Package":"root"}
+		{"Action":"run","Package":"root","Test":"TestSend"}
+		{"Action":"pass","Package":"root","Test":"TestSend"}
+		{"Action":"pass","Package":"root"}`
+	if err := report.collect(strings.NewReader(complete), io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if err := report.collect(strings.NewReader(`{"Action":"start","Package":"nested"}{"Action":"skip","Package":"nested"}`), io.Discard); err == nil {
+		t.Fatal("earlier tests masked an empty nested-module result")
 	}
 }

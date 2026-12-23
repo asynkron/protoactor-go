@@ -1,0 +1,96 @@
+{
+  "schema_version": "docs.feature-user-stories.v2",
+  "generated_from": "docs/features/features.json",
+  "identity_policy": "Preserve published feature/story IDs; never reuse removed IDs.",
+  "features": [
+    {
+      "id": "F1",
+      "document": "docs/features/kubernetes-namespace.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Start Kubernetes discovery in the intended namespace.",
+        "current_limitations": "Resolved namespace is retained after initialization; no namespace reconfiguration API is provided. Precedence combinations are source-reviewed rather than individually mapped to tests.",
+        "entry_points": [
+          "kubernetes-new",
+          "kubernetes-new-with-config",
+          "kubernetes-new-with-client",
+          "kubernetes-with-namespace",
+          "kubernetes-start-member",
+          "kubernetes-start-client"
+        ],
+        "failure_behavior": "StartMember and StartClient return an error when the namespace is unresolved.",
+        "recovery": "Set WithNamespace or POD_NAMESPACE, or mount a readable nonempty namespace file; retry startup.",
+        "roles": [
+          "cluster operator"
+        ],
+        "runtime_owners": [
+          "cluster/clusterproviders/k8s/k8s_provider.go"
+        ],
+        "principal_states": [
+          "namespace unresolved",
+          "namespace resolved"
+        ],
+        "outcome_signals": [
+          "Startup returns a namespace error if resolution fails."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_stories": [
+        {
+          "id": "F1-US1",
+          "title": "Resolve the Kubernetes provider namespace",
+          "role": "cluster operator",
+          "action": "Configure the namespace before provider startup",
+          "benefit": "Discover cluster pods in the intended namespace",
+          "status": "current",
+          "preconditions": [
+            "A Kubernetes client and valid cluster configuration are available."
+          ],
+          "flow": [
+            "Apply options at construction.",
+            "Call StartMember or StartClient.",
+            "Resolve namespace before starting the monitor."
+          ],
+          "variants": [
+            "Explicit option",
+            "POD_NAMESPACE",
+            "Serviceaccount namespace file"
+          ],
+          "expected_outcome": "The first nonempty trimmed namespace is selected.",
+          "failure_behavior": "Both startup modes return a namespace resolution error if the fallback cannot be read or is empty.",
+          "recovery": "Provide a namespace and retry startup.",
+          "entry_point_refs": [
+            "kubernetes-with-namespace",
+            "kubernetes-start-member",
+            "kubernetes-start-client"
+          ],
+          "source_anchors": [
+            "cluster/clusterproviders/k8s/options.go",
+            "cluster/clusterproviders/k8s/k8s_provider.go"
+          ],
+          "test_references": [
+            {
+              "path": "cluster/clusterproviders/k8s/k8s_provider_unit_test.go",
+              "name": "TestInit_FailsClosedWithoutNamespace",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Both startup modes reject unresolved namespace configuration. Inspected test-source reference, not an execution receipt."
+            },
+            {
+              "path": "cluster/clusterproviders/k8s/k8s_provider_unit_test.go",
+              "name": "TestInit_ReadsAndTrimsNamespaceFile",
+              "framework": "go",
+              "evidence_type": "technical",
+              "supports": "Initialization reads and trims namespace-file contents. Inspected test-source reference, not an execution receipt."
+            }
+          ]
+        }
+      ],
+      "user_story_documents": [
+        "docs/features/user-stories/F1-US1.md"
+      ]
+    }
+  ]
+}

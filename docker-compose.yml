@@ -1,15 +1,19 @@
 # docker-compose up -d
 # @see https://docs.docker.com/compose/compose-file/
-version: '3.4'
 services:
   consul:
     container_name: dev-consul
-    image: consul:1.10
+    image: hashicorp/consul:1.21.4
     restart: unless-stopped
     ports:
       - 8500:8500
       - 8600:8600/udp
-    command: agent -server -ui -node=server-1 -bootstrap-expect=1 -client=0.0.0.0
+    command: agent -dev -client=0.0.0.0
+    healthcheck:
+      test: ["CMD-SHELL", "consul operator raft list-peers | grep -q leader"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
 
 
   etcd:
@@ -30,6 +34,11 @@ services:
         --initial-cluster node1=http://127.0.0.1:2380
         --auto-compaction-mode=periodic 
         --auto-compaction-retention=30m
+    healthcheck:
+      test: ["CMD", "etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
 
   zookeeper:
     container_name: dev-zookeeper
@@ -37,3 +46,8 @@ services:
     restart: unless-stopped
     ports:
       - 8000:2181
+    healthcheck:
+      test: ["CMD", "zkServer.sh", "status"]
+      interval: 1s
+      timeout: 5s
+      retries: 60
