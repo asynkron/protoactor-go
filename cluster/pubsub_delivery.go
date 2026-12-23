@@ -31,30 +31,29 @@ func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 			return
 		}
 		topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}
-		siList := batch.Subscribers.Subscribers
+		subscribers := batch.Subscribers.Subscribers
 
-		invalidDeliveries := make([]*SubscriberDeliveryReport, 0, len(siList))
+		var invalidDeliveries []*SubscriberDeliveryReport
 
 		type futureWithIdentity struct {
 			future   actor.Future
 			identity *SubscriberIdentity
 		}
-		futureList := make([]futureWithIdentity, 0, len(siList))
-		for _, identity := range siList {
-			f := p.DeliverBatch(c, topicBatch, identity)
-			if f != nil {
-				futureList = append(futureList, futureWithIdentity{future: f, identity: identity})
+		pending := make([]futureWithIdentity, 0, len(subscribers))
+		for _, identity := range subscribers {
+			if future := p.DeliverBatch(c, topicBatch, identity); future != nil {
+				pending = append(pending, futureWithIdentity{future: future, identity: identity})
 			}
 		}
 
-		for _, fWithIdentity := range futureList {
-			_, err := fWithIdentity.future.Result()
+		for _, delivery := range pending {
+			_, err := delivery.future.Result()
 			identityLog := func(err error) {
 				if p.shouldThrottle() == actor.Open {
-					if fWithIdentity.identity.GetPid() != nil {
-						c.Logger().Error("Pub-sub message failed to deliver to PID", slog.String("pid", fWithIdentity.identity.GetPid().String()), slog.Any("error", err))
-					} else if fWithIdentity.identity.GetClusterIdentity() != nil {
-						c.Logger().Error("Pub-sub message failed to deliver to cluster identity", slog.String("cluster identity", fWithIdentity.identity.GetClusterIdentity().String()), slog.Any("error", err))
+					if pid := delivery.identity.GetPid(); pid != nil {
+						c.Logger().Error("Pub-sub message failed to deliver to PID", slog.String("pid", pid.String()), slog.Any("error", err))
+					} else if identity := delivery.identity.GetClusterIdentity(); identity != nil {
+						c.Logger().Error("Pub-sub message failed to deliver to cluster identity", slog.String("cluster identity", identity.String()), slog.Any("error", err))
 					}
 				}
 			}
@@ -74,20 +73,25 @@ func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 				}
 			}
 			if status != DeliveryStatus_Delivered {
-				invalidDeliveries = append(invalidDeliveries, &SubscriberDeliveryReport{Status: status, Subscriber: fWithIdentity.identity})
+				invalidDeliveries = append(invalidDeliveries, &SubscriberDeliveryReport{Status: status, Subscriber: delivery.identity})
 			}
 		}
 
 		if len(invalidDeliveries) > 0 {
 			cluster := GetCluster(c.ActorSystem())
-			// we use cluster.Call to locate the topic actor in the cluster
-			_, _ = cluster.Request(batch.Topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: invalidDeliveries})
+			if cluster != nil && batch.Topic != "" && !cluster.ActorSystem.IsStopped() {
+				// The topic owns cleanup. Its reply need not block delivery of the next batch.
+				_, _ = cluster.RequestFuture(batch.Topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: invalidDeliveries})
+			}
 		}
 	}
 }
 
 // DeliverBatch delivers PubSubAutoRespondBatch to SubscriberIdentity.
 func (p *PubSubMemberDeliveryActor) DeliverBatch(c actor.Context, batch *PubSubAutoRespondBatch, s *SubscriberIdentity) actor.Future {
+	if _, valid := subscriberKeyOf(s); !valid || batch == nil {
+		return nil
+	}
 	if pid := s.GetPid(); pid != nil {
 		return p.DeliverToPid(c, batch, pid)
 	}
@@ -97,16 +101,23 @@ func (p *PubSubMemberDeliveryActor) DeliverBatch(c actor.Context, batch *PubSubA
 	return nil
 }
 
-// DeliverToPid delivers PubSubAutoRespondBatch to PID.
+// DeliverToPid delivers a batch only to a PID on this actor system.
 func (p *PubSubMemberDeliveryActor) DeliverToPid(c actor.Context, batch *PubSubAutoRespondBatch, pid *actor.PID) actor.Future {
+	if batch == nil || pid == nil || pid.Id == "" || pid.Address != c.ActorSystem().Address() {
+		return nil
+	}
 	return c.RequestFuture(pid, batch, p.subscriberTimeout)
 }
 
 // DeliverToClusterIdentity delivers PubSubAutoRespondBatch to ClusterIdentity.
 func (p *PubSubMemberDeliveryActor) DeliverToClusterIdentity(c actor.Context, batch *PubSubAutoRespondBatch, ci *ClusterIdentity) actor.Future {
 	cluster := GetCluster(c.ActorSystem())
-	// deliver to virtual actor
-	// delivery should always be possible, since a virtual actor always exists
+	if cluster == nil || batch == nil || ci == nil || ci.Identity == "" || ci.Kind == "" {
+		return nil
+	}
 	pid := cluster.Get(ci.Identity, ci.Kind)
+	if pid == nil {
+		return nil
+	}
 	return c.RequestFuture(pid, batch, p.subscriberTimeout)
 }

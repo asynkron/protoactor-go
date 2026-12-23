@@ -31,7 +31,7 @@ func (b *PubSubBatch) Serialize() (remote.RootSerialized, error) {
 	}
 	batch := &PubSubBatchTransport{
 		TypeNames: make([]string, 0),
-		Envelopes: make([]*PubSubEnvelope, 0),
+		Envelopes: make([]*PubSubEnvelope, 0, len(b.Envelopes)),
 	}
 
 	for _, envelope := range b.Envelopes {
@@ -177,7 +177,7 @@ func (b *PubSubAutoRespondBatch) GetAutoResponse(_ actor.Context) interface{} {
 
 // GetMessages returns the message.
 func (b *PubSubAutoRespondBatch) GetMessages() []interface{} {
-	var messages []interface{}
+	messages := make([]interface{}, 0, len(b.Envelopes))
 	for _, envelope := range b.Envelopes {
 		messages = append(messages, envelope)
 	}

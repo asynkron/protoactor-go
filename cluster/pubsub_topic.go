@@ -16,17 +16,19 @@ const TopicActorKind = "prototopic"
 // TopicActor manages subscriptions and publishes messages for a topic.
 type TopicActor struct {
 	topic                string
-	subscribers          map[subscribeIdentityStruct]*SubscriberIdentity
+	subscribers          map[subscriberKey]*SubscriberIdentity
 	subscriptionStore    KeyValueStore[*Subscribers]
 	topologySubscription *eventstream.Subscription
 	shouldThrottle       actor.ShouldThrottle
+	idleTimeoutSet       bool
+	loaded               bool
 }
 
 // NewTopicActor creates a new TopicActor using the provided store and logger.
 func NewTopicActor(store KeyValueStore[*Subscribers], logger *slog.Logger) *TopicActor {
 	return &TopicActor{
 		subscriptionStore: store,
-		subscribers:       make(map[subscribeIdentityStruct]*SubscriberIdentity),
+		subscribers:       make(map[subscriberKey]*SubscriberIdentity),
 		shouldThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, count int32) {
 			logger.Info("[TopicActor] Throttled logs", slog.Int("count", int(count)))
 		}),
@@ -38,7 +40,7 @@ func (t *TopicActor) Receive(c actor.Context) {
 	switch msg := c.Message().(type) {
 	case *actor.Started:
 		t.onStarted(c)
-	case *actor.Stopping:
+	case *actor.Stopping, *actor.Restarting:
 		t.onStopping(c)
 	case *actor.ReceiveTimeout:
 		t.onReceiveTimeout(c)
@@ -52,27 +54,26 @@ func (t *TopicActor) Receive(c actor.Context) {
 		t.onPubSubBatch(c, msg)
 	case *NotifyAboutFailingSubscribersRequest:
 		t.onNotifyAboutFailingSubscribers(c, msg)
-	case *ClusterTopology:
-		t.onClusterTopologyChanged(c, msg)
+	case localClusterTopology:
+		t.onClusterTopologyChanged(c, msg.ClusterTopology)
 	}
 }
 
 func (t *TopicActor) onStarted(c actor.Context) {
-	t.topic = GetClusterIdentity(c).Identity
-	t.topologySubscription = c.ActorSystem().EventStream.Subscribe(func(evt interface{}) {
-		if clusterTopology, ok := evt.(*ClusterTopology); ok {
-			c.Send(c.Self(), clusterTopology)
+	identity := GetClusterIdentity(c)
+	if identity == nil || identity.Identity == "" {
+		c.Logger().Error("Missing topic identity")
+		c.Stop(c.Self())
+		return
+	}
+	t.topic = identity.Identity
+	root, self := c.ActorSystem().Root, c.Self()
+	t.topologySubscription = c.ActorSystem().EventStream.Subscribe(func(evt any) {
+		if topology, ok := evt.(*ClusterTopology); ok && topology != nil {
+			root.Send(self, localClusterTopology{topology})
 		}
 	})
-
-	sub := t.loadSubscriptions(t.topic, c.Logger())
-	if sub.Subscribers != nil {
-		for _, subscriber := range sub.Subscribers {
-			t.subscribers[newSubscribeIdentityStruct(subscriber)] = subscriber
-		}
-	}
-	t.unsubscribeSubscribersOnMembersThatLeft(c)
-
+	t.loadSubscriptions(c.Logger())
 	c.Logger().Debug("Topic started", slog.String("topic", t.topic))
 }
 
@@ -88,52 +89,35 @@ func (t *TopicActor) onReceiveTimeout(c actor.Context) {
 }
 
 func (t *TopicActor) onInitialize(c actor.Context, msg *Initialize) {
-	if msg.IdleTimeout != nil {
-		duration := msg.IdleTimeout.AsDuration()
-		if duration > 0 {
-			c.SetReceiveTimeout(duration)
+	if !t.idleTimeoutSet && msg.GetIdleTimeout() != nil {
+		if duration := msg.IdleTimeout.AsDuration(); duration > 0 {
+			c.SetReceiveTimeout(max(time.Second, duration))
+			t.idleTimeoutSet = true
 		}
 	}
 	c.Respond(&Acknowledge{})
 }
 
-type pidAndSubscriber struct {
-	pid        *actor.PID
-	subscriber *SubscriberIdentity
-}
-
-// onPubSubBatch handles a PubSubBatch message, sends the message to all subscribers
+// Group subscribers by destination so one request delivers a whole batch.
 func (t *TopicActor) onPubSubBatch(c actor.Context, batch *PubSubBatch) {
-	// map subscribers to map[address][](pid, subscriber)
-	members := make(map[string][]pidAndSubscriber)
+	if batch == nil || !t.loadSubscriptions(c.Logger()) {
+		c.Respond(&PublishResponse{Status: PublishStatus_Failed})
+		return
+	}
+	members := make(map[string][]*SubscriberIdentity)
 	for _, identity := range t.subscribers {
-		pid := t.getPID(c, identity)
-		if pid != nil {
-			members[pid.Address] = append(members[pid.Address], pidAndSubscriber{pid: pid, subscriber: identity})
+		if pid := t.getPID(c, identity); pid != nil {
+			members[pid.Address] = append(members[pid.Address], identity)
 		}
 	}
-
-	// send message to each member
-	for address, member := range members {
-		subscribersOnMember := t.getSubscribersForAddress(member)
-		deliveryMessage := &DeliverBatchRequest{
-			Subscribers: subscribersOnMember,
+	for address, subscribers := range members {
+		c.Send(actor.NewPID(address, PubSubDeliveryName), &DeliverBatchRequest{
+			Subscribers: &Subscribers{Subscribers: subscribers},
 			PubSubBatch: batch,
 			Topic:       t.topic,
-		}
-		deliveryPid := actor.NewPID(address, PubSubDeliveryName)
-		c.Send(deliveryPid, deliveryMessage)
+		})
 	}
 	c.Respond(&PublishResponse{})
-}
-
-// getSubscribersForAddress returns the subscribers for the given member list
-func (t *TopicActor) getSubscribersForAddress(members []pidAndSubscriber) *Subscribers {
-	subscribers := make([]*SubscriberIdentity, len(members))
-	for i, member := range members {
-		subscribers[i] = member.subscriber
-	}
-	return &Subscribers{Subscribers: subscribers}
 }
 
 // getPID returns the PID of the subscriber
@@ -142,31 +126,33 @@ func (t *TopicActor) getPID(c actor.Context, subscriber *SubscriberIdentity) *ac
 		return pid
 	}
 
-	return t.getClusterIdentityPid(c, subscriber.GetClusterIdentity())
-}
-
-// getClusterIdentityPid returns the PID of the clusterIdentity actor
-func (t *TopicActor) getClusterIdentityPid(c actor.Context, identity *ClusterIdentity) *actor.PID {
-	if identity == nil {
+	identity := subscriber.GetClusterIdentity()
+	cluster := GetCluster(c.ActorSystem())
+	if identity == nil || cluster == nil {
 		return nil
 	}
-
-	return GetCluster(c.ActorSystem()).Get(identity.Identity, identity.Kind)
+	return cluster.Get(identity.Identity, identity.Kind)
 }
 
 // onNotifyAboutFailingSubscribers handles a NotifyAboutFailingSubscribersRequest message
 func (t *TopicActor) onNotifyAboutFailingSubscribers(c actor.Context, msg *NotifyAboutFailingSubscribersRequest) {
-	t.unsubscribeUnreachablePidSubscribers(c, msg.InvalidDeliveries)
-	t.logDeliveryErrors(msg.InvalidDeliveries, c.Logger())
+	reports := msg.GetInvalidDeliveries()
+	t.unsubscribeUnreachablePidSubscribers(c, reports)
+	t.logDeliveryErrors(reports, c.Logger())
 	c.Respond(&NotifyAboutFailingSubscribersResponse{})
 }
 
 // logDeliveryErrors logs the delivery errors in one log line
 func (t *TopicActor) logDeliveryErrors(reports []*SubscriberDeliveryReport, logger *slog.Logger) {
 	if len(reports) > 0 && t.shouldThrottle() == actor.Open {
-		subscribers := make([]string, len(reports))
-		for i, report := range reports {
-			subscribers[i] = report.Subscriber.String()
+		subscribers := make([]string, 0, len(reports))
+		for _, report := range reports {
+			if _, valid := subscriberKeyOf(report.GetSubscriber()); valid {
+				subscribers = append(subscribers, report.Subscriber.String())
+			}
+		}
+		if len(subscribers) == 0 {
+			return
 		}
 		logger.Error("Topic following subscribers could not process the batch", slog.String("topic", t.topic), slog.Any("subscribers", subscribers))
 	}
@@ -174,10 +160,12 @@ func (t *TopicActor) logDeliveryErrors(reports []*SubscriberDeliveryReport, logg
 
 // unsubscribeUnreachablePidSubscribers deletes all subscribers that have a PID that is unreachable
 func (t *TopicActor) unsubscribeUnreachablePidSubscribers(c actor.Context, allInvalidDeliveryReports []*SubscriberDeliveryReport) {
-	subscribers := make([]subscribeIdentityStruct, 0, len(allInvalidDeliveryReports))
+	subscribers := make([]subscriberKey, 0, len(allInvalidDeliveryReports))
 	for _, r := range allInvalidDeliveryReports {
-		if r.Subscriber.GetPid() != nil && r.Status == DeliveryStatus_SubscriberNoLongerReachable {
-			subscribers = append(subscribers, newSubscribeIdentityStruct(r.Subscriber))
+		if key, ok := subscriberKeyOf(r.GetSubscriber()); ok && key.address != "" && r.Status == DeliveryStatus_SubscriberNoLongerReachable {
+			if sender := c.Sender(); sender != nil && sender.Address == key.address {
+				subscribers = append(subscribers, key)
+			}
 		}
 	}
 	t.removeSubscribers(subscribers, c.Logger())
@@ -185,18 +173,20 @@ func (t *TopicActor) unsubscribeUnreachablePidSubscribers(c actor.Context, allIn
 
 // onClusterTopologyChanged handles a ClusterTopology message
 func (t *TopicActor) onClusterTopologyChanged(ctx actor.Context, msg *ClusterTopology) {
-	if len(msg.Left) > 0 {
+	if len(msg.GetLeft()) > 0 {
 		addressMap := make(map[string]struct{})
 		for _, member := range msg.Left {
-			addressMap[member.Address()] = struct{}{}
+			if member != nil {
+				addressMap[member.Address()] = struct{}{}
+			}
 		}
 
-		subscribersThatLeft := make([]subscribeIdentityStruct, 0, len(msg.Left))
+		subscribersThatLeft := make([]subscriberKey, 0, len(msg.Left))
 
-		for identityStruct, identity := range t.subscribers {
+		for key, identity := range t.subscribers {
 			if pid := identity.GetPid(); pid != nil {
 				if _, ok := addressMap[pid.Address]; ok {
-					subscribersThatLeft = append(subscribersThatLeft, identityStruct)
+					subscribersThatLeft = append(subscribersThatLeft, key)
 				}
 			}
 		}
@@ -204,137 +194,145 @@ func (t *TopicActor) onClusterTopologyChanged(ctx actor.Context, msg *ClusterTop
 	}
 }
 
-// unsubscribeSubscribersOnMembersThatLeft removes subscribers that are on members that left the clusterIdentity
-func (t *TopicActor) unsubscribeSubscribersOnMembersThatLeft(c actor.Context) {
-	members := GetCluster(c.ActorSystem()).MemberList.Members()
-	activeMemberAddresses := make(map[string]struct{})
-	for _, member := range members.Members() {
-		activeMemberAddresses[member.Address()] = struct{}{}
+func (t *TopicActor) removeSubscribers(keys []subscriberKey, logger *slog.Logger) {
+	if len(keys) == 0 || !t.loadSubscriptions(logger) {
+		return
 	}
-
-	subscribersThatLeft := make([]subscribeIdentityStruct, 0)
-	for s := range t.subscribers {
-		if s.isPID {
-			if _, ok := activeMemberAddresses[s.pid.address]; !ok {
-				subscribersThatLeft = append(subscribersThatLeft, s)
-			}
+	var removed []*SubscriberIdentity
+	for _, key := range keys {
+		if subscriber, ok := t.subscribers[key]; ok {
+			removed = append(removed, subscriber)
+			delete(t.subscribers, key)
 		}
 	}
-	t.removeSubscribers(subscribersThatLeft, c.Logger())
-}
-
-// removeSubscribers remove subscribers from the topic
-func (t *TopicActor) removeSubscribers(subscribersThatLeft []subscribeIdentityStruct, logger *slog.Logger) {
-	if len(subscribersThatLeft) > 0 {
-		for _, subscriber := range subscribersThatLeft {
-			delete(t.subscribers, subscriber)
+	if len(removed) == 0 {
+		return
+	}
+	if err := t.saveSubscriptionsInTopicActor(logger); err != nil {
+		for _, subscriber := range removed {
+			key, _ := subscriberKeyOf(subscriber)
+			t.subscribers[key] = subscriber
 		}
-		if t.shouldThrottle() == actor.Open {
-			// slog json handler cannot print private fields
-			ids := make([]string, 0, len(subscribersThatLeft))
-			for _, subscriber := range subscribersThatLeft {
-				if subscriber.isPID {
-					ids = append(ids, subscriber.pid.id)
-				} else {
-					ids = append(ids, subscriber.clusterIdentity.identity)
-				}
-			}
-			logger.Warn("Topic removed subscribers, because they are dead or they are on members that left the clusterIdentity:", slog.String("topic", t.topic), slog.Any("subscribers", ids))
-		}
-		t.saveSubscriptionsInTopicActor(logger)
+		return
+	}
+	if t.shouldThrottle() == actor.Open {
+		logger.Warn("Topic removed unreachable subscribers", slog.String("topic", t.topic), slog.Int("count", len(removed)))
 	}
 }
 
-// loadSubscriptions loads the subscriptions for the topic from the subscription store
-func (t *TopicActor) loadSubscriptions(topic string, logger *slog.Logger) *Subscribers {
-	// TODO: cancellation logic config?
-	state, err := t.subscriptionStore.Get(context.Background(), topic)
+// A client has a delivery actor but is absent from the member list. Retain
+// persisted client PIDs until an explicit departure or failed delivery.
+// Retry a failed load before accepting a write to avoid erasing saved state.
+func (t *TopicActor) loadSubscriptions(logger *slog.Logger) bool {
+	if t.loaded {
+		return true
+	}
+	state, err := t.subscriptionStore.Get(context.Background(), t.topic)
 	if err != nil {
 		if t.shouldThrottle() == actor.Open {
-			logger.Error("Error when loading subscriptions", slog.String("topic", topic), slog.Any("error", err))
+			logger.Error("Error loading subscriptions", slog.String("topic", t.topic), slog.Any("error", err))
 		}
-		return &Subscribers{}
+		return false
 	}
-	if state == nil {
-		return &Subscribers{}
+	for _, subscriber := range state.GetSubscribers() {
+		if key, ok := subscriberKeyOf(subscriber); ok {
+			t.subscribers[key] = subscriber
+		}
 	}
-	logger.Debug("Loaded subscriptions for topic", slog.String("topic", topic), slog.Any("subscriptions", state))
-	return state
+	t.loaded = true
+	return true
 }
 
-// saveSubscriptionsInTopicActor saves the TopicActor.subscribers for the TopicActor.topic to the subscription store
-func (t *TopicActor) saveSubscriptionsInTopicActor(logger *slog.Logger) {
+func (t *TopicActor) saveSubscriptionsInTopicActor(logger *slog.Logger) error {
 	subscribers := &Subscribers{Subscribers: maps.Values(t.subscribers)}
-
-	// TODO: cancellation logic config?
-	logger.Debug("Saving subscriptions for topic", slog.String("topic", t.topic), slog.Any("subscriptions", subscribers))
 	err := t.subscriptionStore.Set(context.Background(), t.topic, subscribers)
 	if err != nil && t.shouldThrottle() == actor.Open {
-		logger.Error("Error when saving subscriptions", slog.String("topic", t.topic), slog.Any("error", err))
+		logger.Error("Error saving subscriptions", slog.String("topic", t.topic), slog.Any("error", err))
 	}
+	return err
 }
 
 func (t *TopicActor) onUnsubscribe(c actor.Context, msg *UnsubscribeRequest) {
-	delete(t.subscribers, newSubscribeIdentityStruct(msg.Subscriber))
-	t.saveSubscriptionsInTopicActor(c.Logger())
+	key, ok := subscriberKeyOf(msg.GetSubscriber())
+	if !ok {
+		c.Respond(NewGrainErrorResponse(ErrorReason_INVALID_ARGUMENT, "invalid subscriber"))
+		return
+	}
+	if !t.loadSubscriptions(c.Logger()) {
+		c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not load subscriptions"))
+		return
+	}
+	if previous, found := t.subscribers[key]; found {
+		delete(t.subscribers, key)
+		if err := t.saveSubscriptionsInTopicActor(c.Logger()); err != nil {
+			t.subscribers[key] = previous
+			c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not remove subscription"))
+			return
+		}
+	}
 	c.Respond(&UnsubscribeResponse{})
 }
 
 func (t *TopicActor) onSubscribe(c actor.Context, msg *SubscribeRequest) {
-	t.subscribers[newSubscribeIdentityStruct(msg.Subscriber)] = msg.Subscriber
-	c.Logger().Debug("Topic subscribed", slog.String("topic", t.topic), slog.Any("subscriber", msg.Subscriber))
-	t.saveSubscriptionsInTopicActor(c.Logger())
+	key, ok := subscriberKeyOf(msg.GetSubscriber())
+	if !ok {
+		c.Respond(NewGrainErrorResponse(ErrorReason_INVALID_ARGUMENT, "invalid subscriber"))
+		return
+	}
+	if key.address != "" && !canSubscribeAt(c, key.address) {
+		c.Respond(NewGrainErrorResponse(ErrorReason_PERMISSION_DENIED, "unknown subscriber address"))
+		return
+	}
+	if !t.loadSubscriptions(c.Logger()) {
+		c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not load subscriptions"))
+		return
+	}
+	if _, found := t.subscribers[key]; !found {
+		t.subscribers[key] = msg.Subscriber
+		if err := t.saveSubscriptionsInTopicActor(c.Logger()); err != nil {
+			delete(t.subscribers, key)
+			c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not save subscription"))
+			return
+		}
+	}
 	c.Respond(&SubscribeResponse{})
 }
 
-// pidStruct is a struct that represents a PID
-// It is used to implement the comparison interface
-type pidStruct struct {
+// Clients may register PIDs at their own address. A separate destination
+// must belong to this node or a member in the provider's current snapshot.
+func canSubscribeAt(c actor.Context, address string) bool {
+	if sender := c.Sender(); sender != nil && sender.Address == address {
+		return true
+	}
+	system := c.ActorSystem()
+	if address == system.Address() {
+		return true
+	}
+	cluster := GetCluster(system)
+	return cluster != nil && cluster.MemberList != nil && cluster.memberIDAt(address) != ""
+}
+
+// Address distinguishes a PID from a virtual identity. Keep each field
+// separate to avoid collisions between dotted IDs and provider addresses.
+type subscriberKey struct {
 	address   string
 	id        string
-	requestId uint32
+	requestID uint32
+	kind      string
 }
 
-// newPIDStruct creates a new pidStruct from a *actor.PID
-func newPidStruct(pid *actor.PID) pidStruct {
-	return pidStruct{
-		address:   pid.Address,
-		id:        pid.Id,
-		requestId: pid.RequestId,
-	}
-}
-
-type clusterIdentityStruct struct {
-	identity string
-	kind     string
-}
-
-// newClusterIdentityStruct creates a new clusterIdentityStruct from a *ClusterIdentity
-func newClusterIdentityStruct(clusterIdentity *ClusterIdentity) clusterIdentityStruct {
-	return clusterIdentityStruct{
-		identity: clusterIdentity.Identity,
-		kind:     clusterIdentity.Kind,
-	}
-}
-
-// subscriberIdentityStruct is a struct that represents a SubscriberIdentity
-// It is used to implement the comparison interface
-type subscribeIdentityStruct struct {
-	isPID           bool
-	pid             pidStruct
-	clusterIdentity clusterIdentityStruct
-}
-
-// newSubscriberIdentityStruct creates a new subscriberIdentityStruct from a *SubscriberIdentity
-func newSubscribeIdentityStruct(subscriberIdentity *SubscriberIdentity) subscribeIdentityStruct {
-	if subscriberIdentity.GetPid() != nil {
-		return subscribeIdentityStruct{
-			isPID: true,
-			pid:   newPidStruct(subscriberIdentity.GetPid()),
+func subscriberKeyOf(subscriber *SubscriberIdentity) (subscriberKey, bool) {
+	switch identity := subscriber.GetIdentity().(type) {
+	case *SubscriberIdentity_Pid:
+		if identity != nil && identity.Pid.GetId() != "" && identity.Pid.Address != "" {
+			pid := identity.Pid
+			return subscriberKey{address: pid.Address, id: pid.Id, requestID: pid.RequestId}, true
+		}
+	case *SubscriberIdentity_ClusterIdentity:
+		if identity != nil && identity.ClusterIdentity.GetIdentity() != "" && identity.ClusterIdentity.Kind != "" {
+			ci := identity.ClusterIdentity
+			return subscriberKey{id: ci.Identity, kind: ci.Kind}, true
 		}
 	}
-	return subscribeIdentityStruct{
-		isPID:           false,
-		clusterIdentity: newClusterIdentityStruct(subscriberIdentity.GetClusterIdentity()),
-	}
+	return subscriberKey{}, false
 }
