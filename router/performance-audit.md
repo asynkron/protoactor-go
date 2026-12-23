@@ -147,3 +147,18 @@ detector, benchmarks, or nested-module suites. No extra recipe is invented here.
 Repository Consul-dependent tests require a dev agent; availability and execution
 are unverified in this session. Native failures or service skips must be reported
 from the verifier's retained evidence, not inferred as passing.
+
+Native verification of candidate `fe648e03` subsequently reported 350 passed,
+one failed and two skipped; the named failure was
+`actor.TestActorContext_Forward`. The retained log omitted assertion details and
+reported 293 dropped output lines, so its exact failing assertion is unknown.
+Source inspection found a three-millisecond request expiry and uncollected actors
+in that case. The bounded verification repair replaces its timing-dependent
+request with explicit reply completion through real actors, checks forwarded
+message/sender/header preservation, and joins actor cleanup. The test runner
+bounds hangs; no forwarding latency threshold, retry or quarantine is added.
+No actor runtime implementation changes are included. This repairs the concrete
+failing test under the test-value policy without expanding the routing audit.
+The refreshed candidate still requires ordinary native quality; these retained
+counts are not a pass for the repaired commit. Baseline status and service
+availability were not established by that run's retained evidence.

@@ -174,32 +174,49 @@ func TestActorContext_Respond(t *testing.T) {
 
 func TestActorContext_Forward(t *testing.T) {
 	t.Parallel()
-	// Defined a response actor
-	// It simply responds to the string message
-	responder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
-		if m, ok := ctx.Message().(string); ok {
-			ctx.Respond(fmt.Sprintf("Got a string: %v", m))
+	sys := NewActorSystem()
+	root := sys.Root
+	type forwardedReply struct {
+		message string
+		sender  *PID
+		trace   string
+	}
+	replies := make(chan forwardedReply, 1)
+	requester := root.Spawn(PropsFromFunc(func(ctx Context) {
+		if reply, ok := ctx.Message().(forwardedReply); ok {
+			replies <- reply
 		}
 	}))
+	t.Cleanup(func() { _ = root.StopFuture(requester).Wait() })
+	responder := root.Spawn(PropsFromFunc(func(ctx Context) {
+		if message, ok := ctx.Message().(string); ok {
+			var trace string
+			if header := ctx.MessageHeader(); header != nil {
+				trace = header.Get("trace")
+			}
+			ctx.Respond(forwardedReply{message: message, sender: ctx.Sender(), trace: trace})
+		}
+	}))
+	t.Cleanup(func() { _ = root.StopFuture(responder).Wait() })
 
-	// Defined a forwarder actor
-	// It simply forward the string message to responder
-	forwarder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
+	forwarder := root.Spawn(PropsFromFunc(func(ctx Context) {
 		if _, ok := ctx.Message().(string); ok {
 			ctx.Forward(responder)
 		}
 	}))
+	t.Cleanup(func() { _ = root.StopFuture(forwarder).Wait() })
 
-	// Send a message to the responder using Request
-	// The responder should send something back.
-	timeout := 3 * time.Millisecond
-	res, err := rootContext.RequestFuture(forwarder, "hello", timeout).Result()
-	assert.Nil(t, err)
-	assert.NotNil(t, res)
-
-	resStr, ok := res.(string)
-	assert.True(t, ok)
-	assert.Equal(t, "Got a string: hello", resStr)
+	root.Send(forwarder, &MessageEnvelope{
+		Message: "hello",
+		Sender:  requester,
+		Header:  messageHeader{"trace": "forwarded"},
+	})
+	// Reply arrival establishes completion; the test runner bounds hangs.
+	// Forwarding has no three-millisecond latency contract.
+	reply := <-replies
+	assert.Equal(t, "hello", reply.message)
+	assert.Equal(t, requester, reply.sender)
+	assert.Equal(t, "forwarded", reply.trace)
 }
 
 func BenchmarkActorContext_ProcessMessageWithMiddleware(b *testing.B) {
