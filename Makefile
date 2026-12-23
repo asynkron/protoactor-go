@@ -37,8 +37,7 @@ test-race:
 	@go test $(PACKAGES) -timeout=30s -race
 
 lint:
-	@go install github.com/mgechev/revive@latest
-	@revive -formatter friendly $(PACKAGES)
+	@go run ./internal/quality -lint
 
 vet:
 	@go vet $(PACKAGES)

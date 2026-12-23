@@ -1,10 +1,11 @@
-// Command quality runs the root module's short tests and vet checks.
+// Command quality runs revive, full root-module tests, and vet checks.
 package main
 
 import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"os"
@@ -38,8 +39,24 @@ type results struct {
 }
 
 func main() {
+	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
+	flag.Parse()
+	if flag.NArg() != 0 {
+		flag.Usage()
+		os.Exit(2)
+	}
+	lintErr := runLint()
+	if *lintOnly {
+		if lintErr != nil {
+			fmt.Fprintln(os.Stderr, lintErr)
+			os.Exit(1)
+		}
+		return
+	}
 	var report results
-	err := report.run()
+	// Run tests even when lint fails, but never publish complete acceptance
+	// evidence when a required lint or service prerequisite failed.
+	err := errors.Join(lintErr, report.run())
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
 		err = errors.Join(err, writeEvidence(dir, report, err))
 	}
@@ -55,7 +72,10 @@ func main() {
 }
 
 func (r *results) run() error {
-	cmd := exec.Command("go", "test", "-json", "-short", "-vet=all", "-timeout=60s", "./...")
+	if err := prepareServices(); err != nil {
+		return err
+	}
+	cmd := exec.Command("go", "test", "-json", "-count=1", "-vet=all", "-timeout=60s", "./...")
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
