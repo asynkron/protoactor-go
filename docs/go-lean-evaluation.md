@@ -16,12 +16,15 @@ tests. This is an evaluation recommendation, not an architecture change or a
 claim that Go-Lean is unsound. No Go-Lean dependency, tool registration, generated
 model, or Lean requirement is added to ordinary Proto.Actor builds.
 
-Example theorem execution is delegated to Faktorial's native verifier and its
-results are pending at this source handoff. The recommendation rests on the
-documented language boundary and inspected source; it is not a measured
-assessment of proof effort, execution speed, or tool reliability. Revisit it
-after inspecting the example results and when a real pure transition core
-warrants extraction independently of the proof tool.
+Native example trials succeeded: the verifier independently checked 1 quickstart,
+7 imported-clamp and 10 grid-game theorems at the pinned upstream revision with
+Lean 4.36.0. These results demonstrate working checks for immutable example
+models and support considering the same approach for a real pure transition
+core. They do not remove Behavior's language-subset and correspondence barriers,
+so the recommendation against direct adoption remains. This evaluation does not
+measure proof-authoring effort, execution speed, or general tool reliability.
+Revisit adoption when a production transition core warrants extraction
+independently of the proof tool.
 
 ## Tool and language boundary
 
@@ -60,47 +63,44 @@ were read. During the first Build stage, Windows command discovery found
 `elan`, `lean`, `lake`, or `consul` on PATH. This is a PATH observation, not a
 claim that those programs are absent everywhere on the host.
 
-| Trial | Intended observation | Actual outcome in this build |
+| Trial | Intended observation | Latest completed native outcome |
 | --- | --- | --- |
-| Clamp quickstart | Ordered bounds contain the result | Native receipt records `quickstart: 1`; overall example acceptance remains incomplete |
-| Imported clamp | Reuse a dependency theorem | Native execution stopped with `context deadline exceeded`; no completed verification |
-| Grid-game model | Safety across arbitrary finite move histories | Native receipt records `grid_game: 0`; no successful verification established |
+| Clamp quickstart | Ordered bounds contain the result | Passed: 1 independently checked theorem |
+| Imported clamp | Reuse a dependency theorem | Passed: 7 independently checked theorems |
+| Grid-game model | Safety across arbitrary finite move histories | Passed: 10 independently checked theorems |
 | Grid-game wall challenge | Opening `(5,1)` gives a bounded-mode winning trace of six right moves and invalidates the original laws | Upstream-described counterexample only; neither mutation nor interactive trial run |
 
 ### Retained native execution
 
-Run `ab30d763-b99e-43f4-972d-5dbb8edf0380-build-dns4ig4xj8q8-quality`
-on candidate `4d7dd90665a2d404c7f61fedc545da8e4e9956e9` and base
-`68a8c06cd8813c367ccd643c4de14dc3f392eae5` retained 497 Go tests passed,
-zero failed and two skipped. Its example receipt identifies the pinned upstream
-and Lean versions above and records `quickstart: 1`, `imported_clamp: 0`, and
-`grid_game: 0`. The persisted error is:
+Run `ed1071e5-5f37-496f-86f4-7613423ffdca-build-dns5juevdr20-quality`
+passed for candidate `e4c63c988b70ebe3e136630699f0bd1303785ee9` and base
+`68a8c06cd8813c367ccd643c4de14dc3f392eae5`. Its example receipt identifies
+upstream `444179bff6e300b5ff0e8667b0d597823255d369` and Lean `4.36.0`,
+with `quickstart: 1`, `imported_clamp: 7`, and `grid_game: 10`. These counts
+are independently checked theorems for the three example models. The same run
+retained 497 Go tests passed, zero failed and two skipped, with parser status
+`ok` and quality outcome `passed`.
 
-```text
-imported clamp: go.exe ✔ [2/13] Built clamp_import.limits.limits (5.5s): context deadline exceeded
-exit status 1
-incomplete or unrecognized Go-Lean example results
-```
+The model theorem results, the public Behavior regression coverage in the Go
+suite, and runtime guarantees are distinct evidence boundaries. No theorem in
+this receipt proves Behavior, actor scheduling, transport, or distributed
+correctness. The grid results apply to the pinned original model, not to the
+unrun wall challenge or an interactive driver trial. These observations belong
+to the original candidate and base above; they are not a passing receipt for
+later documentation revisions.
 
-This establishes an attempted imported-clamp build interrupted by a deadline,
-not a counterexample or a rejected theorem. The 5.5-second progress message is
-not the total command duration. The retained log tail is truncated and reports
-dropped output; it cannot establish a more specific timeout cause. The grid
-result does not establish whether its check started. Overall verification is
-`quality_evidence_unavailable`, so these observations do not constitute accepted
-example verification. A fresh complete native result is still required.
-
-The recipe execution and its deadline belong to the native verifier, outside
-this repository's `internal/quality` runner. That runner invokes repository Go
-tests, not the upstream Lean checks. No demonstrated failing assertion warrants
-changing Behavior or deleting tests, and no deadline or acceptance condition is
-relaxed here. The execution issue is reported to the native owner for diagnosis.
+Historical interruption: earlier run
+`ab30d763-b99e-43f4-972d-5dbb8edf0380-build-dns4ig4xj8q8-quality` on
+candidate `4d7dd90665a2d404c7f61fedc545da8e4e9956e9` and the same base
+stopped during imported clamp with `context deadline exceeded` and incomplete
+example evidence. It established no theorem failure. The completed run above
+supersedes that incomplete outcome; the timeout is not the current trial result.
 
 ### Native verification request
 
-Build sessions
-may not execute builds or theorem checks. The initially missing native operation
-is now available as the closed `go-lean-example-execution` recipe. After ordinary
+Build sessions may not execute builds or theorem checks. The initially missing
+native operation is now available as the closed `go-lean-example-execution`
+recipe. After ordinary
 quality, it checks the clamp quickstart, imported clamp and grid model at the
 upstream revision above with Lean 4.36.0. Request it without commands, revisions,
 paths, toolchain overrides or other selectors:
@@ -183,7 +183,8 @@ Behavior boundary, for both zero-value and constructor initialization. Handlers
 record invocations directly. Its context stub supplies only logging and PID
 access for empty receives; it implements no stack behavior. There are no sleeps,
 timing assertions, generated expectations, or private stack assertions. This is
-ordinary Go regression coverage, pending native execution, not formal proof.
+ordinary Go regression coverage included in the passing native Go suite cited
+above, not formal proof.
 The existing actor-delivery replacement test remains as integration coverage.
 
 The old private len/push/clear/peek/pop tests are replaced by this stronger public
@@ -212,8 +213,10 @@ handling and remaining environment-based skips.
 
 The repository's lint and full-test requirements, including Consul-dependent
 suites, remain requirements. Native verification uses `.\make.cmd quality` on
-Windows followed by the `go-lean-example-execution` recipe. No tests, lint, builds
-or Lean checks were run in this agent session, and no passing result is claimed.
-Retain the native quality and example outcomes with this candidate when the
-worker provides them. Until then, execution results and any checked-theorem
-claim remain pending; the source/subset analysis above stands independently.
+Windows followed by the `go-lean-example-execution` recipe. The completed native
+run cited above supplies the observed quality and example results for its
+original candidate. No tests, lint, builds or Lean checks were run in this agent
+session. This documentation correction is a changed candidate and requests fresh
+native quality and example verification; its result must not be inferred from
+the earlier pass. The wall challenge remains unrun, and no Proto.Actor runtime
+formal-verification claim is made.
