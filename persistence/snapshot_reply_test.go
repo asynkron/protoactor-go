@@ -42,14 +42,14 @@ func TestPersistReceivePreservesReplyContextDuringSnapshot(t *testing.T) {
 	actorSystem := actor.NewActorSystem()
 	provider := NewInMemoryProvider(1)
 	props := actor.PropsFromProducer(func() actor.Actor { return &snapshotReplyActor{} },
-		actor.WithReceiverMiddleware(Using(provider)))
+		actor.WithReceiverMiddleware(Using(&dataStore{providerState: provider})))
 	pid := actorSystem.Root.Spawn(props)
 	t.Cleanup(func() { require.NoError(t, actorSystem.Root.PoisonFuture(pid).Wait()) })
 
 	message := wrapperspb.String("persist before replying")
-	future := actorSystem.Root.RequestFuture(pid, &actor.MessageEnvelope{
-		Message: message, Header: actor.MessageHeader{"request-id": "original"},
-	}, 5*time.Second)
+	envelope := &actor.MessageEnvelope{Message: message}
+	envelope.SetHeader("request-id", "original")
+	future := actorSystem.Root.RequestFuture(pid, envelope, 5*time.Second)
 	result, err := future.Result()
 	require.NoError(t, err)
 	reply, ok := result.(snapshotReply)
