@@ -17,6 +17,8 @@ But be aware that the API might change over time until 1.0.
 
 This is the Go repository for Proto Actor.
 
+See the [project roadmap](ROADMAP.md) for the current Now and Next priorities.
+
 The C# implementation can be found
 here [https://github.com/asynkron/protoactor-dotnet](https://github.com/asynkron/protoactor-dotnet)
 
