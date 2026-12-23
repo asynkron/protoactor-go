@@ -27,6 +27,9 @@ func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.
 // Receive delivers a batch to its subscribers and collects delivery reports.
 func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
 	if batch, ok := c.Message().(*DeliverBatchRequest); ok {
+		if batch == nil || batch.PubSubBatch == nil || batch.Subscribers == nil {
+			return
+		}
 		topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}
 		siList := batch.Subscribers.Subscribers
 

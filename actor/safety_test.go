@@ -310,3 +310,13 @@ func TestDeduplicationContext_CleanupAndExpiry(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, int32(3), res)
 }
+
+func TestGuardianProcess_SendUserMessageDoesNotPanic(t *testing.T) {
+	sys := NewActorSystem()
+	guardianPID := sys.Guardians.getGuardianPid(RestartingSupervisorStrategy())
+	require.NotNil(t, guardianPID)
+
+	assert.NotPanics(t, func() {
+		sys.Root.Send(guardianPID, "unexpected-user-message")
+	})
+}

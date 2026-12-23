@@ -1,6 +1,9 @@
 package cluster
 
 import (
+	"errors"
+	"fmt"
+
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/remote"
 	"google.golang.org/protobuf/proto"
@@ -23,18 +26,23 @@ type PubSubBatch struct {
 
 // Serialize converts a PubSubBatch to a PubSubBatchTransport.
 func (b *PubSubBatch) Serialize() (remote.RootSerialized, error) {
+	if b == nil {
+		return nil, errors.New("nil PubSubBatch")
+	}
 	batch := &PubSubBatchTransport{
 		TypeNames: make([]string, 0),
 		Envelopes: make([]*PubSubEnvelope, 0),
 	}
 
 	for _, envelope := range b.Envelopes {
-		var serializerId int32
-		messageData, typeName, err := remote.Serialize(envelope, serializerId)
+		if envelope == nil || !envelope.ProtoReflect().IsValid() {
+			return nil, errors.New("nil pubsub message")
+		}
+		const serializerID = 0 // PubSub always writes protobuf messages.
+		messageData, typeName, err := remote.Serialize(envelope, serializerID)
 		if err != nil {
 			return nil, err
 		}
-		// batch.TypeNames.IndexOf(typeName)
 		typeIndex := -1
 		for i, t := range batch.TypeNames {
 			if t == typeName {
@@ -49,7 +57,7 @@ func (b *PubSubBatch) Serialize() (remote.RootSerialized, error) {
 		batch.Envelopes = append(batch.Envelopes, &PubSubEnvelope{
 			MessageData:  messageData,
 			TypeId:       int32(typeIndex),
-			SerializerId: serializerId,
+			SerializerId: serializerID,
 		})
 	}
 	return batch, nil
@@ -57,18 +65,27 @@ func (b *PubSubBatch) Serialize() (remote.RootSerialized, error) {
 
 // Deserialize converts a PubSubBatchTransport to a PubSubBatch.
 func (t *PubSubBatchTransport) Deserialize() (remote.RootSerializable, error) {
+	if t == nil {
+		return nil, errors.New("nil PubSubBatchTransport")
+	}
 	b := &PubSubBatch{
-		Envelopes: make([]proto.Message, 0),
+		Envelopes: make([]proto.Message, 0, len(t.Envelopes)),
 	}
 
 	for _, envelope := range t.Envelopes {
+		if envelope == nil {
+			return nil, errors.New("nil PubSubEnvelope")
+		}
+		if envelope.TypeId < 0 || int(envelope.TypeId) >= len(t.TypeNames) {
+			return nil, fmt.Errorf("pubsub type id %d out of range", envelope.TypeId)
+		}
 		message, err := remote.Deserialize(envelope.MessageData, t.TypeNames[envelope.TypeId], envelope.SerializerId)
 		if err != nil {
 			return nil, err
 		}
 		protoMessage, ok := message.(proto.Message)
-		if !ok {
-			panic("message is not proto.Message")
+		if !ok || protoMessage == nil || !protoMessage.ProtoReflect().IsValid() {
+			return nil, fmt.Errorf("invalid pubsub protobuf message of type %T", message)
 		}
 
 		b.Envelopes = append(b.Envelopes, protoMessage)
@@ -85,6 +102,12 @@ type DeliverBatchRequest struct {
 
 // Serialize converts a delivery request to its protobuf transport.
 func (d *DeliverBatchRequest) Serialize() (remote.RootSerialized, error) {
+	if d == nil || d.PubSubBatch == nil {
+		return nil, errors.New("nil DeliverBatchRequest batch")
+	}
+	if d.Subscribers == nil {
+		return nil, errors.New("missing delivery subscribers")
+	}
 	rs, err := d.PubSubBatch.Serialize()
 	if err != nil {
 		return nil, err
@@ -99,6 +122,15 @@ func (d *DeliverBatchRequest) Serialize() (remote.RootSerialized, error) {
 
 // Deserialize reconstructs a delivery request from its protobuf transport.
 func (t *DeliverBatchRequestTransport) Deserialize() (remote.RootSerializable, error) {
+	if t == nil {
+		return nil, errors.New("nil DeliverBatchRequestTransport")
+	}
+	if t.Batch == nil {
+		return nil, errors.New("nil DeliverBatchRequestTransport batch")
+	}
+	if t.Subscribers == nil {
+		return nil, errors.New("missing delivery subscribers")
+	}
 	rs, err := t.Batch.Deserialize()
 	if err != nil {
 		return nil, err
@@ -120,6 +152,9 @@ type PubSubAutoRespondBatch struct {
 
 // Serialize converts a PubSubAutoRespondBatch to a PubSubAutoRespondBatchTransport.
 func (b *PubSubAutoRespondBatch) Serialize() (remote.RootSerialized, error) {
+	if b == nil {
+		return nil, errors.New("nil PubSubAutoRespondBatch")
+	}
 	batch := &PubSubBatch{Envelopes: b.Envelopes}
 
 	rs, err := batch.Serialize()
@@ -151,6 +186,9 @@ func (b *PubSubAutoRespondBatch) GetMessages() []interface{} {
 
 // Deserialize converts a PubSubAutoRespondBatchTransport to a PubSubAutoRespondBatch.
 func (t *PubSubAutoRespondBatchTransport) Deserialize() (remote.RootSerializable, error) {
+	if t == nil {
+		return nil, errors.New("nil PubSubAutoRespondBatchTransport")
+	}
 	batch := &PubSubBatchTransport{
 		TypeNames: t.TypeNames,
 		Envelopes: t.Envelopes,

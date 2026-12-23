@@ -1,35 +1,53 @@
 package remote
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
 	"log/slog"
+	"sync"
+	"sync/atomic"
 
 	"google.golang.org/protobuf/proto"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
-	"golang.org/x/net/context"
 )
 
+type readerStream struct {
+	stream      Remoting_ReceiveServer
+	sendMu      sync.Mutex
+	stopOnce    sync.Once
+	disconnectC chan struct{}
+	closedC     chan struct{}
+}
+
+func newReaderStream(stream Remoting_ReceiveServer) *readerStream {
+	return &readerStream{
+		stream:      stream,
+		disconnectC: make(chan struct{}),
+		closedC:     make(chan struct{}),
+	}
+}
+
+func (rs *readerStream) send(msg *RemoteMessage) error {
+	rs.sendMu.Lock()
+	defer rs.sendMu.Unlock()
+	return rs.stream.Send(msg)
+}
+
+func (rs *readerStream) notifyDisconnect() {
+	rs.stopOnce.Do(func() {
+		close(rs.disconnectC)
+	})
+}
+
 type endpointReader struct {
-	suspended bool
+	UnimplementedRemotingServer
+	suspended atomic.Bool
 	remote    *Remote
-}
-
-func (s *endpointReader) mustEmbedUnimplementedRemotingServer() {
-	// TODO implement me
-	panic("implement me")
-}
-
-func (s *endpointReader) ListProcesses(_ context.Context, _ *ListProcessesRequest) (*ListProcessesResponse, error) {
-	panic("implement me")
-}
-
-func (s *endpointReader) GetProcessDiagnostics(_ context.Context, _ *GetProcessDiagnosticsRequest) (*GetProcessDiagnosticsResponse, error) {
-	panic("implement me")
 }
 
 func newEndpointReader(r *Remote) *endpointReader {
@@ -38,26 +56,27 @@ func newEndpointReader(r *Remote) *endpointReader {
 	}
 }
 
-// Receive decodes incoming batches and releases the reader registration on exit.
+// Receive processes one peer stream and waits for pending sends before returning.
 func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
-	disconnectChan := make(chan bool, 1)
-	readerDone := make(chan struct{})
-	s.remote.edpManager.endpointReaderConnections.Store(stream, disconnectChan)
+	rs := newReaderStream(stream)
+	s.remote.edpManager.endpointReaderConnections.Store(stream, rs)
+	if s.remote.edpManager.stopped.Load() {
+		rs.notifyDisconnect()
+	}
+	done := make(chan struct{})
 	defer func() {
 		s.remote.edpManager.endpointReaderConnections.Delete(stream)
-		close(readerDone)
+		close(rs.closedC)
+		<-done
 		s.remote.Logger().Info("EndpointReader is closing")
 	}()
 
 	go func() {
-		// The manager may have loaded this channel before unregistration. Never
-		// close a channel it can still send to; readerDone owns local completion.
+		defer close(done)
 		select {
-		case <-readerDone:
-			return
-		case <-disconnectChan:
+		case <-rs.disconnectC:
 			s.remote.Logger().Debug("EndpointReader is telling to remote that it's leaving")
-			err := stream.Send(&RemoteMessage{
+			err := rs.send(&RemoteMessage{
 				MessageType: &RemoteMessage_DisconnectRequest{
 					DisconnectRequest: &DisconnectRequest{},
 				},
@@ -65,6 +84,7 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to send disconnection message", slog.Any("error", err))
 			}
+		case <-rs.closedC:
 		}
 	}()
 
@@ -77,7 +97,9 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 		case err != nil:
 			s.remote.Logger().Info("EndpointReader failed to read", slog.Any("error", err))
 			return err
-		case s.suspended:
+		case s.suspended.Load():
+			continue
+		case msg == nil:
 			continue
 		}
 
@@ -85,7 +107,7 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 		case *RemoteMessage_ConnectRequest:
 			s.remote.Logger().Debug("EndpointReader received connect request", slog.Any("message", t.ConnectRequest))
 			c := t.ConnectRequest
-			_, err := s.OnConnectRequest(stream, c)
+			_, err := s.onConnectRequest(rs, c)
 			if err != nil {
 				s.remote.Logger().Error("EndpointReader failed to handle connect request", slog.Any("error", err))
 				return err
@@ -105,23 +127,18 @@ func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
 	}
 }
 
-func (s *endpointReader) OnConnectRequest(stream Remoting_ReceiveServer, c *ConnectRequest) (bool, error) {
-	switch connType := c.ConnectionType.(type) {
-	case *ConnectRequest_ServerConnection:
-		{
-			sc := connType.ServerConnection
-			s.onServerConnection(stream, sc)
-		}
-	case *ConnectRequest_ClientConnection:
-		{
-			// TODO implement me
-			s.remote.Logger().Error("ClientConnection not implemented")
-		}
-	default:
-		s.remote.Logger().Error("EndpointReader received unknown connection type")
-		return true, nil
+func (s *endpointReader) onConnectRequest(rs *readerStream, req *ConnectRequest) (bool, error) {
+	conn := req.GetServerConnection()
+	if conn == nil {
+		return false, errors.New("missing server connection")
 	}
-	return false, nil
+	blocked := s.remote.BlockList().IsBlocked(conn.MemberId)
+	err := rs.send(&RemoteMessage{
+		MessageType: &RemoteMessage_ConnectResponse{
+			ConnectResponse: &ConnectResponse{Blocked: blocked, MemberId: s.remote.actorSystem.ID},
+		},
+	})
+	return blocked, err
 }
 
 func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
@@ -177,6 +194,9 @@ func (s *endpointReader) onMessageBatch(batch *MessageBatch) error {
 
 		switch msg := message.(type) {
 		case *actor.Terminated:
+			if msg == nil || msg.Who == nil {
+				continue
+			}
 			rt := &remoteTerminate{
 				Watchee: msg.Who,
 				Watcher: target,
@@ -235,48 +255,8 @@ func deserializeTarget(index int32, requestID uint32, targets []string, address 
 	return pid
 }
 
-func (s *endpointReader) onServerConnection(stream Remoting_ReceiveServer, sc *ServerConnection) {
-	if s.remote.BlockList().IsBlocked(sc.MemberId) {
-		s.remote.Logger().Debug("EndpointReader is blocked")
-
-		err := stream.Send(
-			&RemoteMessage{
-				MessageType: &RemoteMessage_ConnectResponse{
-					ConnectResponse: &ConnectResponse{
-						Blocked:  true,
-						MemberId: s.remote.actorSystem.ID,
-					},
-				},
-			})
-		if err != nil {
-			s.remote.Logger().Error("EndpointReader failed to send ConnectResponse message", slog.Any("error", err))
-		}
-
-		address := sc.Address
-		systemID := sc.MemberId
-		_ = sc.BlockList
-
-		// TODO
-		_ = address
-		_ = systemID
-	} else {
-		err := stream.Send(
-			&RemoteMessage{
-				MessageType: &RemoteMessage_ConnectResponse{
-					ConnectResponse: &ConnectResponse{
-						Blocked:  false,
-						MemberId: s.remote.actorSystem.ID,
-					},
-				},
-			})
-		if err != nil {
-			s.remote.Logger().Error("EndpointReader failed to send ConnectResponse message", slog.Any("error", err))
-		}
-	}
-}
-
 func (s *endpointReader) suspend(toSuspend bool) {
-	s.suspended = toSuspend
+	s.suspended.Store(toSuspend)
 	if toSuspend {
 		s.remote.Logger().Debug("Suspended EndpointReader")
 	}
