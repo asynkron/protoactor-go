@@ -111,8 +111,8 @@ a lower complexity score alone would not establish preserved behavior.
 
 ## Delivery and remaining decision
 
-This delivery changes documentation only. Runtime source, tests, provider and
-telemetry schema remain unchanged. The existing instrumentation rule already
+This proposal changes no tracing runtime source, tests, provider or telemetry
+schema. The existing instrumentation rule already
 covers the general prevention lesson; no duplicate rule or ADR is introduced.
 Accepting and implementing a future architectural decision is separate work.
 
