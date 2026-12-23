@@ -5,6 +5,16 @@
       "id": "kubernetes-provider",
       "root": "cluster/clusterproviders/k8s",
       "module": "cluster/clusterproviders/k8s/k8s_provider.go"
+    },
+    {
+      "id": "middleware-propagator",
+      "root": "actor/middleware/propagator",
+      "module": "actor/middleware/propagator/middlewarepropagation.go"
+    },
+    {
+      "id": "actor-runtime",
+      "root": "actor",
+      "module": "actor/root_context.go"
     }
   ],
   "entry_points": [
@@ -108,6 +118,142 @@
       "source": {
         "path": "cluster/clusterproviders/k8s/k8s_provider.go",
         "symbol": "Provider.StartClient"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:New:New",
+      "protocol": "go",
+      "method": "New",
+      "path": "New",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "New"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.WithItselfForwarded:MiddlewarePropagator.WithItselfForwarded",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.WithItselfForwarded",
+      "path": "MiddlewarePropagator.WithItselfForwarded",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.WithItselfForwarded"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.WithSpawnMiddleware:MiddlewarePropagator.WithSpawnMiddleware",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.WithSpawnMiddleware",
+      "path": "MiddlewarePropagator.WithSpawnMiddleware",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.WithSpawnMiddleware"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.WithSenderMiddleware:MiddlewarePropagator.WithSenderMiddleware",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.WithSenderMiddleware",
+      "path": "MiddlewarePropagator.WithSenderMiddleware",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.WithSenderMiddleware"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.WithReceiverMiddleware:MiddlewarePropagator.WithReceiverMiddleware",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.WithReceiverMiddleware",
+      "path": "MiddlewarePropagator.WithReceiverMiddleware",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.WithReceiverMiddleware"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.WithContextDecorator:MiddlewarePropagator.WithContextDecorator",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.WithContextDecorator",
+      "path": "MiddlewarePropagator.WithContextDecorator",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.WithContextDecorator"
+      }
+    },
+    {
+      "id": "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
+      "protocol": "go",
+      "method": "MiddlewarePropagator.SpawnMiddleware",
+      "path": "MiddlewarePropagator.SpawnMiddleware",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "middleware-propagator"
+      },
+      "source": {
+        "path": "actor/middleware/propagator/middlewarepropagation.go",
+        "symbol": "MiddlewarePropagator.SpawnMiddleware"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware",
+      "protocol": "go",
+      "method": "RootContext.WithSpawnMiddleware",
+      "path": "RootContext.WithSpawnMiddleware",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.WithSpawnMiddleware"
       }
     }
   ]
