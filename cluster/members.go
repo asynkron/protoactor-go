@@ -1,6 +1,11 @@
 package cluster
 
-import "github.com/asynkron/gofun/set"
+import (
+	"slices"
+	"strings"
+
+	"github.com/asynkron/gofun/set"
+)
 
 // MemberSet holds a sorted, read-only snapshot of cluster members.
 type MemberSet struct {
@@ -13,7 +18,8 @@ var emptyMemberSet = NewMemberSet(make(Members, 0))
 
 // NewMemberSet indexes a copy of the supplied member slice by ID.
 func NewMemberSet(members Members) *MemberSet {
-	members = CopySortMembers(members)
+	members = append(Members{}, members...)
+	slices.SortFunc(members, func(a, b *Member) int { return strings.Compare(a.Id, b.Id) })
 	lookup := MembersToMap(members)
 	ms := &MemberSet{
 		topologyHash: TopologyHash(members),
@@ -102,7 +108,17 @@ func (ms *MemberSet) Union(other *MemberSet) *MemberSet {
 	return NewMemberSet(res)
 }
 
-// Equals reports whether the topology hashes agree.
+// Equals reports whether both sets contain the same member IDs.
 func (ms *MemberSet) Equals(other *MemberSet) bool {
-	return ms.topologyHash == other.topologyHash
+	if ms.topologyHash != other.topologyHash || ms.Len() != other.Len() {
+		return false
+	}
+	// The protocol hash concatenates IDs without a separator, so sets
+	// such as ["a", "bc"] and ["ab", "c"] share the same hash.
+	for i, m := range ms.members {
+		if m.Id != other.members[i].Id {
+			return false
+		}
+	}
+	return true
 }

@@ -21,31 +21,29 @@ import (
 )
 
 // DefaultGossipActorName is the default name used for the gossip actor.
-const DefaultGossipActorName string = "gossip"
+const DefaultGossipActorName = "$gossip"
 
-// GossipUpdate Used to update gossip data when a ClusterTopology event occurs
+// GossipUpdate reports a newer value received from a peer.
 type GossipUpdate struct {
 	MemberID, Key string
 	Value         *anypb.Any
 	SeqNumber     int64
 }
 
-// ConsensusChecker Customary type used to provide consensus check callbacks of any type
-// note: this is equivalent to (for future go v1.18):
-//
-//	type ConsensusChecker[T] func(GossipState, map[string]empty) (bool, T)
+// ConsensusChecker checks agreement among the active members.
 type ConsensusChecker func(*GossipState, map[string]empty) (bool, interface{})
 
 // Gossiper manages gossip data and dissemination within the cluster.
 type Gossiper struct {
-	// The Gossiper Actor Name, defaults to "gossip"
+	// GossipActorName is the registered actor name.
 	GossipActorName string
 
 	// The Gossiper Cluster
 	cluster *Cluster
 
 	// The actor PID
-	pid *actor.PID
+	pid       *actor.PID
+	legacyPID *actor.PID
 
 	// Channel use to stop the gossip loop
 	close                chan struct{}
@@ -272,8 +270,10 @@ func (g *Gossiper) SendState() {
 func (g *Gossiper) RegisterConsensusCheck(key string, getValue func(*anypb.Any) (uint64, error)) ConsensusHandler {
 	definition := NewConsensusCheckBuilder(g.cluster.Logger(), key, getValue)
 	consensusHandle, check := definition.Build()
-	request := NewAddConsensusCheck(consensusHandle.GetID(), check)
-	g.cluster.ActorSystem.Root.Send(g.pid, &request)
+	if g.pid != nil {
+		request := NewAddConsensusCheck(consensusHandle.GetID(), check)
+		g.cluster.ActorSystem.Root.Send(g.pid, &request)
+	}
 	return consensusHandle
 }
 
@@ -298,6 +298,22 @@ func (g *Gossiper) StartGossiping() error {
 		return err
 	}
 
+	if g.GossipActorName == DefaultGossipActorName {
+		// A separate forwarding actor preserves the sender and request ID.
+		// Both protocols must update the same actor-owned state.
+		legacyPID, err := g.cluster.ActorSystem.Root.SpawnNamed(actor.PropsFromFunc(func(ctx actor.Context) {
+			if _, ok := ctx.Message().(*GossipRequest); ok {
+				ctx.Forward(g.pid)
+			}
+		}), legacyGossipActorName)
+		if err != nil {
+			_ = g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait()
+			g.pid = nil
+			return err
+		}
+		g.legacyPID = legacyPID
+	}
+
 	g.topologySubscription = g.cluster.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
 		if topology, ok := evt.(*ClusterTopology); ok {
 			g.cluster.ActorSystem.Root.Send(g.pid, localClusterTopology{topology})
@@ -320,6 +336,9 @@ func (g *Gossiper) Shutdown() {
 		g.cluster.ActorSystem.EventStream.Unsubscribe(g.topologySubscription)
 		close(g.close)
 		<-g.loopDone
+		if g.legacyPID != nil {
+			_ = g.cluster.ActorSystem.Root.StopFuture(g.legacyPID).Wait()
+		}
 		if err := g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait(); err != nil {
 			g.cluster.Logger().Error("failed to stop gossip actor", slog.Any("error", err))
 		}
@@ -331,9 +350,9 @@ func (g *Gossiper) gossipLoop() {
 	defer close(g.loopDone)
 	g.cluster.Logger().Debug("Starting gossip loop")
 
-	// create a ticker that will tick each GossipInterval milliseconds
-	// we do not use sleep as sleep puts the goroutine out of the scheduler
-	// P, and we do not want our Gs to be scheduled out from the running Ms
+	if g.cluster.Config.GossipInterval <= 0 {
+		return
+	}
 	ticker := time.NewTicker(g.cluster.Config.GossipInterval)
 	defer ticker.Stop()
 breakLoop:
@@ -343,6 +362,9 @@ breakLoop:
 			g.cluster.Logger().Debug("Stopping Gossip Loop")
 			break breakLoop
 		case <-ticker.C:
+			if g.cluster.MemberList.Length() == 0 {
+				continue
+			}
 			g.blockExpiredHeartbeats()
 			g.blockGracefullyLeft()
 			g.SetState(HeartbeatKey, &MemberHeartbeat{
@@ -370,7 +392,7 @@ func (g *Gossiper) GetActorCount() map[string]int64 {
 
 // blockExpiredHeartbeats blocks members that have not sent a heartbeat for a long time
 func (g *Gossiper) blockExpiredHeartbeats() {
-	if g.cluster.Config.GossipInterval == 0 {
+	if g.cluster.Config.HeartbeatExpiration <= 0 {
 		return
 	}
 	t, err := g.GetState(HeartbeatKey)
@@ -394,7 +416,7 @@ func (g *Gossiper) blockExpiredHeartbeats() {
 
 	if len(blocked) > 0 {
 		g.cluster.Logger().Info("Blocking members due to expired heartbeat", slog.String("members", strings.Join(blocked, ",")))
-		blockList.Block(blocked...)
+		g.cluster.MemberList.blockMembers(blocked...)
 	}
 }
 
@@ -417,7 +439,7 @@ func (g *Gossiper) blockGracefullyLeft() {
 	}
 	if len(gracefullyLeft) > 0 {
 		g.cluster.Logger().Info("Blocking members due to gracefully leaving", slog.String("members", strings.Join(gracefullyLeft, ",")))
-		blockList.Block(gracefullyLeft...)
+		g.cluster.MemberList.blockMembers(gracefullyLeft...)
 	}
 }
 

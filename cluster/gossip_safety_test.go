@@ -8,6 +8,7 @@ import (
 
 	"github.com/asynkron/gofun/set"
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/cluster/gossip"
 	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -127,7 +128,7 @@ func TestGossipActor_RejectsUnknownMemberAndForgedTopology(t *testing.T) {
 	require.NoError(t, err)
 
 	// GossipRequest from an unknown member must NOT merge state.
-	_, err = sys.Root.RequestFuture(pid, &GossipRequest{
+	reply, err := sys.Root.RequestFuture(pid, &GossipRequest{
 		FromMemberId: "unknown-attacker",
 		State: &GossipState{
 			Members: map[string]*GossipMemberState{
@@ -139,7 +140,8 @@ func TestGossipActor_RejectsUnknownMemberAndForgedTopology(t *testing.T) {
 			},
 		},
 	}, time.Second).Result()
-	require.ErrorIs(t, err, actor.ErrDeadLetter)
+	require.NoError(t, err)
+	require.True(t, reply.(*GossipResponse).Rejected)
 
 	req := NewGetGossipStateRequest("left")
 	res, err := sys.Root.RequestFuture(pid, &req, time.Second).Result()
@@ -296,11 +298,13 @@ func TestGossipProviderIdentityAndLateDiscovery(t *testing.T) {
 			states, err := sender.Gossip.GetState("orders")
 			require.NoError(t, err)
 			require.Contains(t, states, self.Id)
-			request := &GossipRequest{FromMemberId: self.Id, State: &GossipState{Members: map[string]*GossipMemberState{
+			request := &gossip.GossipRequest{MemberId: self.Id, State: &GossipState{Members: map[string]*GossipMemberState{
 				self.Id: {Values: map[string]*GossipKeyValue{"orders": states[self.Id]}},
 			}}}
-			_, err = sender.ActorSystem.Root.RequestFuture(receiver.Gossip.pid, request, 5*time.Second).Result()
-			require.ErrorIs(t, err, actor.ErrDeadLetter)
+			target := actor.NewPID(peer.Address(), DefaultGossipActorName)
+			reply, err := sender.ActorSystem.Root.RequestFuture(target, request, 5*time.Second).Result()
+			require.NoError(t, err)
+			require.True(t, reply.(*gossip.GossipResponse).Rejected)
 			state, err := receiver.Gossip.GetState("orders")
 			require.NoError(t, err)
 			require.Empty(t, state)

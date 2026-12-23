@@ -10,7 +10,12 @@ import (
 func ensureMemberStateExists(state *GossipState, memberID string) *GossipMemberState {
 	member := state.Members[memberID]
 	if member == nil {
-		member = &GossipMemberState{}
+		// Record when we first observed this member. A zero sequence
+		// starts the local expiration clock without advertising a heartbeat.
+		heartbeat, _ := anypb.New(&MemberHeartbeat{ActorStatistics: &ActorStatistics{}})
+		member = &GossipMemberState{Values: map[string]*GossipKeyValue{
+			HeartbeatKey: {Value: heartbeat, LocalTimestampUnixMilliseconds: time.Now().UnixMilli()},
+		}}
 		state.Members[memberID] = member
 	}
 	if member.Values == nil {

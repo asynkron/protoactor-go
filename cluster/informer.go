@@ -13,11 +13,11 @@ import (
 
 const (
 	// TopologyKey identifies the provider snapshot in gossip state.
-	TopologyKey = "topology"
+	TopologyKey = "cluster:topology"
 	// HeartbeatKey identifies the latest heartbeat of a member.
-	HeartbeatKey = "heartbeat"
+	HeartbeatKey = "cluster:heartbeat"
 	// GracefullyLeftKey announces a planned departure.
-	GracefullyLeftKey = "left"
+	GracefullyLeftKey = "cluster:left"
 )
 
 // Provider IDs may contain dots. Keep both parts distinct in the offset map.
@@ -39,6 +39,7 @@ type Informer struct {
 	state             *GossipState
 	committedOffsets  map[watermarkKey]int64
 	activeMemberIDs   map[string]empty
+	topologyVersion   uint64
 	otherMembers      []*Member
 	consensusChecks   *ConsensusChecks
 	getBlockedMembers func() set.Set[string]
@@ -114,8 +115,24 @@ func (inf *Informer) UpdateClusterTopology(topology *ClusterTopology) {
 	}
 	inf.otherMembers = others
 	inf.activeMemberIDs = active
+	inf.topologyVersion++
+	for id := range inf.state.Members {
+		if _, ok := active[id]; !ok && id != inf.myID {
+			delete(inf.state.Members, id)
+		}
+	}
+	for key := range inf.committedOffsets {
+		_, target := active[key.targetMemberID]
+		_, origin := active[key.memberID]
+		if !target || !origin {
+			delete(inf.committedOffsets, key)
+		}
+	}
 
-	inf.localSeqNumber = setKey(inf.state, TopologyKey, topology, inf.myID, inf.localSeqNumber)
+	// Joined and Left describe a local transition. Only the resulting
+	// snapshot and block list are meaningful to the other members.
+	snapshot := &ClusterTopology{TopologyHash: topology.TopologyHash, Members: topology.Members, Blocked: topology.Blocked}
+	inf.localSeqNumber = setKey(inf.state, TopologyKey, snapshot, inf.myID, inf.localSeqNumber)
 	// Membership changes affect every consensus value, including keys whose
 	// values have not changed since a member joined or left.
 	for _, check := range inf.consensusChecks.checks {
@@ -137,6 +154,9 @@ func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
 	inf.purgeBlockedMembers()
 	// The actor owns this slice. Randomize it in place using Go's concurrent-safe source.
 	otherMembers := inf.otherMembers
+	for _, member := range otherMembers {
+		ensureMemberStateExists(inf.state, member.Id)
+	}
 	rand.Shuffle(len(otherMembers), func(i, j int) {
 		otherMembers[i], otherMembers[j] = otherMembers[j], otherMembers[i]
 	})
@@ -204,11 +224,17 @@ func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelt
 		}
 	}
 
+	version := inf.topologyVersion
 	return &MemberStateDelta{
 		TargetMemberID: targetMemberID,
 		HasState:       len(pending) != 0,
 		State:          state,
 		CommitOffsets: func() {
+			// A delayed reply cannot restore a purged watermark, even if a
+			// provider reused the member's ID after a restart.
+			if inf.topologyVersion != version {
+				return
+			}
 			blocked := inf.blocked()
 			if blocked.Contains(targetMemberID) {
 				return

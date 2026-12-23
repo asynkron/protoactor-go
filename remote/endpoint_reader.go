@@ -12,7 +12,6 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/attribute"
@@ -23,7 +22,7 @@ import (
 // reserved: user actors named guardian-service must keep normal semantics.
 func isProtectedInfrastructurePID(id string) bool {
 	switch id {
-	case "activator", "EndpointSupervisor", "deadletter", "eventstream", "gossip", "partition-activator", "$pubsub-delivery":
+	case "activator", "EndpointSupervisor", "deadletter", "eventstream", "$gossip", "gossip", "partition-activator", "$pubsub-delivery":
 		return true
 	}
 	return strings.HasPrefix(id, "EndpointSupervisor/")
@@ -206,7 +205,7 @@ func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerCon
 		}
 		data := envelope.MessageData
 
-		sender := deserializeSender(envelope.Sender, envelope.SenderRequestId, batch.Senders)
+		sender := deserializeSender(envelope.Sender, envelope.SenderRequestId, batch.Senders, peer.GetAddress())
 		target := deserializeTarget(envelope.Target, envelope.TargetRequestId, batch.Targets, s.remote.actorSystem.Address())
 
 		typeName := batch.TypeNames[envelope.TypeId]
@@ -292,18 +291,26 @@ func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerCon
 	return nil
 }
 
-func deserializeSender(index int32, requestID uint32, senders []*actor.PID) *actor.PID {
+func deserializeSender(index int32, requestID uint32, senders []*actor.PID, peerAddress string) *actor.PID {
 	if index == 0 {
 		return nil
 	}
 	pid := senders[index-1]
 
-	// if request id is used, clone the PID first so we don't corrupt the lookup
-	if requestID > 0 {
-		pid, _ = proto.Clone(pid).(*actor.PID)
-		pid.RequestId = requestID
+	// Proto.Remote omits the address of a sender on the connected peer.
+	// An explicit address belongs to a forwarded sender. Neither the address
+	// nor an envelope's request ID may mutate the shared sender table.
+	address := pid.Address
+	if address == "" {
+		address = peerAddress
 	}
-	return pid
+	if requestID == 0 {
+		if address == pid.Address {
+			return pid
+		}
+		requestID = pid.RequestId
+	}
+	return &actor.PID{Address: address, Id: pid.Id, RequestId: requestID}
 }
 
 func deserializeTarget(index int32, requestID uint32, targets []string, address string) *actor.PID {

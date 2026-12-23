@@ -54,7 +54,7 @@ func NewMemberList(cluster *Cluster) *MemberList {
 					blocked = append(blocked, id)
 				}
 			}
-			cluster.Remote.BlockList().Block(blocked...)
+			memberList.blockMembers(blocked...)
 		}
 	})
 
@@ -67,7 +67,7 @@ func (ml *MemberList) stopMemberList() {
 
 // InitializeTopologyConsensus registers a consensus check for the cluster topology hash.
 func (ml *MemberList) InitializeTopologyConsensus() {
-	ml.topologyConsensus = ml.cluster.Gossip.RegisterConsensusCheck("topology", func(any *anypb.Any) (uint64, error) {
+	ml.topologyConsensus = ml.cluster.Gossip.RegisterConsensusCheck(TopologyKey, func(any *anypb.Any) (uint64, error) {
 		var topology ClusterTopology
 		if err := any.UnmarshalTo(&topology); err != nil {
 			ml.cluster.Logger().Error("could not unpack topology message", slog.Any("error", err))
@@ -79,6 +79,9 @@ func (ml *MemberList) InitializeTopologyConsensus() {
 
 // TopologyConsensus returns the current consensus topology hash, if established.
 func (ml *MemberList) TopologyConsensus(ctx context.Context) (uint64, bool) {
+	if ml.topologyConsensus == nil {
+		return 0, false
+	}
 	result, ok := ml.topologyConsensus.TryGetConsensus(ctx)
 	if ok {
 		res, _ := result.(uint64)
@@ -116,17 +119,48 @@ func (ml *MemberList) Members() *MemberSet {
 func (ml *MemberList) UpdateClusterTopology(members Members) {
 	ml.mutex.Lock()
 	defer ml.mutex.Unlock()
+	ml.updateClusterTopology(members)
+}
+
+// Refresh routing immediately when gossip expires or excludes a member.
+// Read the snapshot under the same lock as provider updates so a delayed
+// gossip event cannot revert a newer topology.
+func (ml *MemberList) blockMembers(ids ...string) {
+	if len(ids) == 0 || ml.cluster.Remote == nil {
+		return
+	}
+	ml.mutex.Lock()
+	defer ml.mutex.Unlock()
+	ml.cluster.Remote.BlockList().Block(ids...)
+	current := ml.Members()
+	for _, id := range ids {
+		if current.ContainsID(id) {
+			ml.updateClusterTopology(current.Members())
+			return
+		}
+	}
+}
+
+// The caller holds mutex.
+func (ml *MemberList) updateClusterTopology(members Members) {
 	topology, unchanged, active, joined, left := ml.getTopologyChanges(members)
 	if unchanged {
 		return
 	}
 
 	system := ml.cluster.ActorSystem
+	var departed []string
 	for _, member := range left.Members() {
 		if member.Id != system.ID && member.Address() != system.Address() {
-			ml.cluster.Remote.BlockList().Block(member.Id)
+			departed = append(departed, member.Id)
 		}
 		ml.memberLeave(member)
+	}
+	if ml.cluster.Remote != nil {
+		ml.cluster.Remote.BlockList().Block(departed...)
+		if blocked := ml.cluster.GetBlockedMembers(); blocked.Size() > 0 {
+			topology.Blocked = blocked.ToSlice()
+		}
 	}
 	for _, member := range joined.Members() {
 		ml.memberJoin(member)
