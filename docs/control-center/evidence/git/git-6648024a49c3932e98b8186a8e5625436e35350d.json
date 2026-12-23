@@ -1,0 +1,1384 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "fd022e45e73b2fb5652b0363ab89e1523f5ac520",
+  "through_inclusive": "6648024a49c3932e98b8186a8e5625436e35350d",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "fa3d7e87999f35ad178d7280403cdc3e920cac72",
+      "committed_at": "2026-12-22T17:41:33Z",
+      "changes": [
+        {
+          "path": ".faktorial/main-verify.json",
+          "added": 15,
+          "deleted": 0
+        },
+        {
+          "path": "Makefile",
+          "added": 6,
+          "deleted": 3
+        },
+        {
+          "path": "README.md",
+          "added": 9,
+          "deleted": 5
+        },
+        {
+          "path": "cluster/cluster_test.go",
+          "added": 4,
+          "deleted": 4
+        },
+        {
+          "path": "cluster/grain_context_test.go",
+          "added": 12,
+          "deleted": 9
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 207,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main_test.go",
+          "added": 63,
+          "deleted": 0
+        },
+        {
+          "path": "make.cmd",
+          "added": 7,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "16f2c654aad723a176b6e77f3949472e8962b212",
+      "committed_at": "2026-12-22T17:51:49Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 5,
+          "deleted": 1
+        },
+        {
+          "path": "README.md",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/clusterproviders/automanaged/member_list_broadcast_test.go",
+          "added": 32,
+          "deleted": 53
+        },
+        {
+          "path": "make.cmd",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/timer_test.go",
+          "added": 18,
+          "deleted": 9
+        }
+      ]
+    },
+    {
+      "sha": "d965557ede89e2ca2a5cb2453335406b95bf086f",
+      "committed_at": "2026-12-23T00:37:45Z",
+      "changes": [
+        {
+          "path": "docs/rules/custom-mailbox-envelopes.md",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_writer_mailbox.go",
+          "added": 3,
+          "deleted": 2
+        },
+        {
+          "path": "remote/endpoint_writer_mailbox_test.go",
+          "added": 128,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/timer_example_test.go",
+          "added": 12,
+          "deleted": 9
+        }
+      ]
+    },
+    {
+      "sha": "cde86f33a3c996aa13d6e5021dd5bd667d0b22a4",
+      "committed_at": "2026-12-23T00:48:31Z",
+      "changes": [
+        {
+          "path": "docs/compliance/performance-audit-plan.md",
+          "added": 92,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "f960d0df8b884a2bc1115d379ec30085693ff225",
+      "committed_at": "2026-12-23T01:20:59Z",
+      "changes": [
+        {
+          "path": "actor/dispatch_concurrency_test.go",
+          "added": 39,
+          "deleted": 42
+        },
+        {
+          "path": "actor/mailbox_test.go",
+          "added": 86,
+          "deleted": 111
+        },
+        {
+          "path": "actor/pidset.go",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "actor/pidset_test.go",
+          "added": 67,
+          "deleted": 30
+        },
+        {
+          "path": "docs/compliance/fk52-actor-performance.md",
+          "added": 295,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/pointer-container-lifetimes.md",
+          "added": 19,
+          "deleted": 0
+        },
+        {
+          "path": "internal/queue/mpsc/mpsc_test.go",
+          "added": 9,
+          "deleted": 61
+        }
+      ]
+    },
+    {
+      "sha": "9e0cfba1f9d1625985b497786ad860be5b029d23",
+      "committed_at": "2026-12-23T01:21:07Z",
+      "changes": [
+        {
+          "path": "docs/compliance/remote-performance-audit.md",
+          "added": 200,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/remote-transport-ownership.md",
+          "added": 21,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_reader.go",
+          "added": 10,
+          "deleted": 8
+        },
+        {
+          "path": "remote/endpoint_reader_test.go",
+          "added": 105,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "added": 44,
+          "deleted": 44
+        },
+        {
+          "path": "remote/endpoint_writer_mailbox_test.go",
+          "added": 23,
+          "deleted": 4
+        },
+        {
+          "path": "remote/endpoint_writer_test.go",
+          "added": 169,
+          "deleted": 0
+        },
+        {
+          "path": "remote/reconnect_test.go",
+          "added": 40,
+          "deleted": 28
+        },
+        {
+          "path": "remote/server.go",
+          "added": 1,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "5366289649febfa71c1a71bad98a74d31838fe49",
+      "committed_at": "2026-12-23T01:43:18Z",
+      "changes": [
+        {
+          "path": "docs/compliance/scheduler-performance-audit.md",
+          "added": 158,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/timer-cancellation.md",
+          "added": 18,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/timer.go",
+          "added": 44,
+          "deleted": 37
+        },
+        {
+          "path": "scheduler/timer_example_test.go",
+          "added": 1,
+          "deleted": 2
+        },
+        {
+          "path": "scheduler/timer_test.go",
+          "added": 158,
+          "deleted": 99
+        }
+      ]
+    },
+    {
+      "sha": "281fa6b5ef526d4578dc3556e6897db7d336f80e",
+      "committed_at": "2026-12-23T01:58:28Z",
+      "changes": [
+        {
+          "path": "cluster/pubsub.go",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_batch.go",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_delivery.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_producer.go",
+          "added": 73,
+          "deleted": 75
+        },
+        {
+          "path": "cluster/pubsub_producer_opts.go",
+          "added": 5,
+          "deleted": 3
+        },
+        {
+          "path": "cluster/pubsub_producer_test.go",
+          "added": 373,
+          "deleted": 308
+        },
+        {
+          "path": "cluster/pubsub_publisher.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_topic.go",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/pubsub_topic_test.go",
+          "added": 101,
+          "deleted": 0
+        },
+        {
+          "path": "docs/compliance/pubsub-performance-audit.md",
+          "added": 223,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/pubsub-producer-lifecycle.md",
+          "added": 18,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "902eca2fb49fb636304a792165613c3c98791dad",
+      "committed_at": "2026-12-23T01:59:50Z",
+      "changes": [
+        {
+          "path": "actor/actor_context_test.go",
+          "added": 41,
+          "deleted": 20
+        },
+        {
+          "path": "cluster/config.go",
+          "added": 9,
+          "deleted": 6
+        },
+        {
+          "path": "cluster/default_context.go",
+          "added": 42,
+          "deleted": 34
+        },
+        {
+          "path": "cluster/default_context_test.go",
+          "added": 121,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/grain.go",
+          "added": 12,
+          "deleted": 8
+        },
+        {
+          "path": "cluster/grain_test.go",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/identitylookup/disthash/manager.go",
+          "added": 22,
+          "deleted": 19
+        },
+        {
+          "path": "cluster/identitylookup/disthash/manager_test.go",
+          "added": 57,
+          "deleted": 146
+        },
+        {
+          "path": "cluster/pid_cache.go",
+          "added": 22,
+          "deleted": 11
+        },
+        {
+          "path": "cluster/pid_cache_test.go",
+          "added": 60,
+          "deleted": 74
+        },
+        {
+          "path": "docs/compliance/cluster-runtime-performance-audit.md",
+          "added": 249,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/cluster-request-ownership.md",
+          "added": 24,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "ff8452ccaafb60ac4bee73f3616901a1561bf58b",
+      "committed_at": "2026-12-23T02:03:59Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/automanaged/automanaged.go",
+          "added": 68,
+          "deleted": 21
+        },
+        {
+          "path": "cluster/clusterproviders/automanaged/lifecycle_test.go",
+          "added": 71,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/consul/consul_provider.go",
+          "added": 54,
+          "deleted": 29
+        },
+        {
+          "path": "cluster/clusterproviders/consul/consul_provider_test.go",
+          "added": 2,
+          "deleted": 98
+        },
+        {
+          "path": "cluster/clusterproviders/consul/lifecycle_test.go",
+          "added": 135,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/consul/provider_actor.go",
+          "added": 56,
+          "deleted": 21
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/config.go",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+          "added": 144,
+          "deleted": 78
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/lifecycle_test.go",
+          "added": 153,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_cluster_monitor.go",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider.go",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider_test.go",
+          "added": 40,
+          "deleted": 135
+        },
+        {
+          "path": "cluster/clusterproviders/k8s/k8s_provider_unit_test.go",
+          "added": 10,
+          "deleted": 81
+        },
+        {
+          "path": "cluster/clusterproviders/test/lifecycle_test.go",
+          "added": 59,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/test/test_provider.go",
+          "added": 69,
+          "deleted": 15
+        },
+        {
+          "path": "cluster/clusterproviders/zk/lifecycle_test.go",
+          "added": 121,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/zk/zk_provider.go",
+          "added": 162,
+          "deleted": 51
+        },
+        {
+          "path": "cluster/consensus.go",
+          "added": 13,
+          "deleted": 9
+        },
+        {
+          "path": "cluster/consensus_checks.go",
+          "added": 21,
+          "deleted": 33
+        },
+        {
+          "path": "cluster/gossiper.go",
+          "added": 20,
+          "deleted": 12
+        },
+        {
+          "path": "cluster/informer.go",
+          "added": 26,
+          "deleted": 14
+        },
+        {
+          "path": "cluster/informer_test.go",
+          "added": 96,
+          "deleted": 35
+        },
+        {
+          "path": "cluster/lifecycle_test.go",
+          "added": 57,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/member_list.go",
+          "added": 12,
+          "deleted": 2
+        },
+        {
+          "path": "cluster/member_list_test.go",
+          "added": 0,
+          "deleted": 118
+        },
+        {
+          "path": "docs/changes/fk55-cluster-performance-audit.md",
+          "added": 176,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/cluster-resource-lifecycles.md",
+          "added": 24,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "08c43033a4d7e9934c4d12933d676bae4a5140a9",
+      "committed_at": "2026-12-23T02:05:41Z",
+      "changes": [
+        {
+          "path": "docs/compliance/fk59-events-streams-performance.md",
+          "added": 155,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/stream-lifecycle.md",
+          "added": 18,
+          "deleted": 0
+        },
+        {
+          "path": "eventstream/eventstream.go",
+          "added": 27,
+          "deleted": 25
+        },
+        {
+          "path": "eventstream/eventstream_safety_test.go",
+          "added": 86,
+          "deleted": 5
+        },
+        {
+          "path": "eventstream/eventstream_test.go",
+          "added": 27,
+          "deleted": 3
+        },
+        {
+          "path": "stream/shutdown.go",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "stream/stream_test.go",
+          "added": 152,
+          "deleted": 0
+        },
+        {
+          "path": "stream/typed.go",
+          "added": 28,
+          "deleted": 8
+        },
+        {
+          "path": "stream/typed_test.go",
+          "added": 14,
+          "deleted": 12
+        },
+        {
+          "path": "stream/untyped.go",
+          "added": 28,
+          "deleted": 8
+        },
+        {
+          "path": "stream/untyped_test.go",
+          "added": 8,
+          "deleted": 12
+        }
+      ]
+    },
+    {
+      "sha": "0cebf2639c5efb3c2fd6788112934dd8ab1a2f72",
+      "committed_at": "2026-12-23T02:08:01Z",
+      "changes": [
+        {
+          "path": "actor/future_metrics_test.go",
+          "added": 6,
+          "deleted": 10
+        },
+        {
+          "path": "actor/metrics_test.go",
+          "added": 24,
+          "deleted": 8
+        },
+        {
+          "path": "actor/middleware/opentelemetry/activespan.go",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/receivermiddleware_test.go",
+          "added": 93,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/tracing_test.go",
+          "added": 4,
+          "deleted": 24
+        },
+        {
+          "path": "actor/middleware/opentracing/activespan.go",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentracing/receivermiddleware_test.go",
+          "added": 93,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentracing/tracing_test.go",
+          "added": 4,
+          "deleted": 24
+        },
+        {
+          "path": "docs/compliance/fk61-instrumentation-performance.md",
+          "added": 155,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/instrumentation-lifetimes.md",
+          "added": 20,
+          "deleted": 0
+        },
+        {
+          "path": "metrics/metrics.go",
+          "added": 7,
+          "deleted": 5
+        },
+        {
+          "path": "metrics/metrics_test.go",
+          "added": 58,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "c24cd62903ce373146a804cd521f08ddc80b3e6a",
+      "committed_at": "2026-12-23T02:22:11Z",
+      "changes": [
+        {
+          "path": "protobuf/protoc-gen-go-grain/PERFORMANCE.md",
+          "added": 211,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/generate_test.go",
+          "added": 71,
+          "deleted": 1
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/template.go",
+          "added": 13,
+          "deleted": 10
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/template_test.go",
+          "added": 162,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "44abc5443d0c8abb57a7def9c8313692decd3a91",
+      "committed_at": "2026-12-23T02:22:41Z",
+      "changes": [
+        {
+          "path": "actor/actor_context_test.go",
+          "added": 20,
+          "deleted": 18
+        },
+        {
+          "path": "router/broadcast_router_test.go",
+          "added": 0,
+          "deleted": 40
+        },
+        {
+          "path": "router/common_test.go",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "router/consistent_hash_router_test.go",
+          "added": 0,
+          "deleted": 128
+        },
+        {
+          "path": "router/group_lifecycle_test.go",
+          "added": 77,
+          "deleted": 0
+        },
+        {
+          "path": "router/performance-audit.md",
+          "added": 164,
+          "deleted": 0
+        },
+        {
+          "path": "router/routeractor_group.go",
+          "added": 7,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "e6d5fe22c14a5beb4896d742959f59e7a14c734b",
+      "committed_at": "2026-12-23T02:33:52Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0001-bounded-persistence-and-passivation-lifetimes.md",
+          "added": 69,
+          "deleted": 0
+        },
+        {
+          "path": "docs/compliance/fk60-persistence-performance.md",
+          "added": 267,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/pointer-container-lifetimes.md",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/in_memory_provider.go",
+          "added": 77,
+          "deleted": 32
+        },
+        {
+          "path": "persistence/in_memory_provider_test.go",
+          "added": 84,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/messages.go",
+          "added": 7,
+          "deleted": 2
+        },
+        {
+          "path": "persistence/persistence_provider.go",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/plugin.go",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "persistence/plugin_test.go",
+          "added": 61,
+          "deleted": 24
+        },
+        {
+          "path": "persistence/protocb/config.go",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/protocb/provider.go",
+          "added": 14,
+          "deleted": 9
+        },
+        {
+          "path": "persistence/protocb/provider_state.go",
+          "added": 26,
+          "deleted": 10
+        },
+        {
+          "path": "persistence/protocb/provider_state_test.go",
+          "added": 118,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/protocb/writer.go",
+          "added": 0,
+          "deleted": 21
+        },
+        {
+          "path": "persistence/receiver.go",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "plugin/passivation.go",
+          "added": 63,
+          "deleted": 31
+        },
+        {
+          "path": "plugin/passivation_test.go",
+          "added": 111,
+          "deleted": 36
+        },
+        {
+          "path": "plugin/plugin.go",
+          "added": 1,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "c896465efefef2f0c6c590315e25dacee1be4d5a",
+      "committed_at": "2026-12-23T02:47:44Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "buildall.sh",
+          "added": 11,
+          "deleted": 9
+        },
+        {
+          "path": "cluster/cluster_test_tool/cluster_fixture.go",
+          "added": 20,
+          "deleted": 38
+        },
+        {
+          "path": "cluster/cluster_test_tool/cluster_fixture_test.go",
+          "added": 26,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/cluster_test_tool/wait_helper.go",
+          "added": 8,
+          "deleted": 8
+        },
+        {
+          "path": "cluster/cluster_test_tool/wait_helper_test.go",
+          "added": 24,
+          "deleted": 0
+        },
+        {
+          "path": "docs/compliance/harness-performance-audit.md",
+          "added": 229,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/pointer-container-lifetimes.md",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/test-harness-ownership.md",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/main.go",
+          "added": 47,
+          "deleted": 34
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/main_test.go",
+          "added": 48,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/main.go",
+          "added": 47,
+          "deleted": 26
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/main_test.go",
+          "added": 65,
+          "deleted": 0
+        },
+        {
+          "path": "examples/remote-benchmark/node1/main.go",
+          "added": 107,
+          "deleted": 78
+        },
+        {
+          "path": "examples/remote-benchmark/node1/main_test.go",
+          "added": 83,
+          "deleted": 0
+        },
+        {
+          "path": "examples/remote-benchmark/node2/main.go",
+          "added": 3,
+          "deleted": 5
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 21,
+          "deleted": 5
+        },
+        {
+          "path": "internal/quality/main_test.go",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "modtidy.sh",
+          "added": 12,
+          "deleted": 5
+        },
+        {
+          "path": "testkit/await_test.go",
+          "added": 4,
+          "deleted": 2
+        },
+        {
+          "path": "testkit/testmailboxstats_test.go",
+          "added": 7,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "36b95c7b94ff111e1f715ffb3d88258a24c3d571",
+      "committed_at": "2026-12-23T08:45:11Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 4,
+          "deleted": 5
+        },
+        {
+          "path": "cluster/identitylookup/disthash/placement_actor_test.go",
+          "added": 72,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 30,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/compose.yml",
+          "added": 18,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/lint.go",
+          "added": 31,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 22,
+          "deleted": 3
+        },
+        {
+          "path": "internal/quality/services.go",
+          "added": 139,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/services_test.go",
+          "added": 38,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "5763a04eaa4bd84ceef848bdcb5523535fdf629d",
+      "committed_at": "2026-12-23T09:09:38Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "README.md",
+          "added": 27,
+          "deleted": 5
+        },
+        {
+          "path": "actor/receive_timeout_test.go",
+          "added": 159,
+          "deleted": 0
+        },
+        {
+          "path": "actor/safety_test.go",
+          "added": 0,
+          "deleted": 30
+        },
+        {
+          "path": "docker-compose.yml",
+          "added": 17,
+          "deleted": 3
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 3,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/lint.go",
+          "added": 2,
+          "deleted": 26
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 14,
+          "deleted": 4
+        },
+        {
+          "path": "internal/quality/main_test.go",
+          "added": 24,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/prerequisites.go",
+          "added": 42,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/services_test.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "make.cmd",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "remote/tests/remote_metrics_test.go",
+          "added": 48,
+          "deleted": 20
+        }
+      ]
+    },
+    {
+      "sha": "03ecd031da92fe7bc6ff6d82adcd0d146e3e918c",
+      "committed_at": "2026-12-23T09:35:00Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "ROADMAP.md",
+          "added": 73,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "a80411086254a40ce63f7f234f97966ed0bd43ac",
+      "committed_at": "2026-12-23T09:44:26Z",
+      "omitted_path_totals": {
+        "files": 92,
+        "added": 138,
+        "deleted": 138,
+        "binary": 0
+      }
+    },
+    {
+      "sha": "f77e41accdbab8da90442c726186fdca850a825b",
+      "committed_at": "2026-12-23T09:47:03Z",
+      "changes": [
+        {
+          "path": ".github/workflows/checks.yml",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "actor/process_registry_test.go",
+          "added": 16,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider_test.go",
+          "added": 33,
+          "deleted": 20
+        },
+        {
+          "path": "cluster/clusterproviders/zk/zk_provider_test.go",
+          "added": 42,
+          "deleted": 15
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 53,
+          "deleted": 25
+        },
+        {
+          "path": "internal/quality/compose.yml",
+          "added": 20,
+          "deleted": 5
+        },
+        {
+          "path": "internal/quality/docker.go",
+          "added": 99,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 17,
+          "deleted": 12
+        },
+        {
+          "path": "internal/quality/prerequisites.go",
+          "added": 0,
+          "deleted": 12
+        },
+        {
+          "path": "internal/quality/readiness.go",
+          "added": 72,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/readiness_test.go",
+          "added": 41,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/services.go",
+          "added": 64,
+          "deleted": 101
+        },
+        {
+          "path": "internal/quality/services_test.go",
+          "added": 64,
+          "deleted": 30
+        }
+      ]
+    },
+    {
+      "sha": "289c36cdfdf6ef107cc2338221052c82b47786ed",
+      "committed_at": "2026-12-23T09:54:22Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 57,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 114,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 35,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/kubernetes-namespace.md",
+          "added": 73,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F1-US1.md",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 56,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 96,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4f00949efc73b2ff0f74eb93435cf87523b6f999",
+      "committed_at": "2026-12-23T09:59:43Z",
+      "changes": [
+        {
+          "path": "remote/endpoint_reader_test.go",
+          "added": 4,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "cd5b2c113cbc535eb28602ff6ef34f512ff38e2f",
+      "committed_at": "2026-12-23T10:17:46Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/zk/zk_provider_test.go",
+          "added": 33,
+          "deleted": 42
+        },
+        {
+          "path": "docs/rules/remote-batch-lookups.md",
+          "added": 15,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_reader.go",
+          "added": 32,
+          "deleted": 19
+        },
+        {
+          "path": "remote/endpoint_reader_batch_test.go",
+          "added": 160,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "315f184bc6dfb14a271c98e38703b4c0b38933f0",
+      "committed_at": "2026-12-23T12:08:14Z",
+      "changes": [
+        {
+          "path": ".gitignore",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "Makefile",
+          "added": 4,
+          "deleted": 1
+        },
+        {
+          "path": "coverage-evidence.json",
+          "added": 15,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 21,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/coverage.go",
+          "added": 63,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/coverage_test.go",
+          "added": 52,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 15,
+          "deleted": 4
+        },
+        {
+          "path": "make.cmd",
+          "added": 2,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "dee6b5a38edbec855280df8e7a7dc285e9e06232",
+      "committed_at": "2026-12-23T12:29:26Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 9,
+          "deleted": 19
+        },
+        {
+          "path": "examples/actor-helloworld/readme.md",
+          "added": 11,
+          "deleted": 10
+        }
+      ]
+    },
+    {
+      "sha": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+      "committed_at": "2026-12-23T12:29:34Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 14,
+          "deleted": 11
+        }
+      ]
+    },
+    {
+      "sha": "90f8d4c7572f98ab55e61bd704406e4f5d9c6055",
+      "committed_at": "2026-12-23T14:01:31Z",
+      "changes": [
+        {
+          "path": "actor/behavior.go",
+          "added": 18,
+          "deleted": 11
+        },
+        {
+          "path": "actor/behavior_contract_test.go",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "actor/behavior_test.go",
+          "added": 4,
+          "deleted": 19
+        },
+        {
+          "path": "actor/behaviorlogic_test.go",
+          "added": 0,
+          "deleted": 93
+        },
+        {
+          "path": "docs/go-lean-evaluation.md",
+          "added": 222,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "ceb031753d5ccc0a1125ca9edc5339a5a0a7c997",
+      "committed_at": "2026-12-23T14:41:34Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "actor/safety_test.go",
+          "added": 128,
+          "deleted": 25
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 16,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "03434eb98d52b627d7510d6c1b0b2a00c7a76b9d",
+      "committed_at": "2026-12-23T14:47:27Z",
+      "changes": [
+        {
+          "path": "examples/remote-routing/messages/messages.go",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/plugin.go",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "persistence/snapshot_reply_test.go",
+          "added": 73,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "6bb739c5e6819bb6559e7252f4d8c63c770e0d60",
+      "committed_at": "2026-12-23T15:01:17Z",
+      "changes": [
+        {
+          "path": "remote/json_serializer.go",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "remote/serializer_test.go",
+          "added": 19,
+          "deleted": 4
+        }
+      ]
+    },
+    {
+      "sha": "6648024a49c3932e98b8186a8e5625436e35350d",
+      "committed_at": "2026-12-23T15:05:45Z",
+      "changes": [
+        {
+          "path": "ROADMAP.md",
+          "added": 43,
+          "deleted": 29
+        }
+      ]
+    }
+  ]
+}
