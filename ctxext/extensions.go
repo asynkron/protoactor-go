@@ -13,6 +13,14 @@ type ContextExtension interface {
 	ExtensionID() ContextExtensionID
 }
 
+// ContextExtensionFinalizer optionally releases actor-owned resources after
+// Stopped delivery, including when receiver middleware filters that message.
+// Finalize runs on the owning actor and must not panic or access other actors' contexts.
+type ContextExtensionFinalizer interface {
+	ContextExtension
+	Finalize()
+}
+
 // ContextExtensions stores registered ContextExtension values.
 type ContextExtensions struct {
 	extensions []ContextExtension
@@ -56,4 +64,17 @@ func (ex *ContextExtensions) Set(extension ContextExtension) {
 		ex.extensions = newExtensions
 	}
 	ex.extensions[id] = extension
+}
+
+// Finalize releases registered extensions exactly once. Actor termination calls
+// it after Stopped delivery and before notifying watchers and the parent.
+// It is not called during actor restart.
+func (ex *ContextExtensions) Finalize() {
+	extensions := ex.extensions
+	ex.extensions = nil
+	for _, extension := range extensions {
+		if finalizer, ok := extension.(ContextExtensionFinalizer); ok {
+			finalizer.Finalize()
+		}
+	}
 }

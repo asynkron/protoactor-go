@@ -30,3 +30,30 @@ func (c messageEnvelopeCarrier) Keys() []string {
 }
 
 var _ propagation.TextMapCarrier = (*messageEnvelopeCarrier)(nil)
+
+type messageHeaderCarrier struct{ actor.ReadonlyMessageHeader }
+
+func (c messageHeaderCarrier) Get(key string) string {
+	if c.ReadonlyMessageHeader == nil {
+		return ""
+	}
+	return c.ReadonlyMessageHeader.Get(key)
+}
+
+func (c messageHeaderCarrier) Keys() []string {
+	if c.ReadonlyMessageHeader == nil {
+		return nil
+	}
+	return c.ReadonlyMessageHeader.Keys()
+}
+
+func (messageHeaderCarrier) Set(string, string) {}
+
+func copyEnvelope(envelope *actor.MessageEnvelope) *actor.MessageEnvelope {
+	cloned := *envelope
+	cloned.Header = make(map[string]string, len(envelope.Header))
+	for key, value := range envelope.Header {
+		cloned.Header[key] = value
+	}
+	return &cloned
+}

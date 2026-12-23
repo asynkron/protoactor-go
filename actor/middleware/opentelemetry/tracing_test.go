@@ -16,13 +16,13 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-func setupInMemoryOTel(t *testing.T) *tracetest.InMemoryExporter {
+func setupInMemoryOTel(t *testing.T) *tracetest.SpanRecorder {
 	t.Helper()
 	prevTP := otel.GetTracerProvider()
 	prevProp := otel.GetTextMapPropagator()
 
-	exporter := tracetest.NewInMemoryExporter()
-	tp := sdktrace.NewTracerProvider(sdktrace.WithSyncer(exporter))
+	recorder := tracetest.NewSpanRecorder()
+	tp := sdktrace.NewTracerProvider(sdktrace.WithSpanProcessor(recorder))
 	otel.SetTracerProvider(tp)
 	otel.SetTextMapPropagator(propagation.TraceContext{})
 
@@ -31,11 +31,11 @@ func setupInMemoryOTel(t *testing.T) *tracetest.InMemoryExporter {
 		otel.SetTextMapPropagator(prevProp)
 		_ = tp.Shutdown(context.Background())
 	})
-	return exporter
+	return recorder
 }
 
 func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
-	exporter := setupInMemoryOTel(t)
+	recorder := setupInMemoryOTel(t)
 
 	system := actor.NewActorSystem()
 	root := actor.NewRootContext(system, nil).WithSpawnMiddleware(TracingMiddleware())
@@ -48,7 +48,7 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 		switch c.Message().(type) {
 		case *actor.Started:
 			startedCount.Add(1)
-			if s := getActiveSpan(c.Self()); s != nil {
+			if s := getActiveSpan(c); s != nil {
 				childStartContexts <- s.SpanContext()
 			}
 		case string:
@@ -58,7 +58,7 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 
 	parentProps := actor.PropsFromFunc(func(c actor.Context) {
 		if n, ok := c.Message().(int); ok {
-			if s := getActiveSpan(c.Self()); s != nil {
+			if s := getActiveSpan(c); s != nil {
 				parentSpawnSpanID <- s.SpanContext()
 			}
 			for i := 0; i < n; i++ {
@@ -90,27 +90,27 @@ func TestTracingMiddleware_SharedPropsAndParentSpanLinking(t *testing.T) {
 	parentSC := <-parentSpawnSpanID
 	require.True(t, parentSC.IsValid())
 
-	spans := exporter.GetSpans()
+	spans := recorder.Ended()
 	require.NotEmpty(t, spans)
 
-	spansByID := make(map[trace.SpanID]tracetest.SpanStub, len(spans))
+	spansByID := make(map[trace.SpanID]sdktrace.ReadOnlySpan, len(spans))
 	for _, s := range spans {
-		spansByID[s.SpanContext.SpanID()] = s
+		spansByID[s.SpanContext().SpanID()] = s
 	}
 
 	require.Equal(t, 20, len(childStartContexts))
 	for i := 0; i < 20; i++ {
 		childSC := <-childStartContexts
 		stub, ok := spansByID[childSC.SpanID()]
-		require.True(t, ok, "child Started span must be exported")
-		assert.Equal(t, parentSC.TraceID(), stub.SpanContext.TraceID())
-		assert.Equal(t, parentSC.SpanID(), stub.Parent.SpanID())
+		require.True(t, ok, "child Started span must be recorded")
+		assert.Equal(t, parentSC.TraceID(), stub.SpanContext().TraceID())
+		assert.Equal(t, parentSC.SpanID(), stub.Parent().SpanID())
 	}
-
+	assertSpansFinished(t, recorder)
 }
 
 func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
-	setupInMemoryOTel(t)
+	recorder := setupInMemoryOTel(t)
 
 	sys1 := actor.NewActorSystem()
 	sys2 := actor.NewActorSystem()
@@ -123,12 +123,12 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 
 	props := actor.PropsFromFunc(func(c actor.Context) {
 		if _, ok := c.Message().(string); ok {
-			s := getActiveSpan(c.Self())
+			s := getActiveSpan(c)
 			entered <- struct{}{}
 			<-gate
 			// After concurrent execution in both ActorSystems with identical Address/Id,
 			// each actor must still observe its own active span.
-			after := getActiveSpan(c.Self())
+			after := getActiveSpan(c)
 			if s != nil && after != nil && s.SpanContext().SpanID() == after.SpanContext().SpanID() {
 				spanCh <- after.SpanContext()
 			}
@@ -169,7 +169,7 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 		switch msg := c.Message().(type) {
 		case *actor.Started:
 			childStarts.Add(1)
-			if s := getActiveSpan(c.Self()); s != nil {
+			if s := getActiveSpan(c); s != nil {
 				childStartSpanCh <- s.SpanContext()
 			}
 		case string:
@@ -201,8 +201,21 @@ func TestTracingMiddleware_MultiActorSystemIsolationAndRestart(t *testing.T) {
 
 	_ = root1.StopFuture(spawnParent).Wait()
 
-	assert.Nil(t, getActiveSpan(spawnedChild))
-	assert.Nil(t, getStoppingSpan(spawnedChild))
-	assert.Nil(t, getActiveSpan(spawnParent))
-	assert.Nil(t, getStoppingSpan(spawnParent))
+	assertSpansFinished(t, recorder)
+}
+
+func assertSpansFinished(t *testing.T, recorder *tracetest.SpanRecorder) {
+	t.Helper()
+	started := recorder.Started()
+	ended := recorder.Ended()
+	require.NotEmpty(t, started)
+	require.Len(t, ended, len(started), "every started span must finish")
+	counts := make(map[trace.SpanID]int, len(ended))
+	for _, span := range ended {
+		counts[span.SpanContext().SpanID()]++
+		require.False(t, span.EndTime().IsZero())
+	}
+	for _, span := range started {
+		require.Equal(t, 1, counts[span.SpanContext().SpanID()], "span must finish exactly once: %s", span.Name())
+	}
 }

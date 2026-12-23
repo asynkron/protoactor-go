@@ -11,14 +11,17 @@ import (
 // SpawnMiddleware propagates the active parent span into spawned child actors before Started is delivered.
 func SpawnMiddleware() actor.SpawnMiddleware {
 	return func(next actor.SpawnFunc) actor.SpawnFunc {
-		return func(actorSystem *actor.ActorSystem, id string, props *actor.Props, parentContext actor.SpawnerContext) (pid *actor.PID, e error) {
+		return func(actorSystem *actor.ActorSystem, id string, props *actor.Props, parentContext actor.SpawnerContext) (*actor.PID, error) {
 			self := parentContext.Self()
 			var parentSpan trace.Span
+			var parentState *spanState
 			if self != nil {
-				parentSpan = getActiveSpan(self)
-				if parentSpan != nil {
+				if extensions, ok := parentContext.(actor.ExtensionContext); ok {
+					parentState = ensureSpanState(extensions)
+					parentSpan = parentState.active
 					props = props.Clone(actor.WithOnInit(func(c actor.Context) {
 						c.Set(&parentSpanExt{span: parentSpan})
+						c.Set(&spanState{parent: &parentState.stopping})
 					}))
 				}
 			}

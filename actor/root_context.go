@@ -46,7 +46,9 @@ func (rc *RootContext) Logger() *slog.Logger {
 	return rc.actorSystem.Logger()
 }
 
-// WithHeaders sets the message headers used for subsequent sends and requests.
+// WithHeaders sets local headers exposed to sender middleware by MessageHeader.
+// Sends and requests do not automatically copy these headers to outgoing messages;
+// install sender middleware to propagate selected metadata, such as trace context.
 func (rc *RootContext) WithHeaders(headers map[string]string) *RootContext {
 	rc.headers = headers
 
