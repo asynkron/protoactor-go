@@ -201,6 +201,21 @@ the existing tidy script rather than duplicating its module traversal.
 
 ## Handoff and architecture
 
+Native verification of candidate `784f5807` retained 445 passed, two failed
+(the remote completion subtest and its parent) and four skipped test observations.
+The exact run `0ea82b5e-6717-4236-961e-79917c1bf982-build-dnrrb89e2dsk-quality`
+reported `future: timeout` during successful-workload cleanup and a missing
+remote actor process. Source inspection confirms RootContext.StopFuture routes
+Watch asynchronously through the endpoint watcher while Stop goes directly to
+the writer; Stop can arrive before Watch. The benchmark now enqueues its native
+Watch directly through the transport writer before sending Stop, then waits for
+the termination future. This preserves existing wire messages and avoids the
+competing enqueue paths without changing the framework runtime. The real
+two-system completion/cancellation regression remains unchanged because it
+protects actual cleanup; no sleeps, retries or deadline increases were added.
+The repaired candidate still requires native verification. The general remote
+watch-ordering limitation remains context for fk53, outside this harness repair.
+
 No `Faktorial Runtime Notes` section was supplied; the Windows/native-verifier
 ownership notes were applied. Agent-side hygiene consists of Go formatting and
 `git diff --check`; tests, lint and quality remain verifier-owned. Request

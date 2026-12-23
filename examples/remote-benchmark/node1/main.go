@@ -127,8 +127,13 @@ func runIteration(ctx context.Context, system *actor.ActorSystem, transport *rem
 	}
 	remotePID := response.Pid
 	defer func() {
-		if stopErr := root.StopFuture(remotePID).Wait(); stopErr != nil {
-			err = errors.Join(err, stopErr)
+		// StopFuture routes remote watches through a separate endpoint actor,
+		// so Stop can overtake Watch. Enqueue both on the same writer instead.
+		stopped := actor.NewFuture(system, 10*time.Second)
+		transport.SendMessage(remotePID, nil, &actor.Watch{Watcher: stopped.PID()}, nil, -1)
+		root.Stop(remotePID)
+		if stopErr := stopped.Wait(); stopErr != nil {
+			err = errors.Join(err, fmt.Errorf("stop remote benchmark actor: %w", stopErr))
 		}
 	}()
 	_, err = root.RequestFuture(remotePID, &messages.StartRemote{Sender: pid}, 5*time.Second).Result()

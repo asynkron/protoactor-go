@@ -11,6 +11,12 @@ alone signals system shutdown; it is not a substitute for stopping owned actors.
 Keep profile files open until profiling stops, then close them on every return.
 Return setup, workload and cleanup errors before exiting the program.
 
+Remote teardown must order watch registration before stopping the peer actor.
+Sending Watch through one asynchronous actor and Stop directly through another
+path does not establish that order. The remote benchmark enqueues the existing
+Watch and Stop messages through the same transport writer and waits for the
+termination future; no sleep or longer timeout substitutes for ordering.
+
 Report completed workload only. Keep setup, teardown and progress logs outside
 throughput timing and document whether profiles include those costs. Check small
 known workload results and explicit completion/cancellation signals in tests;
