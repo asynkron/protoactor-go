@@ -16,6 +16,10 @@ type providerActor struct {
 	*Provider
 	actor.Behavior
 	refreshCanceller scheduler.CancelFunc
+	retryCanceller   scheduler.CancelFunc
+	watchPlan        *watch.Plan
+	watchDone        chan struct{}
+	registered       bool
 }
 
 type (
@@ -31,6 +35,14 @@ type (
 )
 
 func (pa *providerActor) Receive(ctx actor.Context) {
+	switch ctx.Message().(type) {
+	case *actor.Stopping, *actor.Restarting:
+		pa.stop(ctx)
+		return
+	}
+	if pa.shutdown.Load() {
+		return
+	}
 	pa.Behavior.Receive(ctx)
 }
 
@@ -48,15 +60,25 @@ func (pa *providerActor) init(ctx actor.Context) {
 	case *actor.Started:
 		ctx.Send(ctx.Self(), &RegisterService{})
 	case *RegisterService:
+		if pa.retryCanceller != nil {
+			pa.retryCanceller()
+			pa.retryCanceller = nil
+		}
+		// A failed response can still mean Consul accepted our registration.
+		pa.registered = true
 		if err := pa.registerService(); err != nil {
-			ctx.Logger().Error("Failed to register service to consul, will retry", slog.Any("error", err))
-			ctx.Send(ctx.Self(), &RegisterService{})
+			if !pa.shutdown.Load() {
+				ctx.Logger().Error("Failed to register service to consul, will retry", slog.Any("error", err))
+				pa.retryCanceller = scheduler.NewTimerScheduler(ctx.ActorSystem().Root).SendOnce(pa.refreshTTL, ctx.Self(), &RegisterService{})
+			}
 		} else {
 			ctx.Logger().Info("Registered service to consul")
-			refreshScheduler := scheduler.NewTimerScheduler(ctx)
-			pa.refreshCanceller = refreshScheduler.SendRepeatedly(0, pa.refreshTTL, ctx.Self(), &UpdateTTL{})
 			if err := pa.startWatch(ctx); err == nil {
+				refreshScheduler := scheduler.NewTimerScheduler(ctx.ActorSystem().Root)
+				pa.refreshCanceller = refreshScheduler.SendRepeatedly(0, pa.refreshTTL, ctx.Self(), &UpdateTTL{})
 				pa.Become(pa.running)
+			} else {
+				ctx.Stop(ctx.Self())
 			}
 		}
 	}
@@ -70,13 +92,27 @@ func (pa *providerActor) running(ctx actor.Context) {
 		}
 	case *MemberListUpdated:
 		pa.cluster.MemberList.UpdateClusterTopology(msg.members)
-	case *actor.Stopping:
+	}
+}
+
+func (pa *providerActor) stop(ctx actor.Context) {
+	if pa.retryCanceller != nil {
+		pa.retryCanceller()
+	}
+	if pa.refreshCanceller != nil {
 		pa.refreshCanceller()
+	}
+	if pa.watchPlan != nil {
+		pa.watchPlan.Stop()
+		<-pa.watchDone
+	}
+	if pa.registered {
 		if err := pa.deregisterService(); err != nil {
 			ctx.Logger().Error("Failed to deregister service from consul", slog.Any("error", err))
 		} else {
 			ctx.Logger().Info("De-registered service from consul")
 		}
+		pa.registered = false
 	}
 }
 
@@ -90,25 +126,30 @@ func (pa *providerActor) startWatch(ctx actor.Context) error {
 		ctx.Logger().Error("Failed to parse consul watch definition", slog.Any("error", err))
 		return err
 	}
+	root, self, logger := ctx.ActorSystem().Root, ctx.Self(), ctx.Logger()
 	plan.Handler = func(index uint64, result interface{}) {
-		pa.processConsulUpdate(index, result, ctx)
+		members := pa.consulMembers(result, logger)
+		if len(members) > 0 {
+			root.Send(self, &MemberListUpdated{members: members, index: index})
+		}
 	}
-
+	pa.watchPlan = plan
+	pa.watchDone = make(chan struct{})
 	go func() {
-		if err = plan.RunWithConfig(pa.consulConfig.Address, pa.consulConfig); err != nil {
-			ctx.Logger().Error("Failed to start consul watch", slog.Any("error", err))
-			panic(err)
+		defer close(pa.watchDone)
+		if err := plan.RunWithConfig(pa.consulConfig.Address, pa.consulConfig); err != nil {
+			logger.Error("Consul watch stopped", slog.Any("error", err))
 		}
 	}()
 
 	return nil
 }
 
-func (pa *providerActor) processConsulUpdate(index uint64, result interface{}, ctx actor.Context) {
+func (pa *providerActor) consulMembers(result interface{}, logger *slog.Logger) []*cluster.Member {
 	serviceEntries, ok := result.([]*api.ServiceEntry)
 	if !ok {
-		ctx.Logger().Warn("Didn't get expected data from consul watch")
-		return
+		logger.Warn("Didn't get expected data from consul watch")
+		return nil
 	}
 	var members []*cluster.Member
 	for _, v := range serviceEntries {
@@ -116,7 +157,7 @@ func (pa *providerActor) processConsulUpdate(index uint64, result interface{}, c
 			memberID := v.Service.Meta["id"]
 			if memberID == "" {
 				memberID = fmt.Sprintf("%v@%v:%v", pa.clusterName, v.Service.Address, v.Service.Port)
-				ctx.Logger().Info("meta['id'] was empty, fixed", slog.String("id", memberID))
+				logger.Info("meta['id'] was empty, fixed", slog.String("id", memberID))
 			}
 			members = append(members, &cluster.Member{
 				Id:    memberID,
@@ -127,11 +168,5 @@ func (pa *providerActor) processConsulUpdate(index uint64, result interface{}, c
 		}
 	}
 
-	// delay the fist update until there is at least one member
-	if len(members) > 0 {
-		ctx.Send(ctx.Self(), &MemberListUpdated{
-			members: members,
-			index:   index,
-		})
-	}
+	return members
 }

@@ -62,6 +62,7 @@ type Provider struct {
 	isMember            bool
 	shutdown            bool
 	cancelWatch         context.CancelFunc
+	watchWorkers        sync.WaitGroup
 	retryInitialBackoff time.Duration
 	retryMaxBackoff     time.Duration
 }
@@ -272,6 +273,7 @@ func (p *Provider) Shutdown(_ bool) error {
 	}
 	p.clusterMonitor = nil
 	p.mu.Unlock()
+	p.watchWorkers.Wait()
 
 	return nil
 }
@@ -369,12 +371,14 @@ func (p *Provider) startWatchingCluster() error {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	p.cancelWatch = cancel
+	p.watchWorkers.Add(1)
 	p.mu.Unlock()
 
 	selector := k8slabels.SelectorFromSet(k8slabels.Set{LabelCluster: p.clusterName}).String()
 	p.cluster.Logger().Debug("Starting to watch pods", slog.String("selector", selector), slog.String("namespace", p.namespace))
 
 	go func() {
+		defer p.watchWorkers.Done()
 		backoff := p.retryInitialBackoff
 		for {
 			select {
@@ -426,6 +430,7 @@ func (p *Provider) stopWatchingCluster() {
 		p.cancelWatch = nil
 	}
 	p.mu.Unlock()
+	p.watchWorkers.Wait()
 }
 
 func (p *Provider) watchPods(ctx context.Context, selector string) (bool, error) {

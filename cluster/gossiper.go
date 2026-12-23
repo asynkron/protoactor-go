@@ -7,8 +7,10 @@ import (
 	"fmt"
 	"log/slog"
 	"strings"
+	"sync"
 	"time"
 
+	"github.com/asynkron/protoactor-go/eventstream"
 	"github.com/asynkron/protoactor-go/remote"
 
 	"github.com/asynkron/gofun/set"
@@ -46,7 +48,10 @@ type Gossiper struct {
 	pid *actor.PID
 
 	// Channel use to stop the gossip loop
-	close chan struct{}
+	close                chan struct{}
+	loopDone             chan struct{}
+	stopOnce             sync.Once
+	topologySubscription *eventstream.Subscription
 
 	// Message throttler
 	throttler actor.ShouldThrottle
@@ -59,6 +64,7 @@ func newGossiper(cl *Cluster, opts ...Option) (*Gossiper, error) {
 		GossipActorName: DefaultGossipActorName,
 		cluster:         cl,
 		close:           make(chan struct{}),
+		loopDone:        make(chan struct{}),
 	}
 
 	// apply any given options
@@ -289,7 +295,7 @@ func (g *Gossiper) StartGossiping() error {
 		return err
 	}
 
-	g.cluster.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
+	g.topologySubscription = g.cluster.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
 		if topology, ok := evt.(*ClusterTopology); ok {
 			g.cluster.ActorSystem.Root.Send(g.pid, topology)
 		}
@@ -307,25 +313,27 @@ func (g *Gossiper) Shutdown() {
 		return
 	}
 
-	g.cluster.Logger().Info("Shutting down gossip")
-
-	close(g.close)
-
-	err := g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait()
-	if err != nil {
-		g.cluster.Logger().Error("failed to stop gossip actor", slog.Any("error", err))
-	}
-
-	g.cluster.Logger().Info("Shut down gossip")
+	g.stopOnce.Do(func() {
+		g.cluster.Logger().Info("Shutting down gossip")
+		g.cluster.ActorSystem.EventStream.Unsubscribe(g.topologySubscription)
+		close(g.close)
+		<-g.loopDone
+		if err := g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait(); err != nil {
+			g.cluster.Logger().Error("failed to stop gossip actor", slog.Any("error", err))
+		}
+		g.cluster.Logger().Info("Shut down gossip")
+	})
 }
 
 func (g *Gossiper) gossipLoop() {
+	defer close(g.loopDone)
 	g.cluster.Logger().Debug("Starting gossip loop")
 
 	// create a ticker that will tick each GossipInterval milliseconds
 	// we do not use sleep as sleep puts the goroutine out of the scheduler
 	// P, and we do not want our Gs to be scheduled out from the running Ms
 	ticker := time.NewTicker(g.cluster.Config.GossipInterval)
+	defer ticker.Stop()
 breakLoop:
 	for !g.cluster.ActorSystem.IsStopped() {
 		select {
