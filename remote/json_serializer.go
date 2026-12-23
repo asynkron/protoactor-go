@@ -27,6 +27,9 @@ func newJSONSerializer() Serializer {
 func (j *jsonSerializer) Serialize(msg interface{}) ([]byte, error) {
 	switch message := msg.(type) {
 	case *JSONMessage:
+		if message == nil {
+			return nil, errors.New("JSONMessage must not be nil")
+		}
 		return []byte(message.JSON), nil
 	case proto.Message:
 		return j.marshaler.Marshal(message)
@@ -58,6 +61,9 @@ func (j *jsonSerializer) Deserialize(typeName string, b []byte) (interface{}, er
 func (j *jsonSerializer) GetTypeName(msg interface{}) (string, error) {
 	switch message := msg.(type) {
 	case *JSONMessage:
+		if message == nil {
+			return "", errors.New("JSONMessage must not be nil")
+		}
 		return message.TypeName, nil
 	case proto.Message:
 		return string(proto.MessageName(message)), nil
