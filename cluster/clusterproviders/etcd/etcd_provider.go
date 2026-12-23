@@ -3,12 +3,14 @@ package etcd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net"
 	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -22,14 +24,18 @@ type Provider struct {
 	cluster       *cluster.Cluster
 	baseKey       string
 	clusterName   string
-	deregistered  bool
-	shutdown      bool
+	registered    bool
 	self          *Node
 	members       map[string]*Node // all, contains self.
 	clusterError  error
 	client        *clientv3.Client
-	cancelWatch   func()
-	cancelWatchCh chan bool
+	ctx           context.Context
+	cancel        context.CancelFunc
+	workers       sync.WaitGroup
+	stopOnce      sync.Once
+	stopError     error
+	ownedClient   bool
+	healthMu      sync.RWMutex
 	keepAliveTTL  time.Duration
 	retryInterval time.Duration
 	revision      uint64
@@ -62,19 +68,23 @@ func NewWithConfig(baseKey string, cfg clientv3.Config, opts ...Option) (*Provid
 	if c.RetryInterval <= 0 {
 		c.RetryInterval = defaultRetryInterval
 	}
-	if c.client == nil {
+	ownedClient := c.client == nil
+	if ownedClient {
 		var err error
 		if c.client, err = clientv3.New(c.cfg); err != nil {
 			return nil, err
 		}
 	}
+	ctx, cancel := context.WithCancel(context.Background())
 	p := &Provider{
 		client:              c.client,
 		keepAliveTTL:        c.KeepAliveTTL,
 		retryInterval:       c.RetryInterval,
 		baseKey:             c.BaseKey,
 		members:             map[string]*Node{},
-		cancelWatchCh:       make(chan bool),
+		ctx:                 ctx,
+		cancel:              cancel,
+		ownedClient:         ownedClient,
 		role:                Follower,
 		roleChangedChan:     make(chan RoleType, 1),
 		roleChangedListener: c.RoleChanged,
@@ -83,6 +93,9 @@ func NewWithConfig(baseKey string, cfg clientv3.Config, opts ...Option) (*Provid
 }
 
 func (p *Provider) init(c *cluster.Cluster) error {
+	if err := p.ctx.Err(); err != nil {
+		return err
+	}
 	p.cluster = c
 	addr := p.cluster.ActorSystem.Address()
 	host, port, err := splitHostPort(addr)
@@ -103,37 +116,40 @@ func (p *Provider) init(c *cluster.Cluster) error {
 // StartMember registers the node in etcd and starts watching for updates.
 func (p *Provider) StartMember(c *cluster.Cluster) error {
 	if err := p.init(c); err != nil {
+		_ = p.Shutdown(false)
 		return err
 	}
 	// register self
 	if err := p.registerService(); err != nil {
+		_ = p.Shutdown(false)
 		return err
 	}
 
-	p.startRoleChangedNotifyLoop()
 	// fetch memberlist
 	nodes, err := p.fetchNodes()
 	if err != nil {
+		_ = p.Shutdown(false)
 		return err
 	}
 	// initialize members
 	p.updateNodesWithSelf(nodes)
 	p.publishClusterTopologyEvent()
-	p.startWatching()
-
-	ctx := context.TODO()
-	p.startKeepAlive(ctx)
+	p.startRoleChangedNotifyLoop()
 	p.updateLeadership()
+	p.startWatching()
+	p.startKeepAlive(p.ctx)
 	return nil
 }
 
 // StartClient initializes the provider without registering the node.
 func (p *Provider) StartClient(c *cluster.Cluster) error {
 	if err := p.init(c); err != nil {
+		_ = p.Shutdown(false)
 		return err
 	}
 	nodes, err := p.fetchNodes()
 	if err != nil {
+		_ = p.Shutdown(false)
 		return err
 	}
 	// initialize members
@@ -145,24 +161,32 @@ func (p *Provider) StartClient(c *cluster.Cluster) error {
 
 // Shutdown deregisters the node and stops background tasks.
 func (p *Provider) Shutdown(_ bool) error {
-	p.shutdown = true
-	if !p.deregistered {
-		p.updateLeadership()
-		err := p.deregisterService()
-		if err != nil {
-			p.cluster.Logger().Error("deregisterMember", slog.Any("error", err))
-			return err
+	p.stopOnce.Do(func() {
+		p.cancel()
+		p.workers.Wait()
+		if p.role != Follower {
+			p.role = Follower
+			if listener := p.roleChangedListener; listener != nil {
+				safeRun(p.cluster.Logger(), func() { listener.OnRoleChanged(Follower) })
+			}
+			for _, scheduler := range p.schedulers {
+				safeRun(p.cluster.Logger(), func() { scheduler.OnRoleChanged(Follower) })
+			}
 		}
-		p.deregistered = true
-	}
-	if p.cancelWatch != nil {
-		p.cancelWatch()
-		p.cancelWatch = nil
-	}
-	return nil
+		if p.registered {
+			p.stopError = p.deregisterService()
+			p.registered = false
+		}
+		if p.ownedClient {
+			p.stopError = errors.Join(p.stopError, p.client.Close())
+		}
+	})
+	return p.stopError
 }
 
-func (p *Provider) keepAliveForever(_ context.Context) error {
+func (p *Provider) keepAliveForever(ctx context.Context) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	if p.self == nil {
 		return fmt.Errorf("keepalive must be after initialize")
 	}
@@ -174,7 +198,7 @@ func (p *Provider) keepAliveForever(_ context.Context) error {
 	fullKey := p.getEtcdKey()
 
 	var leaseID clientv3.LeaseID
-	leaseID, err = p.newLeaseID()
+	leaseID, err = p.newLeaseID(ctx)
 	if err != nil {
 		return err
 	}
@@ -183,39 +207,38 @@ func (p *Provider) keepAliveForever(_ context.Context) error {
 	if leaseID <= 0 {
 		return fmt.Errorf("grant lease failed. leaseID=%d", leaseID)
 	}
-	_, err = p.client.Put(context.TODO(), fullKey, string(data), clientv3.WithLease(leaseID))
+	_, err = p.client.Put(ctx, fullKey, string(data), clientv3.WithLease(leaseID))
 	if err != nil {
 		return err
 	}
-	kaRespCh, err := p.client.KeepAlive(context.TODO(), leaseID)
+	kaRespCh, err := p.client.KeepAlive(ctx, leaseID)
 	if err != nil {
 		return err
 	}
 
-	for resp := range kaRespCh {
-		if resp == nil {
-			return fmt.Errorf("keep alive failed. resp=%s", resp.String())
-		}
-		// plog.Infof("keep alive %s ttl=%d", p.getID(), resp.TTL)
-		if p.shutdown {
-			return nil
+	for {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case resp, ok := <-kaRespCh:
+			if !ok || resp == nil {
+				return fmt.Errorf("keepalive stream closed")
+			}
 		}
 	}
-	return nil
 }
 
 func (p *Provider) startKeepAlive(ctx context.Context) {
+	p.workers.Add(1)
 	go func() {
-		for !p.shutdown {
-			if err := ctx.Err(); err != nil {
-				p.cluster.Logger().Info("Keepalive was stopped.", slog.Any("error", err))
-				return
-			}
-
-			if err := p.keepAliveForever(ctx); err != nil {
+		defer p.workers.Done()
+		for ctx.Err() == nil {
+			if err := p.keepAliveForever(ctx); err != nil && ctx.Err() == nil {
 				p.cluster.Logger().Info("Failure refreshing service TTL. ReTrying...", slog.Duration("after", p.retryInterval), slog.Any("error", err))
 			}
-			time.Sleep(p.retryInterval)
+			if !p.waitRetry(ctx) {
+				return
+			}
 		}
 	}()
 }
@@ -234,19 +257,19 @@ func (p *Provider) registerService() error {
 		return err
 	}
 	fullKey := p.getEtcdKey()
-	if err != nil {
-		return err
-	}
 	leaseID := p.getLeaseID()
 	if leaseID <= 0 {
-		_leaseID, err := p.newLeaseID()
+		newLeaseID, err := p.newLeaseID(p.ctx)
 		if err != nil {
 			return err
 		}
-		leaseID = _leaseID
+		leaseID = newLeaseID
 		p.setLeaseID(leaseID)
 	}
-	_, err = p.client.Put(context.TODO(), fullKey, string(data), clientv3.WithLease(leaseID))
+	// Even an ambiguous Put failure may have registered the key. Shutdown must
+	// attempt to remove it after cancelling all possible writers.
+	p.registered = true
+	_, err = p.client.Put(p.ctx, fullKey, string(data), clientv3.WithLease(leaseID))
 	if err != nil {
 		return err
 	}
@@ -254,8 +277,10 @@ func (p *Provider) registerService() error {
 }
 
 func (p *Provider) deregisterService() error {
+	ctx, cancel := context.WithTimeout(context.Background(), p.keepAliveTTL)
+	defer cancel()
 	fullKey := p.getEtcdKey()
-	_, err := p.client.Delete(context.TODO(), fullKey)
+	_, err := p.client.Delete(ctx, fullKey)
 	return err
 }
 
@@ -315,47 +340,56 @@ func (p *Provider) handleWatchResponse(resp clientv3.WatchResponse) map[string]*
 func (p *Provider) keepWatching(ctx context.Context) error {
 	clusterKey := p.buildKey(p.clusterName)
 	stream := p.client.Watch(ctx, clusterKey, clientv3.WithPrefix())
-	return p._keepWatching(stream)
+	return p.consumeWatch(ctx, stream)
 }
 
-func (p *Provider) _keepWatching(stream clientv3.WatchChan) error {
-	for resp := range stream {
+func (p *Provider) consumeWatch(ctx context.Context, stream clientv3.WatchChan) error {
+	for {
+		var resp clientv3.WatchResponse
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case response, ok := <-stream:
+			if !ok {
+				return nil
+			}
+			resp = response
+		}
 		if err := resp.Err(); err != nil {
 			p.cluster.Logger().Error("Failure watching service.")
 			return err
 		}
 		if len(resp.Events) <= 0 {
-			p.cluster.Logger().Error("Empty etcd.events.", slog.Int("events", len(resp.Events)))
 			continue
 		}
 		nodesChanges := p.handleWatchResponse(resp)
 		p.updateNodesWithChanges(nodesChanges)
-		p.updateLeadership()
+		if p.registered {
+			p.updateLeadership()
+		}
 		p.publishClusterTopologyEvent()
 	}
-	return nil
 }
 
 func (p *Provider) startWatching() {
-	ctx := context.TODO()
-	ctx, cancel := context.WithCancel(ctx)
-	p.cancelWatch = cancel
+	ctx := p.ctx
+	p.workers.Add(1)
 	go func() {
+		defer p.workers.Done()
 		//recover
 		defer func() {
 			if r := recover(); r != nil {
 				p.cluster.Logger().Error("Recovered from panic in keepWatching.", slog.Any("error", r))
-				p.clusterError = fmt.Errorf("keepWatching panic: %v", r)
+				p.setHealthError(fmt.Errorf("keepWatching panic: %v", r))
 			}
-			if p.cancelWatchCh != nil {
-				close(p.cancelWatchCh)
-			}
-			p.cancelWatch = nil
 		}()
-		for !p.shutdown {
-			if err := p.keepWatching(ctx); err != nil {
+		for ctx.Err() == nil {
+			if err := p.keepWatching(ctx); err != nil && ctx.Err() == nil {
 				p.cluster.Logger().Error("Failed to keepWatching.", slog.Any("error", err))
-				p.clusterError = err
+				p.setHealthError(err)
+			}
+			if !p.waitRetry(ctx) {
+				return
 			}
 		}
 	}()
@@ -363,7 +397,26 @@ func (p *Provider) startWatching() {
 
 // GetHealthStatus returns an error if the cluster health status has problems
 func (p *Provider) GetHealthStatus() error {
+	p.healthMu.RLock()
+	defer p.healthMu.RUnlock()
 	return p.clusterError
+}
+
+func (p *Provider) setHealthError(err error) {
+	p.healthMu.Lock()
+	defer p.healthMu.Unlock()
+	p.clusterError = err
+}
+
+func (p *Provider) waitRetry(ctx context.Context) bool {
+	timer := time.NewTimer(p.retryInterval)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return false
+	case <-timer.C:
+		return true
+	}
 }
 
 func (p *Provider) buildKey(names ...string) string {
@@ -372,7 +425,7 @@ func (p *Provider) buildKey(names ...string) string {
 
 func (p *Provider) fetchNodes() ([]*Node, error) {
 	key := p.buildKey(p.clusterName)
-	resp, err := p.client.Get(context.TODO(), key, clientv3.WithPrefix())
+	resp, err := p.client.Get(p.ctx, key, clientv3.WithPrefix())
 	if err != nil {
 		return nil, err
 	}
@@ -441,15 +494,14 @@ func (p *Provider) getLeaseID() clientv3.LeaseID {
 
 func (p *Provider) setLeaseID(leaseID clientv3.LeaseID) {
 	atomic.StoreInt64((*int64)(&p.leaseID), (int64)(leaseID))
-	p.self.SetMeta(metaKeySeq, fmt.Sprintf("%d", leaseID))
 }
 
-func (p *Provider) newLeaseID() (clientv3.LeaseID, error) {
+func (p *Provider) newLeaseID(ctx context.Context) (clientv3.LeaseID, error) {
 	ttlSecs := int64((p.keepAliveTTL + time.Second - 1) / time.Second)
 	if ttlSecs < 1 {
 		ttlSecs = 1
 	}
-	resp, err := p.client.Grant(context.TODO(), ttlSecs)
+	resp, err := p.client.Grant(ctx, ttlSecs)
 	if err != nil {
 		return 0, err
 	}
@@ -480,7 +532,10 @@ func (p *Provider) updateLeadership() {
 	role := Follower
 	ns, err := p.fetchNodes()
 	if err != nil {
-		p.cluster.Logger().Error("Failed to fetch nodes in updateLeadership.", slog.Any("error", err))
+		if p.ctx.Err() == nil {
+			p.cluster.Logger().Error("Failed to fetch nodes in updateLeadership.", slog.Any("error", err))
+		}
+		return
 	}
 
 	if p.isLeaderOf(ns) {
@@ -489,7 +544,11 @@ func (p *Provider) updateLeadership() {
 	if role != p.role {
 		p.cluster.Logger().Info("Role changed.", slog.String("from", p.role.String()), slog.String("to", role.String()))
 		p.role = role
-		p.roleChangedChan <- role
+		select {
+		case p.roleChangedChan <- role:
+		case <-p.ctx.Done():
+			return
+		}
 
 		// 通知所有注册的 SingletonScheduler
 		for _, scheduler := range p.schedulers {
@@ -539,16 +598,23 @@ func (p *Provider) isLeaderOf(ns []*Node) bool {
 	if minSeq <= 0 { // 没有在线actor
 		return true
 	}
-	if p.self != nil && p.self.GetSeq() <= minSeq {
+	if p.self != nil && int64(p.getLeaseID()) <= int64(minSeq) {
 		return true
 	}
 	return false
 }
 
 func (p *Provider) startRoleChangedNotifyLoop() {
+	p.workers.Add(1)
 	go func() {
-		for !p.shutdown {
-			role := <-p.roleChangedChan
+		defer p.workers.Done()
+		for {
+			var role RoleType
+			select {
+			case <-p.ctx.Done():
+				return
+			case role = <-p.roleChangedChan:
+			}
 			if lis := p.roleChangedListener; lis != nil {
 				safeRun(p.cluster.Logger(), func() { lis.OnRoleChanged(role) })
 			}
