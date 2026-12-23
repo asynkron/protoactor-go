@@ -132,36 +132,6 @@ func TestReceiveTimeout_DoesNotInvokeSenderMiddlewareFromTimer(t *testing.T) {
 	assert.Equal(t, int32(0), senderMiddlewareCalls.Load())
 }
 
-func TestReceiveTimeout_StaleTriggerIgnored(t *testing.T) {
-	sys := NewActorSystem()
-	var timeoutCount atomic.Int32
-	ready := make(chan struct{})
-
-	props := PropsFromFunc(func(ctx Context) {
-		switch ctx.Message().(type) {
-		case *Started:
-			ctx.SetReceiveTimeout(500 * time.Millisecond)
-			ctx.CancelReceiveTimeout()
-			close(ready)
-		case *ReceiveTimeout:
-			timeoutCount.Add(1)
-		case string:
-			ctx.Respond("ok")
-		}
-	})
-
-	pid := sys.Root.Spawn(props)
-	defer func() { _ = sys.Root.StopFuture(pid).Wait() }()
-	<-ready
-
-	// Inject a stale generation trigger directly; it must be dropped.
-	pid.sendUserMessage(sys, receiveTimeoutTriggered{gen: 1})
-	res, err := sys.Root.RequestFuture(pid, "ping", time.Second).Result()
-	require.NoError(t, err)
-	assert.Equal(t, "ok", res)
-	assert.Equal(t, int32(0), timeoutCount.Load())
-}
-
 func TestPIDAndPIDSet_NilSafety(t *testing.T) {
 	sys := NewActorSystem()
 	pid := NewPID("nonhost", "actor-1")

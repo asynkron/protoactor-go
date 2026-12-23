@@ -1,4 +1,4 @@
-// Command quality runs repository lint, full root tests and short benchmark-module tests with vet.
+// Command quality runs revive, full root-module tests, short benchmark-module tests, and vet checks.
 package main
 
 import (
@@ -39,19 +39,26 @@ type results struct {
 }
 
 func main() {
-	lintOnly := flag.Bool("lint-only", false, "run repository lint without tests or services")
-	flag.BoolVar(lintOnly, "lint", false, "alias for -lint-only")
+	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
+	flag.BoolVar(lintOnly, "lint-only", false, "run repository lint without tests or services")
 	flag.Parse()
+	if flag.NArg() != 0 {
+		flag.Usage()
+		os.Exit(2)
+	}
+	lintErr := runLint()
 	if *lintOnly {
-		if err := runLint(); err != nil {
-			fmt.Fprintln(os.Stderr, err)
+		if lintErr != nil {
+			fmt.Fprintln(os.Stderr, lintErr)
 			os.Exit(1)
 		}
 		return
 	}
 
 	var report results
-	err := runLint()
+	// Run tests even when lint fails, but never publish complete acceptance
+	// evidence when a required lint or service prerequisite failed.
+	err := lintErr
 	environment, cleanup, testErr := startServices()
 	if testErr == nil {
 		testErr = report.run(environment)

@@ -50,11 +50,10 @@ quality again. Daemon readiness failures occur before tests execute; revive
 warnings earlier in the log do not establish a lint command failure. Missing
 prerequisites remain failures rather than silently switching to short tests.
 
-`make lint`, `.\make.cmd lint`, and canonical quality share the same revive
-package scope, formatter, and existing `@latest` tool version policy. The scope
-excludes examples, persistence, and scheduler packages, matching the base lint
-target. Both `-lint-only` and the Windows entry point's `-lint` alias run lint
-without tests or services. Nested modules
-under examples are outside the root module's `./...` test scope; the three
-benchmark modules are explicitly included by the runner with read-only module
-resolution. Interactive benchmark programs are not run.
+`make lint`, `.\make.cmd lint`, and canonical quality share revive pinned to
+`v1.15.0`, the friendly formatter, and the full root-module package scope.
+Revive requires Go module download access on a cold cache. Both `-lint` and
+`-lint-only` run lint without tests or services. Nested modules under examples
+are outside the root module's `./...` test scope; the three benchmark modules
+are explicitly included by the runner with read-only module resolution.
+Interactive benchmark programs are not run.
