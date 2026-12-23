@@ -65,7 +65,7 @@ func (p *PIDSet) Add(v *PID) {
 	p.lookup[p.key(v)] = len(p.pids) - 1
 }
 
-// Remove removes v from the set and returns true if them element existed.
+// Remove removes v from the set and reports whether the element existed.
 func (p *PIDSet) Remove(v *PID) bool {
 	if v == nil {
 		return false
@@ -84,7 +84,10 @@ func (p *PIDSet) Remove(v *PID) bool {
 		p.lookup[p.key(lastPID)] = i
 	}
 
-	p.pids = p.pids[:len(p.pids)-1]
+	// The backing array outlives this removal; release the vacated reference.
+	last := len(p.pids) - 1
+	p.pids[last] = nil
+	p.pids = p.pids[:last]
 
 	return true
 }
@@ -96,6 +99,7 @@ func (p *PIDSet) Len() int {
 
 // Clear removes all the elements in the set.
 func (p *PIDSet) Clear() {
+	clear(p.pids)
 	p.pids = p.pids[:0]
 	p.lookup = make(map[pidKey]int)
 }
