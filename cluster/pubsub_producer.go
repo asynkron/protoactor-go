@@ -4,7 +4,6 @@ package cluster
 import (
 	"log/slog"
 	"sync"
-	"sync/atomic"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -13,8 +12,8 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// PublishingErrorHandler decides what to do with a publishing error in BatchingProducer
-type PublishingErrorHandler func(retries int, e error, batch *PubSubBatch) *PublishingErrorDecision
+// PublishingErrorHandler decides what to do with a publishing error in BatchingProducer.
+type PublishingErrorHandler func(retries int, err error, batch *PubSubBatch) *PublishingErrorDecision
 
 // BatchingProducerConfig configures BatchingProducer behavior.
 type BatchingProducerConfig struct {
@@ -34,11 +33,11 @@ type BatchingProducerConfig struct {
 	// Default: Fail and stop the BatchingProducer
 	OnPublishingError PublishingErrorHandler
 
-	// A throttle for logging from this producer. By default, a throttle shared between all instances of
-	// BatchingProducer is used, that allows for 10 events in 1 second.
+	// A throttle for logging from this producer. Each producer defaults to a
+	// throttle with a 10-event, one-second window.
 	LogThrottle actor.ShouldThrottle
 
-	// Optional idle timeout which will specify to the `IPublisher` how long it should wait before invoking clean
+	// Optional idle timeout which will specify to the Publisher how long it should wait before invoking clean
 	// up code to recover resources.
 	PublisherIdleTimeout time.Duration
 }
@@ -70,7 +69,6 @@ type BatchingProducer struct {
 	publisherChannel channel[produceMessage]
 	loopCancel       context.CancelFunc
 	loopDone         chan struct{}
-	msgLeft          uint32
 }
 
 // NewBatchingProducer creates a producer that batches messages before publishing.
@@ -80,7 +78,6 @@ func NewBatchingProducer(publisher Publisher, topic string, opts ...BatchingProd
 		config:    config,
 		topic:     topic,
 		publisher: publisher,
-		msgLeft:   0,
 		loopDone:  make(chan struct{}),
 	}
 	if config.MaxQueueSize > 0 {
@@ -115,8 +112,8 @@ type produceMessage struct {
 
 // Dispose stops the producer and releases all resources.
 func (p *BatchingProducer) Dispose() {
+	p.stopAcceptingNewMessages()
 	p.loopCancel()
-	p.publisherChannel.broadcast()
 	<-p.loopDone
 }
 
@@ -158,8 +155,8 @@ func (p *ProduceProcessInfo) setErr(err error) {
 // cancel the ProduceProcessInfo context
 func (p *ProduceProcessInfo) cancel() {
 	p.cancelFunc()
-	close(p.Finished)
 	close(p.cancelled)
+	close(p.Finished)
 }
 
 // success closes the ProduceProcessInfo Finished channel
@@ -170,12 +167,14 @@ func (p *ProduceProcessInfo) success() {
 
 type produceProcessInfoKey struct{}
 
-// GetProduceProcessInfo adds a new produce info to the BatchingProducer.Produce context
+// getProduceProcessInfo retrieves the receipt attached to a Produce context.
 func (p *BatchingProducer) getProduceProcessInfo(ctx context.Context) *ProduceProcessInfo {
 	return ctx.Value(produceProcessInfoKey{}).(*ProduceProcessInfo)
 }
 
-// Produce a message to producer queue. The return info can be used to wait for the message to be published.
+// Produce admits a message to the producer queue. Finished closes after publication,
+// cancellation, failure, or admission rejection; read Err after Finished closes.
+// Publication acknowledges topic forwarding, not subscriber processing.
 func (p *BatchingProducer) Produce(ctx context.Context, message proto.Message) (*ProduceProcessInfo, error) {
 	ctx, cancel := context.WithCancel(ctx)
 	info := &ProduceProcessInfo{
@@ -188,10 +187,12 @@ func (p *BatchingProducer) Produce(ctx context.Context, message proto.Message) (
 		message: message,
 		ctx:     ctx,
 	}) {
+		var err error = &ProducerQueueFullException{topic: p.topic}
 		if p.publisherChannel.isComplete() {
-			return info, &InvalidOperationException{Topic: p.topic}
+			err = &InvalidOperationException{Topic: p.topic}
 		}
-		return info, &ProducerQueueFullException{topic: p.topic}
+		info.setErr(err)
+		return info, err
 	}
 	return info, nil
 }
@@ -213,8 +214,14 @@ func (p *BatchingProducer) publishLoop(ctx context.Context) {
 	}
 
 	_, err := p.publisher.Initialize(ctx, p.topic, PublisherConfig{IdleTimeout: p.config.PublisherIdleTimeout})
-	if err != nil && err != context.Canceled {
-		handleUnrecoverableError(err)
+	if err != nil {
+		if ctx.Err() != nil {
+			p.stopAcceptingNewMessages()
+			p.cancelPendingMessages()
+		} else {
+			handleUnrecoverableError(err)
+		}
+		return
 	}
 
 loop:
@@ -307,6 +314,7 @@ func (p *BatchingProducer) failBatch(batchWrapper *pubsubBatchWithReceipts, err 
 // clearBatch clears the batch wrapper
 func (p *BatchingProducer) clearBatch(batchWrapper *pubsubBatchWithReceipts) {
 	batchWrapper.batch = &PubSubBatch{Envelopes: make([]proto.Message, 0, 10)}
+	clear(batchWrapper.ctxArr)
 	batchWrapper.ctxArr = batchWrapper.ctxArr[:0]
 }
 
@@ -322,23 +330,21 @@ func (p *BatchingProducer) completeBatch(batchWrapper *pubsubBatchWithReceipts) 
 
 // removeCancelledFromBatch removes all cancelled contexts from the batch wrapper
 func (p *BatchingProducer) removeCancelledFromBatch(batchWrapper *pubsubBatchWithReceipts) {
-	for i := len(batchWrapper.ctxArr) - 1; i >= 0; i-- {
+	kept := 0
+	for i, ctx := range batchWrapper.ctxArr {
 		select {
-		case <-batchWrapper.ctxArr[i].Done():
-			info := p.getProduceProcessInfo(batchWrapper.ctxArr[i])
-			select {
-			case <-info.Finished:
-				// if the message is already finished, we don't need to do anything
-			default:
-				info.cancel()
-			}
-
-			batchWrapper.batch.Envelopes = append(batchWrapper.batch.Envelopes[:i], batchWrapper.batch.Envelopes[i+1:]...)
-			batchWrapper.ctxArr = append(batchWrapper.ctxArr[:i], batchWrapper.ctxArr[i+1:]...)
+		case <-ctx.Done():
+			p.getProduceProcessInfo(ctx).cancel()
 		default:
-			continue
+			batchWrapper.batch.Envelopes[kept] = batchWrapper.batch.Envelopes[i]
+			batchWrapper.ctxArr[kept] = ctx
+			kept++
 		}
 	}
+	clear(batchWrapper.batch.Envelopes[kept:])
+	clear(batchWrapper.ctxArr[kept:])
+	batchWrapper.batch.Envelopes = batchWrapper.batch.Envelopes[:kept]
+	batchWrapper.ctxArr = batchWrapper.ctxArr[:kept]
 }
 
 // stopAcceptingNewMessages stops accepting new messages into the channel.
@@ -384,7 +390,14 @@ loop:
 				if len(batchWrapper.batch.Envelopes) == 0 {
 					retry = false
 				} else if decision.Delay > 0 {
-					time.Sleep(decision.Delay)
+					timer := time.NewTimer(decision.Delay)
+					select {
+					case <-ctx.Done():
+						timer.Stop()
+						p.cancelBatch(batchWrapper)
+						return nil
+					case <-timer.C:
+					}
 				}
 
 				continue
@@ -435,29 +448,29 @@ type channel[T any] interface {
 	tryRead() (T, bool)
 	isComplete() bool
 	complete()
-	empty() bool
 	waitToRead()
-	broadcast()
 }
 
-// BoundedChannel is a bounded channel with the given capacity.
+// boundedChannel is a bounded queue with one consumer.
 type boundedChannel[T any] struct {
-	capacity int
-	c        chan T
-	quit     chan struct{}
-	once     *sync.Once
-	cond     *sync.Cond
-	left     *atomic.Bool
+	c    chan T
+	quit chan struct{}
+	once sync.Once
+	cond *sync.Cond
 }
 
 //lint:ignore U1000 used via interface
 func (b *boundedChannel[T]) tryWrite(msg T) bool {
+	// Admission and completion share the wait predicate's mutex.
+	b.cond.L.Lock()
+	defer b.cond.L.Unlock()
+	if b.isComplete() {
+		return false
+	}
 	select {
 	case b.c <- msg:
 		b.cond.Broadcast()
 		return true
-	case <-b.quit:
-		return false
 	default:
 		return false
 	}
@@ -486,8 +499,11 @@ func (b *boundedChannel[T]) isComplete() bool {
 
 //lint:ignore U1000 used via interface
 func (b *boundedChannel[T]) complete() {
+	b.cond.L.Lock()
+	defer b.cond.L.Unlock()
 	b.once.Do(func() {
 		close(b.quit)
+		b.cond.Broadcast()
 	})
 }
 
@@ -500,49 +516,38 @@ func (b *boundedChannel[T]) empty() bool {
 func (b *boundedChannel[T]) waitToRead() {
 	b.cond.L.Lock()
 	defer b.cond.L.Unlock()
-	for b.empty() && !b.left.Load() {
+	for b.empty() && !b.isComplete() {
 		b.cond.Wait()
 	}
-	b.left.Store(false)
-}
-
-//lint:ignore U1000 used via interface
-func (b *boundedChannel[T]) broadcast() {
-	b.left.Store(true)
-	b.cond.Broadcast()
 }
 
 // newBoundedChannel creates a new bounded channel with the given capacity.
 func newBoundedChannel[T any](capacity int) channel[T] {
 	return &boundedChannel[T]{
-		capacity: capacity,
-		c:        make(chan T, capacity),
-		quit:     make(chan struct{}),
-		cond:     sync.NewCond(&sync.Mutex{}),
-		once:     &sync.Once{},
-		left:     &atomic.Bool{},
+		c:    make(chan T, capacity),
+		quit: make(chan struct{}),
+		cond: sync.NewCond(&sync.Mutex{}),
 	}
 }
 
-// UnboundedChannel is an unbounded channel.
+// unboundedChannel is an unbounded queue with one consumer.
 type unboundedChannel[T any] struct {
 	queue *mpsc.Queue
 	quit  chan struct{}
-	once  *sync.Once
+	once  sync.Once
 	cond  *sync.Cond
-	left  *atomic.Bool
 }
 
 //lint:ignore U1000 used via interface
 func (u *unboundedChannel[T]) tryWrite(msg T) bool {
-	select {
-	case <-u.quit:
+	u.cond.L.Lock()
+	defer u.cond.L.Unlock()
+	if u.isComplete() {
 		return false
-	default:
-		u.queue.Push(msg)
-		u.cond.Broadcast()
-		return true
 	}
+	u.queue.Push(msg)
+	u.cond.Broadcast()
+	return true
 }
 
 //lint:ignore U1000 used via interface
@@ -552,14 +557,16 @@ func (u *unboundedChannel[T]) tryRead() (T, bool) {
 	if tmp == nil {
 		return msg, false
 	}
-	u.cond.Broadcast()
 	return tmp.(T), true
 }
 
 //lint:ignore U1000 used via interface
 func (u *unboundedChannel[T]) complete() {
+	u.cond.L.Lock()
+	defer u.cond.L.Unlock()
 	u.once.Do(func() {
 		close(u.quit)
+		u.cond.Broadcast()
 	})
 }
 
@@ -582,16 +589,9 @@ func (u *unboundedChannel[T]) empty() bool {
 func (u *unboundedChannel[T]) waitToRead() {
 	u.cond.L.Lock()
 	defer u.cond.L.Unlock()
-	for u.empty() && !u.left.Load() {
+	for u.empty() && !u.isComplete() {
 		u.cond.Wait()
 	}
-	u.left.Store(false)
-}
-
-//lint:ignore U1000 used via interface
-func (u *unboundedChannel[T]) broadcast() {
-	u.left.Store(true)
-	u.cond.Broadcast()
 }
 
 // newUnboundedChannel creates a new unbounded channel.
@@ -600,7 +600,5 @@ func newUnboundedChannel[T any]() channel[T] {
 		queue: mpsc.New(),
 		quit:  make(chan struct{}),
 		cond:  sync.NewCond(&sync.Mutex{}),
-		once:  &sync.Once{},
-		left:  &atomic.Bool{},
 	}
 }
