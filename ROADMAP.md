@@ -2,7 +2,9 @@
 
 Updated 2026-12-23. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. Task states below were refreshed through this project's
-Faktorial `get_task` API at 13:09 UTC; live linked PR provider status was unavailable.
+Faktorial `get_task` API at 13:09 UTC for Now and 14:53 UTC for Next;
+live linked PR provider status was unavailable. Recorded merge and quality
+evidence for Next was refreshed through its delivery receipt.
 
 ## Now — 2026-12-23
 
@@ -37,15 +39,19 @@ prove execution results.
 
 ## Next — 2026-12-23
 
-**Complete the existing [Go-Lean evaluation (fk51)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk51)
-and its required example trials.** The local task remains open and waiting in
-Build, with [PR #1388](https://github.com/asynkron/protoactor-go/pull/1388).
-At the 13:09 UTC refresh, native `run-quality` is running for candidate
-`4d7dd90665a2d404c7f61fedc545da8e4e9956e9`; the latest handoff requests
-ordinary quality followed by Go-Lean example execution. This supersedes the
-earlier no-PR and unsupported-execution-hold snapshot. Neither passing quality
-nor the required example/theorem-check outcomes are established by this
-refresh. Ordinary quality alone cannot satisfy the example requirement. Preserve the
+**Existing [Go-Lean evaluation (fk51)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk51)
+completed in owning records.** At the 14:53 UTC refresh, the task reports
+closed/done since 2026-12-23 14:01 UTC. Its
+[delivery receipt](https://protoactor-go.faktorial.ai/api/logs/fk51/receipt)
+records [PR #1388](https://github.com/asynkron/protoactor-go/pull/1388) merged as
+[90f8d4c7](https://github.com/asynkron/protoactor-go/commit/90f8d4c7572f98ab55e61bd704406e4f5d9c6055)
+and passing ordinary `run-quality` at
+`aba998b0f2f40fc7c2efbe81e73856fe6afffa75`. This supersedes the 13:09 UTC
+open/waiting Build and running-quality snapshot, as well as the earlier no-PR
+and unsupported-execution-hold wording. Closure, merge and ordinary quality
+complete delivery tracking; this receipt does not separately establish the
+example or theorem-check outcomes. Ordinary quality alone cannot establish
+those results. No replacement priority is selected. Preserve the
 evaluation's distinction between an abstract behavior model and the mutable,
 concurrent actor runtime; this entry does not authorize production adoption.
 
