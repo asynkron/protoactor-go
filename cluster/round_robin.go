@@ -2,24 +2,28 @@ package cluster
 
 import "sync/atomic"
 
+// SimpleRoundRobin selects member addresses using an atomic round-robin counter.
 type SimpleRoundRobin struct {
-	val int32
-	m   MemberStrategy
+	counter  uint32
+	strategy MemberStrategy
 }
 
+// NewSimpleRoundRobin creates a selector for the given member strategy.
 func NewSimpleRoundRobin(memberStrategy MemberStrategy) *SimpleRoundRobin {
-	return &SimpleRoundRobin{m: memberStrategy}
+	return &SimpleRoundRobin{strategy: memberStrategy}
 }
 
+// GetByRoundRobin returns the next member address, or an empty string if no members exist.
 func (r *SimpleRoundRobin) GetByRoundRobin() string {
-	members := r.m.GetAllMembers()
-	l := len(members)
-	if l == 0 {
+	members := r.strategy.GetAllMembers()
+	memberCount := len(members)
+	if memberCount == 0 {
 		return ""
 	}
-	if l == 1 {
+	if memberCount == 1 {
 		return members[0].Address()
 	}
-	nv := atomic.AddInt32(&r.val, 1)
-	return members[int(nv)%l].Address()
+	next := atomic.AddUint32(&r.counter, 1)
+	// Keep the remainder unsigned so counter wrap is safe even on 32-bit hosts.
+	return members[uint(next)%uint(memberCount)].Address()
 }
