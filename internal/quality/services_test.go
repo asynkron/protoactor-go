@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -19,6 +20,8 @@ func TestServiceReadiness(t *testing.T) {
 		{"consul election pending", consulReady, http.StatusOK, `""`, false},
 		{"consul unavailable", consulReady, http.StatusServiceUnavailable, `"127.0.0.1:8300"`, false},
 		{"consul invalid response", consulReady, http.StatusOK, `{}`, false},
+		{"consul malformed response", consulReady, http.StatusOK, `not JSON`, false},
+		{"consul oversized response", consulReady, http.StatusOK, `"` + strings.Repeat("x", 4096) + `"`, false},
 		{"etcd healthy", etcdReady, http.StatusOK, `{"health":"true"}`, true},
 		{"etcd unhealthy", etcdReady, http.StatusOK, `{"health":"false"}`, false},
 		{"etcd missing health", etcdReady, http.StatusOK, `{}`, false},

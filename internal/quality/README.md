@@ -26,5 +26,6 @@ optional four-letter admin commands such as `ruok` to be enabled.
 
 The existing Kubernetes integration tests still report explicit skips outside
 a Kubernetes environment. Examples are separate Go modules and are outside the
-root module's `./...` traversal. Revive uses `@latest`, matching the pre-existing
-lint target, and requires Go module download access on a cold cache.
+root module's `./...` traversal. The three benchmark modules also run short tests
+with vet. Revive is pinned to `v1.15.0` and checks the full root-module scope,
+matching `make lint`; it requires Go module download access on a cold cache.
