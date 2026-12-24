@@ -1,10 +1,10 @@
 {
   "cursor": {
-    "newest_retained_time_unix_nano": "1798087672022439045",
-    "query_end_unix_nano": "1798087676683086964"
+    "newest_retained_time_unix_nano": "1798109677554066523",
+    "query_end_unix_nano": "1798109681622254662"
   },
-  "fact_id": "otel-traces-20261224t044756z",
-  "observed_at": "2026-12-24T04:47:56.683086964Z",
+  "fact_id": "otel-traces-20261224t105441z",
+  "observed_at": "2026-12-24T10:54:41.622254662Z",
   "schema_version": "otel-traces.v1",
   "source": "otel-traces"
 }

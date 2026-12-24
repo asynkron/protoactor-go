@@ -89,19 +89,19 @@ func main() {
 
 func (r *results) run(environment []string) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
-	// audited benchmark harnesses in the same native gate, without running
-	// their interactive or million-message main programs.
+	// audited benchmark harnesses in the same native gate. The bounded CLI
+	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
-	// Keep race acceptance at Future and tracing middleware ownership boundaries.
-	// Retain the full ordinary suite below; separate counts avoid duplicate test identities.
+	// Keep race acceptance at actor, tracing middleware, and event probe
+	// ownership boundaries. Separate counts avoid duplicate test identities.
 	var raceReport results
-	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip"}); err != nil {
-		problems = append(problems, fmt.Errorf("actor race tests: %w", err))
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip", "./testkit", "./eventstream"}); err != nil {
+		problems = append(problems, fmt.Errorf("race tests: %w", err))
 	}
 	if raceReport.Counts.Failed > 0 {
-		problems = append(problems, fmt.Errorf("actor race tests: %d failed", raceReport.Counts.Failed))
+		problems = append(problems, fmt.Errorf("race tests: %d failed", raceReport.Counts.Failed))
 	}
-	fmt.Printf("Actor race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
+	fmt.Printf("Race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
 	// Execute the supervision regression as a 32-bit binary; cross-compilation
 	// alone cannot catch duration truncation at runtime. Keep separate counts
 	// so these cases do not duplicate the root-module test identities.
@@ -118,6 +118,9 @@ func (r *results) run(environment []string) error {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
+	}
+	if err := runBaselines(environment); err != nil {
+		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}
 	return errors.Join(problems...)
 }

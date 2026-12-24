@@ -1,15 +1,18 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"flag"
 	"fmt"
 	"log"
 	"os"
+	"os/signal"
 	"runtime/pprof"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/examples/benchmark"
 )
 
 type request struct {
@@ -21,9 +24,10 @@ type request struct {
 var props = actor.PropsFromProducer(newState, actor.WithMailbox(actor.Unbounded()))
 
 type state struct {
-	sum     int
-	replies int
-	replyTo *actor.PID
+	childProps *actor.Props
+	sum        int
+	replies    int
+	replyTo    *actor.PID
 }
 
 func newState() actor.Actor {
@@ -41,8 +45,12 @@ func (s *state) Receive(ctx actor.Context) {
 
 		s.replies = msg.div
 		s.replyTo = ctx.Sender()
+		childProps := s.childProps
+		if childProps == nil {
+			childProps = props
+		}
 		for i := 0; i < msg.div; i++ {
-			child := ctx.Spawn(props)
+			child := ctx.Spawn(childProps)
 			ctx.Request(child, &request{
 				num:  msg.num + i*(msg.size/msg.div),
 				size: msg.size / msg.div,
@@ -59,6 +67,7 @@ func (s *state) Receive(ctx actor.Context) {
 }
 
 var (
+	baseline   = benchmark.Register(flag.CommandLine)
 	cpuProfile = flag.String("cpuprofile", "", "write cpu profile to file")
 	memProfile = flag.String("memprofile", "", "write mem profile to file")
 )
@@ -71,6 +80,14 @@ func main() {
 }
 
 func run() (err error) {
+	if baseline.Enabled() {
+		if *cpuProfile != "" || *memProfile != "" {
+			return errors.New("baseline cannot enable profiling")
+		}
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer cancel()
+		return baseline.Execute(ctx, "spawn", runBaseline, os.Stdout)
+	}
 	if *cpuProfile != "" {
 		file, createErr := os.Create(*cpuProfile)
 		if createErr != nil {
@@ -108,6 +125,10 @@ func run() (err error) {
 }
 
 func runIteration(system *actor.ActorSystem, workload *request) (result int, elapsed time.Duration, err error) {
+	_, expected, err := benchmark.Tree(workload.size, workload.div, workload.num)
+	if err != nil {
+		return 0, 0, err
+	}
 	root := system.Root
 	start := time.Now()
 	pid := root.Spawn(props)
@@ -119,6 +140,9 @@ func runIteration(system *actor.ActorSystem, workload *request) (result int, ela
 	result, ok := response.(int)
 	if !ok {
 		return 0, 0, fmt.Errorf("unexpected result %T", response)
+	}
+	if err := benchmark.CheckSampleResult(result, expected); err != nil {
+		return 0, 0, err
 	}
 	return result, time.Since(start), nil
 }
