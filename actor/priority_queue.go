@@ -20,10 +20,13 @@ package actor
 // return an int8 less than 4.
 
 const (
-	priorityLevels  = 8
+	priorityLevels = 8
+	// DefaultPriority is the priority of messages that do not implement PriorityMessage.
 	DefaultPriority = int8(priorityLevels / 2)
 )
 
+// PriorityMessage supplies a message's scheduling priority, clamped to 0–7.
+// MessageEnvelope payloads use the same priority as unwrapped messages.
 type PriorityMessage interface {
 	GetPriority() int8
 }
@@ -32,6 +35,8 @@ type priorityQueue struct {
 	priorityQueues []queue
 }
 
+// NewPriorityQueue creates a queue that consumes higher priorities first and
+// preserves the underlying queue's order within each priority.
 func NewPriorityQueue(queueProducer func() queue) *priorityQueue {
 	q := &priorityQueue{
 		priorityQueues: make([]queue, priorityLevels),
@@ -47,7 +52,7 @@ func NewPriorityQueue(queueProducer func() queue) *priorityQueue {
 func (q *priorityQueue) Push(item interface{}) {
 	itemPriority := DefaultPriority
 
-	if priorityItem, ok := item.(PriorityMessage); ok {
+	if priorityItem, ok := UnwrapEnvelopeMessage(item).(PriorityMessage); ok {
 		itemPriority = priorityItem.GetPriority()
 		if itemPriority < 0 {
 			itemPriority = 0
