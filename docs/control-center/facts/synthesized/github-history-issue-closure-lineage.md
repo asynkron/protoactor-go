@@ -8,6 +8,27 @@ title: "GitHub issue references and closing commits"
 summary: "The snapshot records explicit pull-request references for 48 issues. Four issue closure events point to commits that GitHub associates with merged pull requests."
 dedupe_key: "asynkron/protoactor-go/github-history/20261224t135842z/github-history-issue-closure-lineage"
 state: "synthesized"
+level: 1
+derived_from: [
+  github-issue-374, github-issue-377, github-issue-379, github-issue-396, github-issue-402,
+  github-issue-407, github-issue-409, github-issue-413, github-issue-452, github-issue-453,
+  github-issue-473, github-issue-475, github-issue-477, github-issue-480, github-issue-500,
+  github-issue-519, github-issue-522, github-issue-546, github-issue-599, github-issue-639,
+  github-issue-648, github-issue-652, github-issue-653, github-issue-654, github-issue-681,
+  github-issue-699, github-issue-701, github-issue-703, github-issue-755, github-issue-758,
+  github-issue-808, github-issue-826, github-issue-829, github-issue-851, github-issue-977,
+  github-issue-980, github-issue-994, github-issue-1012, github-issue-1108, github-issue-1131,
+  github-issue-1133, github-issue-1139, github-issue-1142, github-issue-1145, github-issue-1275,
+  github-issue-1277, github-issue-1279, github-issue-1327, github-pr-375, github-pr-378,
+  github-pr-380, github-pr-412, github-pr-418, github-pr-421, github-pr-423,
+  github-pr-424, github-pr-435, github-pr-454, github-pr-474, github-pr-481,
+  github-pr-494, github-pr-504, github-pr-506, github-pr-520, github-pr-521,
+  github-pr-523, github-pr-529, github-pr-550, github-pr-655, github-pr-668,
+  github-pr-671, github-pr-682, github-pr-700, github-pr-704, github-pr-759,
+  github-pr-775, github-pr-783, github-pr-809, github-pr-830, github-pr-852,
+  github-pr-983, github-pr-993, github-pr-1038, github-pr-1130, github-pr-1140,
+  github-pr-1258, github-pr-1276, github-pr-1278, github-pr-1280, github-pr-1354,
+  github-pr-1355, github-pr-1356, github-pr-1357, github-pr-1389, github-pr-1405]
 buildable: false
 lineage_provider: "github"
 lineage_identity: "asynkron/protoactor-go/github-history/20261224t135842z/github-history-issue-closure-lineage"
