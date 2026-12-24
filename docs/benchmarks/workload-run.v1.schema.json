@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proto.Actor workload run v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "mode", "parameters", "environment", "started_at", "ended_at", "completed", "elapsed_ns", "unit", "status", "warmup", "samples"],
+  "properties": {
+    "schema_version": {"const": "protoactor.workload-run.v1"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "mode": {"enum": ["baseline", "profiling", "instrumented"]},
+    "parameters": {"$ref": "#/$defs/parameters"},
+    "environment": {"$ref": "#/$defs/environment"},
+    "started_at": {"$ref": "#/$defs/utc"},
+    "ended_at": {"$ref": "#/$defs/utc"},
+    "completed": {"$ref": "#/$defs/work"},
+    "elapsed_ns": {"type": "integer", "minimum": 0},
+    "unit": {"enum": ["round_trips", "actors"]},
+    "status": {"enum": ["success", "failed"]},
+    "error": {"type": "string", "minLength": 1},
+    "warmup": {"type": "array", "items": {"$ref": "#/$defs/sample"}},
+    "samples": {"type": "array", "items": {"$ref": "#/$defs/sample"}}
+  },
+  "$defs": {
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round_trips", "individual_messages", "leaves", "actors", "result"],
+      "properties": {
+        "round_trips": {"type": "integer", "minimum": 0},
+        "individual_messages": {"type": "integer", "minimum": 0},
+        "leaves": {"type": "integer", "minimum": 0},
+        "actors": {"type": "integer", "minimum": 0},
+        "result": {"type": "integer", "minimum": 0}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workload", "preset", "size", "parallelism", "dispatcher_throughput", "batch", "mailbox_capacity", "tree_divisor", "gomaxprocs", "warmup_iterations", "measured_iterations", "timeout_ns"],
+      "properties": {
+        "workload": {"enum": ["ping", "spawn"]},
+        "preset": {"enum": ["smoke", "measure"]},
+        "size": {"type": "integer", "minimum": 1, "maximum": 100000000},
+        "parallelism": {"type": "integer", "minimum": 1, "maximum": 128},
+        "dispatcher_throughput": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "batch": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "mailbox_capacity": {"type": "integer", "minimum": 0, "maximum": 65536},
+        "tree_divisor": {"type": "integer", "minimum": 0, "maximum": 100},
+        "gomaxprocs": {"type": "integer", "minimum": 1, "maximum": 256},
+        "warmup_iterations": {"type": "integer", "minimum": 0, "maximum": 20},
+        "measured_iterations": {"type": "integer", "minimum": 1, "maximum": 100},
+        "timeout_ns": {"type": "integer", "minimum": 1, "maximum": 600000000000}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_sha", "go_version", "os", "architecture", "cpu", "logical_cpus", "gomaxprocs"],
+      "properties": {
+        "git_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+        "go_version": {"type": "string", "minLength": 1},
+        "os": {"type": "string", "minLength": 1},
+        "architecture": {"type": "string", "minLength": 1},
+        "cpu": {"type": "string", "minLength": 1},
+        "logical_cpus": {"type": "integer", "minimum": 1},
+        "gomaxprocs": {"type": "integer", "minimum": 1}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "started_at", "ended_at", "elapsed_ns", "setup_ns", "teardown_ns", "completed", "status"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "started_at": {"$ref": "#/$defs/utc"},
+        "ended_at": {"$ref": "#/$defs/utc"},
+        "elapsed_ns": {"type": "integer", "minimum": 0},
+        "setup_ns": {"type": "integer", "minimum": 0},
+        "teardown_ns": {"type": "integer", "minimum": 0},
+        "completed": {"$ref": "#/$defs/work"},
+        "status": {"enum": ["success", "failed"]}
+      }
+    }
+  }
+}
