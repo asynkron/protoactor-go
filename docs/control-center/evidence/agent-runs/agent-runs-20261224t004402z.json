@@ -1,0 +1,202 @@
+{
+  "data": {
+    "receipts": [
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "exact",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk131",
+        "updated_at": "2026-12-23T18:36:36.880076Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "unavailable",
+          "no_change": "exact",
+          "proof": "unavailable",
+          "quality": "unavailable",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk129",
+        "updated_at": "2026-12-23T18:05:02.303304Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "unavailable",
+          "no_change": "exact",
+          "proof": "unavailable",
+          "quality": "unavailable",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk128",
+        "updated_at": "2026-12-23T17:21:17.176472Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "unavailable",
+          "no_change": "exact",
+          "proof": "unavailable",
+          "quality": "unavailable",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk126",
+        "updated_at": "2026-12-23T16:28:07.579508Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "unavailable",
+          "no_change": "exact",
+          "proof": "unavailable",
+          "quality": "unavailable",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk122",
+        "updated_at": "2026-12-23T15:17:12.000954Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk110",
+        "updated_at": "2026-12-23T15:05:49.796663Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk112",
+        "updated_at": "2026-12-23T15:01:21.957814Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "gh256",
+        "updated_at": "2026-12-23T14:47:42.101115Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "gh1145",
+        "updated_at": "2026-12-23T14:41:50.030582Z",
+        "usage": "unavailable"
+      },
+      {
+        "delivery": {
+          "merge": "exact",
+          "no_change": "unavailable",
+          "proof": "unavailable",
+          "quality": "exact",
+          "senior_review": "unavailable"
+        },
+        "estimated_cost": "unavailable",
+        "provider_billed_actual": "unavailable",
+        "receipt_state": "exact",
+        "task_id": "fk51",
+        "updated_at": "2026-12-23T14:01:35.879175Z",
+        "usage": "unavailable"
+      }
+    ],
+    "tool_usage": {
+      "capture": {
+        "state": "unknown",
+        "runs": 1,
+        "incomplete_runs": 0,
+        "unavailable_runs": 0,
+        "window_covered": false
+      },
+      "key_count": 5,
+      "keys": [
+        {
+          "count": 9,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-read-context"
+        },
+        {
+          "count": 6,
+          "tool": "shell.cwindowssystem32windowspowershellv1-0powershell-exe.unknown"
+        },
+        {
+          "count": 4,
+          "tool": "mcp.faktorial-cloud.graph-search"
+        },
+        {
+          "count": 2,
+          "tool": "mcp.faktorial-cloud.faktorial-workspace-lsp"
+        },
+        {
+          "count": 1,
+          "tool": "mcp.faktorial-cloud.submit-stage-result"
+        }
+      ],
+      "limit": 10,
+      "omitted_count": 0,
+      "total_count": 22,
+      "window_days": 1
+    }
+  },
+  "limitations": "Closed tasks may refer to earlier work. Tool counts are independent. Unreported token and monetary values remain unknown.",
+  "observed_at": "2026-12-24T00:44:02.742521697Z",
+  "query": {
+    "days": 1,
+    "limit": 10,
+    "task_history": "task-history-20261223t183856z",
+    "tool": "task delivery receipts and get_agent_tool_usage"
+  },
+  "schema_version": "agent-runs.v1",
+  "source": "agent-runs"
+}
