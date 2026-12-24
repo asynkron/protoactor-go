@@ -121,21 +121,21 @@ func TestProfileSummaryKnownCostsAndPrivacy(t *testing.T) {
 }
 
 func TestUnsymbolizedLeafDoesNotChargeItsKnownCaller(t *testing.T) {
-	for _, lines := range [][]profile.Line{nil, {{}}} {
-		p := knownCPUProfile()
-		unknown := &profile.Location{ID: 4, Line: lines}
-		p.Location = append(p.Location, unknown)
-		p.Sample[0].Location = []*profile.Location{unknown, p.Location[1]}
-		s := summarizeKnownProfile(t, p, "cpu")
-		if s.Status != "valid" {
-			t.Fatalf("capture rejected: %+v", s)
-		}
-		if got := s.Metrics[0].Top[0]; got != (ProfileCost{Function: "main.root", Flat: 0, Cumulative: 20}) {
-			t.Fatalf("unknown leaf charged to caller: %+v", got)
-		}
-		if got := s.Metrics[0].Top[1]; got != (ProfileCost{Function: "[unknown]", Flat: 12, Cumulative: 12}) {
-			t.Fatalf("unknown cost lost: %+v", got)
-		}
+	p := knownCPUProfile()
+	// An unsymbolized location has no lines. A line with a nil function is
+	// malformed pprof and belongs to the corrupt-input cases below.
+	unknown := &profile.Location{ID: 4}
+	p.Location = append(p.Location, unknown)
+	p.Sample[0].Location = []*profile.Location{unknown, p.Location[1]}
+	s := summarizeKnownProfile(t, p, "cpu")
+	if s.Status != "valid" {
+		t.Fatalf("capture rejected: %+v", s)
+	}
+	if got := s.Metrics[0].Top[0]; got != (ProfileCost{Function: "main.root", Flat: 0, Cumulative: 20}) {
+		t.Fatalf("unknown leaf charged to caller: %+v", got)
+	}
+	if got := s.Metrics[0].Top[1]; got != (ProfileCost{Function: "[unknown]", Flat: 12, Cumulative: 12}) {
+		t.Fatalf("unknown cost lost: %+v", got)
 	}
 }
 
@@ -189,6 +189,7 @@ func TestInvalidProfilesNeverPublishZeroCostMetrics(t *testing.T) {
 		}},
 		{"inconsistent CPU time", "corrupt", func(p *profile.Profile) { p.Sample[0].Value[1]++ }},
 		{"negative", "corrupt", func(p *profile.Profile) { p.Sample[0].Value[0] = -1 }},
+		{"nil line function", "corrupt", func(p *profile.Profile) { p.Location[0].Line[0].Function = nil }},
 		{"overflow", "corrupt", func(p *profile.Profile) { p.Sample[0].Value[0] = 9223372036854775807 }},
 		{"wrong unit", "corrupt", func(p *profile.Profile) { p.SampleType[1].Unit = "bytes" }},
 		{"unexpected sample type", "corrupt", func(p *profile.Profile) { p.SampleType[0].Type = "private machine" }},
