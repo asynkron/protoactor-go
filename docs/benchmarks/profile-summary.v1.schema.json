@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proto.Actor profile summary v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "git_sha", "kind", "status", "scope", "sampling"],
+  "properties": {
+    "schema_version": {"const": "protoactor.profile-summary.v1"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "git_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+    "kind": {"enum": ["cpu", "memory", "block"]},
+    "status": {"enum": ["valid", "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "output_failed", "unsupported"]},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_bytes": {"type": "integer", "minimum": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hz": {"const": 100},
+        "memory_rate_bytes": {"type": "integer", "minimum": 1},
+        "block_rate_ns": {"const": 1},
+        "period_type": {"enum": ["cpu", "space", "contentions"]},
+        "period_unit": {"enum": ["nanoseconds", "bytes", "count"]},
+        "period": {"type": "integer", "minimum": 1},
+        "heap_point": {"type": "string", "minLength": 1}
+      }
+    },
+    "metrics": {
+      "type": "array", "minItems": 2, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["type", "unit", "total", "positive_samples", "top"],
+        "properties": {
+          "type": {"enum": ["samples", "cpu", "alloc_objects", "alloc_space", "inuse_objects", "inuse_space", "contentions", "delay"]},
+          "unit": {"enum": ["count", "nanoseconds", "bytes"]},
+          "total": {"type": "integer", "minimum": 1},
+          "positive_samples": {"type": "integer", "minimum": 1},
+          "top": {
+            "type": "array", "minItems": 1, "maxItems": 10,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["function", "flat", "cumulative"],
+              "properties": {
+                "function": {"type": "string", "maxLength": 240},
+                "flat": {"type": "integer", "minimum": 0},
+                "cumulative": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "valid"}}}, "then": {"required": ["artifact_sha256", "artifact_bytes", "metrics"]}, "else": {"not": {"required": ["metrics"]}}}
+  ]
+}

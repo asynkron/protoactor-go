@@ -98,6 +98,10 @@ telemetry. The final manifest status and post-run source check remain
 authoritative for accepting a workload measurement. A successful export never
 makes incomplete work a successful benchmark.
 
+The strict repository publication-input consumer is documented in
+[actor-facts.md](actor-facts.md). Native source activation and fact acceptance
+remain pending; a successful JSON POST alone does not complete that switch.
+
 Downstream consumers should require successful workload and export status when
 claiming exported completed work, match the summary identity to its manifest,
 and select signals using `benchmark.SelectSignals`. It compares **all** identity

@@ -262,15 +262,19 @@ type telemetryRun struct {
 	captureErr        error
 }
 
-func startTelemetry(m Manifest, options TelemetryOptions) *telemetryRun {
+func telemetryConfigurationID(c Config, limit int, export bool) string {
 	config, _ := json.Marshal(struct {
 		Config Config `json:"parameters"`
 		Policy string `json:"sampling_policy"`
 		Limit  int    `json:"sample_limit"`
 		Export bool   `json:"export_enabled"`
-	}{m.Config, samplingPolicy, options.SampleLimit, options.Endpoint != ""})
+	}{c, samplingPolicy, limit, export})
 	hash := sha256.Sum256(config)
-	run := &telemetryRun{identity: SignalIdentity{Service: "protoactor.benchmark." + m.Config.Workload, RunID: m.RunID, Workload: m.Config.Workload, Revision: m.Environment.GitSHA, ConfigID: hex.EncodeToString(hash[:])}, options: options,
+	return hex.EncodeToString(hash[:])
+}
+
+func startTelemetry(m Manifest, options TelemetryOptions) *telemetryRun {
+	run := &telemetryRun{identity: SignalIdentity{Service: "protoactor.benchmark." + m.Config.Workload, RunID: m.RunID, Workload: m.Config.Workload, Revision: m.Environment.GitSHA, ConfigID: telemetryConfigurationID(m.Config, options.SampleLimit, options.Endpoint != "")}, options: options,
 		previous: otel.GetTracerProvider(), propagator: otel.GetTextMapPropagator(), signals: Signals{Spans: []SpanRecord{}, Logs: []LogRecord{}}}
 	run.provider = sdktrace.NewTracerProvider(sdktrace.WithSampler(sdktrace.AlwaysSample()), sdktrace.WithSyncer(run), sdktrace.WithResource(resource.NewSchemaless(
 		attribute.String("service.name", run.identity.Service), attribute.String("benchmark.run_id", m.RunID), attribute.String("benchmark.workload", m.Config.Workload),
