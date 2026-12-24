@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1317 · 2026 · record 1317",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1317",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-12-23T20:44:32Z",
+    "created_at": "2026-04-08T21:16:29Z",
+    "head_sha": "6d576fdce1811ed617b7926dad2ad0f1c738c8ca",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1317,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T20:44:41Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1317"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/sdk from 1.38.0 to 1.43.0 in /examples/actor-inprocess-benchmark. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1317 · Update go.opentelemetry.io/otel/sdk from 1.38.0 to 1.43.0 in /examples/actor-inprocess-benchmark"
+}

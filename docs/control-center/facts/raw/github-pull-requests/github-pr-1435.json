@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1435 · 2026 · record 1435",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1435",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-24T10:16:01Z",
+    "created_at": "2026-12-24T08:43:36Z",
+    "head_sha": "9a5c1312bb51b7bf309bc533caf29e9f13666c3b",
+    "merge_commit_sha": "94d14608485349d5f4262d2ce30be238357e8f14",
+    "merged": true,
+    "merged_at": "2026-12-24T10:16:01Z",
+    "number": 1435,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T10:16:01Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1435"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle message envelopes in priority mailboxes and update regression tests. Merged into dev on 2026-12-24.",
+  "title": "PR #1435 · Handle message envelopes in priority mailboxes and update regression tests"
+}

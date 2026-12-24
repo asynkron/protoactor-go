@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #612 · 2022 · record 612",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-612",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-04-11T12:08:59Z",
+    "created_at": "2022-04-11T12:05:52Z",
+    "head_sha": "238ad4936b04b022f81dd766a260e25fed2d10d4",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 612,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-04-11T12:08:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/612"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update Makefile targets and the GitHub Sponsors workflow. Closed without merging on 2022-04-11. The target branch was dev.",
+  "title": "PR #612 · Update Makefile targets and the GitHub Sponsors workflow"
+}

@@ -1,0 +1,43 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-1188"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #1188 · Add missing remote comments"
+summary: "Add missing remote comments. Merged into dev on 2025-08-13."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/1188"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/1188"
+evidence_links:
+  - {label: "PR #1188 · Add missing remote comments", url: "https://github.com/asynkron/protoactor-go/pull/1188"}
+  - {label: "GitHub PR #1188 · 2025 · record 1188", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
+---
+
+# PR #1188 · Add missing remote comments
+
+## Observation
+
+Add missing remote comments. Merged into dev on 2025-08-13.
+
+- Status: merged
+- Created at: 2025-08-13T06:19:38Z
+- Updated at: 2025-08-13T06:28:41Z
+- Closed at: 2025-08-13T06:28:41Z
+- Merged at: 2025-08-13T06:28:41Z
+- Base branch: dev
+- Changed files: 9
+- Observed at: 2026-12-24T13:58:42Z
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/1188)
+- [Structured observation](github-pr-1188.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/1188
+- Snapshot observed at: 2026-12-24T13:58:42Z

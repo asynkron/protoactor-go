@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1258 · 2025 · record 1258",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1258",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2026-01-18T09:22:58Z",
+    "created_at": "2025-10-15T08:26:42Z",
+    "head_sha": "c97f2b88bd49a7e85d9c72ce2b933b307160fcd7",
+    "merge_commit_sha": "9182a3eb0417f1e78356578d8c241ed4e33ca07a",
+    "merged": true,
+    "merged_at": "2026-01-18T09:22:58Z",
+    "number": 1258,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1279
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-18T09:22:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1258"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add KeepAliveTTL and RetryInterval options for etcd configuration. Merged into dev on 2026-01-18. Related issue #1279.",
+  "title": "PR #1258 · Add KeepAliveTTL and RetryInterval options for etcd configuration"
+}

@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #830 · 2023 · record 830",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-830",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-03-22T05:38:18Z",
+    "created_at": "2023-03-22T02:01:23Z",
+    "head_sha": "a1a12e9f393e1f9536c347d94ee354d908c32ec0",
+    "merge_commit_sha": "66c886e5c8bd77817c58ef825bd47c8387154a1f",
+    "merged": true,
+    "merged_at": "2023-03-22T05:38:18Z",
+    "number": 830,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      829
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-03-22T05:38:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/830"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Preserve the onInit callback when cloning actor Props. Merged into dev on 2023-03-22. Related issue #829.",
+  "title": "PR #830 · Preserve the onInit callback when cloning actor Props"
+}

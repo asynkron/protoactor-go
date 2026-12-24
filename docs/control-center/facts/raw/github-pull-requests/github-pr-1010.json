@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1010 · 2023 · record 1010",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1010",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2023-12-31T21:56:42Z",
+    "created_at": "2023-12-30T09:39:11Z",
+    "head_sha": "4c650544b6de97eaa6918192d31ea1a5a4e6a75f",
+    "merge_commit_sha": "2ecba7517929a27dc1ac0c44734b9c538b9044cb",
+    "merged": true,
+    "merged_at": "2023-12-31T21:56:42Z",
+    "number": 1010,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-01-04T01:14:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1010"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Restrict publication to protobuf messages. Merged into dev on 2023-12-31.",
+  "title": "PR #1010 · Restrict publication to protobuf messages"
+}

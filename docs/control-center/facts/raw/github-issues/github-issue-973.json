@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #973 · 2023 · record 973",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-973",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-06T04:41:59Z",
+    "closure": {
+      "at": "2024-04-06T04:41:59Z",
+      "commit_sha": null,
+      "event_id": 12380780855
+    },
+    "created_at": "2023-11-27T13:07:52Z",
+    "number": 973,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked whether another open source project could reuse mpsc.go with an added copyright notice and Apache 2.0 license header.",
+    "updated_at": "2024-04-06T04:41:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/973"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked whether another open source project could reuse mpsc.go with an added copyright notice and Apache 2.0 license header. Closed on 2024-04-06.",
+  "title": "Issue #973 · Reuse of the message queue implementation"
+}

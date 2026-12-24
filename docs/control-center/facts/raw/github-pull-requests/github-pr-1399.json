@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1399 · 2026 · record 1399",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1399",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T18:17:52Z",
+    "created_at": "2026-12-23T18:04:37Z",
+    "head_sha": "47aa0a973fc11ad69fa37836db1f6fd997ccf124",
+    "merge_commit_sha": "36e5584ff5b33f4e24aa4c0a35a11d09364c93bd",
+    "merged": true,
+    "merged_at": "2026-12-23T18:17:52Z",
+    "number": 1399,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T18:17:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1399"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Git History evidence for the project. Merged into dev on 2026-12-23.",
+  "title": "PR #1399 · Record Git History evidence for the project"
+}

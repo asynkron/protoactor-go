@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1326 · 2026 · record 1326",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1326",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-23T20:45:05Z",
+    "created_at": "2026-05-02T08:31:56Z",
+    "head_sha": "68a5054ecb63c3e614805c18062a97073cce7438",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1326,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T20:45:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1326"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct a spelling error in the README. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1326 · Correct a spelling error in the README"
+}

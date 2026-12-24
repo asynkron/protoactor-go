@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #406 · 2020 · record 406",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-406",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-11T16:22:31Z",
+    "closure": {
+      "at": "2022-04-11T16:22:31Z",
+      "commit_sha": null,
+      "event_id": 6410565018
+    },
+    "created_at": "2020-11-01T09:20:17Z",
+    "number": 406,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for porting .NET features to Go, including ActorSystem, dead-letter log throttling, pluggable identity lookup and separate remote and cluster kinds.",
+    "updated_at": "2022-04-11T16:22:31Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/406"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for porting .NET features to Go, including ActorSystem, dead-letter log throttling, pluggable identity lookup and separate remote and cluster kinds. Closed on 2022-04-11.",
+  "title": "Issue #406 · Align Go implementation with .NET"
+}

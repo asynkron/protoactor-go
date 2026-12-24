@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #589 · 2022 · record 589",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-589",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-03-29T04:09:03Z",
+    "created_at": "2022-03-29T04:07:57Z",
+    "head_sha": "6792806f74f24916535a8d4511dfcf81d5e52525",
+    "merge_commit_sha": "46c959ce514952b47125bd65df79bf725c257024",
+    "merged": true,
+    "merged_at": "2022-03-29T04:09:03Z",
+    "number": 589,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-03-29T04:09:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/589"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel from 1.5.0 to 1.6.1. Merged into dev on 2022-03-29.",
+  "title": "PR #589 · Update go.opentelemetry.io/otel from 1.5.0 to 1.6.1"
+}

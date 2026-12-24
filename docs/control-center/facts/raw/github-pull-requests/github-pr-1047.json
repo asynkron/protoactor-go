@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1047 · 2024 · record 1047",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1047",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2024-04-05T20:56:01Z",
+    "created_at": "2024-04-05T20:48:40Z",
+    "head_sha": "967933a03355aa4bd80a728aacdbed3e89949816",
+    "merge_commit_sha": "98b5bb648f896ce27db0c35875b5aa95658e0b3d",
+    "merged": true,
+    "merged_at": "2024-04-05T20:56:01Z",
+    "number": 1047,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-05T20:56:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1047"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Expand logging for mailbox and remote endpoint processing. Merged into dev on 2024-04-05.",
+  "title": "PR #1047 · Expand logging for mailbox and remote endpoint processing"
+}

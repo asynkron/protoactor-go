@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1412 · 2026 · record 1412",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1412",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 71,
+    "closed_at": "2026-12-24T00:31:05Z",
+    "created_at": "2026-12-24T00:24:11Z",
+    "head_sha": "b9dd9068077a3a03a35b645a99875b91f2ce1c2c",
+    "merge_commit_sha": "46943dacdd3ca2cbd18d13ece8535a0bff21e471",
+    "merged": true,
+    "merged_at": "2026-12-24T00:31:05Z",
+    "number": 1412,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T00:31:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1412"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Harden remoting, cluster gossip, placement and PubSub. Merged into dev on 2026-12-24.",
+  "title": "PR #1412 · Harden remoting, cluster gossip, placement and PubSub"
+}

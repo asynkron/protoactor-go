@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1402 · 2026 · record 1402",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1402",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T18:58:42Z",
+    "created_at": "2026-12-23T18:51:48Z",
+    "head_sha": "c451e7b2ba31194b18132e7ce08cd0a98ffb79dc",
+    "merge_commit_sha": "757b6770db34372e4ac5c4418e55f820516f963f",
+    "merged": true,
+    "merged_at": "2026-12-23T18:58:42Z",
+    "number": 1402,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T18:58:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1402"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Resume Quality facts after a gap in retained runs. Merged into dev on 2026-12-23.",
+  "title": "PR #1402 · Resume Quality facts after a gap in retained runs"
+}

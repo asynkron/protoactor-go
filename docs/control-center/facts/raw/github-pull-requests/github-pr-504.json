@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #504 · 2021 · record 504",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-504",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2021-08-15T14:29:21Z",
+    "created_at": "2021-08-14T14:00:25Z",
+    "head_sha": "40c56716e62a66a06069bff97fada854f8020e85",
+    "merge_commit_sha": "7ebacbaed3bb0d6ca3f71e46c2962397f7a230a2",
+    "merged": true,
+    "merged_at": "2021-08-15T14:29:21Z",
+    "number": 504,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      500
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-15T14:29:21Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/504"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Skip imported files without services in both Go grain generators. Merged into dev on 2021-08-15. Related issue #500.",
+  "title": "PR #504 · Skip imported files without services in both Go grain generators"
+}

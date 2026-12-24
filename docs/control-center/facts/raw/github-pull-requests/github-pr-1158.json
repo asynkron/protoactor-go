@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1158 · 2025 · record 1158",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1158",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2025-08-11T17:17:53Z",
+    "created_at": "2025-08-11T17:12:02Z",
+    "head_sha": "6ae4e569c0be420600a76b91a5df8440eee1fc81",
+    "merge_commit_sha": "01e23a0d22ad8aa70c9351eb78a22055d45491a2",
+    "merged": true,
+    "merged_at": "2025-08-11T17:17:53Z",
+    "number": 1158,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-11T17:17:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1158"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Port support for captured actor contexts. Merged into dev on 2025-08-11.",
+  "title": "PR #1158 · Port support for captured actor contexts"
+}

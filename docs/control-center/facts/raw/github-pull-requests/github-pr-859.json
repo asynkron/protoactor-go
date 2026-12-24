@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #859 · 2023 · record 859",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-859",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-10-30T04:21:55Z",
+    "created_at": "2023-07-19T04:34:02Z",
+    "head_sha": "6de67ca5bc975496e12578495fbfcdb79d069c5c",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 859,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-10-30T04:21:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/859"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.etcd.io/etcd/client/v3 from 3.5.7 to 3.5.9. Closed without merging on 2023-10-30. The target branch was dev.",
+  "title": "PR #859 · Update go.etcd.io/etcd/client/v3 from 3.5.7 to 3.5.9"
+}

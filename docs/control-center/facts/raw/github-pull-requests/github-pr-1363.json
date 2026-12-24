@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1363 · 2026 · record 1363",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1363",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 12,
+    "closed_at": "2026-12-23T01:59:51Z",
+    "created_at": "2026-12-23T01:17:20Z",
+    "head_sha": "3ec93a6abd5a626b260615bc9ee40fffa68f0dde",
+    "merge_commit_sha": "902eca2fb49fb636304a792165613c3c98791dad",
+    "merged": true,
+    "merged_at": "2026-12-23T01:59:51Z",
+    "number": 1363,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T01:59:51Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1363"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Cluster activation, requests, identity and grains. Merged into dev on 2026-12-23.",
+  "title": "PR #1363 · Performance audit: Cluster activation, requests, identity and grains"
+}

@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #454 · 2021 · record 454",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-454",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2021-01-22T18:32:14Z",
+    "created_at": "2021-01-22T16:51:41Z",
+    "head_sha": "fd2946fb852e755b86369050725ffcba25a3a189",
+    "merge_commit_sha": "be5fbd6db7af95adf6681a2eb97a9a18b22c65dc",
+    "merged": true,
+    "merged_at": "2021-01-22T18:32:14Z",
+    "number": 454,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      413
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-01-25T12:06:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/454"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update cluster broadcast example. Merged into dev on 2021-01-22. Related issue #413.",
+  "title": "PR #454 · Update cluster broadcast example"
+}

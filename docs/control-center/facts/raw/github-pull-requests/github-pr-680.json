@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #680 · 2022 · record 680",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-680",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-06-21T04:08:05Z",
+    "created_at": "2022-06-07T04:06:26Z",
+    "head_sha": "f359bd897203f3f8d47cc936fa5472b8c2d0f3b0",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 680,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-06-21T04:08:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/680"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/stretchr/testify from 1.7.1 to 1.7.2. Closed without merging on 2022-06-21. The target branch was dev.",
+  "title": "PR #680 · Update github.com/stretchr/testify from 1.7.1 to 1.7.2"
+}

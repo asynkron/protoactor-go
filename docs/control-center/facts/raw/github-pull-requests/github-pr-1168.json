@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1168 · 2025 · record 1168",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1168",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-12T17:30:38Z",
+    "created_at": "2025-08-12T17:24:28Z",
+    "head_sha": "68adf1313bf1fd8dba908a771d75fda011403820",
+    "merge_commit_sha": "1967a88919755c11ed28e1fbd4f09769c5254949",
+    "merged": true,
+    "merged_at": "2025-08-12T17:30:37Z",
+    "number": 1168,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:30:38Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1168"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Remove pointer prefix from actor message metric label. Merged into dev on 2025-08-12.",
+  "title": "PR #1168 · Remove pointer prefix from actor message metric label"
+}

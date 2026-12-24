@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #407 · 2020 · record 407",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-407",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-08T11:32:04Z",
+    "closure": {
+      "at": "2020-11-08T11:32:04Z",
+      "commit_sha": null,
+      "event_id": 3970665423
+    },
+    "created_at": "2020-11-01T12:53:13Z",
+    "number": 407,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2020-11-08T11:32:04Z",
+        "number": 412,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for porting ActorSystem from .NET to Go so each system could manage its own actors and process registry.",
+    "updated_at": "2020-11-08T11:32:04Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/407"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for porting ActorSystem from .NET to Go so each system could manage its own actors and process registry. Closed on 2020-11-08. Related PR #412 merged.",
+  "title": "Issue #407 · Port ActorSystem"
+}

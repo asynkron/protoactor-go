@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #522 · 2021 · record 522",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-522",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-11-29T19:59:09Z",
+    "closure": {
+      "at": "2021-11-29T19:59:09Z",
+      "commit_sha": null,
+      "event_id": 5687346191
+    },
+    "created_at": "2021-11-19T13:33:39Z",
+    "number": 522,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2021-11-29T19:59:09Z",
+        "number": 523,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed an option to disable default logging to standard error when a custom subscriber handled log messages.",
+    "updated_at": "2021-11-29T19:59:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/522"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed an option to disable default logging to standard error when a custom subscriber handled log messages. Closed on 2021-11-29. Related PR #523 merged.",
+  "title": "Issue #522 · Add a way to disable default Proto.Actor's standard error logging if 'log.Subscription' is in use"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #403 · 2020 · record 403",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-403",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-11T22:24:24Z",
+    "closure": {
+      "at": "2020-11-11T22:24:24Z",
+      "commit_sha": null,
+      "event_id": 3985903219
+    },
+    "created_at": "2020-10-11T17:22:21Z",
+    "number": 403,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described 100% CPU usage with a BoundedDropping mailbox configured to hold ten messages.",
+    "updated_at": "2020-11-11T22:24:24Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/403"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described 100% CPU usage with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11.",
+  "title": "Issue #403 · mailbox.BoundedDropping 100% CPU usage"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1365 · 2026 · record 1365",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1365",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2026-12-23T01:43:18Z",
+    "created_at": "2026-12-23T01:29:43Z",
+    "head_sha": "6848f4e5a743ab076a30694eb082183cebde5613",
+    "merge_commit_sha": "5366289649febfa71c1a71bad98a74d31838fe49",
+    "merged": true,
+    "merged_at": "2026-12-23T01:43:18Z",
+    "number": 1365,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T01:43:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1365"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Timer scheduling and cancellation. Merged into dev on 2026-12-23.",
+  "title": "PR #1365 · Performance audit: Timer scheduling and cancellation"
+}

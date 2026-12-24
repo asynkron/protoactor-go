@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #988 · 2023 · record 988",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-988",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-12-24T07:44:43Z",
+    "closure": {
+      "at": "2023-12-24T07:44:43Z",
+      "commit_sha": null,
+      "event_id": 11332065230
+    },
+    "created_at": "2023-12-17T10:30:08Z",
+    "number": 988,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for generated grain APIs to omit input parameters and result values represented by google.protobuf.Empty.",
+    "updated_at": "2023-12-24T07:44:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/988"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for generated grain APIs to omit input parameters and result values represented by google.protobuf.Empty. Closed on 2023-12-24.",
+  "title": "Issue #988 · Improve code generation"
+}

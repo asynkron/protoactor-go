@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #797 · 2023 · record 797",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-797",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2023-01-31T09:52:35Z",
+    "created_at": "2023-01-31T09:33:51Z",
+    "head_sha": "299aec6ead6891498a58b61203bd3c0c7c540284",
+    "merge_commit_sha": "fd402e004221c1d252ccd04e3238473be455ed6a",
+    "merged": true,
+    "merged_at": "2023-01-31T09:52:35Z",
+    "number": 797,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-31T09:52:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/797"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update OpenTelemetry integration and dependencies. Merged into dev on 2023-01-31.",
+  "title": "PR #797 · Update OpenTelemetry integration and dependencies"
+}

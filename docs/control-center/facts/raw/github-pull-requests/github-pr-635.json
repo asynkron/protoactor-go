@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #635 · 2022 · record 635",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-635",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2022-04-15T17:53:09Z",
+    "created_at": "2022-04-15T14:56:01Z",
+    "head_sha": "f1432ca9b6e1dc98599f3f0a0652d3bd3774bcec",
+    "merge_commit_sha": "e9a39cdb8dddc3177c479b830aeccdfe9cb21f73",
+    "merged": true,
+    "merged_at": "2022-04-15T17:53:09Z",
+    "number": 635,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-15T17:53:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/635"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Enable cluster gossip and update broadcast examples. Merged into dev on 2022-04-15.",
+  "title": "PR #635 · Enable cluster gossip and update broadcast examples"
+}

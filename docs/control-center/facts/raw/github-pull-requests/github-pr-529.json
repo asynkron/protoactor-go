@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #529 · 2021 · record 529",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-529",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 17,
+    "closed_at": "2021-11-29T19:58:56Z",
+    "created_at": "2021-11-28T20:11:06Z",
+    "head_sha": "5477df66eaf36d189984688f730188f850bce74a",
+    "merge_commit_sha": "176ebb026f8942a800e14758d31d12f5649567be",
+    "merged": true,
+    "merged_at": "2021-11-29T19:58:55Z",
+    "number": 529,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      477
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-11-29T19:58:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/529"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add a metrics plugin. Merged into dev on 2021-11-29. Related issue #477.",
+  "title": "PR #529 · Add a metrics plugin"
+}

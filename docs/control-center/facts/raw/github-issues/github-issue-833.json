@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #833 · 2023 · record 833",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-833",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:56Z",
+    "closure": {
+      "at": "2026-01-16T18:42:57Z",
+      "commit_sha": null,
+      "event_id": 22102772247
+    },
+    "created_at": "2023-03-22T17:33:24Z",
+    "number": 833,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a client that could reach a server bound to 127.0.0.1 but lost communication when the server bound to 0.0.0.0.",
+    "updated_at": "2026-01-16T18:42:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/833"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a client that could reach a server bound to 127.0.0.1 but lost communication when the server bound to 0.0.0.0. Closed on 2026-01-16.",
+  "title": "Issue #833 · Server based on protoactor with address 0.0.0.0 doesn't work"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1434 · 2026 · record 1434",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1434",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 19,
+    "closed_at": null,
+    "created_at": "2026-12-24T08:26:52Z",
+    "head_sha": "a48534dcdd211ad9513be964cc20101d183bc0c7",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1434,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "open",
+    "status": "open",
+    "updated_at": "2026-12-24T13:12:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1434"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Capture CPU and memory pprof profiles for actor benchmarks. Open against dev at the time of collection.",
+  "title": "PR #1434 · Capture CPU and memory pprof profiles for actor benchmarks"
+}

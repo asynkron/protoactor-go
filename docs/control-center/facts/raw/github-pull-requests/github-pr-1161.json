@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1161 · 2025 · record 1161",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1161",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-12T11:49:16Z",
+    "created_at": "2025-08-12T10:45:52Z",
+    "head_sha": "346d5013f6c5fd20138340eaf8e7d1ae25fc75bc",
+    "merge_commit_sha": "edd2454707295147d9d865f4137fdc3ec1e06aea",
+    "merged": true,
+    "merged_at": "2025-08-12T11:49:16Z",
+    "number": 1161,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T11:49:16Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1161"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add deduplication context test. Merged into dev on 2025-08-12.",
+  "title": "PR #1161 · Add deduplication context test"
+}

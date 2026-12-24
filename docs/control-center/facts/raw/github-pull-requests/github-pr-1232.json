@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1232 · 2025 · record 1232",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1232",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-25T07:51:52Z",
+    "created_at": "2025-08-25T07:41:21Z",
+    "head_sha": "964b5896a0c568f2adee73e6438710b26dbb996d",
+    "merge_commit_sha": "6eec031022a0d70a67306600936613af7b215e17",
+    "merged": true,
+    "merged_at": "2025-08-25T07:51:52Z",
+    "number": 1232,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T07:51:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1232"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add a generic cluster consensus check builder. Merged into dev on 2025-08-25.",
+  "title": "PR #1232 · Add a generic cluster consensus check builder"
+}

@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1103 · 2024 · record 1103",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1103",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-08-12T11:59:16Z",
+    "created_at": "2024-04-19T13:18:06Z",
+    "head_sha": "b087e5c3008e5d8a0816fcd82235da930de00fc0",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1103,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-12T11:59:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1103"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/net from 0.21.0 to 0.23.0 in /examples/cluster-pubsub. Closed without merging on 2025-08-12. The target branch was dev.",
+  "title": "PR #1103 · Update golang.org/x/net from 0.21.0 to 0.23.0 in /examples/cluster-pubsub"
+}

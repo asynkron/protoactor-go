@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1138 · 2025 · record 1138",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1138",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2025-01-27T09:10:46Z",
+    "created_at": "2025-01-11T13:52:09Z",
+    "head_sha": "c3fd30a9cde7b6b671ecdf0b6cc814e65a1c4658",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1138,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-01-27T09:10:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1138"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Implement a PostgreSQL persistence plugin. Closed without merging on 2025-01-27. The target branch was dev.",
+  "title": "PR #1138 · Implement a PostgreSQL persistence plugin"
+}

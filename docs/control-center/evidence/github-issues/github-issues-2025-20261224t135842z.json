@@ -1,0 +1,146 @@
+{
+  "data": [
+    {
+      "closed_at": "2026-12-23T09:09:48Z",
+      "closure": {
+        "at": "2026-12-23T09:09:48Z",
+        "commit_sha": null,
+        "event_id": 40401517557
+      },
+      "comments": 5,
+      "created_at": "2025-01-31T19:05:35Z",
+      "labels": [
+        "TODO",
+        "bug",
+        "t:actor"
+      ],
+      "number": 1139,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_title"
+          ],
+          "merged_at": "2026-12-23T09:09:39Z",
+          "number": 1354,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Data Race bug in Actor passivation logic",
+      "updated_at": "2026-12-23T09:09:48Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1139"
+    },
+    {
+      "closed_at": "2026-12-23T08:45:20Z",
+      "closure": {
+        "at": "2026-12-23T08:45:20Z",
+        "commit_sha": null,
+        "event_id": 40398757668
+      },
+      "comments": 5,
+      "created_at": "2025-04-08T11:49:21Z",
+      "labels": [
+        "bug",
+        "t.routing",
+        "t:cluster"
+      ],
+      "number": 1142,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_title"
+          ],
+          "merged_at": "2026-12-23T08:45:11Z",
+          "number": 1355,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "router.NewConsistentHashPool has error occurred while closing",
+      "updated_at": "2026-12-23T08:45:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1142"
+    },
+    {
+      "closed_at": null,
+      "closure": null,
+      "comments": 4,
+      "created_at": "2025-06-17T06:34:45Z",
+      "labels": [],
+      "number": 1144,
+      "related_prs": [],
+      "state": "open",
+      "state_reason": null,
+      "title": "Why haven't there been any updates recently",
+      "updated_at": "2026-01-09T02:36:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1144"
+    },
+    {
+      "closed_at": "2026-12-23T14:41:43Z",
+      "closure": {
+        "at": "2026-12-23T14:41:43Z",
+        "commit_sha": null,
+        "event_id": 40440875017
+      },
+      "comments": 2,
+      "created_at": "2025-07-01T14:55:00Z",
+      "labels": [
+        "bug",
+        "go",
+        "t:actor"
+      ],
+      "number": 1145,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_title"
+          ],
+          "merged_at": "2026-12-23T14:41:34Z",
+          "number": 1389,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Data Race on actor.Future",
+      "updated_at": "2026-12-23T14:41:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1145"
+    },
+    {
+      "closed_at": null,
+      "closure": null,
+      "comments": 0,
+      "created_at": "2025-09-19T07:01:02Z",
+      "labels": [],
+      "number": 1250,
+      "related_prs": [],
+      "state": "open",
+      "state_reason": null,
+      "title": "Is it necessary to append headers when using RootContext's Request/RequestFuture?",
+      "updated_at": "2025-09-19T07:16:02Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1250"
+    }
+  ],
+  "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2025-01-01T00:00:00Z",
+    "created_through": "2025-12-31T23:59:59Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "issues/{number}/timeline",
+      "commits/{closing_sha}/pulls",
+      "pulls?state=all"
+    ],
+    "record_type": "issue",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-issues.v1",
+  "source": "github-issues"
+}

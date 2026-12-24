@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1160 · 2025 · record 1160",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1160",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-12T10:47:01Z",
+    "created_at": "2025-08-12T10:09:38Z",
+    "head_sha": "5664806e371db00f0f493d683a32918093a98af5",
+    "merge_commit_sha": "41137667a460eef037d71ecb4805f346f5d9ed40",
+    "merged": true,
+    "merged_at": "2025-08-12T10:47:01Z",
+    "number": 1160,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T10:47:01Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1160"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Ensure gossip topology consensus. Merged into dev on 2025-08-12.",
+  "title": "PR #1160 · Ensure gossip topology consensus"
+}

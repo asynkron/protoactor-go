@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1193 · 2025 · record 1193",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1193",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-13T14:52:42Z",
+    "created_at": "2025-08-13T14:34:35Z",
+    "head_sha": "2f4cf7954e102a6d1cef9cb63418be7dae123574",
+    "merge_commit_sha": "e5cd8750e39f1e667402ab9acf7f7d58c4cc4784",
+    "merged": true,
+    "merged_at": "2025-08-13T14:52:42Z",
+    "number": 1193,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T14:52:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1193"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Check actor meta before cleanup. Merged into dev on 2025-08-13.",
+  "title": "PR #1193 · Check actor meta before cleanup"
+}

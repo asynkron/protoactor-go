@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #653 · 2022 · record 653",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-653",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-11-18T14:47:14Z",
+    "closure": {
+      "at": "2023-11-18T14:47:14Z",
+      "commit_sha": null,
+      "event_id": 11001891833
+    },
+    "created_at": "2022-04-21T13:04:33Z",
+    "number": 653,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "referenced_merge_commit",
+          "pr_title"
+        ],
+        "merged_at": "2022-05-26T12:16:24Z",
+        "number": 671,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a failed Kubernetes pod label update when the provider sent a single JSON Patch object instead of an array of operations.",
+    "updated_at": "2023-11-18T14:47:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/653"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a failed Kubernetes pod label update when the provider sent a single JSON Patch object instead of an array of operations. Closed on 2023-11-18. Related PR #671 merged.",
+  "title": "Issue #653 · K8S Provider is trying to do an invalid patch operation"
+}

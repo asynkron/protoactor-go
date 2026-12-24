@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #855 · 2023 · record 855",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-855",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-07-12T02:58:50Z",
+    "created_at": "2023-07-11T12:04:31Z",
+    "head_sha": "a513a345f97be9d539ced53331dc3b6911d45525",
+    "merge_commit_sha": "db3ecc53dba5b3ed57430877f3f7712c282a8449",
+    "merged": true,
+    "merged_at": "2023-07-12T02:58:50Z",
+    "number": 855,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-07-12T02:58:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/855"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Renew the etcd lease ID. Merged into dev on 2023-07-12.",
+  "title": "PR #855 · Renew the etcd lease ID"
+}

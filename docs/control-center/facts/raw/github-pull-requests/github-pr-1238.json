@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1238 · 2025 · record 1238",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1238",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-09-09T16:59:13Z",
+    "created_at": "2025-09-01T07:16:38Z",
+    "head_sha": "74ea2856c519c0708e51761cd93daf77a1310e5a",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1238,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-09-09T16:59:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1238"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel from 1.37.0 to 1.38.0. Closed without merging on 2025-09-09. The target branch was dev.",
+  "title": "PR #1238 · Update go.opentelemetry.io/otel from 1.37.0 to 1.38.0"
+}

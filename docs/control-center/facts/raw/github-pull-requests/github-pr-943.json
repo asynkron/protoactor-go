@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #943 · 2023 · record 943",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-943",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-11-21T14:00:04Z",
+    "created_at": "2023-11-21T07:15:56Z",
+    "head_sha": "c8a4e6f56445058c57eef096f05d21f3ebfc7e10",
+    "merge_commit_sha": "2c9f4f0741007cb5d3689293d27b412e47290ddc",
+    "merged": true,
+    "merged_at": "2023-11-21T14:00:04Z",
+    "number": 943,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-21T14:00:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/943"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing. Merged into dev on 2023-11-21.",
+  "title": "PR #943 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing"
+}

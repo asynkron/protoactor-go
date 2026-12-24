@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #969 · 2023 · record 969",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-969",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 42,
+    "closed_at": "2023-11-24T15:02:19Z",
+    "created_at": "2023-11-24T14:57:28Z",
+    "head_sha": "b763fcf73736e2267956cf6ca274fc5e8ec6cb5f",
+    "merge_commit_sha": "9d224ed25c7636b9b0aefc257262f14764632ec4",
+    "merged": true,
+    "merged_at": "2023-11-24T15:02:19Z",
+    "number": 969,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-24T15:02:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/969"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Repair example module definitions and dependencies. Merged into dev on 2023-11-24.",
+  "title": "PR #969 · Repair example module definitions and dependencies"
+}

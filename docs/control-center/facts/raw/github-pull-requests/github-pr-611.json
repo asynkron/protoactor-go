@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #611 · 2022 · record 611",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-611",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2022-04-11T12:04:32Z",
+    "created_at": "2022-04-11T12:04:20Z",
+    "head_sha": "fa96a5e0456399f6d20eb3acd08c5e52c75b34e5",
+    "merge_commit_sha": "1f46db3f9e244e10cc65c71ec3c114f81ba17f03",
+    "merged": true,
+    "merged_at": "2022-04-11T12:04:32Z",
+    "number": 611,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-11T12:04:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/611"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adjust the test build and generated grain examples for GitHub Actions. Merged into dev on 2022-04-11.",
+  "title": "PR #611 · Adjust the test build and generated grain examples for GitHub Actions"
+}

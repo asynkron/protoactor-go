@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #458 · 2021 · record 458",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-458",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-02-26T11:05:52Z",
+    "closure": {
+      "at": "2021-02-26T11:05:52Z",
+      "commit_sha": null,
+      "event_id": 4381299221
+    },
+    "created_at": "2021-02-24T13:02:40Z",
+    "number": 458,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system.",
+    "updated_at": "2021-02-26T11:05:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/458"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system. Closed on 2021-02-26.",
+  "title": "Issue #458 · Cannot send remote message after failing to deliver remote message to remote actor system"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1440 · 2026 · record 1440",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1440",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 10,
+    "closed_at": "2026-12-24T12:47:36Z",
+    "created_at": "2026-12-24T10:59:23Z",
+    "head_sha": "e6e393f9c7c8280ae8d5492cec227921686d48dc",
+    "merge_commit_sha": "8162e13c87ec212b08db56238a86f1fd6e6d958e",
+    "merged": true,
+    "merged_at": "2026-12-24T12:47:36Z",
+    "number": 1440,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T12:47:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1440"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add TestKit mailbox barriers and user, system and empty-queue assertions. Merged into dev on 2026-12-24.",
+  "title": "PR #1440 · Add TestKit mailbox barriers and user, system and empty-queue assertions"
+}

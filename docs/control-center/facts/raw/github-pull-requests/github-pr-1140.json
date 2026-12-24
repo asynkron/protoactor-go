@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1140 · 2025 · record 1140",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1140",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-09T08:26:33Z",
+    "created_at": "2025-02-12T21:12:10Z",
+    "head_sha": "d892822e6c3a384f24f23548ee62dfa30710ab78",
+    "merge_commit_sha": "d508ff499e7f36cc12aebce3528033f9e922b930",
+    "merged": true,
+    "merged_at": "2025-08-09T08:26:33Z",
+    "number": 1140,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1131
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-09T08:26:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1140"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address the reported race during cluster PID lookup. Merged into dev on 2025-08-09. Related issue #1131.",
+  "title": "PR #1140 · Address the reported race during cluster PID lookup"
+}

@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #550 · 2022 · record 550",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-550",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2022-01-21T18:34:17Z",
+    "created_at": "2022-01-21T12:55:07Z",
+    "head_sha": "7a6f97c862d75de9e94d504c8933fec1cd42c379",
+    "merge_commit_sha": "233df622d7321a61e12eaae9a3d740471801b1f5",
+    "merged": true,
+    "merged_at": "2022-01-21T18:34:17Z",
+    "number": 550,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      546
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-01-21T18:52:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/550"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Fix race condition in actor_metrics.go scope. Merged into dev on 2022-01-21. Related issue #546.",
+  "title": "PR #550 · Fix race condition in actor_metrics.go scope"
+}

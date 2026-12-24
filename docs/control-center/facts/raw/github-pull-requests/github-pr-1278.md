@@ -1,0 +1,44 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-1278"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #1278 · Bump x/crypto to unblock Dependabot Updates"
+summary: "Bump x/crypto to unblock Dependabot Updates. Merged into dev on 2026-01-16. Related issue #1277."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/1278"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/1278"
+evidence_links:
+  - {label: "PR #1278 · Bump x/crypto to unblock Dependabot Updates", url: "https://github.com/asynkron/protoactor-go/pull/1278"}
+  - {label: "GitHub PR #1278 · 2026 · record 1278", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
+---
+
+# PR #1278 · Bump x/crypto to unblock Dependabot Updates
+
+## Observation
+
+Bump x/crypto to unblock Dependabot Updates. Merged into dev on 2026-01-16. Related issue #1277.
+
+- Status: merged
+- Created at: 2026-01-16T16:12:31Z
+- Updated at: 2026-01-16T16:23:50Z
+- Closed at: 2026-01-16T16:23:48Z
+- Merged at: 2026-01-16T16:23:48Z
+- Base branch: dev
+- Changed files: 10
+- Observed at: 2026-12-24T13:58:42Z
+- Related issue [#1277](https://github.com/asynkron/protoactor-go/issues/1277)
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/1278)
+- [Structured observation](github-pr-1278.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/1278
+- Snapshot observed at: 2026-12-24T13:58:42Z

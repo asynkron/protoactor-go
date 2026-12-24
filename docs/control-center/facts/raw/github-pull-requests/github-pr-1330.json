@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1330 · 2026 · record 1330",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1330",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 811,
+    "closed_at": "2026-08-25T14:07:11Z",
+    "created_at": "2026-08-25T14:07:02Z",
+    "head_sha": "b99829cbdd6390e10a6f19fd527958387f968ff4",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1330,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-08-25T14:12:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1330"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update performance tracking in the NATS key-value cluster provider. Closed without merging on 2026-08-25. The target branch was dev.",
+  "title": "PR #1330 · Update performance tracking in the NATS key-value cluster provider"
+}

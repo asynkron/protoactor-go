@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1137 · 2025 · record 1137",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1137",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2025-02-26T04:53:17Z",
+    "created_at": "2025-01-11T08:19:49Z",
+    "head_sha": "a53537e3fabf27b3785b07442bb87d4cc12d3f9e",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1137,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-02-26T04:53:17Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1137"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Implement OpenTelemetry tracing middleware. Closed without merging on 2025-02-26. The target branch was dev.",
+  "title": "PR #1137 · Implement OpenTelemetry tracing middleware"
+}

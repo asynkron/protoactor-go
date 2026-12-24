@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1188 · 2025 · record 1188",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1188",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2025-08-13T06:28:41Z",
+    "created_at": "2025-08-13T06:19:38Z",
+    "head_sha": "bc63e586793866495be139fa6b4e7dca4caadea8",
+    "merge_commit_sha": "6eec37c037379ea5666cf57308b93730aaba1b4c",
+    "merged": true,
+    "merged_at": "2025-08-13T06:28:41Z",
+    "number": 1188,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T06:28:41Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1188"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add missing remote comments. Merged into dev on 2025-08-13.",
+  "title": "PR #1188 · Add missing remote comments"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #708 · 2022 · record 708",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-708",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-11-26T16:47:43Z",
+    "closure": {
+      "at": "2023-11-26T16:47:43Z",
+      "commit_sha": null,
+      "event_id": 11063423510
+    },
+    "created_at": "2022-08-17T02:27:35Z",
+    "number": 708,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report questioned whether a reversed nil check in MemberList.memberLeave prevented removal of departing members from their per-kind strategies.",
+    "updated_at": "2023-11-26T16:47:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/708"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report questioned whether a reversed nil check in MemberList.memberLeave prevented removal of departing members from their per-kind strategies. Closed on 2023-11-26.",
+  "title": "Issue #708 · Member cannot be removed when member leaved"
+}

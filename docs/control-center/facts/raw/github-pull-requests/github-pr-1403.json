@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1403 · 2026 · record 1403",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1403",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T19:29:57Z",
+    "created_at": "2026-12-23T19:18:37Z",
+    "head_sha": "16780103af5a6ff5c0ab13668f4feb83a7fe1bba",
+    "merge_commit_sha": "5d566b90c5558259b31d9861df9952122b4df400",
+    "merged": true,
+    "merged_at": "2026-12-23T19:29:56Z",
+    "number": 1403,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T19:29:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1403"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record OTel Logs evidence for the project. Merged into dev on 2026-12-23.",
+  "title": "PR #1403 · Record OTel Logs evidence for the project"
+}

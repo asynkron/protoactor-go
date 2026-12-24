@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1370 · 2026 · record 1370",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1370",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 18,
+    "closed_at": "2026-12-23T02:33:53Z",
+    "created_at": "2026-12-23T02:01:08Z",
+    "head_sha": "6cee168661812946c1f5e3b7155d0c15b16f9d7b",
+    "merge_commit_sha": "e6d5fe22c14a5beb4896d742959f59e7a14c734b",
+    "merged": true,
+    "merged_at": "2026-12-23T02:33:52Z",
+    "number": 1370,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T02:33:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1370"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Persistence providers, recovery and passivation. Merged into dev on 2026-12-23.",
+  "title": "PR #1370 · Performance audit: Persistence providers, recovery and passivation"
+}

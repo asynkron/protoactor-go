@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1028 · 2024 · record 1028",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1028",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2024-02-04T16:50:35Z",
+    "created_at": "2024-02-04T14:13:12Z",
+    "head_sha": "ef2eb4521207ad575c4a9c9541a53eb3c383e145",
+    "merge_commit_sha": "41c9dd4e154855bf9d5facf37c86ddc070a60268",
+    "merged": true,
+    "merged_at": "2024-02-04T16:50:35Z",
+    "number": 1028,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-02-05T01:59:48Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1028"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Avoid calling the ZooKeeper event logger before initialization. Merged into dev on 2024-02-04.",
+  "title": "PR #1028 · Avoid calling the ZooKeeper event logger before initialization"
+}

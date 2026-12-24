@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1347 · 2026 · record 1347",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1347",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-22T17:48:44Z",
+    "created_at": "2026-12-22T15:29:17Z",
+    "head_sha": "df4e35fe95c5ec616a317e1aea2f6424440345d0",
+    "merge_commit_sha": "a2445c2f1ef6b2165e547fd540b7ea156cbf1d1c",
+    "merged": true,
+    "merged_at": "2026-12-22T17:48:44Z",
+    "number": 1347,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-22T17:48:44Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1347"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Architecture evidence for the project. Merged into dev on 2026-12-22.",
+  "title": "PR #1347 · Record Architecture evidence for the project"
+}

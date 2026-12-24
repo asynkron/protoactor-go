@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #898 · 2023 · record 898",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-898",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-09-20T04:16:03Z",
+    "created_at": "2023-09-19T04:57:42Z",
+    "head_sha": "e178f065303c2936e3d1d89d4f246f1f34b7497d",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 898,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-09-20T04:16:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/898"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/hashicorp/consul/api from 1.18.0 to 1.25.0. Closed without merging on 2023-09-20. The target branch was dev.",
+  "title": "PR #898 · Update github.com/hashicorp/consul/api from 1.18.0 to 1.25.0"
+}

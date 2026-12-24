@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1303 · 2026 · record 1303",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1303",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-12-23T20:43:35Z",
+    "created_at": "2026-03-19T02:31:03Z",
+    "head_sha": "90cc94a5b5426bff13a474280d5b85b341fa22f9",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1303,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T20:43:45Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1303"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.77.0 to 1.79.3. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1303 · Update google.golang.org/grpc from 1.77.0 to 1.79.3"
+}

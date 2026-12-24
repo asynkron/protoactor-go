@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1172 · 2025 · record 1172",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1172",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 10,
+    "closed_at": "2025-08-12T20:21:29Z",
+    "created_at": "2025-08-12T20:15:54Z",
+    "head_sha": "7a8994acd753cbaa6169a69180e5483e385a65c9",
+    "merge_commit_sha": "c4c2c8e1b1f80b68006c5f9414cf1aea25444c1b",
+    "merged": true,
+    "merged_at": "2025-08-12T20:21:29Z",
+    "number": 1172,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T20:21:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1172"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add OpenTelemetry cluster metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1172 · Add OpenTelemetry cluster metrics"
+}

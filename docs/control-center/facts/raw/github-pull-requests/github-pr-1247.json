@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1247 · 2025 · record 1247",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1247",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-10-07T04:01:56Z",
+    "created_at": "2025-09-11T04:02:33Z",
+    "head_sha": "b3ec9b3dc9b3e78ee96336f17245f97be7305587",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1247,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-10-07T04:01:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1247"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.75.0 to 1.75.1. Closed without merging on 2025-10-07. The target branch was dev.",
+  "title": "PR #1247 · Update google.golang.org/grpc from 1.75.0 to 1.75.1"
+}

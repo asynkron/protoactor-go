@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1439 · 2026 · record 1439",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1439",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2026-12-24T12:37:27Z",
+    "created_at": "2026-12-24T10:39:18Z",
+    "head_sha": "c9383c8763f60857e2346f0c2d79bdeb200142eb",
+    "merge_commit_sha": "047eed569748436ced0dd613c1639c5b042380d7",
+    "merged": true,
+    "merged_at": "2026-12-24T12:37:27Z",
+    "number": 1439,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T12:37:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1439"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Offer opt-in reply headers while preserving Future.Result payloads. Merged into dev on 2026-12-24.",
+  "title": "PR #1439 · Offer opt-in reply headers while preserving Future.Result payloads"
+}

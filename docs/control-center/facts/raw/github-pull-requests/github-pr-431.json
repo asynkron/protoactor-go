@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #431 · 2020 · record 431",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-431",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "identity_lookup",
+    "changed_files": 7,
+    "closed_at": "2021-04-30T07:05:21Z",
+    "created_at": "2020-11-27T22:54:57Z",
+    "head_sha": "b221d488aa5be674eb19cb3d1f0de8bcc9e00f65",
+    "merge_commit_sha": "80db82edcf852d270c6359bf9e1df55fe3884a08",
+    "merged": true,
+    "merged_at": "2021-04-30T07:05:20Z",
+    "number": 431,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-30T07:05:21Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/431"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Port cluster identity lookup, storage and worker code from .NET. Merged into identity_lookup on 2021-04-30.",
+  "title": "PR #431 · Port cluster identity lookup, storage and worker code from .NET"
+}

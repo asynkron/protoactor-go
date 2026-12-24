@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #796 · 2023 · record 796",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-796",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-01-31T12:09:31Z",
+    "closure": {
+      "at": "2023-01-31T12:09:31Z",
+      "commit_sha": null,
+      "event_id": 8398702574
+    },
+    "created_at": "2023-01-31T09:28:33Z",
+    "number": 796,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed updating Proto.Actor for OpenTelemetry 0.35.0 so dependent applications could upgrade their telemetry packages.",
+    "updated_at": "2023-01-31T12:09:31Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/796"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed updating Proto.Actor for OpenTelemetry 0.35.0 so dependent applications could upgrade their telemetry packages. Closed on 2023-01-31.",
+  "title": "Issue #796 · Update code to match new releases of opentelemetry (0.35.0)"
+}

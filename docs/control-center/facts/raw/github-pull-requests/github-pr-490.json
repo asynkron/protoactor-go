@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #490 · 2021 · record 490",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-490",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 32,
+    "closed_at": "2021-08-14T18:22:43Z",
+    "created_at": "2021-05-17T06:39:19Z",
+    "head_sha": "fcc47de14052eb23b4e7cc76bdb5d94910c1c9fc",
+    "merge_commit_sha": "73de6f24ce893ee6ed6ff2acb97afa63e2832679",
+    "merged": true,
+    "merged_at": "2021-08-14T18:22:43Z",
+    "number": 490,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-14T18:22:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/490"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Upgrade to etcd/v3. Merged into dev on 2021-08-14.",
+  "title": "PR #490 · Upgrade to etcd/v3"
+}

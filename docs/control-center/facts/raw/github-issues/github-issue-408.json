@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #408 · 2020 · record 408",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-408",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-05-02T16:01:27Z",
+    "closure": {
+      "at": "2021-05-02T16:01:27Z",
+      "commit_sha": null,
+      "event_id": 4674958989
+    },
+    "created_at": "2020-11-01T17:21:16Z",
+    "number": 408,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed adding IdentityLookup to Go clusters, using MongoIdentityLookup as a reference.",
+    "updated_at": "2021-05-02T16:01:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/408"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed adding IdentityLookup to Go clusters, using MongoIdentityLookup as a reference. Closed on 2021-05-02.",
+  "title": "Issue #408 · IdentityLookup support for Go cluster"
+}

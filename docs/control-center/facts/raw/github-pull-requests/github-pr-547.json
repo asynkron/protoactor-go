@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #547 · 2022 · record 547",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-547",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-01-20T04:06:42Z",
+    "created_at": "2022-01-20T04:06:00Z",
+    "head_sha": "a02652e3e2171f76885a2772fd19effa75a364d0",
+    "merge_commit_sha": "3c085164f696bb8dad375f1b579af284a7dbf8e8",
+    "merged": true,
+    "merged_at": "2022-01-20T04:06:42Z",
+    "number": 547,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-01-20T04:06:51Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/547"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/apimachinery from 0.23.1 to 0.23.2. Merged into dev on 2022-01-20.",
+  "title": "PR #547 · Update k8s.io/apimachinery from 0.23.1 to 0.23.2"
+}

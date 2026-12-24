@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1360 · 2026 · record 1360",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1360",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-23T00:48:32Z",
+    "created_at": "2026-12-23T00:43:56Z",
+    "head_sha": "7140806455e1bfa9b76686d1832e1332f04e7aec",
+    "merge_commit_sha": "cde86f33a3c996aa13d6e5021dd5bd667d0b22a4",
+    "merged": true,
+    "merged_at": "2026-12-23T00:48:32Z",
+    "number": 1360,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T00:48:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1360"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Compliance audit planning: Performance. Merged into dev on 2026-12-23.",
+  "title": "PR #1360 · Compliance audit planning: Performance"
+}

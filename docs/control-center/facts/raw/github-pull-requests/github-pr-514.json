@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #514 · 2021 · record 514",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-514",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2021-10-13T13:51:00Z",
+    "created_at": "2021-10-04T18:10:24Z",
+    "head_sha": "9c0651cf406a872d40c767e30b67bc3fc54b4b42",
+    "merge_commit_sha": "a4a5f68866976ada0d798d977745527645465ab4",
+    "merged": true,
+    "merged_at": "2021-10-13T13:51:00Z",
+    "number": 514,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-10-17T07:37:45Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/514"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Broadcast cluster events through the member list and add an example. Merged into dev on 2021-10-13.",
+  "title": "PR #514 · Broadcast cluster events through the member list and add an example"
+}

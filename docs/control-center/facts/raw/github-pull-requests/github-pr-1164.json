@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1164 · 2025 · record 1164",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1164",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-12T17:17:54Z",
+    "created_at": "2025-08-12T17:11:36Z",
+    "head_sha": "ebfd465b637bd1569d9ad00a6051ebd559e4de59",
+    "merge_commit_sha": "c83880fce8243993eec2e15cdd8641ccd8d2a78b",
+    "merged": true,
+    "merged_at": "2025-08-12T17:17:54Z",
+    "number": 1164,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:17:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1164"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Use unwrapped message type in dead letter metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1164 · Use unwrapped message type in dead letter metrics"
+}

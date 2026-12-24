@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1415 · 2026 · record 1415",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1415",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-24T01:21:43Z",
+    "created_at": "2026-12-24T01:13:27Z",
+    "head_sha": "20b73af38851b94aae98a2f33b67cf97f9838c32",
+    "merge_commit_sha": "719028fb38022ca1af391a917e39e458439d34e6",
+    "merged": true,
+    "merged_at": "2026-12-24T01:21:42Z",
+    "number": 1415,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T01:21:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1415"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Keep the opt-in .NET gossip fixture out of automatic language detection. Merged into dev on 2026-12-24.",
+  "title": "PR #1415 · Keep the opt-in .NET gossip fixture out of automatic language detection"
+}

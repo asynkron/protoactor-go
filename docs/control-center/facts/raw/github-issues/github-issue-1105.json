@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1105 · 2024 · record 1105",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1105",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:41Z",
+    "closure": {
+      "at": "2026-01-16T18:42:41Z",
+      "commit_sha": null,
+      "event_id": 22102768391
+    },
+    "created_at": "2024-04-19T16:12:30Z",
+    "number": 1105,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started.",
+    "updated_at": "2026-01-16T18:42:41Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1105"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started. Closed on 2026-01-16.",
+  "title": "Issue #1105 · How can I make ‘Spawn’ return the error that occurred when 'Started' is received?"
+}

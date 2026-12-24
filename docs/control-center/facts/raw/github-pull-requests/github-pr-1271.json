@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1271 · 2026 · record 1271",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1271",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-01-16T15:44:45Z",
+    "created_at": "2026-01-03T22:01:46Z",
+    "head_sha": "6afb07e159d3ea4f3e2cbab5e9be0ef9369fdc3a",
+    "merge_commit_sha": "b940caa7c07da42a9e9e21ffb98eb2d4b862e39e",
+    "merged": true,
+    "merged_at": "2026-01-16T15:44:45Z",
+    "number": 1271,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-16T15:44:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1271"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast. Merged into dev on 2026-01-16.",
+  "title": "PR #1271 · Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast"
+}

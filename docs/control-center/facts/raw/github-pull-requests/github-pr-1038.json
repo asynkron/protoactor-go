@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1038 · 2024 · record 1038",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1038",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 17,
+    "closed_at": "2024-03-19T15:21:42Z",
+    "created_at": "2024-03-14T08:34:15Z",
+    "head_sha": "225f8e7b6e6ffdc93885a1d897db739ec1576c64",
+    "merge_commit_sha": "cdac50e13218487af5651867a0a5de6f853bcecf",
+    "merged": true,
+    "merged_at": "2024-03-19T15:21:42Z",
+    "number": 1038,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1012
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-19T15:21:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1038"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adjust structured logging and error handling across cluster and actor code. Merged into dev on 2024-03-19. Related issue #1012.",
+  "title": "PR #1038 · Adjust structured logging and error handling across cluster and actor code"
+}

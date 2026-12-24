@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1217 · 2025 · record 1217",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1217",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2025-08-24T08:12:33Z",
+    "created_at": "2025-08-24T07:24:36Z",
+    "head_sha": "a4b1b1c8bba09f2986763677d868e0c12d818b66",
+    "merge_commit_sha": "d6a2cce2d1092ca28bf4130d683a1a6125989154",
+    "merged": true,
+    "merged_at": "2025-08-24T08:12:33Z",
+    "number": 1217,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-24T08:12:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1217"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add condition waiting and cluster helpers to TestKit. Merged into dev on 2025-08-24.",
+  "title": "PR #1217 · Add condition waiting and cluster helpers to TestKit"
+}

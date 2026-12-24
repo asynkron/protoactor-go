@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1355 · 2026 · record 1355",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1355",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2026-12-23T08:45:12Z",
+    "created_at": "2026-12-22T22:55:35Z",
+    "head_sha": "c04a219f2d73bf5ec38776f20138077aa201c901",
+    "merge_commit_sha": "36b95c7b94ff111e1f715ffb3d88258a24c3d571",
+    "merged": true,
+    "merged_at": "2026-12-23T08:45:11Z",
+    "number": 1355,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1142
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T08:45:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1355"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Test placement actor shutdown with a consistent hash router and update quality checks. Merged into dev on 2026-12-23. Related issue #1142.",
+  "title": "PR #1355 · Test placement actor shutdown with a consistent hash router and update quality checks"
+}

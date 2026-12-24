@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #405 · 2020 · record 405",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-405",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-01-08T09:54:37Z",
+    "closure": {
+      "at": "2021-01-08T09:54:37Z",
+      "commit_sha": null,
+      "event_id": 4183671095
+    },
+    "created_at": "2020-10-15T05:44:19Z",
+    "number": 405,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue questioned the use of log.Fatalf in generated grain code because it could terminate the entire process and all its actors.",
+    "updated_at": "2021-01-08T09:54:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/405"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue questioned the use of log.Fatalf in generated grain code because it could terminate the entire process and all its actors. Closed on 2021-01-08.",
+  "title": "Issue #405 · Process exits from generated grain logging"
+}

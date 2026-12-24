@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #645 · 2022 · record 645",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-645",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2022-04-17T19:13:54Z",
+    "created_at": "2022-04-17T11:24:59Z",
+    "head_sha": "0d70c594f703633bd0c651434d1da0097bb8c11c",
+    "merge_commit_sha": "18d7b343cf8556990a68bf24ed2022a6361a906b",
+    "merged": true,
+    "merged_at": "2022-04-17T19:13:54Z",
+    "number": 645,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-17T19:13:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/645"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the remote protocol contract and cluster integration. Merged into dev on 2022-04-17.",
+  "title": "PR #645 · Update the remote protocol contract and cluster integration"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #935 · 2023 · record 935",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-935",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-11-21T07:19:38Z",
+    "created_at": "2023-11-17T12:02:25Z",
+    "head_sha": "3d941cb2e8d2bbe3977864ea60ce1e192031d2e7",
+    "merge_commit_sha": "7ecca73804895caf534d1df55e1509b77049eba8",
+    "merged": true,
+    "merged_at": "2023-11-21T07:19:38Z",
+    "number": 935,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-21T07:19:38Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/935"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Reverse the order in which child actors stop. Merged into dev on 2023-11-21.",
+  "title": "PR #935 · Reverse the order in which child actors stop"
+}

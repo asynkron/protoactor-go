@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #387 · 2020 · record 387",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-387",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2020-07-29T12:06:02Z",
+    "created_at": "2020-06-22T10:41:13Z",
+    "head_sha": "b87458c9a3b7db4f2b08d546133caaff7f36deb7",
+    "merge_commit_sha": "23c75a2bff5069776b480ff11105282577a7c4d7",
+    "merged": true,
+    "merged_at": "2020-07-29T12:06:02Z",
+    "number": 387,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-07-29T12:06:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/387"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update published benchmark results. Merged into dev on 2020-07-29.",
+  "title": "PR #387 · Update published benchmark results"
+}

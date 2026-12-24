@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #735 · 2022 · record 735",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-735",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-10-13T04:05:25Z",
+    "created_at": "2022-10-12T04:09:24Z",
+    "head_sha": "0471ba91d997eceda112a1cd78be6f9fd1da5792",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 735,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-10-13T04:05:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/735"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.32.2. Closed without merging on 2022-10-13. The target branch was dev.",
+  "title": "PR #735 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.32.2"
+}

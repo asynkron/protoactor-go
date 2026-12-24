@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1300 · 2026 · record 1300",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1300",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-12-23T20:43:25Z",
+    "created_at": "2026-03-19T02:28:35Z",
+    "head_sha": "3ad9fe09d9aa001b19936f9fdb769092f77c9e99",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1300,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T20:43:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1300"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.76.0 to 1.79.3 in /examples/cluster-grain. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1300 · Update google.golang.org/grpc from 1.76.0 to 1.79.3 in /examples/cluster-grain"
+}

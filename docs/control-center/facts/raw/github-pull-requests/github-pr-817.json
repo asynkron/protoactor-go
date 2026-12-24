@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #817 · 2023 · record 817",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-817",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-03-20T04:58:16Z",
+    "created_at": "2023-03-01T05:00:20Z",
+    "head_sha": "4bf6f4c3577ef4c221679b0e2e1c8b13635874e5",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 817,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-03-20T04:58:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/817"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/client-go from 0.26.1 to 0.26.2. Closed without merging on 2023-03-20. The target branch was dev.",
+  "title": "PR #817 · Update k8s.io/client-go from 0.26.1 to 0.26.2"
+}

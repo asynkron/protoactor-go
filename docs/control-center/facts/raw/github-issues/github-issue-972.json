@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #972 · 2023 · record 972",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-972",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:50Z",
+    "closure": {
+      "at": "2026-01-16T18:42:50Z",
+      "commit_sha": null,
+      "event_id": 22102770514
+    },
+    "created_at": "2023-11-24T17:35:46Z",
+    "number": 972,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed migrating the existing OpenTracing integration to OpenTelemetry.",
+    "updated_at": "2026-01-16T18:42:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/972"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed migrating the existing OpenTracing integration to OpenTelemetry. Closed on 2026-01-16.",
+  "title": "Issue #972 · Port OpenTelemetry tracing from OpenTracing"
+}

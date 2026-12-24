@@ -1,0 +1,43 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-1208"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #1208 · Add Consul startup instructions"
+summary: "Add Consul startup instructions. Merged into dev on 2025-08-14."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/1208"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/1208"
+evidence_links:
+  - {label: "PR #1208 · Add Consul startup instructions", url: "https://github.com/asynkron/protoactor-go/pull/1208"}
+  - {label: "GitHub PR #1208 · 2025 · record 1208", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
+---
+
+# PR #1208 · Add Consul startup instructions
+
+## Observation
+
+Add Consul startup instructions. Merged into dev on 2025-08-14.
+
+- Status: merged
+- Created at: 2025-08-14T16:33:06Z
+- Updated at: 2025-08-14T16:58:33Z
+- Closed at: 2025-08-14T16:58:33Z
+- Merged at: 2025-08-14T16:58:32Z
+- Base branch: dev
+- Changed files: 1
+- Observed at: 2026-12-24T13:58:42Z
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/1208)
+- [Structured observation](github-pr-1208.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/1208
+- Snapshot observed at: 2026-12-24T13:58:42Z

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #776 · 2023 · record 776",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-776",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2023-01-18T08:26:47Z",
+    "created_at": "2023-01-08T17:14:52Z",
+    "head_sha": "569f191458b3b014f51a3cfa92fbf5bdb08fe3d6",
+    "merge_commit_sha": "b837bb38737c9f769912efaf84c4a968b3ab3613",
+    "merged": true,
+    "merged_at": "2023-01-18T08:26:47Z",
+    "number": 776,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-18T08:26:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/776"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Stop the gossiper during shutdown. Merged into dev on 2023-01-18.",
+  "title": "PR #776 · Stop the gossiper during shutdown"
+}

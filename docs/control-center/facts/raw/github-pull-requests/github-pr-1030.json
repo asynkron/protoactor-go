@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1030 · 2024 · record 1030",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1030",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-02-08T04:58:55Z",
+    "created_at": "2024-02-07T04:41:36Z",
+    "head_sha": "08de4adc46ca46a6a9af926ea1d1dd5b781941ac",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1030,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-02-08T04:58:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1030"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/metric from 1.21.0 to 1.23.0. Closed without merging on 2024-02-08. The target branch was dev.",
+  "title": "PR #1030 · Update go.opentelemetry.io/otel/metric from 1.21.0 to 1.23.0"
+}

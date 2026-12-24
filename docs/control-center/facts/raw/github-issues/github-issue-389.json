@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #389 · 2020 · record 389",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-389",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-08-31T11:48:45Z",
+    "closure": {
+      "at": "2020-08-31T11:48:45Z",
+      "commit_sha": null,
+      "event_id": 3709505501
+    },
+    "created_at": "2020-07-14T10:59:27Z",
+    "number": 389,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked whether a parent could address its children locally while an actor on another host addressed the same children remotely.",
+    "updated_at": "2020-08-31T11:48:45Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/389"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked whether a parent could address its children locally while an actor on another host addressed the same children remotely. Closed on 2020-08-31.",
+  "title": "Issue #389 · Could an actor has both local address and remote address?"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1023 · 2024 · record 1023",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1023",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2024-01-24T09:55:24Z",
+    "created_at": "2024-01-24T09:27:22Z",
+    "head_sha": "f7d9e5db9ca1a52152dd16f6c9bd802a163c0aff",
+    "merge_commit_sha": "7ae4563887937be1acef496cc29561cbd063a64f",
+    "merged": true,
+    "merged_at": "2024-01-24T09:55:24Z",
+    "number": 1023,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-08T05:35:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1023"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the Go grain generator README. Merged into dev on 2024-01-24.",
+  "title": "PR #1023 · Update the Go grain generator README"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #485 · 2021 · record 485",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-485",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-03T05:04:51Z",
+    "closure": {
+      "at": "2022-04-03T05:04:51Z",
+      "commit_sha": null,
+      "event_id": 6357742598
+    },
+    "created_at": "2021-05-02T15:59:16Z",
+    "number": 485,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed porting DefaultClusterContext to Go as part of the cluster identity lookup work.",
+    "updated_at": "2022-04-03T05:04:51Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/485"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed porting DefaultClusterContext to Go as part of the cluster identity lookup work. Closed on 2022-04-03.",
+  "title": "Issue #485 · Port DefaultClusterContext"
+}

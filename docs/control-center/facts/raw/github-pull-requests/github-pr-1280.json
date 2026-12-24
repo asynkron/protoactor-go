@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1280 · 2026 · record 1280",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1280",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-01-18T05:18:10Z",
+    "created_at": "2026-01-17T08:45:28Z",
+    "head_sha": "8a4c71431e3960bc42d3c4388437ed005a953478",
+    "merge_commit_sha": "ea62016db208e0fe548242d4f7a2088360f90a87",
+    "merged": true,
+    "merged_at": "2026-01-18T05:18:10Z",
+    "number": 1280,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1279
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-18T05:18:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1280"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig. Merged into dev on 2026-01-18. Related issue #1279.",
+  "title": "PR #1280 · Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig"
+}

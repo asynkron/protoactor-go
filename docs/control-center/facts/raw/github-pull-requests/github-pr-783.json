@@ -1,0 +1,38 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #783 · 2023 · record 783",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-783",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 63,
+    "closed_at": "2023-01-21T10:34:38Z",
+    "created_at": "2023-01-21T05:20:05Z",
+    "head_sha": "f59a4569ee3ab6bf046b731559fd691d59c453da",
+    "merge_commit_sha": "4df724400d0fb68130c9722bf04e5e4d20a7fc3b",
+    "merged": true,
+    "merged_at": "2023-01-21T10:34:38Z",
+    "number": 783,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      599,
+      639
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-21T11:35:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/783"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. Merged into dev on 2023-01-21. Related issues #599, #639.",
+  "title": "PR #783 · Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET"
+}

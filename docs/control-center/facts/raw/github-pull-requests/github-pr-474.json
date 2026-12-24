@@ -1,0 +1,36 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #474 · 2021 · record 474",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-474",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-04-29T19:01:48Z",
+    "created_at": "2021-04-23T12:01:26Z",
+    "head_sha": "a3c4f02dba89934a3d4bc3f1532577a9cb6e1ab1",
+    "merge_commit_sha": "0c1b9edd8777e9cc427cee03eab04f4983836d18",
+    "merged": true,
+    "merged_at": "2021-04-29T19:01:48Z",
+    "number": 474,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      473
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-13T03:11:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/474"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update gogo/protobuf from v1.3.1 to v1.3.2. Merged into dev on 2021-04-29. Related issue #473.",
+  "title": "PR #474 · Update gogo/protobuf from v1.3.1 to v1.3.2"
+}

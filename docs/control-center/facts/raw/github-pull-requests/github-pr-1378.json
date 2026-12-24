@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1378 · 2026 · record 1378",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1378",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2026-12-23T12:29:27Z",
+    "created_at": "2026-12-23T09:01:26Z",
+    "head_sha": "0bbe832fdcb1c28fe8d4499f2104b1091521fe18",
+    "merge_commit_sha": "dee6b5a38edbec855280df8e7a7dc285e9e06232",
+    "merged": true,
+    "merged_at": "2026-12-23T12:29:27Z",
+    "number": 1378,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T12:29:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1378"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the root README and the Hello World example documentation. Merged into dev on 2026-12-23.",
+  "title": "PR #1378 · Update the root README and the Hello World example documentation"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1147 · 2025 · record 1147",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1147",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 84,
+    "closed_at": "2025-07-18T16:23:33Z",
+    "created_at": "2025-07-18T11:12:15Z",
+    "head_sha": "aaba4a9e24e4a98bf160703a8a71972b4c516294",
+    "merge_commit_sha": "fca678d1096cbb2aa3fc0a8bb6f462ead17c101b",
+    "merged": true,
+    "merged_at": "2025-07-18T16:23:33Z",
+    "number": 1147,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-07-18T16:23:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1147"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Upgrade the Go version and dependencies. Merged into dev on 2025-07-18.",
+  "title": "PR #1147 · Upgrade the Go version and dependencies"
+}

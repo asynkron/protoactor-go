@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1405 · 2026 · record 1405",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1405",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2026-12-23T20:18:26Z",
+    "created_at": "2026-12-23T20:02:50Z",
+    "head_sha": "ecb9da40b99ecc1074ab83aada291f2480e64237",
+    "merge_commit_sha": "0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88",
+    "merged": true,
+    "merged_at": "2026-12-23T20:18:26Z",
+    "number": 1405,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1133
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T20:18:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1405"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address etcd cluster rejoining after connectivity returns. Merged into dev on 2026-12-23. Related issue #1133.",
+  "title": "PR #1405 · Address etcd cluster rejoining after connectivity returns"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1366 · 2026 · record 1366",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1366",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2026-12-23T01:58:29Z",
+    "created_at": "2026-12-23T01:37:16Z",
+    "head_sha": "d5fd7f44eb650bb45fb2eabfa2f16850685c4bb5",
+    "merge_commit_sha": "281fa6b5ef526d4578dc3556e6897db7d336f80e",
+    "merged": true,
+    "merged_at": "2026-12-23T01:58:29Z",
+    "number": 1366,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T01:58:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1366"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Cluster pubsub, producers and delivery. Merged into dev on 2026-12-23.",
+  "title": "PR #1366 · Performance audit: Cluster pubsub, producers and delivery"
+}

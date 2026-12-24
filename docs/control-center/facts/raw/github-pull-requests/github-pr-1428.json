@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1428 · 2026 · record 1428",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1428",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-24T06:34:36Z",
+    "created_at": "2026-12-24T06:16:30Z",
+    "head_sha": "9349d85b0a25796208fb60d89d8ca90cd65ca186",
+    "merge_commit_sha": "0f50065a08f9115d7ed8d77e934d40d92a183832",
+    "merged": true,
+    "merged_at": "2026-12-24T06:34:36Z",
+    "number": 1428,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T06:34:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1428"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document remote batch decoding and dispatch boundaries. Merged into dev on 2026-12-24.",
+  "title": "PR #1428 · Document remote batch decoding and dispatch boundaries"
+}

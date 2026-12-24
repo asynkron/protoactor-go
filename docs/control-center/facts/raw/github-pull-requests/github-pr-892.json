@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #892 · 2023 · record 892",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-892",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-10-19T04:23:41Z",
+    "created_at": "2023-09-14T04:29:10Z",
+    "head_sha": "91a12326743aa86a65abeb887696a5414cf7d877",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 892,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-10-19T04:23:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/892"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/api from 0.26.1 to 0.28.2. Closed without merging on 2023-10-19. The target branch was dev.",
+  "title": "PR #892 · Update k8s.io/api from 0.26.1 to 0.28.2"
+}

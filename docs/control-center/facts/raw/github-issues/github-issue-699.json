@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #699 · 2022 · record 699",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-699",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-01-23T08:14:59Z",
+    "closure": {
+      "at": "2023-01-23T08:14:59Z",
+      "commit_sha": null,
+      "event_id": 8331641204
+    },
+    "created_at": "2022-07-31T22:41:03Z",
+    "number": 699,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2022-10-02T14:21:08Z",
+        "number": 700,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described active actors missing termination events during a cluster node's graceful shutdown.",
+    "updated_at": "2023-01-23T08:14:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/699"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described active actors missing termination events during a cluster node's graceful shutdown. Closed on 2023-01-23. Related PR #700 merged.",
+  "title": "Issue #699 · Actors not terminated on graceful shutdown"
+}

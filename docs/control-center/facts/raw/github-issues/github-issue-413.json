@@ -1,0 +1,62 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #413 · 2020 · record 413",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-413",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-15T14:06:04Z",
+    "closure": {
+      "at": "2022-04-15T14:06:04Z",
+      "commit_sha": null,
+      "event_id": 6440599239
+    },
+    "created_at": "2020-11-03T21:29:23Z",
+    "number": 413,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2020-11-11T16:58:48Z",
+        "number": 418,
+        "state": "closed"
+      },
+      {
+        "basis": [
+          "referenced_merge_commit",
+          "pr_title"
+        ],
+        "merged_at": "2020-11-17T07:42:38Z",
+        "number": 421,
+        "state": "closed"
+      },
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2021-01-22T18:32:14Z",
+        "number": 454,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request called for updating the remaining Go examples to use the ActorSystem API.",
+    "updated_at": "2022-04-15T14:06:04Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/413"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request called for updating the remaining Go examples to use the ActorSystem API. Closed on 2022-04-15. Related PR #418 merged. Related PR #421 merged. Related PR #454 merged.",
+  "title": "Issue #413 · Update _examples folder to work with the ActorSystem api"
+}

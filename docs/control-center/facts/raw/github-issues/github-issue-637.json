@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #637 · 2022 · record 637",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-637",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:18Z",
+    "closure": {
+      "at": "2026-01-16T18:43:18Z",
+      "commit_sha": null,
+      "event_id": 22102777872
+    },
+    "created_at": "2022-04-15T18:08:29Z",
+    "number": 637,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed waiting for gossip consensus on cluster topology before identity lookups decided when to hand over or stop local actors.",
+    "updated_at": "2026-01-16T18:43:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/637"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed waiting for gossip consensus on cluster topology before identity lookups decided when to hand over or stop local actors. Closed on 2026-01-16.",
+  "title": "Issue #637 · Await consensus on topology in identity lookup"
+}
