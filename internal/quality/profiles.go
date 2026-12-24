@@ -148,6 +148,14 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 		}
 	}
 	directory := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR")
+	return writeProfileEvidence(directory, evidence, os.Stdout)
+}
+
+// Keep a self-contained sanitized copy in the retained command output as well
+// as the evidence directory. A temporary fallback file alone is not discoverable
+// by later task stages, and progress output does not include every receipt.
+func writeProfileEvidence(directory string, evidence []profileEvidence, output io.Writer) error {
+	var err error
 	if directory == "" {
 		directory, err = os.MkdirTemp("", "protoactor-profile-evidence-*")
 		if err != nil {
@@ -161,12 +169,34 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 	if err != nil {
 		return errors.New("sanitized profile evidence file unavailable")
 	}
-	err = json.NewEncoder(file).Encode(evidence)
+	data, err := json.Marshal(evidence)
+	if err != nil {
+		file.Close()
+		os.Remove(file.Name())
+		return errors.New("sanitized profile evidence encoding failed")
+	}
+	data = append(data, '\n')
+	_, err = file.Write(data)
 	err = errors.Join(err, file.Close())
 	if err != nil {
+		os.Remove(file.Name())
 		return errors.New("sanitized profile evidence write failed")
 	}
-	fmt.Println("Profile acceptance evidence saved: actor-profiles JSON (sanitized); private artifacts removed on return")
+	digest := sha256.Sum256(data)
+	// Basename is generated here, never supplied by a workload or local path.
+	receipt := struct {
+		File     string            `json:"file"`
+		SHA256   string            `json:"sha256"`
+		Bytes    int               `json:"bytes"`
+		Evidence []profileEvidence `json:"evidence"`
+	}{filepath.Base(file.Name()), hex.EncodeToString(digest[:]), len(data), evidence}
+	encoded, err := json.Marshal(receipt)
+	if err != nil {
+		return errors.New("sanitized profile evidence receipt encoding failed")
+	}
+	if _, err := fmt.Fprintf(output, "Profile acceptance evidence: %s\n", encoded); err != nil {
+		return errors.New("sanitized profile evidence output failed")
+	}
 	return nil
 }
 

@@ -60,3 +60,10 @@ damaged copies exercise invalid analysis; only sanitized statuses, manifests,
 pprof rows and per-type hotspot findings survive joined raw-artifact cleanup.
 Failure and partial evidence never certify the complete gate. See the
 [profile guide](../benchmarks/actor-profiles.md) for evidence fields and retention.
+
+Canonical quality also emits the complete sanitized evidence array in a final
+structured log record, with the saved file's generated basename, byte count and
+SHA-256. A generic temporary-file success message does not let later stages
+recover its content. This record reuses the existing retained quality output
+without publishing paths or adding another acceptance runner. Failed output
+retention fails acceptance; truncated or unavailable logs remain unknown.

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -14,6 +15,60 @@ import (
 	"github.com/asynkron/protoactor-go/examples/benchmark"
 	"github.com/google/pprof/profile"
 )
+
+func TestProfileEvidenceRetainsCompletePayloadAndFileIdentity(t *testing.T) {
+	_, summary := reconciliationFixture("cpu")
+	evidence := []profileEvidence{{
+		Command:  []string{"ping-benchmark", "-cpuprofile=<private-profile>"},
+		Manifest: benchmark.Manifest{RunID: strings.Repeat("a", 32), Profile: &summary},
+		Top:      []string{"sanitized pprof table"}, Reconciled: true,
+		Invalid:  []invalidProfileEvidence{{Case: "missing", Status: "missing", CostsOmitted: true}},
+		Findings: []string{"main.root ranks first by cumulative cost"},
+	}}
+	directory := t.TempDir()
+	var output bytes.Buffer
+	if err := writeProfileEvidence(directory, evidence, &output); err != nil {
+		t.Fatal(err)
+	}
+	const prefix = "Profile acceptance evidence: "
+	if !strings.HasPrefix(output.String(), prefix) || strings.Contains(output.String(), directory) {
+		t.Fatal("receipt missing or exposed local evidence directory")
+	}
+	var receipt struct {
+		File     string          `json:"file"`
+		SHA256   string          `json:"sha256"`
+		Bytes    int             `json:"bytes"`
+		Evidence json.RawMessage `json:"evidence"`
+	}
+	if err := json.Unmarshal(bytes.TrimPrefix(output.Bytes(), []byte(prefix)), &receipt); err != nil {
+		t.Fatal(err)
+	}
+	if filepath.Base(receipt.File) != receipt.File || !strings.HasPrefix(receipt.File, "actor-profiles-") {
+		t.Fatal("receipt did not identify a safe evidence filename")
+	}
+	data, err := os.ReadFile(filepath.Join(directory, receipt.File))
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := sha256.Sum256(data)
+	if receipt.Bytes != len(data) || receipt.SHA256 != hex.EncodeToString(digest[:]) || !bytes.Equal(bytes.TrimSpace(data), receipt.Evidence) {
+		t.Fatal("retained log payload does not match identified artifact bytes")
+	}
+	var retained []profileEvidence
+	if err := json.Unmarshal(receipt.Evidence, &retained); err != nil {
+		t.Fatal(err)
+	}
+	if len(retained) != 1 || retained[0].Manifest.RunID != evidence[0].Manifest.RunID || retained[0].Manifest.Profile == nil || len(retained[0].Manifest.Profile.Metrics) != 2 || retained[0].Manifest.Profile.Metrics[0].Total != 20 ||
+		!retained[0].Reconciled || len(retained[0].Top) != 1 || len(retained[0].Findings) != 1 || len(retained[0].Invalid) != 1 || !retained[0].Invalid[0].CostsOmitted {
+		t.Fatal("retained evidence lost capture identity, costs or acceptance receipts")
+	}
+	reader, writer := io.Pipe()
+	reader.Close()
+	defer writer.Close()
+	if err := writeProfileEvidence(t.TempDir(), evidence, writer); err == nil {
+		t.Fatal("failed log retention accepted")
+	}
+}
 
 func TestPublicPprofTopDropsIdentifyingMetadataAndDiagnostics(t *testing.T) {
 	private := []byte(`File: C:\private\person\benchmark.exe

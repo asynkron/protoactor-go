@@ -91,6 +91,11 @@ Only sanitized commands, manifests, invalid-case receipts, per-type hotspot
 findings and numeric/function top rows are printed
 and saved as `actor-profiles-*.json` in the evidence directory (OS temporary
 fallback). Raw profiles and executables are private and removed on every exit.
+The final `Profile acceptance evidence: ` JSON log record contains the entire
+saved array plus its generated basename, SHA-256 and exact byte count, allowing
+later stages to retain the sanitized evidence without finding a temporary
+directory or reconstructing progress messages. No local paths enter this record;
+log output errors fail acceptance. Truncated/unavailable logs remain incomplete.
 The JSON is written only after every capture succeeds; logs retain completed
 steps on earlier failures. Profile/cleanup errors fail quality; no timing/speedup
 comparison is asserted. Known failure statuses are retained, including linkage
