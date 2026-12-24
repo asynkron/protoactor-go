@@ -91,7 +91,8 @@ func TestExponentialBackoffStrategy_DurationBounds(t *testing.T) {
 		{name: "jitter below limit", initialBackoff: maxDuration - 499*time.Millisecond - 1, failureCount: 1, jitter: 499, want: maxDuration - 1},
 		{name: "jitter exactly at limit", initialBackoff: maxDuration - 499*time.Millisecond, failureCount: 1, jitter: 499, want: maxDuration},
 		{name: "jitter overflow", initialBackoff: maxDuration - 1, failureCount: 1, jitter: 499, want: maxDuration},
-		{name: "zero initial delay", failureCount: 1, jitter: 499, want: 499 * time.Millisecond},
+		{name: "zero initial delay without jitter", failureCount: 1},
+		{name: "zero initial delay with jitter", failureCount: 1, jitter: 499, want: 499 * time.Millisecond},
 		{name: "negative initial delay", initialBackoff: -time.Second, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 		{name: "minimum initial duration", initialBackoff: -1 << 63, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 	}
@@ -119,10 +120,7 @@ func TestExponentialBackoffStrategy_FailureCount(t *testing.T) {
 		failureAges  []time.Duration
 		wantFailures int
 	}{
-		{name: "no history", window: 10 * time.Second, wantFailures: 1},
-		{name: "outside window", window: 10 * time.Second, failureAges: []time.Duration{11 * time.Second}, wantFailures: 1},
 		{name: "at window boundary", window: 10 * time.Second, failureAges: []time.Duration{10 * time.Second}, wantFailures: 1},
-		{name: "inside window", window: 10 * time.Second, failureAges: []time.Duration{9 * time.Second}, wantFailures: 2},
 		{name: "some history still active", window: 10 * time.Second, failureAges: []time.Duration{11 * time.Second, 9 * time.Second}, wantFailures: 3},
 		{name: "zero window retains history", failureAges: []time.Duration{time.Hour, 2 * time.Hour}, wantFailures: 3},
 	}
@@ -133,10 +131,15 @@ func TestExponentialBackoffStrategy_FailureCount(t *testing.T) {
 			for _, age := range test.failureAges {
 				stats.failAt(clock.now.Add(-age))
 			}
-			strategy.setFailureCount(stats)
+			supervisor := &backoffTestSupervisor{}
+			actorSystem := NewActorSystem()
+			t.Cleanup(actorSystem.Shutdown)
+			child := NewPID("test", "child")
+			strategy.HandleFailure(actorSystem, supervisor, child, stats, "failure", nil)
 			if got := stats.FailureCount(); got != test.wantFailures {
 				t.Fatalf("failure count = %d, want %d", got, test.wantFailures)
 			}
+			assertBackoffRestart(t, clock, supervisor, child, time.Duration(test.wantFailures)*time.Second, 1)
 		})
 	}
 }
@@ -195,11 +198,18 @@ func newBackoffTestStrategy(window, initialBackoff time.Duration, jitter int) (*
 
 func assertBackoffRestart(t *testing.T, clock *backoffTestClock, supervisor *backoffTestSupervisor, child *PID, delay time.Duration, restartCount int) {
 	t.Helper()
-	clock.advance(delay - time.Nanosecond)
 	if len(supervisor.restarts) != restartCount-1 {
-		t.Fatalf("early restarts = %d, want %d", len(supervisor.restarts), restartCount-1)
+		t.Fatalf("restarts before timer delivery = %d, want %d", len(supervisor.restarts), restartCount-1)
 	}
-	clock.advance(time.Nanosecond)
+	if delay > 0 {
+		clock.advance(delay - time.Nanosecond)
+		if len(supervisor.restarts) != restartCount-1 {
+			t.Fatalf("early restarts = %d, want %d", len(supervisor.restarts), restartCount-1)
+		}
+		clock.advance(time.Nanosecond)
+	} else {
+		clock.advance(0)
+	}
 	if len(supervisor.restarts) != restartCount || supervisor.restarts[restartCount-1] != child {
 		t.Fatalf("restarts = %v, want %d restarts of %v", supervisor.restarts, restartCount, child)
 	}

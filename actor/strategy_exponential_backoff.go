@@ -5,10 +5,12 @@ import (
 	"time"
 )
 
-// NewExponentialBackoffStrategy creates a new Supervisor strategy that restarts a faulting child using an exponential
-// back off algorithm:
-//
-//	delay =
+// NewExponentialBackoffStrategy creates a strategy that restarts a failing child
+// after failureCount*initialBackoff plus uniformly random jitter of 0-499 milliseconds,
+// sampled in whole milliseconds. The failure count increases by one per failure
+// and resets after backoffWindow of inactivity. A zero window never resets it.
+// Non-positive initialBackoff is treated as zero. Multiplication and jitter addition
+// saturate at the maximum time.Duration (1<<63 - 1 nanoseconds) on overflow.
 func NewExponentialBackoffStrategy(backoffWindow time.Duration, initialBackoff time.Duration) SupervisorStrategy {
 	return &exponentialBackoffStrategy{
 		backoffWindow:  backoffWindow,
@@ -30,23 +32,37 @@ type exponentialBackoffStrategy struct {
 var _ SupervisorStrategy = &exponentialBackoffStrategy{}
 
 // HandleFailure schedules one child restart after updating its failure history.
-func (strategy *exponentialBackoffStrategy) HandleFailure(actorSystem *ActorSystem, supervisor Supervisor, child *PID, rs *RestartStatistics, reason interface{}, _ interface{}) {
-	strategy.setFailureCount(rs)
+func (strategy *exponentialBackoffStrategy) HandleFailure(actorSystem *ActorSystem, supervisor Supervisor, child *PID, stats *RestartStatistics, reason interface{}, _ interface{}) {
+	strategy.setFailureCount(stats)
 
-	backoff := rs.FailureCount() * int(strategy.initialBackoff.Nanoseconds())
-	noise := strategy.randomIntn(500)
-	dur := time.Duration(backoff + noise)
-	strategy.afterFunc(dur, func() {
+	const maxDelay time.Duration = 1<<63 - 1
+	delay := strategy.initialBackoff
+	if delay < 0 {
+		delay = 0
+	}
+	failureCount := time.Duration(stats.FailureCount())
+	if delay > maxDelay/failureCount {
+		delay = maxDelay
+	} else {
+		delay *= failureCount
+	}
+	jitter := time.Duration(strategy.randomIntn(500)) * time.Millisecond
+	if delay > maxDelay-jitter {
+		delay = maxDelay
+	} else {
+		delay += jitter
+	}
+	strategy.afterFunc(delay, func() {
 		logFailure(actorSystem, child, reason, RestartDirective)
 		supervisor.RestartChildren(child)
 	})
 }
 
-func (strategy *exponentialBackoffStrategy) setFailureCount(rs *RestartStatistics) {
+func (strategy *exponentialBackoffStrategy) setFailureCount(stats *RestartStatistics) {
 	now := strategy.now()
-	if rs.numberOfFailuresAt(strategy.backoffWindow, now) == 0 {
-		rs.Reset()
+	if stats.numberOfFailuresAt(strategy.backoffWindow, now) == 0 {
+		stats.Reset()
 	}
 
-	rs.failAt(now)
+	stats.failAt(now)
 }
