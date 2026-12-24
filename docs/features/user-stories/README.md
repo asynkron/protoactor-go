@@ -4,7 +4,8 @@ This directory records the stories belonging to the bounded
 [feature inventory](../README.md). `F1` owns `F1-US1`; its filename is
 `F1-US1.md`. `F2` owns [F2-US1](F2-US1.md), reusable child Props with middleware
 propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
-across counter boundaries. Feature IDs use `F` followed by a positive integer.
+across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
+scheduling. Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
 Keep published feature and story IDs stable. Never renumber or reuse removed
@@ -15,6 +16,8 @@ F2/F2-US1 were allocated after reviewing the current inventory and available
 all-ref history. F3/F3-US1 were allocated on 2026-12-24 after rechecking the
 current inventory and available all-ref history, which contained only F1/F2
 additions and no removed identities.
+F4/F4-US1 were allocated on 2026-12-24 after rechecking the current inventory
+and available all-ref history, which contained only F1-F3 and no removed IDs.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
 `schema_version`, `generated_from` (`docs/features/features.json`),
@@ -74,3 +77,10 @@ single-member, ordinary rotation, signed/unsigned 32-bit boundary and uint64-wra
 cases. Its literal expectations include address repetition at wrap. This is
 test-source evidence, not an execution receipt; concurrent membership mutation
 and end-to-end activation remain outside the mapped coverage.
+
+The priority scheduling feature is `background` and F4-US1 is `current`.
+`TestPriorityQueueOrdering` directly checks literal dequeue order, default and
+clamped priorities, FIFO within priorities, and original envelope identity,
+payload, sender and headers for both Goring and MPSC backends. This is inspected
+test source, not an execution receipt. Mailbox registration is source-reviewed;
+actor delivery, concurrent scheduling and fairness remain outside mapped coverage.

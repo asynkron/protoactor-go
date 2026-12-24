@@ -1,11 +1,11 @@
 {
   "cursor": {
-    "code_revision": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
-    "mapping_revision": "46dd6c490a76fd9181c1c007b49ac0206bec6865294d6b415002c7390178b43e:aliases=false",
+    "code_revision": "bb27441094b80b4ba827b38d4e3388d3b2bb742a",
+    "mapping_revision": "dc13dbb327b8c73ea4a54ae177e850d1e5031350090b50b1c74c1f8852684469:aliases=false",
     "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8"
   },
-  "fact_id": "architecture-20261223t141206z",
-  "observed_at": "2026-12-23T14:12:06.7514979Z",
+  "fact_id": "architecture-20261224t122559z",
+  "observed_at": "2026-12-24T12:25:59.2944441Z",
   "schema_version": "architecture.v1",
   "source": "architecture"
 }

@@ -1,0 +1,32 @@
+{
+  "component": "Product usage",
+  "evidence": [
+    {
+      "label": "Product usage · 2026-12-24T12:25:26.215730487Z",
+      "path": "docs/control-center/evidence/usage/usage-20261224t122526z.json"
+    }
+  ],
+  "id": "usage-20261224t122526z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "observed_at": "2026-12-24T12:25:26.215730487Z",
+    "requests": 23193,
+    "retained_errors": 0,
+    "retained_measured": 158,
+    "routes": 54,
+    "visible_groups": {
+      "background context checks": 5,
+      "canvas operations": 36,
+      "code intelligence": 82,
+      "diagnostics": 152,
+      "other": 567,
+      "task and execution APIs": 22347
+    }
+  },
+  "schema_version": "fact.v2",
+  "source_type": "usage",
+  "state": "observed",
+  "summary": "23193 API requests across 54 routes since 2026-12-24 00:00 UTC.",
+  "title": "Product usage · 2026-12-24 12:25 UTC"
+}

@@ -92,7 +92,7 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
-	// Keep race acceptance at actor, tracing middleware, and event probe
+	// Keep race acceptance at mailbox, actor, tracing middleware, and event probe
 	// ownership boundaries. Separate counts avoid duplicate test identities.
 	var raceReport results
 	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip", "./testkit", "./eventstream", "./examples/benchmark"}); err != nil {
