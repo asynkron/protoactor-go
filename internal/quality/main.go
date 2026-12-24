@@ -89,8 +89,8 @@ func main() {
 
 func (r *results) run(environment []string) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
-	// audited benchmark harnesses in the same native gate, without running
-	// their interactive or million-message main programs.
+	// audited benchmark harnesses in the same native gate. The bounded CLI
+	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
 	// Keep race acceptance at Future and tracing middleware ownership boundaries.
 	// Retain the full ordinary suite below; separate counts avoid duplicate test identities.
@@ -106,6 +106,9 @@ func (r *results) run(environment []string) error {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
+	}
+	if err := runBaselines(environment); err != nil {
+		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}
 	return errors.Join(problems...)
 }
