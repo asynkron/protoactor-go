@@ -1,0 +1,103 @@
+{
+  "data": [
+    {
+      "scope": "faktorial.portal",
+      "category": "span",
+      "count": 42
+    },
+    {
+      "scope": "faktorial.project.http",
+      "category": "other",
+      "count": 532
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "other",
+      "count": 188
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "span",
+      "count": 216
+    },
+    {
+      "scope": "faktorial/hosting",
+      "category": "span",
+      "count": 20
+    },
+    {
+      "scope": "faktorial/native-store",
+      "category": "span",
+      "count": 40
+    },
+    {
+      "scope": "github.com/XSAM/otelsql",
+      "category": "span",
+      "count": 188
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent",
+      "category": "span",
+      "count": 414
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "span",
+      "count": 184
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/orchestrator/web",
+      "category": "span",
+      "count": 322
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "span",
+      "count": 1198
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "other",
+      "count": 1317
+    }
+  ],
+  "limitations": "Retained histogram only. Truncation, eviction and gaps limit comparisons. Export rows never contribute to totals.",
+  "observed_at": "2026-12-23T23:33:25.043988814Z",
+  "query": {
+    "buckets": 48,
+    "duration": "30m",
+    "end_unix_nano": "1798068805043988814",
+    "export_truncated": true,
+    "gap_ns": 13560835817678,
+    "limit": 1,
+    "query_windows": [
+      {
+        "start_unix_nano": "1797981813552877937",
+        "end_unix_nano": "1797983613552877937"
+      },
+      {
+        "start_unix_nano": "1798010586606923886",
+        "end_unix_nano": "1798012386606923886"
+      },
+      {
+        "start_unix_nano": "1798027391520104120",
+        "end_unix_nano": "1798029191520104120"
+      },
+      {
+        "start_unix_nano": "1798051644208171136",
+        "end_unix_nano": "1798053444208171136"
+      },
+      {
+        "start_unix_nano": "1798067005043988814",
+        "end_unix_nano": "1798068805043988814"
+      }
+    ],
+    "retention": "1h0m0s",
+    "source_truncated": true,
+    "start_unix_nano": "1798067005043988814",
+    "tool": "search_otel_logs",
+    "volatile": true
+  },
+  "schema_version": "otel-logs.v1",
+  "source": "otel-logs"
+}
