@@ -119,7 +119,6 @@ func newClusterForTest(name string, cp ClusterProvider, opts ...ConfigOption) *C
 	cfg := Configure(name, cp, &lookup, remote.Configure("127.0.0.1", 0), opts...)
 	c := New(system, cfg)
 
-	c.MemberList = NewMemberList(c)
 	c.Config.RequestTimeoutTime = 1 * time.Second
 	c.Remote = remote.NewRemote(system, c.Config.RemoteConfig)
 	c.IdentityLookup = &lookup
@@ -127,8 +126,6 @@ func newClusterForTest(name string, cp ClusterProvider, opts ...ConfigOption) *C
 }
 
 func TestCluster_Call(t *testing.T) {
-	assert := assert.New(t)
-
 	members := Members{
 		{
 			Id:    "1",
@@ -140,6 +137,7 @@ func TestCluster_Call(t *testing.T) {
 	c := newClusterForTest("mycluster", nil)
 	c.MemberList.UpdateClusterTopology(members)
 	t.Run("invalid kind", func(t *testing.T) {
+		assert := assert.New(t)
 		msg := struct{}{}
 		resp, err := c.Request("name", "nonkind", &msg)
 		assert.ErrorContains(err, "max retries")
@@ -155,9 +153,10 @@ func TestCluster_Call(t *testing.T) {
 			}
 		})
 	pid := c.ActorSystem.Root.Spawn(testProps)
-	assert.NotNil(pid)
+	assert.NotNil(t, pid)
 	c.PidCache.Set("name", "kind", pid)
 	t.Run("normal", func(t *testing.T) {
+		assert := assert.New(t)
 		msg := struct{ Code int }{9527}
 		resp, err := c.Request("name", "kind", &msg)
 		assert.NoError(err)
@@ -165,6 +164,7 @@ func TestCluster_Call(t *testing.T) {
 	})
 
 	t.Run("timeout", func(t *testing.T) {
+		assert := assert.New(t)
 		msg := struct{}{}
 		resp, err := c.Request("name", "kind", &msg, WithTimeout(time.Millisecond))
 		assert.ErrorIs(err, context.DeadlineExceeded)

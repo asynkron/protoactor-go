@@ -21,31 +21,30 @@ import (
 )
 
 // DefaultGossipActorName is the default name used for the gossip actor.
-const DefaultGossipActorName string = "gossip"
+const DefaultGossipActorName = "$gossip"
 
-// GossipUpdate Used to update gossip data when a ClusterTopology event occurs
+// GossipUpdate reports a newer value received from a peer.
 type GossipUpdate struct {
 	MemberID, Key string
 	Value         *anypb.Any
 	SeqNumber     int64
 }
 
-// ConsensusChecker Customary type used to provide consensus check callbacks of any type
-// note: this is equivalent to (for future go v1.18):
-//
-//	type ConsensusChecker[T] func(GossipState, map[string]empty) (bool, T)
+// ConsensusChecker checks agreement among the active members.
 type ConsensusChecker func(*GossipState, map[string]empty) (bool, interface{})
 
 // Gossiper manages gossip data and dissemination within the cluster.
 type Gossiper struct {
-	// The Gossiper Actor Name, defaults to "gossip"
+	// GossipActorName is the registered actor name.
 	GossipActorName string
 
 	// The Gossiper Cluster
 	cluster *Cluster
 
 	// The actor PID
-	pid *actor.PID
+	pid        *actor.PID
+	legacyPID  *actor.PID
+	peerActors sync.Map // member ID to discovered gossip actor name, also used by BroadcastEvent
 
 	// Channel use to stop the gossip loop
 	close                chan struct{}
@@ -67,6 +66,8 @@ func newGossiper(cl *Cluster, opts ...Option) (*Gossiper, error) {
 		loopDone:        make(chan struct{}),
 	}
 
+	gossiper.throttler = actor.NewThrottle(3, 60*time.Second, gossiper.throttledLog)
+
 	// apply any given options
 	for _, opt := range opts {
 		opt(gossiper)
@@ -77,6 +78,9 @@ func newGossiper(cl *Cluster, opts ...Option) (*Gossiper, error) {
 
 // GetState retrieves gossip state for the given key.
 func (g *Gossiper) GetState(key string) (map[string]*GossipKeyValue, error) {
+	if g.pid == nil {
+		return nil, errors.New("gossip actor is not running")
+	}
 	if g.throttler() == actor.Open {
 		g.cluster.Logger().Debug("Gossiper getting state", slog.String("key", key), slog.String("gossipPid", g.pid.String()))
 	}
@@ -111,12 +115,11 @@ func (g *Gossiper) GetState(key string) (map[string]*GossipKeyValue, error) {
 
 // SetState sends a fire-and-forget message to update member state.
 func (g *Gossiper) SetState(gossipStateKey string, value proto.Message) {
-	if g.throttler() == actor.Open {
-		g.cluster.Logger().Info("Gossiper setting state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
-	}
-
 	if g.pid == nil {
 		return
+	}
+	if g.throttler() == actor.Open {
+		g.cluster.Logger().Info("Gossiper setting state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
 	}
 
 	msg := NewGossipStateKey(gossipStateKey, value)
@@ -125,12 +128,11 @@ func (g *Gossiper) SetState(gossipStateKey string, value proto.Message) {
 
 // SetMapState updates the value for a key within a map state.
 func (g *Gossiper) SetMapState(gossipStateKey string, mapKey string, value proto.Message) {
-	if g.throttler() == actor.Open {
-		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
-	}
-
 	if g.pid == nil {
 		return
+	}
+	if g.throttler() == actor.Open {
+		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
 	}
 
 	msg := SetGossipMapState{
@@ -144,6 +146,9 @@ func (g *Gossiper) SetMapState(gossipStateKey string, mapKey string, value proto
 
 // GetMapState retrieves a value from a map in the gossip state.
 func (g *Gossiper) GetMapState(gossipStateKey string, mapKey string) *anypb.Any {
+	if g.pid == nil {
+		return nil
+	}
 	if g.throttler() == actor.Open {
 		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
 	}
@@ -170,12 +175,11 @@ func (g *Gossiper) GetMapState(gossipStateKey string, mapKey string) *anypb.Any 
 
 // RemoveMapState deletes a key from a gossip map state.
 func (g *Gossiper) RemoveMapState(gossipStateKey string, mapKey string) {
-	if g.throttler() == actor.Open {
-		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
-	}
-
 	if g.pid == nil {
 		return
+	}
+	if g.throttler() == actor.Open {
+		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
 	}
 
 	msg := RemoveGossipMapState{
@@ -188,12 +192,11 @@ func (g *Gossiper) RemoveMapState(gossipStateKey string, mapKey string) {
 
 // GetMapKeys returns all keys stored in a map gossip state.
 func (g *Gossiper) GetMapKeys(gossipStateKey string) []string {
-	if g.throttler() == actor.Open {
-		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
-	}
-
 	if g.pid == nil {
 		return []string{}
+	}
+	if g.throttler() == actor.Open {
+		g.cluster.Logger().Info("Gossiper setting map state", slog.String("gossipStateKey", gossipStateKey), slog.String("gossipPid", g.pid.String()))
 	}
 
 	msg := GetGossipMapKeysRequest{
@@ -218,12 +221,11 @@ func (g *Gossiper) GetMapKeys(gossipStateKey string) []string {
 
 // SetStateRequest sends a request that blocks to update member state.
 func (g *Gossiper) SetStateRequest(key string, value proto.Message) error {
+	if g.pid == nil {
+		return errors.New("gossip actor is not running")
+	}
 	if g.throttler() == actor.Open {
 		g.cluster.Logger().Debug("Gossiper setting state", slog.String("key", key), slog.String("gossipPid", g.pid.String()))
-	}
-
-	if g.pid == nil {
-		return errors.New("gossiper Actor PID is nil")
 	}
 
 	msg := NewGossipStateKey(key, value)
@@ -269,8 +271,10 @@ func (g *Gossiper) SendState() {
 func (g *Gossiper) RegisterConsensusCheck(key string, getValue func(*anypb.Any) (uint64, error)) ConsensusHandler {
 	definition := NewConsensusCheckBuilder(g.cluster.Logger(), key, getValue)
 	consensusHandle, check := definition.Build()
-	request := NewAddConsensusCheck(consensusHandle.GetID(), check)
-	g.cluster.ActorSystem.Root.Send(g.pid, &request)
+	if g.pid != nil {
+		request := NewAddConsensusCheck(consensusHandle.GetID(), check)
+		g.cluster.ActorSystem.Root.Send(g.pid, &request)
+	}
 	return consensusHandle
 }
 
@@ -279,7 +283,7 @@ func (g *Gossiper) StartGossiping() error {
 	var err error
 	g.cluster.Logger().Info("Starting gossip")
 	g.pid, err = g.cluster.ActorSystem.Root.SpawnNamed(actor.PropsFromProducerWithActorSystem(func(system *actor.ActorSystem) actor.Actor {
-		return NewGossipActor(
+		ga := NewGossipActor(
 			g.cluster.Config.GossipRequestTimeout,
 			g.cluster.ActorSystem.ID,
 			func() set.Set[string] {
@@ -289,19 +293,36 @@ func (g *Gossiper) StartGossiping() error {
 			g.cluster.Config.GossipMaxSend,
 			system,
 		)
+		ga.peerActors = &g.peerActors
+		return ga
 	}), g.GossipActorName)
 	if err != nil {
 		g.cluster.Logger().Error("Failed to start gossip actor", slog.Any("error", err))
 		return err
 	}
 
+	if g.GossipActorName == DefaultGossipActorName {
+		// A separate forwarding actor preserves the sender and request ID.
+		// Both protocols must update the same actor-owned state.
+		legacyPID, err := g.cluster.ActorSystem.Root.SpawnNamed(actor.PropsFromFunc(func(ctx actor.Context) {
+			if _, ok := ctx.Message().(*GossipRequest); ok {
+				ctx.Forward(g.pid)
+			}
+		}), legacyGossipActorName)
+		if err != nil {
+			_ = g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait()
+			g.pid = nil
+			return err
+		}
+		g.legacyPID = legacyPID
+	}
+
 	g.topologySubscription = g.cluster.ActorSystem.EventStream.Subscribe(func(evt interface{}) {
 		if topology, ok := evt.(*ClusterTopology); ok {
-			g.cluster.ActorSystem.Root.Send(g.pid, topology)
+			g.cluster.ActorSystem.Root.Send(g.pid, localClusterTopology{topology})
 		}
 	})
 	g.cluster.Logger().Info("Started Cluster Gossip")
-	g.throttler = actor.NewThrottle(3, 60*time.Second, g.throttledLog)
 	go g.gossipLoop()
 
 	return nil
@@ -318,6 +339,9 @@ func (g *Gossiper) Shutdown() {
 		g.cluster.ActorSystem.EventStream.Unsubscribe(g.topologySubscription)
 		close(g.close)
 		<-g.loopDone
+		if g.legacyPID != nil {
+			_ = g.cluster.ActorSystem.Root.StopFuture(g.legacyPID).Wait()
+		}
 		if err := g.cluster.ActorSystem.Root.StopFuture(g.pid).Wait(); err != nil {
 			g.cluster.Logger().Error("failed to stop gossip actor", slog.Any("error", err))
 		}
@@ -329,9 +353,9 @@ func (g *Gossiper) gossipLoop() {
 	defer close(g.loopDone)
 	g.cluster.Logger().Debug("Starting gossip loop")
 
-	// create a ticker that will tick each GossipInterval milliseconds
-	// we do not use sleep as sleep puts the goroutine out of the scheduler
-	// P, and we do not want our Gs to be scheduled out from the running Ms
+	if g.cluster.Config.GossipInterval <= 0 {
+		return
+	}
 	ticker := time.NewTicker(g.cluster.Config.GossipInterval)
 	defer ticker.Stop()
 breakLoop:
@@ -341,6 +365,9 @@ breakLoop:
 			g.cluster.Logger().Debug("Stopping Gossip Loop")
 			break breakLoop
 		case <-ticker.C:
+			if g.cluster.MemberList.Length() == 0 {
+				continue
+			}
 			g.blockExpiredHeartbeats()
 			g.blockGracefullyLeft()
 			g.SetState(HeartbeatKey, &MemberHeartbeat{
@@ -368,7 +395,7 @@ func (g *Gossiper) GetActorCount() map[string]int64 {
 
 // blockExpiredHeartbeats blocks members that have not sent a heartbeat for a long time
 func (g *Gossiper) blockExpiredHeartbeats() {
-	if g.cluster.Config.GossipInterval == 0 {
+	if g.cluster.Config.HeartbeatExpiration <= 0 {
 		return
 	}
 	t, err := g.GetState(HeartbeatKey)
@@ -381,8 +408,9 @@ func (g *Gossiper) blockExpiredHeartbeats() {
 
 	blocked := make([]string, 0)
 
+	self := localMemberID(g.cluster.MemberList.Members().Members(), g.cluster.ActorSystem)
 	for k, v := range t {
-		if k != g.cluster.ActorSystem.ID &&
+		if k != self && k != g.cluster.ActorSystem.ID &&
 			!blockList.IsBlocked(k) &&
 			time.Since(time.UnixMilli(v.LocalTimestampUnixMilliseconds)) > g.cluster.Config.HeartbeatExpiration {
 			blocked = append(blocked, k)
@@ -391,7 +419,7 @@ func (g *Gossiper) blockExpiredHeartbeats() {
 
 	if len(blocked) > 0 {
 		g.cluster.Logger().Info("Blocking members due to expired heartbeat", slog.String("members", strings.Join(blocked, ",")))
-		blockList.Block(blocked...)
+		g.cluster.MemberList.blockMembers(blocked...)
 	}
 }
 
@@ -406,14 +434,15 @@ func (g *Gossiper) blockGracefullyLeft() {
 	blockList := remote.GetRemote(g.cluster.ActorSystem).BlockList()
 
 	gracefullyLeft := make([]string, 0)
+	self := localMemberID(g.cluster.MemberList.Members().Members(), g.cluster.ActorSystem)
 	for k := range t {
-		if !blockList.IsBlocked(k) && k != g.cluster.ActorSystem.ID {
+		if k != self && k != g.cluster.ActorSystem.ID && !blockList.IsBlocked(k) {
 			gracefullyLeft = append(gracefullyLeft, k)
 		}
 	}
 	if len(gracefullyLeft) > 0 {
 		g.cluster.Logger().Info("Blocking members due to gracefully leaving", slog.String("members", strings.Join(gracefullyLeft, ",")))
-		blockList.Block(gracefullyLeft...)
+		g.cluster.MemberList.blockMembers(gracefullyLeft...)
 	}
 }
 

@@ -1,11 +1,16 @@
 package remote
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+	"sync/atomic"
+)
 
 var (
 	// DefaultSerializerID is used when no specific serializer is requested.
 	DefaultSerializerID int32
-	serializers         []Serializer
+	serializersMu       sync.Mutex
+	serializersSnapshot atomic.Pointer[[]Serializer]
 )
 
 func init() {
@@ -15,7 +20,32 @@ func init() {
 
 // RegisterSerializer registers a Serializer implementation.
 func RegisterSerializer(serializer Serializer) {
-	serializers = append(serializers, serializer)
+	if serializer == nil {
+		return
+	}
+	serializersMu.Lock()
+	defer serializersMu.Unlock()
+	var serializers []Serializer
+	if current := serializersSnapshot.Load(); current != nil {
+		serializers = *current
+	}
+	next := make([]Serializer, len(serializers)+1)
+	copy(next, serializers)
+	next[len(serializers)] = serializer
+	serializersSnapshot.Store(&next)
+}
+
+func getSerializer(serializerID int32) (Serializer, error) {
+	snap := serializersSnapshot.Load()
+	if snap == nil {
+		return nil, fmt.Errorf("serializerID %d out of range", serializerID)
+	}
+	list := *snap
+	index := int(serializerID)
+	if index < 0 || index >= len(list) {
+		return nil, fmt.Errorf("serializerID %d out of range", serializerID)
+	}
+	return list[index], nil
 }
 
 // Serializer defines how messages are encoded and decoded.
@@ -28,16 +58,16 @@ type Serializer interface {
 // Serialize encodes a message using the specified serializer.
 // An error is returned if the serializerID is out of range or serialization fails.
 func Serialize(message interface{}, serializerID int32) ([]byte, string, error) {
-	index := int(serializerID)
-	if index < 0 || index >= len(serializers) {
-		return nil, "", fmt.Errorf("serializerID %d out of range", serializerID)
-	}
-
-	res, err := serializers[index].Serialize(message)
+	s, err := getSerializer(serializerID)
 	if err != nil {
 		return nil, "", err
 	}
-	typeName, err := serializers[index].GetTypeName(message)
+
+	res, err := s.Serialize(message)
+	if err != nil {
+		return nil, "", err
+	}
+	typeName, err := s.GetTypeName(message)
 	if err != nil {
 		return nil, "", err
 	}
@@ -47,12 +77,12 @@ func Serialize(message interface{}, serializerID int32) ([]byte, string, error) 
 // Deserialize decodes a message using the specified serializer.
 // An error is returned if the serializerID is out of range or deserialization fails.
 func Deserialize(message []byte, typeName string, serializerID int32) (interface{}, error) {
-	index := int(serializerID)
-	if index < 0 || index >= len(serializers) {
-		return nil, fmt.Errorf("serializerID %d out of range", serializerID)
+	s, err := getSerializer(serializerID)
+	if err != nil {
+		return nil, err
 	}
 
-	return serializers[index].Deserialize(typeName, message)
+	return s.Deserialize(typeName, message)
 }
 
 // RootSerializable is the root level in-process representation of a message

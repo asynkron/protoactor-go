@@ -6,24 +6,35 @@ import (
 	"log/slog"
 	"time"
 
+	"context"
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
-	context2 "golang.org/x/net/context"
 )
 
-// Register a known actor props by name
+// Register makes props available for activation under kind.
 func (r *Remote) Register(kind string, props *actor.Props) {
+	r.kindsMu.Lock()
 	r.kinds[kind] = props
+	r.kindsMu.Unlock()
 }
 
-// GetKnownKinds returns a slice of known actor "Kinds"
+// GetKnownKinds returns a snapshot of the registered kind names.
 func (r *Remote) GetKnownKinds() []string {
+	r.kindsMu.RLock()
 	keys := make([]string, 0, len(r.kinds))
 	for k := range r.kinds {
 		keys = append(keys, k)
 	}
+	r.kindsMu.RUnlock()
 	return keys
+}
+
+func (r *Remote) getKind(kind string) (*actor.Props, bool) {
+	r.kindsMu.RLock()
+	props, ok := r.kinds[kind]
+	r.kindsMu.RUnlock()
+	return props, ok
 }
 
 type activator struct {
@@ -42,6 +53,7 @@ type ActivatorError struct {
 	DoNotPanic bool
 }
 
+// Error returns the status code as text.
 func (e *ActivatorError) Error() string {
 	return fmt.Sprint(e.Code)
 }
@@ -89,66 +101,68 @@ func newActivatorActor(remote *Remote) actor.Producer {
 	}
 }
 
-func (a *activator) Receive(context actor.Context) {
-	switch msg := context.Message().(type) {
+// Receive handles ping and activation requests without restarting for invalid kinds.
+func (a *activator) Receive(ctx actor.Context) {
+	switch msg := ctx.Message().(type) {
 	case *actor.Started:
-		context.Logger().Info("Started Activator")
+		ctx.Logger().Info("Started Activator")
 	case *Ping:
-		context.Respond(&Pong{})
+		ctx.Respond(&Pong{})
 	case *ActorPidRequest:
-		props, exist := a.remote.kinds[msg.Kind]
+		props, ok := a.remote.getKind(msg.Kind)
 
-		// if props not exist, return error and panic
-		if !exist {
+		// If props do not exist, log and return an error response without panicking
+		// (panicking would restart the activator and stop all active remote children).
+		if !ok || props == nil {
+			ctx.Logger().Error("no Props found for kind", slog.String("kind", msg.Kind))
 			response := &ActorPidResponse{
 				StatusCode: ResponseStatusCodeERROR.ToInt32(),
 			}
-			context.Respond(response)
-			panic(fmt.Errorf("no Props found for kind %s", msg.Kind))
+			ctx.Respond(response)
+			return
 		}
 
 		name := msg.Name
 
 		// unnamed actor, assign auto ExtensionID
 		if name == "" {
-			name = context.ActorSystem().ProcessRegistry.NextID()
+			name = ctx.ActorSystem().ProcessRegistry.NextID()
 		}
 
-		pid, err := context.SpawnNamed(props, "Remote$"+name)
+		pid, err := ctx.SpawnNamed(props, "Remote$"+name)
 
 		if err == nil {
 			if a.remote.metricsEnabled {
-				_ctx := context2.Background()
 				attrs := append(actor.SystemLabels(a.remote.actorSystem), attribute.String("kind", msg.Kind))
-				a.remote.metrics.RemoteActorSpawnCount.Add(_ctx, 1, metric.WithAttributes(attrs...))
+				a.remote.metrics.RemoteActorSpawnCount.Add(context.Background(), 1, metric.WithAttributes(attrs...))
 			}
 
 			response := &ActorPidResponse{Pid: pid}
-			context.Respond(response)
+			ctx.Respond(response)
 		} else if err == actor.ErrNameExists {
 			response := &ActorPidResponse{
 				Pid:        pid,
 				StatusCode: ResponseStatusCodePROCESSNAMEALREADYEXIST.ToInt32(),
 			}
-			context.Respond(response)
+			ctx.Respond(response)
 		} else if aErr, ok := err.(*ActivatorError); ok {
 			response := &ActorPidResponse{
 				StatusCode: aErr.Code,
 			}
-			context.Respond(response)
+			ctx.Respond(response)
 			if !aErr.DoNotPanic {
 				panic(err)
 			}
 		} else {
+			ctx.Logger().Error("Activator failed to spawn actor", slog.String("kind", msg.Kind), slog.String("name", name), slog.Any("error", err))
 			response := &ActorPidResponse{
 				StatusCode: ResponseStatusCodeERROR.ToInt32(),
 			}
-			context.Respond(response)
-			panic(err)
+			ctx.Respond(response)
 		}
 	case actor.SystemMessage, actor.AutoReceiveMessage:
 		// ignore
 	default:
-		context.Logger().Error("Activator received unknown message", slog.Any("message", msg))
+		ctx.Logger().Error("Activator received unknown message", slog.Any("message", msg))
 	}
 }

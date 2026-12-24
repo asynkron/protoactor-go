@@ -3,15 +3,24 @@
 package cluster
 
 import (
+	"github.com/asynkron/protoactor-go/cluster/gossip"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
-// customary type that defines a states sender callback.
+// GossipState contains the latest values known for each cluster member.
+type GossipState = gossip.GossipState
+
+// GossipMemberState contains one member's values, indexed by key.
+type GossipMemberState = gossip.GossipState_GossipMemberState
+
+// GossipKeyValue records the origin's sequence number and the local arrival time.
+type GossipKeyValue = gossip.GossipKeyValue
+
+// LocalStateSender sends a pending delta to its intended recipient.
 type LocalStateSender func(memberStateDelta *MemberStateDelta, member *Member)
 
-// This interface must be implemented by any value that.
-// wants to be used as a gossip state storage
+// GossipStateStorer provides local access to gossip values.
 type GossipStateStorer interface {
 	GetState(key string) map[string]*GossipKeyValue
 	SetState(key string, value proto.Message)
@@ -21,15 +30,13 @@ type GossipStateStorer interface {
 	GetMapState(stateKey string, mapKey string) *anypb.Any
 }
 
-// This interface must be implemented by any value that
-// wants to add or remove consensus checkers
+// GossipConsensusChecker registers and removes consensus checks.
 type GossipConsensusChecker interface {
 	AddConsensusCheck(id string, check *ConsensusCheck)
 	RemoveConsensusCheck(id string)
 }
 
-// This interface must be implemented by any value that
-// wants to react to cluster topology events
+// GossipCore exchanges state with other members of the current topology.
 type GossipCore interface {
 	UpdateClusterTopology(topology *ClusterTopology)
 	ReceiveState(remoteState *GossipState) []*GossipUpdate
@@ -37,8 +44,7 @@ type GossipCore interface {
 	GetMemberStateDelta(targetMemberID string) *MemberStateDelta
 }
 
-// The Gossip interface must be implemented by any value
-// that pretends to participate with-in the Gossip protocol
+// Gossip combines storage, consensus and state dissemination.
 type Gossip interface {
 	GossipStateStorer
 	GossipConsensusChecker

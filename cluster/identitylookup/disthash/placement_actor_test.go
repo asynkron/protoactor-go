@@ -42,10 +42,12 @@ func TestPlacementActorTermination(t *testing.T) {
 	placement := newPlacementActor(c, newPartitionManager(c))
 	identity := cluster.NewClusterIdentity("one", "worker")
 	pid := actor.NewPID(system.Address(), "activation")
-	placement.actors[identity.AsKey()] = GrainMeta{ID: identity, PID: pid}
+	placement.track(identity.AsKey(), identity, pid)
 	activatedKind := c.GetClusterKind("worker")
 	activatedKind.Inc()
 
+	// A different member can have an identically named actor.
+	placement.onTerminated(&actor.Terminated{Who: actor.NewPID("other", "activation")})
 	// Router children are not activation entries and must not affect one.
 	placement.onTerminated(&actor.Terminated{Who: actor.NewPID(system.Address(), "activation/router")})
 	if len(placement.actors) != 1 || activatedKind.Count() != 1 {
@@ -58,7 +60,7 @@ func TestPlacementActorTermination(t *testing.T) {
 	}
 
 	placement.onTerminated(&actor.Terminated{Who: pid})
-	if len(placement.actors) != 0 || activatedKind.Count() != 0 {
+	if len(placement.actors) != 0 || len(placement.pidToKey) != 0 || activatedKind.Count() != 0 {
 		t.Fatal("tracked activation was not cleaned up")
 	}
 	select {

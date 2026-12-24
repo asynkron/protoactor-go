@@ -158,3 +158,19 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 	assert.Zero(t, batch.Senders[1].RequestId)
 	require.NoError(t, reader.onMessageBatch(&MessageBatch{}), "empty batches are harmless")
 }
+
+func TestEndpointReaderRestoresDotNetSenderAddress(t *testing.T) {
+	senders := []*actor.PID{actor.NewPID("", "caller"), actor.NewPID("forwarder:2", "forwarded")}
+	const peer = "peer:1"
+	require.Nil(t, deserializeSender(0, 99, senders, peer))
+	first := deserializeSender(1, 23, senders, peer)
+	require.Equal(t, peer, first.Address)
+	require.Equal(t, "caller", first.Id)
+	require.Equal(t, uint32(23), first.RequestId)
+	next := deserializeSender(1, 0, senders, peer)
+	require.Equal(t, peer, next.Address)
+	require.Zero(t, next.RequestId)
+	require.Empty(t, senders[0].Address)
+	require.Zero(t, senders[0].RequestId)
+	require.Equal(t, "forwarder:2", deserializeSender(2, 55, senders, peer).Address)
+}

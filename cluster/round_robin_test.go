@@ -14,7 +14,7 @@ func TestSimpleRoundRobinSelection(t *testing.T) {
 	for _, test := range []struct {
 		name    string
 		members Members
-		counter uint32
+		counter uint64
 		want    []string
 	}{
 		{
@@ -39,9 +39,15 @@ func TestSimpleRoundRobinSelection(t *testing.T) {
 			want:    []string{"second:8002", "third:8003", "first:8001", "second:8002"},
 		},
 		{
-			name:    "unsigned wrap",
+			name:    "past unsigned 32-bit boundary",
 			members: members,
 			counter: math.MaxUint32 - 1,
+			want:    []string{"first:8001", "second:8002", "third:8003", "first:8001", "second:8002"},
+		},
+		{
+			name:    "unsigned wrap",
+			members: members,
+			counter: math.MaxUint64 - 1,
 			// The counter restarts at zero on wrap, then continues rotating.
 			want: []string{"first:8001", "first:8001", "second:8002", "third:8003", "first:8001"},
 		},
@@ -50,7 +56,7 @@ func TestSimpleRoundRobinSelection(t *testing.T) {
 			strategy := &simpleMemberStrategy{members: test.members}
 			selector := NewSimpleRoundRobin(strategy)
 			// Seed the boundary directly rather than making billions of selections.
-			selector.counter = test.counter
+			selector.index.Store(test.counter)
 			for i, want := range test.want {
 				if got := selector.GetByRoundRobin(); got != want {
 					t.Fatalf("selection %d: got %q, want %q", i, got, want)

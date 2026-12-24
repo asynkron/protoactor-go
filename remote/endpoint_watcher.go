@@ -1,8 +1,9 @@
 package remote
 
 import (
-	"github.com/asynkron/protoactor-go/actor"
 	"log/slog"
+
+	"github.com/asynkron/protoactor-go/actor"
 )
 
 func newEndpointWatcher(remote *Remote, address string) actor.Producer {
@@ -39,12 +40,18 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		state.initialize()
 
 	case *remoteTerminate:
-		// delete the watch entries
-		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
-			pidSet.Remove(msg.Watchee)
-			if pidSet.Len() == 0 {
-				delete(state.watched, msg.Watcher.Id)
-			}
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
+		// Only forward Terminated if msg.Watcher was actively watching msg.Watchee.
+		pidSet, ok := state.watched[msg.Watcher.Id]
+		if !ok || !pidSet.Remove(msg.Watchee) {
+			state.remote.Logger().Warn("EndpointWatcher ignored unrequested remoteTerminate",
+				slog.String("watcher", msg.Watcher.Id), slog.Any("watchee", msg.Watchee))
+			return
+		}
+		if pidSet.Len() == 0 {
+			delete(state.watched, msg.Watcher.Id)
 		}
 
 		terminated := &actor.Terminated{
@@ -85,6 +92,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 		ctx.Stop(ctx.Self())
 
 	case *remoteWatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// add watchee to watcher's map
 		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
 			pidSet.Add(msg.Watchee)
@@ -92,15 +102,10 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 			state.watched[msg.Watcher.Id] = actor.NewPIDSet(msg.Watchee)
 		}
 
-		// recreate the Watch command
-		w := &actor.Watch{
-			Watcher: msg.Watcher,
-		}
-
-		// pass it off to the remote PID
-		state.remote.SendMessage(msg.Watchee, nil, w, nil, -1)
-
 	case *remoteUnwatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// delete the watch entries
 		if pidSet, ok := state.watched[msg.Watcher.Id]; ok {
 			pidSet.Remove(msg.Watchee)
@@ -109,13 +114,6 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 			}
 		}
 
-		// recreate the Unwatch command
-		uw := &actor.Unwatch{
-			Watcher: msg.Watcher,
-		}
-
-		// pass it off to the remote PID
-		state.remote.SendMessage(msg.Watchee, nil, uw, nil, -1)
 	case actor.SystemMessage, actor.AutoReceiveMessage:
 		// ignore
 	default:
@@ -126,6 +124,9 @@ func (state *endpointWatcher) connected(ctx actor.Context) {
 func (state *endpointWatcher) terminated(ctx actor.Context) {
 	switch msg := ctx.Message().(type) {
 	case *remoteWatch:
+		if msg.Watcher == nil || msg.Watchee == nil {
+			return
+		}
 		// try to find the watcher ExtensionID in the local actor registry
 		ref, ok := state.remote.actorSystem.ProcessRegistry.GetLocal(msg.Watcher.Id)
 

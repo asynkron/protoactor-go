@@ -1,15 +1,33 @@
 package cluster
 
 import (
+	"fmt"
+
 	"github.com/asynkron/protoactor-go/actor"
 )
 
-// Publisher creates a new PubSub publisher that publishes messages directly to the TopicActor
+// pubSubResponse preserves a topic's explicit rejection and handles
+// unexpected replies without panicking in the caller.
+func pubSubResponse[T any](response any, err error) (*T, error) {
+	if err != nil {
+		return nil, err
+	}
+	if failure, ok := response.(*GrainErrorResponse); ok && failure != nil {
+		return nil, failure
+	}
+	result, ok := response.(*T)
+	if !ok || result == nil {
+		return nil, fmt.Errorf("pubsub: unexpected response %T", response)
+	}
+	return result, nil
+}
+
+// Publisher creates a publisher that sends messages directly to the topic actor.
 func (c *Cluster) Publisher() Publisher {
 	return NewPublisher(c)
 }
 
-// BatchingProducer create a new PubSub batching producer for specified topic, that publishes directly to the topic actor
+// BatchingProducer creates a batching producer for the supplied topic.
 func (c *Cluster) BatchingProducer(topic string, opts ...BatchingProducerConfigOption) *BatchingProducer {
 	return NewBatchingProducer(c.Publisher(), topic, opts...)
 }
@@ -19,10 +37,7 @@ func (c *Cluster) SubscribeByPid(topic string, pid *actor.PID, opts ...GrainCall
 	res, err := c.Request(topic, TopicActorKind, &SubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_Pid{Pid: pid}},
 	}, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return res.(*SubscribeResponse), err
+	return pubSubResponse[SubscribeResponse](res, err)
 }
 
 // SubscribeByClusterIdentity subscribes to a PubSub topic by cluster identity
@@ -30,17 +45,18 @@ func (c *Cluster) SubscribeByClusterIdentity(topic string, identity *ClusterIden
 	res, err := c.Request(topic, TopicActorKind, &SubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_ClusterIdentity{ClusterIdentity: identity}},
 	}, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return res.(*SubscribeResponse), err
+	return pubSubResponse[SubscribeResponse](res, err)
 }
 
-// SubscribeWithReceive subscribe to a PubSub topic by providing a Receive function, that will be used to spawn a subscriber actor
+// SubscribeWithReceive spawns an actor to receive publications for the topic.
 func (c *Cluster) SubscribeWithReceive(topic string, receive actor.ReceiveFunc, opts ...GrainCallOption) (*SubscribeResponse, error) {
 	props := actor.PropsFromFunc(receive)
 	pid := c.ActorSystem.Root.Spawn(props)
-	return c.SubscribeByPid(topic, pid, opts...)
+	response, err := c.SubscribeByPid(topic, pid, opts...)
+	if err != nil {
+		c.ActorSystem.Root.Stop(pid)
+	}
+	return response, err
 }
 
 // UnsubscribeByPid unsubscribes from a PubSub topic by subscriber PID
@@ -48,10 +64,7 @@ func (c *Cluster) UnsubscribeByPid(topic string, pid *actor.PID, opts ...GrainCa
 	res, err := c.Request(topic, TopicActorKind, &UnsubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_Pid{Pid: pid}},
 	}, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return res.(*UnsubscribeResponse), err
+	return pubSubResponse[UnsubscribeResponse](res, err)
 }
 
 // UnsubscribeByClusterIdentity unsubscribes from a PubSub topic by cluster identity
@@ -59,19 +72,10 @@ func (c *Cluster) UnsubscribeByClusterIdentity(topic string, identity *ClusterId
 	res, err := c.Request(topic, TopicActorKind, &UnsubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_ClusterIdentity{ClusterIdentity: identity}},
 	}, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return res.(*UnsubscribeResponse), err
+	return pubSubResponse[UnsubscribeResponse](res, err)
 }
 
 // UnsubscribeByIdentityAndKind unsubscribes from a PubSub topic by cluster identity
 func (c *Cluster) UnsubscribeByIdentityAndKind(topic string, identity string, kind string, opts ...GrainCallOption) (*UnsubscribeResponse, error) {
-	res, err := c.Request(topic, TopicActorKind, &UnsubscribeRequest{
-		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_ClusterIdentity{ClusterIdentity: NewClusterIdentity(identity, kind)}},
-	}, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return res.(*UnsubscribeResponse), err
+	return c.UnsubscribeByClusterIdentity(topic, NewClusterIdentity(identity, kind), opts...)
 }

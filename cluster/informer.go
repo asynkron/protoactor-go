@@ -3,39 +3,48 @@
 package cluster
 
 import (
-	"fmt"
 	"log/slog"
 	"math/rand"
-	"time"
 
 	"github.com/asynkron/gofun/set"
-	"github.com/asynkron/protoactor-go/actor"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
 const (
-	TopologyKey       string = "topology"
-	HeartbeatKey      string = "heartbeat"
-	GracefullyLeftKey string = "left"
+	// TopologyKey identifies the provider snapshot in gossip state.
+	TopologyKey = "cluster:topology"
+	// HeartbeatKey identifies the latest heartbeat of a member.
+	HeartbeatKey = "cluster:heartbeat"
+	// GracefullyLeftKey announces a planned departure.
+	GracefullyLeftKey = "cluster:left"
 )
 
-// create and seed a pseudo random numbers generator
-var rnd = rand.New(rand.NewSource(time.Now().UnixMicro()))
+// Provider IDs may contain dots. Keep both parts distinct in the offset map.
+type watermarkKey struct {
+	targetMemberID string
+	memberID       string
+}
 
-// The Informer data structure implements the Gossip interface
+type pendingOffset struct {
+	memberID string
+	sequence int64
+}
+
+// Informer tracks gossip values and per-recipient acknowledgements for one actor.
 type Informer struct {
 	myID              string
+	systemID          string
 	localSeqNumber    int64
 	state             *GossipState
-	committedOffsets  map[string]int64
+	committedOffsets  map[watermarkKey]int64
 	activeMemberIDs   map[string]empty
+	topologyVersion   uint64
 	otherMembers      []*Member
 	consensusChecks   *ConsensusChecks
 	getBlockedMembers func() set.Set[string]
 	gossipFanOut      int
 	gossipMaxSend     int
-	throttler         actor.ShouldThrottle
 	logger            *slog.Logger
 }
 
@@ -46,11 +55,12 @@ var _ Gossip = (*Informer)(nil)
 // back a pointer to its memory location in the heap
 func newInformer(myID string, getBlockedMembers func() set.Set[string], fanOut int, maxSend int, logger *slog.Logger) *Informer {
 	informer := Informer{
-		myID: myID,
+		myID:     myID,
+		systemID: myID,
 		state: &GossipState{
 			Members: map[string]*GossipMemberState{},
 		},
-		committedOffsets:  map[string]int64{},
+		committedOffsets:  map[watermarkKey]int64{},
 		activeMemberIDs:   map[string]empty{},
 		otherMembers:      []*Member{},
 		consensusChecks:   NewConsensusChecks(),
@@ -59,27 +69,70 @@ func newInformer(myID string, getBlockedMembers func() set.Set[string], fanOut i
 		gossipMaxSend:     maxSend,
 		logger:            logger,
 	}
-	informer.throttler = actor.NewThrottle(3, 60*time.Second, informer.throttledLog)
 	return &informer
+}
+
+func (inf *Informer) blocked() set.Set[string] {
+	if inf.getBlockedMembers != nil {
+		if blocked := inf.getBlockedMembers(); blocked != nil {
+			return blocked
+		}
+	}
+	return set.NewImmutable[string]()
+}
+
+func (inf *Informer) setLocalMemberID(id string) {
+	if id == "" || id == inf.myID {
+		return
+	}
+	// The provider can publish its first snapshot after local writes.
+	local := inf.state.Members[inf.myID]
+	delete(inf.state.Members, inf.myID)
+	delete(inf.state.Members, id)
+	if local != nil {
+		inf.state.Members[id] = local
+	}
+	inf.myID = id
+	clear(inf.committedOffsets)
 }
 
 // UpdateClusterTopology replaces the active members and publishes local topology state.
 func (inf *Informer) UpdateClusterTopology(topology *ClusterTopology) {
-	var others []*Member
+	if topology == nil {
+		return
+	}
+	others := make(Members, 0, len(topology.Members))
+	active := make(map[string]empty, len(topology.Members))
+	blocked := inf.blocked()
 	for _, member := range topology.Members {
-		if member.Id != inf.myID {
+		if member == nil || member.Id == "" || blocked.Contains(member.Id) {
+			continue
+		}
+		active[member.Id] = empty{}
+		if member.Id != inf.myID && member.Id != inf.systemID {
 			others = append(others, member)
 		}
 	}
 	inf.otherMembers = others
-
-	active := make(map[string]empty)
-	for _, member := range topology.Members {
-		active[member.Id] = empty{}
-	}
 	inf.activeMemberIDs = active
+	inf.topologyVersion++
+	for id := range inf.state.Members {
+		if _, ok := active[id]; !ok && id != inf.myID {
+			delete(inf.state.Members, id)
+		}
+	}
+	for key := range inf.committedOffsets {
+		_, target := active[key.targetMemberID]
+		_, origin := active[key.memberID]
+		if !target || !origin {
+			delete(inf.committedOffsets, key)
+		}
+	}
 
-	inf.localSeqNumber = setKey(inf.state, TopologyKey, topology, inf.myID, inf.localSeqNumber)
+	// Joined and Left describe a local transition. Only the resulting
+	// snapshot and block list are meaningful to the other members.
+	snapshot := &ClusterTopology{TopologyHash: topology.TopologyHash, Members: topology.Members, Blocked: topology.Blocked}
+	inf.localSeqNumber = setKey(inf.state, TopologyKey, snapshot, inf.myID, inf.localSeqNumber)
 	// Membership changes affect every consensus value, including keys whose
 	// values have not changed since a member joined or left.
 	for _, check := range inf.consensusChecks.checks {
@@ -91,22 +144,6 @@ func (inf *Informer) UpdateClusterTopology(topology *ClusterTopology) {
 func (inf *Informer) SetState(key string, message proto.Message) {
 	inf.localSeqNumber = setKey(inf.state, key, message, inf.myID, inf.localSeqNumber)
 
-	//if inf.throttler() == actor.Open {
-	//	sequenceNumbers := map[string]uint64{}
-	//
-	//	for _, memberState := range inf.state.Members {
-	//		for key, value := range memberState.Values {
-	//			sequenceNumbers[key] = uint64(value.SequenceNumber)
-	//		}
-	//	}
-	//
-	//	// plog.Debug("Setting state", log.String("key", key), log.String("value", message.String()), log.Object("state", sequenceNumbers))
-	//}
-
-	if _, ok := inf.state.Members[inf.myID]; !ok {
-		inf.logger.Error("State corrupt")
-	}
-
 	inf.checkConsensusKey(key)
 }
 
@@ -114,17 +151,13 @@ func (inf *Informer) SetState(key string, message proto.Message) {
 // from the slice of other members known by this informer until gossipFanOut
 // number of sent has been reached
 func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
-	// inf.purgeBannedMembers()  // TODO
-	for _, member := range inf.otherMembers {
+	inf.purgeBlockedMembers()
+	// The actor owns this slice. Randomize it in place using Go's concurrent-safe source.
+	otherMembers := inf.otherMembers
+	for _, member := range otherMembers {
 		ensureMemberStateExists(inf.state, member.Id)
 	}
-
-	// make a copy of the otherMembers so we can sort it randomly
-	otherMembers := make([]*Member, len(inf.otherMembers))
-	copy(otherMembers, inf.otherMembers)
-
-	// shuffles the order of the slice elements
-	rnd.Shuffle(len(otherMembers), func(i, j int) {
+	rand.Shuffle(len(otherMembers), func(i, j int) {
 		otherMembers[i], otherMembers[j] = otherMembers[j], otherMembers[i]
 	})
 
@@ -132,7 +165,7 @@ func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
 	for _, member := range otherMembers {
 		memberState := inf.GetMemberStateDelta(member.Id)
 		if !memberState.HasState {
-			// nothing has change, skip it
+			// Nothing changed for this recipient.
 			continue
 		}
 
@@ -150,86 +183,98 @@ func (inf *Informer) SendState(sendStateToMember LocalStateSender) {
 // GetMemberStateDelta prepares unacknowledged values for a recipient. Call
 // CommitOffsets only after that recipient acknowledges the returned state.
 func (inf *Informer) GetMemberStateDelta(targetMemberID string) *MemberStateDelta {
-	var count int
-
-	// newState will old the final new state to be sent
-	newState := GossipState{Members: make(map[string]*GossipMemberState)}
-
-	// hashmaps in Go are random by nature so no need to randomize state.Members
-	// Only the acknowledgement callback may advance committed offsets. Keep
-	// this send's watermarks separate so failed sends remain eligible for retry.
-	pendingOffsets := make(map[string]int64)
-
-	// create a new map with gossipMaxSend entries max
-	members := make(map[string]*GossipMemberState)
-
-	// add ourselves to the gossip list if we are in the members state
-	if member, ok := inf.state.Members[inf.myID]; ok {
-		members[inf.myID] = member
-		count++
-	}
-
-	// Go hash maps are unordered by nature so we don't need to randomize them
-	// iterate over our state members skipping ourselves and add them to the
-	// local `newState` variable until gossipMaxSend is reached
-	for id, member := range inf.state.Members {
-		if id == inf.myID {
-			continue
+	state := &GossipState{}
+	var pending []pendingOffset
+	blocked := inf.blocked()
+	add := func(id string, member *GossipMemberState) {
+		if id == targetMemberID || member == nil || blocked.Contains(id) {
+			return
 		}
-
-		count++
-		members[id] = member
-
-		if count > inf.gossipMaxSend {
-			break
-		}
-	}
-
-	// now we iterate over our subset of members and proceed to send them if applicable
-	for memberID, memberState := range members {
-
-		// create an empty state
-		newMemberState := GossipMemberState{
-			Values: make(map[string]*GossipKeyValue),
-		}
-
-		watermarkKey := fmt.Sprintf("%s.%s", targetMemberID, memberID)
-
-		// get the water mark
-		watermark := inf.committedOffsets[watermarkKey]
-		newWatermark := watermark
-
-		// for each value in member state
-		for key, value := range memberState.Values {
-
-			if value.SequenceNumber <= watermark {
+		watermark := inf.committedOffsets[watermarkKey{targetMemberID, id}]
+		high := watermark
+		var values map[string]*GossipKeyValue
+		for key, value := range member.Values {
+			if value == nil || value.Value == nil || value.SequenceNumber <= watermark {
 				continue
 			}
-
-			if value.SequenceNumber > newWatermark {
-				newWatermark = value.SequenceNumber
+			if values == nil {
+				values = make(map[string]*GossipKeyValue)
 			}
-
-			newMemberState.Values[key] = value
+			values[key] = value
+			high = max(high, value.SequenceNumber)
 		}
-
-		// do not send memberStates that we have no new data for
-		if len(newMemberState.Values) > 0 {
-			newState.Members[memberID] = &newMemberState
-			pendingOffsets[watermarkKey] = newWatermark
+		if len(values) != 0 {
+			if state.Members == nil {
+				state.Members = make(map[string]*GossipMemberState)
+			}
+			state.Members[id] = &GossipMemberState{Values: values}
+			pending = append(pending, pendingOffset{id, high})
 		}
 	}
 
-	memberState := &MemberStateDelta{
+	if !blocked.Contains(targetMemberID) {
+		add(inf.myID, inf.state.Members[inf.myID])
+		for id, member := range inf.state.Members {
+			if inf.gossipMaxSend > 0 && len(pending) >= inf.gossipMaxSend {
+				break
+			}
+			if id != inf.myID {
+				add(id, member)
+			}
+		}
+	}
+
+	version := inf.topologyVersion
+	return &MemberStateDelta{
 		TargetMemberID: targetMemberID,
-		HasState:       len(newState.Members) > 0,
-		State:          &newState,
+		HasState:       len(pending) != 0,
+		State:          state,
 		CommitOffsets: func() {
-			inf.commitPendingOffsets(pendingOffsets)
+			// A delayed reply cannot restore a purged watermark, even if a
+			// provider reused the member's ID after a restart.
+			if inf.topologyVersion != version {
+				return
+			}
+			blocked := inf.blocked()
+			if blocked.Contains(targetMemberID) {
+				return
+			}
+			for _, offset := range pending {
+				key := watermarkKey{targetMemberID, offset.memberID}
+				if !blocked.Contains(offset.memberID) && offset.sequence > inf.committedOffsets[key] {
+					inf.committedOffsets[key] = offset.sequence
+				}
+			}
 		},
 	}
+}
 
-	return memberState
+// purgeBlockedMembers removes both sides of each obsolete watermark. A late
+// acknowledgement checks the current block list again before committing.
+func (inf *Informer) purgeBlockedMembers() {
+	blocked := inf.blocked()
+	if blocked.Size() == 0 {
+		return
+	}
+	for id := range inf.state.Members {
+		if id != inf.myID && blocked.Contains(id) {
+			delete(inf.state.Members, id)
+			delete(inf.activeMemberIDs, id)
+		}
+	}
+	for key := range inf.committedOffsets {
+		if blocked.Contains(key.targetMemberID) || blocked.Contains(key.memberID) {
+			delete(inf.committedOffsets, key)
+		}
+	}
+	active := inf.otherMembers[:0]
+	for _, member := range inf.otherMembers {
+		if !blocked.Contains(member.Id) {
+			active = append(active, member)
+		}
+	}
+	clear(inf.otherMembers[len(active):])
+	inf.otherMembers = active
 }
 
 // AddConsensusCheck registers a check and evaluates its initial state.
@@ -261,12 +306,11 @@ func (inf *Informer) GetState(key string) map[string]*GossipKeyValue {
 
 // ReceiveState merges newer remote values and evaluates affected consensus checks.
 func (inf *Informer) ReceiveState(remoteState *GossipState) []*GossipUpdate {
-	updates, newState, updatedKeys := mergeState(inf.state, remoteState)
+	updates, updatedKeys := inf.mergeState(remoteState)
 	if len(updates) == 0 {
 		return nil
 	}
 
-	inf.state = newState
 	keys := make([]string, 0, len(updatedKeys))
 	for k := range updatedKeys {
 		keys = append(keys, k)
@@ -290,26 +334,19 @@ func (inf *Informer) checkConsensusKey(updatedKey string) {
 	}
 }
 
-func (inf *Informer) commitPendingOffsets(offsets map[string]int64) {
-	for key, seqNumber := range offsets {
-		if offset, ok := inf.committedOffsets[key]; !ok || offset < seqNumber {
-			inf.committedOffsets[key] = seqNumber
-		}
-	}
-}
-
-func (inf *Informer) throttledLog(counter int32) {
-	inf.logger.Debug("[Gossip] Setting State", slog.Int("throttled", int(counter)))
-}
-
 // SetMapState updates an entry in the local gossip map.
 func (inf *Informer) SetMapState(stateKey string, mapKey string, value proto.Message) {
 	gmap := inf.getGossipMap(stateKey)
 	v, err := anypb.New(value)
 	if err != nil {
 		inf.logger.Error("Failed to create Any", slog.Any("error", err))
+		return
 	}
 
+	// Decoding an empty protobuf map leaves it nil after the last removal.
+	if gmap.Items == nil {
+		gmap.Items = make(map[string]*anypb.Any)
+	}
 	gmap.Items[mapKey] = v
 
 	inf.SetState(stateKey, gmap)
@@ -345,13 +382,10 @@ func (inf *Informer) GetMapKeys(stateKey string) []string {
 }
 
 func (inf *Informer) getGossipMap(stateKey string) *GossipMap {
-	s := inf.GetState(stateKey)
-	mys := s[inf.myID]
 	gmap := &GossipMap{}
-	gmap.Items = make(map[string]*anypb.Any)
-	if mys != nil {
-		err := mys.Value.UnmarshalTo(gmap)
-		if err != nil {
+	local := inf.state.Members[inf.myID].GetValues()[stateKey]
+	if value := local.GetValue(); value != nil {
+		if err := value.UnmarshalTo(gmap); err != nil {
 			inf.logger.Error("Failed to unmarshal GossipMap", slog.Any("error", err))
 		}
 	}

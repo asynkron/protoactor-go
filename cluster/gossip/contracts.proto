@@ -1,0 +1,42 @@
+syntax = "proto3";
+package cluster.gossip;
+option go_package = "github.com/asynkron/protoactor-go/cluster/gossip";
+import "google/protobuf/any.proto";
+
+// Keep names and field numbers in sync with Proto.Cluster/GossipContracts.proto.
+// Remoting identifies the top-level messages by their full protobuf names.
+message GossipRequest {
+  GossipState state = 1;
+  string member_id = 2;
+  optional string request_id = 3;
+}
+
+// A rejected exchange must not advance the sender's offsets.
+message GossipResponse {
+  GossipState state = 1;
+  bool rejected = 2;
+}
+
+// GossipState indexes the most recent entries by member ID and key.
+message GossipState {
+  message GossipMemberState {
+    map<string, GossipKeyValue> values = 1;
+  }
+  map<string, GossipMemberState> members = 1;
+}
+
+// Sequence numbers belong to the origin. Each receiver measures age locally.
+message GossipKeyValue {
+  int64 sequence_number = 2;
+  google.protobuf.Any value = 4;
+  int64 local_timestamp_unix_milliseconds = 5;
+}
+
+// GossipDeltaValue carries an ordered sequence of changes to a value.
+message GossipDeltaValue {
+  message GossipDeltaEntry {
+    int64 sequence_number = 1;
+    bytes data = 2;
+  }
+  repeated GossipDeltaEntry entries = 1;
+}

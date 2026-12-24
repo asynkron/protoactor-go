@@ -1,10 +1,12 @@
 package remote
 
 import (
+	"context"
 	"fmt"
-	"io"
 	"log/slog"
 	"net"
+	"runtime/debug"
+	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/extensions"
@@ -12,7 +14,8 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	remotemetrics "github.com/asynkron/protoactor-go/remote/metrics"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/grpclog"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 var extensionID = extensions.NextExtensionID()
@@ -24,6 +27,7 @@ type Remote struct {
 	edpReader      *endpointReader
 	edpManager     *endpointManager
 	config         *Config
+	kindsMu        sync.RWMutex
 	kinds          map[string]*actor.Props
 	blocklist      *BlockList
 	metrics        *remotemetrics.RemoteMetrics
@@ -56,9 +60,11 @@ func NewRemote(actorSystem *actor.ActorSystem, config *Config) *Remote {
 //
 //goland:noinspection GoUnusedExportedFunction
 func GetRemote(actorSystem *actor.ActorSystem) *Remote {
-	r := actorSystem.Extensions.Get(extensionID)
-
-	return r.(*Remote)
+	if actorSystem == nil || actorSystem.Extensions == nil {
+		return nil
+	}
+	r, _ := actorSystem.Extensions.Get(extensionID).(*Remote)
+	return r
 }
 
 // ExtensionID returns the unique ID of the Remote extension.
@@ -71,7 +77,6 @@ func (r *Remote) BlockList() *BlockList { return r.blocklist }
 
 // Start the remote server.
 func (r *Remote) Start() {
-	grpclog.SetLoggerV2(grpclog.NewLoggerV2(io.Discard, io.Discard, io.Discard))
 	lis, err := net.Listen("tcp", r.config.Address())
 	if err != nil {
 		panic(fmt.Errorf("failed to listen: %v", err))
@@ -91,7 +96,17 @@ func (r *Remote) Start() {
 	r.edpManager = newEndpointManager(r)
 	r.edpManager.start()
 
-	r.s = grpc.NewServer(r.config.ServerOptions...)
+	serverOpts := make([]grpc.ServerOption, 0, len(r.config.ServerOptions)+3)
+	serverOpts = append(serverOpts,
+		grpc.ChainUnaryInterceptor(r.unaryRecoveryInterceptor),
+		grpc.ChainStreamInterceptor(r.streamRecoveryInterceptor),
+	)
+	if r.config.MaxConcurrentStreams > 0 {
+		serverOpts = append(serverOpts, grpc.MaxConcurrentStreams(r.config.MaxConcurrentStreams))
+	}
+	serverOpts = append(serverOpts, r.config.ServerOptions...)
+
+	r.s = grpc.NewServer(serverOpts...)
 	r.edpReader = newEndpointReader(r)
 	RegisterRemotingServer(r.s, r.edpReader)
 	r.Logger().Info("Starting Proto.Actor server", slog.String("address", address))
@@ -102,14 +117,66 @@ func (r *Remote) Start() {
 	}()
 }
 
+func (r *Remote) unaryRecoveryInterceptor(
+	ctx context.Context,
+	req interface{},
+	info *grpc.UnaryServerInfo,
+	handler grpc.UnaryHandler,
+) (resp interface{}, err error) {
+	defer func() {
+		if p := recover(); p != nil {
+			method := ""
+			if info != nil {
+				method = info.FullMethod
+			}
+			r.Logger().Error("gRPC unary handler panicked",
+				slog.String("method", method),
+				slog.Any("panic", p),
+				slog.String("stack", string(debug.Stack())))
+			err = status.Error(codes.Internal, "internal server error")
+		}
+	}()
+	return handler(ctx, req)
+}
+
+func (r *Remote) streamRecoveryInterceptor(
+	srv interface{},
+	ss grpc.ServerStream,
+	info *grpc.StreamServerInfo,
+	handler grpc.StreamHandler,
+) (err error) {
+	defer func() {
+		if p := recover(); p != nil {
+			method := ""
+			if info != nil {
+				method = info.FullMethod
+			}
+			r.Logger().Error("gRPC stream handler panicked",
+				slog.String("method", method),
+				slog.Any("panic", p),
+				slog.String("stack", string(debug.Stack())))
+			err = status.Error(codes.Internal, "internal server error")
+		}
+	}()
+	return handler(srv, ss)
+}
+
 // Shutdown stops the remote server. If graceful is true it waits for running
 // requests to finish.
 func (r *Remote) Shutdown(graceful bool) {
-	if graceful {
-		// TODO: need more graceful
+	if r.edpReader != nil {
 		r.edpReader.suspend(true)
+	}
+	if !graceful && r.s != nil {
+		r.s.Stop()
+	}
+	if r.edpManager != nil {
 		r.edpManager.stop()
-
+	}
+	if r.s == nil {
+		return
+	}
+	if graceful {
 		// For some reason GRPC doesn't want to stop
 		// Setup timeout as workaround but need to figure out in the future.
 		// TODO: grpc not stopping
@@ -127,7 +194,6 @@ func (r *Remote) Shutdown(graceful bool) {
 			r.Logger().Info("Stopped Proto.Actor server", slog.String("err", "timeout"))
 		}
 	} else {
-		r.s.Stop()
 		r.Logger().Info("Killed Proto.Actor server")
 	}
 }

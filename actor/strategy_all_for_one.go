@@ -2,11 +2,12 @@ package actor
 
 import "time"
 
-// NewAllForOneStrategy returns a new SupervisorStrategy which applies the given fault Directive from the decider to the
-// failing child and all its children.
+// NewAllForOneStrategy returns a SupervisorStrategy that restarts or stops all
+// children together. Resume affects only the failing child. Escalation passes
+// the failure to the parent supervisor.
 //
-// This strategy is appropriate when the children have a strong dependency, such that and any single one failing would
-// place them all into a potentially invalid state.
+// This strategy is appropriate when children depend on each other and one
+// failing could leave the others in an invalid state.
 func NewAllForOneStrategy(maxNrOfRetries int, withinDuration time.Duration, decider DeciderFunc) SupervisorStrategy {
 	return &allForOneStrategy{
 		maxNrOfRetries: maxNrOfRetries,

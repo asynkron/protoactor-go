@@ -30,12 +30,12 @@ func (b *Behavior) UnbecomeStacked() {
 }
 
 // Receive invokes the top handler, or logs an error if the stack is empty.
-func (b *Behavior) Receive(context Context) {
+func (b *Behavior) Receive(ctx Context) {
 	behavior, ok := b.peek()
 	if ok {
-		behavior(context)
+		behavior(ctx)
 	} else {
-		context.Logger().Error("empty behavior called", slog.Any("pid", context.Self()))
+		ctx.Logger().Error("empty behavior called", slog.Any("pid", ctx.Self()))
 	}
 }
 

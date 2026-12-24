@@ -115,12 +115,12 @@ func TestProtobufSerializer_Serialize_PID(t *testing.T) {
 }
 
 func TestSerialize_InvalidSerializerID(t *testing.T) {
-	_, _, err := Serialize("msg", int32(len(serializers)))
+	_, _, err := Serialize("msg", int32(len(*serializersSnapshot.Load())))
 	assert.Error(t, err)
 }
 
 func TestDeserialize_InvalidSerializerID(t *testing.T) {
-	_, err := Deserialize([]byte("{}"), "", int32(len(serializers)))
+	_, err := Deserialize([]byte("{}"), "", int32(len(*serializersSnapshot.Load())))
 	assert.Error(t, err)
 }
 

@@ -4,6 +4,7 @@ import (
 	"log/slog"
 	"net"
 	"strconv"
+	"sync"
 
 	"github.com/asynkron/protoactor-go/eventstream"
 	"github.com/asynkron/protoactor-go/extensions"
@@ -24,6 +25,7 @@ type ActorSystem struct {
 	Config          *Config
 	ID              string
 	stopper         chan struct{}
+	stopOnce        sync.Once
 	logger          *slog.Logger
 }
 
@@ -42,6 +44,7 @@ func (as *ActorSystem) Address() string {
 	return as.ProcessRegistry.Address
 }
 
+// GetHostPort returns the advertised host and port, or port -1 for a local system.
 func (as *ActorSystem) GetHostPort() (host string, port int, err error) {
 	addr := as.ProcessRegistry.Address
 	if h, p, e := net.SplitHostPort(addr); e != nil {
@@ -59,10 +62,12 @@ func (as *ActorSystem) GetHostPort() (host string, port int, err error) {
 	return
 }
 
+// Shutdown signals that the actor system has stopped. Concurrent calls are safe.
 func (as *ActorSystem) Shutdown() {
-	close(as.stopper)
+	as.stopOnce.Do(func() { close(as.stopper) })
 }
 
+// IsStopped reports whether shutdown has been signaled.
 func (as *ActorSystem) IsStopped() bool {
 	select {
 	case <-as.stopper:
@@ -96,7 +101,9 @@ func NewActorSystemWithConfig(config *Config) *ActorSystem {
 	SubscribeSupervision(system)
 	system.Extensions.Register(NewMetrics(system, config.MetricsProvider))
 
-	system.ProcessRegistry.Add(NewEventStreamProcess(system), "eventstream")
+	stream := NewEventStreamProcess(system)
+	system.ProcessRegistry.Add(stream, "eventstream")
+	system.ProcessRegistry.Add(stream, "$eventstream") // Proto.Actor .NET
 	system.stopper = make(chan struct{})
 
 	system.Logger().Info("actor system started", slog.String("id", system.ID))

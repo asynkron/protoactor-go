@@ -57,6 +57,7 @@ func TestEndpointReaderConnectionCleanup(t *testing.T) {
 	} {
 		t.Run(scenario.name, func(t *testing.T) {
 			remote := NewRemote(actor.NewActorSystem(), Configure("localhost", 0))
+			t.Cleanup(remote.actorSystem.Shutdown)
 			remote.edpManager = newEndpointManager(remote)
 			// Bound reader execution, without charging actor-system setup against
 			// the transport harness deadline.
@@ -76,9 +77,9 @@ func TestEndpointReaderConnectionCleanup(t *testing.T) {
 			// concurrent endpointManager.stop Range callback can do.
 			value, registered := remote.edpManager.endpointReaderConnections.Load(stream)
 			require.True(t, registered)
-			disconnect := value.(chan bool)
+			registration := value.(*readerStream)
 			if scenario.shutdown {
-				disconnect <- true
+				registration.notifyDisconnect()
 				select {
 				case message := <-stream.sent:
 					require.NotNil(t, message.GetDisconnectRequest())
@@ -99,9 +100,11 @@ func TestEndpointReaderConnectionCleanup(t *testing.T) {
 			}
 			_, retained := remote.edpManager.endpointReaderConnections.Load(stream)
 			require.False(t, retained, "completed streams must not remain registered")
-			// A shutdown signal copied before unregistration must remain safe after
-			// EOF/error. Closing this producer-owned channel used to panic here.
-			disconnect <- true
+			// A manager that loaded the registration before cleanup can still
+			// signal it after EOF or a transport error, including a second time.
+			registration.notifyDisconnect()
+			registration.notifyDisconnect()
+			require.Empty(t, stream.sent, "no sends after Receive returns")
 		})
 	}
 }

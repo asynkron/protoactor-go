@@ -47,10 +47,10 @@ func Configure(clusterName string, clusterProvider ClusterProvider, identityLook
 		MaxNumberOfEventsInRequestLogThrottledPeriod: defaultMaxNumberOfEvetsInRequestLogThrottledPeriod,
 		TimeoutTime:          time.Second * 5,
 		GossipInterval:       time.Millisecond * 300,
-		GossipRequestTimeout: time.Millisecond * 500,
+		GossipRequestTimeout: 1500 * time.Millisecond,
 		GossipFanOut:         3,
 		GossipMaxSend:        50,
-		HeartbeatExpiration:  time.Second * 20,
+		HeartbeatExpiration:  0, // Opt in to heartbeat-based eviction, as in Proto.Cluster.
 		PubSubConfig:         newPubSubConfig(),
 	}
 

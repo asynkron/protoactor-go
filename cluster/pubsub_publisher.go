@@ -51,10 +51,7 @@ func (p *defaultPublisher) Initialize(ctx context.Context, topic string, config 
 		res, err := p.cluster.Request(topic, TopicActorKind, &Initialize{
 			IdleTimeout: durationpb.New(config.IdleTimeout),
 		})
-		if err != nil {
-			return nil, err
-		}
-		return res.(*Acknowledge), err
+		return pubSubResponse[Acknowledge](res, err)
 	}
 }
 
@@ -63,11 +60,21 @@ func (p *defaultPublisher) PublishBatch(ctx context.Context, topic string, batch
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	default:
-		res, err := p.cluster.Request(topic, TopicActorKind, batch, opts...)
-		if err != nil {
-			return nil, err
+		if batch == nil {
+			return nil, NewGrainErrorResponse(ErrorReason_INVALID_ARGUMENT, "missing pubsub batch")
 		}
-		return res.(*PublishResponse), err
+		for _, message := range batch.Envelopes {
+			if message == nil || !message.ProtoReflect().IsValid() {
+				return nil, NewGrainErrorResponse(ErrorReason_INVALID_ARGUMENT, "missing pubsub message")
+			}
+		}
+		res, err := p.cluster.Request(topic, TopicActorKind, batch, opts...)
+		reply, err := pubSubResponse[PublishResponse](res, err)
+		if err == nil && reply.Status == PublishStatus_Failed {
+			// BatchingProducer uses the error to retry or fail its receipts.
+			return reply, NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "topic failed to publish batch")
+		}
+		return reply, err
 	}
 }
 

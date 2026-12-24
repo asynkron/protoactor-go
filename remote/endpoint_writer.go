@@ -1,6 +1,7 @@
 package remote
 
 import (
+	"context"
 	"errors"
 	"io"
 	"log/slog"
@@ -9,15 +10,17 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
-	"golang.org/x/net/context"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 )
 
-func endpointWriterProducer(remote *Remote, address string, config *Config) actor.Producer {
+func endpointWriterProducer(remote *Remote, lazy *endpointLazy, config *Config) actor.Producer {
 	return func() actor.Actor {
 		return &endpointWriter{
-			address: address,
+			address: lazy.address,
+			lazy:    lazy,
 			config:  config,
 			remote:  remote,
 		}
@@ -25,59 +28,44 @@ func endpointWriterProducer(remote *Remote, address string, config *Config) acto
 }
 
 type endpointWriter struct {
-	config  *Config
-	address string
-	conn    *grpc.ClientConn
-	stream  Remoting_ReceiveClient
-	remote  *Remote
+	config       *Config
+	address      string
+	lazy         *endpointLazy
+	conn         *grpc.ClientConn
+	stream       Remoting_ReceiveClient
+	streamCancel context.CancelFunc
+	remote       *Remote
 }
 
-type restartAfterConnectFailure struct {
-	err error
+func (state *endpointWriter) connectionContext() context.Context {
+	if manager := state.remote.edpManager; manager != nil {
+		return manager.ctx
+	}
+	return context.Background()
 }
 
 func (state *endpointWriter) initialize(_ actor.Context) {
-	now := time.Now()
-
-	state.remote.Logger().Info("Started EndpointWriter. connecting", slog.String("address", state.address))
-
-	var err error
-
-	for i := 0; i < state.remote.config.MaxRetryCount; i++ {
-		err = state.initializeInternal()
-		if err != nil {
-			state.remote.Logger().Error("EndpointWriter failed to connect", slog.String("address", state.address), slog.Any("error", err), slog.Int("retry", i))
-			// Wait 2 seconds to restart and retry
-			// Replace with Exponential Backoff
-			time.Sleep(2 * time.Second)
-			continue
+	ctx := state.connectionContext()
+	attempts := max(1, state.config.MaxRetryCount)
+	for attempt := range attempts {
+		if ctx.Err() != nil || state.remote.actorSystem.IsStopped() {
+			break
 		}
-
-		break
-	}
-
-	if err != nil {
-		terminated := &EndpointTerminatedEvent{
-			Address: state.address,
+		err := state.initializeInternal()
+		if err == nil {
+			return
 		}
-		state.remote.actorSystem.EventStream.Publish(terminated)
-
-		return
-
-		//	plog.Error("EndpointWriter failed to connect", log.String("address", state.address), log.Error(err))
-
-		// Wait 2 seconds to restart and retry
-		// TODO: Replace with Exponential Backoff
-		// send this as a message to self - do not block the mailbox processing
-		// if in the meantime the actor is stopped (EndpointTerminated event), the message will be ignored (deadlettered)
-		// TODO: would it be a better idea to just publish EndpointTerminatedEvent here? to use the same path as when the connection is lost?
-		//	time.AfterFunc(2*time.Second, func() {
-		//		ctx.Send(ctx.Self(), &restartAfterConnectFailure{err})
-		//	})
-
+		state.remote.Logger().Error("EndpointWriter failed to connect", slog.String("address", state.address), slog.Any("error", err), slog.Int("attempt", attempt+1))
+		if errors.Is(err, ErrBlocked) || attempt+1 == attempts || state.remote.actorSystem.IsStopped() {
+			break
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(2 * time.Second):
+		}
 	}
-
-	state.remote.Logger().Info("EndpointWriter connected", slog.String("address", state.address), slog.Duration("cost", time.Since(now)))
+	state.remote.actorSystem.EventStream.Publish(&EndpointTerminatedEvent{Address: state.address})
 }
 
 func (state *endpointWriter) initializeInternal() error {
@@ -87,14 +75,24 @@ func (state *endpointWriter) initializeInternal() error {
 	}
 	// This attempt owns the connection until the handshake succeeds. Closing it
 	// also cancels any stream created below, including a failed handshake.
+	ctx, cancel := context.WithCancel(state.connectionContext())
+	timeout := state.config.HandshakeTimeout
+	if timeout <= 0 {
+		timeout = defaultHandshakeTimeout
+	}
+	// A stream deadline would also expire a healthy long-lived connection.
+	// Cancel only while the handshake is in flight.
+	timer := time.AfterFunc(timeout, cancel)
 	established := false
 	defer func() {
 		if !established {
+			timer.Stop()
+			cancel()
 			_ = conn.Close()
 		}
 	}()
 	client := NewRemotingClient(conn)
-	stream, err := client.Receive(context.Background(), state.config.CallOptions...)
+	stream, err := client.Receive(ctx, state.config.CallOptions...)
 	if err != nil {
 		state.remote.Logger().Error("EndpointWriter failed to create receive stream", slog.String("address", state.address), slog.Any("error", err))
 		return err
@@ -119,30 +117,36 @@ func (state *endpointWriter) initializeInternal() error {
 	}
 
 	connection, err := stream.Recv()
+	if !timer.Stop() {
+		return status.Error(codes.DeadlineExceeded, "remote handshake timed out")
+	}
 	if err != nil {
-		state.remote.Logger().Error("EndpointWriter failed to receive connect response", slog.String("address", state.address), slog.Any("error", err))
 		return err
 	}
-
-	switch connection.MessageType.(type) {
-	case *RemoteMessage_ConnectResponse:
-		state.remote.Logger().Debug("Received connect response", slog.String("fromAddress", state.address))
-		// TODO: handle blocked status received from remote server
-	default:
-		state.remote.Logger().Error("EndpointWriter got invalid connect response", slog.String("address", state.address), slog.Any("type", connection.MessageType))
+	response := connection.GetConnectResponse()
+	if response == nil {
 		return errors.New("invalid connect response")
+	}
+	if response.Blocked || state.remote.BlockList().IsBlocked(response.MemberId) {
+		return ErrBlocked
 	}
 
 	state.conn = conn
 	state.stream = stream
+	state.streamCancel = cancel
 	established = true
+	if state.lazy != nil {
+		state.lazy.setPeerID(response.MemberId)
+	}
 
 	go func() {
 		_, err := stream.Recv()
 		switch {
+		case ctx.Err() != nil:
+			// Local shutdown or a replaced stream must not tear down its successor.
+			return
 		case errors.Is(err, io.EOF):
 			state.remote.Logger().Debug("EndpointWriter stream completed", slog.String("address", state.address))
-			return
 		case err != nil:
 			state.remote.Logger().Error("EndpointWriter lost connection", slog.String("address", state.address), slog.Any("error", err))
 		default: // DisconnectRequest
@@ -346,9 +350,6 @@ func (state *endpointWriter) Receive(ctx actor.Context) {
 	case *EndpointTerminatedEvent:
 		state.remote.Logger().Info("EndpointWriter received EndpointTerminatedEvent, stopping", slog.String("address", state.address))
 		ctx.Stop(ctx.Self())
-	case *restartAfterConnectFailure:
-		state.remote.Logger().Debug("EndpointWriter initiating self-restart after failing to connect and a delay", slog.String("address", state.address))
-		panic(msg.err)
 	case []interface{}:
 		state.sendEnvelopes(msg, ctx)
 	case actor.SystemMessage, actor.AutoReceiveMessage:
@@ -370,6 +371,10 @@ func (state *endpointWriter) closeClientConn() {
 			state.remote.Logger().Error("EndpointWriter error when closing the stream", slog.Any("error", err))
 		}
 		state.stream = nil
+	}
+	if state.streamCancel != nil {
+		state.streamCancel()
+		state.streamCancel = nil
 	}
 	if state.conn != nil {
 		err := state.conn.Close()

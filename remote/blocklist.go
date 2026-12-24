@@ -6,49 +6,58 @@ package remote
 
 import (
 	"sync"
+	"sync/atomic"
 
 	"github.com/asynkron/gofun/set"
 )
 
 // BlockList keeps track of blocked cluster member IDs.
 type BlockList struct {
-	mu             *sync.RWMutex
-	blockedMembers *set.ImmutableSet[string]
+	mu             sync.Mutex
+	blockedMembers atomic.Pointer[set.ImmutableSet[string]]
 }
 
 // NewBlockList creates an empty BlockList.
 func NewBlockList() *BlockList {
-	blocklist := BlockList{
-		mu:             &sync.RWMutex{},
-		blockedMembers: set.NewImmutable[string](),
+	bl := &BlockList{}
+	bl.blockedMembers.Store(set.NewImmutable[string]())
+	return bl
+}
+
+func (bl *BlockList) current() *set.ImmutableSet[string] {
+	if bl == nil {
+		return set.NewImmutable[string]()
 	}
-	return &blocklist
+	if cur := bl.blockedMembers.Load(); cur != nil {
+		return cur
+	}
+	return set.NewImmutable[string]()
 }
 
 // BlockedMembers returns the set of blocked member IDs.
 func (bl *BlockList) BlockedMembers() set.Set[string] {
-	return bl.blockedMembers
+	return bl.current()
 }
 
-// Block adds the given memberID list to the BlockList
+// Block adds the given memberID list to the BlockList.
 func (bl *BlockList) Block(memberIDs ...string) {
-	// acquire our mutual exclusion primitive
+	if bl == nil || len(memberIDs) == 0 {
+		return
+	}
 	bl.mu.Lock()
 	defer bl.mu.Unlock()
 
-	bl.blockedMembers = bl.blockedMembers.AddRange(memberIDs...)
+	cur := bl.current()
+	bl.blockedMembers.Store(cur.AddRange(memberIDs...))
 }
 
 // IsBlocked returns true if the given memberID string has been
-// ever added to the BlockList
+// ever added to the BlockList.
 func (bl *BlockList) IsBlocked(memberID string) bool {
-	// acquire our mutual exclusion primitive for reading
-	return bl.blockedMembers.Contains(memberID)
+	return bl.current().Contains(memberID)
 }
 
-// Len returns the number of blocked members
+// Len returns the number of blocked members.
 func (bl *BlockList) Len() int {
-	bl.mu.RLock()
-	defer bl.mu.RUnlock()
-	return bl.blockedMembers.Size()
+	return bl.current().Size()
 }

@@ -11,6 +11,7 @@ type guardiansValue struct {
 	guardians   *sync.Map
 }
 
+// NewGuardians creates the supervisor registry for an actor system.
 func NewGuardians(actorSystem *ActorSystem) *guardiansValue {
 	return &guardiansValue{
 		actorSystem: actorSystem,
@@ -52,9 +53,8 @@ type guardianProcess struct {
 
 var _ Process = &guardianProcess{}
 
-func (g *guardianProcess) SendUserMessage(_ *PID, _ interface{}) {
-	panic(errors.New("guardian actor cannot receive any user messages"))
-}
+// SendUserMessage ignores user messages because guardians only handle supervision.
+func (g *guardianProcess) SendUserMessage(_ *PID, _ interface{}) {}
 
 func (g *guardianProcess) SendSystemMessage(_ *PID, message interface{}) {
 	if msg, ok := message.(*Failure); ok {
