@@ -3,15 +3,18 @@
 This directory records the stories belonging to the bounded
 [feature inventory](../README.md). `F1` owns `F1-US1`; its filename is
 `F1-US1.md`. `F2` owns [F2-US1](F2-US1.md), reusable child Props with middleware
-propagation. Feature IDs use `F` followed by a positive integer. Story IDs
-belong to their feature and use a positive `US` suffix.
+propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
+across counter boundaries. Feature IDs use `F` followed by a positive integer.
+Story IDs belong to their feature and use a positive `US` suffix.
 
 Keep published feature and story IDs stable. Never renumber or reuse removed
 identities; consult history before allocating an unused ID. The initial
 inventory has no recovered prior or removed identities and makes no claim to
 enumerate the entire repository. F1/F1-US1 are preserved from the foundation;
 F2/F2-US1 were allocated after reviewing the current inventory and available
-all-ref history.
+all-ref history. F3/F3-US1 were allocated on 2026-12-24 after rechecking the
+current inventory and available all-ref history, which contained only F1/F2
+additions and no removed identities.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
 `schema_version`, `generated_from` (`docs/features/features.json`),
@@ -64,3 +67,10 @@ replies, callback amplification and plain-root reuse. `TestPropagator_EmptyFastP
 directly observes replies with an empty propagator. These references describe
 inspected test source, not executed results; the feature page records coverage
 limits.
+
+The round-robin feature is `background` and F3-US1 is `current`.
+`TestSimpleRoundRobinSelection` directly checks returned addresses for empty,
+single-member, ordinary rotation, signed/unsigned 32-bit boundary and uint64-wrap
+cases. Its literal expectations include address repetition at wrap. This is
+test-source evidence, not an execution receipt; concurrent membership mutation
+and end-to-end activation remain outside the mapped coverage.

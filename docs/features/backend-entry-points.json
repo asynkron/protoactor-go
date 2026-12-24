@@ -15,6 +15,11 @@
       "id": "actor-runtime",
       "root": "actor",
       "module": "actor/root_context.go"
+    },
+    {
+      "id": "cluster-round-robin",
+      "root": "cluster",
+      "module": "cluster/round_robin.go"
     }
   ],
   "entry_points": [
@@ -254,6 +259,40 @@
       "source": {
         "path": "actor/root_context.go",
         "symbol": "RootContext.WithSpawnMiddleware"
+      }
+    },
+    {
+      "id": "cluster-round-robin:go:NewSimpleRoundRobin:NewSimpleRoundRobin",
+      "protocol": "go",
+      "method": "NewSimpleRoundRobin",
+      "path": "NewSimpleRoundRobin",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-round-robin"
+      },
+      "source": {
+        "path": "cluster/round_robin.go",
+        "symbol": "NewSimpleRoundRobin"
+      }
+    },
+    {
+      "id": "cluster-round-robin:go:SimpleRoundRobin.GetByRoundRobin:SimpleRoundRobin.GetByRoundRobin",
+      "protocol": "go",
+      "method": "SimpleRoundRobin.GetByRoundRobin",
+      "path": "SimpleRoundRobin.GetByRoundRobin",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-round-robin"
+      },
+      "source": {
+        "path": "cluster/round_robin.go",
+        "symbol": "SimpleRoundRobin.GetByRoundRobin"
       }
     }
   ]

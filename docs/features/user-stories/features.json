@@ -195,6 +195,89 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F3",
+      "document": "docs/features/cluster-round-robin.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Select cluster member addresses repeatedly without an out-of-range index at counter boundaries.",
+        "current_limitations": "Counter wrap may repeat an address; no stable first recipient or uninterrupted fairness is promised. An atomic counter does not establish safety for concurrent membership mutation. Reviewed tests cover sequential selection, not end-to-end activation or concurrent membership changes.",
+        "entry_points": [
+          "cluster-round-robin:go:NewSimpleRoundRobin:NewSimpleRoundRobin",
+          "cluster-round-robin:go:SimpleRoundRobin.GetByRoundRobin:SimpleRoundRobin.GetByRoundRobin"
+        ],
+        "failure_behavior": "An empty member set returns an empty string. A valid nonempty member set returns a member address, including across counter wrap.",
+        "recovery": "If selection returns an empty string, the caller must handle the absence of members; selection can resume when the strategy supplies members.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "cluster/round_robin.go",
+          "cluster/member_strategy.go"
+        ],
+        "principal_states": [
+          "no members",
+          "one member",
+          "multiple members",
+          "counter wraps to zero"
+        ],
+        "outcome_signals": [
+          "No members returns an empty string.",
+          "One member returns its address on repeated calls.",
+          "Multiple members return rotating addresses across signed and unsigned 32-bit boundaries and uint64 wrap; a repeated address at wrap is permitted."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F3-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F3-US1",
+          "title": "Select cluster member addresses across counter boundaries",
+          "role": "actor application developer",
+          "action": "Construct a round-robin selector from a MemberStrategy and repeatedly select member addresses.",
+          "benefit": "Obtain the available member address or an empty result without out-of-range indexing when the counter crosses integer boundaries.",
+          "status": "current",
+          "preconditions": [
+            "A non-nil MemberStrategy supplies a valid member collection.",
+            "Membership remains stable during the reviewed sequential selection scenario."
+          ],
+          "flow": [
+            "Create a selector with NewSimpleRoundRobin(strategy).",
+            "Call SimpleRoundRobin.GetByRoundRobin repeatedly.",
+            "Handle an empty string for no members, the sole member address for one, or a rotating member address for multiple members."
+          ],
+          "variants": [
+            "Empty and single-member sets return directly.",
+            "Multiple-member selection increments an atomic uint64 counter and takes unsigned remainder before indexing.",
+            "At uint64 wrap the counter restarts at zero; consecutive results may repeat an address before rotation continues."
+          ],
+          "expected_outcome": "Selection returns an empty string or a supplied member address safely across counter boundaries, with wrap repetition allowed.",
+          "failure_behavior": "An empty member set returns an empty string. A valid nonempty member set returns a member address, including across counter wrap.",
+          "recovery": "If selection returns an empty string, the caller must handle the absence of members; selection can resume when the strategy supplies members.",
+          "entry_point_refs": [
+            "cluster-round-robin:go:NewSimpleRoundRobin:NewSimpleRoundRobin",
+            "cluster-round-robin:go:SimpleRoundRobin.GetByRoundRobin:SimpleRoundRobin.GetByRoundRobin"
+          ],
+          "source_anchors": [
+            "cluster/round_robin.go",
+            "cluster/member_strategy.go"
+          ],
+          "test_references": [
+            {
+              "path": "cluster/round_robin_test.go",
+              "name": "TestSimpleRoundRobinSelection",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Literal returned-address expectations for empty, single-member, ordinary rotation, signed and unsigned 32-bit boundaries, and uint64 wrap (including repetition). Counter seeds make boundary cases deterministic. Test source reviewed; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
