@@ -2,13 +2,23 @@
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
-eventstream and examples/benchmark, and uncached full root-module tests with vet, followed by short tests with vet in
+eventstream and examples/benchmark, the actor supervision backoff regressions
+with `GOARCH=386 CGO_ENABLED=0`, and uncached full root-module tests with vet,
+followed by short tests with vet in
 the actor-inprocess-benchmark, actor-spawn-benchmark and remote-benchmark example
 modules. Root packages run serially because the
 integration suites use fixed ports. Test JSON is translated into the existing
 Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
+
+The 386 supervision pass executes the deterministic `TestExponentialBackoffStrategy_`
+cases, including jitter endpoints, inactivity, pending restarts, and duration
+overflow. It requires a verifier host that can execute 386 binaries; compilation
+alone or an execution error cannot pass. Race and 386 counts, followed by skipped
+test names, are printed after the verbose benchmark smokes so retained log tails
+keep the actual outcomes separate from the root-module counts. Test errors still
+fail the gate.
 
 The runner first probes dedicated local test services: Consul must have an
 elected leader at `127.0.0.1:8500`, etcd must report healthy at
