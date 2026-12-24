@@ -1,0 +1,248 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 12768,
+      "revision": "94d14608485349d5f4262d2ce30be238357e8f14",
+      "finished_at": "2026-12-24T10:47:30.515937Z",
+      "duration_ms": 193621
+    },
+    "runs": [
+      {
+        "duration_ms": 183916,
+        "finished_at": "2026-12-24T20:33:36.021632Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12864,
+        "revision": "3a7b55f7d22abaec66cee3d764fa46ae77b41360",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 200205,
+        "finished_at": "2026-12-24T19:40:12.751586Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12862,
+        "revision": "5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 296818,
+        "finished_at": "2026-12-24T19:19:04.279633Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12860,
+        "revision": "660722f2f8aae5a193c16f6e2a87fa602dd37f21",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 165818,
+        "finished_at": "2026-12-24T18:51:55.928588Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12856,
+        "revision": "d657cd0788adfdceeb1d08ccc4cd1ca4f89bafe3",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 248709,
+        "finished_at": "2026-12-24T18:17:04.330847Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12852,
+        "revision": "94facbe2ac0a29790fff51a181ee00232c2aaebb",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 411178,
+        "finished_at": "2026-12-24T17:32:00.815966Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12845,
+        "revision": "5dda1ef7a6bda4ce0b4a9559f44c378b1ca72609",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 150614,
+        "finished_at": "2026-12-24T15:32:01.923151Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12821,
+        "revision": "0dbd542f26ecead3518c6ac41cab165e75ef12fc",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 184660,
+        "finished_at": "2026-12-24T15:15:46.237388Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12818,
+        "revision": "6958f01881fce01c69e1f38542f129a279759c67",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 343715,
+        "finished_at": "2026-12-24T15:06:31.021932Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 12817,
+        "revision": "4b596feb902ddaa0bf5bd9dee5df16a9f27b232d",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 126035,
+        "finished_at": "2026-12-24T14:45:21.556642Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12813,
+        "revision": "d0daf4cd34ee00ef3a41b716c9f2b54eebc157a9",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 263932,
+        "finished_at": "2026-12-24T14:28:35.97153Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12811,
+        "revision": "5c25111f3286de693c6af3f4d670813b6a1b6802",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 157587,
+        "finished_at": "2026-12-24T14:09:55.813007Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12807,
+        "revision": "d744806f4fbbd8546a0a5d6f7b7cf13ae19e19b9",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 488319,
+        "finished_at": "2026-12-24T14:00:18.912953Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 12805,
+        "revision": "c01102d5f15521a8297782cbc8716249cc4e53c0",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 378914,
+        "finished_at": "2026-12-24T13:41:44.622382Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "real_verification_failure",
+        "record_id": 12802,
+        "revision": "53ed6bfa77f75c3450626a418c8199badfc57c5d",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 499381,
+        "finished_at": "2026-12-24T13:21:15.660152Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 12797,
+        "revision": "a4171566e9554a2569117062680dbba1477428a4",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 381023,
+        "finished_at": "2026-12-24T12:44:10.411902Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 12787,
+        "revision": "e6e393f9c7c8280ae8d5492cec227921686d48dc",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 377455,
+        "finished_at": "2026-12-24T12:34:36.737647Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 12785,
+        "revision": "c9383c8763f60857e2346f0c2d79bdeb200142eb",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 387490,
+        "finished_at": "2026-12-24T12:31:52.634606Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "real_verification_failure",
+        "record_id": 12784,
+        "revision": "035a509009f6787a10e342c220821f9ea7ed8edf",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 186191,
+        "finished_at": "2026-12-24T12:22:55.129713Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12782,
+        "revision": "bb27441094b80b4ba827b38d4e3388d3b2bb742a",
+        "state": "pass"
+      }
+    ],
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 12817,
+      "source_origin": "retained_native_task_log",
+      "timed_events": 0,
+      "truncated": true
+    }
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+  "observed_at": "2026-12-24T20:35:30.412486362Z",
+  "query": {
+    "checkpoint_recovery": {
+      "missing_record_id": 12775,
+      "overlap_record_id": 12768
+    },
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 50
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
