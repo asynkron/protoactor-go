@@ -166,7 +166,7 @@ func (state *endpointWriter) initializeInternal() error {
 	return nil
 }
 
-func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context) {
+func (state *endpointWriter) sendEnvelopes(messages []interface{}, ctx actor.Context) {
 	envelopes := make([]*MessageEnvelope, 0)
 
 	// type name uniqueness map name string to type index
@@ -186,7 +186,7 @@ func (state *endpointWriter) sendEnvelopes(msg []interface{}, ctx actor.Context)
 		senderID int32
 	)
 
-	for _, item := range msg {
+	for _, item := range messages {
 		switch unwrapped := item.(type) {
 		case *EndpointTerminatedEvent, EndpointTerminatedEvent:
 			state.remote.Logger().Debug("Handling array wrapped terminate event", slog.String("address", state.address), slog.Any("message", unwrapped))
