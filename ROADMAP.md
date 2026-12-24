@@ -1,12 +1,49 @@
 # Project roadmap
 
-Updated 2026-12-23. This is a dated view of existing Proto.Actor Go work,
-not a delivery schedule. Task states below were refreshed through this project's
-Faktorial `get_task` API at 13:09 UTC for Now and 14:53 UTC for Next;
-live linked PR provider status was unavailable. Recorded merge and quality
-evidence for Next was refreshed through its delivery receipt.
+Updated 2026-12-24. This is a dated view of existing Proto.Actor Go work,
+not a delivery schedule. Current task states were refreshed through this project's
+Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
+retain their dated receipt provenance; live linked PR provider status was not
+obtained in this refresh.
 
-## Now — 2026-12-23
+## Now — 2026-12-24
+
+**Proposed focus: actor lifetime and testing.** The saved Product Info
+[canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
+overview proposes controlling the clock and observing the mailbox, holding a
+reply until the replacement actor starts, fixing stale callbacks, then exposing
+cancellation for actor-owned work. Its Phase 1 sheet also covers event assertions,
+reply metadata and actor-aware analysis. This is a proposed sequence: dates and
+owners remain open. Progress on individual tasks does not establish phase completion.
+
+- **Actor-instance cancellation:** existing owner
+  [fk185](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk185)
+  now reports closed/done, superseding the investigation's open/review snapshot.
+  The per-instance context implementation is present in this checkout at
+  `6958f018`; that commit alone is not independent delivery or execution evidence.
+- **Stale continuation ownership:** existing predecessor
+  [fk184](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk184)
+  reports closed/done. Its
+  [delivery receipt](https://protoactor-go.faktorial.ai/api/logs/fk184/receipt)
+  records delivery and canonical quality passing at
+  `c01102d5f15521a8297782cbc8716249cc4e53c0`.
+- **Related retry-jitter fix:** existing owner
+  [fk189](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk189)
+  now reports closed/done (record updated 2026-12-24 18:46:35 UTC). The linked
+  benchmark-telemetry scope clarification
+  [fk213](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk213)
+  reports closed (record updated 18:44:48 UTC). Fresh owning `get_task` reads
+  confirm both states and a structured answer on fk189 authorizing benchmark
+  telemetry repair. These records supersede the earlier open/waiting and
+  open/unanswered snapshot, which had only the 14:48 UTC "authorized" comment.
+  Recorded closure and authorization do not independently establish delivery,
+  provider merge, or passing quality.
+
+This published proposal supersedes the completed 2026-12-23 Now snapshot as the
+documented focus. Existing owners are linked rather than replaced or duplicated;
+this refresh creates no new commitment. The prior delivery history remains below.
+
+### Completed prior Now focus — 2026-12-23
 
 **Existing actor-correctness delivery focus completed in owning records.**
 
@@ -62,10 +99,21 @@ concurrent actor runtime; this entry does not authorize production adoption.
   supersedes the older [issue-hosted roadmap #1273](https://github.com/asynkron/protoactor-go/issues/1273)
   dated 2026-01-22. The initial investigation's no-roadmap observation applied
   only to its earlier bounded checkout search, not to all published priorities.
-  The later investigation imported 25 Markdown documents without finding a
-  formal retrospective; the two saved canvases contained only an empty Product
-  Info canvas and a New note. This remains a source limitation, not proof that
-  no retrospective exists elsewhere.
+  The earlier investigation imported 25 Markdown documents without finding a
+  formal retrospective; its empty Product Info observation is now superseded.
+  On 2026-12-24 Product Info revision 56, version
+  `c99e3b23-60b8-4e6f-b995-8065fc354682`, contains the five-phase proposal cited
+  above: overview element `5a837378-7f46-4dd7-ba19-1d77151a8691` and Phase 1
+  element `5d82f4d9-7b41-4ee8-9918-f5b5b9c6babb`. Both saved texts were read for
+  this refresh. Their inventory revision 49 is distinct from canvas revision 56.
+  Investigation imported 86 Markdown documents without errors and found no formal
+  retrospective through filename search and a narrowed document query. This is
+  bounded source coverage, not proof that no retrospective exists elsewhere.
+- Other local work: sanitized hotspot summaries
+  [fk217](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk217)
+  now reports closed/done, superseding the investigation's unresolved
+  conflict-resolution snapshot. This status refresh does not promote profiling
+  into a new Now/Next priority or independently claim provider merge or quality.
 - Recent Build updates provide limited retrospective evidence:
   [gh755, 2026-12-23 08:07 UTC](https://github.com/asynkron/protoactor-go/issues/755#issuecomment-7984903345)
   reports a service-port conflict repair;
