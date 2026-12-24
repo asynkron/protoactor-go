@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1002 · 2023 · record 1002",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1002",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 14,
+    "closed_at": "2023-12-26T19:00:25Z",
+    "created_at": "2023-12-25T08:12:42Z",
+    "head_sha": "f72a8a42c19723644549892f6d9196c3b5bf7ddc",
+    "merge_commit_sha": "8623ab9cf84ce5c9834eea64f703fc6dd26c97a1",
+    "merged": true,
+    "merged_at": "2023-12-26T19:00:25Z",
+    "number": 1002,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-26T19:00:25Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1002"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Separate code generation for reentrant methods and futures. Merged into dev on 2023-12-26.",
+  "title": "PR #1002 · Separate code generation for reentrant methods and futures"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1418 · 2026 · record 1418",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1418",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2026-12-24T03:08:48Z",
+    "created_at": "2026-12-24T02:54:03Z",
+    "head_sha": "99cfaee46baad90e4e0ac7b3ed1e49b8d2d5a496",
+    "merge_commit_sha": "dc3719f5956ee518acd208171d49d82e3acdf87d",
+    "merged": true,
+    "merged_at": "2026-12-24T03:08:48Z",
+    "number": 1418,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T03:08:48Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1418"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document cluster round-robin behavior and feature entry points. Merged into dev on 2026-12-24.",
+  "title": "PR #1418 · Document cluster round-robin behavior and feature entry points"
+}

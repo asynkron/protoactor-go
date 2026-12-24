@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1344 · 2026 · record 1344",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1344",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-22T18:15:40Z",
+    "created_at": "2026-12-22T15:26:53Z",
+    "head_sha": "84787b9079e57d13367f666cc37ff448f5e04de5",
+    "merge_commit_sha": "fe1f1b67730d67db46020a8575cedb804e89bb3f",
+    "merged": true,
+    "merged_at": "2026-12-22T18:15:40Z",
+    "number": 1344,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-22T18:15:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1344"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Project Health evidence for the project. Merged into dev on 2026-12-22.",
+  "title": "PR #1344 · Record Project Health evidence for the project"
+}

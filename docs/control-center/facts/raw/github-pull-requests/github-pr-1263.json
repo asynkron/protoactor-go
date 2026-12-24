@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1263 · 2025 · record 1263",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1263",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-01-18T08:54:55Z",
+    "created_at": "2025-11-12T04:02:00Z",
+    "head_sha": "0d9c6b15cd3c34bf8c666047e7b1e3049b064883",
+    "merge_commit_sha": "7aba3f26c784d76b95628e3322c0d6fad5cce20e",
+    "merged": true,
+    "merged_at": "2026-01-18T08:54:55Z",
+    "number": 1263,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-18T08:54:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1263"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/text from 0.30.0 to 0.31.0. Merged into dev on 2026-01-18.",
+  "title": "PR #1263 · Update golang.org/x/text from 0.30.0 to 0.31.0"
+}

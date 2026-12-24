@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #970 · 2023 · record 970",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-970",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 40,
+    "closed_at": "2023-11-24T15:39:38Z",
+    "created_at": "2023-11-24T15:26:43Z",
+    "head_sha": "266b2a4067d25536716849b3b145dd76d569bc22",
+    "merge_commit_sha": "266b2a4067d25536716849b3b145dd76d569bc22",
+    "merged": true,
+    "merged_at": "2023-11-24T15:39:38Z",
+    "number": 970,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-24T15:39:38Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/970"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update Go module files across the example programs. Merged into dev on 2023-11-24.",
+  "title": "PR #970 · Update Go module files across the example programs"
+}

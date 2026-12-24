@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #505 · 2021 · record 505",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-505",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2021-08-15T16:01:12Z",
+    "created_at": "2021-08-15T15:56:45Z",
+    "head_sha": "fafa6ea297116569575344d3fa037ff8b7c7057d",
+    "merge_commit_sha": "8a45c2df0c86b829c4eff998fb04304754f600c9",
+    "merged": true,
+    "merged_at": "2021-08-15T16:01:11Z",
+    "number": 505,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-15T16:01:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/505"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct Go package names in the grain generators. Merged into dev on 2021-08-15.",
+  "title": "PR #505 · Correct Go package names in the grain generators"
+}

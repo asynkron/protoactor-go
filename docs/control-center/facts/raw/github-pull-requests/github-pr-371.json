@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #371 · 2020 · record 371",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-371",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2020-02-21T11:08:12Z",
+    "created_at": "2020-01-21T15:50:01Z",
+    "head_sha": "259485c1539e1c00fd3a0178d9850ddb06755c33",
+    "merge_commit_sha": "81497e71df8564c7650e55909944d70315f12043",
+    "merged": true,
+    "merged_at": "2020-02-21T11:08:12Z",
+    "number": 371,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-02-26T15:25:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/371"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent deadlocks when subscribing to or unsubscribing from the event stream. Merged into dev on 2020-02-21.",
+  "title": "PR #371 · Prevent deadlocks when subscribing to or unsubscribing from the event stream"
+}

@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #851 · 2023 · record 851",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-851",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-07-04T15:30:31Z",
+    "closure": {
+      "at": "2023-07-04T15:30:31Z",
+      "commit_sha": null,
+      "event_id": 9723168021
+    },
+    "created_at": "2023-05-29T04:48:54Z",
+    "number": 851,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": null,
+        "number": 852,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "not_planned",
+    "status": "closed",
+    "topic": "The report described missing metric packages when importing the actor package after upgrading OpenTelemetry to v1.16.0.",
+    "updated_at": "2023-07-04T15:30:31Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/851"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described missing metric packages when importing the actor package after upgrading OpenTelemetry to v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging.",
+  "title": "Issue #851 · Compatibility issues with opentelemetry-go v1.16.0"
+}

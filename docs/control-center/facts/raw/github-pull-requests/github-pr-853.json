@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #853 · 2023 · record 853",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-853",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-07-03T10:31:19Z",
+    "created_at": "2023-06-01T20:58:57Z",
+    "head_sha": "f2f7ad94152de68fc5b72a999bb525f69d45e1e9",
+    "merge_commit_sha": "df5e4f42621c4dcf5b4b2cfeb830879979aa62cd",
+    "merged": true,
+    "merged_at": "2023-07-03T10:31:19Z",
+    "number": 853,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-07-03T10:31:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/853"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Set the missing etcd lease ID. Merged into dev on 2023-07-03.",
+  "title": "PR #853 · Set the missing etcd lease ID"
+}

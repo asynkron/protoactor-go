@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #435 · 2020 · record 435",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-435",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 86,
+    "closed_at": "2020-12-25T11:19:38Z",
+    "created_at": "2020-12-14T14:00:54Z",
+    "head_sha": "8fb1626726a6002e3df39871c0ed6f66e82aad98",
+    "merge_commit_sha": "2a1b4e9f679378091d7e3cc70f8112bb9516b33d",
+    "merged": true,
+    "merged_at": "2020-12-25T11:19:38Z",
+    "number": 435,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      409
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-23T12:06:04Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/435"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Replace the cluster partition implementation. Merged into dev on 2020-12-25. Related issue #409.",
+  "title": "PR #435 · Replace the cluster partition implementation"
+}

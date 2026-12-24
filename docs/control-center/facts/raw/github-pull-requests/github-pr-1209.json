@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1209 · 2025 · record 1209",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1209",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2025-08-15T05:22:15Z",
+    "created_at": "2025-08-14T21:21:57Z",
+    "head_sha": "e97f5fd5e45d16611dd2e3164132ce61a7b43cd7",
+    "merge_commit_sha": "f5fa862a4dbb1a103e83fe196df874c049357557",
+    "merged": true,
+    "merged_at": "2025-08-15T05:22:15Z",
+    "number": 1209,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-15T05:22:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1209"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address cluster lint warnings. Merged into dev on 2025-08-15.",
+  "title": "PR #1209 · Address cluster lint warnings"
+}

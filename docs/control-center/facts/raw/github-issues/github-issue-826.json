@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #826 · 2023 · record 826",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-826",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-12-16T15:45:42Z",
+    "closure": {
+      "at": "2023-12-16T15:45:42Z",
+      "commit_sha": null,
+      "event_id": 11265993989
+    },
+    "created_at": "2023-03-09T01:38:57Z",
+    "number": 826,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2023-12-16T15:45:40Z",
+        "number": 983,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described how protoc-gen-gograinv2 stopped midway through a method signature when the service used an imported google.protobuf.Empty parameter.",
+    "updated_at": "2023-12-16T15:45:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/826"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described how protoc-gen-gograinv2 stopped midway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged.",
+  "title": "Issue #826 · protoc-gen-gograinv2 fail to generate complete code if reference an imported message"
+}

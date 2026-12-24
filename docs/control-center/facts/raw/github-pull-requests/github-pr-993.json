@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #993 · 2023 · record 993",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-993",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 25,
+    "closed_at": "2023-12-20T16:51:50Z",
+    "created_at": "2023-12-19T10:03:38Z",
+    "head_sha": "1f132d9722f61be038b1d909654c92c66ae5e972",
+    "merge_commit_sha": "ca1d05b5d43b218a4be07b842b9403f47b568f1d",
+    "merged": true,
+    "merged_at": "2023-12-20T16:51:50Z",
+    "number": 993,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      994
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-20T16:51:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/993"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add reentrant grain calls, generated code and an example. Merged into dev on 2023-12-20. Related issue #994.",
+  "title": "PR #993 · Add reentrant grain calls, generated code and an example"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #630 · 2022 · record 630",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-630",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-04-14T13:49:27Z",
+    "created_at": "2022-04-14T13:42:43Z",
+    "head_sha": "32936aeb444b1a407268931c1983b40dec794335",
+    "merge_commit_sha": "43068cd4abea7a3091cb3bbaa139b30dd81d0605",
+    "merged": true,
+    "merged_at": "2022-04-14T13:49:27Z",
+    "number": 630,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-14T13:49:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/630"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adjust CI test reporting in the checks workflow and Makefile. Merged into dev on 2022-04-14.",
+  "title": "PR #630 · Adjust CI test reporting in the checks workflow and Makefile"
+}

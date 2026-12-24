@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #385 · 2020 · record 385",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-385",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 20,
+    "closed_at": "2020-06-08T23:55:46Z",
+    "created_at": "2020-06-08T23:55:14Z",
+    "head_sha": "c0b14b001411e7694a60d5837aa0f5b3ec304f1b",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 385,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2020-10-07T09:09:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/385"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Upgrade protobuf dependencies and regenerate actor and cluster types. Closed without merging on 2020-06-08. The target branch was dev.",
+  "title": "PR #385 · Upgrade protobuf dependencies and regenerate actor and cluster types"
+}

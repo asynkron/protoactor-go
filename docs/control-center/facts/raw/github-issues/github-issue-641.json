@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #641 · 2022 · record 641",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-641",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-05-08T14:12:55Z",
+    "closure": {
+      "at": "2022-05-08T14:12:55Z",
+      "commit_sha": null,
+      "event_id": 6568701195
+    },
+    "created_at": "2022-04-15T20:09:47Z",
+    "number": 641,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed porting the .NET remote protobuf contract so request IDs could reduce the number of futures registered in the process registry.",
+    "updated_at": "2022-05-08T14:12:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/641"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed porting the .NET remote protobuf contract so request IDs could reduce the number of futures registered in the process registry. Closed on 2022-05-08.",
+  "title": "Issue #641 · Port the final proto contract for Remote from .NET"
+}

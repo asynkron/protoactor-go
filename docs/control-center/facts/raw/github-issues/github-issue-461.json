@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #461 · 2021 · record 461",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-461",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:25Z",
+    "closure": {
+      "at": "2026-01-16T18:43:25Z",
+      "commit_sha": null,
+      "event_id": 22102779658
+    },
+    "created_at": "2021-03-16T12:50:11Z",
+    "number": 461,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said the SSL example lacked the node packages it referenced.",
+    "updated_at": "2026-01-16T18:43:25Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/461"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said the SSL example lacked the node packages it referenced. Closed on 2026-01-16.",
+  "title": "Issue #461 · SSL example is missing nodes package"
+}

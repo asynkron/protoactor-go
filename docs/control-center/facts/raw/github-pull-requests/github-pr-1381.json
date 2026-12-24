@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1381 · 2026 · record 1381",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1381",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-23T12:29:35Z",
+    "created_at": "2026-12-23T09:21:33Z",
+    "head_sha": "108ae994addf231dcc8ea638b327ea7ddcc5a164",
+    "merge_commit_sha": "68a8c06cd8813c367ccd643c4de14dc3f392eae5",
+    "merged": true,
+    "merged_at": "2026-12-23T12:29:35Z",
+    "number": 1381,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T12:29:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1381"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document Go 1.26 installation and module-based builds. Merged into dev on 2026-12-23.",
+  "title": "PR #1381 · Document Go 1.26 installation and module-based builds"
+}

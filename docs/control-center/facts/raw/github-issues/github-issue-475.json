@@ -1,0 +1,54 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #475 · 2021 · record 475",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-475",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-14T08:36:21Z",
+    "closure": {
+      "at": "2022-04-14T08:36:21Z",
+      "commit_sha": null,
+      "event_id": 6432836659
+    },
+    "created_at": "2021-04-25T11:41:31Z",
+    "number": 475,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": null,
+        "number": 494,
+        "state": "closed"
+      },
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2022-05-07T06:07:06Z",
+        "number": 668,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said go get failed while compiling the etcd client because its resolver and balancer code referenced undefined option types.",
+    "updated_at": "2022-05-07T03:12:25Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/475"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said go get failed while compiling the etcd client because its resolver and balancer code referenced undefined option types. Closed on 2022-04-14. Related PR #494 closed without merging. Related PR #668 merged.",
+  "title": "Issue #475 · Missing etcd resolver and balancer types"
+}

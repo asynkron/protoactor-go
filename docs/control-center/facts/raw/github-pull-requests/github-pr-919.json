@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #919 · 2023 · record 919",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-919",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-11-24T14:57:58Z",
+    "created_at": "2023-10-25T22:02:21Z",
+    "head_sha": "36e1da53b6bb7055042c261b3c2ba6c6845c46a7",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 919,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-11-24T14:58:07Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/919"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.46.2 to 1.56.3 in /_examples/cluster-pubsub. Closed without merging on 2023-11-24. The target branch was dev.",
+  "title": "PR #919 · Update google.golang.org/grpc from 1.46.2 to 1.56.3 in /_examples/cluster-pubsub"
+}

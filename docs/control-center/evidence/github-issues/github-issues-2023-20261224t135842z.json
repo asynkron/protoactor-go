@@ -1,0 +1,657 @@
+{
+  "data": [
+    {
+      "closed_at": "2026-01-16T18:43:01Z",
+      "closure": {
+        "at": "2026-01-16T18:43:01Z",
+        "commit_sha": null,
+        "event_id": 22102773535
+      },
+      "comments": 6,
+      "created_at": "2023-01-03T07:51:56Z",
+      "labels": [],
+      "number": 772,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Consider make RequestFuture more elegent?",
+      "updated_at": "2026-01-16T18:43:01Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/772"
+    },
+    {
+      "closed_at": "2023-11-18T14:31:49Z",
+      "closure": {
+        "at": "2023-11-18T14:31:49Z",
+        "commit_sha": null,
+        "event_id": 11001866392
+      },
+      "comments": 1,
+      "created_at": "2023-01-21T14:10:58Z",
+      "labels": [
+        "0. discussion"
+      ],
+      "number": 785,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Logging discussion",
+      "updated_at": "2023-11-18T14:31:49Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/785"
+    },
+    {
+      "closed_at": "2023-02-02T11:28:01Z",
+      "closure": {
+        "at": "2023-02-02T11:28:01Z",
+        "commit_sha": null,
+        "event_id": 8420075466
+      },
+      "comments": 1,
+      "created_at": "2023-01-31T07:00:22Z",
+      "labels": [],
+      "number": 795,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "The actor is deadlocked in some cases",
+      "updated_at": "2023-02-02T11:28:01Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/795"
+    },
+    {
+      "closed_at": "2023-01-31T12:09:31Z",
+      "closure": {
+        "at": "2023-01-31T12:09:31Z",
+        "commit_sha": null,
+        "event_id": 8398702574
+      },
+      "comments": 1,
+      "created_at": "2023-01-31T09:28:33Z",
+      "labels": [],
+      "number": 796,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Update code to match new releases of opentelemetry (0.35.0)",
+      "updated_at": "2023-01-31T12:09:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/796"
+    },
+    {
+      "closed_at": "2024-04-06T04:43:35Z",
+      "closure": {
+        "at": "2024-04-06T04:43:35Z",
+        "commit_sha": null,
+        "event_id": 12380785080
+      },
+      "comments": 5,
+      "created_at": "2023-02-02T11:33:10Z",
+      "labels": [],
+      "number": 799,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "When adding nodes, actors with the same id may be activated in multiple places",
+      "updated_at": "2024-04-06T04:43:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/799"
+    },
+    {
+      "closed_at": "2024-04-08T07:08:23Z",
+      "closure": {
+        "at": "2024-04-08T07:08:23Z",
+        "commit_sha": null,
+        "event_id": 12387919645
+      },
+      "comments": 1,
+      "created_at": "2023-02-06T10:18:14Z",
+      "labels": [],
+      "number": 800,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Cluster Request return successful result but err is not nil",
+      "updated_at": "2024-04-08T07:08:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/800"
+    },
+    {
+      "closed_at": "2023-02-21T09:03:55Z",
+      "closure": {
+        "at": "2023-02-21T09:03:55Z",
+        "commit_sha": null,
+        "event_id": 8568487182
+      },
+      "comments": 0,
+      "created_at": "2023-02-20T13:54:31Z",
+      "labels": [],
+      "number": 808,
+      "related_prs": [
+        {
+          "basis": [
+            "referenced_merge_commit",
+            "pr_title"
+          ],
+          "merged_at": "2023-02-21T07:27:32Z",
+          "number": 809,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "persistence protobuf update version",
+      "updated_at": "2023-02-21T09:03:55Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/808"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:59Z",
+      "closure": {
+        "at": "2026-01-16T18:42:59Z",
+        "commit_sha": null,
+        "event_id": 22102772948
+      },
+      "comments": 1,
+      "created_at": "2023-03-06T20:12:55Z",
+      "labels": [
+        "3. in progress"
+      ],
+      "number": 819,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "readme's for _example's",
+      "updated_at": "2026-01-16T18:42:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/819"
+    },
+    {
+      "closed_at": "2023-12-16T15:45:42Z",
+      "closure": {
+        "at": "2023-12-16T15:45:42Z",
+        "commit_sha": null,
+        "event_id": 11265993989
+      },
+      "comments": 1,
+      "created_at": "2023-03-09T01:38:57Z",
+      "labels": [
+        "bug"
+      ],
+      "number": 826,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_description"
+          ],
+          "merged_at": "2023-12-16T15:45:40Z",
+          "number": 983,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "protoc-gen-gograinv2 fail to generate complete code if reference an imported message",
+      "updated_at": "2023-12-16T15:45:42Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/826"
+    },
+    {
+      "closed_at": "2023-03-22T05:38:20Z",
+      "closure": {
+        "at": "2023-03-22T05:38:20Z",
+        "commit_sha": "66c886e5c8bd77817c58ef825bd47c8387154a1f",
+        "event_id": 8812564839
+      },
+      "comments": 1,
+      "created_at": "2023-03-22T01:56:48Z",
+      "labels": [],
+      "number": 829,
+      "related_prs": [
+        {
+          "basis": [
+            "closing_commit",
+            "pr_title"
+          ],
+          "merged_at": "2023-03-22T05:38:18Z",
+          "number": 830,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Lost `onInit` property when clone a `Props`",
+      "updated_at": "2023-03-22T05:38:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/829"
+    },
+    {
+      "closed_at": "2023-11-18T14:29:57Z",
+      "closure": {
+        "at": "2023-11-18T14:29:57Z",
+        "commit_sha": null,
+        "event_id": 11001863408
+      },
+      "comments": 2,
+      "created_at": "2023-03-22T05:15:45Z",
+      "labels": [],
+      "number": 832,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Just curious. When is the Release 1.0?",
+      "updated_at": "2023-11-18T14:29:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/832"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:56Z",
+      "closure": {
+        "at": "2026-01-16T18:42:57Z",
+        "commit_sha": null,
+        "event_id": 22102772247
+      },
+      "comments": 5,
+      "created_at": "2023-03-22T17:33:24Z",
+      "labels": [],
+      "number": 833,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Server based on protoactor with address 0.0.0.0 doesn't work",
+      "updated_at": "2026-01-16T18:42:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/833"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:54Z",
+      "closure": {
+        "at": "2026-01-16T18:42:54Z",
+        "commit_sha": null,
+        "event_id": 22102771705
+      },
+      "comments": 13,
+      "created_at": "2023-04-12T08:34:01Z",
+      "labels": [
+        "investigate",
+        "up for grabs"
+      ],
+      "number": 838,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Bad performance test ping/pong messages",
+      "updated_at": "2026-01-16T18:42:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/838"
+    },
+    {
+      "closed_at": "2023-07-04T15:30:31Z",
+      "closure": {
+        "at": "2023-07-04T15:30:31Z",
+        "commit_sha": null,
+        "event_id": 9723168021
+      },
+      "comments": 1,
+      "created_at": "2023-05-29T04:48:54Z",
+      "labels": [],
+      "number": 851,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": null,
+          "number": 852,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "not_planned",
+      "title": "Compatibility issues with opentelemetry-go v1.16.0",
+      "updated_at": "2023-07-04T15:30:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/851"
+    },
+    {
+      "closed_at": "2023-09-14T06:06:57Z",
+      "closure": {
+        "at": "2023-09-14T06:06:57Z",
+        "commit_sha": null,
+        "event_id": 10367538677
+      },
+      "comments": 0,
+      "created_at": "2023-07-16T09:13:36Z",
+      "labels": [],
+      "number": 856,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Update OpenTelemetry to latest version",
+      "updated_at": "2023-09-14T06:06:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/856"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:52Z",
+      "closure": {
+        "at": "2026-01-16T18:42:52Z",
+        "commit_sha": null,
+        "event_id": 22102771137
+      },
+      "comments": 10,
+      "created_at": "2023-09-13T15:19:58Z",
+      "labels": [],
+      "number": 890,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "WebSocket Gateway",
+      "updated_at": "2026-01-16T18:42:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/890"
+    },
+    {
+      "closed_at": "2023-11-18T07:51:12Z",
+      "closure": {
+        "at": "2023-11-18T07:51:12Z",
+        "commit_sha": null,
+        "event_id": 11001176220
+      },
+      "comments": 1,
+      "created_at": "2023-10-02T13:59:17Z",
+      "labels": [],
+      "number": 903,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Grain parent child supervision",
+      "updated_at": "2023-11-18T07:51:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/903"
+    },
+    {
+      "closed_at": "2023-11-18T07:51:22Z",
+      "closure": {
+        "at": "2023-11-18T07:51:22Z",
+        "commit_sha": null,
+        "event_id": 11001176431
+      },
+      "comments": 3,
+      "created_at": "2023-10-03T12:42:03Z",
+      "labels": [],
+      "number": 904,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Is this project still active?",
+      "updated_at": "2023-11-18T07:51:22Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/904"
+    },
+    {
+      "closed_at": "2023-11-26T16:48:27Z",
+      "closure": {
+        "at": "2023-11-26T16:48:27Z",
+        "commit_sha": null,
+        "event_id": 11063424971
+      },
+      "comments": 0,
+      "created_at": "2023-10-12T17:57:33Z",
+      "labels": [],
+      "number": 913,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "new API call for old call",
+      "updated_at": "2023-11-26T16:48:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/913"
+    },
+    {
+      "closed_at": "2023-11-23T17:43:59Z",
+      "closure": {
+        "at": "2023-11-23T17:43:59Z",
+        "commit_sha": null,
+        "event_id": 11050033167
+      },
+      "comments": 3,
+      "created_at": "2023-11-18T07:54:16Z",
+      "labels": [],
+      "number": 936,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Go 1.21 slog",
+      "updated_at": "2023-11-23T17:43:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/936"
+    },
+    {
+      "closed_at": "2023-11-21T19:33:00Z",
+      "closure": {
+        "at": "2023-11-21T19:33:00Z",
+        "commit_sha": null,
+        "event_id": 11028455347
+      },
+      "comments": 0,
+      "created_at": "2023-11-20T11:40:47Z",
+      "labels": [
+        "suggestion"
+      ],
+      "number": 938,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "cluster.Request vs cluster.Call",
+      "updated_at": "2023-11-21T19:33:00Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/938"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:50Z",
+      "closure": {
+        "at": "2026-01-16T18:42:50Z",
+        "commit_sha": null,
+        "event_id": 22102770514
+      },
+      "comments": 2,
+      "created_at": "2023-11-24T17:35:46Z",
+      "labels": [
+        "up for grabs"
+      ],
+      "number": 972,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Port OpenTelemetry tracing from OpenTracing",
+      "updated_at": "2026-01-16T18:42:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/972"
+    },
+    {
+      "closed_at": "2024-04-06T04:41:59Z",
+      "closure": {
+        "at": "2024-04-06T04:41:59Z",
+        "commit_sha": null,
+        "event_id": 12380780855
+      },
+      "comments": 0,
+      "created_at": "2023-11-27T13:07:52Z",
+      "labels": [],
+      "number": 973,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "About using your code, and copyright",
+      "updated_at": "2024-04-06T04:41:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/973"
+    },
+    {
+      "closed_at": "2023-12-16T15:45:41Z",
+      "closure": {
+        "at": "2023-12-16T15:45:41Z",
+        "commit_sha": null,
+        "event_id": 11265993961
+      },
+      "comments": 0,
+      "created_at": "2023-11-29T06:55:45Z",
+      "labels": [
+        "up for grabs"
+      ],
+      "number": 977,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_description"
+          ],
+          "merged_at": "2023-12-16T15:45:40Z",
+          "number": 983,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "protoc-gen-gograinv2 cannot recognize google.protobuf.Empty",
+      "updated_at": "2023-12-16T15:45:41Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/977"
+    },
+    {
+      "closed_at": "2023-12-24T07:44:50Z",
+      "closure": {
+        "at": "2023-12-24T07:44:50Z",
+        "commit_sha": null,
+        "event_id": 11332065357
+      },
+      "comments": 2,
+      "created_at": "2023-12-11T02:21:24Z",
+      "labels": [],
+      "number": 980,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2023-12-16T15:45:40Z",
+          "number": 983,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "How to do grain reentrance",
+      "updated_at": "2023-12-24T07:44:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/980"
+    },
+    {
+      "closed_at": "2023-12-24T07:44:43Z",
+      "closure": {
+        "at": "2023-12-24T07:44:43Z",
+        "commit_sha": null,
+        "event_id": 11332065230
+      },
+      "comments": 1,
+      "created_at": "2023-12-17T10:30:08Z",
+      "labels": [
+        "up for grabs"
+      ],
+      "number": 988,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Improve code generation",
+      "updated_at": "2023-12-24T07:44:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/988"
+    },
+    {
+      "closed_at": "2023-12-24T07:44:34Z",
+      "closure": {
+        "at": "2023-12-24T07:44:34Z",
+        "commit_sha": null,
+        "event_id": 11332065079
+      },
+      "comments": 1,
+      "created_at": "2023-12-19T13:06:35Z",
+      "labels": [],
+      "number": 994,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2023-12-20T16:51:50Z",
+          "number": 993,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Remove GrainResponse",
+      "updated_at": "2023-12-24T07:44:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/994"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:48Z",
+      "closure": {
+        "at": "2026-01-16T18:42:48Z",
+        "commit_sha": null,
+        "event_id": 22102769955
+      },
+      "comments": 2,
+      "created_at": "2023-12-28T07:07:32Z",
+      "labels": [],
+      "number": 1007,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "ensureTopicKindRegistered is not a good idea",
+      "updated_at": "2026-01-16T18:42:48Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1007"
+    },
+    {
+      "closed_at": "2026-01-16T18:42:45Z",
+      "closure": {
+        "at": "2026-01-16T18:42:46Z",
+        "commit_sha": null,
+        "event_id": 22102769470
+      },
+      "comments": 1,
+      "created_at": "2023-12-31T07:59:20Z",
+      "labels": [],
+      "number": 1011,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "subscriber may block PubSubMemberDeliveryActor",
+      "updated_at": "2026-01-16T18:42:45Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1011"
+    },
+    {
+      "closed_at": "2024-04-06T04:31:47Z",
+      "closure": {
+        "at": "2024-04-06T04:31:47Z",
+        "commit_sha": null,
+        "event_id": 12380756769
+      },
+      "comments": 1,
+      "created_at": "2023-12-31T13:58:19Z",
+      "labels": [
+        "up for grabs"
+      ],
+      "number": 1012,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2024-03-19T15:21:42Z",
+          "number": 1038,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Remove sprintf logging",
+      "updated_at": "2024-04-06T04:31:48Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1012"
+    }
+  ],
+  "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2023-01-01T00:00:00Z",
+    "created_through": "2023-12-31T23:59:59Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "issues/{number}/timeline",
+      "commits/{closing_sha}/pulls",
+      "pulls?state=all"
+    ],
+    "record_type": "issue",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-issues.v1",
+  "source": "github-issues"
+}

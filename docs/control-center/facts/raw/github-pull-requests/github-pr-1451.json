@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1451 · 2026 · record 1451",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1451",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 28,
+    "closed_at": null,
+    "created_at": "2026-12-24T13:35:47Z",
+    "head_sha": "a375def4a0593302d464f869067f96cec6005234",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1451,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "open",
+    "status": "open",
+    "updated_at": "2026-12-24T13:38:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1451"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Switch Faktorial facts to validated pprof and benchmark-only OpenTelemetry evidence. Open against dev at the time of collection.",
+  "title": "PR #1451 · Switch Faktorial facts to validated pprof and benchmark-only OpenTelemetry evidence"
+}

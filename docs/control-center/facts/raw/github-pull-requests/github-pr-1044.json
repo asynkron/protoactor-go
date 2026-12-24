@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1044 · 2024 · record 1044",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1044",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2024-03-31T07:52:12Z",
+    "created_at": "2024-03-30T05:21:37Z",
+    "head_sha": "101a5f070ee93f85bd6008c766e87ce594b6e5bf",
+    "merge_commit_sha": "49001705a0fefbae5c4ffd0acb8ed39be3eb5292",
+    "merged": true,
+    "merged_at": "2024-03-31T07:52:12Z",
+    "number": 1044,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-31T07:52:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1044"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adjust logging in actor throttling, dead letters, cluster placement and PubSub. Merged into dev on 2024-03-31.",
+  "title": "PR #1044 · Adjust logging in actor throttling, dead letters, cluster placement and PubSub"
+}

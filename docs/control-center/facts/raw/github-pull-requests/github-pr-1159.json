@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1159 · 2025 · record 1159",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1159",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 16,
+    "closed_at": "2025-08-11T18:36:29Z",
+    "created_at": "2025-08-11T17:24:53Z",
+    "head_sha": "7e78dc5e736ad36ead797f057d348df7965e28bb",
+    "merge_commit_sha": "7e92c82bdb0793410f5e238f6f26cf60c5a6f431",
+    "merged": true,
+    "merged_at": "2025-08-11T18:36:29Z",
+    "number": 1159,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-11T18:36:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1159"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add OpenTelemetry middleware for actors. Merged into dev on 2025-08-11.",
+  "title": "PR #1159 · Add OpenTelemetry middleware for actors"
+}

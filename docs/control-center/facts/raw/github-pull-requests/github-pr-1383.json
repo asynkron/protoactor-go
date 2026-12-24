@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1383 · 2026 · record 1383",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1383",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2026-12-23T09:54:23Z",
+    "created_at": "2026-12-23T09:33:06Z",
+    "head_sha": "b76a9fcea2dc72463b82aeb3c04f1922c4eae090",
+    "merge_commit_sha": "289c36cdfdf6ef107cc2338221052c82b47786ed",
+    "merged": true,
+    "merged_at": "2026-12-23T09:54:23Z",
+    "number": 1383,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T09:54:23Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1383"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document Kubernetes namespace configuration and index it in the feature catalog. Merged into dev on 2026-12-23.",
+  "title": "PR #1383 · Document Kubernetes namespace configuration and index it in the feature catalog"
+}

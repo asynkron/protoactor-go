@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #399 · 2020 · record 399",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-399",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-10-06T12:51:16Z",
+    "closure": {
+      "at": "2020-10-06T12:51:16Z",
+      "commit_sha": null,
+      "event_id": 3845254649
+    },
+    "created_at": "2020-10-06T10:01:06Z",
+    "number": 399,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked whether RootContext intentionally lacked the AwaitFuture method required by the actor.Context interface.",
+    "updated_at": "2020-10-06T12:51:16Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/399"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked whether RootContext intentionally lacked the AwaitFuture method required by the actor.Context interface. Closed on 2020-10-06.",
+  "title": "Issue #399 · RootContext and actor.Context compatibility"
+}

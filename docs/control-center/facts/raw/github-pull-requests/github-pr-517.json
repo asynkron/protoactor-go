@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #517 · 2021 · record 517",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-517",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2021-11-18T16:53:32Z",
+    "created_at": "2021-11-15T11:20:55Z",
+    "head_sha": "112c88eaaebb67a5d4f39017ffa56654dcaa5639",
+    "merge_commit_sha": "921a667a291b69f88eb9b760415ea486492b0c6b",
+    "merged": true,
+    "merged_at": "2021-11-18T16:53:32Z",
+    "number": 517,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-11-18T16:53:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/517"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Port the Kubernetes cluster provider. Merged into dev on 2021-11-18.",
+  "title": "PR #517 · Port the Kubernetes cluster provider"
+}

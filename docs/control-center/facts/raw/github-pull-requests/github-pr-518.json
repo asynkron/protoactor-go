@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #518 · 2021 · record 518",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-518",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2021-11-15T12:38:07Z",
+    "created_at": "2021-11-15T12:35:02Z",
+    "head_sha": "f112e8072ee4bc0d380e7d4c33fb7bfe3c605624",
+    "merge_commit_sha": "aa1fee2f52fced9aac7c8b66bc5738b41be16aaf",
+    "merged": true,
+    "merged_at": "2021-11-15T12:38:07Z",
+    "number": 518,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-11-15T12:38:07Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/518"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Use the configured Consul server address. Merged into dev on 2021-11-15.",
+  "title": "PR #518 · Use the configured Consul server address"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #507 · 2021 · record 507",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-507",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2021-08-15T19:18:40Z",
+    "created_at": "2021-08-15T17:29:07Z",
+    "head_sha": "21bfdf14672b8f7ab1049f4e7c91cb88039fb213",
+    "merge_commit_sha": "04e56e65f073dd277baa0c2ce30a2e20b2658950",
+    "merged": true,
+    "merged_at": "2021-08-15T19:18:40Z",
+    "number": 507,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-02-08T09:20:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/507"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Improve cluster startup and logging. Merged into dev on 2021-08-15.",
+  "title": "PR #507 · Improve cluster startup and logging"
+}

@@ -1,0 +1,39 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #983 · 2023 · record 983",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-983",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 10,
+    "closed_at": "2023-12-16T15:45:40Z",
+    "created_at": "2023-12-13T06:14:22Z",
+    "head_sha": "170af6bac2ceacbdc1c09f0370327f370a14daf7",
+    "merge_commit_sha": "7b6b1f53ccac6c97789af93b6734585a5ea48667",
+    "merged": true,
+    "merged_at": "2023-12-16T15:45:40Z",
+    "number": 983,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      826,
+      977,
+      980
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-16T15:45:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/983"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Build the Go grain generator with protogen to handle imported message types. Merged into dev on 2023-12-16. Related issues #826, #977, #980.",
+  "title": "PR #983 · Build the Go grain generator with protogen to handle imported message types"
+}

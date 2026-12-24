@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #487 · 2021 · record 487",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-487",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2021-05-10T09:21:06Z",
+    "created_at": "2021-05-10T06:50:36Z",
+    "head_sha": "96dc1c3c8c461ebf349ea77b255211cdc0567237",
+    "merge_commit_sha": "d46d133fbc7fbb6e4a772e20d5740688a9948e8f",
+    "merged": true,
+    "merged_at": "2021-05-10T09:21:06Z",
+    "number": 487,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-05-10T09:21:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/487"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Check Context and Process interface implementations at compile time. Merged into dev on 2021-05-10.",
+  "title": "PR #487 · Check Context and Process interface implementations at compile time"
+}

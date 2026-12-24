@@ -1,0 +1,43 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-518"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #518 · Use the configured Consul server address"
+summary: "Use the configured Consul server address. Merged into dev on 2021-11-15."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/518"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/518"
+evidence_links:
+  - {label: "PR #518 · Use the configured Consul server address", url: "https://github.com/asynkron/protoactor-go/pull/518"}
+  - {label: "GitHub PR #518 · 2021 · record 518", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
+---
+
+# PR #518 · Use the configured Consul server address
+
+## Observation
+
+Use the configured Consul server address. Merged into dev on 2021-11-15.
+
+- Status: merged
+- Created at: 2021-11-15T12:35:02Z
+- Updated at: 2021-11-15T12:38:07Z
+- Closed at: 2021-11-15T12:38:07Z
+- Merged at: 2021-11-15T12:38:07Z
+- Base branch: dev
+- Changed files: 2
+- Observed at: 2026-12-24T13:58:42Z
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/518)
+- [Structured observation](github-pr-518.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/518
+- Snapshot observed at: 2026-12-24T13:58:42Z

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #496 · 2021 · record 496",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-496",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2021-08-01T18:07:17Z",
+    "created_at": "2021-06-23T08:30:34Z",
+    "head_sha": "78901b9281c45745989dadc2f97d2040f67c1bc4",
+    "merge_commit_sha": "335b8bb8304596a893314fc1727d9d00997d62b1",
+    "merged": true,
+    "merged_at": "2021-08-01T18:07:17Z",
+    "number": 496,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-02T07:55:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/496"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add Docker Compose services for cluster tests. Merged into dev on 2021-08-01.",
+  "title": "PR #496 · Add Docker Compose services for cluster tests"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1374 · 2026 · record 1374",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1374",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T03:47:33Z",
+    "created_at": "2026-12-23T03:42:43Z",
+    "head_sha": "57a1c80c0d77bb489843ca5ac97b454af8f767c4",
+    "merge_commit_sha": "8f27659b89de46d508a79d3558bf439e46e954e6",
+    "merged": true,
+    "merged_at": "2026-12-23T03:47:32Z",
+    "number": 1374,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T03:47:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1374"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Agent Outcomes evidence for the project. Merged into dev on 2026-12-23.",
+  "title": "PR #1374 · Record Agent Outcomes evidence for the project"
+}

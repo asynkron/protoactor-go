@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1221 · 2025 · record 1221",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1221",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-25T06:28:08Z",
+    "created_at": "2025-08-25T06:27:54Z",
+    "head_sha": "aa2fb05dbc7e4da16e78cb6c2f55cbd5bdfd34f7",
+    "merge_commit_sha": "5f084d1d0400f11bdc1f73b6af8ae0ff438af09a",
+    "merged": true,
+    "merged_at": "2025-08-25T06:28:08Z",
+    "number": 1221,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T06:28:08Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1221"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update AGENTS.md with coding guidelines. Merged into dev on 2025-08-25.",
+  "title": "PR #1221 · Update AGENTS.md with coding guidelines"
+}

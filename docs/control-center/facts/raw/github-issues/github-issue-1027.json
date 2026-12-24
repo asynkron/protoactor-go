@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1027 · 2024 · record 1027",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1027",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-04T06:30:59Z",
+    "closure": {
+      "at": "2024-04-04T06:31:00Z",
+      "commit_sha": null,
+      "event_id": 12352374068
+    },
+    "created_at": "2024-02-04T02:14:33Z",
+    "number": 1027,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed disabling logging by default or raising the default threshold above INFO and documenting how to adjust it.",
+    "updated_at": "2024-04-04T06:30:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1027"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed disabling logging by default or raising the default threshold above INFO and documenting how to adjust it. Closed on 2024-04-04.",
+  "title": "Issue #1027 · Logging is a breaking change"
+}

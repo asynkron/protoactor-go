@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #427 · 2020 · record 427",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-427",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2020-11-21T08:17:43Z",
+    "created_at": "2020-11-18T18:21:31Z",
+    "head_sha": "b41ba6d801b078efe382f0a97b471de0ffdb7700",
+    "merge_commit_sha": "27a5e6684be66285436460fa51a1102cc1d35b49",
+    "merged": true,
+    "merged_at": "2020-11-21T08:17:43Z",
+    "number": 427,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-27T03:45:17Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/427"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update cluster kind lookup, provider code and examples. Merged into dev on 2020-11-21.",
+  "title": "PR #427 · Update cluster kind lookup, provider code and examples"
+}

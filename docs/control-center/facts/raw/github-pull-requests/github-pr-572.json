@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #572 · 2022 · record 572",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-572",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2022-03-28T19:18:37Z",
+    "created_at": "2022-02-21T13:48:08Z",
+    "head_sha": "1b6df9fc35a769d5ff7776dd364ebed06ca6faa8",
+    "merge_commit_sha": "a1214cd8f79168ec1a0a68178a037ed13b25c26f",
+    "merged": true,
+    "merged_at": "2022-03-28T19:18:37Z",
+    "number": 572,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-03-28T19:18:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/572"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent unintended cancellation of the receive timeout timer. Merged into dev on 2022-03-28.",
+  "title": "PR #572 · Prevent unintended cancellation of the receive timeout timer"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1431 · 2026 · record 1431",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1431",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2026-12-24T08:43:55Z",
+    "created_at": "2026-12-24T07:44:26Z",
+    "head_sha": "07a10b7b2fb3ddbabb72cfa078aaa0ceb007e5db",
+    "merge_commit_sha": "bb6993e50b48a4ef9669bbe13c7aef95f4fcd741",
+    "merged": true,
+    "merged_at": "2026-12-24T08:43:55Z",
+    "number": 1431,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T08:43:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1431"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Detect actors blocking on their own stop or poison futures in Receive. Merged into dev on 2026-12-24.",
+  "title": "PR #1431 · Detect actors blocking on their own stop or poison futures in Receive"
+}

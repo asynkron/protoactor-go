@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #424 · 2020 · record 424",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-424",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2020-11-17T15:17:04Z",
+    "created_at": "2020-11-17T06:26:39Z",
+    "head_sha": "c2973aad74c8ffd43a8d4d4d7003120c6da8d22e",
+    "merge_commit_sha": "97b8f10d8c1dc8bee67e205ee61cfb0d0cd3c4ab",
+    "merged": true,
+    "merged_at": "2020-11-17T15:17:04Z",
+    "number": 424,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      396
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-24T03:25:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/424"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle remote server listen failures and adjust log encoding. Merged into dev on 2020-11-17. Related issue #396.",
+  "title": "PR #424 · Handle remote server listen failures and adjust log encoding"
+}

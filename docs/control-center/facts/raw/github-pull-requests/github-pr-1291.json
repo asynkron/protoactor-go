@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1291 · 2026 · record 1291",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1291",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-04-08T19:36:47Z",
+    "created_at": "2026-03-01T21:55:47Z",
+    "head_sha": "89877683940222bb384543742b0eb888c8038097",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1291,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-04-08T19:36:49Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1291"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler. Closed without merging on 2026-04-08. The target branch was dev.",
+  "title": "PR #1291 · Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler"
+}

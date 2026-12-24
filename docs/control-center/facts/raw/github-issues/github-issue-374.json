@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #374 · 2020 · record 374",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-374",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-02-21T10:20:59Z",
+    "closure": {
+      "at": "2020-02-21T10:20:59Z",
+      "commit_sha": null,
+      "event_id": 3059972203
+    },
+    "created_at": "2020-02-20T16:22:40Z",
+    "number": 374,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "referenced_merge_commit",
+          "pr_title"
+        ],
+        "merged_at": "2020-02-21T10:18:13Z",
+        "number": 375,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said the Consul provider wrote member status to service metadata but read node metadata, passing an empty value to the serializer.",
+    "updated_at": "2020-02-21T10:20:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/374"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said the Consul provider wrote member status to service metadata but read node metadata, passing an empty value to the serializer. Closed on 2020-02-21. Related PR #375 merged.",
+  "title": "Issue #374 · Cluster: consul provider writes to service-meta but reads from node-meta"
+}

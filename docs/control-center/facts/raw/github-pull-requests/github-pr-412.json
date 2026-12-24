@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #412 · 2020 · record 412",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-412",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 248,
+    "closed_at": "2020-11-08T11:32:04Z",
+    "created_at": "2020-11-02T22:11:48Z",
+    "head_sha": "7778e127b8b2b21f4f648dc5a864d981e4062691",
+    "merge_commit_sha": "7778e127b8b2b21f4f648dc5a864d981e4062691",
+    "merged": true,
+    "merged_at": "2020-11-08T11:32:04Z",
+    "number": 412,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      407
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-27T10:50:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/412"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Introduce ActorSystem and update callers to use system-scoped actors. Merged into dev on 2020-11-08. Related issue #407.",
+  "title": "PR #412 · Introduce ActorSystem and update callers to use system-scoped actors"
+}

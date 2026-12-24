@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #968 · 2023 · record 968",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-968",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 32,
+    "closed_at": "2023-11-24T14:33:17Z",
+    "created_at": "2023-11-24T14:29:01Z",
+    "head_sha": "afaa8b5bc59b8a05568a8d574a3f68316254b7b2",
+    "merge_commit_sha": "56721b571ce3197a8274c5fbec03e0e52a9f4b8e",
+    "merged": true,
+    "merged_at": "2023-11-24T14:33:17Z",
+    "number": 968,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-24T14:33:17Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/968"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the actor and cluster examples’ Go modules for testing. Merged into dev on 2023-11-24.",
+  "title": "PR #968 · Update the actor and cluster examples’ Go modules for testing"
+}

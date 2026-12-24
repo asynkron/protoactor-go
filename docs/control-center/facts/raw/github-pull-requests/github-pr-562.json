@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #562 · 2022 · record 562",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-562",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-02-14T04:17:27Z",
+    "created_at": "2022-02-14T04:06:39Z",
+    "head_sha": "3f4ef98b383482c9646da54f7e5bd2a074539ca0",
+    "merge_commit_sha": "ad83718d55a59975727c8776b98dcefdf3701bc9",
+    "merged": true,
+    "merged_at": "2022-02-14T04:17:27Z",
+    "number": 562,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-02-14T04:17:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/562"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/sdk/export/metric from 0.26.0 to 0.27.0. Merged into dev on 2022-02-14.",
+  "title": "PR #562 · Update go.opentelemetry.io/otel/sdk/export/metric from 0.26.0 to 0.27.0"
+}

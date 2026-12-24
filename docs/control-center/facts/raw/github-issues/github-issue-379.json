@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #379 · 2020 · record 379",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-379",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:34Z",
+    "closure": {
+      "at": "2026-01-16T18:43:34Z",
+      "commit_sha": null,
+      "event_id": 22102781906
+    },
+    "created_at": "2020-02-26T11:47:12Z",
+    "number": 379,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": null,
+        "number": 380,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked how to implement a priority queue in Proto.Actor when the default mailbox type was unexported.",
+    "updated_at": "2026-01-16T18:43:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/379"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked how to implement a priority queue in Proto.Actor when the default mailbox type was unexported. Closed on 2026-01-16. Related PR #380 closed without merging.",
+  "title": "Issue #379 · priority queues?"
+}

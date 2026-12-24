@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #621 · 2022 · record 621",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-621",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2022-04-13T06:53:06Z",
+    "created_at": "2022-04-12T19:05:24Z",
+    "head_sha": "4cce99e8ea9f97bf6d877404479a05b8eaefa5ad",
+    "merge_commit_sha": "0aedd1ca346abd7ff9d60406b7966b774d5d668c",
+    "merged": true,
+    "merged_at": "2022-04-13T06:53:05Z",
+    "number": 621,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-13T06:53:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/621"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Expand cluster test coverage and update gossip and response handling. Merged into dev on 2022-04-13.",
+  "title": "PR #621 · Expand cluster test coverage and update gossip and response handling"
+}

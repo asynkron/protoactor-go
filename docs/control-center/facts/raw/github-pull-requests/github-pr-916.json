@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #916 · 2023 · record 916",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-916",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-11-16T04:34:33Z",
+    "created_at": "2023-10-19T04:22:52Z",
+    "head_sha": "62be634a4839599e3d7f6c4d89f6c48c84a7336b",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 916,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-11-16T04:34:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/916"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/apimachinery from 0.26.1 to 0.28.3. Closed without merging on 2023-11-16. The target branch was dev.",
+  "title": "PR #916 · Update k8s.io/apimachinery from 0.26.1 to 0.28.3"
+}

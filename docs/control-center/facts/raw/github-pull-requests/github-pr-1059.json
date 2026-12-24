@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1059 · 2024 · record 1059",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1059",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-12T17:24:04Z",
+    "created_at": "2024-04-12T17:18:47Z",
+    "head_sha": "851bf642414157b81d2fee5c6ef4a04818679e44",
+    "merge_commit_sha": "7d8dca09197e1a15716aa02dd599bffea2ace765",
+    "merged": true,
+    "merged_at": "2024-04-12T17:24:04Z",
+    "number": 1059,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-12T17:24:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1059"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-routing. Merged into dev on 2024-04-12.",
+  "title": "PR #1059 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-routing"
+}

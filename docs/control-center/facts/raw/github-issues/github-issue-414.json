@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #414 · 2020 · record 414",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-414",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-08T13:05:14Z",
+    "closure": {
+      "at": "2020-11-08T13:05:14Z",
+      "commit_sha": null,
+      "event_id": 3970731788
+    },
+    "created_at": "2020-11-03T21:31:44Z",
+    "number": 414,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request called for replacing remaining references to Tell with Send in code and comments.",
+    "updated_at": "2020-11-08T13:05:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/414"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request called for replacing remaining references to Tell with Send in code and comments. Closed on 2020-11-08.",
+  "title": "Issue #414 · Remove all left over \"Tell\" code/comments and replace with Send"
+}

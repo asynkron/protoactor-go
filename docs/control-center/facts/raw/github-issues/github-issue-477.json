@@ -1,0 +1,48 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #477 · 2021 · record 477",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-477",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-03T05:04:40Z",
+    "closure": {
+      "at": "2022-04-03T05:04:40Z",
+      "commit_sha": null,
+      "event_id": 6357742481
+    },
+    "created_at": "2021-04-29T19:52:39Z",
+    "number": 477,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "referenced_merge_commit",
+          "pr_title",
+          "pr_description"
+        ],
+        "merged_at": "2021-11-29T19:58:55Z",
+        "number": 529,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for selecting a stable metrics interface and porting the .NET metrics plugin to Go.",
+    "updated_at": "2022-04-03T05:04:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/477"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for selecting a stable metrics interface and porting the .NET metrics plugin to Go. Closed on 2022-04-03. Related PR #529 merged.",
+  "title": "Issue #477 · Metrics plugin"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1337 · 2026 · record 1337",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1337",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 12,
+    "closed_at": "2026-12-24T00:31:47Z",
+    "created_at": "2026-12-20T12:06:40Z",
+    "head_sha": "5a6a28205b82cd5d911d3fb864e69453b3744306",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1337,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-24T00:31:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1337"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent gRPC/deserialization panics and shutdown races. Closed without merging on 2026-12-24. The target branch was dev.",
+  "title": "PR #1337 · Prevent gRPC/deserialization panics and shutdown races"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #468 · 2021 · record 468",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-468",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2021-04-29T19:01:24Z",
+    "created_at": "2021-04-06T12:24:17Z",
+    "head_sha": "6b5f56cf7737625528f4c6b98f0fdfb08fd9aea3",
+    "merge_commit_sha": "4dd9ce64496bf799d4d8c881a74099b2673ad357",
+    "merged": true,
+    "merged_at": "2021-04-29T19:01:24Z",
+    "number": 468,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-29T19:01:24Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/468"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Align 64-bit values for atomic access. Merged into dev on 2021-04-29.",
+  "title": "PR #468 · Align 64-bit values for atomic access"
+}

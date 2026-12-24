@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1391 · 2026 · record 1391",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1391",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T14:47:28Z",
+    "created_at": "2026-12-23T13:03:54Z",
+    "head_sha": "3428b33ec2ecb3b3fdeb58e0a87141dfe9a62fbf",
+    "merge_commit_sha": "03434eb98d52b627d7510d6c1b0b2a00c7a76b9d",
+    "merged": true,
+    "merged_at": "2026-12-23T14:47:28Z",
+    "number": 1391,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T14:47:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1391"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Test persistence replies during snapshot handling and update the persistence plugin. Merged into dev on 2026-12-23.",
+  "title": "PR #1391 · Test persistence replies during snapshot handling and update the persistence plugin"
+}

@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #829 · 2023 · record 829",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-829",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-03-22T05:38:20Z",
+    "closure": {
+      "at": "2023-03-22T05:38:20Z",
+      "commit_sha": "66c886e5c8bd77817c58ef825bd47c8387154a1f",
+      "event_id": 8812564839
+    },
+    "created_at": "2023-03-22T01:56:48Z",
+    "number": 829,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "closing_commit",
+          "pr_title"
+        ],
+        "merged_at": "2023-03-22T05:38:18Z",
+        "number": 830,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described how cloning Props dropped the onInit callback, which then failed to run when a cluster actor started.",
+    "updated_at": "2023-03-22T05:38:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/829"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described how cloning Props dropped the onInit callback, which then failed to run when a cluster actor started. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830.",
+  "title": "Issue #829 · Lost `onInit` property when clone a `Props`"
+}

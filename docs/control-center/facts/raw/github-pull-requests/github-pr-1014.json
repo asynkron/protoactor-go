@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1014 · 2024 · record 1014",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1014",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 12,
+    "closed_at": "2024-01-16T09:16:49Z",
+    "created_at": "2024-01-05T08:09:38Z",
+    "head_sha": "ad7304af476492cccf61a841cb9af20d56cf2b66",
+    "merge_commit_sha": "93e384a26d0d9a871b3d71d3bcff418a86a74e97",
+    "merged": true,
+    "merged_at": "2024-01-16T09:16:49Z",
+    "number": 1014,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-08T05:35:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1014"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Recover from non-protobuf messages in remote delivery. Merged into dev on 2024-01-16.",
+  "title": "PR #1014 · Recover from non-protobuf messages in remote delivery"
+}

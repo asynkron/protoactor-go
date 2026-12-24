@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1043 · 2024 · record 1043",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1043",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2024-03-29T05:02:10Z",
+    "created_at": "2024-03-29T03:51:17Z",
+    "head_sha": "f15a0e916326f5e8edf6d9405d357d2a441b42fb",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1043,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-03-29T05:04:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1043"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add a cluster context configuration option. Closed without merging on 2024-03-29. The target branch was dev.",
+  "title": "PR #1043 · Add a cluster context configuration option"
+}

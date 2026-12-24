@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #489 · 2021 · record 489",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-489",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-05-12T05:01:46Z",
+    "created_at": "2021-05-12T05:01:31Z",
+    "head_sha": "9ee47b622fc2769611a3d00edb32be348f12c27f",
+    "merge_commit_sha": "5ca8eff6cafa8b6e6fde12b3023909f20f28b0f6",
+    "merged": true,
+    "merged_at": "2021-05-12T05:01:45Z",
+    "number": 489,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-05-12T05:01:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/489"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update Mergify configuration. Merged into dev on 2021-05-12.",
+  "title": "PR #489 · Update Mergify configuration"
+}

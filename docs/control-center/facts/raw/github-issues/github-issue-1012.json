@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1012 · 2023 · record 1012",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1012",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-06T04:31:47Z",
+    "closure": {
+      "at": "2024-04-06T04:31:47Z",
+      "commit_sha": null,
+      "event_id": 12380756769
+    },
+    "created_at": "2023-12-31T13:58:19Z",
+    "number": 1012,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2024-03-19T15:21:42Z",
+        "number": 1038,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed using structured log fields in place of messages formatted with fmt.Sprintf.",
+    "updated_at": "2024-04-06T04:31:48Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1012"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed using structured log fields in place of messages formatted with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged.",
+  "title": "Issue #1012 · Remove sprintf logging"
+}

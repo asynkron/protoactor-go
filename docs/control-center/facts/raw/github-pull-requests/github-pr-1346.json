@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1346 · 2026 · record 1346",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1346",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-22T15:40:55Z",
+    "created_at": "2026-12-22T15:27:43Z",
+    "head_sha": "705982562c6399aa69b3b005e3ae9db1b4fc28fa",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1346,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-22T15:40:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1346"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Runtime Resources evidence for the project. Closed without merging on 2026-12-22. The target branch was dev.",
+  "title": "PR #1346 · Record Runtime Resources evidence for the project"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #401 · 2020 · record 401",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-401",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-11T22:24:32Z",
+    "closure": {
+      "at": "2020-11-11T22:24:32Z",
+      "commit_sha": null,
+      "event_id": 3985903541
+    },
+    "created_at": "2020-10-06T17:35:17Z",
+    "number": 401,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described intermittent, sustained 100% CPU usage when about 2,000 actors used SendRepeatedly at one-minute intervals.",
+    "updated_at": "2020-11-11T22:24:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/401"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described intermittent, sustained 100% CPU usage when about 2,000 actors used SendRepeatedly at one-minute intervals. Closed on 2020-11-11.",
+  "title": "Issue #401 · scheduler 100% CPU usage"
+}

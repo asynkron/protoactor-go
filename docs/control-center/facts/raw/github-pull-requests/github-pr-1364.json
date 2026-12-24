@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1364 · 2026 · record 1364",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1364",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2026-12-23T02:22:42Z",
+    "created_at": "2026-12-23T01:25:43Z",
+    "head_sha": "73eaa5e77d3f9a10a612bc26a8ede28bf1dd8d50",
+    "merge_commit_sha": "44abc5443d0c8abb57a7def9c8313692decd3a91",
+    "merged": true,
+    "merged_at": "2026-12-23T02:22:41Z",
+    "number": 1364,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T02:22:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1364"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Routing pools, groups and selection. Merged into dev on 2026-12-23.",
+  "title": "PR #1364 · Performance audit: Routing pools, groups and selection"
+}

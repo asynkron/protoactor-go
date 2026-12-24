@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1406 · 2026 · record 1406",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1406",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 18,
+    "closed_at": "2026-12-23T20:59:45Z",
+    "created_at": "2026-12-23T20:39:47Z",
+    "head_sha": "1824ff2147c8f91122e0ee53da8d08c0dfadd931",
+    "merge_commit_sha": "ec6d9227cfbb381dee7293fff832d37781af308d",
+    "merged": true,
+    "merged_at": "2026-12-23T20:59:45Z",
+    "number": 1406,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T20:59:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1406"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Propagate OpenTelemetry traces through message headers and prevent shutdown span leaks. Merged into dev on 2026-12-23.",
+  "title": "PR #1406 · Propagate OpenTelemetry traces through message headers and prevent shutdown span leaks"
+}

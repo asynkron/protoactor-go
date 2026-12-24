@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1425 · 2026 · record 1425",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1425",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-24T04:24:54Z",
+    "created_at": "2026-12-24T04:07:57Z",
+    "head_sha": "e5d3b920fc437231afb2f4cc35868b92fc0b2383",
+    "merge_commit_sha": "f53530508b918ce3583089d61605c62be4e57acc",
+    "merged": true,
+    "merged_at": "2026-12-24T04:24:54Z",
+    "number": 1425,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T04:24:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1425"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Assess main-branch quality stability from recorded runs. Merged into dev on 2026-12-24.",
+  "title": "PR #1425 · Assess main-branch quality stability from recorded runs"
+}

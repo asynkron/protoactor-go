@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #595 · 2022 · record 595",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-595",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-03T05:04:07Z",
+    "closure": {
+      "at": "2022-04-03T05:04:07Z",
+      "commit_sha": null,
+      "event_id": 6357742074
+    },
+    "created_at": "2022-03-31T08:42:23Z",
+    "number": 595,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a go mod tidy failure on the dev branch when OpenTelemetry metric v0.28.0 lacked the number and sdkapi packages required by the Prometheus exporter.",
+    "updated_at": "2022-04-03T05:04:07Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/595"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a go mod tidy failure on the dev branch when OpenTelemetry metric v0.28.0 lacked the number and sdkapi packages required by the Prometheus exporter. Closed on 2022-04-03.",
+  "title": "Issue #595 · The dependency 'go.opentelemetry.io/otel/metric/number' is broken"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #368 · 2020 · record 368",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-368",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 184,
+    "closed_at": "2020-08-19T11:46:22Z",
+    "created_at": "2020-01-14T11:23:03Z",
+    "head_sha": "f5a39a7d2d536f150e729962caaed6f515408797",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 368,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2020-08-24T11:13:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/368"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add the initial Redis cluster provider and exercise it with mocks. Closed without merging on 2020-08-19. The target branch was dev.",
+  "title": "PR #368 · Add the initial Redis cluster provider and exercise it with mocks"
+}

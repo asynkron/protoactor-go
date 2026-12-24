@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1286 · 2026 · record 1286",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1286",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-12-23T20:42:46Z",
+    "created_at": "2026-01-19T04:19:02Z",
+    "head_sha": "9d500172eb25dcd5a34409c6e966e96349b52c66",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1286,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T20:42:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1286"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/sdk/metric from 1.38.0 to 1.39.0. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1286 · Update go.opentelemetry.io/otel/sdk/metric from 1.38.0 to 1.39.0"
+}

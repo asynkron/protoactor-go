@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1118 · 2024 · record 1118",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1118",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:33Z",
+    "closure": {
+      "at": "2026-01-16T18:42:33Z",
+      "commit_sha": null,
+      "event_id": 22102766402
+    },
+    "created_at": "2024-05-27T12:52:36Z",
+    "number": 1118,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described trouble using the 0.4.0 release tag and requested a new version tag with a leading v.",
+    "updated_at": "2026-01-16T18:42:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1118"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described trouble using the 0.4.0 release tag and requested a new version tag with a leading v. Closed on 2026-01-16.",
+  "title": "Issue #1118 · The release tag \"0.4.0\" does not work"
+}

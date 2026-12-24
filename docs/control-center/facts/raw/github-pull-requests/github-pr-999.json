@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #999 · 2023 · record 999",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-999",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-12-21T07:02:13Z",
+    "created_at": "2023-12-21T01:23:10Z",
+    "head_sha": "ed0c669c6822f5869abecb2a0619f2a934eba529",
+    "merge_commit_sha": "43f5090b6a5508c3eab9ad786d856545548a2faf",
+    "merged": true,
+    "merged_at": "2023-12-21T07:02:13Z",
+    "number": 999,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-21T07:02:13Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/999"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Treat receive timeouts shorter than a millisecond as zero. Merged into dev on 2023-12-21.",
+  "title": "PR #999 · Treat receive timeouts shorter than a millisecond as zero"
+}

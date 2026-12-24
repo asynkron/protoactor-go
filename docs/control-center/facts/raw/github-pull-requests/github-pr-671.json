@@ -1,0 +1,39 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #671 · 2022 · record 671",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-671",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-05-26T12:16:24Z",
+    "created_at": "2022-05-17T09:36:20Z",
+    "head_sha": "a5fc4a99ed82d79247e68e6b2551934bcf38a449",
+    "merge_commit_sha": "d33ab0e018344d30158b40826fee89efdfa2e53b",
+    "merged": true,
+    "merged_at": "2022-05-26T12:16:24Z",
+    "number": 671,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      652,
+      653,
+      654
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-05-26T12:16:24Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/671"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct Kubernetes watch cancellation, pod patch format and request timeouts. Merged into dev on 2022-05-26. Related issues #652, #653, #654.",
+  "title": "PR #671 · Correct Kubernetes watch cancellation, pod patch format and request timeouts"
+}

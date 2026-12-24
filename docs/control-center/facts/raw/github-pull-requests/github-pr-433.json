@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #433 · 2020 · record 433",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-433",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2020-12-08T17:58:03Z",
+    "created_at": "2020-11-28T21:18:51Z",
+    "head_sha": "bdce4ce5ef051303b40f108dc733af35fedbfdaf",
+    "merge_commit_sha": "ebb41b53f7a3192e81c01be5b76d933ee7d38f66",
+    "merged": true,
+    "merged_at": "2020-12-08T17:58:03Z",
+    "number": 433,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-12-08T17:58:03Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/433"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Support graceful shutdown of remote connections. Merged into dev on 2020-12-08.",
+  "title": "PR #433 · Support graceful shutdown of remote connections"
+}

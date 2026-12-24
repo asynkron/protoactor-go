@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1385 · 2026 · record 1385",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1385",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2026-12-23T12:08:15Z",
+    "created_at": "2026-12-23T12:07:19Z",
+    "head_sha": "9de4301c5e0647a81e122187f34f144b851a9fc4",
+    "merge_commit_sha": "315f184bc6dfb14a271c98e38703b4c0b38933f0",
+    "merged": true,
+    "merged_at": "2026-12-23T12:08:15Z",
+    "number": 1385,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T12:08:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1385"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Report root-module Go coverage to Faktorial. Merged into dev on 2026-12-23.",
+  "title": "PR #1385 · Report root-module Go coverage to Faktorial"
+}

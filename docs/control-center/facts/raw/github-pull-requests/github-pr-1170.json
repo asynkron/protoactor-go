@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1170 · 2025 · record 1170",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1170",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-12T18:08:17Z",
+    "created_at": "2025-08-12T18:03:18Z",
+    "head_sha": "4141f583a72a58283eee61d52e730adf341a1daa",
+    "merge_commit_sha": "7e54e2fd33970c1860c0cd7f8c73bd9811d32a12",
+    "merged": true,
+    "merged_at": "2025-08-12T18:08:17Z",
+    "number": 1170,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T18:08:17Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1170"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add extensive actor OpenTelemetry metric tests. Merged into dev on 2025-08-12.",
+  "title": "PR #1170 · Add extensive actor OpenTelemetry metric tests"
+}

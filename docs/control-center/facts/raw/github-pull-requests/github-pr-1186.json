@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1186 · 2025 · record 1186",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1186",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 16,
+    "closed_at": "2025-08-13T05:49:33Z",
+    "created_at": "2025-08-13T05:47:31Z",
+    "head_sha": "b5d4c186249edb50b832e746a2a238ad8a1b2e22",
+    "merge_commit_sha": "176147dfac6993c0a9dcb8bc2cf05f996d2caaa1",
+    "merged": true,
+    "merged_at": "2025-08-13T05:49:33Z",
+    "number": 1186,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T05:49:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1186"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add package comments for core modules. Merged into dev on 2025-08-13.",
+  "title": "PR #1186 · Add package comments for core modules"
+}

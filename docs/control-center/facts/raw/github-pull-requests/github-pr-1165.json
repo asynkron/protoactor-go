@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1165 · 2025 · record 1165",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1165",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-12T17:12:09Z",
+    "created_at": "2025-08-12T17:11:48Z",
+    "head_sha": "ab94874530569c9c55ad58d94aed0bf63e6a5564",
+    "merge_commit_sha": "1a7b6918e8c1a80cb4df9ff1cb9dab4b0721dbe1",
+    "merged": true,
+    "merged_at": "2025-08-12T17:12:09Z",
+    "number": 1165,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:12:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1165"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add actor system ID to metric labels. Merged into dev on 2025-08-12.",
+  "title": "PR #1165 · Add actor system ID to metric labels"
+}

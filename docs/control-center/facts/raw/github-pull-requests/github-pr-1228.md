@@ -1,0 +1,43 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-1228"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #1228 · Log mailbox queue errors"
+summary: "Log mailbox queue errors. Merged into dev on 2025-08-25."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/1228"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/1228"
+evidence_links:
+  - {label: "PR #1228 · Log mailbox queue errors", url: "https://github.com/asynkron/protoactor-go/pull/1228"}
+  - {label: "GitHub PR #1228 · 2025 · record 1228", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
+---
+
+# PR #1228 · Log mailbox queue errors
+
+## Observation
+
+Log mailbox queue errors. Merged into dev on 2025-08-25.
+
+- Status: merged
+- Created at: 2025-08-25T07:10:27Z
+- Updated at: 2025-08-25T07:18:28Z
+- Closed at: 2025-08-25T07:18:28Z
+- Merged at: 2025-08-25T07:18:28Z
+- Base branch: dev
+- Changed files: 1
+- Observed at: 2026-12-24T13:58:42Z
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/1228)
+- [Structured observation](github-pr-1228.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/1228
+- Snapshot observed at: 2026-12-24T13:58:42Z

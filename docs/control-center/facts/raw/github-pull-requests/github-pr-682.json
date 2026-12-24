@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #682 · 2022 · record 682",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-682",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-06-16T14:25:48Z",
+    "created_at": "2022-06-16T07:01:12Z",
+    "head_sha": "5c7208677249a7f38fe9c063abfd676eff4f9bed",
+    "merge_commit_sha": "afd2d973a1d15185347a69c935af9f2c72880ac6",
+    "merged": true,
+    "merged_at": "2022-06-16T14:25:48Z",
+    "number": 682,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      681
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-06-17T06:24:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/682"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Save new values correctly in GossipState.setKey. Merged into dev on 2022-06-16. Related issue #681.",
+  "title": "PR #682 · Save new values correctly in GossipState.setKey"
+}

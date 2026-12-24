@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1325 · 2026 · record 1325",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1325",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-10-15T17:34:06Z",
+    "closure": {
+      "at": "2026-10-15T17:34:06Z",
+      "commit_sha": null,
+      "event_id": 33359897288
+    },
+    "created_at": "2026-04-14T23:51:13Z",
+    "number": 1325,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "not_planned",
+    "status": "closed",
+    "topic": "The report described how Go actors failed to route replies to C# peers when the remote reader left sender addresses empty.",
+    "updated_at": "2026-10-15T17:34:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1325"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described how Go actors failed to route replies to C# peers when the remote reader left sender addresses empty. Closed as not planned on 2026-10-15.",
+  "title": "Issue #1325 · remote: empty sender addresses from C# peers are never restored, breaking cross-language reply routing"
+}

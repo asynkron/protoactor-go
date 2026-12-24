@@ -1,0 +1,928 @@
+{
+  "data": [
+    {
+      "base_branch": "dev",
+      "changed_files": 181,
+      "closed_at": "2020-01-20T17:12:26Z",
+      "comments": 0,
+      "created_at": "2020-01-14T11:22:29Z",
+      "head_sha": "2fc499e33b1bccbc35e0caef45beaee94bedf800",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 367,
+      "related_issues": [],
+      "sample_paths": [
+        ".gitignore",
+        ".vscode/settings.json",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Automanaged check",
+      "updated_at": "2020-01-20T17:12:26Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/367"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 184,
+      "closed_at": "2020-08-19T11:46:22Z",
+      "comments": 4,
+      "created_at": "2020-01-14T11:23:03Z",
+      "head_sha": "f5a39a7d2d536f150e729962caaed6f515408797",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 368,
+      "related_issues": [],
+      "sample_paths": [
+        ".gitignore",
+        ".vscode/settings.json",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Redis cluster",
+      "updated_at": "2020-08-24T11:13:40Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/368"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-03-30T20:02:54Z",
+      "comments": 8,
+      "created_at": "2020-01-18T22:19:47Z",
+      "head_sha": "037a598946dc7d1a046178fe89ac2bd4004d0ef3",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 369,
+      "related_issues": [],
+      "sample_paths": [
+        "remote/endpoint_writer.go",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Endpoint actor now doesn't crashloop",
+      "updated_at": "2022-03-30T20:02:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/369"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 7,
+      "closed_at": "2020-08-21T15:14:27Z",
+      "comments": 3,
+      "created_at": "2020-01-18T22:38:14Z",
+      "head_sha": "e8cd7dea849eebf63eb5f4d8c976d14804250055",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 370,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/automanaged/automanaged_provider.go",
+        "examples/cluster-broadcast/node1/main.go",
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Adding an Automanaged Cluster package",
+      "updated_at": "2020-08-21T15:14:28Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/370"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2020-02-21T11:08:12Z",
+      "comments": 3,
+      "created_at": "2020-01-21T15:50:01Z",
+      "head_sha": "259485c1539e1c00fd3a0178d9850ddb06755c33",
+      "labels": [],
+      "merge_commit_sha": "81497e71df8564c7650e55909944d70315f12043",
+      "merged_at": "2020-02-21T11:08:12Z",
+      "number": 371,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/member_list.go",
+        "eventstream/eventstream.go",
+        "cluster/member_list_test.go"
+      ],
+      "state": "closed",
+      "title": "Fix deadlock when (un)subscribing from/to the eventstream",
+      "updated_at": "2020-02-26T15:25:09Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/371"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 183,
+      "closed_at": "2020-01-23T22:20:39Z",
+      "comments": 0,
+      "created_at": "2020-01-23T22:20:27Z",
+      "head_sha": "7d301cea173e1beff86b5192ea12552856bb7d2f",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 372,
+      "related_issues": [],
+      "sample_paths": [
+        ".gitignore",
+        ".vscode/settings.json",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Merge latest from proto actor",
+      "updated_at": "2020-01-23T22:20:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/372"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-02-21T10:18:13Z",
+      "comments": 2,
+      "created_at": "2020-02-20T16:30:00Z",
+      "head_sha": "a10d07ba51a156148fb83882c8a18d00bc4e28b5",
+      "labels": [],
+      "merge_commit_sha": "efb2245e7962162eb4454e29ac102652b649ad2d",
+      "merged_at": "2020-02-21T10:18:13Z",
+      "number": 375,
+      "related_issues": [
+        374
+      ],
+      "sample_paths": [
+        "cluster/consul/consul_provider.go"
+      ],
+      "state": "closed",
+      "title": "Fix empty MemberStatusValues in consul cluster provider #374",
+      "updated_at": "2020-02-21T10:20:15Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/375"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 6,
+      "closed_at": "2022-03-30T20:03:54Z",
+      "comments": 0,
+      "created_at": "2020-02-21T13:26:37Z",
+      "head_sha": "d810b665cb74aff8100022bd99658589d84bd2c0",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 376,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/member_list.go",
+        "eventstream/eventstream.go",
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Use cmap instead of array/mutex for Subscriptions in EventStream",
+      "updated_at": "2022-03-30T20:03:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/376"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2020-07-29T12:07:18Z",
+      "comments": 1,
+      "created_at": "2020-02-24T12:21:10Z",
+      "head_sha": "f35dd0614f9db92532a28bf182cdb21a9327e237",
+      "labels": [],
+      "merge_commit_sha": "be0cc59aab76d2e212251e91b841728c26ee1c03",
+      "merged_at": "2020-07-29T12:07:18Z",
+      "number": 378,
+      "related_issues": [
+        377
+      ],
+      "sample_paths": [
+        "cluster/consul/consul_provider.go",
+        "cluster/consul/consul_provider_test.go"
+      ],
+      "state": "closed",
+      "title": "Fix consul member re-registration after shutdown #377",
+      "updated_at": "2020-07-29T14:24:32Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/378"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 4,
+      "closed_at": "2020-08-15T18:40:34Z",
+      "comments": 5,
+      "created_at": "2020-02-27T16:26:57Z",
+      "head_sha": "ee7fce1e85fecbb08d558fe681d89a6ce08f2587",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 380,
+      "related_issues": [
+        379
+      ],
+      "sample_paths": [
+        "mailbox/priority_queue.go",
+        "go.sum",
+        "mailbox/priority_queue_test.go",
+        "mailbox/unbounded_priority.go"
+      ],
+      "state": "closed",
+      "title": "Add UnboundedPriority mailbox type",
+      "updated_at": "2020-08-15T18:40:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/380"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 137,
+      "closed_at": "2020-07-29T12:06:18Z",
+      "comments": 1,
+      "created_at": "2020-06-06T01:01:42Z",
+      "head_sha": "f0e1ff462e48d8783dc312a37fef892decbc0720",
+      "labels": [],
+      "merge_commit_sha": "8fd21c5a8506e828052de2d4549b3320ed00e1c4",
+      "merged_at": "2020-07-29T12:06:18Z",
+      "number": 384,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/backpressure/go.mod",
+        "examples/remotessl/nodes/node1/main.go",
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "move examples -> _examples",
+      "updated_at": "2020-07-29T12:06:18Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/384"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 20,
+      "closed_at": "2020-06-08T23:55:46Z",
+      "comments": 4,
+      "created_at": "2020-06-08T23:55:14Z",
+      "head_sha": "c0b14b001411e7694a60d5837aa0f5b3ec304f1b",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 385,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/build.sh",
+        "go.mod",
+        "cluster/protos.pb.go",
+        "examples/chat/messages/protos.pb.go"
+      ],
+      "state": "closed",
+      "title": "upgradte the protobuff and others to new version, thus the actor has …",
+      "updated_at": "2020-10-07T09:09:10Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/385"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-07-29T12:06:02Z",
+      "comments": 1,
+      "created_at": "2020-06-22T10:41:13Z",
+      "head_sha": "b87458c9a3b7db4f2b08d546133caaff7f36deb7",
+      "labels": [],
+      "merge_commit_sha": "23c75a2bff5069776b480ff11105282577a7c4d7",
+      "merged_at": "2020-07-29T12:06:02Z",
+      "number": 387,
+      "related_issues": [],
+      "sample_paths": [
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Updated benchmark result.",
+      "updated_at": "2020-07-29T12:06:02Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/387"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2020-07-29T12:05:25Z",
+      "comments": 1,
+      "created_at": "2020-07-28T08:57:46Z",
+      "head_sha": "a762d8c0a3d9f65e07358f2bb2a81b7bbc1c6205",
+      "labels": [],
+      "merge_commit_sha": "9d867beb7288cc16d745798d542f99b066511498",
+      "merged_at": "2020-07-29T12:05:25Z",
+      "number": 390,
+      "related_issues": [],
+      "sample_paths": [
+        "eventstream/eventstream.go",
+        "mailbox/mailbox.go",
+        "remote/endpoint_writer_mailbox.go"
+      ],
+      "state": "closed",
+      "title": "Using defer for mutex unlock in eventstream.go",
+      "updated_at": "2020-07-29T12:05:25Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/390"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2020-08-15T18:43:37Z",
+      "comments": 1,
+      "created_at": "2020-08-15T18:40:14Z",
+      "head_sha": "1dc956bf59d0d9ebea8d179d1752e56b515cac5d",
+      "labels": [],
+      "merge_commit_sha": "b225d28383f2318e0513dfabd22a3037f9043ffd",
+      "merged_at": "2020-08-15T18:43:37Z",
+      "number": 392,
+      "related_issues": [],
+      "sample_paths": [
+        "mailbox/priority_queue.go",
+        "mailbox/priority_queue_test.go",
+        "mailbox/unbounded_priority.go"
+      ],
+      "state": "closed",
+      "title": "Add UnboundedPriority mailbox type",
+      "updated_at": "2020-08-15T18:44:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/392"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 9,
+      "closed_at": "2022-03-30T20:03:24Z",
+      "comments": 0,
+      "created_at": "2020-08-19T11:44:21Z",
+      "head_sha": "76f06b001d9137ef8ddc4be83929e049e317ef3c",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 393,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-broadcast/go.mod",
+        "cluster/redis_cluster/node_model.go",
+        "_examples/cluster-broadcast/node1/main.go",
+        "_examples/cluster-broadcast/node2/main.go"
+      ],
+      "state": "closed",
+      "title": "Redis cluster approach + updating cluster-broadcast example",
+      "updated_at": "2022-03-30T20:03:24Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/393"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 9,
+      "closed_at": "2020-11-08T12:41:47Z",
+      "comments": 4,
+      "created_at": "2020-08-21T15:13:57Z",
+      "head_sha": "65322fd536bdfbbae2be174906a84340de6503c1",
+      "labels": [],
+      "merge_commit_sha": "a18b557e74c67bec20d4d9ab116957ae55811211",
+      "merged_at": "2020-11-08T12:41:47Z",
+      "number": 394,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-broadcast/go.mod",
+        "cluster/automanaged/automanaged.go",
+        "_examples/cluster-broadcast/node1/main.go",
+        "_examples/cluster-broadcast/node2/main.go"
+      ],
+      "state": "closed",
+      "title": "Adding automanaged cluster provider",
+      "updated_at": "2020-11-08T12:41:47Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/394"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 67,
+      "closed_at": "2020-11-01T09:21:20Z",
+      "comments": 1,
+      "created_at": "2020-09-01T12:03:26Z",
+      "head_sha": "955875ba9e70675f6e370649f0e1b86a48d7ed6e",
+      "labels": [],
+      "merge_commit_sha": "cd4c857c6427e5b7e70b14a3fe6fd87e05aabf40",
+      "merged_at": "2020-11-01T09:21:20Z",
+      "number": 395,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/chat/Makefile",
+        "_examples/chat/client/main.go",
+        "_examples/chat/go.mod",
+        "_examples/chat/server/main.go"
+      ],
+      "state": "closed",
+      "title": "Fix examples which work with go modules.",
+      "updated_at": "2020-11-01T09:21:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/395"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-11-01T09:20:37Z",
+      "comments": 1,
+      "created_at": "2020-09-27T11:34:10Z",
+      "head_sha": "e80855a7443f3c9ae187379453a7857712072df8",
+      "labels": [],
+      "merge_commit_sha": "3e0453221d1608251b7abc811732d58c78c19f33",
+      "merged_at": "2020-11-01T09:20:37Z",
+      "number": 397,
+      "related_issues": [],
+      "sample_paths": [
+        "log/string_encoder.go"
+      ],
+      "state": "closed",
+      "title": "Fix log time",
+      "updated_at": "2020-11-01T09:20:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/397"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-11-03T09:10:07Z",
+      "comments": 1,
+      "created_at": "2020-11-01T20:09:02Z",
+      "head_sha": "e380e7092c3cf054b5604f4d74f8f5f44d381ac6",
+      "labels": [],
+      "merge_commit_sha": "940232167191a150428a1fe0d289ad4abb40cff9",
+      "merged_at": "2020-11-03T09:10:07Z",
+      "number": 411,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/ISSUE_TEMPLATE/bug_report.md"
+      ],
+      "state": "closed",
+      "title": "Update bug_report.md",
+      "updated_at": "2020-11-03T09:30:00Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/411"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 248,
+      "closed_at": "2020-11-08T11:32:04Z",
+      "comments": 0,
+      "created_at": "2020-11-02T22:11:48Z",
+      "head_sha": "7778e127b8b2b21f4f648dc5a864d981e4062691",
+      "labels": [],
+      "merge_commit_sha": "7778e127b8b2b21f4f648dc5a864d981e4062691",
+      "merged_at": "2020-11-08T11:32:04Z",
+      "number": 412,
+      "related_issues": [
+        407
+      ],
+      "sample_paths": [
+        "CONTRIBUTING.md",
+        "_examples/actor-backpressure/go.mod",
+        "actor/actor_context.go",
+        "cluster/README.MD"
+      ],
+      "state": "closed",
+      "title": "ActorSystem",
+      "updated_at": "2021-04-27T10:50:37Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/412"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 251,
+      "closed_at": "2020-11-08T11:32:02Z",
+      "comments": 1,
+      "created_at": "2020-11-07T23:36:28Z",
+      "head_sha": "d7415e6645caee75d2d314de906adb0991be6858",
+      "labels": [],
+      "merge_commit_sha": "28110571d6a3931291bfc06476f23ec672337dd5",
+      "merged_at": "2020-11-08T11:32:02Z",
+      "number": 415,
+      "related_issues": [],
+      "sample_paths": [
+        "CONTRIBUTING.md",
+        "_examples/actor-backpressure/go.mod",
+        "actor/actor_context.go",
+        "cluster/README.MD"
+      ],
+      "state": "closed",
+      "title": "Update examples ActorSystem",
+      "updated_at": "2020-11-08T12:41:25Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/415"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 11,
+      "closed_at": "2020-11-08T12:41:46Z",
+      "comments": 0,
+      "created_at": "2020-11-08T12:41:30Z",
+      "head_sha": "a18b557e74c67bec20d4d9ab116957ae55811211",
+      "labels": [],
+      "merge_commit_sha": "ef2d4eebda741638241f5f0927cad45da305f613",
+      "merged_at": "2020-11-08T12:41:46Z",
+      "number": 417,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-broadcast/node1/main.go",
+        "cluster/automanaged/automanaged.go",
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Otherview auto managed 2",
+      "updated_at": "2021-04-27T10:50:36Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/417"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2020-11-11T16:58:48Z",
+      "comments": 1,
+      "created_at": "2020-11-09T07:44:46Z",
+      "head_sha": "f3447ff7c80b1d0e5e34b29d2f2903d41e600d5c",
+      "labels": [],
+      "merge_commit_sha": "939c706842381a8646a3bf1e2b2267a02a6421e3",
+      "merged_at": "2020-11-11T16:58:48Z",
+      "number": 418,
+      "related_issues": [
+        413
+      ],
+      "sample_paths": [
+        "_examples/remote-benchmark/node1/main.go",
+        "_examples/remote-benchmark/node2/main.go",
+        "_examples/remote-benchmark/go.sum"
+      ],
+      "state": "closed",
+      "title": "fix _examples",
+      "updated_at": "2020-11-11T16:58:48Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/418"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 6,
+      "closed_at": "2020-11-10T03:27:51Z",
+      "comments": 3,
+      "created_at": "2020-11-09T11:16:18Z",
+      "head_sha": "ad91638b114ada421cd1688a97154e3dbbf562bc",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 419,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/remote-benchmark/node1/main.go",
+        "actor/defaults.go",
+        "log/string_encoder.go",
+        "remote/defaults.go"
+      ],
+      "state": "closed",
+      "title": "Add default instance of ActorSystem and Remote.",
+      "updated_at": "2020-11-10T03:27:51Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/419"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2020-11-11T17:00:28Z",
+      "comments": 1,
+      "created_at": "2020-11-09T11:27:02Z",
+      "head_sha": "41a296b1586d2e7d50f94768e5a1453e7559919d",
+      "labels": [],
+      "merge_commit_sha": "2796e3469e1a726049c924f05f778cd59690b83d",
+      "merged_at": "2020-11-11T17:00:28Z",
+      "number": 420,
+      "related_issues": [],
+      "sample_paths": [
+        "Makefile",
+        "cluster/consul/consul_provider_test.go"
+      ],
+      "state": "closed",
+      "title": "Fix compiling error of testcases.",
+      "updated_at": "2020-11-17T07:13:40Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/420"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 7,
+      "closed_at": "2020-11-17T07:42:38Z",
+      "comments": 5,
+      "created_at": "2020-11-09T21:05:26Z",
+      "head_sha": "b7f28b70ca149e37212a8072c7642b83758adddc",
+      "labels": [],
+      "merge_commit_sha": "a70affbb408349eda873b4b3fbe7613448172ee5",
+      "merged_at": "2020-11-17T07:42:38Z",
+      "number": 421,
+      "related_issues": [
+        413
+      ],
+      "sample_paths": [
+        "_examples/cluster-broadcast/shared/protos_protoactor.go",
+        "_examples/cluster-metrics/go.mod",
+        "_examples/cluster-metrics/member/main.go",
+        "_examples/cluster-metrics/shared/protos_protoactor.go"
+      ],
+      "state": "closed",
+      "title": "update _examples for #413",
+      "updated_at": "2020-11-17T07:42:51Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/421"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 6,
+      "closed_at": "2020-11-17T07:41:36Z",
+      "comments": 2,
+      "created_at": "2020-11-16T12:49:00Z",
+      "head_sha": "a82a6f6f40f9671f61af4a8bdf6d7f4c524f8269",
+      "labels": [],
+      "merge_commit_sha": "8e03aeeb008abfe76da24a9f0a7beac935d3cf70",
+      "merged_at": "2020-11-17T07:41:36Z",
+      "number": 423,
+      "related_issues": [
+        396
+      ],
+      "sample_paths": [
+        "cluster/cluster.go",
+        "go.mod",
+        "go.sum",
+        "cluster/cluster_provider.go"
+      ],
+      "state": "closed",
+      "title": "refactor cluster.ConsulProvider and its testcases.",
+      "updated_at": "2020-11-17T08:33:22Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/423"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2020-11-17T15:17:04Z",
+      "comments": 0,
+      "created_at": "2020-11-17T06:26:39Z",
+      "head_sha": "c2973aad74c8ffd43a8d4d4d7003120c6da8d22e",
+      "labels": [],
+      "merge_commit_sha": "97b8f10d8c1dc8bee67e205ee61cfb0d0cd3c4ab",
+      "merged_at": "2020-11-17T15:17:04Z",
+      "number": 424,
+      "related_issues": [
+        396
+      ],
+      "sample_paths": [
+        "log/string_encoder.go",
+        "remote/server.go"
+      ],
+      "state": "closed",
+      "title": "Fix log",
+      "updated_at": "2020-11-24T03:25:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/424"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 42,
+      "closed_at": "2020-11-17T15:17:16Z",
+      "comments": 0,
+      "created_at": "2020-11-17T08:11:44Z",
+      "head_sha": "802d46b048f390aa6d5cc9a32f286b5ec881dec5",
+      "labels": [],
+      "merge_commit_sha": "e05399a4d9f6865f3c259c0d372e2754aec76bd6",
+      "merged_at": "2020-11-17T15:17:16Z",
+      "number": 425,
+      "related_issues": [],
+      "sample_paths": [
+        ".gitignore",
+        "_examples/actor-backpressure/main.go",
+        "_examples/remote-advertised-address/go.mod",
+        "_examples/remote-advertised-address/node1/main.go"
+      ],
+      "state": "closed",
+      "title": "Fix examples",
+      "updated_at": "2020-11-24T03:25:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/425"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 4,
+      "closed_at": "2020-11-21T08:17:06Z",
+      "comments": 0,
+      "created_at": "2020-11-18T17:34:24Z",
+      "head_sha": "e6b76bd97b3cf3153be582ce3a81caa9bb0b67c4",
+      "labels": [],
+      "merge_commit_sha": "7ab2e51deb36c00f090ee0f605434b9c1d466bcf",
+      "merged_at": "2020-11-21T08:17:06Z",
+      "number": 426,
+      "related_issues": [],
+      "sample_paths": [
+        "Makefile",
+        "actor/actor_context_test.go",
+        "cluster/member_list_test.go",
+        "log/string_encoder.go"
+      ],
+      "state": "closed",
+      "title": "Add `make benchmark`",
+      "updated_at": "2020-11-24T03:25:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/426"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 7,
+      "closed_at": "2020-11-21T08:17:43Z",
+      "comments": 0,
+      "created_at": "2020-11-18T18:21:31Z",
+      "head_sha": "b41ba6d801b078efe382f0a97b471de0ffdb7700",
+      "labels": [],
+      "merge_commit_sha": "27a5e6684be66285436460fa51a1102cc1d35b49",
+      "merged_at": "2020-11-21T08:17:43Z",
+      "number": 427,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-metrics/Makefile",
+        "actor/actor_system.go",
+        "cluster/automanaged/automanaged.go",
+        "_examples/cluster-metrics/client/main.go"
+      ],
+      "state": "closed",
+      "title": "fix provider, _examples and cluster.GetClusterKinds",
+      "updated_at": "2020-11-27T03:45:17Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/427"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 16,
+      "closed_at": "2020-11-28T11:46:44Z",
+      "comments": 1,
+      "created_at": "2020-11-23T12:48:53Z",
+      "head_sha": "7320c031472866fb092a42a2494da6e3afa30144",
+      "labels": [],
+      "merge_commit_sha": "00600c112c98993286d879364b1363206f542a69",
+      "merged_at": "2020-11-28T11:46:44Z",
+      "number": 428,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-metrics/Makefile",
+        "cluster/cluster.go",
+        "protobuf/protoc-gen-gograinv2/Makefile",
+        "remote/errors.go"
+      ],
+      "state": "closed",
+      "title": "Add cluster.Call and refactor grain codegen",
+      "updated_at": "2020-12-15T08:30:10Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/428"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 11,
+      "closed_at": "2020-11-28T11:47:01Z",
+      "comments": 0,
+      "created_at": "2020-11-26T11:53:34Z",
+      "head_sha": "618b0650dfbcb4ff99038d9ff9710b7f8d135bbf",
+      "labels": [],
+      "merge_commit_sha": "7802d04516b0c37566dc149fbd93f3b2d6bd6c21",
+      "merged_at": "2020-11-28T11:47:01Z",
+      "number": 429,
+      "related_issues": [],
+      "sample_paths": [
+        "cli/main.go",
+        "cluster/cluster.go",
+        "remote/activator_actor.go",
+        "remote/endpoint_manager.go"
+      ],
+      "state": "closed",
+      "title": "Refactor remote.endpointManager",
+      "updated_at": "2020-11-30T05:11:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/429"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-11-28T11:46:32Z",
+      "comments": 0,
+      "created_at": "2020-11-26T12:10:33Z",
+      "head_sha": "ace860cc3ee30189b653eb6541218155e577ae7c",
+      "labels": [],
+      "merge_commit_sha": "e529f781913a80902dc6263d05bc6c68f6b7fd6f",
+      "merged_at": "2020-11-28T11:46:32Z",
+      "number": 430,
+      "related_issues": [],
+      "sample_paths": [
+        "remote/server_test.go"
+      ],
+      "state": "closed",
+      "title": "fix testcases",
+      "updated_at": "2020-11-30T05:11:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/430"
+    },
+    {
+      "base_branch": "identity_lookup",
+      "changed_files": 7,
+      "closed_at": "2021-04-30T07:05:21Z",
+      "comments": 1,
+      "created_at": "2020-11-27T22:54:57Z",
+      "head_sha": "b221d488aa5be674eb19cb3d1f0de8bcc9e00f65",
+      "labels": [],
+      "merge_commit_sha": "80db82edcf852d270c6359bf9e1df55fe3884a08",
+      "merged_at": "2021-04-30T07:05:20Z",
+      "number": 431,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/cluster.go",
+        "cluster/identity/identity_lookup.go",
+        "cluster/identity/identity_storage_lookup.go",
+        "cluster/identity/identity_storage_worker.go"
+      ],
+      "state": "closed",
+      "title": "Initial port",
+      "updated_at": "2021-04-30T07:05:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/431"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2020-12-08T17:58:03Z",
+      "comments": 2,
+      "created_at": "2020-11-28T21:18:51Z",
+      "head_sha": "bdce4ce5ef051303b40f108dc733af35fedbfdaf",
+      "labels": [],
+      "merge_commit_sha": "ebb41b53f7a3192e81c01be5b76d933ee7d38f66",
+      "merged_at": "2020-12-08T17:58:03Z",
+      "number": 433,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/remote-benchmark/node1/main.go",
+        "remote/endpoint_manager.go",
+        "_examples/remote-benchmark/node2/main.go",
+        "remote/endpoint_reader.go"
+      ],
+      "state": "closed",
+      "title": "Gracefull remote shutdown",
+      "updated_at": "2020-12-08T17:58:03Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/433"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2020-12-13T08:23:34Z",
+      "comments": 1,
+      "created_at": "2020-12-09T16:46:32Z",
+      "head_sha": "7978d6fc3015c45d3ae5bea2516a0696d44bd402",
+      "labels": [],
+      "merge_commit_sha": "a510d3428206c011ba33fb58e3fb10231aff01da",
+      "merged_at": "2020-12-13T08:23:34Z",
+      "number": 434,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/strategy_exponential_backoff.go",
+        "actor/strategy_restarting.go",
+        "actor/supervision_event_test.go"
+      ],
+      "state": "closed",
+      "title": "Fix missing publish SupervisorEvent from SupervisorStrategy handler",
+      "updated_at": "2020-12-13T12:47:47Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/434"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 86,
+      "closed_at": "2020-12-25T11:19:38Z",
+      "comments": 4,
+      "created_at": "2020-12-14T14:00:54Z",
+      "head_sha": "8fb1626726a6002e3df39871c0ed6f66e82aad98",
+      "labels": [],
+      "merge_commit_sha": "2a1b4e9f679378091d7e3cc70f8112bb9516b33d",
+      "merged_at": "2020-12-25T11:19:38Z",
+      "number": 435,
+      "related_issues": [
+        409
+      ],
+      "sample_paths": [
+        "Makefile",
+        "_examples/cluster-metrics/go.mod",
+        "actor/deadletter.go",
+        "cluster/automanaged/automanaged.go"
+      ],
+      "state": "closed",
+      "title": "new cluster partition implementation.",
+      "updated_at": "2021-04-23T12:06:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/435"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2020-12-28T19:02:49Z",
+      "comments": 2,
+      "created_at": "2020-12-28T16:06:31Z",
+      "head_sha": "d991e20010c051ccdb3ca35bfdb98b7d21324d2a",
+      "labels": [],
+      "merge_commit_sha": "7c4c1247d0e90218054fd0ad59ddbec5c134c592",
+      "merged_at": "2020-12-28T19:02:49Z",
+      "number": 437,
+      "related_issues": [],
+      "sample_paths": [
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Update README.md",
+      "updated_at": "2021-04-27T10:51:44Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/437"
+    }
+  ],
+  "limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2020-01-01T00:00:00Z",
+    "created_through": "2020-12-31T23:59:59Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "pulls?state=all&sort=created&direction=desc",
+      "pulls/{number}/files"
+    ],
+    "record_type": "pull_request",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-pull-requests.v1",
+  "source": "github-pull-requests"
+}

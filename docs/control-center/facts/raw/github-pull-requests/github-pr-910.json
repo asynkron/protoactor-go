@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #910 · 2023 · record 910",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-910",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-11-09T04:45:52Z",
+    "created_at": "2023-10-11T23:13:25Z",
+    "head_sha": "dc6ed6b6faedc7317d1d94145589ececfa5e5284",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 910,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-11-09T04:45:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/910"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/net from 0.15.0 to 0.17.0. Closed without merging on 2023-11-09. The target branch was dev.",
+  "title": "PR #910 · Update golang.org/x/net from 0.15.0 to 0.17.0"
+}
