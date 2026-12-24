@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1149 · 2025 · record 1149",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1149",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 43,
+    "closed_at": "2025-08-09T08:25:34Z",
+    "created_at": "2025-08-09T08:11:41Z",
+    "head_sha": "d6959c4496050c9e77f5968eded8a9a4871ab784",
+    "merge_commit_sha": "ed661a4907a15d2eca0d8c9d3c04bae37ad94cb0",
+    "merged": true,
+    "merged_at": "2025-08-09T08:25:34Z",
+    "number": 1149,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-09T08:25:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1149"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Modernize workflows and update Go version. Merged into dev on 2025-08-09.",
+  "title": "PR #1149 · Modernize workflows and update Go version"
+}

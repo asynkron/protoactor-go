@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1003 · 2023 · record 1003",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1003",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2023-12-27T01:51:42Z",
+    "created_at": "2023-12-27T01:44:04Z",
+    "head_sha": "851a1d5c030c8c8ff600fdb4f243df1dca2f2aa5",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1003,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-12-27T01:51:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1003"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add a maximum retry count for cluster requests. Closed without merging on 2023-12-27. The target branch was dev.",
+  "title": "PR #1003 · Add a maximum retry count for cluster requests"
+}

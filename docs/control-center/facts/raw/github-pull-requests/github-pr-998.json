@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #998 · 2023 · record 998",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-998",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-12-20T17:45:06Z",
+    "created_at": "2023-12-20T17:44:57Z",
+    "head_sha": "b0155270bf5a93aa60b82ace8680bbfcf30a7337",
+    "merge_commit_sha": "5ced9c268aef94e6d52380b0b737247a6a9705d9",
+    "merged": true,
+    "merged_at": "2023-12-20T17:45:06Z",
+    "number": 998,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-20T17:45:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/998"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct logging in the grain reentrancy example. Merged into dev on 2023-12-20.",
+  "title": "PR #998 · Correct logging in the grain reentrancy example"
+}

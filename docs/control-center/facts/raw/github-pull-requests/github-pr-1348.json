@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1348 · 2026 · record 1348",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1348",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-22T17:55:28Z",
+    "created_at": "2026-12-22T15:29:37Z",
+    "head_sha": "577c5361e077c86d232e05b1cf491bdb4bae3583",
+    "merge_commit_sha": "1808ac2b0454a6beb76f337c119ed4457d8fe18c",
+    "merged": true,
+    "merged_at": "2026-12-22T17:55:28Z",
+    "number": 1348,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-22T17:55:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1348"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Canvas Changes evidence for the project. Merged into dev on 2026-12-22.",
+  "title": "PR #1348 · Record Canvas Changes evidence for the project"
+}

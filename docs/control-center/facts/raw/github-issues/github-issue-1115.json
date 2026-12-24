@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1115 · 2024 · record 1115",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1115",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:35Z",
+    "closure": {
+      "at": "2026-01-16T18:42:35Z",
+      "commit_sha": null,
+      "event_id": 22102766881
+    },
+    "created_at": "2024-05-21T13:15:07Z",
+    "number": 1115,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed passing Go contexts through actor requests so downstream actors and database operations could share deadlines and tracing data.",
+    "updated_at": "2026-01-16T18:42:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1115"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed passing Go contexts through actor requests so downstream actors and database operations could share deadlines and tracing data. Closed on 2026-01-16.",
+  "title": "Issue #1115 · Context propagation"
+}

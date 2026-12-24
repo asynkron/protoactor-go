@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #967 · 2023 · record 967",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-967",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 14,
+    "closed_at": "2023-11-24T13:31:10Z",
+    "created_at": "2023-11-24T08:10:27Z",
+    "head_sha": "076a6f30c02b0391519c365ac576ec03626aa0cf",
+    "merge_commit_sha": "7f61fcff338c2e6b2bf396922a1fb949396e198e",
+    "merged": true,
+    "merged_at": "2023-11-24T13:31:10Z",
+    "number": 967,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-24T13:31:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/967"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adjust cluster example module definitions used by tests. Merged into dev on 2023-11-24.",
+  "title": "PR #967 · Adjust cluster example module definitions used by tests"
+}

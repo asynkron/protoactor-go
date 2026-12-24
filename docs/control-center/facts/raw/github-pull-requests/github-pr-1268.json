@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1268 · 2025 · record 1268",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1268",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-01-16T17:01:57Z",
+    "created_at": "2025-11-18T04:01:46Z",
+    "head_sha": "d8176acb5c25166cffe7d498130b7aeeed69413c",
+    "merge_commit_sha": "4509d794ae4dcb0c59461d77d9593a4cb3f91fc2",
+    "merged": true,
+    "merged_at": "2026-01-16T17:01:57Z",
+    "number": 1268,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-16T17:01:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1268"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.76.0 to 1.77.0. Merged into dev on 2026-01-16.",
+  "title": "PR #1268 · Update google.golang.org/grpc from 1.76.0 to 1.77.0"
+}

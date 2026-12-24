@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #539 · 2021 · record 539",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-539",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-12-13T04:42:50Z",
+    "created_at": "2021-12-13T04:30:20Z",
+    "head_sha": "680938016b477f56e0f398764db8428a9e0278c4",
+    "merge_commit_sha": "8b163603993ab0d40b7df21fc04c759ae5e5b1b2",
+    "merged": true,
+    "merged_at": "2021-12-13T04:42:50Z",
+    "number": 539,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-12-13T04:47:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/539"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/exporters/prometheus from 0.25.0 to 0.26.0. Merged into dev on 2021-12-13.",
+  "title": "PR #539 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.25.0 to 0.26.0"
+}

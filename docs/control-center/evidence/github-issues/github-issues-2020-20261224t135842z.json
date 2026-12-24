@@ -1,0 +1,727 @@
+{
+  "data": [
+    {
+      "closed_at": "2020-07-14T17:49:16Z",
+      "closure": {
+        "at": "2020-07-14T17:49:16Z",
+        "commit_sha": null,
+        "event_id": 3545255822
+      },
+      "comments": 1,
+      "created_at": "2020-01-29T16:34:39Z",
+      "labels": [],
+      "number": 373,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Joyent triton dependency",
+      "updated_at": "2020-07-14T17:49:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/373"
+    },
+    {
+      "closed_at": "2020-02-21T10:20:59Z",
+      "closure": {
+        "at": "2020-02-21T10:20:59Z",
+        "commit_sha": null,
+        "event_id": 3059972203
+      },
+      "comments": 1,
+      "created_at": "2020-02-20T16:22:40Z",
+      "labels": [],
+      "number": 374,
+      "related_prs": [
+        {
+          "basis": [
+            "referenced_merge_commit",
+            "pr_title"
+          ],
+          "merged_at": "2020-02-21T10:18:13Z",
+          "number": 375,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Cluster: consul provider writes to service-meta but reads from node-meta",
+      "updated_at": "2020-02-21T10:20:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/374"
+    },
+    {
+      "closed_at": "2020-10-07T09:09:56Z",
+      "closure": {
+        "at": "2020-10-07T09:09:56Z",
+        "commit_sha": null,
+        "event_id": 3849438191
+      },
+      "comments": 0,
+      "created_at": "2020-02-24T12:11:48Z",
+      "labels": [],
+      "number": 377,
+      "related_prs": [
+        {
+          "basis": [
+            "referenced_merge_commit",
+            "pr_title"
+          ],
+          "merged_at": "2020-07-29T12:07:18Z",
+          "number": 378,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Consul cluster race-condition: Service re-registration after cluster shutdown",
+      "updated_at": "2020-10-07T09:09:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/377"
+    },
+    {
+      "closed_at": "2026-01-16T18:43:34Z",
+      "closure": {
+        "at": "2026-01-16T18:43:34Z",
+        "commit_sha": null,
+        "event_id": 22102781906
+      },
+      "comments": 5,
+      "created_at": "2020-02-26T11:47:12Z",
+      "labels": [],
+      "number": 379,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": null,
+          "number": 380,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "priority queues?",
+      "updated_at": "2026-01-16T18:43:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/379"
+    },
+    {
+      "closed_at": "2020-11-01T17:30:36Z",
+      "closure": {
+        "at": "2020-11-01T17:30:36Z",
+        "commit_sha": null,
+        "event_id": 3945406631
+      },
+      "comments": 1,
+      "created_at": "2020-03-01T06:24:01Z",
+      "labels": [
+        "question"
+      ],
+      "number": 381,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Are there any benchmark numbers available?",
+      "updated_at": "2020-11-01T17:30:36Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/381"
+    },
+    {
+      "closed_at": "2020-06-19T06:17:56Z",
+      "closure": {
+        "at": "2020-06-19T06:17:56Z",
+        "commit_sha": null,
+        "event_id": 3461104155
+      },
+      "comments": 3,
+      "created_at": "2020-03-10T02:44:17Z",
+      "labels": [],
+      "number": 382,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "panic: protobuf tag not enough fields in PID.p",
+      "updated_at": "2020-06-19T06:17:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/382"
+    },
+    {
+      "closed_at": "2020-06-17T11:07:52Z",
+      "closure": {
+        "at": "2020-06-17T11:07:53Z",
+        "commit_sha": null,
+        "event_id": 3453065828
+      },
+      "comments": 3,
+      "created_at": "2020-05-08T11:01:03Z",
+      "labels": [],
+      "number": 383,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "[Error] An unexpected error when running tests.",
+      "updated_at": "2020-06-17T11:07:53Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/383"
+    },
+    {
+      "closed_at": "2026-01-16T18:43:32Z",
+      "closure": {
+        "at": "2026-01-16T18:43:32Z",
+        "commit_sha": null,
+        "event_id": 22102781426
+      },
+      "comments": 2,
+      "created_at": "2020-06-15T17:37:11Z",
+      "labels": [],
+      "number": 386,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Sender is lost after PersistReceive",
+      "updated_at": "2026-01-16T18:43:32Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/386"
+    },
+    {
+      "closed_at": "2020-08-11T17:17:51Z",
+      "closure": {
+        "at": "2020-08-11T17:17:51Z",
+        "commit_sha": null,
+        "event_id": 3644214481
+      },
+      "comments": 1,
+      "created_at": "2020-07-09T18:22:25Z",
+      "labels": [],
+      "number": 388,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "mailbox.(*defaultMailbox).processMessages use 100% cpu",
+      "updated_at": "2020-08-28T08:03:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/388"
+    },
+    {
+      "closed_at": "2020-08-31T11:48:45Z",
+      "closure": {
+        "at": "2020-08-31T11:48:45Z",
+        "commit_sha": null,
+        "event_id": 3709505501
+      },
+      "comments": 3,
+      "created_at": "2020-07-14T10:59:27Z",
+      "labels": [],
+      "number": 389,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Could an actor has both local address and remote address?",
+      "updated_at": "2020-08-31T11:48:45Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/389"
+    },
+    {
+      "closed_at": "2020-08-24T11:40:12Z",
+      "closure": {
+        "at": "2020-08-24T11:40:12Z",
+        "commit_sha": null,
+        "event_id": 3685024162
+      },
+      "comments": 8,
+      "created_at": "2020-08-12T17:54:20Z",
+      "labels": [],
+      "number": 391,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "PoisonPill stops actors without waiting for the mailbox to be processed",
+      "updated_at": "2022-11-07T12:24:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/391"
+    },
+    {
+      "closed_at": "2021-01-08T08:55:43Z",
+      "closure": {
+        "at": "2021-01-08T08:55:43Z",
+        "commit_sha": null,
+        "event_id": 4183455792
+      },
+      "comments": 2,
+      "created_at": "2020-09-09T10:01:53Z",
+      "labels": [
+        "0. discussion"
+      ],
+      "number": 396,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2020-11-17T07:41:36Z",
+          "number": 423,
+          "state": "closed"
+        },
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2020-11-17T15:17:04Z",
+          "number": 424,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "log: maybe we need a logging library?",
+      "updated_at": "2021-01-08T08:55:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/396"
+    },
+    {
+      "closed_at": "2024-04-08T07:18:19Z",
+      "closure": {
+        "at": "2024-04-08T07:18:19Z",
+        "commit_sha": null,
+        "event_id": 12388036789
+      },
+      "comments": 0,
+      "created_at": "2020-09-29T08:59:47Z",
+      "labels": [],
+      "number": 398,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Way to send periodical messages to actors without tracking",
+      "updated_at": "2024-04-08T07:18:19Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/398"
+    },
+    {
+      "closed_at": "2020-10-06T12:51:16Z",
+      "closure": {
+        "at": "2020-10-06T12:51:16Z",
+        "commit_sha": null,
+        "event_id": 3845254649
+      },
+      "comments": 0,
+      "created_at": "2020-10-06T10:01:06Z",
+      "labels": [],
+      "number": 399,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "cannot use ctx (type *actor.RootContext) as type actor.Context",
+      "updated_at": "2020-10-06T12:51:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/399"
+    },
+    {
+      "closed_at": "2020-10-07T08:14:46Z",
+      "closure": {
+        "at": "2020-10-07T08:14:46Z",
+        "commit_sha": null,
+        "event_id": 3849186631
+      },
+      "comments": 4,
+      "created_at": "2020-10-06T17:17:30Z",
+      "labels": [],
+      "number": 400,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Messages are lost when doing load testing on simple actor",
+      "updated_at": "2020-10-07T08:14:46Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/400"
+    },
+    {
+      "closed_at": "2020-11-11T22:24:32Z",
+      "closure": {
+        "at": "2020-11-11T22:24:32Z",
+        "commit_sha": null,
+        "event_id": 3985903541
+      },
+      "comments": 0,
+      "created_at": "2020-10-06T17:35:17Z",
+      "labels": [],
+      "number": 401,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "scheduler 100% CPU usage",
+      "updated_at": "2020-11-11T22:24:32Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/401"
+    },
+    {
+      "closed_at": "2021-08-15T19:19:16Z",
+      "closure": {
+        "at": "2021-08-15T19:19:16Z",
+        "commit_sha": null,
+        "event_id": 5160051475
+      },
+      "comments": 0,
+      "created_at": "2020-10-06T21:14:56Z",
+      "labels": [],
+      "number": 402,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2021-08-15T19:17:50Z",
+          "number": 506,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Data race remote.ensureConnected()",
+      "updated_at": "2021-08-15T19:19:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/402"
+    },
+    {
+      "closed_at": "2020-11-11T22:24:24Z",
+      "closure": {
+        "at": "2020-11-11T22:24:24Z",
+        "commit_sha": null,
+        "event_id": 3985903219
+      },
+      "comments": 0,
+      "created_at": "2020-10-11T17:22:21Z",
+      "labels": [],
+      "number": 403,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "mailbox.BoundedDropping 100% CPU usage",
+      "updated_at": "2020-11-11T22:24:24Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/403"
+    },
+    {
+      "closed_at": "2026-01-16T18:43:30Z",
+      "closure": {
+        "at": "2026-01-16T18:43:30Z",
+        "commit_sha": null,
+        "event_id": 22102780944
+      },
+      "comments": 4,
+      "created_at": "2020-10-14T05:22:11Z",
+      "labels": [
+        "question",
+        "t:cluster"
+      ],
+      "number": 404,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "How to rolling update protoactor cluster without losing states?",
+      "updated_at": "2026-01-16T18:43:30Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/404"
+    },
+    {
+      "closed_at": "2021-01-08T09:54:37Z",
+      "closure": {
+        "at": "2021-01-08T09:54:37Z",
+        "commit_sha": null,
+        "event_id": 4183671095
+      },
+      "comments": 1,
+      "created_at": "2020-10-15T05:44:19Z",
+      "labels": [],
+      "number": 405,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Is it ok that log.Fatal in actor? It will cause os/process exit.",
+      "updated_at": "2021-01-08T09:54:37Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/405"
+    },
+    {
+      "closed_at": "2022-04-11T16:22:31Z",
+      "closure": {
+        "at": "2022-04-11T16:22:31Z",
+        "commit_sha": null,
+        "event_id": 6410565018
+      },
+      "comments": 11,
+      "created_at": "2020-11-01T09:20:17Z",
+      "labels": [
+        "epic"
+      ],
+      "number": 406,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Align Go implementation with .NET",
+      "updated_at": "2022-04-11T16:22:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/406"
+    },
+    {
+      "closed_at": "2020-11-08T11:32:04Z",
+      "closure": {
+        "at": "2020-11-08T11:32:04Z",
+        "commit_sha": null,
+        "event_id": 3970665423
+      },
+      "comments": 1,
+      "created_at": "2020-11-01T12:53:13Z",
+      "labels": [
+        "2. pick next"
+      ],
+      "number": 407,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_description"
+          ],
+          "merged_at": "2020-11-08T11:32:04Z",
+          "number": 412,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Port ActorSystem",
+      "updated_at": "2020-11-08T11:32:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/407"
+    },
+    {
+      "closed_at": "2021-05-02T16:01:27Z",
+      "closure": {
+        "at": "2021-05-02T16:01:27Z",
+        "commit_sha": null,
+        "event_id": 4674958989
+      },
+      "comments": 7,
+      "created_at": "2020-11-01T17:21:16Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 408,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "IdentityLookup support for Go cluster",
+      "updated_at": "2021-05-02T16:01:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/408"
+    },
+    {
+      "closed_at": "2022-04-05T14:36:39Z",
+      "closure": {
+        "at": "2022-04-05T14:36:40Z",
+        "commit_sha": null,
+        "event_id": 6371843246
+      },
+      "comments": 2,
+      "created_at": "2020-11-01T17:23:18Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 409,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2020-12-25T11:19:38Z",
+          "number": 435,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Port ClusterInit to Go",
+      "updated_at": "2022-04-05T14:36:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/409"
+    },
+    {
+      "closed_at": "2021-05-02T16:03:10Z",
+      "closure": {
+        "at": "2021-05-02T16:03:10Z",
+        "commit_sha": null,
+        "event_id": 4674960551
+      },
+      "comments": 2,
+      "created_at": "2020-11-01T17:25:22Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 410,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Port RequestAsyncStrategy to Go",
+      "updated_at": "2021-05-02T16:03:10Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/410"
+    },
+    {
+      "closed_at": "2022-04-15T14:06:04Z",
+      "closure": {
+        "at": "2022-04-15T14:06:04Z",
+        "commit_sha": null,
+        "event_id": 6440599239
+      },
+      "comments": 8,
+      "created_at": "2020-11-03T21:29:23Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 413,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2020-11-11T16:58:48Z",
+          "number": 418,
+          "state": "closed"
+        },
+        {
+          "basis": [
+            "referenced_merge_commit",
+            "pr_title"
+          ],
+          "merged_at": "2020-11-17T07:42:38Z",
+          "number": 421,
+          "state": "closed"
+        },
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2021-01-22T18:32:14Z",
+          "number": 454,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Update _examples folder to work with the ActorSystem api",
+      "updated_at": "2022-04-15T14:06:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/413"
+    },
+    {
+      "closed_at": "2020-11-08T13:05:14Z",
+      "closure": {
+        "at": "2020-11-08T13:05:14Z",
+        "commit_sha": null,
+        "event_id": 3970731788
+      },
+      "comments": 1,
+      "created_at": "2020-11-03T21:31:44Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 414,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Remove all left over \"Tell\" code/comments and replace with Send",
+      "updated_at": "2020-11-08T13:05:14Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/414"
+    },
+    {
+      "closed_at": "2021-05-02T16:00:50Z",
+      "closure": {
+        "at": "2021-05-02T16:00:50Z",
+        "commit_sha": null,
+        "event_id": 4674958382
+      },
+      "comments": 2,
+      "created_at": "2020-11-08T12:10:52Z",
+      "labels": [
+        "2. pick next",
+        "up for grabs"
+      ],
+      "number": 416,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Copy Proto.Actor .NET proto files to Go",
+      "updated_at": "2021-05-02T16:00:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/416"
+    },
+    {
+      "closed_at": "2020-11-10T09:24:16Z",
+      "closure": {
+        "at": "2020-11-10T09:24:16Z",
+        "commit_sha": null,
+        "event_id": 3977873582
+      },
+      "comments": 0,
+      "created_at": "2020-11-10T05:09:12Z",
+      "labels": [],
+      "number": 422,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Update grain code generator",
+      "updated_at": "2020-11-10T09:24:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/422"
+    },
+    {
+      "closed_at": "2022-04-03T05:05:16Z",
+      "closure": {
+        "at": "2022-04-03T05:05:16Z",
+        "commit_sha": null,
+        "event_id": 6357742858
+      },
+      "comments": 0,
+      "created_at": "2020-11-28T05:13:57Z",
+      "labels": [],
+      "number": 432,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Building Fails: gocb errors following go get",
+      "updated_at": "2022-04-03T05:05:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/432"
+    },
+    {
+      "closed_at": "2020-12-25T14:42:28Z",
+      "closure": {
+        "at": "2020-12-25T14:42:28Z",
+        "commit_sha": null,
+        "event_id": 4149061089
+      },
+      "comments": 1,
+      "created_at": "2020-12-25T14:14:42Z",
+      "labels": [],
+      "number": 436,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "[cluster] member.Alive was removed?",
+      "updated_at": "2020-12-25T14:42:28Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/436"
+    },
+    {
+      "closed_at": "2022-04-05T14:21:33Z",
+      "closure": {
+        "at": "2022-04-05T14:21:33Z",
+        "commit_sha": null,
+        "event_id": 6371704560
+      },
+      "comments": 4,
+      "created_at": "2020-12-30T08:47:46Z",
+      "labels": [],
+      "number": 438,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "can you release a version?",
+      "updated_at": "2022-04-05T14:21:33Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/438"
+    }
+  ],
+  "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2020-01-01T00:00:00Z",
+    "created_through": "2020-12-31T23:59:59Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "issues/{number}/timeline",
+      "commits/{closing_sha}/pulls",
+      "pulls?state=all"
+    ],
+    "record_type": "issue",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-issues.v1",
+  "source": "github-issues"
+}

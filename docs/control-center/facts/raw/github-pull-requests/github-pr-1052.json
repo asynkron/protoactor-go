@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1052 · 2024 · record 1052",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1052",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-12T17:26:36Z",
+    "created_at": "2024-04-12T17:18:32Z",
+    "head_sha": "0529690c649d8e55a5f44abf6ab8380d8dff2e10",
+    "merge_commit_sha": "5e780b534eb53edaa57c49a47e2047cca2179483",
+    "merged": true,
+    "merged_at": "2024-04-12T17:26:36Z",
+    "number": 1052,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-12T17:26:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1052"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-gossip. Merged into dev on 2024-04-12.",
+  "title": "PR #1052 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-gossip"
+}

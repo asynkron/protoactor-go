@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1195 · 2025 · record 1195",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1195",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-13T15:01:29Z",
+    "created_at": "2025-08-13T14:38:15Z",
+    "head_sha": "7a3beb0ee2c66750cff5b130cbac267a33252778",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1195,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-13T15:01:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1195"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Log activation errors in distributed hash manager. Closed without merging on 2025-08-13. The target branch was dev.",
+  "title": "PR #1195 · Log activation errors in distributed hash manager"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1233 · 2025 · record 1233",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1233",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-01-18T09:34:05Z",
+    "created_at": "2025-08-25T07:46:10Z",
+    "head_sha": "da9205d7ee1fca1597e6331719993b51992137d7",
+    "merge_commit_sha": "2e47680661bcdd48873c273cff6a9a84b913cc12",
+    "merged": true,
+    "merged_at": "2026-01-18T09:34:05Z",
+    "number": 1233,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-01-18T09:34:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1233"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle endpoint connection errors. Merged into dev on 2026-01-18.",
+  "title": "PR #1233 · Handle endpoint connection errors"
+}

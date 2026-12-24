@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #476 · 2021 · record 476",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-476",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2021-04-29T20:47:54Z",
+    "created_at": "2021-04-29T16:13:18Z",
+    "head_sha": "964a794f6a2cf81e30caaa8f9a3c9b53eb69c196",
+    "merge_commit_sha": "84c0f3e0e56d7cfd962e88671a6cc889bec87085",
+    "merged": true,
+    "merged_at": "2021-04-29T20:47:54Z",
+    "number": 476,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-29T20:47:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/476"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Introduce ActorSystem configuration for actor and dead letter behavior. Merged into dev on 2021-04-29.",
+  "title": "PR #476 · Introduce ActorSystem configuration for actor and dead letter behavior"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #469 · 2021 · record 469",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-469",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-11T16:21:39Z",
+    "closure": {
+      "at": "2022-04-11T16:21:39Z",
+      "commit_sha": null,
+      "event_id": 6410558341
+    },
+    "created_at": "2021-04-07T03:37:44Z",
+    "number": 469,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue requested a versioned release of protoactor-go for use in an existing project.",
+    "updated_at": "2022-04-11T16:21:39Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/469"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue requested a versioned release of protoactor-go for use in an existing project. Closed on 2022-04-11.",
+  "title": "Issue #469 · Can a version be released?"
+}

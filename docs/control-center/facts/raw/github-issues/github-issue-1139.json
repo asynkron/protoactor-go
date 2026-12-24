@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1139 · 2025 · record 1139",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1139",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-12-23T09:09:48Z",
+    "closure": {
+      "at": "2026-12-23T09:09:48Z",
+      "commit_sha": null,
+      "event_id": 40401517557
+    },
+    "created_at": "2025-01-31T19:05:35Z",
+    "number": 1139,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_title"
+        ],
+        "merged_at": "2026-12-23T09:09:39Z",
+        "number": 1354,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop.",
+    "updated_at": "2026-12-23T09:09:48Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1139"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop. Closed on 2026-12-23. Related PR #1354 merged.",
+  "title": "Issue #1139 · Data Race bug in Actor passivation logic"
+}

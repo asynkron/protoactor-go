@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #430 · 2020 · record 430",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-430",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2020-11-28T11:46:32Z",
+    "created_at": "2020-11-26T12:10:33Z",
+    "head_sha": "ace860cc3ee30189b653eb6541218155e577ae7c",
+    "merge_commit_sha": "e529f781913a80902dc6263d05bc6c68f6b7fd6f",
+    "merged": true,
+    "merged_at": "2020-11-28T11:46:32Z",
+    "number": 430,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-30T05:11:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/430"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Remove map iteration order assumptions from remote server tests. Merged into dev on 2020-11-28.",
+  "title": "PR #430 · Remove map iteration order assumptions from remote server tests"
+}

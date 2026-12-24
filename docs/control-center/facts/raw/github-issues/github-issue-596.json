@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #596 · 2022 · record 596",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-596",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2022-04-14T19:31:27Z",
+    "closure": {
+      "at": "2022-04-14T19:31:27Z",
+      "commit_sha": null,
+      "event_id": 6436817991
+    },
+    "created_at": "2022-04-03T05:08:02Z",
+    "number": 596,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal outlined a Go API update with pluggable identity lookup, configuration options, standard Google protobuf packages and changes to generated grain methods.",
+    "updated_at": "2022-04-14T19:31:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/596"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal outlined a Go API update with pluggable identity lookup, configuration options, standard Google protobuf packages and changes to generated grain methods. Closed on 2022-04-14.",
+  "title": "Issue #596 · Go API and protobuf changes"
+}

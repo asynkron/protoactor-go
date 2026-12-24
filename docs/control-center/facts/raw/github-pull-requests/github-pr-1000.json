@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1000 · 2023 · record 1000",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1000",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-12-24T07:44:20Z",
+    "created_at": "2023-12-21T13:25:32Z",
+    "head_sha": "f6fd42c4f75e73eec4dd8cf3190945d22b27cb1f",
+    "merge_commit_sha": "c93a455f40e1c11bfdb6155f2f25ea25f1731581",
+    "merged": true,
+    "merged_at": "2023-12-24T07:44:20Z",
+    "number": 1000,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-24T07:44:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1000"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct a typo in the actor package documentation. Merged into dev on 2023-12-24.",
+  "title": "PR #1000 · Correct a typo in the actor package documentation"
+}

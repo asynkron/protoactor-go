@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1223 · 2025 · record 1223",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1223",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-25T06:47:56Z",
+    "created_at": "2025-08-25T06:41:14Z",
+    "head_sha": "05bdf3af04939cb949ce3bb973ef15f2d7e677bc",
+    "merge_commit_sha": "6a478c88686a05c4def752b096daf3994749675f",
+    "merged": true,
+    "merged_at": "2025-08-25T06:47:56Z",
+    "number": 1223,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T06:47:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1223"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Validate serializer ID range before serialization. Merged into dev on 2025-08-25.",
+  "title": "PR #1223 · Validate serializer ID range before serialization"
+}

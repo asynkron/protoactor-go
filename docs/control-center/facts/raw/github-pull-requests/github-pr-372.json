@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #372 · 2020 · record 372",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-372",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 183,
+    "closed_at": "2020-01-23T22:20:39Z",
+    "created_at": "2020-01-23T22:20:27Z",
+    "head_sha": "7d301cea173e1beff86b5192ea12552856bb7d2f",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 372,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2020-01-23T22:20:39Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/372"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Synchronize the fork with upstream actor, cluster and example changes. Closed without merging on 2020-01-23. The target branch was dev.",
+  "title": "PR #372 · Synchronize the fork with upstream actor, cluster and example changes"
+}

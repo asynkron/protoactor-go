@@ -1,0 +1,34 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #869 · 2023 · record 869",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-869",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-07-20T16:02:12Z",
+    "created_at": "2023-07-20T15:56:16Z",
+    "head_sha": "3b65335dfbb7ec6ec5edb9d0ac69a88b491781af",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 869,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-07-20T16:02:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/869"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Upgrade the OpenTelemetry Go module. Closed without merging on 2023-07-20. The target branch was dev.",
+  "title": "PR #869 · Upgrade the OpenTelemetry Go module"
+}

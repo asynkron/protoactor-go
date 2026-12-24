@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1190 · 2025 · record 1190",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1190",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 18,
+    "closed_at": "2025-08-13T10:22:32Z",
+    "created_at": "2025-08-13T10:14:13Z",
+    "head_sha": "ffb5824a0f7dd23ee20f4c490011a4607a17a2bf",
+    "merge_commit_sha": "bc3f8582807552284c3b4132fc0d1645d3df8ebf",
+    "merged": true,
+    "merged_at": "2025-08-13T10:22:31Z",
+    "number": 1190,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T10:22:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1190"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Introduce Future interface for protoactor-go. Merged into dev on 2025-08-13.",
+  "title": "PR #1190 · Introduce Future interface for protoactor-go"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #987 · 2023 · record 987",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-987",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 15,
+    "closed_at": "2023-12-16T16:20:40Z",
+    "created_at": "2023-12-16T16:16:02Z",
+    "head_sha": "661566df9e35eab16421642b4b0d4dddad35f78c",
+    "merge_commit_sha": "a46b643054a8b65af9ab9725e0315483f0c64d00",
+    "merged": true,
+    "merged_at": "2023-12-16T16:20:40Z",
+    "number": 987,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-16T16:20:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/987"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refresh generated protobuf and grain bindings. Merged into dev on 2023-12-16.",
+  "title": "PR #987 · Refresh generated protobuf and grain bindings"
+}

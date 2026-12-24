@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1008 · 2023 · record 1008",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1008",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2023-12-28T13:14:24Z",
+    "created_at": "2023-12-28T07:09:18Z",
+    "head_sha": "6d4a8c599703e15f989b49f52af77e8a33d373bb",
+    "merge_commit_sha": "742c8583d79570e3f4833ea7bcdc9c6b69282008",
+    "merged": true,
+    "merged_at": "2023-12-28T13:14:24Z",
+    "number": 1008,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-29T00:49:03Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1008"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Require protobuf messages for remote delivery. Merged into dev on 2023-12-28.",
+  "title": "PR #1008 · Require protobuf messages for remote delivery"
+}

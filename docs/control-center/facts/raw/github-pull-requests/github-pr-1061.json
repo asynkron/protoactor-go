@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1061 · 2024 · record 1061",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1061",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-12T17:28:49Z",
+    "created_at": "2024-04-12T17:24:30Z",
+    "head_sha": "4a221761423d1ae6fb3811dc3b0931423b46fefb",
+    "merge_commit_sha": "64e6faca4786869e469246c5c962c05a48a2c852",
+    "merged": true,
+    "merged_at": "2024-04-12T17:28:49Z",
+    "number": 1061,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-12T17:28:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1061"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-activate. Merged into dev on 2024-04-12.",
+  "title": "PR #1061 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-activate"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #856 · 2023 · record 856",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-856",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-09-14T06:06:57Z",
+    "closure": {
+      "at": "2023-09-14T06:06:57Z",
+      "commit_sha": null,
+      "event_id": 10367538677
+    },
+    "created_at": "2023-07-16T09:13:36Z",
+    "number": 856,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for upgrading OpenTelemetry to v1.16.0 and adapting metric recording to its revised attribute API.",
+    "updated_at": "2023-09-14T06:06:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/856"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for upgrading OpenTelemetry to v1.16.0 and adapting metric recording to its revised attribute API. Closed on 2023-09-14.",
+  "title": "Issue #856 · Update OpenTelemetry to latest version"
+}

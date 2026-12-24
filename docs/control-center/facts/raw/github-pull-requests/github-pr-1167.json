@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1167 · 2025 · record 1167",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1167",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-12T17:31:00Z",
+    "created_at": "2025-08-12T17:23:55Z",
+    "head_sha": "206af542b416de111bc98bfcff57558cc603116b",
+    "merge_commit_sha": "4dea0e60fec00822a71c588c1b469055720e3440",
+    "merged": true,
+    "merged_at": "2025-08-12T17:31:00Z",
+    "number": 1167,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:31:00Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1167"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Count only timed-out futures in timeout metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1167 · Count only timed-out futures in timeout metrics"
+}

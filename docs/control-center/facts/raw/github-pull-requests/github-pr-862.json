@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #862 · 2023 · record 862",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-862",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-07-21T10:11:41Z",
+    "created_at": "2023-07-19T04:36:28Z",
+    "head_sha": "5cbc2505bfd8be52cdadf28f08d0dd3d4e173b66",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 862,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-07-21T10:11:44Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/862"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/stretchr/testify from 1.8.2 to 1.8.4. Closed without merging on 2023-07-21. The target branch was dev.",
+  "title": "PR #862 · Update github.com/stretchr/testify from 1.8.2 to 1.8.4"
+}

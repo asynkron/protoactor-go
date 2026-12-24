@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1041 · 2024 · record 1041",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1041",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2024-03-22T01:42:41Z",
+    "created_at": "2024-03-21T06:22:42Z",
+    "head_sha": "70165d42279757101c8bfa4fea74da2da532124f",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1041,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-03-30T05:14:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1041"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Reduce warnings in cluster configuration, consensus and gossip code. Closed without merging on 2024-03-22. The target branch was dev.",
+  "title": "PR #1041 · Reduce warnings in cluster configuration, consensus and gossip code"
+}

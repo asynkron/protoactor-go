@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #800 · 2023 · record 800",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-800",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-08T07:08:23Z",
+    "closure": {
+      "at": "2024-04-08T07:08:23Z",
+      "commit_sha": null,
+      "event_id": 12387919645
+    },
+    "created_at": "2023-02-06T10:18:14Z",
+    "number": 800,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a cluster request returning both a successful response and a timeout error and proposed exiting the request loop after success.",
+    "updated_at": "2024-04-08T07:08:23Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/800"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a cluster request returning both a successful response and a timeout error and proposed exiting the request loop after success. Closed on 2024-04-08.",
+  "title": "Issue #800 · Cluster Request return successful result but err is not nil"
+}

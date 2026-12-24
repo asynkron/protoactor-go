@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #693 · 2022 · record 693",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-693",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-08-24T04:08:03Z",
+    "created_at": "2022-07-13T04:10:06Z",
+    "head_sha": "8b9dc5f71d7553c1118c32a6f1a892fe020900c6",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 693,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-08-24T04:08:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/693"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.46.2 to 1.48.0. Closed without merging on 2022-08-24. The target branch was dev.",
+  "title": "PR #693 · Update google.golang.org/grpc from 1.46.2 to 1.48.0"
+}

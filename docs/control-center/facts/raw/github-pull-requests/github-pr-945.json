@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #945 · 2023 · record 945",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-945",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2023-11-21T17:22:10Z",
+    "created_at": "2023-11-21T17:22:03Z",
+    "head_sha": "711c740ecf9c7535af569e4ce507d26661e78737",
+    "merge_commit_sha": "9bfcb735c05142632e860bc7502556b9434a47ac",
+    "merged": true,
+    "merged_at": "2023-11-21T17:22:10Z",
+    "number": 945,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-21T17:22:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/945"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document how to run actor examples, including AutoRespond and dead letters. Merged into dev on 2023-11-21.",
+  "title": "PR #945 · Document how to run actor examples, including AutoRespond and dead letters"
+}

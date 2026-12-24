@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #974 · 2023 · record 974",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-974",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-11-28T06:17:42Z",
+    "created_at": "2023-11-28T01:08:07Z",
+    "head_sha": "070cd744871669aae20bfc1e7d32436006963c22",
+    "merge_commit_sha": "5a4c26263f7c0791daaafe1525518c20e9bd0088",
+    "merged": true,
+    "merged_at": "2023-11-28T06:17:42Z",
+    "number": 974,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-28T06:17:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/974"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Remove unnecessary whitespace from generated Go grain code. Merged into dev on 2023-11-28.",
+  "title": "PR #974 · Remove unnecessary whitespace from generated Go grain code"
+}

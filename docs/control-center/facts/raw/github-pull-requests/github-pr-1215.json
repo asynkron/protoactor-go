@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1215 · 2025 · record 1215",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1215",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-21T19:20:37Z",
+    "created_at": "2025-08-21T19:14:14Z",
+    "head_sha": "febe1866e0f7299d63726e818de1c1453cd0b7db",
+    "merge_commit_sha": "8f2afd838c4ac11b1b1cc42a2e4b97a40f9ad86d",
+    "merged": true,
+    "merged_at": "2025-08-21T19:20:37Z",
+    "number": 1215,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-21T19:20:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1215"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Make remote metrics test deterministic. Merged into dev on 2025-08-21.",
+  "title": "PR #1215 · Make remote metrics test deterministic"
+}

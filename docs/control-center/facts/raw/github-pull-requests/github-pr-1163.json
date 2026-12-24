@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1163 · 2025 · record 1163",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1163",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2025-08-12T16:55:22Z",
+    "created_at": "2025-08-12T16:47:24Z",
+    "head_sha": "4f731887d6c69ed743155abfc39c71d0930d3478",
+    "merge_commit_sha": "b1c970bc0cd35d1c6a0b06ac343aed97d8506279",
+    "merged": true,
+    "merged_at": "2025-08-12T16:55:22Z",
+    "number": 1163,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T16:55:22Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1163"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Instrument core actor metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1163 · Instrument core actor metrics"
+}

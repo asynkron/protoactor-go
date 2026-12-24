@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #893 · 2023 · record 893",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-893",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-09-16T13:58:36Z",
+    "created_at": "2023-09-14T04:29:18Z",
+    "head_sha": "f2136f40e5678ac7790996391962815723965ff5",
+    "merge_commit_sha": "b14bb1f51af620681df03f9eb354a13ca6a1af05",
+    "merged": true,
+    "merged_at": "2023-09-16T13:58:36Z",
+    "number": 893,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-09-16T13:58:44Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/893"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1. Merged into dev on 2023-09-16.",
+  "title": "PR #893 · Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1"
+}

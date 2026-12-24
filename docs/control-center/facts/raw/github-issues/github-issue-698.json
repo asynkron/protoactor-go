@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #698 · 2022 · record 698",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-698",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-08T07:17:14Z",
+    "closure": {
+      "at": "2024-04-08T07:17:14Z",
+      "commit_sha": null,
+      "event_id": 12388024567
+    },
+    "created_at": "2022-07-21T04:22:57Z",
+    "number": 698,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked how to count pending user messages in a local actor mailbox through its PID without maintaining a fork.",
+    "updated_at": "2024-04-08T07:17:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/698"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked how to count pending user messages in a local actor mailbox through its PID without maintaining a fork. Closed on 2024-04-08.",
+  "title": "Issue #698 · How to get UserMessageCount in mailbox of local pids?"
+}

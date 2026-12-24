@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #455 · 2021 · record 455",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-455",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2021-01-25T12:17:23Z",
+    "created_at": "2021-01-25T09:53:27Z",
+    "head_sha": "43f2e2ff1fa3b154a6a193e1c7ce9ca3244caf41",
+    "merge_commit_sha": "bab29b9c335d46ad2f0ffaafdec40300eea16115",
+    "merged": true,
+    "merged_at": "2021-01-25T12:17:23Z",
+    "number": 455,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-23T12:12:03Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/455"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update dependencies for the etcd provider. Merged into dev on 2021-01-25.",
+  "title": "PR #455 · Update dependencies for the etcd provider"
+}

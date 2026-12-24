@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #921 · 2023 · record 921",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-921",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-11-23T17:54:05Z",
+    "created_at": "2023-10-25T22:03:18Z",
+    "head_sha": "17fea72bba54de03b5e326e1ecd0fac31a99f73f",
+    "merge_commit_sha": "8d20efd1be749319d0e7486c85ddd55467057fac",
+    "merged": true,
+    "merged_at": "2023-11-23T17:54:05Z",
+    "number": 921,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-23T17:54:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/921"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.46.2 to 1.56.3 in /_examples/remote-advertised-address. Merged into dev on 2023-11-23.",
+  "title": "PR #921 · Update google.golang.org/grpc from 1.46.2 to 1.56.3 in /_examples/remote-advertised-address"
+}

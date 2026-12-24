@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1277 · 2026 · record 1277",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1277",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T16:23:49Z",
+    "closure": {
+      "at": "2026-01-16T16:23:50Z",
+      "commit_sha": null,
+      "event_id": 22099928457
+    },
+    "created_at": "2026-01-16T15:53:27Z",
+    "number": 1277,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2026-01-16T16:23:48Z",
+        "number": 1278,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report flagged failed Dependabot workflow runs on the dev branch for an x/crypto security update.",
+    "updated_at": "2026-01-16T16:23:49Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1277"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report flagged failed Dependabot workflow runs on the dev branch for an x/crypto security update. Closed on 2026-01-16. Related PR #1278 merged.",
+  "title": "Issue #1277 · CI on dev shows failing Dependabot Updates runs (x/crypto security update)"
+}

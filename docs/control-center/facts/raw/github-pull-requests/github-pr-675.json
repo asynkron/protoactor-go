@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #675 · 2022 · record 675",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-675",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-05-28T09:00:17Z",
+    "created_at": "2022-05-27T04:07:06Z",
+    "head_sha": "b9577e110ac9d63c99c85601fe79b95841939d9e",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 675,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-05-28T09:00:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/675"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/apimachinery from 0.24.0 to 0.24.1. Closed without merging on 2022-05-28. The target branch was dev.",
+  "title": "PR #675 · Update k8s.io/apimachinery from 0.24.0 to 0.24.1"
+}

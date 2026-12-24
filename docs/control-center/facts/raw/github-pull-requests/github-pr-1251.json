@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1251 · 2025 · record 1251",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1251",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-10-08T16:21:36Z",
+    "created_at": "2025-09-22T04:01:53Z",
+    "head_sha": "615f92e03ec1f9125c219459509749d3dc029333",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1251,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-10-08T16:21:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1251"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.etcd.io/etcd/client/v3 from 3.6.4 to 3.6.5. Closed without merging on 2025-10-08. The target branch was dev.",
+  "title": "PR #1251 · Update go.etcd.io/etcd/client/v3 from 3.6.4 to 3.6.5"
+}

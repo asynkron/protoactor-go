@@ -1,0 +1,203 @@
+{
+  "data": [
+    {
+      "closed_at": "2026-12-24T00:43:20Z",
+      "closure": {
+        "at": "2026-12-24T00:43:20Z",
+        "commit_sha": null,
+        "event_id": 40508167500
+      },
+      "comments": 0,
+      "created_at": "2026-01-16T11:07:51Z",
+      "labels": [],
+      "number": 1273,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "Roadmap",
+      "updated_at": "2026-12-24T00:43:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1273"
+    },
+    {
+      "closed_at": "2026-01-16T20:06:25Z",
+      "closure": {
+        "at": "2026-01-16T20:06:25Z",
+        "commit_sha": null,
+        "event_id": 22104418938
+      },
+      "comments": 5,
+      "created_at": "2026-01-16T11:31:10Z",
+      "labels": [],
+      "number": 1274,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "TODO",
+      "updated_at": "2026-01-16T20:06:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1274"
+    },
+    {
+      "closed_at": "2026-01-16T15:06:23Z",
+      "closure": {
+        "at": "2026-01-16T15:06:23Z",
+        "commit_sha": "0e83d423e3a47c1645eecaabe21018f38a8d3ff7",
+        "event_id": 22098194010
+      },
+      "comments": 0,
+      "created_at": "2026-01-16T14:54:10Z",
+      "labels": [
+        "bug"
+      ],
+      "number": 1275,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "closing_commit"
+          ],
+          "merged_at": "2026-01-16T15:06:22Z",
+          "number": 1276,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "CI: QuickDup workflow fails on dev (unsupported --exclude flag)",
+      "updated_at": "2026-01-16T15:06:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1275"
+    },
+    {
+      "closed_at": "2026-01-16T16:23:49Z",
+      "closure": {
+        "at": "2026-01-16T16:23:50Z",
+        "commit_sha": null,
+        "event_id": 22099928457
+      },
+      "comments": 3,
+      "created_at": "2026-01-16T15:53:27Z",
+      "labels": [
+        "investigate",
+        "security"
+      ],
+      "number": 1277,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_description"
+          ],
+          "merged_at": "2026-01-16T16:23:48Z",
+          "number": 1278,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "CI on dev shows failing Dependabot Updates runs (x/crypto security update)",
+      "updated_at": "2026-01-16T16:23:49Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1277"
+    },
+    {
+      "closed_at": "2026-12-24T00:43:14Z",
+      "closure": {
+        "at": "2026-12-24T00:43:14Z",
+        "commit_sha": null,
+        "event_id": 40508158553
+      },
+      "comments": 0,
+      "created_at": "2026-01-16T21:11:15Z",
+      "labels": [],
+      "number": 1279,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2026-01-18T09:22:58Z",
+          "number": 1258,
+          "state": "closed"
+        },
+        {
+          "basis": [
+            "timeline_cross_reference"
+          ],
+          "merged_at": "2026-01-18T05:18:10Z",
+          "number": 1280,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "TODO",
+      "updated_at": "2026-12-24T00:43:14Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1279"
+    },
+    {
+      "closed_at": "2026-10-15T17:34:06Z",
+      "closure": {
+        "at": "2026-10-15T17:34:06Z",
+        "commit_sha": null,
+        "event_id": 33359897288
+      },
+      "comments": 0,
+      "created_at": "2026-04-14T23:51:13Z",
+      "labels": [],
+      "number": 1325,
+      "related_prs": [],
+      "state": "closed",
+      "state_reason": "not_planned",
+      "title": "remote: empty sender addresses from C# peers are never restored, breaking cross-language reply routing",
+      "updated_at": "2026-10-15T17:34:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1325"
+    },
+    {
+      "closed_at": "2026-12-23T00:37:52Z",
+      "closure": {
+        "at": "2026-12-23T00:37:52Z",
+        "commit_sha": null,
+        "event_id": 40352946242
+      },
+      "comments": 2,
+      "created_at": "2026-05-12T03:41:53Z",
+      "labels": [
+        "bug",
+        "t:remoting"
+      ],
+      "number": 1327,
+      "related_prs": [
+        {
+          "basis": [
+            "timeline_cross_reference",
+            "pr_title"
+          ],
+          "merged_at": "2026-12-23T00:37:46Z",
+          "number": 1356,
+          "state": "closed"
+        }
+      ],
+      "state": "closed",
+      "state_reason": "completed",
+      "title": "SenderMiddleware on RootContext crashes EndpointWriter with envelope-wrapped *remoteDeliver",
+      "updated_at": "2026-12-23T00:37:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/issues/1327"
+    }
+  ],
+  "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2026-01-01T00:00:00Z",
+    "created_through": "2026-12-24T13:58:42Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "issues/{number}/timeline",
+      "commits/{closing_sha}/pulls",
+      "pulls?state=all"
+    ],
+    "record_type": "issue",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-issues.v1",
+  "source": "github-issues"
+}

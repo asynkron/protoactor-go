@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #439 · 2021 · record 439",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-439",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-01-04T22:33:37Z",
+    "created_at": "2021-01-04T22:29:05Z",
+    "head_sha": "813112857cc00bb09b88639f72fc6ff155bd16f5",
+    "merge_commit_sha": "60f8010961442dacc59a1b158ae2de3694bd737b",
+    "merged": true,
+    "merged_at": "2021-01-04T22:33:37Z",
+    "number": 439,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-01-04T22:33:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/439"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Create Dependabot config file. Merged into dev on 2021-01-04.",
+  "title": "PR #439 · Create Dependabot config file"
+}

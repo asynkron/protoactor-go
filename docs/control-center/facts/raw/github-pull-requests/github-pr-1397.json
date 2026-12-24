@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1397 · 2026 · record 1397",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1397",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T15:49:36Z",
+    "created_at": "2026-12-23T15:27:52Z",
+    "head_sha": "8945d22bb46efc7c1156e9318eed200a30961446",
+    "merge_commit_sha": "77096b81cc4f388fd9311e7cfe57d455e6d19aaa",
+    "merged": true,
+    "merged_at": "2026-12-23T15:49:36Z",
+    "number": 1397,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T15:49:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1397"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Coverage evidence for the project. Merged into dev on 2026-12-23.",
+  "title": "PR #1397 · Record Coverage evidence for the project"
+}

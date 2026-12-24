@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1335 · 2026 · record 1335",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1335",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 24,
+    "closed_at": "2026-12-20T09:00:40Z",
+    "created_at": "2026-12-15T11:59:31Z",
+    "head_sha": "448f493ac44286c4534a1b7164bc65afe9c9a679",
+    "merge_commit_sha": "ca9d911786325cf24dc2939dfd39a4d4e63c9b68",
+    "merged": true,
+    "merged_at": "2026-12-20T09:00:40Z",
+    "number": 1335,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-20T09:00:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1335"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Fix mailbox spin loop, router panics/races, and runtime safety bugs. Merged into dev on 2026-12-20.",
+  "title": "PR #1335 · Fix mailbox spin loop, router panics/races, and runtime safety bugs"
+}

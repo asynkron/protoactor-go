@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #394 · 2020 · record 394",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-394",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2020-11-08T12:41:47Z",
+    "created_at": "2020-08-21T15:13:57Z",
+    "head_sha": "65322fd536bdfbbae2be174906a84340de6503c1",
+    "merge_commit_sha": "a18b557e74c67bec20d4d9ab116957ae55811211",
+    "merged": true,
+    "merged_at": "2020-11-08T12:41:47Z",
+    "number": 394,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-08T12:41:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/394"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add an automanaged cluster provider. Merged into dev on 2020-11-08.",
+  "title": "PR #394 · Add an automanaged cluster provider"
+}

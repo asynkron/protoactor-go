@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1153 · 2025 · record 1153",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1153",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-11T16:59:58Z",
+    "created_at": "2025-08-11T16:53:45Z",
+    "head_sha": "e87dba5e54c300c77ecfd682989889a5453b1237",
+    "merge_commit_sha": "22466480bdc5d80adce20f8fb2aaa901f34d0cd8",
+    "merged": true,
+    "merged_at": "2025-08-11T16:59:58Z",
+    "number": 1153,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-11T16:59:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1153"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Ensure DeadLetterResponse carries target PID. Merged into dev on 2025-08-11.",
+  "title": "PR #1153 · Ensure DeadLetterResponse carries target PID"
+}

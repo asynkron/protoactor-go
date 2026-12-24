@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1351 · 2026 · record 1351",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1351",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2026-12-22T17:41:34Z",
+    "created_at": "2026-12-22T17:35:11Z",
+    "head_sha": "69fcb05a3731134946e0a9f3903daf0ea1c8977a",
+    "merge_commit_sha": "fa3d7e87999f35ad178d7280403cdc3e920cac72",
+    "merged": true,
+    "merged_at": "2026-12-22T17:41:34Z",
+    "number": 1351,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-22T17:41:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1351"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add make quality and Go test evidence for Faktorial. Merged into dev on 2026-12-22.",
+  "title": "PR #1351 · Add make quality and Go test evidence for Faktorial"
+}

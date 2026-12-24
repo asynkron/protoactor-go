@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1273 · 2026 · record 1273",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1273",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-12-24T00:43:20Z",
+    "closure": {
+      "at": "2026-12-24T00:43:20Z",
+      "commit_sha": null,
+      "event_id": 40508167500
+    },
+    "created_at": "2026-01-16T11:07:51Z",
+    "number": 1273,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The roadmap identified etcd node rejoining and persistence reply ordering as priorities and listed request headers as a planned feature.",
+    "updated_at": "2026-12-24T00:43:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1273"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The roadmap identified etcd node rejoining and persistence reply ordering as priorities and listed request headers as a planned feature. Closed on 2026-12-24.",
+  "title": "Issue #1273 · Roadmap for cluster recovery, persistence and headers"
+}

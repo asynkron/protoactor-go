@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #416 · 2020 · record 416",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-416",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-05-02T16:00:50Z",
+    "closure": {
+      "at": "2021-05-02T16:00:50Z",
+      "commit_sha": null,
+      "event_id": 4674958382
+    },
+    "created_at": "2020-11-08T12:10:52Z",
+    "number": 416,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The proposal called for copying the .NET Protocol Buffers definitions into the Go project to align the two APIs.",
+    "updated_at": "2021-05-02T16:00:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/416"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The proposal called for copying the .NET Protocol Buffers definitions into the Go project to align the two APIs. Closed on 2021-05-02.",
+  "title": "Issue #416 · Copy Proto.Actor .NET proto files to Go"
+}

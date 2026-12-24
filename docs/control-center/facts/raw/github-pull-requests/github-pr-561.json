@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #561 · 2022 · record 561",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-561",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2022-02-11T19:18:03Z",
+    "created_at": "2022-02-09T14:46:10Z",
+    "head_sha": "4a89a5af09be6bb4272db67bd5154a9bad289e3d",
+    "merge_commit_sha": "af7c42a5a0cce45147998fd25893b83f5fbcc408",
+    "merged": true,
+    "merged_at": "2022-02-11T19:18:03Z",
+    "number": 561,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-02-11T19:18:03Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/561"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refactor event stream subscriptions and dispatch. Merged into dev on 2022-02-11.",
+  "title": "PR #561 · Refactor event stream subscriptions and dispatch"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #429 · 2020 · record 429",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-429",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 11,
+    "closed_at": "2020-11-28T11:47:01Z",
+    "created_at": "2020-11-26T11:53:34Z",
+    "head_sha": "618b0650dfbcb4ff99038d9ff9710b7f8d135bbf",
+    "merge_commit_sha": "7802d04516b0c37566dc149fbd93f3b2d6bd6c21",
+    "merged": true,
+    "merged_at": "2020-11-28T11:47:01Z",
+    "number": 429,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-30T05:11:39Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/429"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refactor remote.endpointManager. Merged into dev on 2020-11-28.",
+  "title": "PR #429 · Refactor remote.endpointManager"
+}

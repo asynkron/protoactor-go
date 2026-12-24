@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1203 · 2025 · record 1203",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1203",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-13T19:40:40Z",
+    "created_at": "2025-08-13T18:53:05Z",
+    "head_sha": "b74b493e49635a30574b6980b62e0eebdf9bcdb7",
+    "merge_commit_sha": "988f4d082b3f75dd3bf91c72e36f74986fb0e415",
+    "merged": true,
+    "merged_at": "2025-08-13T19:40:40Z",
+    "number": 1203,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T19:40:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1203"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add remote and cluster reconnection tests. Merged into dev on 2025-08-13.",
+  "title": "PR #1203 · Add remote and cluster reconnection tests"
+}

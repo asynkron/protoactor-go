@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1130 · 2024 · record 1130",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1130",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2024-08-22T20:23:45Z",
+    "created_at": "2024-08-17T19:30:10Z",
+    "head_sha": "f3ded6fd4b95219d1c4382b4fde22c1b2bf8a6f9",
+    "merge_commit_sha": "3c0e61ca19c98427692686c5367893050d41e9bf",
+    "merged": true,
+    "merged_at": "2024-08-22T20:23:45Z",
+    "number": 1130,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1108
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-08-22T20:23:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1130"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address concurrent access to actor counts by cluster gossip and placement. Merged into dev on 2024-08-22. Related issue #1108.",
+  "title": "PR #1130 · Address concurrent access to actor counts by cluster gossip and placement"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1213 · 2025 · record 1213",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1213",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2025-08-21T18:03:09Z",
+    "created_at": "2025-08-21T17:53:54Z",
+    "head_sha": "b28f8fca2cca6966c44b931ed00663c1f232b23a",
+    "merge_commit_sha": "eb38157e306f1974d99e7eb47fb1e31948244975",
+    "merged": true,
+    "merged_at": "2025-08-21T18:03:09Z",
+    "number": 1213,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-21T18:03:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1213"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add TestKit utilities for actor testing. Merged into dev on 2025-08-21.",
+  "title": "PR #1213 · Add TestKit utilities for actor testing"
+}

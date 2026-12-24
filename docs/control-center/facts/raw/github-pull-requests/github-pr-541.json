@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #541 · 2021 · record 541",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-541",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-12-15T04:16:17Z",
+    "created_at": "2021-12-15T04:15:00Z",
+    "head_sha": "d0d8793c39228da66b534e62a0d4ec0536426d75",
+    "merge_commit_sha": "8c607b521af66ebb83cecf2373135717445c7394",
+    "merged": true,
+    "merged_at": "2021-12-15T04:16:16Z",
+    "number": 541,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-12-15T04:16:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/541"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/grpc from 1.42.0 to 1.43.0. Merged into dev on 2021-12-15.",
+  "title": "PR #541 · Update google.golang.org/grpc from 1.42.0 to 1.43.0"
+}

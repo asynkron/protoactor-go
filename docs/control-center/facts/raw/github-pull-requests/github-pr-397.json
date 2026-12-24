@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #397 · 2020 · record 397",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-397",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2020-11-01T09:20:37Z",
+    "created_at": "2020-09-27T11:34:10Z",
+    "head_sha": "e80855a7443f3c9ae187379453a7857712072df8",
+    "merge_commit_sha": "3e0453221d1608251b7abc811732d58c78c19f33",
+    "merged": true,
+    "merged_at": "2020-11-01T09:20:37Z",
+    "number": 397,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-01T09:20:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/397"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Include timestamps and prefixes in the log encoder. Merged into dev on 2020-11-01.",
+  "title": "PR #397 · Include timestamps and prefixes in the log encoder"
+}

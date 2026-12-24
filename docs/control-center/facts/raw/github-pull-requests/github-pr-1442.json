@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1442 · 2026 · record 1442",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1442",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 20,
+    "closed_at": "2026-12-24T12:31:58Z",
+    "created_at": "2026-12-24T11:07:45Z",
+    "head_sha": "13f6987de88bc7922a755be88fb511b8553a82a6",
+    "merge_commit_sha": "8fb0f0ccc3ab7e305371cd5eb93e6002620b64ad",
+    "merged": true,
+    "merged_at": "2026-12-24T12:31:58Z",
+    "number": 1442,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T12:31:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1442"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Collect correlated OpenTelemetry traces and logs from benchmark apps. Merged into dev on 2026-12-24.",
+  "title": "PR #1442 · Collect correlated OpenTelemetry traces and logs from benchmark apps"
+}

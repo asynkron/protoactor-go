@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #523 · 2021 · record 523",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-523",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-11-29T19:59:09Z",
+    "created_at": "2021-11-19T13:34:37Z",
+    "head_sha": "1f0bbf39439ba5e6bfc52b7f0dcf38caf1691427",
+    "merge_commit_sha": "e121461b295c3dbb1918a9b6129f1cf2bb30b52d",
+    "merged": true,
+    "merged_at": "2021-11-29T19:59:09Z",
+    "number": 523,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      522
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-11-29T19:59:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/523"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Allow disabling the default standard error logger. Merged into dev on 2021-11-29. Related issue #522.",
+  "title": "PR #523 · Allow disabling the default standard error logger"
+}

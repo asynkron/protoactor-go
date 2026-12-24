@@ -1,0 +1,3588 @@
+{
+  "data": [
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-20T04:06:42Z",
+      "comments": 0,
+      "created_at": "2022-01-20T04:06:00Z",
+      "head_sha": "a02652e3e2171f76885a2772fd19effa75a364d0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "3c085164f696bb8dad375f1b579af284a7dbf8e8",
+      "merged_at": "2022-01-20T04:06:42Z",
+      "number": 547,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/apimachinery from 0.23.1 to 0.23.2",
+      "updated_at": "2022-01-20T04:06:51Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/547"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-20T04:09:02Z",
+      "comments": 1,
+      "created_at": "2022-01-20T04:06:08Z",
+      "head_sha": "bd7130de2367fe95ebad4eb57aa32901429d4a91",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 548,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/api from 0.23.1 to 0.23.2",
+      "updated_at": "2022-01-20T04:09:03Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/548"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-20T04:08:12Z",
+      "comments": 0,
+      "created_at": "2022-01-20T04:06:12Z",
+      "head_sha": "af2090f774400079d7359252fe53acb2c04ae1c4",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "076923b616492b2316c297ebf77fec6b587c8c03",
+      "merged_at": "2022-01-20T04:08:12Z",
+      "number": 549,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/client-go from 0.23.1 to 0.23.2",
+      "updated_at": "2022-01-20T04:08:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/549"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2022-01-21T18:34:17Z",
+      "comments": 0,
+      "created_at": "2022-01-21T12:55:07Z",
+      "head_sha": "7a6f97c862d75de9e94d504c8933fec1cd42c379",
+      "labels": [],
+      "merge_commit_sha": "233df622d7321a61e12eaae9a3d740471801b1f5",
+      "merged_at": "2022-01-21T18:34:17Z",
+      "number": 550,
+      "related_issues": [
+        546
+      ],
+      "sample_paths": [
+        "_examples/opentelemetry-custom-provider/go.mod",
+        "actor/metrics.go",
+        "metrics/actor_metrics.go"
+      ],
+      "state": "closed",
+      "title": "fix: fix race condition in actor_metrics.go scope",
+      "updated_at": "2022-01-21T18:52:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/550"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-26T04:07:35Z",
+      "comments": 0,
+      "created_at": "2022-01-26T04:05:07Z",
+      "head_sha": "39c62a1a2b402ba5424ee8e4c2322b58497b4b1a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "755e7204d97d7c0cd601c494026c94d0ae4dc765",
+      "merged_at": "2022-01-26T04:07:35Z",
+      "number": 551,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/apimachinery from 0.23.2 to 0.23.3",
+      "updated_at": "2022-01-26T04:07:46Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/551"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-26T04:15:26Z",
+      "comments": 1,
+      "created_at": "2022-01-26T04:05:18Z",
+      "head_sha": "0cc062a3fd58a518820b16b980aa976a8feebfdd",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 552,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/api from 0.23.2 to 0.23.3",
+      "updated_at": "2022-01-26T04:15:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/552"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-26T04:07:43Z",
+      "comments": 0,
+      "created_at": "2022-01-26T04:05:28Z",
+      "head_sha": "3783f0053fa3bb944eaf16b46989965f17cc47ed",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "e19e54f26500b6fd4a22cf115fb314de25613d49",
+      "merged_at": "2022-01-26T04:07:43Z",
+      "number": 553,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump google.golang.org/grpc from 1.43.0 to 1.44.0",
+      "updated_at": "2022-01-26T04:07:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/553"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-01-26T04:13:09Z",
+      "comments": 0,
+      "created_at": "2022-01-26T04:05:40Z",
+      "head_sha": "b4322e7a777980c4662c95cedd35ffe429940ca8",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "6fcf3b6af9b6aaaea999c07830936ea90b09c659",
+      "merged_at": "2022-01-26T04:13:09Z",
+      "number": 554,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/client-go from 0.23.2 to 0.23.3",
+      "updated_at": "2022-01-26T04:13:17Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/554"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-02T04:08:18Z",
+      "comments": 0,
+      "created_at": "2022-02-02T04:05:46Z",
+      "head_sha": "ba378c12d3535b1722daa9eb511024cc53610fe2",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "cc58bdccca60782235091c212689db6b4c1bc16a",
+      "merged_at": "2022-02-02T04:08:17Z",
+      "number": 555,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.etcd.io/etcd/client/v3 from 3.5.1 to 3.5.2",
+      "updated_at": "2022-02-02T04:08:26Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/555"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-02-08T15:08:50Z",
+      "comments": 0,
+      "created_at": "2022-02-08T09:36:08Z",
+      "head_sha": "2feffc411e52034d142baf48bcda074ea5b03736",
+      "labels": [],
+      "merge_commit_sha": "9380b6ff74ec5dc927ee3927935faeca69b4cbd4",
+      "merged_at": "2022-02-08T15:08:50Z",
+      "number": 556,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/actor-deadletter/Makefile",
+        "actor/config.go",
+        "_examples/actor-deadletter/go.mod",
+        "_examples/actor-deadletter/main.go"
+      ],
+      "state": "closed",
+      "title": "fix default config for deadletter log throttle",
+      "updated_at": "2023-01-04T10:43:01Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/556"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-02-08T15:50:38Z",
+      "comments": 1,
+      "created_at": "2022-02-08T15:10:35Z",
+      "head_sha": "2d6bfe8dc0f1667329f5eeb85cc5709cdd729b96",
+      "labels": [],
+      "merge_commit_sha": "e54e04256b909626759db8687cf3297b26ccad6d",
+      "merged_at": "2022-02-08T15:50:38Z",
+      "number": 557,
+      "related_issues": [],
+      "sample_paths": [
+        ".all-contributorsrc",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Update code contributor credits",
+      "updated_at": "2022-02-08T15:50:46Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/557"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-02-08T15:12:47Z",
+      "comments": 1,
+      "created_at": "2022-02-08T15:11:04Z",
+      "head_sha": "c945858f721dbfe202d6fae6984347bbf05c2880",
+      "labels": [],
+      "merge_commit_sha": "20767254b2b1cf35acafc4ab8bfe1b754fcd4674",
+      "merged_at": "2022-02-08T15:12:47Z",
+      "number": 558,
+      "related_issues": [],
+      "sample_paths": [
+        ".all-contributorsrc",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Update code contributor credits",
+      "updated_at": "2022-02-08T15:12:47Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/558"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-02-19T05:56:27Z",
+      "comments": 1,
+      "created_at": "2022-02-08T15:12:28Z",
+      "head_sha": "1ee22dcc96383e482ddeaf76d203a435848a1535",
+      "labels": [],
+      "merge_commit_sha": "f4b0be3580bbca5144837d82be32eb896e9b5695",
+      "merged_at": "2022-02-19T05:56:27Z",
+      "number": 559,
+      "related_issues": [],
+      "sample_paths": [
+        ".all-contributorsrc",
+        "README.md"
+      ],
+      "state": "closed",
+      "title": "Update code contributor credits",
+      "updated_at": "2022-02-19T05:56:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/559"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 25,
+      "closed_at": "2022-02-19T05:56:04Z",
+      "comments": 0,
+      "created_at": "2022-02-08T18:44:38Z",
+      "head_sha": "fe93788af10ef1da886867e9ab43768e46a1c2cf",
+      "labels": [],
+      "merge_commit_sha": "a0688171d747a4668918fc58fe46594400c68682",
+      "merged_at": "2022-02-19T05:56:04Z",
+      "number": 560,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/actor_system.go",
+        "cluster/build.bat",
+        "remote/blocklist.go",
+        "actor/throttler.go"
+      ],
+      "state": "closed",
+      "title": "Cluster gossip implementation",
+      "updated_at": "2022-02-19T05:56:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/560"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 7,
+      "closed_at": "2022-02-11T19:18:03Z",
+      "comments": 0,
+      "created_at": "2022-02-09T14:46:10Z",
+      "head_sha": "4a89a5af09be6bb4272db67bd5154a9bad289e3d",
+      "labels": [],
+      "merge_commit_sha": "af7c42a5a0cce45147998fd25893b83f5fbcc408",
+      "merged_at": "2022-02-11T19:18:03Z",
+      "number": 561,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/member_list.go",
+        "eventstream/eventstream.go",
+        "remote/endpoint_manager.go",
+        "cluster/partition_manager.go"
+      ],
+      "state": "closed",
+      "title": "refactor: improved EventStream package",
+      "updated_at": "2022-02-11T19:18:03Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/561"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-14T04:17:27Z",
+      "comments": 0,
+      "created_at": "2022-02-14T04:06:39Z",
+      "head_sha": "3f4ef98b383482c9646da54f7e5bd2a074539ca0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "ad83718d55a59975727c8776b98dcefdf3701bc9",
+      "merged_at": "2022-02-14T04:17:27Z",
+      "number": 562,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/export/metric from 0.26.0 to 0.27.0",
+      "updated_at": "2022-02-14T04:17:37Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/562"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-14T04:24:20Z",
+      "comments": 0,
+      "created_at": "2022-02-14T04:06:47Z",
+      "head_sha": "6043e5e6cc93bc00bb146baf485d6ac807d19136",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "fcde2cd4013e1bb9e0d3bbcaf59c1b41eec7303e",
+      "merged_at": "2022-02-14T04:24:20Z",
+      "number": 563,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/exporters/prometheus from 0.26.0 to 0.27.0",
+      "updated_at": "2022-02-14T04:24:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/563"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-14T04:17:57Z",
+      "comments": 1,
+      "created_at": "2022-02-14T04:06:50Z",
+      "head_sha": "51314bf461a6a41bbc326f3b524c63307c3a9181",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 564,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.3.0 to 1.4.0",
+      "updated_at": "2022-02-14T04:17:58Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/564"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-14T04:18:04Z",
+      "comments": 1,
+      "created_at": "2022-02-14T04:06:58Z",
+      "head_sha": "08616d3a289d7d3017a0e93fa43fc5ac2888ac11",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 565,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/metric from 0.26.0 to 0.27.0",
+      "updated_at": "2022-02-14T04:18:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/565"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-14T04:18:27Z",
+      "comments": 1,
+      "created_at": "2022-02-14T04:07:05Z",
+      "head_sha": "bb4b385671b1e821ca55659f1a5f65c1304a0626",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 566,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/metric from 0.26.0 to 0.27.0",
+      "updated_at": "2022-02-14T04:18:28Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/566"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-17T04:08:12Z",
+      "comments": 0,
+      "created_at": "2022-02-17T04:07:17Z",
+      "head_sha": "eedb4aa3b942b839e8628f9622c1ec3bc59d3282",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "8d74eb139df985107bd1d1413d1e74d97b802b76",
+      "merged_at": "2022-02-17T04:08:12Z",
+      "number": 568,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.4.0 to 1.4.1",
+      "updated_at": "2022-02-17T04:08:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/568"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-18T04:09:19Z",
+      "comments": 0,
+      "created_at": "2022-02-18T04:08:20Z",
+      "head_sha": "edcb425294c8e0b0676f991ba020a7423f10f9f6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "1014a49e1d86ad93a1295276868974a415b575e5",
+      "merged_at": "2022-02-18T04:09:19Z",
+      "number": 569,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/client-go from 0.23.3 to 0.23.4",
+      "updated_at": "2022-02-18T04:09:30Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/569"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-18T04:10:01Z",
+      "comments": 1,
+      "created_at": "2022-02-18T04:08:37Z",
+      "head_sha": "b7171046781d00916ea4c7806675bf3c3d904512",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 570,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/apimachinery from 0.23.3 to 0.23.4",
+      "updated_at": "2022-02-18T04:10:02Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/570"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-02-18T04:09:49Z",
+      "comments": 1,
+      "created_at": "2022-02-18T04:08:47Z",
+      "head_sha": "efafc62fe038a31501b0fc1d087248b389a0a0f0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 571,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/api from 0.23.3 to 0.23.4",
+      "updated_at": "2022-02-18T04:09:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/571"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-03-28T19:18:37Z",
+      "comments": 1,
+      "created_at": "2022-02-21T13:48:08Z",
+      "head_sha": "1b6df9fc35a769d5ff7776dd364ebed06ca6faa8",
+      "labels": [],
+      "merge_commit_sha": "a1214cd8f79168ec1a0a68178a037ed13b25c26f",
+      "merged_at": "2022-03-28T19:18:37Z",
+      "number": 572,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/actor_context.go"
+      ],
+      "state": "closed",
+      "title": "Fixed unwanted killing of receiveTimeoutTimer",
+      "updated_at": "2022-03-28T19:18:37Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/572"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-02-23T10:39:31Z",
+      "comments": 0,
+      "created_at": "2022-02-23T10:21:24Z",
+      "head_sha": "a9b6c9fee4f23fd893d45cc898eaf06921f60ff3",
+      "labels": [],
+      "merge_commit_sha": "0f5858b5a2b62d15163c352a726e590cf38f2f1d",
+      "merged_at": "2022-02-23T10:39:31Z",
+      "number": 573,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/member_list.go"
+      ],
+      "state": "closed",
+      "title": "fix: fix use of obsolete PublishUnsafe",
+      "updated_at": "2022-02-23T10:39:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/573"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-02-25T14:42:43Z",
+      "comments": 1,
+      "created_at": "2022-02-25T14:15:10Z",
+      "head_sha": "e91afae780300fb366716315df659e94896d1918",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 574,
+      "related_issues": [],
+      "sample_paths": [
+        "protobuf/protoc-gen-gograinv2/template.go"
+      ],
+      "state": "closed",
+      "title": "[DO NOT MERGE YET] fix: pass Watch system message to inner.ReceiveDefault",
+      "updated_at": "2022-02-25T14:42:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/574"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-03-28T19:18:50Z",
+      "comments": 0,
+      "created_at": "2022-03-07T12:28:37Z",
+      "head_sha": "291ad9261c8308653133ec053958e467fbfb9d05",
+      "labels": [],
+      "merge_commit_sha": "b94b67603fb22b23271b9955615a8cdb69195b89",
+      "merged_at": "2022-03-28T19:18:50Z",
+      "number": 575,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/gossiper.go",
+        "cluster/informer.go"
+      ],
+      "state": "closed",
+      "title": "fix: fix captured state in closure on gossiper",
+      "updated_at": "2022-03-28T19:18:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/575"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-10T04:08:03Z",
+      "comments": 0,
+      "created_at": "2022-03-10T04:06:58Z",
+      "head_sha": "c8b5a679fa18f6cefded853ae549edb46d6dd9b2",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "6379d031de7b68ba2a0cfc43ef2581e1223fe443",
+      "merged_at": "2022-03-10T04:08:03Z",
+      "number": 576,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump google.golang.org/grpc from 1.44.0 to 1.45.0",
+      "updated_at": "2022-03-10T04:08:11Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/576"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-16T04:08:10Z",
+      "comments": 0,
+      "created_at": "2022-03-16T04:07:27Z",
+      "head_sha": "154587efaca572c5db3c3ae3f381e34daef3f21d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "37d391a556899ae9e04b3e00b09ceec136c698eb",
+      "merged_at": "2022-03-16T04:08:10Z",
+      "number": 577,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump github.com/stretchr/testify from 1.7.0 to 1.7.1",
+      "updated_at": "2022-03-16T04:08:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/577"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-17T04:11:31Z",
+      "comments": 0,
+      "created_at": "2022-03-17T04:08:09Z",
+      "head_sha": "ca82b81c30bf9902bda8c92e118e55f2e871b5b0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "0633b48457671654422f8c1a471043bc94882f81",
+      "merged_at": "2022-03-17T04:11:31Z",
+      "number": 578,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.4.1 to 1.5.0",
+      "updated_at": "2022-03-17T04:11:42Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/578"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-18T04:08:01Z",
+      "comments": 0,
+      "created_at": "2022-03-18T04:07:06Z",
+      "head_sha": "54f9df216c44d3c48699cf85dcf8c8fc46ae9f2a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "621324eeb632e018550b2c75cb27cfba84d78ccb",
+      "merged_at": "2022-03-18T04:08:01Z",
+      "number": 579,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/client-go from 0.23.4 to 0.23.5",
+      "updated_at": "2022-03-18T04:08:11Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/579"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-18T04:08:38Z",
+      "comments": 1,
+      "created_at": "2022-03-18T04:07:13Z",
+      "head_sha": "b117152c853592b6113ee9ce49befe3cd8feaa8c",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 580,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/api from 0.23.4 to 0.23.5",
+      "updated_at": "2022-03-18T04:08:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/580"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-18T04:08:37Z",
+      "comments": 1,
+      "created_at": "2022-03-18T04:07:22Z",
+      "head_sha": "f7e3c76de063d79201e2f0d68b6562f934367dd6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 581,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump k8s.io/apimachinery from 0.23.4 to 0.23.5",
+      "updated_at": "2022-03-18T04:08:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/581"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:11:12Z",
+      "comments": 1,
+      "created_at": "2022-03-24T04:06:53Z",
+      "head_sha": "7ad6acd0c16ad362277cc4017e12fbbddbf2fee7",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 584,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-29T04:11:13Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/584"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:08:00Z",
+      "comments": 1,
+      "created_at": "2022-03-24T04:07:05Z",
+      "head_sha": "d984da0504246b21a0f4992f9d5288f4b95a7bcc",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 585,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.5.0 to 1.6.0",
+      "updated_at": "2022-03-29T04:08:01Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/585"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:10:33Z",
+      "comments": 0,
+      "created_at": "2022-03-24T04:07:17Z",
+      "head_sha": "c283f9088d9e89c338ad3419c1a20b76ca3c699e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "0500abaf34cbca9ef2b670728b6e62aa843e0e85",
+      "merged_at": "2022-03-29T04:10:32Z",
+      "number": 586,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-29T04:10:44Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/586"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:11:42Z",
+      "comments": 0,
+      "created_at": "2022-03-24T04:07:29Z",
+      "head_sha": "76f279c4cec43efecf1ff80153efda1d4ce58364",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "02fe6c2861664bc2362f56eaa9e62bb7fdb27317",
+      "merged_at": "2022-03-29T04:11:41Z",
+      "number": 587,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/export/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-29T04:11:55Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/587"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:11:46Z",
+      "comments": 0,
+      "created_at": "2022-03-24T04:07:39Z",
+      "head_sha": "8fd6be3da5bbb742102ee4ad7afd894315de6899",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "cd38a729f5f731fc7d2066a6d200f2f1f84bc51b",
+      "merged_at": "2022-03-29T04:11:46Z",
+      "number": 588,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-29T04:11:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/588"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-29T04:09:03Z",
+      "comments": 0,
+      "created_at": "2022-03-29T04:07:57Z",
+      "head_sha": "6792806f74f24916535a8d4511dfcf81d5e52525",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "46c959ce514952b47125bd65df79bf725c257024",
+      "merged_at": "2022-03-29T04:09:03Z",
+      "number": 589,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.5.0 to 1.6.1",
+      "updated_at": "2022-03-29T04:09:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/589"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 154,
+      "closed_at": "2022-03-29T16:09:10Z",
+      "comments": 0,
+      "created_at": "2022-03-29T16:06:37Z",
+      "head_sha": "53b0b25d91b8f804958effaff74c41b6c7c51970",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 590,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/golangci-lint.yml",
+        "Makefile",
+        "_examples/actor-setbehavior/main.go",
+        "actor/actor.proto"
+      ],
+      "state": "closed",
+      "title": "Fix OT deps",
+      "updated_at": "2022-03-29T16:09:10Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/590"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-03-29T16:18:35Z",
+      "comments": 0,
+      "created_at": "2022-03-29T16:17:59Z",
+      "head_sha": "6d3f8be4e90f96e528ae1e5bfb2d4a2aa2cb99a7",
+      "labels": [],
+      "merge_commit_sha": "d6afb11c1397c0506d32a11ad9eb6c2dcda2dde6",
+      "merged_at": "2022-03-29T16:18:35Z",
+      "number": 591,
+      "related_issues": [],
+      "sample_paths": [
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Fix ot2",
+      "updated_at": "2022-03-29T16:18:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/591"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-30T04:08:22Z",
+      "comments": 0,
+      "created_at": "2022-03-30T04:07:35Z",
+      "head_sha": "a4a87059063badddd97ed1fede7d59b98f738d36",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "52558834b75a69a7f8e983e2f694fea63d3e0369",
+      "merged_at": "2022-03-30T04:08:22Z",
+      "number": 592,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-30T04:08:30Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/592"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-30T04:09:50Z",
+      "comments": 0,
+      "created_at": "2022-03-30T04:07:40Z",
+      "head_sha": "93a231c95fc7ad967439446b262e41ef89941d6a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "049748387c3ce6d07a7fb7759eea5858f7ce8615",
+      "merged_at": "2022-03-30T04:09:50Z",
+      "number": 593,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/export/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-03-30T04:09:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/593"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-03-30T04:09:55Z",
+      "comments": 0,
+      "created_at": "2022-03-30T04:07:46Z",
+      "head_sha": "0b4ad56eb8b35edcf90fe7afc2ef47ab78e46634",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "d0c7064caa5926555d6c1eb7bf3c0b2b59e91ead",
+      "merged_at": "2022-03-30T04:09:55Z",
+      "number": 594,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.5.0 to 1.6.1",
+      "updated_at": "2022-03-30T04:10:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/594"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:11Z",
+      "comments": 1,
+      "created_at": "2022-04-04T04:07:36Z",
+      "head_sha": "eb77f07517cc874544a279cd276b353161f0cefb",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 597,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-04-11T13:26:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/597"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:11Z",
+      "comments": 1,
+      "created_at": "2022-04-04T04:07:43Z",
+      "head_sha": "19bcce9aca0196a65b6fe3f2b4da9c11fbdee842",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 598,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel/sdk/export/metric from 0.27.0 to 0.28.0",
+      "updated_at": "2022-04-11T13:26:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/598"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:12Z",
+      "comments": 1,
+      "created_at": "2022-04-07T04:07:08Z",
+      "head_sha": "d5b39f7a13f52fe606355707b6ec78460d0c2db5",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 602,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump github.com/emirpasic/gods from 1.12.0 to 1.12.1",
+      "updated_at": "2022-04-11T13:26:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/602"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-08T04:05:06Z",
+      "comments": 1,
+      "created_at": "2022-04-07T04:07:17Z",
+      "head_sha": "a5967181f17af58314faf21681f167a6bcfe3d7e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 603,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.6.1 to 1.6.2",
+      "updated_at": "2022-04-08T04:05:07Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/603"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:12Z",
+      "comments": 1,
+      "created_at": "2022-04-08T04:05:03Z",
+      "head_sha": "d930785204492abbf12dfcafc09d2be5c15edfc7",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 604,
+      "related_issues": [],
+      "state": "closed",
+      "title": "chore(deps): bump go.opentelemetry.io/otel from 1.6.1 to 1.6.3",
+      "updated_at": "2022-04-11T13:26:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/604"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-04-09T15:59:08Z",
+      "comments": 0,
+      "created_at": "2022-04-09T12:32:24Z",
+      "head_sha": "05309aa23de337fffea4900a7a997ad7e5871502",
+      "labels": [],
+      "merge_commit_sha": "9f55ae6a20ce5c599afecd7a9e3abb82ef56fab2",
+      "merged_at": "2022-04-09T15:59:08Z",
+      "number": 606,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/cluster.go",
+        "go.sum",
+        "cluster/gossip_actor.go",
+        "cluster/informer.go"
+      ],
+      "state": "closed",
+      "title": "chore: disable gossip for now (see full description)",
+      "updated_at": "2022-04-09T15:59:08Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/606"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 9,
+      "closed_at": "2022-04-11T13:20:51Z",
+      "comments": 3,
+      "created_at": "2022-04-10T08:54:16Z",
+      "head_sha": "5b2c8170e2f967c71ea375b30c87675885385fe0",
+      "labels": [],
+      "merge_commit_sha": "aa5b7cb96b193ee8471da222421a669825e025a0",
+      "merged_at": "2022-04-11T13:20:51Z",
+      "number": 607,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/checks.yml",
+        "cluster/cluster_test.go",
+        "cluster/clusterproviders/consul/consul_provider_test.go",
+        "cluster/clusterproviders/etcd/etcd_provider_test.go"
+      ],
+      "state": "closed",
+      "title": "Add github action script for testcases",
+      "updated_at": "2022-04-12T16:29:22Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/607"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:13Z",
+      "comments": 1,
+      "created_at": "2022-04-11T04:07:17Z",
+      "head_sha": "0495a0c855d1142664bba1ecb3efb9bd277d60b1",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 608,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/protobuf from 1.27.1 to 1.28.0",
+      "updated_at": "2022-04-11T13:26:21Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/608"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-11T13:26:13Z",
+      "comments": 1,
+      "created_at": "2022-04-11T04:07:22Z",
+      "head_sha": "9f050ba9be31c97945d71553792ede772c6ee76c",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 609,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/golang/mock from 1.5.0 to 1.6.0",
+      "updated_at": "2022-04-11T13:26:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/609"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2022-04-11T11:49:50Z",
+      "comments": 0,
+      "created_at": "2022-04-11T11:33:05Z",
+      "head_sha": "565688171f621216109bf54ccc71e814e8e0f569",
+      "labels": [],
+      "merge_commit_sha": "5cd0a46e3ed51dd11b5d88907f67dbf448e03237",
+      "merged_at": "2022-04-11T11:49:50Z",
+      "number": 610,
+      "related_issues": [],
+      "sample_paths": [
+        "Makefile",
+        "cluster/cluster_test.go",
+        "scheduler/timer_example_test.go"
+      ],
+      "state": "closed",
+      "title": "test github actions",
+      "updated_at": "2022-04-11T11:49:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/610"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-04-11T12:04:32Z",
+      "comments": 0,
+      "created_at": "2022-04-11T12:04:20Z",
+      "head_sha": "fa96a5e0456399f6d20eb3acd08c5e52c75b34e5",
+      "labels": [],
+      "merge_commit_sha": "1f46db3f9e244e10cc65c71ec3c114f81ba17f03",
+      "merged_at": "2022-04-11T12:04:32Z",
+      "number": 611,
+      "related_issues": [],
+      "sample_paths": [
+        "Makefile",
+        "_examples/cluster-broadcast/shared/protos_protoactor.go",
+        "_examples/cluster-grain/shared/protos_protoactor.go",
+        "_examples/cluster-metrics/shared/protos_protoactor.go"
+      ],
+      "state": "closed",
+      "title": "Test actions",
+      "updated_at": "2022-04-11T12:04:32Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/611"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-04-11T12:08:59Z",
+      "comments": 0,
+      "created_at": "2022-04-11T12:05:52Z",
+      "head_sha": "238ad4936b04b022f81dd766a260e25fed2d10d4",
+      "labels": [],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 612,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/github_sponsors.yml",
+        "Makefile"
+      ],
+      "state": "closed",
+      "title": "fix make file",
+      "updated_at": "2022-04-11T12:08:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/612"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-04-11T13:24:39Z",
+      "comments": 0,
+      "created_at": "2022-04-11T13:21:26Z",
+      "head_sha": "dce4011efa581243bd0b4c5a82bb6486fadffcc5",
+      "labels": [],
+      "merge_commit_sha": "83717e2bb1fabb7a1ebe6ac054585f2f7a2f1034",
+      "merged_at": "2022-04-11T13:24:38Z",
+      "number": 613,
+      "related_issues": [],
+      "sample_paths": [
+        "Makefile"
+      ],
+      "state": "closed",
+      "title": "fix tests",
+      "updated_at": "2022-04-11T13:24:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/613"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 11,
+      "closed_at": "2022-04-11T21:00:38Z",
+      "comments": 0,
+      "created_at": "2022-04-11T20:54:41Z",
+      "head_sha": "5e21ec8e3c90c574aaedd9bbeebf915014dea77a",
+      "labels": [],
+      "merge_commit_sha": "22ae3b045495a23f19d018bfa6fa9ef094a411f4",
+      "merged_at": "2022-04-11T21:00:38Z",
+      "number": 614,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/actor_system.go",
+        "cluster/cluster.go",
+        "cluster/cluster_test.go",
+        "cluster/clusterproviders/consul/consul_provider.go"
+      ],
+      "state": "closed",
+      "title": "fix duplicate id",
+      "updated_at": "2022-04-11T21:00:38Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/614"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-12T06:35:41Z",
+      "comments": 0,
+      "created_at": "2022-04-12T05:50:46Z",
+      "head_sha": "b909a5912a7006dbc199f5c80b671a333769aee1",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "6202e809212d52fb9e02210c3bd296c68c758f1c",
+      "merged_at": "2022-04-12T06:35:41Z",
+      "number": 615,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.12.0 to 1.15.0",
+      "updated_at": "2022-04-12T06:35:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/615"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-29T04:34:58Z",
+      "comments": 1,
+      "created_at": "2022-04-12T05:50:59Z",
+      "head_sha": "07ad528f5a67766ccbd7082a1b0fbc86da1c6509",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 616,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.29.0",
+      "updated_at": "2022-04-29T04:34:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/616"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-29T04:34:50Z",
+      "comments": 1,
+      "created_at": "2022-04-12T05:51:09Z",
+      "head_sha": "4dc8350ab34edd57793dfe2a5bc800b10e2bfd92",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 617,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.27.0 to 0.29.0",
+      "updated_at": "2022-04-29T04:34:51Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/617"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-29T04:35:14Z",
+      "comments": 1,
+      "created_at": "2022-04-12T05:51:16Z",
+      "head_sha": "e12875984e5817c3cde0e011f57c611096c5b81e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 618,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.29.0",
+      "updated_at": "2022-04-29T04:35:15Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/618"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 16,
+      "closed_at": "2022-04-12T08:47:29Z",
+      "comments": 0,
+      "created_at": "2022-04-12T08:26:11Z",
+      "head_sha": "02e72ea0ececd6716a61386291487fe7402da487",
+      "labels": [],
+      "merge_commit_sha": "396727716c206540ad670379bbdb5b978c08ca95",
+      "merged_at": "2022-04-12T08:47:29Z",
+      "number": 619,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-broadcast/shared/protos_protoactor.go",
+        "actor/message_batch.go",
+        "cluster/cluster.go",
+        "protobuf/protoc-gen-gograinv2/template.go"
+      ],
+      "state": "closed",
+      "title": "Fixes",
+      "updated_at": "2022-04-12T08:47:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/619"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-04-12T14:39:05Z",
+      "comments": 0,
+      "created_at": "2022-04-12T14:33:36Z",
+      "head_sha": "006ea8cc17966904d6398721054f6e1e586b4d1a",
+      "labels": [],
+      "merge_commit_sha": "3c462f0f52e62bfc2b7cd118b812917a9390600c",
+      "merged_at": "2022-04-12T14:39:05Z",
+      "number": 620,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/gossip_actor.go",
+        "cluster/gossip_state_management.go",
+        "cluster/informer.go",
+        "cluster/informer_test.go"
+      ],
+      "state": "closed",
+      "title": "Gossip tests",
+      "updated_at": "2022-04-12T14:39:05Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/620"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 9,
+      "closed_at": "2022-04-13T06:53:06Z",
+      "comments": 0,
+      "created_at": "2022-04-12T19:05:24Z",
+      "head_sha": "4cce99e8ea9f97bf6d877404479a05b8eaefa5ad",
+      "labels": [],
+      "merge_commit_sha": "0aedd1ca346abd7ff9d60406b7966b774d5d668c",
+      "merged_at": "2022-04-13T06:53:05Z",
+      "number": 621,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/auto_respond.go",
+        "cluster/gossip.go",
+        "actor/build.bat",
+        "actor/future.go"
+      ],
+      "state": "closed",
+      "title": "More Cluster tests",
+      "updated_at": "2022-04-13T06:53:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/621"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-14T04:07:34Z",
+      "comments": 1,
+      "created_at": "2022-04-13T04:06:52Z",
+      "head_sha": "6a76ee0499eac47e3622056df9a7a68a51321a67",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 622,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.15.0 to 1.16.0",
+      "updated_at": "2022-04-14T04:07:36Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/622"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-04-14T08:08:30Z",
+      "comments": 1,
+      "created_at": "2022-04-13T19:23:10Z",
+      "head_sha": "bac5251104302be6c5576692cd42c641a44c771a",
+      "labels": [],
+      "merge_commit_sha": "e90d282b6b35ab9429f019d09d5aa17a6045d695",
+      "merged_at": "2022-04-14T08:08:30Z",
+      "number": 623,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/member_list_test.go",
+        "cluster/rendezvous_test.go"
+      ],
+      "state": "closed",
+      "title": "fix: testcase for memberlist",
+      "updated_at": "2022-04-14T08:08:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/623"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-14T08:08:42Z",
+      "comments": 0,
+      "created_at": "2022-04-14T04:07:32Z",
+      "head_sha": "f65b447337863839bc0deb9351c016be42d3ef28",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "da512d1932bafe4a0d1e67061730ccd19b22d5f2",
+      "merged_at": "2022-04-14T08:08:41Z",
+      "number": 624,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.15.0 to 1.17.0",
+      "updated_at": "2022-04-14T08:08:50Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/624"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-14T08:08:53Z",
+      "comments": 0,
+      "created_at": "2022-04-14T04:07:47Z",
+      "head_sha": "d9a98806f69211102f3a501d824291d4a632c057",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "648b6ab7b08ea4f163cbe597d0660e66f1e08aed",
+      "merged_at": "2022-04-14T08:08:53Z",
+      "number": 625,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3",
+      "updated_at": "2022-04-14T08:09:02Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/625"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-04-14T09:28:09Z",
+      "comments": 0,
+      "created_at": "2022-04-14T09:25:46Z",
+      "head_sha": "2e1c21d435e3fefa0d8b6f0dbfd1102137d28fb1",
+      "labels": [],
+      "merge_commit_sha": "2e23cccd4bff4fc19f2d5238d10465252ea04a78",
+      "merged_at": "2022-04-14T09:28:08Z",
+      "number": 627,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/actor-autorespond/go.mod",
+        "actor/root_context.go",
+        "_examples/actor-autorespond/main.go",
+        "_examples/actor-messagebatch/go.mod"
+      ],
+      "state": "closed",
+      "title": "Examples",
+      "updated_at": "2022-04-14T09:28:09Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/627"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 3,
+      "closed_at": "2022-04-14T10:59:15Z",
+      "comments": 0,
+      "created_at": "2022-04-14T10:55:14Z",
+      "head_sha": "a35cd0cfac46c94bd331fca682717986644b6cb0",
+      "labels": [],
+      "merge_commit_sha": "be1bec37d16b2ac99e33206d9eb906be5bbf0987",
+      "merged_at": "2022-04-14T10:59:15Z",
+      "number": 628,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/cluster.go",
+        "plugin/plugin.go",
+        "cluster/grain_context.go"
+      ],
+      "state": "closed",
+      "title": "make grain context compatible with context",
+      "updated_at": "2022-04-14T10:59:15Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/628"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 6,
+      "closed_at": "2022-04-14T13:12:40Z",
+      "comments": 0,
+      "created_at": "2022-04-14T13:10:13Z",
+      "head_sha": "1b5490ef83e846b50932c15c920d00be0f3ac818",
+      "labels": [],
+      "merge_commit_sha": "afe7b6aa27c9cc96e6712c1ff2e6cc44e50eee55",
+      "merged_at": "2022-04-14T13:12:40Z",
+      "number": 629,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/bounded.go",
+        "cluster/identity_lookup.go",
+        "actor/mailbox.go",
+        "actor/unbounded.go"
+      ],
+      "state": "closed",
+      "title": "fix bad naming",
+      "updated_at": "2022-04-14T13:12:40Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/629"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-04-14T13:49:27Z",
+      "comments": 0,
+      "created_at": "2022-04-14T13:42:43Z",
+      "head_sha": "32936aeb444b1a407268931c1983b40dec794335",
+      "labels": [],
+      "merge_commit_sha": "43068cd4abea7a3091cb3bbaa139b30dd81d0605",
+      "merged_at": "2022-04-14T13:49:27Z",
+      "number": 630,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/checks.yml",
+        "Makefile"
+      ],
+      "state": "closed",
+      "title": "fix test reports",
+      "updated_at": "2022-04-14T13:49:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/630"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 5,
+      "closed_at": "2022-04-14T15:35:52Z",
+      "comments": 0,
+      "created_at": "2022-04-14T15:22:14Z",
+      "head_sha": "beb048cc536a1d54c4757e3cd826438a1055ce4f",
+      "labels": [],
+      "merge_commit_sha": "a5b301fed2c590c073f436c6de764fbb61ecb94a",
+      "merged_at": "2022-04-14T15:35:52Z",
+      "number": 631,
+      "related_issues": [],
+      "sample_paths": [
+        "actor/actor_context_test.go",
+        "actor/process_registry.go",
+        "actor/props.go",
+        "actor/props_opts.go"
+      ],
+      "state": "closed",
+      "title": "gofmpt",
+      "updated_at": "2022-04-14T15:35:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/631"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 13,
+      "closed_at": "2022-04-15T14:05:09Z",
+      "comments": 0,
+      "created_at": "2022-04-14T19:02:10Z",
+      "head_sha": "386b4f63de839285fbd2bd15ba566b99b4b5c371",
+      "labels": [],
+      "merge_commit_sha": "ad9bbbfa4eec3a75f35c244a9c22383a88603d63",
+      "merged_at": "2022-04-15T14:05:09Z",
+      "number": 632,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/checks.yml",
+        "Makefile",
+        "actor/actor_context_test.go",
+        "actor/behavior_test.go"
+      ],
+      "state": "closed",
+      "title": "gofmpt",
+      "updated_at": "2022-04-15T14:05:09Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/632"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-15T14:05:36Z",
+      "comments": 0,
+      "created_at": "2022-04-15T04:08:20Z",
+      "head_sha": "cb87fd1c9479ad1ef4df16086f5ce7fe21780345",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "2961fe283da6435105e56f9e6e8749ec0ebab390",
+      "merged_at": "2022-04-15T14:05:36Z",
+      "number": 633,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3",
+      "updated_at": "2022-04-15T14:05:44Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/633"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-15T14:05:20Z",
+      "comments": 0,
+      "created_at": "2022-04-15T04:08:26Z",
+      "head_sha": "05af93cf5302a30ca439d458d8cc596cfae77a3d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "dca6051c74232e365fac7e39c039c351bce9063b",
+      "merged_at": "2022-04-15T14:05:20Z",
+      "number": 634,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.15.0 to 1.18.0",
+      "updated_at": "2022-04-15T14:05:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/634"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 7,
+      "closed_at": "2022-04-15T17:53:09Z",
+      "comments": 0,
+      "created_at": "2022-04-15T14:56:01Z",
+      "head_sha": "f1432ca9b6e1dc98599f3f0a0652d3bd3774bcec",
+      "labels": [],
+      "merge_commit_sha": "e9a39cdb8dddc3177c479b830aeccdfe9cb21f73",
+      "merged_at": "2022-04-15T17:53:09Z",
+      "number": 635,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/cluster-broadcast/node1/main.go",
+        "cluster/cluster.go",
+        "_examples/cluster-broadcast/node2/main.go",
+        "_examples/cluster-eventstream-broadcast/main.go"
+      ],
+      "state": "closed",
+      "title": "Enable gossip",
+      "updated_at": "2022-04-15T17:53:09Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/635"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 11,
+      "closed_at": "2022-04-17T19:13:54Z",
+      "comments": 0,
+      "created_at": "2022-04-17T11:24:59Z",
+      "head_sha": "0d70c594f703633bd0c651434d1da0097bb8c11c",
+      "labels": [],
+      "merge_commit_sha": "18d7b343cf8556990a68bf24ed2022a6361a906b",
+      "merged_at": "2022-04-17T19:13:54Z",
+      "number": 645,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/remote-benchmark/go.mod",
+        "cluster/cluster.go",
+        "remote/build.sh",
+        "cluster/clusterproviders/automanaged/automanaged.go"
+      ],
+      "state": "closed",
+      "title": "WiP: Remote contract",
+      "updated_at": "2022-04-17T19:13:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/645"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-18T06:23:56Z",
+      "comments": 0,
+      "created_at": "2022-04-18T04:06:32Z",
+      "head_sha": "c96ec46f8cd7e9544152c44a4cb81eb18f143a30",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "7629c82a5c6c910f4a5dd71ed9e54c87c0547ea3",
+      "merged_at": "2022-04-18T06:23:56Z",
+      "number": 646,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.15.0 to 1.18.0",
+      "updated_at": "2022-04-18T06:24:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/646"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-22T16:02:10Z",
+      "comments": 0,
+      "created_at": "2022-04-19T04:08:25Z",
+      "head_sha": "6d677f9b859d385405623e41cd16ec6d0c758c93",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "03bcb97da3cd1a4679d83428a22a4076c1bfaa56",
+      "merged_at": "2022-04-22T16:02:10Z",
+      "number": 647,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.18.0 to 1.18.1",
+      "updated_at": "2022-04-22T16:02:20Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/647"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-22T16:02:19Z",
+      "comments": 0,
+      "created_at": "2022-04-21T04:09:30Z",
+      "head_sha": "41eb132b6111c161d4d01647de5e2b2fd71abf1b",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "b3897bc6f6590bf74b86defab9ff05d91d9d8ee0",
+      "merged_at": "2022-04-22T16:02:19Z",
+      "number": 649,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.23.5 to 0.23.6",
+      "updated_at": "2022-04-22T16:02:28Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/649"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-23T14:33:41Z",
+      "comments": 0,
+      "created_at": "2022-04-21T04:09:40Z",
+      "head_sha": "3b16f010d59a787bb5b623a34c8c468570e1847f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "843952ea60c6e5ef26513b3b335eb496b1ded818",
+      "merged_at": "2022-04-23T14:33:41Z",
+      "number": 650,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.23.5 to 0.23.6",
+      "updated_at": "2022-04-23T14:33:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/650"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-23T15:10:20Z",
+      "comments": 0,
+      "created_at": "2022-04-21T04:09:46Z",
+      "head_sha": "af9a600fdc9d6eb4f9cbd4117d096357ed005395",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "ce1324dae0e22a485f98e3d58a90b7b506f273d1",
+      "merged_at": "2022-04-23T15:10:20Z",
+      "number": 651,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.23.5 to 0.23.6",
+      "updated_at": "2022-04-23T15:10:30Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/651"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-04-22T16:01:57Z",
+      "comments": 2,
+      "created_at": "2022-04-22T07:27:39Z",
+      "head_sha": "7dfc715aa9f32b1f792cfccbf771f9451783a925",
+      "labels": [],
+      "merge_commit_sha": "358d18adb342e139fd79de1453d8471bc1679d5c",
+      "merged_at": "2022-04-22T16:01:56Z",
+      "number": 655,
+      "related_issues": [
+        648
+      ],
+      "sample_paths": [
+        "protobuf/protoc-gen-gograinv2/main.go"
+      ],
+      "state": "closed",
+      "title": "Prevent grain protogen from trying to generate code for includes",
+      "updated_at": "2022-04-22T16:01:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/655"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-04-22T16:01:22Z",
+      "comments": 2,
+      "created_at": "2022-04-22T15:15:47Z",
+      "head_sha": "084af46293ff0e4c2df26828597657275c193a1a",
+      "labels": [],
+      "merge_commit_sha": "118bd5f71e68c15b00da9a423a6b63b824209f8b",
+      "merged_at": "2022-04-22T16:01:22Z",
+      "number": 656,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/checks.yml",
+        "Makefile"
+      ],
+      "state": "closed",
+      "title": "abc",
+      "updated_at": "2022-04-24T03:37:26Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/656"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 6,
+      "closed_at": "2022-04-23T07:11:51Z",
+      "comments": 0,
+      "created_at": "2022-04-23T06:32:22Z",
+      "head_sha": "a466d1b3ebed467d1c42ce84ed6df80dc499b4b0",
+      "labels": [],
+      "merge_commit_sha": "17c6029fc48ec0af33aa2446a07834096ed7583d",
+      "merged_at": "2022-04-23T07:11:51Z",
+      "number": 657,
+      "related_issues": [],
+      "sample_paths": [
+        ".github/workflows/checks.yml",
+        "Makefile",
+        "cluster/cluster_test.go",
+        "internal/queue/goring/queue_test.go"
+      ],
+      "state": "closed",
+      "title": "...",
+      "updated_at": "2022-04-23T07:11:51Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/657"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-25T07:45:55Z",
+      "comments": 0,
+      "created_at": "2022-04-25T04:07:10Z",
+      "head_sha": "c3e878f2bacc8d5f7e94fde56effc7ed63d67bdb",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "5debde42295cdabc0bd6b77332d0535210b12781",
+      "merged_at": "2022-04-25T07:45:55Z",
+      "number": 658,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/emirpasic/gods from 1.18.0 to 1.18.1",
+      "updated_at": "2022-04-25T07:46:05Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/658"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-25T07:46:05Z",
+      "comments": 0,
+      "created_at": "2022-04-25T04:07:20Z",
+      "head_sha": "e1075168c412661cb7aa8a57d97fef3ed60ceac8",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "e0f2af00f69545a7d6149dc31d51854f770ec240",
+      "merged_at": "2022-04-25T07:46:05Z",
+      "number": 659,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.45.0 to 1.46.0",
+      "updated_at": "2022-04-25T07:46:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/659"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-04-25T07:46:13Z",
+      "comments": 0,
+      "created_at": "2022-04-25T04:07:28Z",
+      "head_sha": "12261a66e9a2a3c62c4a0d62f8c4b33cd9e12641",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "38a0e6250adc6cb7018caf7dc38117968b9e5de9",
+      "merged_at": "2022-04-25T07:46:13Z",
+      "number": 660,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.etcd.io/etcd/client/v3 from 3.5.3 to 3.5.4",
+      "updated_at": "2022-04-25T07:46:22Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/660"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:18Z",
+      "comments": 1,
+      "created_at": "2022-04-29T04:34:48Z",
+      "head_sha": "24054fa07fe2406ed76f0aa1eb1b98954f27be43",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 661,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.27.0 to 0.30.0",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/661"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:18Z",
+      "comments": 1,
+      "created_at": "2022-04-29T04:34:55Z",
+      "head_sha": "2fc87147b7c1a623ca5664657a0f272bd125bed1",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 662,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.30.0",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/662"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:18Z",
+      "comments": 1,
+      "created_at": "2022-04-29T04:35:11Z",
+      "head_sha": "e7485a5add1a876739febc97027b7605e65b5b9a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 663,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.30.0",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/663"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-08T14:12:07Z",
+      "comments": 0,
+      "created_at": "2022-04-29T04:35:25Z",
+      "head_sha": "50d52c4e876586fa35b0541eedd7afc43a7fc746",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "1e1fe3ec234bd6d4d20080b5a12635e502eb3ea1",
+      "merged_at": "2022-05-08T14:12:07Z",
+      "number": 664,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.5.0 to 1.7.0",
+      "updated_at": "2022-05-08T14:12:16Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/664"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-08T14:12:34Z",
+      "comments": 1,
+      "created_at": "2022-05-04T04:06:28Z",
+      "head_sha": "938942c2c8b53c759bc2711f66d947aa4baa7524",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 665,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.23.6 to 0.24.0",
+      "updated_at": "2022-05-08T14:12:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/665"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-08T14:12:33Z",
+      "comments": 1,
+      "created_at": "2022-05-04T04:06:37Z",
+      "head_sha": "619d8da98d80f72c2ef28ad5b37d9243a0631fec",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 666,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.23.6 to 0.24.0",
+      "updated_at": "2022-05-08T14:12:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/666"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-08T14:11:53Z",
+      "comments": 0,
+      "created_at": "2022-05-04T04:06:46Z",
+      "head_sha": "1b54e9bdaeefd3aa8163020b5f8dee64f74c65ee",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "5435a744e8cc1e7ed4f3338b7d4b3cb69eda9eea",
+      "merged_at": "2022-05-08T14:11:53Z",
+      "number": 667,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.23.6 to 0.24.0",
+      "updated_at": "2022-05-08T14:12:02Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/667"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 13,
+      "closed_at": "2022-05-07T06:07:06Z",
+      "comments": 1,
+      "created_at": "2022-05-07T03:11:34Z",
+      "head_sha": "4d394fceee5d0521d19e97f5b5cceffadc827aa0",
+      "labels": [],
+      "merge_commit_sha": "08a7c1fbd7c988ba85e23c98b363102d00311cc6",
+      "merged_at": "2022-05-07T06:07:06Z",
+      "number": 668,
+      "related_issues": [
+        475
+      ],
+      "sample_paths": [
+        "cluster/clusterproviders/_zk/mock_zk_conn_test.go",
+        "go.mod",
+        "go.sum",
+        "cluster/clusterproviders/_zk/zk_provider_test.go"
+      ],
+      "state": "closed",
+      "title": "fix: zk cluster provider",
+      "updated_at": "2022-05-07T06:07:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/668"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:17Z",
+      "comments": 1,
+      "created_at": "2022-05-16T04:06:20Z",
+      "head_sha": "38a822c3c2e33f8c26250286ad5e5441d10a6def",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 670,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.0 to 1.46.2",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/670"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-05-26T12:16:24Z",
+      "comments": 0,
+      "created_at": "2022-05-17T09:36:20Z",
+      "head_sha": "a5fc4a99ed82d79247e68e6b2551934bcf38a449",
+      "labels": [],
+      "merge_commit_sha": "d33ab0e018344d30158b40826fee89efdfa2e53b",
+      "merged_at": "2022-05-26T12:16:24Z",
+      "number": 671,
+      "related_issues": [
+        652,
+        653,
+        654
+      ],
+      "sample_paths": [
+        "cluster/clusterproviders/k8s/k8s_cluster_monitor.go",
+        "cluster/clusterproviders/k8s/k8s_provider.go"
+      ],
+      "state": "closed",
+      "title": "fix: fixes #654, #653 and #652",
+      "updated_at": "2022-05-26T12:16:24Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/671"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 4,
+      "closed_at": "2022-05-28T09:00:48Z",
+      "comments": 0,
+      "created_at": "2022-05-23T21:24:00Z",
+      "head_sha": "1f6dbeb18f0d232ca2a266e66bbc827c35f543a4",
+      "labels": [],
+      "merge_commit_sha": "2d8b3af43e71d32eacdb55a2e05f2b06e17e35da",
+      "merged_at": "2022-05-28T09:00:48Z",
+      "number": 672,
+      "related_issues": [],
+      "sample_paths": [
+        "README.md",
+        "cluster/clusterproviders/zk/utils.go",
+        "cluster/clusterproviders/zk/zk_provider.go",
+        "cluster/clusterproviders/zk/zk_provider_test.go"
+      ],
+      "state": "closed",
+      "title": "Fix zookeeper provider on windows",
+      "updated_at": "2022-05-28T09:00:48Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/672"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:17Z",
+      "comments": 1,
+      "created_at": "2022-05-27T04:06:47Z",
+      "head_sha": "67dbac8e8db7103a46e1af68734bbcc09d78f512",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 673,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.0 to 0.24.1",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/673"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:17Z",
+      "comments": 1,
+      "created_at": "2022-05-27T04:06:56Z",
+      "head_sha": "51e9fda02279cf03b17bda05a7fb3d474fd0f916",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 674,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.0 to 0.24.1",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/674"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-05-28T09:00:17Z",
+      "comments": 1,
+      "created_at": "2022-05-27T04:07:06Z",
+      "head_sha": "b9577e110ac9d63c99c85601fe79b95841939d9e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 675,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.0 to 0.24.1",
+      "updated_at": "2022-05-28T09:00:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/675"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 1,
+      "closed_at": "2022-05-28T09:00:35Z",
+      "comments": 0,
+      "created_at": "2022-05-27T10:22:21Z",
+      "head_sha": "a275b17b3e89b84e7c81730e5deb3e00705a9a70",
+      "labels": [],
+      "merge_commit_sha": "6f3325109d9654e602ae20bd906856381a42205d",
+      "merged_at": "2022-05-28T09:00:35Z",
+      "number": 676,
+      "related_issues": [],
+      "sample_paths": [
+        "cluster/gossip_actor.go"
+      ],
+      "state": "closed",
+      "title": "fix: throttle extremely verbose gossip messages while on debug level",
+      "updated_at": "2022-05-28T09:00:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/676"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 13,
+      "closed_at": "2022-05-28T09:00:18Z",
+      "comments": 2,
+      "created_at": "2022-05-27T11:55:10Z",
+      "head_sha": "88e120f87823834eea848d88e3a855224ba6cdf3",
+      "labels": [],
+      "merge_commit_sha": "548558347b62be0b14d9b3cb487faf751d142ec6",
+      "merged_at": "2022-05-28T09:00:17Z",
+      "number": 677,
+      "related_issues": [],
+      "sample_paths": [
+        ".gitignore",
+        "README.md",
+        "actor/actor_context.go",
+        "go.mod"
+      ],
+      "state": "closed",
+      "title": "chore: upgrade dependencies and fix metrics",
+      "updated_at": "2022-05-28T09:00:19Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/677"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-07-13T04:10:08Z",
+      "comments": 1,
+      "created_at": "2022-06-01T06:27:06Z",
+      "head_sha": "4e984a6e328ce8691ab69227c249bd9948bef180",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 678,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.47.0",
+      "updated_at": "2022-07-13T04:10:10Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/678"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-07-14T04:07:22Z",
+      "comments": 1,
+      "created_at": "2022-06-02T04:05:33Z",
+      "head_sha": "b2327c3f000ba7c93273961327ec4882f270890d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 679,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.13.0",
+      "updated_at": "2022-07-14T04:07:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/679"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-06-21T04:08:05Z",
+      "comments": 1,
+      "created_at": "2022-06-07T04:06:26Z",
+      "head_sha": "f359bd897203f3f8d47cc936fa5472b8c2d0f3b0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 680,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/stretchr/testify from 1.7.1 to 1.7.2",
+      "updated_at": "2022-06-21T04:08:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/680"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-06-16T14:25:48Z",
+      "comments": 1,
+      "created_at": "2022-06-16T07:01:12Z",
+      "head_sha": "5c7208677249a7f38fe9c063abfd676eff4f9bed",
+      "labels": [],
+      "merge_commit_sha": "afd2d973a1d15185347a69c935af9f2c72880ac6",
+      "merged_at": "2022-06-16T14:25:48Z",
+      "number": 682,
+      "related_issues": [
+        681
+      ],
+      "sample_paths": [
+        "cluster/gossip_state_management.go",
+        "cluster/informer_test.go"
+      ],
+      "state": "closed",
+      "title": "fix: GossipState setKey did not save new value correctly",
+      "updated_at": "2022-06-17T06:24:06Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/682"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-07-14T04:07:25Z",
+      "comments": 1,
+      "created_at": "2022-06-20T04:07:55Z",
+      "head_sha": "d4bb67751a7678cc01ca64fb475b5df409e20f88",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 683,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.24.2",
+      "updated_at": "2022-07-14T04:07:26Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/683"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-07-14T04:07:13Z",
+      "comments": 1,
+      "created_at": "2022-06-20T04:08:00Z",
+      "head_sha": "4f81c5acdf5f8c4386dfeda95ecba666aaf52e6d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 684,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.24.2",
+      "updated_at": "2022-07-14T04:07:14Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/684"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-07-14T04:07:06Z",
+      "comments": 1,
+      "created_at": "2022-06-20T04:08:06Z",
+      "head_sha": "1d397113b8743ae359b717b0e11931266bec86a6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 685,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.24.2",
+      "updated_at": "2022-07-14T04:07:07Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/685"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-06-24T04:07:33Z",
+      "comments": 1,
+      "created_at": "2022-06-21T04:08:02Z",
+      "head_sha": "e961a8ad0d6634352d0bb940f72d344bea9f10ff",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 686,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/stretchr/testify from 1.7.1 to 1.7.4",
+      "updated_at": "2022-06-24T04:07:35Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/686"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-06-30T04:08:56Z",
+      "comments": 1,
+      "created_at": "2022-06-24T04:07:31Z",
+      "head_sha": "f3396cfadf22a93e9b71ba45c06c0e297b8952e6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 687,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/stretchr/testify from 1.7.1 to 1.7.5",
+      "updated_at": "2022-06-30T04:08:57Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/687"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-24T04:11:15Z",
+      "comments": 1,
+      "created_at": "2022-06-30T04:08:53Z",
+      "head_sha": "492e44b6ddb4eb686116c8823a41dede6e016ca3",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 688,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/stretchr/testify from 1.7.1 to 1.8.0",
+      "updated_at": "2022-10-24T04:11:17Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/688"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-23T04:06:27Z",
+      "comments": 1,
+      "created_at": "2022-07-11T04:07:51Z",
+      "head_sha": "8f911951dbfaac50c435148f0ff65e5df5f90a3f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 689,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.31.0",
+      "updated_at": "2022-09-23T04:06:28Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/689"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-23T04:06:32Z",
+      "comments": 1,
+      "created_at": "2022-07-11T04:07:58Z",
+      "head_sha": "5068f0125008e9cd9bf6f0f5c120fc680018bcaf",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 690,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.31.0",
+      "updated_at": "2022-09-23T04:06:33Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/690"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-03T04:05:51Z",
+      "comments": 1,
+      "created_at": "2022-07-11T04:08:08Z",
+      "head_sha": "2ee510ba3b70ef56a3bf3fd66d018bb44f703292",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 691,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.8.0",
+      "updated_at": "2022-08-03T04:05:53Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/691"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-20T04:07:00Z",
+      "comments": 1,
+      "created_at": "2022-07-11T04:08:17Z",
+      "head_sha": "a447d81efd78bafa03d211774fae9d7866c21bd5",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 692,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.31.0",
+      "updated_at": "2022-09-20T04:07:01Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/692"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-24T04:08:03Z",
+      "comments": 1,
+      "created_at": "2022-07-13T04:10:06Z",
+      "head_sha": "8b9dc5f71d7553c1118c32a6f1a892fe020900c6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 693,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.48.0",
+      "updated_at": "2022-08-24T04:08:05Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/693"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-19T04:05:18Z",
+      "comments": 1,
+      "created_at": "2022-07-14T04:07:03Z",
+      "head_sha": "d1ec3affddfbec2b61768b0264c2dbef42214dd6",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 694,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.24.3",
+      "updated_at": "2022-08-19T04:05:19Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/694"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-19T04:05:24Z",
+      "comments": 1,
+      "created_at": "2022-07-14T04:07:10Z",
+      "head_sha": "54ac6a4de978690e3dd18fd448ccde33d2595072",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 695,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.24.3",
+      "updated_at": "2022-08-19T04:05:25Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/695"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-10T04:05:10Z",
+      "comments": 1,
+      "created_at": "2022-07-14T04:07:16Z",
+      "head_sha": "c3b923e974a0df62d073e43124ff7bbe489b553d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 696,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.13.1",
+      "updated_at": "2022-08-10T04:05:11Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/696"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-19T04:05:33Z",
+      "comments": 1,
+      "created_at": "2022-07-14T04:07:22Z",
+      "head_sha": "7d6dd5c7e81de678130febc0525f40a4e7890efe",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 697,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.24.3",
+      "updated_at": "2022-08-19T04:05:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/697"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 4,
+      "closed_at": "2022-10-02T14:21:08Z",
+      "comments": 1,
+      "created_at": "2022-07-31T22:41:24Z",
+      "head_sha": "d89a24d6ef64ba401d4f3e4c123652f8d7524aa6",
+      "labels": [],
+      "merge_commit_sha": "880b460fcd1f08f9af7f266296e76a8032ab655e",
+      "merged_at": "2022-10-02T14:21:08Z",
+      "number": 700,
+      "related_issues": [
+        699
+      ],
+      "sample_paths": [
+        "cluster/identitylookup/disthash/manager.go",
+        "cluster/identitylookup/disthash/placement_actor.go",
+        "cluster/identitylookup/partition/manager.go",
+        "cluster/identitylookup/partition/placement_actor.go"
+      ],
+      "state": "closed",
+      "title": "Stop running actors on graceful shutdown",
+      "updated_at": "2022-10-02T14:21:08Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/700"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-13T04:09:06Z",
+      "comments": 1,
+      "created_at": "2022-08-03T04:05:49Z",
+      "head_sha": "cb9a4d61a3628bdbeb0c89f6d38f84417a8da5bb",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 702,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.9.0",
+      "updated_at": "2022-09-13T04:09:08Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/702"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-10-02T14:20:35Z",
+      "comments": 0,
+      "created_at": "2022-08-03T11:54:31Z",
+      "head_sha": "a71c9263624e2854c0664c1eb920bb19465623ce",
+      "labels": [],
+      "merge_commit_sha": "34209ecda7402f76e2f9639df02af2fc8e598fef",
+      "merged_at": "2022-10-02T14:20:35Z",
+      "number": 704,
+      "related_issues": [
+        703
+      ],
+      "sample_paths": [
+        "cluster/clusterproviders/consul/consul_provider.go",
+        "cluster/clusterproviders/consul/provider_actor.go"
+      ],
+      "state": "closed",
+      "title": "Use same consul config for watch as the client",
+      "updated_at": "2022-10-04T21:14:41Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/704"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-21T04:07:33Z",
+      "comments": 1,
+      "created_at": "2022-08-10T04:05:07Z",
+      "head_sha": "726f2488b3b21b3673867ebddc969ab5a264eacf",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 706,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.14.0",
+      "updated_at": "2022-09-21T04:07:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/706"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 2,
+      "closed_at": "2022-10-02T14:17:45Z",
+      "comments": 2,
+      "created_at": "2022-08-12T12:57:14Z",
+      "head_sha": "de8823d9aade5ea0bc55901ca8d9f632328d3b72",
+      "labels": [],
+      "merge_commit_sha": "1ee12e6fdce8230bbf70b1d8494c03b03bbd2907",
+      "merged_at": "2022-10-02T14:17:45Z",
+      "number": 707,
+      "related_issues": [],
+      "sample_paths": [
+        "remote/config.go",
+        "remote/endpoint_writer.go"
+      ],
+      "state": "closed",
+      "title": "Add MaxRetryCount field to remote config",
+      "updated_at": "2022-10-03T07:03:38Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/707"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-24T04:07:42Z",
+      "comments": 1,
+      "created_at": "2022-08-19T04:05:16Z",
+      "head_sha": "12284d5695ce7ed8fe421a09f58f955e4e40a685",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 709,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.24.4",
+      "updated_at": "2022-08-24T04:07:44Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/709"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-24T04:07:57Z",
+      "comments": 1,
+      "created_at": "2022-08-19T04:05:21Z",
+      "head_sha": "a110ce7595a29412f8cc309e7b7c518438ba966e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 710,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.24.4",
+      "updated_at": "2022-08-24T04:07:58Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/710"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-08-24T04:07:38Z",
+      "comments": 1,
+      "created_at": "2022-08-19T04:05:31Z",
+      "head_sha": "c8354c1a1095d85d519545098fa2ed4f57ad56c9",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 711,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.24.4",
+      "updated_at": "2022-08-24T04:07:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/711"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-19T04:11:24Z",
+      "comments": 1,
+      "created_at": "2022-08-24T04:07:35Z",
+      "head_sha": "1a54b4aa6cc695f8868766fe40ac5776d59556aa",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 714,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.0",
+      "updated_at": "2022-09-19T04:11:25Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/714"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-19T04:11:17Z",
+      "comments": 1,
+      "created_at": "2022-08-24T04:07:40Z",
+      "head_sha": "5b9137702c5d9bb51c0d768b9e9de3f6edb470be",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 715,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.0",
+      "updated_at": "2022-09-19T04:11:19Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/715"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-19T04:10:51Z",
+      "comments": 1,
+      "created_at": "2022-08-24T04:07:55Z",
+      "head_sha": "86de44002bcfaa097c701fc4b51f5cdf9138195a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 716,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.0",
+      "updated_at": "2022-09-19T04:10:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/716"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-07T04:10:39Z",
+      "comments": 1,
+      "created_at": "2022-08-24T04:08:00Z",
+      "head_sha": "8f0ca2ec7ae518283988b59f3aad2cd40cd6a12f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 717,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.49.0",
+      "updated_at": "2022-10-07T04:10:41Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/717"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-13T04:05:31Z",
+      "comments": 1,
+      "created_at": "2022-09-13T04:09:03Z",
+      "head_sha": "56eac7f8ca3677a3b1d45f2498c63b34b7a6681a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 718,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.10.0",
+      "updated_at": "2022-10-13T04:05:32Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/718"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-22T04:09:12Z",
+      "comments": 1,
+      "created_at": "2022-09-19T04:10:47Z",
+      "head_sha": "ff42b34e8f51ced9e4d2a9d9d6a4f244b67cc042",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 720,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.1",
+      "updated_at": "2022-09-22T04:09:13Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/720"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-22T04:09:07Z",
+      "comments": 1,
+      "created_at": "2022-09-19T04:11:15Z",
+      "head_sha": "24ce655b2e74c397e3eebb22cc79b684a2cb6a5e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 721,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.1",
+      "updated_at": "2022-09-22T04:09:08Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/721"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-22T04:09:03Z",
+      "comments": 1,
+      "created_at": "2022-09-19T04:11:22Z",
+      "head_sha": "f93035591ecb07b603793605354a18aa5cbe90c8",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 722,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.1",
+      "updated_at": "2022-09-22T04:09:04Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/722"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-09-23T04:06:52Z",
+      "comments": 1,
+      "created_at": "2022-09-20T04:06:56Z",
+      "head_sha": "8202d60f40db3b10ad67fd92031faf6f4fce6290",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 723,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.32.0",
+      "updated_at": "2022-09-23T04:06:54Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/723"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-20T04:06:45Z",
+      "comments": 1,
+      "created_at": "2022-09-21T04:07:30Z",
+      "head_sha": "2e3b7124d7974ad29f2965cd360047345cf339f0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 725,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.15.2",
+      "updated_at": "2022-10-20T04:06:46Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/725"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-14T04:05:26Z",
+      "comments": 1,
+      "created_at": "2022-09-22T04:09:00Z",
+      "head_sha": "3fdcc172768ac5664c7a1a54000c011b3e987ccb",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 726,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.2",
+      "updated_at": "2022-10-14T04:05:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/726"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-14T04:05:29Z",
+      "comments": 1,
+      "created_at": "2022-09-22T04:09:05Z",
+      "head_sha": "50738e5eef950b895b6522aad43f7689379f24bc",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 727,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.2",
+      "updated_at": "2022-10-14T04:05:31Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/727"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-14T04:05:10Z",
+      "comments": 1,
+      "created_at": "2022-09-22T04:09:10Z",
+      "head_sha": "d61cc277f3421817d33d4fe527cebe0a948158fa",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 728,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.2",
+      "updated_at": "2022-10-14T04:05:11Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/728"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-12T04:09:26Z",
+      "comments": 1,
+      "created_at": "2022-09-23T04:06:24Z",
+      "head_sha": "e0d0a89bf040f59706495308400c9de5b83fdc94",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 729,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.32.1",
+      "updated_at": "2022-10-12T04:09:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/729"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-12T04:09:20Z",
+      "comments": 1,
+      "created_at": "2022-09-23T04:06:29Z",
+      "head_sha": "ae39472eea3616f161629e3b15837800afce6727",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 730,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.1",
+      "updated_at": "2022-10-12T04:09:22Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/730"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-12T04:09:52Z",
+      "comments": 1,
+      "created_at": "2022-09-23T04:06:50Z",
+      "head_sha": "1b0a587d83e043884a405fdff0958af5b72b6250",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 731,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.32.1",
+      "updated_at": "2022-10-12T04:09:53Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/731"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 20,
+      "closed_at": "2022-10-02T14:15:03Z",
+      "comments": 0,
+      "created_at": "2022-09-30T13:55:17Z",
+      "head_sha": "f01e5527f2c37d3b8c1b4d121b68cfca474dca19",
+      "labels": [],
+      "merge_commit_sha": "5a945c93b960ff79e0867164587cf5922808ca47",
+      "merged_at": "2022-10-02T14:15:03Z",
+      "number": 732,
+      "related_issues": [],
+      "sample_paths": [
+        "_examples/kubernetes-sample/.dockerignore",
+        "cluster/clusterproviders/k8s/k8s_cluster_monitor.go",
+        "remote/endpoint_manager.go",
+        "_examples/kubernetes-sample/Dockerfile"
+      ],
+      "state": "closed",
+      "title": "K8S provider improvements",
+      "updated_at": "2022-10-02T14:15:03Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/732"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-17T04:05:24Z",
+      "comments": 1,
+      "created_at": "2022-10-07T04:10:36Z",
+      "head_sha": "b11c659c8d48df61f2106d5fc0f7e874e4fdea24",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 733,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.50.0",
+      "updated_at": "2022-10-17T04:05:25Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/733"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-13T04:05:36Z",
+      "comments": 1,
+      "created_at": "2022-10-12T04:09:17Z",
+      "head_sha": "b75d556d99171f8028392b16c763808cca739b03",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 734,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.2",
+      "updated_at": "2022-10-13T04:05:38Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/734"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-13T04:05:25Z",
+      "comments": 1,
+      "created_at": "2022-10-12T04:09:24Z",
+      "head_sha": "0471ba91d997eceda112a1cd78be6f9fd1da5792",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 735,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.32.2",
+      "updated_at": "2022-10-13T04:05:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/735"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-13T04:05:17Z",
+      "comments": 1,
+      "created_at": "2022-10-12T04:09:49Z",
+      "head_sha": "bdf235e8cb1ffcc471ee50790547d826c0d2f256",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 736,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.32.2",
+      "updated_at": "2022-10-13T04:05:18Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/736"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-20T04:05:54Z",
+      "comments": 1,
+      "created_at": "2022-10-13T04:05:14Z",
+      "head_sha": "ba524488ae20ca9dfa5bd89aa06975b61e608e4a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 737,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.32.3",
+      "updated_at": "2022-10-20T04:05:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/737"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-20T04:06:36Z",
+      "comments": 1,
+      "created_at": "2022-10-13T04:05:23Z",
+      "head_sha": "d91100d89cc68cfdada9855851abe9ae93e4f1ee",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 738,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.32.3",
+      "updated_at": "2022-10-20T04:06:37Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/738"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-20T04:06:10Z",
+      "comments": 1,
+      "created_at": "2022-10-13T04:05:28Z",
+      "head_sha": "00fd3e902c81a4c8b8bbb68dfae0da83df38cf8e",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 739,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.11.0",
+      "updated_at": "2022-10-20T04:06:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/739"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-10-20T04:06:27Z",
+      "comments": 1,
+      "created_at": "2022-10-13T04:05:34Z",
+      "head_sha": "041d99f91e80f7d038cfd450d1ca2ca1a06248a4",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 740,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.3",
+      "updated_at": "2022-10-20T04:06:29Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/740"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-11T04:11:02Z",
+      "comments": 1,
+      "created_at": "2022-10-14T04:05:07Z",
+      "head_sha": "22a8a1a3e6339c97540ca4a07f8d5fd3e9035c8f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 741,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.3",
+      "updated_at": "2022-11-11T04:11:03Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/741"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-11T04:10:56Z",
+      "comments": 1,
+      "created_at": "2022-10-14T04:05:23Z",
+      "head_sha": "57c17eb2d60ff048fefbfaee9f6230b8b0340b1c",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 742,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.3",
+      "updated_at": "2022-11-11T04:10:58Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/742"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-11T04:10:44Z",
+      "comments": 1,
+      "created_at": "2022-10-14T04:05:27Z",
+      "head_sha": "f5390947b9d6d5dd68c0d68c0aaaa07f72173aea",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 743,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.3",
+      "updated_at": "2022-11-11T04:10:45Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/743"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-21T04:06:22Z",
+      "comments": 1,
+      "created_at": "2022-10-17T04:05:21Z",
+      "head_sha": "02d3548fc4a376c065054114dfb5c6afd26cd78f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 744,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.50.1",
+      "updated_at": "2022-11-21T04:06:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/744"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-06T04:04:03Z",
+      "comments": 1,
+      "created_at": "2022-10-20T04:05:51Z",
+      "head_sha": "98ff667d4b9c97c365a388d8bf05cc02dc881d7c",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 746,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.33.0",
+      "updated_at": "2022-12-06T04:04:05Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/746"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-06T04:03:28Z",
+      "comments": 1,
+      "created_at": "2022-10-20T04:06:07Z",
+      "head_sha": "3a79be6682e2b33afba41a2cc7a4ea491a77c71d",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 747,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.11.1",
+      "updated_at": "2022-12-06T04:03:30Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/747"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-06T04:03:38Z",
+      "comments": 1,
+      "created_at": "2022-10-20T04:06:24Z",
+      "head_sha": "3b10cf5c08cb0ef2dcc66dd69ce1d6527de373be",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 748,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.33.0",
+      "updated_at": "2022-12-06T04:03:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/748"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-06T04:03:09Z",
+      "comments": 1,
+      "created_at": "2022-10-20T04:06:33Z",
+      "head_sha": "f15b56193686bacff7685dfa8acac699765f3761",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 749,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.33.0",
+      "updated_at": "2022-12-06T04:03:11Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/749"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-16T04:04:41Z",
+      "comments": 1,
+      "created_at": "2022-10-20T04:06:42Z",
+      "head_sha": "525a23484a4022cec68a5f150b98fba5f3a66a55",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 750,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.15.3",
+      "updated_at": "2022-11-16T04:04:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/750"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-21T16:34:50Z",
+      "comments": 0,
+      "created_at": "2022-10-24T04:11:13Z",
+      "head_sha": "89d2f7ddef1c295c4d05fdea1c4eed6cc227ef58",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "bfaddc50d739c8536200e1012fbaf726939bb3eb",
+      "merged_at": "2023-01-21T16:34:50Z",
+      "number": 751,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/stretchr/testify from 1.7.1 to 1.8.1",
+      "updated_at": "2023-01-21T16:34:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/751"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-09T04:02:31Z",
+      "comments": 1,
+      "created_at": "2022-11-11T04:10:41Z",
+      "head_sha": "d62d6250177eae8aca75a0fe509f5ed5f356bdd0",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 752,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.4",
+      "updated_at": "2022-12-09T04:02:33Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/752"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-09T04:02:37Z",
+      "comments": 1,
+      "created_at": "2022-11-11T04:10:54Z",
+      "head_sha": "089d429af76542093824ba5ac91800c913849aa8",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 753,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.4",
+      "updated_at": "2022-12-09T04:02:39Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/753"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-09T04:03:41Z",
+      "comments": 1,
+      "created_at": "2022-11-11T04:10:59Z",
+      "head_sha": "443cc0ce54455e0dcbd5161f3411410cef7ad21b",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 754,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.4",
+      "updated_at": "2022-12-09T04:03:42Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/754"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-11-22T04:14:50Z",
+      "comments": 1,
+      "created_at": "2022-11-16T04:04:38Z",
+      "head_sha": "9482155df78f33fa66a65a748d63323769512f4f",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 756,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.16.0",
+      "updated_at": "2022-11-22T04:14:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/756"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-11T04:02:53Z",
+      "comments": 1,
+      "created_at": "2022-11-21T04:06:18Z",
+      "head_sha": "9e0aca40d69eeba17d5cff512ebf0bf25478acbf",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 757,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump google.golang.org/grpc from 1.46.2 to 1.51.0",
+      "updated_at": "2023-01-11T04:02:55Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/757"
+    },
+    {
+      "base_branch": "dev",
+      "changed_files": 4,
+      "closed_at": "2023-01-18T08:27:17Z",
+      "comments": 1,
+      "created_at": "2022-11-21T21:10:48Z",
+      "head_sha": "4d42d359945d19ef0afa0fd423a9022854c2b8a2",
+      "labels": [],
+      "merge_commit_sha": "e6c3f146727c31ff9389a66bb4cad3af3e1e4dad",
+      "merged_at": "2023-01-18T08:27:17Z",
+      "number": 759,
+      "related_issues": [
+        758
+      ],
+      "sample_paths": [
+        "actor/process_registry.go",
+        "cluster/member.go",
+        "go.mod",
+        "go.sum"
+      ],
+      "state": "closed",
+      "title": "Replace the spaolacci murmur3 with twmb murmur3",
+      "updated_at": "2023-01-18T08:27:18Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/759"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-01T04:03:58Z",
+      "comments": 1,
+      "created_at": "2022-11-22T04:14:47Z",
+      "head_sha": "d183e685fdfc8c213fa4afcbf8340dd94e1d5525",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 760,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.17.0",
+      "updated_at": "2022-12-01T04:03:59Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/760"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-18T08:27:45Z",
+      "comments": 0,
+      "created_at": "2022-12-01T04:03:55Z",
+      "head_sha": "b870c2c638fbbaa35d360354ddc8b7d92b565465",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "834341ac5a7bdc961ed331abafcd76b7b6162b67",
+      "merged_at": "2023-01-18T08:27:45Z",
+      "number": 761,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump github.com/hashicorp/consul/api from 1.12.0 to 1.18.0",
+      "updated_at": "2023-01-18T08:27:56Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/761"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-30T04:02:48Z",
+      "comments": 1,
+      "created_at": "2022-12-06T04:03:06Z",
+      "head_sha": "6a216d7994dd3b8e5f1b4ccb05d57a206f095c75",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 762,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.34.0",
+      "updated_at": "2023-01-30T04:02:49Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/762"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-21T17:07:51Z",
+      "comments": 0,
+      "created_at": "2022-12-06T04:03:24Z",
+      "head_sha": "c7a7342af83f76da24f4f9c6386ba57ad297a8aa",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "fbe1d43bb13d92ea3229f94cd5e6ea90044d5013",
+      "merged_at": "2023-01-21T17:07:51Z",
+      "number": 763,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel from 1.7.0 to 1.11.2",
+      "updated_at": "2023-01-21T17:08:00Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/763"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-21T19:25:42Z",
+      "comments": 0,
+      "created_at": "2022-12-06T04:03:35Z",
+      "head_sha": "3f27544b4035c56343dd81c3bedac90bcb589ae4",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "0084e1aac60bd7badb2b5adc05a214fda6574c80",
+      "merged_at": "2023-01-21T19:25:42Z",
+      "number": 764,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.34.0",
+      "updated_at": "2023-01-21T19:25:52Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/764"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-21T18:11:28Z",
+      "comments": 0,
+      "created_at": "2022-12-06T04:04:00Z",
+      "head_sha": "418189a7970a4dd7e1097bcc81809836cf9a3a1a",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": "f85e60830f134e24a9074ffd023b40eeab6e6788",
+      "merged_at": "2023-01-21T18:11:28Z",
+      "number": 765,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump go.opentelemetry.io/otel/metric from 0.30.0 to 0.34.0",
+      "updated_at": "2023-01-21T18:11:43Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/765"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-12T04:02:31Z",
+      "comments": 1,
+      "created_at": "2022-12-09T04:02:28Z",
+      "head_sha": "773467c79f7620be4eded00c830b89f667ee02d1",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 766,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.25.5",
+      "updated_at": "2022-12-12T04:02:33Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/766"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-12T04:03:11Z",
+      "comments": 1,
+      "created_at": "2022-12-09T04:02:34Z",
+      "head_sha": "85ac6b4ed8e41806fc15fbc80c3f8471ab315094",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 767,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.25.5",
+      "updated_at": "2022-12-12T04:03:12Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/767"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2022-12-12T04:02:25Z",
+      "comments": 1,
+      "created_at": "2022-12-09T04:03:38Z",
+      "head_sha": "05ee3933c23001f5852c45e47c4afde42c158319",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 768,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.25.5",
+      "updated_at": "2022-12-12T04:02:27Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/768"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-19T04:03:21Z",
+      "comments": 1,
+      "created_at": "2022-12-12T04:02:22Z",
+      "head_sha": "dbb81016705d3f4b04af89c5debbf19cd46d70ab",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 769,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/apimachinery from 0.24.1 to 0.26.0",
+      "updated_at": "2023-01-19T04:03:23Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/769"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-19T04:02:32Z",
+      "comments": 1,
+      "created_at": "2022-12-12T04:02:29Z",
+      "head_sha": "525dc191b1d36242fe1f07305e1793a0c479ac24",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 770,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/api from 0.24.1 to 0.26.0",
+      "updated_at": "2023-01-19T04:02:34Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/770"
+    },
+    {
+      "base_branch": "dev",
+      "closed_at": "2023-01-19T04:02:24Z",
+      "comments": 1,
+      "created_at": "2022-12-12T04:03:08Z",
+      "head_sha": "8e7926185e68db7b6b9174fc428e209e986f3cdb",
+      "labels": [
+        "dependencies"
+      ],
+      "merge_commit_sha": null,
+      "merged_at": null,
+      "number": 771,
+      "related_issues": [],
+      "state": "closed",
+      "title": "Bump k8s.io/client-go from 0.24.1 to 0.26.0",
+      "updated_at": "2023-01-19T04:02:26Z",
+      "url": "https://github.com/asynkron/protoactor-go/pull/771"
+    }
+  ],
+  "limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+  "observed_at": "2026-12-24T13:58:42Z",
+  "query": {
+    "created_from": "2022-01-01T00:00:00Z",
+    "created_through": "2022-12-31T23:59:59Z",
+    "github_rest": [
+      "issues?state=all&sort=created&direction=desc",
+      "search/issues",
+      "pulls?state=all&sort=created&direction=desc",
+      "pulls/{number}/files"
+    ],
+    "record_type": "pull_request",
+    "repository": "asynkron/protoactor-go",
+    "state": "all"
+  },
+  "schema_version": "github-pull-requests.v1",
+  "source": "github-pull-requests"
+}

@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #980 · 2023 · record 980",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-980",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-12-24T07:44:50Z",
+    "closure": {
+      "at": "2023-12-24T07:44:50Z",
+      "commit_sha": null,
+      "event_id": 11332065357
+    },
+    "created_at": "2023-12-11T02:21:24Z",
+    "number": 980,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2023-12-16T15:45:40Z",
+        "number": 983,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked how to let a grain handle a call back from a second grain while waiting for that grain to reply.",
+    "updated_at": "2023-12-24T07:44:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/980"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked how to let a grain handle a call back from a second grain while waiting for that grain to reply. Closed on 2023-12-24. Related PR #983 merged.",
+  "title": "Issue #980 · How to do grain reentrance"
+}

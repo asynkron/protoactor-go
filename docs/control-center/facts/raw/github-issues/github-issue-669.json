@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #669 · 2022 · record 669",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-669",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-01-21T14:12:22Z",
+    "closure": {
+      "at": "2023-01-21T14:12:22Z",
+      "commit_sha": null,
+      "event_id": 8327340301
+    },
+    "created_at": "2022-05-15T04:44:56Z",
+    "number": 669,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a build failure on the dev branch where the protocb persistence provider referenced an undefined cbState identifier.",
+    "updated_at": "2023-01-21T14:12:22Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/669"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a build failure on the dev branch where the protocb persistence provider referenced an undefined cbState identifier. Closed on 2023-01-21.",
+  "title": "Issue #669 · branch dev cannot build"
+}

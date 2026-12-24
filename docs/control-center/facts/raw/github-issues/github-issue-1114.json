@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1114 · 2024 · record 1114",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1114",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:37Z",
+    "closure": {
+      "at": "2026-01-16T18:42:37Z",
+      "commit_sha": null,
+      "event_id": 22102767432
+    },
+    "created_at": "2024-05-20T03:22:46Z",
+    "number": 1114,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB.",
+    "updated_at": "2026-01-16T18:42:37Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1114"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB. Closed on 2026-01-16.",
+  "title": "Issue #1114 · Error when sending large message to remote actors"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #386 · 2020 · record 386",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-386",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:32Z",
+    "closure": {
+      "at": "2026-01-16T18:43:32Z",
+      "commit_sha": null,
+      "event_id": 22102781426
+    },
+    "created_at": "2020-06-15T17:37:11Z",
+    "number": 386,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said a snapshot request during PersistReceive could clear the sender and send a subsequent reply to dead letters.",
+    "updated_at": "2026-01-16T18:43:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/386"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said a snapshot request during PersistReceive could clear the sender and send a subsequent reply to dead letters. Closed on 2026-01-16.",
+  "title": "Issue #386 · Sender is lost after PersistReceive"
+}

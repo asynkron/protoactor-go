@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #422 · 2020 · record 422",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-422",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-10T09:24:16Z",
+    "closure": {
+      "at": "2020-11-10T09:24:16Z",
+      "commit_sha": null,
+      "event_id": 3977873582
+    },
+    "created_at": "2020-11-10T05:09:12Z",
+    "number": 422,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked whether a C# example showed how to use the grain code generator with a cluster.",
+    "updated_at": "2020-11-10T09:24:16Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/422"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked whether a C# example showed how to use the grain code generator with a cluster. Closed on 2020-11-10.",
+  "title": "Issue #422 · Cluster example for the grain generator"
+}

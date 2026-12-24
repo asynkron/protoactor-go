@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #880 · 2023 · record 880",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-880",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-08-12T11:36:47Z",
+    "created_at": "2023-08-09T13:37:27Z",
+    "head_sha": "1bae8af6cd4572302f9347b11433a2732609cf90",
+    "merge_commit_sha": "3987052e674305e945576a35639b4036fe2f09b6",
+    "merged": true,
+    "merged_at": "2023-08-12T11:36:47Z",
+    "number": 880,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-08-12T11:36:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/880"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address a race in the event stream. Merged into dev on 2023-08-12.",
+  "title": "PR #880 · Address a race in the event stream"
+}

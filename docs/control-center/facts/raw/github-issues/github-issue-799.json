@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #799 · 2023 · record 799",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-799",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-06T04:43:35Z",
+    "closure": {
+      "at": "2024-04-06T04:43:35Z",
+      "commit_sha": null,
+      "event_id": 12380785080
+    },
+    "created_at": "2023-02-02T11:33:10Z",
+    "number": 799,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described actors with the same identity sometimes becoming active on two nodes after a new node joined the cluster.",
+    "updated_at": "2024-04-06T04:43:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/799"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described actors with the same identity sometimes becoming active on two nodes after a new node joined the cluster. Closed on 2024-04-06.",
+  "title": "Issue #799 · When adding nodes, actors with the same id may be activated in multiple places"
+}

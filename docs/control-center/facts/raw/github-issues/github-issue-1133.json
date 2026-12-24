@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1133 · 2024 · record 1133",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1133",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-12-23T20:18:33Z",
+    "closure": {
+      "at": "2026-12-23T20:18:33Z",
+      "commit_sha": null,
+      "event_id": 40481547322
+    },
+    "created_at": "2024-12-23T11:34:01Z",
+    "number": 1133,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_title"
+        ],
+        "merged_at": "2026-12-23T20:18:26Z",
+        "number": 1405,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease.",
+    "updated_at": "2026-12-23T20:18:33Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1133"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged.",
+  "title": "Issue #1133 · Node fails to rejoin the cluster after network reconnect when using etcd for service discovery"
+}

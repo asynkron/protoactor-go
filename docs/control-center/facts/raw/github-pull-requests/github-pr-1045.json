@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1045 · 2024 · record 1045",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1045",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2024-03-31T07:52:02Z",
+    "created_at": "2024-03-30T05:24:33Z",
+    "head_sha": "459f7c25e28f432a563966deb763489b732833b2",
+    "merge_commit_sha": "0cebdef44ab863009a101def61f5b63d666dad9f",
+    "merged": true,
+    "merged_at": "2024-03-31T07:52:02Z",
+    "number": 1045,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-31T07:52:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1045"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent overwrites when starting two clusters in memory. Merged into dev on 2024-03-31.",
+  "title": "PR #1045 · Prevent overwrites when starting two clusters in memory"
+}

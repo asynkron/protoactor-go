@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1123 · 2024 · record 1123",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1123",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-08-12T11:50:53Z",
+    "created_at": "2024-07-03T04:52:36Z",
+    "head_sha": "79fc614414d3735ee19f85583e50cbc1617ee7fa",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1123,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-12T11:51:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1123"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/exporters/prometheus from 0.44.0 to 0.50.0. Closed without merging on 2025-08-12. The target branch was dev.",
+  "title": "PR #1123 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.44.0 to 0.50.0"
+}

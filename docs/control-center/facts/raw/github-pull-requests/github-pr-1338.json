@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1338 · 2026 · record 1338",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1338",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 17,
+    "closed_at": "2026-12-24T00:31:50Z",
+    "created_at": "2026-12-20T12:34:45Z",
+    "head_sha": "e16dc1cdc7a721a31ea66ecc08a80f6b9d45eb2e",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1338,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-24T00:31:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1338"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Harden gossip, topology handling, disthash lookup, and pubsub. Closed without merging on 2026-12-24. The target branch was dev.",
+  "title": "PR #1338 · Harden gossip, topology handling, disthash lookup, and pubsub"
+}

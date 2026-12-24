@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1127 · 2024 · record 1127",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1127",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-08-12T11:50:17Z",
+    "created_at": "2024-07-12T04:41:11Z",
+    "head_sha": "64c94a7a62a742f4b1c9c268462c836836509267",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1127,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-12T11:50:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1127"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/lmittmann/tint from 1.0.3 to 1.0.5. Closed without merging on 2025-08-12. The target branch was dev.",
+  "title": "PR #1127 · Update github.com/lmittmann/tint from 1.0.3 to 1.0.5"
+}

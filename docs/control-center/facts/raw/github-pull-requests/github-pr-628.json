@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #628 · 2022 · record 628",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-628",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2022-04-14T10:59:15Z",
+    "created_at": "2022-04-14T10:55:14Z",
+    "head_sha": "a35cd0cfac46c94bd331fca682717986644b6cb0",
+    "merge_commit_sha": "be1bec37d16b2ac99e33206d9eb906be5bbf0987",
+    "merged": true,
+    "merged_at": "2022-04-14T10:59:15Z",
+    "number": 628,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-14T10:59:15Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/628"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Make the grain context compatible with Go contexts. Merged into dev on 2022-04-14.",
+  "title": "PR #628 · Make the grain context compatible with Go contexts"
+}

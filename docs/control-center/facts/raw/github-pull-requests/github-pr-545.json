@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #545 · 2021 · record 545",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-545",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-12-17T07:02:46Z",
+    "created_at": "2021-12-17T07:02:35Z",
+    "head_sha": "6a6ff81a1869dbd0a84f5d2edbb5a048c3a48c2e",
+    "merge_commit_sha": "c9758ec3cd68de6fd0b2fe57e812a4433b7e14c8",
+    "merged": true,
+    "merged_at": "2021-12-17T07:02:46Z",
+    "number": 545,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-12-17T07:02:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/545"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the Windows protobuf regeneration script. Merged into dev on 2021-12-17.",
+  "title": "PR #545 · Update the Windows protobuf regeneration script"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #436 · 2020 · record 436",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-436",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-12-25T14:42:28Z",
+    "closure": {
+      "at": "2020-12-25T14:42:28Z",
+      "commit_sha": null,
+      "event_id": 4149061089
+    },
+    "created_at": "2020-12-25T14:14:42Z",
+    "number": 436,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request asked to restore member.Alive so applications could react when cluster members became unavailable.",
+    "updated_at": "2020-12-25T14:42:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/436"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request asked to restore member.Alive so applications could react when cluster members became unavailable. Closed on 2020-12-25.",
+  "title": "Issue #436 · [cluster] member.Alive was removed?"
+}

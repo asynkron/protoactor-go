@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1371 · 2026 · record 1371",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1371",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2026-12-23T02:22:12Z",
+    "created_at": "2026-12-23T02:13:23Z",
+    "head_sha": "3068d1453d030f69422b7ad1fa3aa09346c33d62",
+    "merge_commit_sha": "c24cd62903ce373146a804cd521f08ddc80b3e6a",
+    "merged": true,
+    "merged_at": "2026-12-23T02:22:12Z",
+    "number": 1371,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T02:22:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1371"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Grain code generation and generated runtime contract. Merged into dev on 2026-12-23.",
+  "title": "PR #1371 · Performance audit: Grain code generation and generated runtime contract"
+}

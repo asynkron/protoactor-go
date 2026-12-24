@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #819 · 2023 · record 819",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-819",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:59Z",
+    "closure": {
+      "at": "2026-01-16T18:42:59Z",
+      "commit_sha": null,
+      "event_id": 22102772948
+    },
+    "created_at": "2023-03-06T20:12:55Z",
+    "number": 819,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed adding README files explaining how to run examples, understand their behavior and capture output, with priority given to benchmarks.",
+    "updated_at": "2026-01-16T18:42:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/819"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed adding README files explaining how to run examples, understand their behavior and capture output, with priority given to benchmarks. Closed on 2026-01-16.",
+  "title": "Issue #819 · Documentation for examples and benchmarks"
+}

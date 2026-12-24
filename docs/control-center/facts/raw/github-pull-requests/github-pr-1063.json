@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1063 · 2024 · record 1063",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1063",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-13T04:12:45Z",
+    "created_at": "2024-04-12T17:25:09Z",
+    "head_sha": "d87caa86e8f96f8cc0575bf29a6899670428eccf",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1063,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-04-13T04:12:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1063"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/persistence. Closed without merging on 2024-04-13. The target branch was dev.",
+  "title": "PR #1063 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/persistence"
+}

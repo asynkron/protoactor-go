@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1152 · 2025 · record 1152",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1152",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-09T10:24:13Z",
+    "created_at": "2025-08-09T10:14:13Z",
+    "head_sha": "d6c24348e457c93284faa127df079d0ef0a7f2d0",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1152,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-09T10:24:13Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1152"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Enable cluster Get test. Closed without merging on 2025-08-09. The target branch was dev.",
+  "title": "PR #1152 · Enable cluster Get test"
+}

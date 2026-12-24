@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1169 · 2025 · record 1169",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1169",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-12T17:47:46Z",
+    "created_at": "2025-08-12T17:38:12Z",
+    "head_sha": "44a3cb67a52323a80aacd3d3de5edd05f2e6f7eb",
+    "merge_commit_sha": "82d82488cbcc82fd522429c70900fd02fb8dbedc",
+    "merged": true,
+    "merged_at": "2025-08-12T17:47:46Z",
+    "number": 1169,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:47:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1169"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Configure global meter provider in metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1169 · Configure global meter provider in metrics"
+}

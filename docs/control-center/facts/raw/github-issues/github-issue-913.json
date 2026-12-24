@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #913 · 2023 · record 913",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-913",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-11-26T16:48:27Z",
+    "closure": {
+      "at": "2023-11-26T16:48:27Z",
+      "commit_sha": null,
+      "event_id": 11063424971
+    },
+    "created_at": "2023-10-12T17:57:33Z",
+    "number": 913,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked which API replaced the older PID.RequestFuture call in a Go gRPC service.",
+    "updated_at": "2023-11-26T16:48:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/913"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked which API replaced the older PID.RequestFuture call in a Go gRPC service. Closed on 2023-11-26.",
+  "title": "Issue #913 · Replacement for PID.RequestFuture"
+}

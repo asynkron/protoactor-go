@@ -1,0 +1,32 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1144 · 2025 · record 1144",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1144",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": null,
+    "closure": null,
+    "created_at": "2025-06-17T06:34:45Z",
+    "number": 1144,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "open",
+    "state_reason": null,
+    "status": "open",
+    "topic": "The question asked why the project had gone without recent updates.",
+    "updated_at": "2026-01-09T02:36:16Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1144"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked why the project had gone without recent updates. Open at the time of collection.",
+  "title": "Issue #1144 · Why haven't there been any updates recently"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1445 · 2026 · record 1445",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1445",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-24T13:04:07Z",
+    "created_at": "2026-12-24T12:26:30Z",
+    "head_sha": "b865f818717edb043dd02c5183c304a96caafe75",
+    "merge_commit_sha": "fbe145df8dec40b8386111bcf4130d3fae575a22",
+    "merged": true,
+    "merged_at": "2026-12-24T13:04:06Z",
+    "number": 1445,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T13:04:07Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1445"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Product Usage evidence for the project. Merged into dev on 2026-12-24.",
+  "title": "PR #1445 · Record Product Usage evidence for the project"
+}

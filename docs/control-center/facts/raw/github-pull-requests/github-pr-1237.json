@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1237 · 2025 · record 1237",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1237",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-09-11T04:02:15Z",
+    "created_at": "2025-08-28T07:27:40Z",
+    "head_sha": "a33051434ab0628736524c4d3287ee0f6cc5bc6f",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1237,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-09-11T04:02:17Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1237"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/api from 0.33.4 to 0.34.0. Closed without merging on 2025-09-11. The target branch was dev.",
+  "title": "PR #1237 · Update k8s.io/api from 0.33.4 to 0.34.0"
+}
