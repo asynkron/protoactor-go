@@ -30,7 +30,8 @@ type Sample struct {
 	Status     string    `json:"status"`
 }
 
-// Manifest is the shared v1 contract. Instrumented timings are never baselines.
+// Manifest is the shared v1 contract. Profiled and instrumented timings are
+// never baselines.
 type Manifest struct {
 	SchemaVersion string            `json:"schema_version"`
 	RunID         string            `json:"run_id"`
@@ -47,6 +48,7 @@ type Manifest struct {
 	Warmup        []Sample          `json:"warmup"`
 	Samples       []Sample          `json:"samples"`
 	Telemetry     *TelemetrySummary `json:"telemetry,omitempty"`
+	Profile       *ProfileArtifact  `json:"profile,omitempty"`
 }
 
 // Iteration runs one bounded workload, including joined cleanup before return.
@@ -177,34 +179,40 @@ func Ready(ready chan<- struct{}) actor.PropsOption {
 // manifest even when a valid workload fails. Configuration/identity failures
 // return before workload allocation. The optional file is never overwritten.
 func (o *Options) Execute(ctx context.Context, workload string, iteration Iteration, stdout io.Writer) error {
+	return o.ExecuteProfile(ctx, workload, iteration, stdout, ProfileOptions{})
+}
+
+// ExecuteProfile runs an optional single profile mode. Callers must use a fresh
+// process per run; zero options preserve the uninstrumented baseline.
+func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration Iteration, stdout io.Writer, options ProfileOptions) error {
 	c, err := o.Resolve(workload)
 	if err != nil {
 		return err
+	}
+	if o.instrumented && (options.CPUPath != "" || options.MemoryPath != "" || options.BlockPath != "") {
+		return errors.New("use separate processes for profiling and instrumented telemetry")
 	}
 	environment, root, err := LocalEnvironment(ctx)
 	if err != nil {
 		return err
 	}
-	var file *os.File
+	capture, err := prepareCapture(root, options)
+	if err != nil {
+		return err
+	}
+	if capture != nil {
+		defer capture.output.Close()
+	}
+	var file io.WriteCloser
 	if o.output != "" {
-		parent, pathErr := filepath.EvalSymlinks(filepath.Dir(o.output))
-		if pathErr != nil {
-			return pathErr
-		}
-		path, pathErr := filepath.Abs(filepath.Join(parent, filepath.Base(o.output)))
-		if pathErr != nil {
-			return pathErr
-		}
-		relative, pathErr := filepath.Rel(root, path)
-		// Different Windows volumes are necessarily outside this checkout.
-		if pathErr != nil && strings.EqualFold(filepath.VolumeName(root), filepath.VolumeName(path)) {
-			return pathErr
-		}
-		if pathErr == nil && relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
-			return errors.New("output must be outside the measured checkout")
-		}
-		file, err = os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		file, err = newPrivateOutput(root, o.output)
 		if err != nil {
+			return err
+		}
+		defer file.Close()
+	}
+	if capture != nil {
+		if err := capture.start(); err != nil {
 			return err
 		}
 	}
@@ -216,6 +224,8 @@ func (o *Options) Execute(ctx context.Context, workload string, iteration Iterat
 			defer cancel()
 			return checkCheckout(checkCtx, root, environment.GitSHA)
 		})
+	} else if capture != nil {
+		m, runErr = capture.run(ctx, c, environment, iteration)
 	} else {
 		m, runErr = Run(ctx, c, environment, iteration)
 	}
@@ -223,13 +233,51 @@ func (o *Options) Execute(ctx context.Context, workload string, iteration Iterat
 	// clean measurement, even when all actors completed their work.
 	if checkErr := checkCheckout(ctx, root, environment.GitSHA); checkErr != nil {
 		runErr = errors.Join(runErr, checkErr)
-		m.Status, m.Error = "failed", runErr.Error()
 	}
-	writeErr := json.NewEncoder(stdout).Encode(m)
+	failManifest(&m, runErr)
+	return errors.Join(runErr, emitManifest(m, stdout, file))
+}
+
+// Write the optional file first so its write/close failure is also visible in
+// stdout. A partial manifest is never evidence of success; require a zero exit.
+func emitManifest(m Manifest, stdout io.Writer, file io.WriteCloser) error {
+	var outputErr error
 	if file != nil {
-		writeErr = errors.Join(writeErr, json.NewEncoder(file).Encode(m), file.Close())
+		if err := errors.Join(json.NewEncoder(file).Encode(m), file.Close()); err != nil {
+			outputErr = errors.New("manifest output failed")
+			m.Status, m.Error = "failed", "manifest output failed"
+			if m.Profile != nil {
+				m.Profile.Status = "output_failed"
+			}
+		}
 	}
-	return errors.Join(runErr, writeErr)
+	if err := json.NewEncoder(stdout).Encode(m); err != nil {
+		outputErr = errors.Join(outputErr, errors.New("manifest stdout failed"))
+	}
+	return outputErr
+}
+
+func newPrivateOutput(root, output string) (*os.File, error) {
+	parent, err := filepath.EvalSymlinks(filepath.Dir(output))
+	if err != nil {
+		return nil, errors.New("output parent unavailable")
+	}
+	path, err := filepath.Abs(filepath.Join(parent, filepath.Base(output)))
+	if err != nil {
+		return nil, errors.New("output path unavailable")
+	}
+	relative, err := filepath.Rel(root, path)
+	if err != nil && strings.EqualFold(filepath.VolumeName(root), filepath.VolumeName(path)) {
+		return nil, errors.New("output containment unavailable")
+	}
+	if err == nil && relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		return nil, errors.New("output must be outside the measured checkout")
+	}
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	if err != nil {
+		return nil, errors.New("output must be a new private file")
+	}
+	return file, nil
 }
 
 // CheckSampleResult rejects incorrect tree sums before work is acknowledged.
