@@ -51,5 +51,12 @@ copies no metadata or raw diagnostics and restricts function names to source
 namespaces and symbol syntax. Invalid or insufficient data omits all metrics.
 Documented reporting floors do not imply statistical confidence or a speedup.
 The capture artifact contract stays unchanged; analysis never guesses source
-identity or edits capture status. The full native real-profile evidence adapter
-and independent reconciliation remain the subsequent fk210 batch's responsibility.
+identity or edits capture status. Canonical quality owns real CPU/memory captures,
+matched baselines and block smoke captures in its clean candidate clone. Its
+independent reconciliation checks artifact digest/size, native sampling/types,
+adequacy, exact totals and complete ranked costs. Known-cost fixtures and altered
+evidence protect this acceptance boundary independently of the producer. Private
+damaged copies exercise invalid analysis; only sanitized statuses, manifests,
+pprof rows and per-type hotspot findings survive joined raw-artifact cleanup.
+Failure and partial evidence never certify the complete gate. See the
+[profile guide](../benchmarks/actor-profiles.md) for evidence fields and retention.
