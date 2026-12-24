@@ -168,8 +168,13 @@ func (ctxExt *actorContextExtras) unwatch(watcher *PID) {
 	ctxExt.watchers.Remove(watcher)
 }
 
+// actorIncarnation identifies an actor instance independently of its PID or
+// Actor value. Nonzero size guarantees distinct addresses for live identities.
+type actorIncarnation struct{ _ byte }
+
 type actorContext struct {
 	actor             Actor
+	incarnation       *actorIncarnation // owned by the mailbox, captured when registering a continuation
 	actorSystem       *ActorSystem
 	extras            *actorContextExtras
 	props             *Props
@@ -189,25 +194,25 @@ var (
 )
 
 func newActorContext(actorSystem *ActorSystem, props *Props, parent *PID) *actorContext {
-	this := &actorContext{
+	ctx := &actorContext{
 		parent:      parent,
 		props:       props,
 		actorSystem: actorSystem,
 	}
 
-	this.incarnateActor()
+	ctx.incarnateActor()
 
-	return this
+	return ctx
 }
 
 func (ctx *actorContext) ensureExtras() *actorContextExtras {
 	if ctx.extras == nil {
-		ctxd := Context(ctx)
+		decorated := Context(ctx)
 		if ctx.props != nil && ctx.props.contextDecoratorChain != nil {
-			ctxd = ctx.props.contextDecoratorChain(ctxd)
+			decorated = ctx.props.contextDecoratorChain(decorated)
 		}
 
-		ctx.extras = newActorContextExtras(ctxd)
+		ctx.extras = newActorContextExtras(decorated)
 	}
 
 	return ctx.extras
@@ -337,17 +342,22 @@ func (ctx *actorContext) Forward(pid *PID) {
 	ctx.sendUserMessage(pid, ctx.messageOrEnvelope)
 }
 
+// ReenterAfter queues cont on the mailbox when f completes, restoring the
+// message, sender and headers from the registering turn. The callback is
+// discarded if its actor instance has begun stopping or restarting.
 func (ctx *actorContext) ReenterAfter(f Future, cont func(res interface{}, err error)) {
 	concrete := f.(*future)
 	message := ctx.messageOrEnvelope
-	// invoke the callback when the future completes
+	incarnation := ctx.incarnation
+	self, actorSystem := ctx.self, ctx.actorSystem
+	// Capture ownership on the actor's turn; future completion may run concurrently.
 	concrete.continueWith(func(res interface{}, err error) {
-		// send the wrapped callback as a continuation message to self
-		ctx.self.sendSystemMessage(ctx.actorSystem, &continuation{
+		self.sendSystemMessage(actorSystem, &continuation{
 			f: func() {
 				cont(res, err)
 			},
-			message: message,
+			message:     message,
+			incarnation: incarnation,
 		})
 	})
 }
@@ -622,6 +632,7 @@ func (ctx *actorContext) processMessage(m interface{}) {
 }
 
 func (ctx *actorContext) incarnateActor() {
+	ctx.incarnation = &actorIncarnation{}
 	atomic.StoreInt32(&ctx.state, stateAlive)
 	ctx.actor = ctx.props.producer(ctx.actorSystem)
 
@@ -636,10 +647,16 @@ func (ctx *actorContext) incarnateActor() {
 	}
 }
 
+// InvokeSystemMessage dispatches lifecycle messages and continuations belonging
+// to the current live actor instance.
 func (ctx *actorContext) InvokeSystemMessage(message interface{}) {
 	//goland:noinspection GrazieInspection
 	switch msg := message.(type) {
 	case *continuation:
+		// Check at dispatch: a valid completion can be queued behind a restart.
+		if atomic.LoadInt32(&ctx.state) != stateAlive || msg.incarnation != ctx.incarnation {
+			return
+		}
 		ctx.messageOrEnvelope = msg.message // apply the message that was present when we started the await
 		msg.f()                             // invoke the continuation in the current actor context
 

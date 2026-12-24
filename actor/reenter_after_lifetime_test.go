@@ -90,6 +90,7 @@ type reentryFixture struct {
 	system        *actor.ActorSystem
 	pid           *actor.PID
 	process       actor.Process
+	producer      actor.Producer
 	stats         *testkit.TestMailboxStats
 	clock         *scheduler.ManualClock
 	timers        *scheduler.TimerScheduler
@@ -102,7 +103,7 @@ type reentryFixture struct {
 func newReentryFixture(t *testing.T) *reentryFixture {
 	t.Helper()
 	f := &reentryFixture{
-		system: actor.NewActorSystem(), stats: testkit.NewTestMailboxStats(nil),
+		system:        actor.NewActorSystem(),
 		clock:         scheduler.NewManualClock(time.Time{}),
 		registrations: make(chan scheduler.TimerRegistration, 1),
 		started:       make(chan int, 8), registered: make(chan int, 8),
@@ -114,13 +115,11 @@ func newReentryFixture(t *testing.T) *reentryFixture {
 			f.registrations <- registration
 		}))
 	instance := 0
-	f.pid = f.system.Root.Spawn(actor.PropsFromProducer(func() actor.Actor {
+	f.producer = func() actor.Actor {
 		instance++
 		return &reentryActor{instance: instance, fixture: f}
-	}, testkit.WithMailboxStats(f.stats)))
-	var found bool
-	f.process, found = f.system.ProcessRegistry.Get(f.pid)
-	require.True(t, found)
+	}
+	f.spawn(t)
 	t.Cleanup(func() {
 		assert.NoError(t, f.system.Root.StopFuture(f.pid).Wait())
 		f.system.Shutdown()
@@ -128,6 +127,19 @@ func newReentryFixture(t *testing.T) *reentryFixture {
 	require.Equal(t, 1, awaitReentry(t, f.started))
 	f.barrier(t)
 	return f
+}
+
+func (f *reentryFixture) spawn(t *testing.T) {
+	t.Helper()
+	// Each process gets its own collector, even when the name is reused.
+	f.stats = testkit.NewTestMailboxStats(nil)
+	var err error
+	f.pid, err = f.system.Root.SpawnNamed(actor.PropsFromProducer(f.producer,
+		testkit.WithMailboxStats(f.stats)), "reentry-owner")
+	require.NoError(t, err)
+	var found bool
+	f.process, found = f.system.ProcessRegistry.Get(f.pid)
+	require.True(t, found)
 }
 
 func awaitReentry[T any](t *testing.T, values <-chan T) T {
@@ -311,6 +323,25 @@ func TestReenterAfterQueuedAcrossStop(t *testing.T) {
 	require.NoError(t, stopped.Wait())
 	f.barrier(t)
 	assert.Empty(t, f.takeCallbacks(), "queued continuation ran after the actor stopped")
+}
+
+// TestReenterAfterLateReplyAfterPIDReuse checks that a new process at the same
+// name cannot inherit a stopped actor's continuation through its original PID.
+func TestReenterAfterLateReplyAfterPIDReuse(t *testing.T) {
+	f := newReentryFixture(t)
+	originalPID := f.pid
+	pending := f.future(t, -1)
+	f.request(t, pending, 1)
+	f.delayReply(t, pending)
+	require.NoError(t, f.system.Root.StopFuture(f.pid).Wait())
+	f.barrier(t)
+	f.spawn(t)
+	require.Equal(t, originalPID.Id, f.pid.Id)
+	require.Equal(t, 2, awaitReentry(t, f.started))
+	f.clock.Advance(time.Second)
+	f.barrier(t)
+	assert.Empty(t, f.takeCallbacks(), "replacement process inherited the stopped actor's continuation")
+	f.freshRequest(t, 2)
 }
 
 // TestReenterAfterCompletionDuringTeardown holds a child in Stopping so the

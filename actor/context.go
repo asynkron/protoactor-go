@@ -97,6 +97,11 @@ type basePart interface {
 	// Forward forwards current message to the given PID
 	Forward(pid *PID)
 
+	// ReenterAfter queues continuation on this actor's mailbox when f completes,
+	// including when f has already completed. It restores the message, sender and
+	// headers from the registering turn. The callback is discarded if that actor
+	// instance begins stopping or restarting before dispatch; f is not cancelled.
+	// Call from an actor turn with a future created by this package.
 	ReenterAfter(f Future, continuation func(res interface{}, err error))
 
 	// Capture captures the current MessageEnvelope for the context.
