@@ -1,0 +1,28 @@
+{
+  "component": "Canvas updates",
+  "evidence": [
+    {
+      "label": "Canvas updates · 2026-12-24T20:31:47.505121Z",
+      "path": "docs/control-center/evidence/canvas/canvas-20261224t203147z.json"
+    }
+  ],
+  "id": "canvas-20261224t203147z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "boards_no_longer_visible": 0,
+    "boards_updated": 1,
+    "elements_created": 26,
+    "elements_updated": 27,
+    "observed_at": "2026-12-24T20:31:47.505121Z",
+    "updated_by_type": {
+      "document": 27
+    },
+    "visible_boards": 2
+  },
+  "schema_version": "fact.v2",
+  "source_type": "canvas",
+  "state": "observed",
+  "summary": "1 boards changed with 27 visible element updates. 0 boards are no longer visible.",
+  "title": "Canvas updates · 2026-12-24 20:31 UTC"
+}

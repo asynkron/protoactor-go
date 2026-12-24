@@ -1,0 +1,268 @@
+{
+  "data": [
+    {
+      "board": "f58f127d99c91b197419e601",
+      "version": "45c27283555456b729496979",
+      "revision": 56,
+      "updated_at": "2026-12-24T07:04:35.425989236Z",
+      "elements": [
+        {
+          "element": "4172320670e3edbdebdf8b8d",
+          "version": "9a8a35c856b2e345f17a6d95",
+          "kind": "document",
+          "created_at": "2026-12-23T16:26:52.660270531Z",
+          "updated_at": "2026-12-23T21:22:33.792345736Z",
+          "content_fingerprint": "9ab1f2e3b62ef603a94260db",
+          "change": "unchanged_content"
+        },
+        {
+          "element": "c25e821c9b452b08390f1882",
+          "version": "2deac0128030f7f0882122c5",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:09.180295428Z",
+          "updated_at": "2026-12-24T06:29:09.186041501Z",
+          "content_fingerprint": "d706f8472687e98ec2b9d8fe",
+          "change": "new"
+        },
+        {
+          "element": "41205a5e8bdd9774ac5d1ecf",
+          "version": "178a757b9f40a329f5a4f92e",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:30.347679537Z",
+          "updated_at": "2026-12-24T06:29:30.352595042Z",
+          "content_fingerprint": "67eda89ba15982a790ab7f77",
+          "change": "new"
+        },
+        {
+          "element": "072e2efe5d234df3cc33d6b0",
+          "version": "e695d494a86cdb69c8668f51",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:35.179679241Z",
+          "updated_at": "2026-12-24T06:29:35.182623875Z",
+          "content_fingerprint": "45758fa46c8829d07c880c60",
+          "change": "new"
+        },
+        {
+          "element": "7899cc580ea30dc5ab9238a5",
+          "version": "4c7414924ea764a4b4b7ea0e",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:37.26460278Z",
+          "updated_at": "2026-12-24T06:29:37.269056859Z",
+          "content_fingerprint": "476d398bc8893f044652dc53",
+          "change": "new"
+        },
+        {
+          "element": "354d550e78361e4e905b5e9e",
+          "version": "7967a191a44a534fcc3ffde3",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:39.728174536Z",
+          "updated_at": "2026-12-24T06:29:39.731565567Z",
+          "content_fingerprint": "849c5a9508445ec37fb380ff",
+          "change": "new"
+        },
+        {
+          "element": "7b2851e845d477040495bcfe",
+          "version": "4319221db6d5b8809d87c1e6",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:44.586782213Z",
+          "updated_at": "2026-12-24T06:29:44.591107071Z",
+          "content_fingerprint": "9cd15649ef98ab763057fd46",
+          "change": "new"
+        },
+        {
+          "element": "a6c80f0999ed618fce5f3228",
+          "version": "718eb9c11b94bf039b893891",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:48.494683612Z",
+          "updated_at": "2026-12-24T06:29:48.497595709Z",
+          "content_fingerprint": "2361637b3929d38c0aed16d2",
+          "change": "new"
+        },
+        {
+          "element": "f1f55540f2a890e088783ecf",
+          "version": "76f218fdf00ce75ec918d55a",
+          "kind": "document",
+          "created_at": "2026-12-24T06:29:57.046191053Z",
+          "updated_at": "2026-12-24T06:29:57.049265811Z",
+          "content_fingerprint": "72e085671b7d30ec6a503955",
+          "change": "new"
+        },
+        {
+          "element": "d2ec6039ac71742b07178a6b",
+          "version": "6b34d5f7ff01d692c7f6440e",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:04.839753564Z",
+          "updated_at": "2026-12-24T06:30:04.843702852Z",
+          "content_fingerprint": "c12be88c42e864e0e07c1940",
+          "change": "new"
+        },
+        {
+          "element": "7ec688fd5dee1313259cee5c",
+          "version": "35f6637b17da32b7ce498cdf",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:10.126093509Z",
+          "updated_at": "2026-12-24T06:30:10.129053171Z",
+          "content_fingerprint": "74071bced4a325fb61c8e225",
+          "change": "new"
+        },
+        {
+          "element": "5ff151f5d10f9de69eb2a831",
+          "version": "662fbd7399a7d3385ff71570",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:16.136583134Z",
+          "updated_at": "2026-12-24T06:30:16.139384889Z",
+          "content_fingerprint": "8d44a4404a93485ab959a34a",
+          "change": "new"
+        },
+        {
+          "element": "37b35033a18ec906d5aa0f9f",
+          "version": "b1da34815502d9a94679eb0a",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:22.791089569Z",
+          "updated_at": "2026-12-24T06:30:22.793857056Z",
+          "content_fingerprint": "86778275101ac4a2b1859175",
+          "change": "new"
+        },
+        {
+          "element": "eafd2fa092ffc8d55e848302",
+          "version": "d063c7a9958d27c823044cdf",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:26.160352997Z",
+          "updated_at": "2026-12-24T06:30:26.163169652Z",
+          "content_fingerprint": "41d1f56371cd152d14b0682b",
+          "change": "new"
+        },
+        {
+          "element": "a3dfca7133e16098ce96632a",
+          "version": "97782926e41e7644a7e347cc",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:29.23254386Z",
+          "updated_at": "2026-12-24T06:30:29.236591791Z",
+          "content_fingerprint": "76d3342f39b361973a5e0ebc",
+          "change": "new"
+        },
+        {
+          "element": "05445cdf26210f6895fd410b",
+          "version": "3c4ea069a297036e9df6b5e3",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:31.663090747Z",
+          "updated_at": "2026-12-24T06:30:31.665428288Z",
+          "content_fingerprint": "5238810b0d77b03258b93356",
+          "change": "new"
+        },
+        {
+          "element": "bbfc6ee582a1db9d0c013bc4",
+          "version": "071e087af183d2798341b155",
+          "kind": "document",
+          "created_at": "2026-12-24T06:30:35.80472019Z",
+          "updated_at": "2026-12-24T06:30:35.807582425Z",
+          "content_fingerprint": "793b4450db73cb3ca2088f03",
+          "change": "new"
+        },
+        {
+          "element": "fe7694635eca65ba93969c0b",
+          "version": "8f9c2b2f0366cd414c8d10a5",
+          "kind": "document",
+          "created_at": "2026-12-24T06:31:34.816124886Z",
+          "updated_at": "2026-12-24T06:31:34.818786476Z",
+          "content_fingerprint": "1a0465532a2ce07c689e414f",
+          "change": "new"
+        },
+        {
+          "element": "4e1b51be420c508b43fd7cd8",
+          "version": "87cde24b1d3fd33bd2dc318b",
+          "kind": "document",
+          "created_at": "2026-12-24T06:31:39.370712975Z",
+          "updated_at": "2026-12-24T06:31:39.373481245Z",
+          "content_fingerprint": "af4e68975b98450218862438",
+          "change": "new"
+        },
+        {
+          "element": "175dd214d16ca6bb4709a876",
+          "version": "6138012e73ba6185ef21ca8c",
+          "kind": "document",
+          "created_at": "2026-12-24T06:31:41.925430117Z",
+          "updated_at": "2026-12-24T06:31:41.927952575Z",
+          "content_fingerprint": "90a5f37a994d78d71910072b",
+          "change": "new"
+        },
+        {
+          "element": "6fabd2a89e0d5635c252a641",
+          "version": "bf249552ad8f89c0063b6ac2",
+          "kind": "document",
+          "created_at": "2026-12-24T07:03:44.396257464Z",
+          "updated_at": "2026-12-24T07:03:44.401506433Z",
+          "content_fingerprint": "10ea1a6a0222f21b0537dbde",
+          "change": "new"
+        },
+        {
+          "element": "1e3bbef93c68eba6fef5d6c5",
+          "version": "314677505ab3ec8bcc6806e0",
+          "kind": "document",
+          "created_at": "2026-12-24T07:03:55.802735649Z",
+          "updated_at": "2026-12-24T07:03:55.805797661Z",
+          "content_fingerprint": "9becd2bbb6aca374b9d04505",
+          "change": "new"
+        },
+        {
+          "element": "ccb9c7c3c1d5ffcae7c915cb",
+          "version": "90b504bba31caca97193f659",
+          "kind": "document",
+          "created_at": "2026-12-24T07:04:00.032037428Z",
+          "updated_at": "2026-12-24T07:04:00.035596501Z",
+          "content_fingerprint": "eb219361c9ab73b0b1e76ca2",
+          "change": "new"
+        },
+        {
+          "element": "eb747e7798c4c32eeffd6314",
+          "version": "74fe80f2582c9bebf6158632",
+          "kind": "document",
+          "created_at": "2026-12-24T07:04:01.946960524Z",
+          "updated_at": "2026-12-24T07:04:01.949786391Z",
+          "content_fingerprint": "a60b7b3eca0f4b1f6b2ce7fb",
+          "change": "new"
+        },
+        {
+          "element": "ff6e8927bd6e7536c26680ba",
+          "version": "3c75c2e00289e484721a4ed3",
+          "kind": "document",
+          "created_at": "2026-12-24T07:04:30.978722902Z",
+          "updated_at": "2026-12-24T07:04:30.981689778Z",
+          "content_fingerprint": "e9bd81d88cd41ac8111f086c",
+          "change": "new"
+        },
+        {
+          "element": "603fccc89d9c941d4f4f0993",
+          "version": "52c6a7dde5ee6c3b39d3aadb",
+          "kind": "document",
+          "created_at": "2026-12-24T07:04:33.386006512Z",
+          "updated_at": "2026-12-24T07:04:33.388618281Z",
+          "content_fingerprint": "7f46c162b9610cc88a730cac",
+          "change": "new"
+        },
+        {
+          "element": "78040486496c5d43efd40526",
+          "version": "0adb0478d64fb9ec6c1dcc5c",
+          "kind": "document",
+          "created_at": "2026-12-24T07:04:35.422390595Z",
+          "updated_at": "2026-12-24T07:04:35.425463874Z",
+          "content_fingerprint": "c98917ee82a76e84f258e1e7",
+          "change": "new"
+        }
+      ]
+    }
+  ],
+  "limitations": "Visibility changes cannot establish deletion. First observations may be late. Unchanged content with a new version can reflect layout changes.",
+  "observed_at": "2026-12-24T20:31:47.505121Z",
+  "query": {
+    "after_utc": "2026-12-23T17:57:08.3921089Z",
+    "bootstrap": false,
+    "clock": "request UTC",
+    "no_longer_visible": [],
+    "through_utc": "2026-12-24T20:31:47.505121Z",
+    "tool": "list_canvases and get_canvas",
+    "visible_boards": 2
+  },
+  "schema_version": "canvas.v1",
+  "source": "canvas"
+}
