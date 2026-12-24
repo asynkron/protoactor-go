@@ -63,6 +63,12 @@ parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
+The opt-in [self-termination wait analyzer](../analysis/selfterminate/README.md)
+checks actor `Receive` methods for synchronous waits on their own termination.
+It is independently runnable and does not change the default revive lint
+policy. Its fixtures and real-actor-package command smoke test run as part of
+the root-module tests.
+
 ## Coverage
 
 Run `make coverage` or `.\make.cmd coverage` for a separate, instrumented
