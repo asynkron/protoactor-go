@@ -3,6 +3,7 @@ package testkit
 import (
 	"errors"
 	"fmt"
+	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -17,28 +18,58 @@ type messageAndSender struct {
 // TestProbe is an actor used in tests to intercept and assert on messages.
 // It stores every incoming message along with its sender.
 type TestProbe struct {
-	mailbox chan messageAndSender
-	ctx     actor.Context
-	sender  *actor.PID
+	mailbox      chan messageAndSender
+	ctx          actor.Context
+	sender       *actor.PID
+	mu           sync.RWMutex
+	mailboxStats *TestMailboxStats
 }
 
 // NewTestProbe creates a new TestProbe instance.
 func NewTestProbe() *TestProbe {
-	return &TestProbe{mailbox: make(chan messageAndSender, 100)}
+	return &TestProbe{mailbox: make(chan messageAndSender, 100), mailboxStats: NewTestMailboxStats(nil)}
+}
+
+// Props creates props for this probe with mailbox barriers enabled. Spawn it
+// once. Ordinary probe reads and sender tracking are independent of barriers.
+func (tp *TestProbe) Props() *actor.Props {
+	return actor.PropsFromProducer(func() actor.Actor { return tp }, WithMailboxStats(tp.mailboxStats))
+}
+
+// Barrier observes completed mailbox entries without consuming probe messages.
+// Spawn using Props; see TestMailboxStats.Barrier for interval and timeout rules.
+func (tp *TestProbe) Barrier(timeout time.Duration) (MailboxSnapshot, error) {
+	return tp.mailboxStats.Barrier(timeout)
+}
+
+// ExpectMessages checks both exact mailbox counts within a bounded barrier.
+// It includes system traffic that never reaches Receive and preserves unread messages.
+func (tp *TestProbe) ExpectMessages(user, system int, timeout time.Duration) error {
+	return tp.mailboxStats.ExpectMessages(user, system, timeout)
+}
+
+// ExpectEmpty waits for earlier mailbox entries and checks for pending posts.
+// It does not check or drain the probe's unread message buffer.
+func (tp *TestProbe) ExpectEmpty(timeout time.Duration) error {
+	return tp.mailboxStats.ExpectEmpty(timeout)
 }
 
 // Receive implements actor.Actor. It records all messages after initialization.
 func (tp *TestProbe) Receive(ctx actor.Context) {
 	switch ctx.Message().(type) {
 	case *actor.Started:
+		tp.mu.Lock()
 		tp.ctx = ctx
+		tp.mu.Unlock()
 	default:
 		tp.mailbox <- messageAndSender{message: ctx.Message(), sender: ctx.Sender()}
 	}
 }
 
-// Context returns the probe's context. Panics if called before Start.
+// Context returns the probe's context. It panics before the actor receives Started.
 func (tp *TestProbe) Context() actor.Context {
+	tp.mu.RLock()
+	defer tp.mu.RUnlock()
 	if tp.ctx == nil {
 		panic("probe context is nil")
 	}
@@ -46,7 +77,17 @@ func (tp *TestProbe) Context() actor.Context {
 }
 
 // Sender returns the sender of the last retrieved message.
-func (tp *TestProbe) Sender() *actor.PID { return tp.sender }
+func (tp *TestProbe) Sender() *actor.PID {
+	tp.mu.RLock()
+	defer tp.mu.RUnlock()
+	return tp.sender
+}
+
+func (tp *TestProbe) setSender(sender *actor.PID) {
+	tp.mu.Lock()
+	tp.sender = sender
+	tp.mu.Unlock()
+}
 
 // ExpectNoMessage verifies that no message arrives within the allowed time.
 func (tp *TestProbe) ExpectNoMessage(timeAllowed time.Duration) error {
@@ -68,7 +109,7 @@ func (tp *TestProbe) GetNextMessage(timeAllowed time.Duration) (interface{}, err
 	}
 	select {
 	case m := <-tp.mailbox:
-		tp.sender = m.sender
+		tp.setSender(m.sender)
 		return m.message, nil
 	case <-time.After(timeAllowed):
 		return nil, fmt.Errorf("waited %v but failed to receive a message", timeAllowed)
@@ -85,8 +126,8 @@ func (tp *TestProbe) Request(target *actor.PID, message interface{}) {
 
 // Respond sends a response to the last sender if present.
 func (tp *TestProbe) Respond(message interface{}) {
-	if tp.sender != nil {
-		tp.Send(tp.sender, message)
+	if sender := tp.Sender(); sender != nil {
+		tp.Send(sender, message)
 	}
 }
 
@@ -132,7 +173,7 @@ func FishForMessage[T any](tp *TestProbe, when func(T) bool, timeAllowed time.Du
 		select {
 		case m := <-tp.mailbox:
 			if typed, ok := m.message.(T); ok && when(typed) {
-				tp.sender = m.sender
+				tp.setSender(m.sender)
 				return typed, nil
 			}
 		case <-time.After(remaining):

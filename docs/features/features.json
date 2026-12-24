@@ -91,6 +91,42 @@
         "cluster-round-robin:go:NewSimpleRoundRobin:NewSimpleRoundRobin",
         "cluster-round-robin:go:SimpleRoundRobin.GetByRoundRobin:SimpleRoundRobin.GetByRoundRobin"
       ]
+    },
+    {
+      "name": "Envelope-aware priority scheduling",
+      "description": "Schedule raw messages and shallow *MessageEnvelope payloads by priority while retaining the original queued item, sender and headers; clamp priorities to 0-7, default to 4, and drain higher priorities first with FIFO within each supplied backend priority.",
+      "document": "docs/features/envelope-priority.md",
+      "reviewed_against_source": "2026-12-24",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/priority_queue.go",
+          "description": "PriorityMessage, default/clamp rules, shallow payload priority selection and original-item enqueueing; Pop drains higher priorities first."
+        },
+        {
+          "path": "actor/unbounded_priority.go",
+          "description": "Constructs Goring and MPSC priority queues and mailbox producers with separate system queues."
+        },
+        {
+          "path": "actor/message_envelope.go",
+          "description": "UnwrapEnvelopeMessage recognizes *MessageEnvelope and extracts only its immediate payload."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "WithMailbox selects the Props mailbox producer before actor spawning."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:NewPriorityGoringQueue:NewPriorityGoringQueue",
+        "actor-runtime:go:NewPriorityMpscQueue:NewPriorityMpscQueue",
+        "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+        "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+        "actor-runtime:go:WithMailbox:WithMailbox"
+      ]
     }
   ]
 }

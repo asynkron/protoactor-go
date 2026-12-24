@@ -8,7 +8,7 @@ proto:
 build:
 	@go build ./...
 
-# Revive, actor/event race and 386 supervision tests, full root-module tests, and short benchmark-module tests, with vet.
+# Revive, testkit/actor/event race and 386 supervision tests, full root-module tests, and short benchmark-module tests, with vet.
 # Starts service prerequisites and bounded actor baseline smokes; legacy examples stay opt-in.
 quality:
 	@go run ./internal/quality
