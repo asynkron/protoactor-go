@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through 5be4d34871 · 2026-12-24",
+  "summary": "Across 212 distinct paths, 30 commits added 19287 lines and deleted 2839. Changes outside docs/ appeared in 26 commits. \"internal/quality/README.md\" changed in 12 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-5be4d34871c90fe38e71c7a04d6db921d417ae5b.json",
+      "label": "Commit paths and line counts · d1251be728 to 5be4d34871"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "6648024a49c3932e98b8186a8e5625436e35350d",
+    "commit_count": 30,
+    "commits_outside_docs": 26,
+    "distinct_paths": 212,
+    "lines_added": 19287,
+    "lines_deleted": 2839,
+    "observed_at": "2026-12-24T19:32:47Z",
+    "through_inclusive": "5be4d34871c90fe38e71c7a04d6db921d417ae5b"
+  }
+}

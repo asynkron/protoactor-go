@@ -1,0 +1,1342 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "6648024a49c3932e98b8186a8e5625436e35350d",
+  "through_inclusive": "5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "d1251be728fd4cf485c7f81537399496a70adeb1",
+      "committed_at": "2026-12-23T18:36:31Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 15,
+          "deleted": 6
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 146,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/middleware-propagation.md",
+          "added": 71,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F2-US1.md",
+          "added": 39,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 12,
+          "deleted": 2
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 104,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88",
+      "committed_at": "2026-12-23T20:18:25Z",
+      "changes": [
+        {
+          "path": "cluster/README.MD",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/README.md",
+          "added": 31,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider_test.go",
+          "added": 105,
+          "deleted": 50
+        }
+      ]
+    },
+    {
+      "sha": "ec6d9227cfbb381dee7293fff832d37781af308d",
+      "committed_at": "2026-12-23T20:59:45Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 8,
+          "deleted": 1
+        },
+        {
+          "path": "actor/middleware/opentelemetry/README.md",
+          "added": 51,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/activespan.go",
+          "added": 38,
+          "deleted": 24
+        },
+        {
+          "path": "actor/middleware/opentelemetry/envelope.go",
+          "added": 27,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/lifecycle_test.go",
+          "added": 166,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/propagation_test.go",
+          "added": 138,
+          "deleted": 0
+        },
+        {
+          "path": "actor/middleware/opentelemetry/receivermiddleware.go",
+          "added": 48,
+          "deleted": 66
+        },
+        {
+          "path": "actor/middleware/opentelemetry/receivermiddleware_test.go",
+          "added": 0,
+          "deleted": 93
+        },
+        {
+          "path": "actor/middleware/opentelemetry/sendermiddleware.go",
+          "added": 8,
+          "deleted": 17
+        },
+        {
+          "path": "actor/middleware/opentelemetry/spawnmiddleware.go",
+          "added": 6,
+          "deleted": 3
+        },
+        {
+          "path": "actor/middleware/opentelemetry/stoppingspan.go",
+          "added": 20,
+          "deleted": 30
+        },
+        {
+          "path": "actor/middleware/opentelemetry/tracing_test.go",
+          "added": 35,
+          "deleted": 22
+        },
+        {
+          "path": "actor/root_context.go",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "ctxext/extensions.go",
+          "added": 21,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0002-actor-extension-finalization.md",
+          "added": 46,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/instrumentation-lifetimes.md",
+          "added": 14,
+          "deleted": 5
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 3,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "d4adf57e5057a68994e2fbf47c03d86183e2b58d",
+      "committed_at": "2026-12-23T23:58:57Z",
+      "changes": [
+        {
+          "path": "actor/actor_context_test.go",
+          "added": 40,
+          "deleted": 24
+        },
+        {
+          "path": "cluster/round_robin.go",
+          "added": 13,
+          "deleted": 9
+        },
+        {
+          "path": "cluster/round_robin_test.go",
+          "added": 61,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/overflow-safe-indexing.md",
+          "added": 17,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "46943dacdd3ca2cbd18d13ece8535a0bff21e471",
+      "committed_at": "2026-12-24T00:31:04Z",
+      "omitted_path_totals": {
+        "files": 71,
+        "added": 4998,
+        "deleted": 1563,
+        "binary": 0
+      }
+    },
+    {
+      "sha": "719028fb38022ca1af391a917e39e458439d34e6",
+      "committed_at": "2026-12-24T01:21:42Z",
+      "changes": [
+        {
+          "path": "cluster/testdata/gossip-dotnet/.astwalker-language-ignore",
+          "added": 3,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "5da30b25a6fb330bb1aff3ccf84332430eb5cad8",
+      "committed_at": "2026-12-24T02:39:47Z",
+      "changes": [
+        {
+          "path": "coverage-evidence.json",
+          "added": 8,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/coverage.go",
+          "added": 21,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/coverage_test.go",
+          "added": 18,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "dc3719f5956ee518acd208171d49d82e3acdf87d",
+      "committed_at": "2026-12-24T03:08:47Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 7,
+          "deleted": 2
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 39,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/cluster-round-robin.md",
+          "added": 62,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 25,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F3-US1.md",
+          "added": 39,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 13,
+          "deleted": 3
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 83,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "339b88712d8bc1818d83fbd23efb3fbd9bd981fd",
+      "committed_at": "2026-12-24T07:28:22Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "docs/adrs/0003-versioned-actor-baseline-manifests.md",
+          "added": 50,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-baselines.md",
+          "added": 165,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/workload-run.v1.schema.json",
+          "added": 86,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/README.md",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/baseline.go",
+          "added": 72,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/baseline_test.go",
+          "added": 51,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/main.go",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/README.md",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/baseline.go",
+          "added": 83,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/baseline_test.go",
+          "added": 81,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/main.go",
+          "added": 28,
+          "deleted": 4
+        },
+        {
+          "path": "examples/benchmark/config.go",
+          "added": 223,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/environment.go",
+          "added": 146,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/environment_test.go",
+          "added": 52,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/run.go",
+          "added": 191,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/run_test.go",
+          "added": 130,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 5,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 190,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/baselines_test.go",
+          "added": 112,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 5,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "bb6993e50b48a4ef9669bbe13c7aef95f4fcd741",
+      "committed_at": "2026-12-24T08:43:54Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "cmd/protoactor-analyzer/main.go",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "cmd/protoactor-analyzer/main_test.go",
+          "added": 27,
+          "deleted": 0
+        },
+        {
+          "path": "go.mod",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/README.md",
+          "added": 112,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/selfterminate.go",
+          "added": 301,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/selfterminate_test.go",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/testdata/src/github.com/asynkron/protoactor-go/actor/actor.go",
+          "added": 37,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/testdata/src/lookalike/lookalike.go",
+          "added": 47,
+          "deleted": 0
+        },
+        {
+          "path": "internal/analysis/selfterminate/testdata/src/receivers/receivers.go",
+          "added": 206,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 6,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "e21061ec908c10431f2addf0376186ba52a00dc4",
+      "committed_at": "2026-12-24T08:56:17Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 6,
+          "deleted": 6
+        },
+        {
+          "path": "testkit/README.md",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/eventprobe.go",
+          "added": 155,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/eventprobe_test.go",
+          "added": 362,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "94d14608485349d5f4262d2ce30be238357e8f14",
+      "committed_at": "2026-12-24T10:16:00Z",
+      "changes": [
+        {
+          "path": "actor/priority_queue.go",
+          "added": 7,
+          "deleted": 2
+        },
+        {
+          "path": "actor/priority_queue_test.go",
+          "added": 81,
+          "deleted": 178
+        },
+        {
+          "path": "docs/rules/custom-mailbox-envelopes.md",
+          "added": 9,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "8fb0f0ccc3ab7e305371cd5eb93e6002620b64ad",
+      "committed_at": "2026-12-24T12:31:58Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0005-bounded-benchmark-telemetry.md",
+          "added": 56,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-baselines.md",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-telemetry.md",
+          "added": 136,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/benchmark-telemetry.v1.schema.json",
+          "added": 77,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/workload-run.v1.schema.json",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/README.md",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/baseline.go",
+          "added": 13,
+          "deleted": 3
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/telemetry_test.go",
+          "added": 109,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/README.md",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/baseline.go",
+          "added": 16,
+          "deleted": 3
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/telemetry_test.go",
+          "added": 42,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/config.go",
+          "added": 16,
+          "deleted": 2
+        },
+        {
+          "path": "examples/benchmark/run.go",
+          "added": 70,
+          "deleted": 19
+        },
+        {
+          "path": "examples/benchmark/run_test.go",
+          "added": 22,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/telemetry.go",
+          "added": 389,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/telemetry_test.go",
+          "added": 78,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 10,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 150,
+          "deleted": 11
+        },
+        {
+          "path": "internal/quality/baselines_test.go",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 1,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "047eed569748436ced0dd613c1639c5b042380d7",
+      "committed_at": "2026-12-24T12:37:26Z",
+      "changes": [
+        {
+          "path": "actor/future.go",
+          "added": 58,
+          "deleted": 12
+        },
+        {
+          "path": "actor/future_envelope_test.go",
+          "added": 354,
+          "deleted": 0
+        },
+        {
+          "path": "actor/future_example_test.go",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/future-reply-headers.md",
+          "added": 41,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "8162e13c87ec212b08db56238a86f1fd6e6d958e",
+      "committed_at": "2026-12-24T12:47:36Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "actor/mailbox.go",
+          "added": 41,
+          "deleted": 16
+        },
+        {
+          "path": "actor/mailbox_observer_test.go",
+          "added": 65,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "testkit/README.md",
+          "added": 83,
+          "deleted": 1
+        },
+        {
+          "path": "testkit/mailbox_barrier.go",
+          "added": 242,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/mailbox_barrier_test.go",
+          "added": 332,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/testmailboxstats.go",
+          "added": 41,
+          "deleted": 8
+        },
+        {
+          "path": "testkit/testprobe.go",
+          "added": 51,
+          "deleted": 10
+        },
+        {
+          "path": "testkit/testprobe_test.go",
+          "added": 43,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "b2fd67157cb5babd90e00b7d201314513b9fd562",
+      "committed_at": "2026-12-24T12:55:12Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 85,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/envelope-priority.md",
+          "added": 78,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F4-US1.md",
+          "added": 44,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 11,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 95,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "282e55fd81a77484556ae27cbf3f8c04e0b2e178",
+      "committed_at": "2026-12-24T13:24:01Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/actor-supervision/main.go",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 11,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 46,
+          "deleted": 15
+        },
+        {
+          "path": "internal/quality/main_test.go",
+          "added": 81,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "scheduler/README.md",
+          "added": 59,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/clock.go",
+          "added": 54,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/manual_clock.go",
+          "added": 123,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/manual_clock_test.go",
+          "added": 104,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/timer.go",
+          "added": 55,
+          "deleted": 15
+        },
+        {
+          "path": "scheduler/timer_manual_test.go",
+          "added": 303,
+          "deleted": 0
+        },
+        {
+          "path": "scheduler/timer_test.go",
+          "added": 33,
+          "deleted": 24
+        }
+      ]
+    },
+    {
+      "sha": "e73ab205f315286f948537410d5ea54dd5042918",
+      "committed_at": "2026-12-24T13:34:17Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 11,
+          "deleted": 8
+        }
+      ]
+    },
+    {
+      "sha": "405202ac78239ba9ee99bfe94674cf1d5e6f7911",
+      "committed_at": "2026-12-24T13:44:47Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0006-linked-actor-profile-captures.md",
+          "added": 46,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-baselines.md",
+          "added": 8,
+          "deleted": 5
+        },
+        {
+          "path": "docs/benchmarks/actor-profiles.md",
+          "added": 126,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/profile-artifact.v1.schema.json",
+          "added": 45,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/workload-run.v1.schema.json",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/main.go",
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/main.go",
+          "added": 8,
+          "deleted": 7
+        },
+        {
+          "path": "examples/benchmark/config.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "examples/benchmark/profile.go",
+          "added": 161,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/profile_test.go",
+          "added": 203,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/run.go",
+          "added": 71,
+          "deleted": 23
+        }
+      ]
+    },
+    {
+      "sha": "d744806f4fbbd8546a0a5d6f7b7cf13ae19e19b9",
+      "committed_at": "2026-12-24T14:03:51Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 27,
+          "deleted": 10
+        },
+        {
+          "path": "actor/context.go",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "actor/messages.go",
+          "added": 3,
+          "deleted": 2
+        },
+        {
+          "path": "actor/reenter_after_lifetime_test.go",
+          "added": 378,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "d0daf4cd34ee00ef3a41b716c9f2b54eebc157a9",
+      "committed_at": "2026-12-24T14:38:46Z",
+      "changes": [
+        {
+          "path": "cmd/benchmark-observation/main.go",
+          "added": 44,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0004-actor-profile-evidence.md",
+          "added": 49,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0007-benchmark-fact-staging.md",
+          "added": 47,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-baselines.md",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "docs/benchmarks/actor-facts.md",
+          "added": 171,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-profiles.md",
+          "added": 111,
+          "deleted": 87
+        },
+        {
+          "path": "docs/benchmarks/actor-telemetry.md",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/fact-automation-original.json",
+          "added": 47,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/profile-summary.v1.schema.json",
+          "added": 58,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/workload-run.v1.schema.json",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.mod",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.sum",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.mod",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.sum",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/observation.go",
+          "added": 316,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/observation_test.go",
+          "added": 212,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/profile.go",
+          "added": 8,
+          "deleted": 26
+        },
+        {
+          "path": "examples/benchmark/profile_summary.go",
+          "added": 252,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/profile_summary_test.go",
+          "added": 185,
+          "deleted": 0
+        },
+        {
+          "path": "examples/benchmark/run.go",
+          "added": 23,
+          "deleted": 2
+        },
+        {
+          "path": "examples/benchmark/telemetry.go",
+          "added": 7,
+          "deleted": 3
+        },
+        {
+          "path": "go.mod",
+          "added": 1,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 19,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 26,
+          "deleted": 7
+        },
+        {
+          "path": "internal/quality/observations.go",
+          "added": 70,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/profiles.go",
+          "added": 312,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/profiles_test.go",
+          "added": 36,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "6958f01881fce01c69e1f38542f129a279759c67",
+      "committed_at": "2026-12-24T15:08:51Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 17,
+          "deleted": 15
+        },
+        {
+          "path": "actor/lifetime_context.go",
+          "added": 56,
+          "deleted": 0
+        },
+        {
+          "path": "actor/lifetime_context.md",
+          "added": 37,
+          "deleted": 0
+        },
+        {
+          "path": "actor/lifetime_context_example_test.go",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "actor/lifetime_context_test.go",
+          "added": 268,
+          "deleted": 0
+        },
+        {
+          "path": "actor/reenter_after_lifetime_test.go",
+          "added": 7,
+          "deleted": 4
+        }
+      ]
+    },
+    {
+      "sha": "0dbd542f26ecead3518c6ac41cab165e75ef12fc",
+      "committed_at": "2026-12-24T15:24:23Z",
+      "changes": [
+        {
+          "path": "cmd/profile-summary/main.go",
+          "added": 60,
+          "deleted": 0
+        },
+        {
+          "path": "cmd/profile-summary/main_test.go",
+          "added": 110,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0006-linked-actor-profile-captures.md",
+          "added": 11,
+          "deleted": 2
+        },
+        {
+          "path": "docs/benchmarks/actor-profiles.md",
+          "added": 110,
+          "deleted": 113
+        },
+        {
+          "path": "docs/benchmarks/profile-summaries.md",
+          "added": 105,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/profile-summary.v1.schema.json",
+          "added": 8,
+          "deleted": 5
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.sum",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.sum",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "examples/benchmark/observation.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "examples/benchmark/observation_test.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "examples/benchmark/profile.go",
+          "added": 9,
+          "deleted": 3
+        },
+        {
+          "path": "examples/benchmark/profile_summary.go",
+          "added": 176,
+          "deleted": 51
+        },
+        {
+          "path": "examples/benchmark/profile_summary_test.go",
+          "added": 199,
+          "deleted": 25
+        },
+        {
+          "path": "examples/benchmark/run.go",
+          "added": 1,
+          "deleted": 15
+        }
+      ]
+    },
+    {
+      "sha": "5dda1ef7a6bda4ce0b4a9559f44c378b1ca72609",
+      "committed_at": "2026-12-24T16:55:02Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0006-linked-actor-profile-captures.md",
+          "added": 9,
+          "deleted": 2
+        },
+        {
+          "path": "docs/benchmarks/actor-profiles.md",
+          "added": 45,
+          "deleted": 8
+        },
+        {
+          "path": "examples/benchmark/telemetry.go",
+          "added": 14,
+          "deleted": 4
+        },
+        {
+          "path": "examples/benchmark/telemetry_test.go",
+          "added": 37,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 18,
+          "deleted": 4
+        },
+        {
+          "path": "internal/quality/profiles.go",
+          "added": 88,
+          "deleted": 16
+        },
+        {
+          "path": "internal/quality/profiles_invalid.go",
+          "added": 91,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/profiles_test.go",
+          "added": 197,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "1043cc246474d406e35fc1075ffc1c956abe373c",
+      "committed_at": "2026-12-24T17:55:14Z",
+      "changes": [
+        {
+          "path": "docs/control-center/github-history.md",
+          "added": 211,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4543f3137f4243fe67ea0390ca9cc1c223ff26e3",
+      "committed_at": "2026-12-24T18:27:10Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0006-linked-actor-profile-captures.md",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "docs/benchmarks/actor-profiles.md",
+          "added": 25,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 18,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 26,
+          "deleted": 5
+        },
+        {
+          "path": "internal/quality/profiles.go",
+          "added": 55,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/profiles_test.go",
+          "added": 111,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "d657cd0788adfdceeb1d08ccc4cd1ca4f89bafe3",
+      "committed_at": "2026-12-24T18:43:15Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/automanaged/automanaged.go",
+          "added": 16,
+          "deleted": 7
+        },
+        {
+          "path": "cluster/clusterproviders/automanaged/lifecycle_test.go",
+          "added": 22,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "530feae4803785b889b9c6fa56c1e78d749f920b",
+      "committed_at": "2026-12-24T19:07:46Z",
+      "changes": [
+        {
+          "path": "internal/quality/README.md",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 10,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "660722f2f8aae5a193c16f6e2a87fa602dd37f21",
+      "committed_at": "2026-12-24T19:10:30Z",
+      "changes": [
+        {
+          "path": "ROADMAP.md",
+          "added": 58,
+          "deleted": 10
+        },
+        {
+          "path": "examples/persistence/main.go",
+          "added": 1,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+      "committed_at": "2026-12-24T19:32:47Z",
+      "changes": [
+        {
+          "path": "Makefile",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "actor/child_restart_stats.go",
+          "added": 21,
+          "deleted": 13
+        },
+        {
+          "path": "actor/strategy_exponential_backoff.go",
+          "added": 38,
+          "deleted": 14
+        },
+        {
+          "path": "actor/strategy_exponential_backoff_test.go",
+          "added": 196,
+          "deleted": 32
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 14,
+          "deleted": 4
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 17,
+          "deleted": 0
+        }
+      ]
+    }
+  ]
+}
