@@ -57,7 +57,11 @@ Revive requires Go module download access on a cold cache. Both `-lint` and
 `-lint-only` run lint without tests or services. Nested modules under examples
 are outside the root module's `./...` test scope; the three benchmark modules
 are explicitly included by the runner with read-only module resolution.
-Interactive benchmark programs are not run.
+Legacy benchmark programs are not run. Quality additionally executes the two
+unattended actor smoke presets twice each, validating exact work/results,
+parameters, clean candidate identity and distinct run IDs without comparing
+timings. Commands and sanitized manifests are printed and saved outside
+tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
 ## Coverage
 

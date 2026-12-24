@@ -1,16 +1,19 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"flag"
 	"log"
 	"os"
+	"os/signal"
 	"runtime"
 	"runtime/pprof"
 	"sync"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/examples/benchmark"
 )
 
 // Msg is one ping or pong in the in-process workload.
@@ -87,6 +90,7 @@ func newPingActor(completed func(), messageCount int, batchSize int) actor.Produ
 }
 
 var (
+	baseline     = benchmark.Register(flag.CommandLine)
 	cpuProfile   = flag.String("cpuprofile", "", "write cpu profile to file")
 	blockProfile = flag.String("blockprof", "", "execute contention profiling and save results here")
 )
@@ -99,6 +103,14 @@ func main() {
 }
 
 func run() (err error) {
+	if baseline.Enabled() {
+		if *cpuProfile != "" || *blockProfile != "" {
+			return errors.New("baseline cannot enable profiling")
+		}
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer cancel()
+		return baseline.Execute(ctx, "ping", runBaseline, os.Stdout)
+	}
 	if *cpuProfile != "" {
 		file, createErr := os.Create(*cpuProfile)
 		if createErr != nil {
