@@ -66,6 +66,31 @@
         "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
         "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware"
       ]
+    },
+    {
+      "name": "Overflow-safe cluster round-robin member selection",
+      "description": "Return an empty result for no members, the sole member address for one, and rotating member addresses for multiple members using unsigned remainder before indexing. Counter wrap stays in bounds but may repeat an address.",
+      "document": "docs/features/cluster-round-robin.md",
+      "reviewed_against_source": "2026-12-24",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "cluster/round_robin.go",
+          "description": "Owns construction and empty, single-member and unsigned counter-based address selection."
+        },
+        {
+          "path": "cluster/member_strategy.go",
+          "description": "Defines MemberStrategy and connects default activator selection to SimpleRoundRobin."
+        }
+      ],
+      "slice_refs": [
+        "cluster-round-robin"
+      ],
+      "entry_point_refs": [
+        "cluster-round-robin:go:NewSimpleRoundRobin:NewSimpleRoundRobin",
+        "cluster-round-robin:go:SimpleRoundRobin.GetByRoundRobin:SimpleRoundRobin.GetByRoundRobin"
+      ]
     }
   ]
 }
