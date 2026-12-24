@@ -168,13 +168,9 @@ func (ctxExt *actorContextExtras) unwatch(watcher *PID) {
 	ctxExt.watchers.Remove(watcher)
 }
 
-// actorIncarnation identifies an actor instance independently of its PID or
-// Actor value. Nonzero size guarantees distinct addresses for live identities.
-type actorIncarnation struct{ _ byte }
-
 type actorContext struct {
 	actor             Actor
-	incarnation       *actorIncarnation // owned by the mailbox, captured when registering a continuation
+	incarnation       *actorIncarnation // mailbox-owned lifetime and continuation identity
 	actorSystem       *ActorSystem
 	extras            *actorContextExtras
 	props             *Props
@@ -585,11 +581,11 @@ func (ctx *actorContext) InvokeUserMessage(md interface{}) {
 
 	systemMetrics, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
 	if ok && ctx.actorSystem.Config.MetricsEnabled && systemMetrics.Enabled() {
-		_ctx := context.Background()
+		metricsContext := context.Background()
 		instruments := systemMetrics.metrics.Get(metrics.InternalActorMetrics)
 		if instruments != nil {
 			if ap, ok := ctx.self.ref(ctx.actorSystem).(*ActorProcess); ok {
-				instruments.ActorMailboxLength.Record(_ctx, int64(ap.mailbox.UserMessageCount()), metric.WithAttributes(systemMetrics.CommonLabels(ctx)...))
+				instruments.ActorMailboxLength.Record(metricsContext, int64(ap.mailbox.UserMessageCount()), metric.WithAttributes(systemMetrics.CommonLabels(ctx)...))
 			}
 
 			t := time.Now()
@@ -600,7 +596,7 @@ func (ctx *actorContext) InvokeUserMessage(md interface{}) {
 				systemMetrics.CommonLabels(ctx),
 				attribute.String("messagetype", MessageName(md)),
 			)
-			instruments.ActorMessageReceiveDuration.Record(_ctx, delta.Seconds(), metric.WithAttributes(labels...))
+			instruments.ActorMessageReceiveDuration.Record(metricsContext, delta.Seconds(), metric.WithAttributes(labels...))
 		} else {
 			ctx.processMessage(md)
 		}
@@ -632,16 +628,16 @@ func (ctx *actorContext) processMessage(m interface{}) {
 }
 
 func (ctx *actorContext) incarnateActor() {
-	ctx.incarnation = &actorIncarnation{}
+	ctx.incarnation = newActorIncarnation()
 	atomic.StoreInt32(&ctx.state, stateAlive)
 	ctx.actor = ctx.props.producer(ctx.actorSystem)
 
 	if ctx.actorSystem.Config.MetricsEnabled {
 		metricsSystem, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
 		if ok && metricsSystem.Enabled() {
-			_ctx := context.Background()
+			metricsContext := context.Background()
 			if instruments := metricsSystem.metrics.Get(metrics.InternalActorMetrics); instruments != nil {
-				instruments.ActorSpawnCount.Add(_ctx, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
+				instruments.ActorSpawnCount.Add(metricsContext, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
 			}
 		}
 	}
@@ -704,6 +700,7 @@ func (ctx *actorContext) handleUnwatch(msg *Unwatch) {
 
 func (ctx *actorContext) handleRestart() {
 	atomic.StoreInt32(&ctx.state, stateRestarting)
+	ctx.cancelLifetime()
 	ctx.InvokeUserMessage(restartingMessage)
 	ctx.stopAllChildren()
 	ctx.tryRestartOrTerminate()
@@ -711,9 +708,9 @@ func (ctx *actorContext) handleRestart() {
 	if ctx.actorSystem.Config.MetricsEnabled {
 		metricsSystem, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
 		if ok && metricsSystem.Enabled() {
-			_ctx := context.Background()
+			metricsContext := context.Background()
 			if instruments := metricsSystem.metrics.Get(metrics.InternalActorMetrics); instruments != nil {
-				instruments.ActorRestartedCount.Add(_ctx, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
+				instruments.ActorRestartedCount.Add(metricsContext, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
 			}
 		}
 	}
@@ -727,6 +724,7 @@ func (ctx *actorContext) handleStop() {
 	}
 
 	atomic.StoreInt32(&ctx.state, stateStopping)
+	ctx.cancelLifetime()
 
 	ctx.InvokeUserMessage(stoppingMessage)
 	ctx.stopAllChildren()
@@ -835,9 +833,9 @@ func (ctx *actorContext) EscalateFailure(reason interface{}, message interface{}
 	if ctx.actorSystem.Config.MetricsEnabled {
 		metricsSystem, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
 		if ok && metricsSystem.Enabled() {
-			_ctx := context.Background()
+			metricsContext := context.Background()
 			if instruments := metricsSystem.metrics.Get(metrics.InternalActorMetrics); instruments != nil {
-				instruments.ActorFailureCount.Add(_ctx, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
+				instruments.ActorFailureCount.Add(metricsContext, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
 			}
 		}
 	}
@@ -884,6 +882,10 @@ func (ctx *actorContext) String() string {
 }
 
 func (ctx *actorContext) Get(id ctxext.ContextExtensionID) ctxext.ContextExtension {
+	if id == lifetimeContextExtensionID {
+		return ctx.incarnation
+	}
+
 	extras := ctx.ensureExtras()
 	ext := extras.extensions.Get(id)
 

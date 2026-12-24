@@ -91,6 +91,7 @@ type reentryFixture struct {
 	pid           *actor.PID
 	process       actor.Process
 	producer      actor.Producer
+	propsOptions  []actor.PropsOption
 	stats         *testkit.TestMailboxStats
 	clock         *scheduler.ManualClock
 	timers        *scheduler.TimerScheduler
@@ -100,14 +101,15 @@ type reentryFixture struct {
 	callbacks     chan reentryCallback
 }
 
-func newReentryFixture(t *testing.T) *reentryFixture {
+func newReentryFixture(t *testing.T, options ...actor.PropsOption) *reentryFixture {
 	t.Helper()
 	f := &reentryFixture{
 		system:        actor.NewActorSystem(),
 		clock:         scheduler.NewManualClock(time.Time{}),
 		registrations: make(chan scheduler.TimerRegistration, 1),
 		started:       make(chan int, 8), registered: make(chan int, 8),
-		callbacks: make(chan reentryCallback, 8),
+		callbacks:    make(chan reentryCallback, 8),
+		propsOptions: options,
 	}
 	f.timers = scheduler.NewTimerScheduler(f.system.Root,
 		scheduler.WithClock(f.clock),
@@ -134,8 +136,9 @@ func (f *reentryFixture) spawn(t *testing.T) {
 	// Each process gets its own collector, even when the name is reused.
 	f.stats = testkit.NewTestMailboxStats(nil)
 	var err error
-	f.pid, err = f.system.Root.SpawnNamed(actor.PropsFromProducer(f.producer,
-		testkit.WithMailboxStats(f.stats)), "reentry-owner")
+	props := actor.PropsFromProducer(f.producer, f.propsOptions...)
+	props.Configure(testkit.WithMailboxStats(f.stats))
+	f.pid, err = f.system.Root.SpawnNamed(props, "reentry-owner")
 	require.NoError(t, err)
 	var found bool
 	f.process, found = f.system.ProcessRegistry.Get(f.pid)
