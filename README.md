@@ -126,20 +126,23 @@ Go and ready local integration services, or a running Docker engine with Compose
 are required. The canonical runner:
 
 - Runs the same revive v1.15.0 lint check as `make lint`, with its existing default warning policy.
-- Borrows ready local Consul, etcd, and ZooKeeper services and starts missing
-  services in an isolated Compose project that it removes after the run.
+- Borrows ready dedicated local Consul, etcd, and ZooKeeper test services at their
+  default endpoints and leaves them running.
+- Starts missing services in an isolated Compose project using dynamically
+  allocated loopback host ports, and automatically removes its containers and
+  volumes after tests or a startup failure.
 - Checks service readiness, including a nonempty Consul leader at
-  `http://127.0.0.1:8500/v1/status/leader`.
+  `/v1/status/leader` on the selected Consul endpoint.
 - Runs uncached full tests and vet for every package in the root Go module, including
   provider integration tests, with no `-short` filter.
 
 The Compose file supplies Consul 1.21.4 in dev mode and service health checks.
-Ports 8500, 8600/udp, 2379, 2380, and 8000 must be available for these services.
-Services remain running for subsequent checks; use `docker compose down` when finished.
-To inspect readiness, use `docker compose ps` and `docker compose logs consul`.
+Borrowed services must be dedicated to testing and contain no production data.
 The documented standalone Consul prerequisite is `consul agent -dev`; its leader
-endpoint must return a nonempty JSON string. Canonical quality uses Compose to
-provide that prerequisite together with the other provider services.
+endpoint must return a nonempty JSON string. Canonical quality checks readiness
+for both borrowed and runner-owned services. See the
+[canonical quality guide](internal/quality/README.md) for default endpoints,
+Docker prerequisites, service ownership, and startup diagnostics.
 
 Example modules with their own `go.mod` remain separate. Kubernetes integration
 tests retain their existing environment-based skips when no cluster is configured.
