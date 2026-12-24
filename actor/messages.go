@@ -73,8 +73,9 @@ type Failure struct {
 }
 
 type continuation struct {
-	message interface{}
-	f       func()
+	message     interface{}
+	f           func()
+	incarnation *actorIncarnation
 }
 
 // GetAutoResponse returns the auto-response for a Touch message.

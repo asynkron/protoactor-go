@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-architecture-score-drift",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "An unchanged architecture root score does not justify deferring component review",
+  "summary": "Both checkpoints score the root at 93, while examples changes from 100 to 74 and gains nonzero cycle pressure. Review component dependency and cycle evidence before deciding on a repair; differing code, mapping and freshness provenance prevents a causal product-regression claim.",
+  "component": "Architecture",
+  "derived_from": [
+    "architecture-20261223t141206z",
+    "architecture-20261224t122559z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 architecture fact at merge revision e1293b3ce03c2a377318ca17bf6f705bb6f0571f",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261223t141206z.json"
+    },
+    {
+      "label": "Original architecture evidence at merge revision e1293b3ce03c2a377318ca17bf6f705bb6f0571f",
+      "path": "docs/control-center/evidence/architecture/architecture-20261223t141206z.json"
+    },
+    {
+      "label": "Direct level-0 architecture fact at merge revision 2c036a8ae672f715234ea18b0f31677780c5c3cc",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261224t122559z.json"
+    },
+    {
+      "label": "Original architecture evidence at merge revision 2c036a8ae672f715234ea18b0f31677780c5c3cc",
+      "path": "docs/control-center/evidence/architecture/architecture-20261224t122559z.json"
+    }
+  ],
+  "body": "Decision: an unchanged root architecture score is insufficient to defer review of the changed examples component. This comparison uses only sanitized asynkron/protoactor-go dev records and its own Faktorial project. The two distinct direct level-0 inputs are separate architecture checkpoint collections using the same measurement process, not independent controlled experiments or corroboration from different source types. Existing health-evidence-limits and otel-attribution-limits syntheses address different decisions.\n\nImmutable provenance: architecture-20261223t141206z was collected at 2026-12-23T14:12:06.7514979Z and merged at e1293b3ce03c2a377318ca17bf6f705bb6f0571f. architecture-20261224t122559z was collected at 2026-12-24T12:25:59.2944441Z and merged at 2c036a8ae672f715234ea18b0f31677780c5c3cc. Each direct fact and linked original evidence matches its immutable merge at inspected task base 405202ac78239ba9ee99bfe94674cf1d5e6f7911; direct inputs and their proof obligations remain unchanged.\n\nRecomputation from original data.root_metrics, root_score and ranked entries: root score 93 to 93 gives 93 - 93 = 0 points. Examples score 100 to 74 gives 74 - 100 = -26 points; examples cycle_pressure changes from 0 to 0.14285714285714285 and tree_excess from 0 to 0.2. Examples production_files changes from 142 to 151 (+9), internal_dependencies from 11 to 14 (+3), and model_relations from 11 to 14 (+3). At root, cycle_pressure changes from 0 to 0.0091324200913242; production_files changes from 521 to 553, giving 553 - 521 = 32 and 32 / 521 * 100 = 6.142034548944338% (6.1420%). Internal dependencies change from 207 to 219 (+12), and model relations from 347 to 389 (+42). These are differences between retained snapshots, not controlled measures of deterioration caused by a change.\n\nSnapshot comparability: the earlier CodeGraph code revision is 68a8c06cd8813c367ccd643c4de14dc3f392eae5, generated at 2026-12-23T12:34:31.751817815Z, with current_revision 90f8d4c7572f98ab55e61bd704406e4f5d9c6055, map state stale and root_partial=true. Its examples entry is also stale and partial. The later code revision and current_revision are both bb27441094b80b4ba827b38d4e3388d3b2bb742a, generated at 2026-12-24T12:16:16.953922384Z, with map state ok and root_partial=false; examples is ok and not partial. Mapping revisions change from 46dd6c490a76fd9181c1c007b49ac0206bec6865294d6b415002c7390178b43e:aliases=false to dc13dbb327b8c73ea4a54ae177e850d1e5031350090b50b1c74c1f8852684469:aliases=false. Both retain spec_revision 3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8. Code changes, graph freshness and mapping changes are not causally isolated.\n\nCoverage and sampling: both get_project_health queries use the architecture lens, children view, request UTC clock and days=30. Their depth-1 diagram queries exclude tests and have limit 50. Health traversal reports traversal_complete=true, truncated=false and warning_count=0 in both collections, with total 22 then 23 entries. This does not make the separate relation pages complete: page_complete=false in both. Recounting edge_groups gives 19 + 10 + 19 + 2 = 50 earlier and 19 + 8 + 21 + 2 = 50 later; every returned group has static support and no observation support. Snapshot observed_span_count is nevertheless 1224 then 1300, with observed_state=available. Neither span counts nor zero observed edges on these incomplete pages prove unused dependencies, absence of runtime calls, representative workload coverage or complete telemetry sampling. The 30-day query scope is not a sampling denominator.\n\nContrary evidence: the root score remains 93; actor remains 97, remote remains 100 and router remains 95. Root merge_pressure decreases from 0.10144927536231885 to 0.0410958904109589. These observations argue against describing uniform architectural deterioration, while freshness and mapping differences weaken any causal interpretation. Conversely, examples' changed score and nonzero cycle pressure are decision-relevant even though the root score is unchanged.\n\nProcess, revision and release limits: evidence merge revisions identify committed records, and CodeGraph revisions identify analyzed source snapshots. Neither establishes running-process revisions, release identity, production health, representative application workloads or telemetry sampling completeness. Architectural scores are not tests or verified release outcomes; this comparison establishes no product regression or defect absence.\n\nNext discriminating measurement: inspect examples component dependency and cycle evidence with aligned fresh code, spec and mapping provenance, then attribute any difference to source or measurement changes before deciding on a repair. Retain explicit relation-page coverage and runtime attribution limits. No fresh collection, collector repair or follow-up evaluation is performed or assigned here; Outcome Reviews owns follow-up evaluations."
+}
