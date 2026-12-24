@@ -1,0 +1,29 @@
+{
+  "component": "Quality runs",
+  "evidence": [
+    {
+      "label": "Quality runs · 2026-12-24T20:35:30.412486362Z",
+      "path": "docs/control-center/evidence/quality/quality-20261224t203530z.json"
+    }
+  ],
+  "id": "quality-20261224t203530z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "failed_cases": null,
+    "longest_run_ms": 499381,
+    "longest_run_record_id": 12797,
+    "observed_at": "2026-12-24T20:35:30.412486362Z",
+    "outcomes": {
+      "passed": 17,
+      "real_verification_failure": 2
+    },
+    "parsed_runs": 0,
+    "run_count": 19
+  },
+  "schema_version": "fact.v2",
+  "source_type": "quality",
+  "state": "observed",
+  "summary": "19 new retained quality runs included 2 verification failures. The longest run took 499381 ms.",
+  "title": "Quality runs · 2026-12-24 20:35 UTC"
+}
