@@ -278,6 +278,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F4",
+      "document": "docs/features/envelope-priority.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Prioritize pending user work even when messages carry sender and headers in an envelope.",
+        "current_limitations": "Only one *MessageEnvelope level is inspected; nested and value envelopes are not recursively priority-aware. System messages have a separate queue. Reviewed tests cover sequential queue operations, not actor delivery, concurrent scheduling, fairness, starvation prevention or remote transport.",
+        "entry_points": [
+          "actor-runtime:go:NewPriorityGoringQueue:NewPriorityGoringQueue",
+          "actor-runtime:go:NewPriorityMpscQueue:NewPriorityMpscQueue",
+          "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+          "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+          "actor-runtime:go:WithMailbox:WithMailbox"
+        ],
+        "failure_behavior": "Out-of-range priorities are clamped to 0 or 7; messages without PriorityMessage use priority 4. An empty queue returns nil. Continuous higher-priority traffic can defer lower priorities.",
+        "recovery": "Choose UnboundedPriority or UnboundedPriorityMpsc through WithMailbox before spawning, implement GetPriority() int8 on the immediate payload, and use one pointer envelope. The queue adds no retry or starvation recovery.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/priority_queue.go",
+          "actor/unbounded_priority.go",
+          "actor/message_envelope.go",
+          "actor/props_opts.go"
+        ],
+        "principal_states": [
+          "priority mailbox selected before spawning",
+          "original user item enqueued by immediate payload priority",
+          "highest pending priority dequeued",
+          "user queue empty"
+        ],
+        "outcome_signals": [
+          "Priority 7 dequeues before 6, 5, default 4 and 0 in the reviewed enqueue-then-drain scenario.",
+          "Equal priorities, including default and clamped values, retain enqueue order in both supplied backends.",
+          "Dequeued envelopes retain identity, payload, sender and headers.",
+          "After draining all enqueued items, Pop returns nil."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F4-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F4-US1",
+          "title": "Preserve payload priority and metadata through an envelope",
+          "role": "actor application developer",
+          "action": "Select a supported priority mailbox and enqueue raw or singly wrapped priority messages.",
+          "benefit": "Drain pending higher-priority work first while retaining the original payload, sender and headers.",
+          "status": "current",
+          "preconditions": [
+            "Payloads requiring explicit priority implement PriorityMessage with GetPriority() int8.",
+            "Select the priority mailbox with WithMailbox before spawning; queue evidence uses enqueue-then-drain sequential operations."
+          ],
+          "flow": [
+            "Select UnboundedPriority() or UnboundedPriorityMpsc() through WithMailbox on actor Props.",
+            "Send raw messages or messages wrapped in one *MessageEnvelope containing payload, sender and headers.",
+            "The user queue inspects the immediate payload priority, clamps it to 0-7 or uses default 4, and enqueues the original item.",
+            "Drain pending user messages in descending priority, retaining FIFO within each priority and original envelope metadata."
+          ],
+          "variants": [
+            "NewPriorityGoringQueue and NewPriorityMpscQueue expose the same queue behavior directly.",
+            "Raw and singly wrapped PriorityMessage payloads share priority semantics; non-priority payloads use 4.",
+            "Nested pointer envelopes and value envelopes are not recursively unwrapped."
+          ],
+          "expected_outcome": "Pending higher-priority user messages dequeue first; equal priorities retain backend FIFO, and a wrapped message returns the same envelope with its original payload, sender and headers.",
+          "failure_behavior": "Out-of-range priorities are clamped to 0 or 7; messages without PriorityMessage use priority 4. An empty queue returns nil. Continuous higher-priority traffic can defer lower priorities.",
+          "recovery": "Choose UnboundedPriority or UnboundedPriorityMpsc through WithMailbox before spawning, implement GetPriority() int8 on the immediate payload, and use one pointer envelope. The queue adds no retry or starvation recovery.",
+          "entry_point_refs": [
+            "actor-runtime:go:NewPriorityGoringQueue:NewPriorityGoringQueue",
+            "actor-runtime:go:NewPriorityMpscQueue:NewPriorityMpscQueue",
+            "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+            "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+            "actor-runtime:go:WithMailbox:WithMailbox"
+          ],
+          "source_anchors": [
+            "actor/priority_queue.go",
+            "actor/unbounded_priority.go",
+            "actor/message_envelope.go",
+            "actor/props_opts.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/priority_queue_test.go",
+              "name": "TestPriorityQueueOrdering",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Literal dequeue-order expectations check raw and mixed pointer-envelope messages, default 4, clamping, descending order and FIFO across Goring and MPSC; identity, payload, sender and header assertions check original envelope preservation. Test source reviewed; no execution claimed. Mailbox registration and actor-level delivery are source-reviewed without mapped execution evidence."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

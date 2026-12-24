@@ -294,6 +294,91 @@
         "path": "cluster/round_robin.go",
         "symbol": "SimpleRoundRobin.GetByRoundRobin"
       }
+    },
+    {
+      "id": "actor-runtime:go:NewPriorityGoringQueue:NewPriorityGoringQueue",
+      "protocol": "go",
+      "method": "NewPriorityGoringQueue",
+      "path": "NewPriorityGoringQueue",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded_priority.go",
+        "symbol": "NewPriorityGoringQueue"
+      }
+    },
+    {
+      "id": "actor-runtime:go:NewPriorityMpscQueue:NewPriorityMpscQueue",
+      "protocol": "go",
+      "method": "NewPriorityMpscQueue",
+      "path": "NewPriorityMpscQueue",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded_priority.go",
+        "symbol": "NewPriorityMpscQueue"
+      }
+    },
+    {
+      "id": "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+      "protocol": "go",
+      "method": "UnboundedPriority",
+      "path": "UnboundedPriority",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded_priority.go",
+        "symbol": "UnboundedPriority"
+      }
+    },
+    {
+      "id": "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+      "protocol": "go",
+      "method": "UnboundedPriorityMpsc",
+      "path": "UnboundedPriorityMpsc",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded_priority.go",
+        "symbol": "UnboundedPriorityMpsc"
+      }
+    },
+    {
+      "id": "actor-runtime:go:WithMailbox:WithMailbox",
+      "protocol": "go",
+      "method": "WithMailbox",
+      "path": "WithMailbox",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/props_opts.go",
+        "symbol": "WithMailbox"
+      }
     }
   ]
 }
