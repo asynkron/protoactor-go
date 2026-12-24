@@ -1,0 +1,3 @@
+This standalone .NET interoperability fixture needs a separate protoactor-dotnet
+checkout. Its README documents the opt-in build. Exclude this directory from
+AstWalker language detection for the Go repository.
