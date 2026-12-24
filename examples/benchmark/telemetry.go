@@ -236,14 +236,24 @@ func InstrumentProps(ctx context.Context, classify func(any) string) actor.Props
 					span.SetName("actor.receive")
 					span.SetAttributes(attribute.String("benchmark.operation", operation))
 					next(ctx, incoming)
-					sc := span.SpanContext()
-					run.mu.Lock()
-					run.signals.Logs = append(run.signals.Logs, LogRecord{Identity: run.identity, TraceID: sc.TraceID().String(), SpanID: sc.SpanID().String(), Operation: operation, Event: "actor.receive.completed", Timestamp: time.Now().UTC()})
-					run.mu.Unlock()
+					run.completeReceive(span, operation, time.Now().UTC())
 				})(ctx, envelope)
 			}
 		})(props)
 	}
+}
+
+func (r *telemetryRun) completeReceive(span trace.Span, operation string, completedAt time.Time) {
+	// Use one completion boundary for the span and its correlated log. SDK
+	// default end times can combine a wall-clock start with monotonic elapsed
+	// time, which need not enclose a separately sampled wall-clock log on Windows.
+	// The middleware's deferred End is idempotent after this explicit end.
+	completedAt = completedAt.UTC()
+	span.End(trace.WithTimestamp(completedAt))
+	sc := span.SpanContext()
+	r.mu.Lock()
+	r.signals.Logs = append(r.signals.Logs, LogRecord{Identity: r.identity, TraceID: sc.TraceID().String(), SpanID: sc.SpanID().String(), Operation: operation, Event: "actor.receive.completed", Timestamp: completedAt})
+	r.mu.Unlock()
 }
 
 // Only instrumented benchmark runs own these global SDK hooks. All actor work
