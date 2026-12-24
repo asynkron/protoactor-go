@@ -127,6 +127,35 @@
         "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
         "actor-runtime:go:WithMailbox:WithMailbox"
       ]
+    },
+    {
+      "name": "Predictable supervision retries",
+      "description": "Schedule one child restart per failure after failureCount*initialBackoff plus whole-millisecond jitter of 0-499 ms, with inactivity reset and saturating duration arithmetic.",
+      "document": "docs/features/supervision-retries.md",
+      "reviewed_against_source": "2026-12-24",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/strategy_exponential_backoff.go",
+          "description": "Owns strategy construction, failure-count updates, bounded delay arithmetic and one restart callback per failure."
+        },
+        {
+          "path": "actor/child_restart_stats.go",
+          "description": "Owns failure history and strict inactivity-window counting; zero window counts all history."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "WithSupervisor registers the selected child supervision strategy on Props."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
+        "actor-runtime:go:WithSupervisor:WithSupervisor"
+      ]
     }
   ]
 }

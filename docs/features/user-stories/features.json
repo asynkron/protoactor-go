@@ -373,6 +373,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F5",
+      "document": "docs/features/supervision-retries.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Space failing-child restart requests using predictable delay progression without duration overflow.",
+        "current_limitations": "Controlled-clock tests cover strategy restart requests, not real timer scheduling, end-to-end actor recovery, concurrent failures or random-distribution statistics. The public API name does not imply exponential doubling or a finite retry limit.",
+        "entry_points": [
+          "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
+          "actor-runtime:go:WithSupervisor:WithSupervisor"
+        ],
+        "failure_behavior": "Each failure schedules its own restart; pending failures are not cancelled or coalesced. Non-positive initialBackoff contributes zero before jitter, and duration arithmetic saturates rather than overflowing.",
+        "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero window retains all history. Configure the strategy on the supervising actor's Props before spawning.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/strategy_exponential_backoff.go",
+          "actor/child_restart_stats.go",
+          "actor/props_opts.go"
+        ],
+        "principal_states": [
+          "strategy configured on supervising actor Props",
+          "failure recorded and restart scheduled",
+          "restart callback delivered",
+          "inactivity resets history on next failure"
+        ],
+        "outcome_signals": [
+          "With a 3-second initial backoff, consecutive counts 1, 2 and 3 schedule delays of 3, 6 and 9 seconds plus 0-499 ms jitter.",
+          "No restart request occurs before its delay in the controlled-clock tests; each scheduled failure restarts the expected child once.",
+          "At duration overflow the delay saturates at 1<<63 - 1 nanoseconds.",
+          "After a positive inactivity window without an active failure, the next failure starts at count one."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F5-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F5-US1",
+          "title": "Space child restarts with predictable delay progression",
+          "role": "actor application developer",
+          "action": "Configure NewExponentialBackoffStrategy on the supervising actor's Props and handle repeated child failures.",
+          "benefit": "Understand when each child restart is requested, including inactivity reset and duration limits.",
+          "status": "current",
+          "preconditions": [
+            "Configure WithSupervisor(NewExponentialBackoffStrategy(backoffWindow, initialBackoff)) on the supervising actor's Props before spawning.",
+            "Failure history belongs to the failing child; controlled-clock evidence invokes the strategy with a recording Supervisor."
+          ],
+          "flow": [
+            "Construct the strategy and register it through WithSupervisor.",
+            "On a child failure, reset history if no recorded failure is younger than backoffWindow, then record the new failure.",
+            "Calculate failureCount*max(initialBackoff, 0), add uniform whole-millisecond jitter from 0 through 499, saturating both arithmetic operations at maximum time.Duration.",
+            "Schedule a callback that logs the failure and calls Supervisor.RestartChildren for that child."
+          ],
+          "variants": [
+            "Despite its API name, the strategy uses arithmetic progression, not exponential doubling.",
+            "An active failure retains the entire accumulated count, including older entries; a failure exactly at a positive window boundary is inactive.",
+            "Zero window retains all history; each pending failure has its own restart callback."
+          ],
+          "expected_outcome": "Each failure schedules one child restart request after the bounded calculated delay, and inactivity can reset subsequent progression.",
+          "failure_behavior": "Each failure schedules its own restart; pending failures are not cancelled or coalesced. Non-positive initialBackoff contributes zero before jitter, and duration arithmetic saturates rather than overflowing.",
+          "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero window retains all history. Configure the strategy on the supervising actor's Props before spawning.",
+          "entry_point_refs": [
+            "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
+            "actor-runtime:go:WithSupervisor:WithSupervisor"
+          ],
+          "source_anchors": [
+            "actor/strategy_exponential_backoff.go",
+            "actor/child_restart_stats.go",
+            "actor/props_opts.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/strategy_exponential_backoff_test.go",
+              "name": "TestExponentialBackoffStrategy_DelaysAndInactivity",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "No early child restart, 3/6/9-second progression with jitter endpoints, inactivity reset and one restart per scheduled failure. Test source reviewed; no execution claimed."
+            },
+            {
+              "path": "actor/strategy_exponential_backoff_test.go",
+              "name": "TestExponentialBackoffStrategy_PendingFailures",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Two pending failures independently restart the expected child at one and two seconds, with no early or extra restarts. Test source reviewed; no execution claimed."
+            },
+            {
+              "path": "actor/strategy_exponential_backoff_test.go",
+              "name": "TestExponentialBackoffStrategy_DurationBounds",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Observable restart timing for non-positive initial delay, delays above the 32-bit nanosecond limit, multiplication overflow and jitter-addition saturation. Test source reviewed; no execution claimed."
+            },
+            {
+              "path": "actor/strategy_exponential_backoff_test.go",
+              "name": "TestExponentialBackoffStrategy_FailureCount",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Restart timing reflects reset at the inactivity boundary, retained accumulated history when any failure is active, and zero-window history retention. Test source reviewed; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

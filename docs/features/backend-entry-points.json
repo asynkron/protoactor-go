@@ -379,6 +379,40 @@
         "path": "actor/props_opts.go",
         "symbol": "WithMailbox"
       }
+    },
+    {
+      "id": "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
+      "protocol": "go",
+      "method": "NewExponentialBackoffStrategy",
+      "path": "NewExponentialBackoffStrategy",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/strategy_exponential_backoff.go",
+        "symbol": "NewExponentialBackoffStrategy"
+      }
+    },
+    {
+      "id": "actor-runtime:go:WithSupervisor:WithSupervisor",
+      "protocol": "go",
+      "method": "WithSupervisor",
+      "path": "WithSupervisor",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/props_opts.go",
+        "symbol": "WithSupervisor"
+      }
     }
   ]
 }
