@@ -1,5 +1,5 @@
 // Package benchmark defines the shared, versioned actor workload run contract.
-// It collects no profiles and installs no telemetry providers or exporters.
+// Profiling is opt-in; baseline runs install no collectors or exporters.
 package benchmark
 
 import (

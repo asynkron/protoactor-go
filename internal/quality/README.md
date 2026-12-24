@@ -63,6 +63,16 @@ parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
+The same clean candidate clone also owns matched measure baseline/CPU/memory
+runs for both actor workloads and separate block smoke runs. It verifies sample
+adequacy, separately reconciles allocation and in-use values and all summary
+costs against raw profiles, and executes pprof top for every sample type.
+Only sanitized commands, manifests and numeric/function top rows are printed
+and saved as `actor-profiles-*.json` in the evidence directory (OS temporary
+fallback). Raw profiles and executables are private and removed on every exit.
+Profile errors fail quality; no timing/speedup comparison is asserted. See
+[actor profiles](../../docs/benchmarks/actor-profiles.md) for scope and retention.
+
 ## Coverage
 
 Run `make coverage` or `.\make.cmd coverage` for a separate, instrumented

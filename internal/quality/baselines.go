@@ -93,9 +93,9 @@ func runBaselines(environment []string) (err error) {
 	err = json.NewEncoder(file).Encode(evidence)
 	err = errors.Join(err, file.Close())
 	if err == nil {
-		fmt.Printf("Baseline smoke evidence: %s\n", filepath.Clean(file.Name()))
+		fmt.Println("Baseline smoke evidence saved: actor-baselines JSON (sanitized)")
 	}
-	return err
+	return errors.Join(err, runProfiles(checkout, revision, environment))
 }
 
 func baselineCheckout(directory string) (string, string, func() error, error) {
