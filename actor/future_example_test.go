@@ -32,3 +32,32 @@ func ExampleFuture_PipeTo() {
 
 	// Output: hello world
 }
+
+func ExampleResultWithEnvelope() {
+	system := actor.NewActorSystem()
+	defer system.Shutdown()
+	responder := system.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
+		if ctx.Message() == "request" {
+			reply := &actor.MessageEnvelope{Message: "hello", Sender: ctx.Self()}
+			reply.SetHeader("reply-id", "42")
+			ctx.Respond(reply)
+		}
+	}))
+	defer func() { _ = system.Root.StopFuture(responder).Wait() }()
+
+	pending := system.Root.RequestFuture(responder, "request", time.Second)
+	reply, err := actor.ResultWithEnvelope(pending)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(reply.Message, reply.GetHeader("reply-id"))
+	payload, err := pending.Result()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(payload)
+
+	// Output:
+	// hello 42
+	// hello
+}
