@@ -1,0 +1,46 @@
+# ADR 0006: Linked actor profile captures
+
+Status: Accepted
+
+## Context
+
+The shared benchmark runner already owns bounded work, measured intervals,
+joined cleanup and clean local revision attestation. CPU and heap collection
+must preserve these guarantees and remain independently useful before hotspot
+analysis. Retained fk177 work couples collector finalization to summary parsing;
+the capture child of plan fk210 separates those delivery boundaries.
+
+## Decision
+
+Select at most one standard runtime/pprof collector per fresh process using the
+examples' CPU, memory and block flags. Wrap the existing runner, preserving
+baseline accounting and timing. Reject concurrent telemetry mode. CPU/block
+include warm-up, setup, work, joined cleanup and runner/collector overhead;
+memory retains process-lifetime allocation semantics and samples live heap
+after joined cleanup and explicit forced GC, with the process sampling rate
+unchanged. Baseline installs no collector and forces no GC.
+
+Extend manifest v1 compatibly with optional versioned ProfileArtifact metadata:
+run identity, actual attested revision, kind, scope, sampling settings and a
+SHA-256/byte count of successfully finalized bytes. Stream the digest through
+the output writer; retain errors because StopCPUProfile returns none. Write,
+short-write or close failure must not become a successful artifact. Keep
+workload/source failure distinct and propagate manifest output errors. Require
+zero exit and successful manifest/artifact status together.
+
+Keep capture finalization distinct from analysis validity and adequacy.
+`captured` asserts only finalization; it never certifies positive samples, zero
+cost or a hotspot. Later analysis can independently inspect existing artifacts
+without recapturing. It must bind to the same digest, run and revision and
+explicitly reject invalid or insufficient inputs before publishing costs.
+
+## Consequences
+
+No parser dependency, profiler framework or core actor change is needed for
+captures. Existing baseline/instrumented readers keep their fields and modes.
+Private exclusive output files remain outside checkouts; public metadata
+contains no artifact paths, mappings, labels or raw command diagnostics.
+Legacy profiling usage remains available. On Windows the owning account must
+protect the private artifact directory ACL. Raw captures/binaries are retained
+only for private inspection/diagnosis, then removed. Sanitized summaries and
+real-profile native acceptance belong to the subsequent fk210 batches.

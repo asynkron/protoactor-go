@@ -67,9 +67,10 @@ func (s *state) Receive(ctx actor.Context) {
 }
 
 var (
-	baseline   = benchmark.Register(flag.CommandLine)
-	cpuProfile = flag.String("cpuprofile", "", "write cpu profile to file")
-	memProfile = flag.String("memprofile", "", "write mem profile to file")
+	baseline     = benchmark.Register(flag.CommandLine)
+	cpuProfile   = flag.String("cpuprofile", "", "write cpu profile to file")
+	memProfile   = flag.String("memprofile", "", "write mem profile to file")
+	blockProfile = flag.String("blockprof", "", "write contention profile to a new private file (requires preset)")
 )
 
 func main() {
@@ -81,12 +82,12 @@ func main() {
 
 func run() (err error) {
 	if baseline.Enabled() {
-		if *cpuProfile != "" || *memProfile != "" {
-			return errors.New("baseline cannot enable profiling")
-		}
 		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 		defer cancel()
-		return baseline.Execute(ctx, "spawn", runBaseline, os.Stdout)
+		return baseline.ExecuteProfile(ctx, "spawn", runBaseline, os.Stdout, benchmark.ProfileOptions{CPUPath: *cpuProfile, MemoryPath: *memProfile, BlockPath: *blockProfile})
+	}
+	if *blockProfile != "" {
+		return errors.New("spawn block profiling requires an unattended preset")
 	}
 	if *cpuProfile != "" {
 		file, createErr := os.Create(*cpuProfile)

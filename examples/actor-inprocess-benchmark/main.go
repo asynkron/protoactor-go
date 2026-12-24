@@ -92,6 +92,7 @@ func newPingActor(completed func(), messageCount int, batchSize int) actor.Produ
 var (
 	baseline     = benchmark.Register(flag.CommandLine)
 	cpuProfile   = flag.String("cpuprofile", "", "write cpu profile to file")
+	memProfile   = flag.String("memprofile", "", "write heap profile to a new private file")
 	blockProfile = flag.String("blockprof", "", "execute contention profiling and save results here")
 )
 
@@ -104,12 +105,12 @@ func main() {
 
 func run() (err error) {
 	if baseline.Enabled() {
-		if *cpuProfile != "" || *blockProfile != "" {
-			return errors.New("baseline cannot enable profiling")
-		}
 		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 		defer cancel()
-		return baseline.Execute(ctx, "ping", runBaseline, os.Stdout)
+		return baseline.ExecuteProfile(ctx, "ping", runBaseline, os.Stdout, benchmark.ProfileOptions{CPUPath: *cpuProfile, MemoryPath: *memProfile, BlockPath: *blockProfile})
+	}
+	if *memProfile != "" {
+		return errors.New("ping memory profiling requires an unattended preset")
 	}
 	if *cpuProfile != "" {
 		file, createErr := os.Create(*cpuProfile)

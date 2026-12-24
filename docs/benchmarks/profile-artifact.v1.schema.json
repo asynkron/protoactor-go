@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proto.Actor linked profile artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "git_sha", "kind", "status", "scope", "sampling"],
+  "properties": {
+    "schema_version": {"const": "protoactor.profile-artifact.v1"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "git_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+    "kind": {"enum": ["cpu", "memory", "block"]},
+    "status": {"enum": ["captured", "capture_failed", "workload_failed", "output_failed"]},
+    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_bytes": {"type": "integer", "minimum": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu_hz": {"const": 100},
+        "memory_rate_bytes": {"type": "integer", "minimum": 1},
+        "block_rate_ns": {"const": 1},
+        "heap_point": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "captured"}}},
+      "then": {"required": ["artifact_sha256", "artifact_bytes"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "cpu"}}},
+      "then": {"properties": {"sampling": {"required": ["cpu_hz"], "not": {"anyOf": [{"required": ["memory_rate_bytes"]}, {"required": ["block_rate_ns"]}, {"required": ["heap_point"]}]}}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "memory"}}},
+      "then": {"properties": {"sampling": {"required": ["memory_rate_bytes", "heap_point"], "not": {"anyOf": [{"required": ["cpu_hz"]}, {"required": ["block_rate_ns"]}]}}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "block"}}},
+      "then": {"properties": {"sampling": {"required": ["block_rate_ns"], "not": {"anyOf": [{"required": ["cpu_hz"]}, {"required": ["memory_rate_bytes"]}, {"required": ["heap_point"]}]}}}}
+    }
+  ]
+}
