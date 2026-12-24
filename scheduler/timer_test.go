@@ -23,29 +23,35 @@ func (c *deliveryContext) Request(pid *actor.PID, message interface{}) {
 	c.deliver(true, pid, message)
 }
 
-func TestNewTimerScheduler(t *testing.T) {
-	const delay = time.Second
-	const interval = 2 * time.Second
-	tests := []struct {
-		name     string
-		request  bool
-		repeated bool
-		schedule func(*TimerScheduler, *actor.PID, interface{}) CancelFunc
-	}{
-		{"send once", false, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+type timerTestCase struct {
+	name      string
+	operation TimerOperation
+	request   bool
+	repeated  bool
+	schedule  func(*TimerScheduler, *actor.PID, interface{}) CancelFunc
+}
+
+func timerTestCases(delay, interval time.Duration) []timerTestCase {
+	return []timerTestCase{
+		{"send once", OperationSendOnce, false, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
 			return s.SendOnce(delay, pid, message)
 		}},
-		{"request once", true, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+		{"request once", OperationRequestOnce, true, false, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
 			return s.RequestOnce(delay, pid, message)
 		}},
-		{"send repeatedly", false, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+		{"send repeatedly", OperationSendRepeatedly, false, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
 			return s.SendRepeatedly(delay, interval, pid, message)
 		}},
-		{"request repeatedly", true, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
+		{"request repeatedly", OperationRequestRepeatedly, true, true, func(s *TimerScheduler, pid *actor.PID, message interface{}) CancelFunc {
 			return s.RequestRepeatedly(delay, interval, pid, message)
 		}},
 	}
-	for _, test := range tests {
+}
+
+func TestNewTimerScheduler(t *testing.T) {
+	const delay = time.Second
+	const interval = 2 * time.Second
+	for _, test := range timerTestCases(delay, interval) {
 		t.Run(test.name, func(t *testing.T) {
 			for _, override := range []bool{false, true} {
 				name := "supplied sender"
@@ -128,7 +134,7 @@ func TestRepeatingTimerCancellationDuringDelivery(t *testing.T) {
 				entered := make(chan struct{})
 				release := make(chan struct{})
 				var schedule *repeatingTimer
-				schedule = startTimer(0, time.Hour, func() {
+				schedule = startTimer(realClock{}, 0, time.Hour, func() {
 					close(entered)
 					<-release
 					if fromCallback {
@@ -160,7 +166,7 @@ func TestRepeatingTimerFixedDelay(t *testing.T) {
 		const interval = time.Second
 		entered := make(chan time.Time, 2)
 		release := make(chan struct{})
-		schedule := startTimer(0, interval, func() {
+		schedule := startTimer(realClock{}, 0, interval, func() {
 			entered <- time.Now()
 			<-release
 		})

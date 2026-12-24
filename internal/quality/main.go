@@ -92,16 +92,16 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
-	// Keep race acceptance at Future and tracing middleware ownership boundaries.
+	// Keep race acceptance at Future, tracing middleware and scheduler ownership boundaries.
 	// Retain the full ordinary suite below; separate counts avoid duplicate test identities.
 	var raceReport results
-	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip"}); err != nil {
-		problems = append(problems, fmt.Errorf("actor race tests: %w", err))
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip", "./scheduler"}); err != nil {
+		problems = append(problems, fmt.Errorf("actor and scheduler race tests: %w", err))
 	}
 	if raceReport.Counts.Failed > 0 {
-		problems = append(problems, fmt.Errorf("actor race tests: %d failed", raceReport.Counts.Failed))
+		problems = append(problems, fmt.Errorf("actor and scheduler race tests: %d failed", raceReport.Counts.Failed))
 	}
-	fmt.Printf("Actor race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
+	fmt.Printf("Actor and scheduler race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
