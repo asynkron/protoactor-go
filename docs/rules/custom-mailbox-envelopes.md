@@ -1,4 +1,12 @@
-# Normalize envelopes before remote batching
+# Preserve message semantics through envelopes
+
+Priority queues must inspect the shallow envelope payload for `PriorityMessage`
+while enqueueing the original item. Wrapping must preserve priority, clamping,
+default priority and FIFO within a priority, together with payload, sender and
+headers. `TestPriorityQueueOrdering` checks raw and mixed wrapped messages using
+both production queue backends with deterministic enqueue-then-drain ordering.
+
+## Normalize envelopes before remote batching
 
 Root sender middleware passes `actor.MessageEnvelope` values to mailboxes.
 The endpoint writer mailbox must extract the message before adding it to a
