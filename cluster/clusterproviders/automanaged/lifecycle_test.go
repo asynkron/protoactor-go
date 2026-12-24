@@ -73,7 +73,9 @@ func TestMemberShutdownClosesListener(t *testing.T) {
 }
 
 func TestMemberStartReportsOccupiedHealthPort(t *testing.T) {
-	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	// Match the provider's wildcard bind: Windows can allow a wildcard listener
+	// alongside a listener bound only to the IPv4 loopback interface.
+	listener, err := net.Listen("tcp", "0.0.0.0:0")
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = listener.Close() })
 	port := listener.Addr().(*net.TCPAddr).Port
