@@ -1,0 +1,27 @@
+{
+  "component": "OTel logs",
+  "evidence": [
+    {
+      "label": "OTel logs · 2026-12-24T16:27:12.045714942Z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261224t162712z.json"
+    }
+  ],
+  "id": "otel-logs-20261224t162712z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "errors": 0,
+    "excluded_spans": 2978,
+    "observed_at": "2026-12-24T16:27:12.045714942Z",
+    "queried_minutes_24h": 150,
+    "query_gap_minutes_24h": 1290,
+    "timed_logs": 2047,
+    "untimed": 0,
+    "warnings": 1
+  },
+  "schema_version": "fact.v2",
+  "source_type": "otel-logs",
+  "state": "observed",
+  "summary": "The 30m histogram contained 2047 timed logs, 0 errors and 1 warnings. Excluded 2978 span events.",
+  "title": "OTel logs · 2026-12-24 16:27 UTC"
+}
