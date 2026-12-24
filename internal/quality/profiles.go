@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"encoding/base64"
@@ -195,15 +196,29 @@ func writeProfileEvidence(directory string, evidence []profileEvidence, output i
 	if err != nil {
 		return errors.New("sanitized profile evidence receipt encoding failed")
 	}
-	// Native logs cap individual lines. Encode bounded parts so even a long
-	// pprof table cannot silently truncate the complete receipt.
+	// Compress the entire receipt without dropping fields. Bound total output
+	// as well as each line: authenticated retained reads have a 64 KiB tail cap.
+	var compressed bytes.Buffer
+	zipper := gzip.NewWriter(&compressed)
+	_, writeErr := zipper.Write(encoded)
+	if err := errors.Join(writeErr, zipper.Close()); err != nil {
+		return errors.New("sanitized profile evidence compression failed")
+	}
+	encoded = compressed.Bytes()
 	const partBytes = 2048
 	parts := (len(encoded) + partBytes - 1) / partBytes
+	var transport bytes.Buffer
 	for offset, part := 0, 1; offset < len(encoded); offset, part = offset+partBytes, part+1 {
 		chunk := encoded[offset:min(offset+partBytes, len(encoded))]
-		if _, err := fmt.Fprintf(output, "Profile acceptance evidence part %d/%d: %s\n", part, parts, base64.StdEncoding.EncodeToString(chunk)); err != nil {
-			return errors.New("sanitized profile evidence output failed")
-		}
+		fmt.Fprintf(&transport, "Profile acceptance evidence gzip part %d/%d: %s\n", part, parts, base64.StdEncoding.EncodeToString(chunk))
+	}
+	// Leave space for native per-line prefixes and the final quality result.
+	// An oversized receipt is a retention failure, never a partial success.
+	if transport.Len() > 24*1024 {
+		return errors.New("sanitized profile evidence exceeds retained transport budget")
+	}
+	if written, err := output.Write(transport.Bytes()); err != nil || written != transport.Len() {
+		return errors.New("sanitized profile evidence output failed")
 	}
 	return nil
 }

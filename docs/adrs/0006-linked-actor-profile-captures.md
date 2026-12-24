@@ -67,6 +67,10 @@ SHA-256. A generic temporary-file success message does not let later stages
 recover its content. This record reuses the existing retained quality output
 without publishing paths or adding another acceptance runner. Failed output
 retention fails acceptance; truncated or unavailable logs remain unknown.
-The JSON receipt is split into numbered base64 parts of at most 2048 decoded
-bytes so native per-line capture limits cannot truncate a large evidence array.
-Consumers must require every part, decode in order and concatenate before parsing.
+The complete JSON receipt is gzip-compressed, then split into numbered base64
+parts of at most 2048 compressed bytes. The entire formatted transport is capped
+at 24 KiB before output so both native line limits and the 64 KiB retained-read
+bound can accommodate it, including native prefixes and the final gate result.
+Overflow fails acceptance without publishing partial parts or dropping fields.
+Consumers require every part, decode in order, concatenate, decompress gzip and
+check the reconstructed evidence against the saved JSON byte count and digest.
