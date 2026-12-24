@@ -41,13 +41,11 @@ type actorContextExtras struct {
 	extensions            *ctxext.ContextExtensions
 }
 
-func newActorContextExtras(context Context) *actorContextExtras {
-	this := &actorContextExtras{
-		context:    context,
+func newActorContextExtras(ctx Context) *actorContextExtras {
+	return &actorContextExtras{
+		context:    ctx,
 		extensions: ctxext.NewContextExtensions(),
 	}
-
-	return this
 }
 
 func (ctxExt *actorContextExtras) restartStats() *RestartStatistics {
