@@ -42,5 +42,14 @@ Private exclusive output files remain outside checkouts; public metadata
 contains no artifact paths, mappings, labels or raw command diagnostics.
 Legacy profiling usage remains available. On Windows the owning account must
 protect the private artifact directory ACL. Raw captures/binaries are retained
-only for private inspection/diagnosis, then removed. Sanitized summaries and
-real-profile native acceptance belong to the subsequent fk210 batches.
+only for private inspection/diagnosis, then removed. Sanitized analysis is now
+an independent read-only command/API accepting an artifact plus its original
+manifest. It uses the already checksummed google/pprof parser, bounds encoded and
+decoded bytes, verifies digest/size, identity, status, scope and sampling before
+publishing separate sample-type costs. Unknown frames retain costs; public output
+copies no metadata or raw diagnostics and restricts function names to source
+namespaces and symbol syntax. Invalid or insufficient data omits all metrics.
+Documented reporting floors do not imply statistical confidence or a speedup.
+The capture artifact contract stays unchanged; analysis never guesses source
+identity or edits capture status. The full native real-profile evidence adapter
+and independent reconciliation remain the subsequent fk210 batch's responsibility.

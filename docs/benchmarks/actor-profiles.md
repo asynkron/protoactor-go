@@ -1,4 +1,4 @@
-# Linked actor CPU and memory captures
+# Linked actor profiles and sanitized summaries
 
 Use the clean normal clone and Go/Git prerequisites in
 [actor baselines](actor-baselines.md). Commit source first. A linked worktree
@@ -99,6 +99,13 @@ from an output that later failed to close are not evidence of success. All
 preset capture/manifest paths reject outputs inside the measured checkout,
 including symlinked parents.
 
+## Analyze existing artifacts
+
+Use the independent [sanitized summary command](profile-summaries.md) with an
+existing finalized artifact and its original successful run manifest. It verifies
+linkage and sampling before emitting costs, reports invalid/insufficient captures
+explicitly, and keeps allocation and live-heap metrics separate.
+
 ## Verification, retention and cleanup
 
 Deterministic capture-boundary tests check finalized byte digests/run linkage,
@@ -106,9 +113,9 @@ sampling settings, workload/finalization/output failures and exclusive external
 outputs. Existing runner and workload tests retain accounting, cancellation and
 joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
 repository/service-backed tests and both nested-module tests. This capture
-delivery does not claim real-profile adequacy or hotspot results. Sanitized
-hotspot analysis and the full native real-profile/pprof evidence adapter are
-separate later deliveries in plan fk210.
+delivery does not claim real-profile adequacy or hotspot results. Summary
+analysis is linked above; the full native real-profile/pprof evidence adapter
+remains a separate delivery in plan fk210.
 
 For private inspection, use `go tool pprof -top -sample_index=cpu <cpu-artifact>`
 and separate `alloc_space`, `alloc_objects`, `inuse_space`, `inuse_objects` views

@@ -11,6 +11,12 @@ import (
 	"runtime/pprof"
 )
 
+const (
+	collectorScope  = "collector start through warm-up, iteration setup, work, joined teardown and inter-iteration runner overhead; includes collector overhead"
+	memoryScope     = "process-lifetime cumulative allocations, including startup, warm-up and collector overhead; live heap after all iterations and joined cleanup, forced GC; not measured-phase deltas or peak heap"
+	memoryHeapPoint = "after all iterations and joined cleanup; forced GC; before artifact hashing and manifest encoding"
+)
+
 // ProfileOptions selects one private artifact. Use a fresh process for each
 // capture and a matching uninstrumented baseline with the same workload inputs.
 type ProfileOptions struct {
@@ -105,7 +111,7 @@ func (c *profileCapture) start() error {
 		// The heap scaler assumes a constant rate, including allocations that
 		// predate workload entry. Never change MemProfileRate mid-process.
 		c.sampling.MemoryRateBytes = runtime.MemProfileRate
-		c.sampling.HeapPoint = "after all iterations and joined cleanup; forced GC; before artifact hashing and manifest encoding"
+		c.sampling.HeapPoint = memoryHeapPoint
 	case "block":
 		runtime.SetBlockProfileRate(1)
 		c.sampling.BlockRateNS = 1
@@ -139,9 +145,9 @@ func (c *profileCapture) finish(runID, revision string) *ProfileArtifact {
 	err = errors.Join(err, c.writer.err, c.output.Close())
 	artifact := &ProfileArtifact{SchemaVersion: "protoactor.profile-artifact.v1", RunID: runID, Revision: revision,
 		Kind: c.kind, Status: "capture_failed", Sampling: c.sampling,
-		Scope: "collector start through warm-up, iteration setup, work, joined teardown and inter-iteration runner overhead; includes collector overhead"}
+		Scope: collectorScope}
 	if c.kind == "memory" {
-		artifact.Scope = "process-lifetime cumulative allocations, including startup, warm-up and collector overhead; live heap after all iterations and joined cleanup, forced GC; not measured-phase deltas or peak heap"
+		artifact.Scope = memoryScope
 	}
 	if err == nil && c.writer.bytes > 0 {
 		artifact.Status = "captured"
