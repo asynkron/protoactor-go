@@ -4,6 +4,17 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "run_id", "mode", "parameters", "environment", "started_at", "ended_at", "completed", "elapsed_ns", "unit", "status", "warmup", "samples"],
+  "allOf": [
+    {
+      "if": {"properties": {"mode": {"const": "profiling"}}},
+      "then": {"required": ["profile"]},
+      "else": {"not": {"required": ["profile"]}}
+    },
+    {
+      "if": {"properties": {"mode": {"const": "profiling"}, "status": {"const": "success"}}},
+      "then": {"properties": {"profile": {"properties": {"status": {"const": "captured"}}}}}
+    }
+  ],
   "properties": {
     "schema_version": {"const": "protoactor.workload-run.v1"},
     "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
@@ -17,6 +28,7 @@
     "unit": {"enum": ["round_trips", "actors"]},
     "status": {"enum": ["success", "failed"]},
     "error": {"type": "string", "minLength": 1},
+    "profile": {"$ref": "profile-artifact.v1.schema.json"},
     "telemetry": {"$ref": "benchmark-telemetry.v1.schema.json"},
     "warmup": {"type": "array", "items": {"$ref": "#/$defs/sample"}},
     "samples": {"type": "array", "items": {"$ref": "#/$defs/sample"}}

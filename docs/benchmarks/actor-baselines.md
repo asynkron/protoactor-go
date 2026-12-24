@@ -63,8 +63,10 @@ check will reject a newly dirty worktree.
 Flags override preset values, including an explicit `-warmup=0`. Supplying a
 baseline option without `-preset` is an error. Unknown presets, positional
 arguments and options for the wrong workload are rejected. No-argument usage
-retains the original example and its profiling flags. A baseline run rejects
-the example's profiling flags and installs no profiling or telemetry exporter.
+retains the original example and its profiling flags. Without a profiling flag
+or `-instrumented`, a preset run installs no profiling or telemetry exporter.
+Adding one profiling flag selects `mode: "profiling"`; see
+[actor profiles](actor-profiles.md).
 
 ## Accounting and timing
 
@@ -107,9 +109,10 @@ as successful throughput measurements.
 
 The shared Go contract is `examples/benchmark.Manifest`; the portable schema
 is [workload-run.v1.schema.json](workload-run.v1.schema.json).
-`schema_version` is `protoactor.workload-run.v1`. Future profiling and
-instrumented modes can reuse the identity, parameter, environment and work
-fields; the current commands emit only `mode: "baseline"`.
+`schema_version` is `protoactor.workload-run.v1`. Profiling reuses the identity,
+parameter, environment and work fields with optional versioned `profile`
+artifact metadata. The commands on this page emit `mode: "baseline"` without
+that field.
 
 `run_id` is a fresh random 128-bit hex identifier. `environment` records the
 measured Git SHA, runtime Go version, OS, architecture, CPU description,

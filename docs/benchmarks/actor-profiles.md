@@ -1,0 +1,126 @@
+# Linked actor CPU and memory captures
+
+Use the clean normal clone and Go/Git prerequisites in
+[actor baselines](actor-baselines.md). Commit source first. A linked worktree
+needs the documented disposable clone because Go VCS stamping requires a `.git`
+directory. Both nested modules retain their local `../..` replacement and
+check source identity before and after each run. Agents hand execution to
+Faktorial's native quality verifier.
+
+## Repeatable commands
+
+Create a private artifact directory **outside every checkout**. These PowerShell
+commands launch separate bounded processes with matching fixed parameters for
+each workload. Use the same hardware and Go toolchain; set `GOWORK=off` and clear
+`GOFLAGS`. Every output must be new: the runner never overwrites a file. On
+Windows restrict the directory ACL to the verifier/operator account; Unix
+artifact files use mode 0600. Nothing uploads raw artifacts automatically.
+
+```powershell
+$env:GOWORK = 'off'
+$env:GOFLAGS = ''
+$profileDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $profileDirectory | Out-Null
+
+go -C examples/actor-inprocess-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -output="$profileDirectory/ping-baseline.json"
+go -C examples/actor-inprocess-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -cpuprofile="$profileDirectory/ping-cpu.pprof" -output="$profileDirectory/ping-cpu.json"
+go -C examples/actor-inprocess-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -memprofile="$profileDirectory/ping-memory.pprof" -output="$profileDirectory/ping-memory.json"
+
+go -C examples/actor-spawn-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -output="$profileDirectory/spawn-baseline.json"
+go -C examples/actor-spawn-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -cpuprofile="$profileDirectory/spawn-cpu.pprof" -output="$profileDirectory/spawn-cpu.json"
+go -C examples/actor-spawn-benchmark run -mod=readonly -buildvcs=true . -preset=measure -warmup=1 -repeats=5 -memprofile="$profileDirectory/spawn-memory.pprof" -output="$profileDirectory/spawn-memory.json"
+```
+
+Ping resolves to 1000000 round trips/client, four clients, batch 100, mailbox
+110, dispatcher throughput 300, GOMAXPROCS 2. Spawn resolves to 100000 leaves,
+one tree, divisor 10, throughput 300, GOMAXPROCS 2. Both have one warm-up, five
+measured iterations and a five-minute workload deadline, followed by bounded
+joined cleanup and collector finalization. Parameters are recorded in every
+manifest. For larger captures increase repeats in **all three matching runs**
+within the documented bounds. Adequacy must be assessed from samples, never
+assumed from elapsed time or a successful capture.
+
+`-blockprof=<new-external-file>` remains available for ping and also works for
+spawn presets. Use one collector per fresh process; combinations and profiling
+with `-instrumented` telemetry are rejected. Original no-preset CPU/block (ping)
+and CPU/heap (spawn) usage remains available; those legacy paths do not emit
+the linked artifact contract. Ping's new memory flag requires a preset, as does
+spawn's new block flag.
+
+## Scope and sampling
+
+Baseline keeps its existing timing/work accounting, without a collector or
+forced GC. CPU uses runtime/pprof's fixed 100 Hz sampler, started immediately
+before the shared runner and stopped/joined on return. CPU and block include
+warm-up, setup, measured work, joined teardown, actor system shutdown, runner
+overhead between iterations and collector overhead. They are **not** restricted
+to the summed `elapsed_ns` measured intervals. Block uses rate 1 ns. Allocation
+and timing overhead from collection must not be interpreted as a speedup.
+
+Memory keeps the runtime's unchanged process sampling rate (normally 524288
+bytes, recorded as `memory_rate_bytes`). Changing MemProfileRate after startup
+would misrepresent early allocations; this runner provides no such flag.
+After all iterations and joined cleanup, it forces GC and writes the heap
+before manifest encoding. `alloc_objects`/`alloc_space` represent
+**process-lifetime cumulative** estimated object counts/bytes, including
+startup, source attestation, runner and warm-up. They are not measured-phase
+deltas. `inuse_objects`/`inuse_space` represent estimated live object counts/bytes
+at the post-cleanup GC sampling point. Go's memory profiler may lag by up to two
+GC cycles; this is the runtime's available heap snapshot, not an exact census
+or peak working set. Runtime caches and global pools may remain. Keep allocation
+and in-use sample types separate; do not add them together.
+
+## Artifact linkage and failures
+
+The optional `profile` in `protoactor.workload-run.v1` is described by
+[profile-artifact.v1.schema.json](profile-artifact.v1.schema.json). It repeats the
+manifest `run_id` and the actual attested `environment.git_sha`, and records
+kind, scope, sampling settings, SHA-256 and byte count. The digest identifies
+the private artifact without publishing its path. Hashing follows successful
+writes and is finalized only after the collector and output close successfully.
+No filenames, mappings, labels or local paths enter this metadata.
+
+`captured` means bytes were finalized, **not** that samples are valid or
+sufficient for analysis. There are no costs or hotspot claims in this capture
+contract. Missing, corrupt, empty-sample or undersampled inputs must be identified
+by subsequent analysis before any costs are published. Never infer zero cost
+or a speedup from missing samples. A zero-byte output or collector write/short
+write/close failure produces `capture_failed` with no artifact digest. Workload,
+cleanup or post-run source-identity failure marks a finalized artifact
+`workload_failed` and fails the manifest. Its bytes may remain for private
+diagnosis, but must not be treated as a successful workload capture.
+
+Manifest file write/close failures return an error and emit failed status with
+`output_failed` metadata on stdout where possible. Stdout errors also return
+an error. Configuration, collector-start and initial source-attestation failures
+return before execution. **Require a zero process exit, successful manifest and
+`captured` artifact together.** Partial files or a successful-looking manifest
+from an output that later failed to close are not evidence of success. All
+preset capture/manifest paths reject outputs inside the measured checkout,
+including symlinked parents.
+
+## Verification, retention and cleanup
+
+Deterministic capture-boundary tests check finalized byte digests/run linkage,
+sampling settings, workload/finalization/output failures and exclusive external
+outputs. Existing runner and workload tests retain accounting, cancellation and
+joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
+repository/service-backed tests and both nested-module tests. This capture
+delivery does not claim real-profile adequacy or hotspot results. Sanitized
+hotspot analysis and the full native real-profile/pprof evidence adapter are
+separate later deliveries in plan fk210.
+
+For private inspection, use `go tool pprof -top -sample_index=cpu <cpu-artifact>`
+and separate `alloc_space`, `alloc_objects`, `inuse_space`, `inuse_objects` views
+of each memory artifact. Raw pprof output may disclose paths or machine data;
+do not paste it into public facts. The later evidence adapter owns sanitized
+tables and independent summary reconciliation for both workloads.
+
+Keep raw profiles, binaries, generated manifests and run evidence outside Git
+and public task facts. Retain private artifacts only until inspection or failure
+diagnosis completes, then remove the explicitly owned artifact directory and
+any manually built binaries. On Windows first inspect the resolved absolute
+directory and ensure it is the one created above before using
+`Remove-Item -LiteralPath $profileDirectory -Recurse`. Retain only sanitized
+evidence in task logs. Scheduled publication and longer retention policy belong
+to downstream work.
