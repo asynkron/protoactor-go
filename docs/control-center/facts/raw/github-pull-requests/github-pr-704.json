@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #704 · 2022 · record 704",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-704",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-10-02T14:20:35Z",
+    "created_at": "2022-08-03T11:54:31Z",
+    "head_sha": "a71c9263624e2854c0664c1eb920bb19465623ce",
+    "merge_commit_sha": "34209ecda7402f76e2f9639df02af2fc8e598fef",
+    "merged": true,
+    "merged_at": "2022-10-02T14:20:35Z",
+    "number": 704,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      703
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-10-04T21:14:41Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/704"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Use the same Consul configuration for the client and the watch. Merged into dev on 2022-10-02. Related issue #703.",
+  "title": "PR #704 · Use the same Consul configuration for the client and the watch"
+}

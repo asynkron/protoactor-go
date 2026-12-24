@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1220 · 2025 · record 1220",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1220",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2025-08-25T06:32:32Z",
+    "created_at": "2025-08-25T06:25:25Z",
+    "head_sha": "7179846942d89c5c8525be61f0f6c885695a83b0",
+    "merge_commit_sha": "460fe1985d85acce8f35df360e24a8b21206124c",
+    "merged": true,
+    "merged_at": "2025-08-25T06:32:32Z",
+    "number": 1220,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T06:32:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1220"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Improve variable naming in core packages. Merged into dev on 2025-08-25.",
+  "title": "PR #1220 · Improve variable naming in core packages"
+}

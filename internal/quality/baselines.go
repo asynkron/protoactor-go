@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -46,6 +47,15 @@ func runBaselines(environment []string) (err error) {
 		return err
 	}
 	defer func() { err = errors.Join(err, cleanup()) }()
+	private, err := os.MkdirTemp("", "protoactor-smoke-binaries-*")
+	if err != nil {
+		return errors.New("smoke executable directory unavailable")
+	}
+	defer func() {
+		if cleanupErr := os.RemoveAll(private); cleanupErr != nil {
+			err = errors.Join(err, errors.New("private smoke executable cleanup failed"))
+		}
+	}()
 	var evidence []smokeEvidence
 	seen := make(map[string]bool)
 	for _, workload := range []string{"ping", "spawn"} {
@@ -53,8 +63,18 @@ func runBaselines(environment []string) (err error) {
 		if workload == "spawn" {
 			module = "examples/actor-spawn-benchmark"
 		}
+		// Reuse compiled code, not process state: every scenario still starts a
+		// fresh CLI and attests the clean candidate before and after its work.
+		binary := filepath.Join(private, workload)
+		if runtime.GOOS == "windows" {
+			binary += ".exe"
+		}
+		fmt.Printf("Smoke executable: go -C %s build -mod=readonly -buildvcs=true -o <private-binary> .\n", module)
+		if _, err := profileCommand(checkout, environment, "go", "-C", module, "build", "-mod=readonly", "-buildvcs=true", "-o", binary, "."); err != nil {
+			return fmt.Errorf("%s smoke executable: %w", workload, err)
+		}
 		for repeat := 0; repeat < 5; repeat++ {
-			args := []string{"-C", module, "run", "-mod=readonly", "-buildvcs=true", ".", "-preset=smoke"}
+			args := []string{"-preset=smoke"}
 			captured := make(chan benchmark.TelemetrySummary, 1)
 			var sink *httptest.Server
 			if repeat >= 2 {
@@ -82,10 +102,11 @@ func runBaselines(environment []string) (err error) {
 				}))
 				args = append(args, "-telemetry-endpoint="+sink.URL)
 			}
-			fmt.Printf("Actor workload smoke command: go %s\n", strings.Join(args, " "))
+			publicCommand := append([]string{workload + "-benchmark"}, args...)
+			fmt.Printf("Actor workload smoke command: %s\n", strings.Join(publicCommand, " "))
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-			cmd := exec.CommandContext(ctx, "go", args...)
-			cmd.Dir = checkout
+			cmd := exec.CommandContext(ctx, binary, args...)
+			cmd.Dir = filepath.Join(checkout, module)
 			cmd.Env = append(os.Environ(), environment...)
 			cmd.Env = append(cmd.Env, "GOWORK=off", "GOFLAGS=")
 			cmd.Stderr = os.Stderr
@@ -132,7 +153,7 @@ func runBaselines(environment []string) (err error) {
 				return errors.New("smoke manifests repeat a run ID or measure different revisions")
 			}
 			seen[manifest.RunID] = true
-			item := smokeEvidence{Command: append([]string{"go"}, args...), ExpectedExit: expectedExit, Manifest: manifest, Exclusion: exclusion}
+			item := smokeEvidence{Command: publicCommand, ExpectedExit: expectedExit, Manifest: manifest, Exclusion: exclusion}
 			if repeat == 3 {
 				// Use the real completed run plus the same mixed-service/run
 				// input as the existing collector boundary proof.

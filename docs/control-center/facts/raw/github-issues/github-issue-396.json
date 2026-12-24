@@ -1,0 +1,53 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #396 · 2020 · record 396",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-396",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-01-08T08:55:43Z",
+    "closure": {
+      "at": "2021-01-08T08:55:43Z",
+      "commit_sha": null,
+      "event_id": 4183455792
+    },
+    "created_at": "2020-09-09T10:01:53Z",
+    "number": 396,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2020-11-17T07:41:36Z",
+        "number": 423,
+        "state": "closed"
+      },
+      {
+        "basis": [
+          "timeline_cross_reference"
+        ],
+        "merged_at": "2020-11-17T15:17:04Z",
+        "number": 424,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue proposed using a shared logging library to make log output consistent across cluster providers and other components.",
+    "updated_at": "2021-01-08T08:55:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/396"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue proposed using a shared logging library to make log output consistent across cluster providers and other components. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged.",
+  "title": "Issue #396 · log: maybe we need a logging library?"
+}

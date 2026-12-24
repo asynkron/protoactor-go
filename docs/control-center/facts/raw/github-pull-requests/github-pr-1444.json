@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1444 · 2026 · record 1444",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1444",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2026-12-24T12:55:13Z",
+    "created_at": "2026-12-24T12:25:28Z",
+    "head_sha": "0409636a16b8c7d7069eaefb49b1e1d787ff0a5a",
+    "merge_commit_sha": "b2fd67157cb5babd90e00b7d201314513b9fd562",
+    "merged": true,
+    "merged_at": "2026-12-24T12:55:13Z",
+    "number": 1444,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T12:55:13Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1444"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document how message envelopes affect priority ordering. Merged into dev on 2026-12-24.",
+  "title": "PR #1444 · Document how message envelopes affect priority ordering"
+}

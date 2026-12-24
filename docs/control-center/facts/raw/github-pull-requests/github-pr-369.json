@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #369 · 2020 · record 369",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-369",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2022-03-30T20:02:54Z",
+    "created_at": "2020-01-18T22:19:47Z",
+    "head_sha": "037a598946dc7d1a046178fe89ac2bd4004d0ef3",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 369,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-03-30T20:02:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/369"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent the remote endpoint actor from repeatedly crashing. Closed without merging on 2022-03-30. The target branch was dev.",
+  "title": "PR #369 · Prevent the remote endpoint actor from repeatedly crashing"
+}

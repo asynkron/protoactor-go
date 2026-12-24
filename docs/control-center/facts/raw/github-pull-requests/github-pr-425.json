@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #425 · 2020 · record 425",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-425",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 42,
+    "closed_at": "2020-11-17T15:17:16Z",
+    "created_at": "2020-11-17T08:11:44Z",
+    "head_sha": "802d46b048f390aa6d5cc9a32f286b5ec881dec5",
+    "merge_commit_sha": "e05399a4d9f6865f3c259c0d372e2754aec76bd6",
+    "merged": true,
+    "merged_at": "2020-11-17T15:17:16Z",
+    "number": 425,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-24T03:25:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/425"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Repair the Go examples and refresh their module data. Merged into dev on 2020-11-17.",
+  "title": "PR #425 · Repair the Go examples and refresh their module data"
+}

@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #423 · 2020 · record 423",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-423",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2020-11-17T07:41:36Z",
+    "created_at": "2020-11-16T12:49:00Z",
+    "head_sha": "a82a6f6f40f9671f61af4a8bdf6d7f4c524f8269",
+    "merge_commit_sha": "8e03aeeb008abfe76da24a9f0a7beac935d3cf70",
+    "merged": true,
+    "merged_at": "2020-11-17T07:41:36Z",
+    "number": 423,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      396
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-17T08:33:22Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/423"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refactor the Consul cluster provider and its tests. Merged into dev on 2020-11-17. Related issue #396.",
+  "title": "PR #423 · Refactor the Consul cluster provider and its tests"
+}

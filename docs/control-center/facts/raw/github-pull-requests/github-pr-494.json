@@ -1,0 +1,36 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #494 · 2021 · record 494",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-494",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-06-23T10:55:31Z",
+    "created_at": "2021-06-22T12:42:21Z",
+    "head_sha": "b63ada5d7ddbd45cd9521cb8e08d08fb6dec3e2e",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 494,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      475
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-02-08T09:20:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/494"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Bump etcd to v3.5, grpc to v1.38.0. Closed without merging on 2021-06-23. The target branch was dev. Related issue #475.",
+  "title": "PR #494 · Bump etcd to v3.5, grpc to v1.38.0"
+}

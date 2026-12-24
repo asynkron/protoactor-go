@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1151 · 2025 · record 1151",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1151",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-09T10:25:27Z",
+    "created_at": "2025-08-09T10:14:03Z",
+    "head_sha": "91607276cc3b630b824e8c67343cb26f680bcfd9",
+    "merge_commit_sha": "2254be435fa4ae7d4f6326793eb5ef2670c775d2",
+    "merged": true,
+    "merged_at": "2025-08-09T10:25:27Z",
+    "number": 1151,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-09T10:25:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1151"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Enable cluster Get test. Merged into dev on 2025-08-09.",
+  "title": "PR #1151 · Enable cluster Get test"
+}

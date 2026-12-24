@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1074 · 2024 · record 1074",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1074",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2025-08-12T11:51:10Z",
+    "created_at": "2024-04-15T04:34:22Z",
+    "head_sha": "54ca3d8d857c2684db97113476f64af153d01acd",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1074,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-08-12T11:51:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1074"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/google/uuid from 1.5.0 to 1.6.0. Closed without merging on 2025-08-12. The target branch was dev.",
+  "title": "PR #1074 · Update github.com/google/uuid from 1.5.0 to 1.6.0"
+}

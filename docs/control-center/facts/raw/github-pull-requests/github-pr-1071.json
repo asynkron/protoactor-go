@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1071 · 2024 · record 1071",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1071",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 46,
+    "closed_at": "2024-04-13T04:54:29Z",
+    "created_at": "2024-04-13T04:50:18Z",
+    "head_sha": "65473832cddc276a78032c18f76329fe18227b3a",
+    "merge_commit_sha": "76c172a71a1687fbf31d45dd6ec33e005dfd6eaf",
+    "merged": true,
+    "merged_at": "2024-04-13T04:54:29Z",
+    "number": 1071,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-13T04:54:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1071"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refresh dependency checksums across root and example Go modules. Merged into dev on 2024-04-13.",
+  "title": "PR #1071 · Refresh dependency checksums across root and example Go modules"
+}

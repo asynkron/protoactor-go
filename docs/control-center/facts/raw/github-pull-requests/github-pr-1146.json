@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1146 · 2025 · record 1146",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1146",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 83,
+    "closed_at": "2025-07-17T21:01:28Z",
+    "created_at": "2025-07-17T21:01:03Z",
+    "head_sha": "3ee9e47ede3fa0bba04ccc83e2573a547013a8ad",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1146,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2025-07-18T11:12:49Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1146"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Upgrade Go module dependencies. Closed without merging on 2025-07-17. The target branch was dev.",
+  "title": "PR #1146 · Upgrade Go module dependencies"
+}

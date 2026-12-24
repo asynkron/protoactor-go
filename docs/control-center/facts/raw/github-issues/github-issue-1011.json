@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1011 · 2023 · record 1011",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1011",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:45Z",
+    "closure": {
+      "at": "2026-01-16T18:42:46Z",
+      "commit_sha": null,
+      "event_id": 22102769470
+    },
+    "created_at": "2023-12-31T07:59:20Z",
+    "number": 1011,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor.",
+    "updated_at": "2026-01-16T18:42:45Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1011"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor. Closed on 2026-01-16.",
+  "title": "Issue #1011 · subscriber may block PubSubMemberDeliveryActor"
+}

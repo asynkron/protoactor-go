@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1408 · 2026 · record 1408",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1408",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-23T23:50:05Z",
+    "created_at": "2026-12-23T23:00:48Z",
+    "head_sha": "c9211b79f16f7a2c17136d61a83d7f19b2f0a9d4",
+    "merge_commit_sha": "b3fba7fe553bbc798d635c902728ab7f9adfeb2c",
+    "merged": true,
+    "merged_at": "2026-12-23T23:50:05Z",
+    "number": 1408,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T23:50:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1408"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Assess what the collected OpenTelemetry data can establish about the runtime. Merged into dev on 2026-12-23.",
+  "title": "PR #1408 · Assess what the collected OpenTelemetry data can establish about the runtime"
+}

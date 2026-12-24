@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #660 · 2022 · record 660",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-660",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-04-25T07:46:13Z",
+    "created_at": "2022-04-25T04:07:28Z",
+    "head_sha": "12261a66e9a2a3c62c4a0d62f8c4b33cd9e12641",
+    "merge_commit_sha": "38a0e6250adc6cb7018caf7dc38117968b9e5de9",
+    "merged": true,
+    "merged_at": "2022-04-25T07:46:13Z",
+    "number": 660,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-25T07:46:22Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/660"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.etcd.io/etcd/client/v3 from 3.5.3 to 3.5.4. Merged into dev on 2022-04-25.",
+  "title": "PR #660 · Update go.etcd.io/etcd/client/v3 from 3.5.3 to 3.5.4"
+}

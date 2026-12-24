@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1155 · 2025 · record 1155",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1155",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-11T17:03:55Z",
+    "created_at": "2025-08-11T16:59:14Z",
+    "head_sha": "cce6726a13040b9569046e2e3064c4f414e80afd",
+    "merge_commit_sha": "3daae2960f61c91fdc8628825975c9f2a389ea1e",
+    "merged": true,
+    "merged_at": "2025-08-11T17:03:55Z",
+    "number": 1155,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-11T17:03:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1155"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add round-robin group router tests. Merged into dev on 2025-08-11.",
+  "title": "PR #1155 · Add round-robin group router tests"
+}

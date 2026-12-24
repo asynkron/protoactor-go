@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #376 · 2020 · record 376",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-376",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2022-03-30T20:03:54Z",
+    "created_at": "2020-02-21T13:26:37Z",
+    "head_sha": "d810b665cb74aff8100022bd99658589d84bd2c0",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 376,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2022-03-30T20:03:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/376"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Store event stream subscriptions in a concurrent map. Closed without merging on 2022-03-30. The target branch was dev.",
+  "title": "PR #376 · Store event stream subscriptions in a concurrent map"
+}

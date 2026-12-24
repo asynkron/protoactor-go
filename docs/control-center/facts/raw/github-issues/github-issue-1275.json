@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1275 · 2026 · record 1275",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1275",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T15:06:23Z",
+    "closure": {
+      "at": "2026-01-16T15:06:23Z",
+      "commit_sha": "0e83d423e3a47c1645eecaabe21018f38a8d3ff7",
+      "event_id": 22098194010
+    },
+    "created_at": "2026-01-16T14:54:10Z",
+    "number": 1275,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "closing_commit"
+        ],
+        "merged_at": "2026-01-16T15:06:22Z",
+        "number": 1276,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a QuickDup CI failure on the dev branch when the pinned version rejected the workflow exclusion flag.",
+    "updated_at": "2026-01-16T15:06:23Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1275"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a QuickDup CI failure on the dev branch when the pinned version rejected the workflow exclusion flag. Closed on 2026-01-16. GitHub linked the closing commit to merged PR #1276.",
+  "title": "Issue #1275 · CI: QuickDup workflow fails on dev (unsupported --exclude flag)"
+}

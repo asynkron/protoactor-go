@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #466 · 2021 · record 466",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-466",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-08-15T14:43:14Z",
+    "closure": {
+      "at": "2021-08-15T14:43:14Z",
+      "commit_sha": null,
+      "event_id": 5159810182
+    },
+    "created_at": "2021-03-31T21:58:21Z",
+    "number": 466,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed adding built-in OpenTelemetry middleware to Proto.Actor.",
+    "updated_at": "2021-08-15T14:43:14Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/466"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed adding built-in OpenTelemetry middleware to Proto.Actor. Closed on 2021-08-15.",
+  "title": "Issue #466 · Support opentelemetry"
+}

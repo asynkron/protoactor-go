@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #398 · 2020 · record 398",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-398",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-08T07:18:19Z",
+    "closure": {
+      "at": "2024-04-08T07:18:19Z",
+      "commit_sha": null,
+      "event_id": 12388036789
+    },
+    "created_at": "2020-09-29T08:59:47Z",
+    "number": 398,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked how a monitor could periodically message actors without explicit registration after messages to PIDs from GetMemberPIDs went to dead letters.",
+    "updated_at": "2024-04-08T07:18:19Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/398"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked how a monitor could periodically message actors without explicit registration after messages to PIDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08.",
+  "title": "Issue #398 · Way to send periodical messages to actors without tracking"
+}

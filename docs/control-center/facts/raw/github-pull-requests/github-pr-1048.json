@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1048 · 2024 · record 1048",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1048",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 49,
+    "closed_at": "2024-04-06T08:40:52Z",
+    "created_at": "2024-04-06T08:36:52Z",
+    "head_sha": "22c10dc8eea2490e4c0f8b979bc56e558f7a8a18",
+    "merge_commit_sha": "b92b3b7e9512cddf79b4ec7d801b6e399e47c809",
+    "merged": true,
+    "merged_at": "2024-04-06T08:40:52Z",
+    "number": 1048,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-06T08:40:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1048"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update examples and regenerate cluster and remote protobuf files. Merged into dev on 2024-04-06.",
+  "title": "PR #1048 · Update examples and regenerate cluster and remote protobuf files"
+}

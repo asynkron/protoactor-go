@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #395 · 2020 · record 395",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-395",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 67,
+    "closed_at": "2020-11-01T09:21:20Z",
+    "created_at": "2020-09-01T12:03:26Z",
+    "head_sha": "955875ba9e70675f6e370649f0e1b86a48d7ed6e",
+    "merge_commit_sha": "cd4c857c6427e5b7e70b14a3fe6fd87e05aabf40",
+    "merged": true,
+    "merged_at": "2020-11-01T09:21:20Z",
+    "number": 395,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-01T09:21:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/395"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adapt examples to Go modules. Merged into dev on 2020-11-01.",
+  "title": "PR #395 · Adapt examples to Go modules"
+}

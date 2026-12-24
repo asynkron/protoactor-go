@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #761 · 2022 · record 761",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-761",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-01-18T08:27:45Z",
+    "created_at": "2022-12-01T04:03:55Z",
+    "head_sha": "b870c2c638fbbaa35d360354ddc8b7d92b565465",
+    "merge_commit_sha": "834341ac5a7bdc961ed331abafcd76b7b6162b67",
+    "merged": true,
+    "merged_at": "2023-01-18T08:27:45Z",
+    "number": 761,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-18T08:27:56Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/761"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/hashicorp/consul/api from 1.12.0 to 1.18.0. Merged into dev on 2023-01-18.",
+  "title": "PR #761 · Update github.com/hashicorp/consul/api from 1.12.0 to 1.18.0"
+}

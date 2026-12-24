@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #937 · 2023 · record 937",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-937",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 155,
+    "closed_at": "2023-11-21T07:14:52Z",
+    "created_at": "2023-11-18T20:31:44Z",
+    "head_sha": "b289ac36be6c7d8191f0ff7cd57597cb79247859",
+    "merge_commit_sha": "493e330f58f975c9945009248acffa71da162670",
+    "merged": true,
+    "merged_at": "2023-11-21T07:14:52Z",
+    "number": 937,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-21T07:14:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/937"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Adopt Go structured logging with slog. Merged into dev on 2023-11-21.",
+  "title": "PR #937 · Adopt Go structured logging with slog"
+}

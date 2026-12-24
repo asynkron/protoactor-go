@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #392 · 2020 · record 392",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-392",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2020-08-15T18:43:37Z",
+    "created_at": "2020-08-15T18:40:14Z",
+    "head_sha": "1dc956bf59d0d9ebea8d179d1752e56b515cac5d",
+    "merge_commit_sha": "b225d28383f2318e0513dfabd22a3037f9043ffd",
+    "merged": true,
+    "merged_at": "2020-08-15T18:43:37Z",
+    "number": 392,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-08-15T18:44:31Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/392"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add UnboundedPriority mailbox type. Merged into dev on 2020-08-15.",
+  "title": "PR #392 · Add UnboundedPriority mailbox type"
+}

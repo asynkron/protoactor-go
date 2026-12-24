@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #426 · 2020 · record 426",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-426",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2020-11-21T08:17:06Z",
+    "created_at": "2020-11-18T17:34:24Z",
+    "head_sha": "e6b76bd97b3cf3153be582ce3a81caa9bb0b67c4",
+    "merge_commit_sha": "7ab2e51deb36c00f090ee0f605434b9c1d466bcf",
+    "merged": true,
+    "merged_at": "2020-11-21T08:17:06Z",
+    "number": 426,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-24T03:25:29Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/426"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add `make benchmark`. Merged into dev on 2020-11-21.",
+  "title": "PR #426 · Add `make benchmark`"
+}

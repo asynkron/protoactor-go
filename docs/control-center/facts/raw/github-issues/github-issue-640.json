@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #640 · 2022 · record 640",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-640",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-04-06T04:41:02Z",
+    "closure": {
+      "at": "2024-04-06T04:41:02Z",
+      "commit_sha": null,
+      "event_id": 12380778406
+    },
+    "created_at": "2022-04-15T19:56:32Z",
+    "number": 640,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed porting support for graceful member departures.",
+    "updated_at": "2024-04-06T04:41:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/640"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed porting support for graceful member departures. Closed on 2024-04-06.",
+  "title": "Issue #640 · Port Gracefully Left"
+}

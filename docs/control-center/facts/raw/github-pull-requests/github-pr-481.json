@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #481 · 2021 · record 481",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-481",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-05-02T12:03:02Z",
+    "created_at": "2021-05-02T10:36:28Z",
+    "head_sha": "b8b6cdfa154d728ed15ed123eab396b971fdf825",
+    "merge_commit_sha": "0a9381ca863925df93e673e3dafbd6395c152135",
+    "merged": true,
+    "merged_at": "2021-05-02T12:03:02Z",
+    "number": 481,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      480
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-05-02T12:08:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/481"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Close the gRPC connection when the endpoint writer stops. Merged into dev on 2021-05-02. Related issue #480.",
+  "title": "PR #481 · Close the gRPC connection when the endpoint writer stops"
+}

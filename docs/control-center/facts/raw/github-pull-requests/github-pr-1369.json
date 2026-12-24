@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1369 · 2026 · record 1369",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1369",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 12,
+    "closed_at": "2026-12-23T02:08:02Z",
+    "created_at": "2026-12-23T01:51:47Z",
+    "head_sha": "0be8e0b9edc192a5b921f20025f69c742bff7647",
+    "merge_commit_sha": "0cebf2639c5efb3c2fd6788112934dd8ab1a2f72",
+    "merged": true,
+    "merged_at": "2026-12-23T02:08:02Z",
+    "number": 1369,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T02:08:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1369"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Middleware, instrumentation and support packages. Merged into dev on 2026-12-23.",
+  "title": "PR #1369 · Performance audit: Middleware, instrumentation and support packages"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #627 · 2022 · record 627",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-627",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2022-04-14T09:28:09Z",
+    "created_at": "2022-04-14T09:25:46Z",
+    "head_sha": "2e1c21d435e3fefa0d8b6f0dbfd1102137d28fb1",
+    "merge_commit_sha": "2e23cccd4bff4fc19f2d5238d10465252ea04a78",
+    "merged": true,
+    "merged_at": "2022-04-14T09:28:08Z",
+    "number": 627,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-14T09:28:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/627"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add examples of automatic replies and message batching. Merged into dev on 2022-04-14.",
+  "title": "PR #627 · Add examples of automatic replies and message batching"
+}

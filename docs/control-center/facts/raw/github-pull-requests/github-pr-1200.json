@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1200 · 2025 · record 1200",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1200",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 38,
+    "closed_at": "2025-08-13T17:07:03Z",
+    "created_at": "2025-08-13T16:56:50Z",
+    "head_sha": "93bc03f5b33c8d4f8ef522b0cb1ad387f4ee410e",
+    "merge_commit_sha": "4b496510d73f15e7166727e6ea63162603434fe4",
+    "merged": true,
+    "merged_at": "2025-08-13T17:07:03Z",
+    "number": 1200,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T17:07:04Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1200"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Fix lint issues in core modules. Merged into dev on 2025-08-13.",
+  "title": "PR #1200 · Fix lint issues in core modules"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1162 · 2025 · record 1162",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1162",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2025-08-12T16:31:01Z",
+    "created_at": "2025-08-12T15:59:42Z",
+    "head_sha": "563625aac52be0d682991d9066218d9f0993644c",
+    "merge_commit_sha": "0de0eafd95d2bdc71c698d535db3f7111501aed1",
+    "merged": true,
+    "merged_at": "2025-08-12T16:31:01Z",
+    "number": 1162,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T16:31:01Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1162"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add OpenTelemetry middleware for remoting and clustering. Merged into dev on 2025-08-12.",
+  "title": "PR #1162 · Add OpenTelemetry middleware for remoting and clustering"
+}

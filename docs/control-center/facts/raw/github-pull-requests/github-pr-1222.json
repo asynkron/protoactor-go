@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1222 · 2025 · record 1222",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1222",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-25T06:48:06Z",
+    "created_at": "2025-08-25T06:40:54Z",
+    "head_sha": "f240541fb49bfa2c5e4d68b7af91b9f393083b3c",
+    "merge_commit_sha": "74c59f8d716fb7da82cdfd0cef27aa8124134122",
+    "merged": true,
+    "merged_at": "2025-08-25T06:48:06Z",
+    "number": 1222,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T06:48:06Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1222"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Cache message type strings. Merged into dev on 2025-08-25.",
+  "title": "PR #1222 · Cache message type strings"
+}

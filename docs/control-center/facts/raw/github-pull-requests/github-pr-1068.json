@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1068 · 2024 · record 1068",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1068",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-13T04:12:51Z",
+    "created_at": "2024-04-12T17:29:14Z",
+    "head_sha": "cf8f935f9e7311b781378fc3eef22f247623e922",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1068,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-04-13T04:12:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1068"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-reentrancy. Closed without merging on 2024-04-13. The target branch was dev.",
+  "title": "PR #1068 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-reentrancy"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #838 · 2023 · record 838",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-838",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:54Z",
+    "closure": {
+      "at": "2026-01-16T18:42:54Z",
+      "commit_sha": null,
+      "event_id": 22102771705
+    },
+    "created_at": "2023-04-12T08:34:01Z",
+    "number": 838,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a ping-pong benchmark in which RequestFuture took 5,538 nanoseconds per operation after an upgrade, up from 1,504.",
+    "updated_at": "2026-01-16T18:42:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/838"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a ping-pong benchmark in which RequestFuture took 5,538 nanoseconds per operation after an upgrade, up from 1,504. Closed on 2026-01-16.",
+  "title": "Issue #838 · Bad performance test ping/pong messages"
+}

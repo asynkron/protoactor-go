@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #745 · 2022 · record 745",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-745",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:03Z",
+    "closure": {
+      "at": "2026-01-16T18:43:04Z",
+      "commit_sha": null,
+      "event_id": 22102774054
+    },
+    "created_at": "2022-10-18T10:15:18Z",
+    "number": 745,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a memory leak when actors stopped with actor metrics enabled.",
+    "updated_at": "2026-01-16T18:43:03Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/745"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a memory leak when actors stopped with actor metrics enabled. Closed on 2026-01-16.",
+  "title": "Issue #745 · Memory leak when actor metrics are enabled"
+}

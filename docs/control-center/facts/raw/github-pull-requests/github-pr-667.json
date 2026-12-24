@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #667 · 2022 · record 667",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-667",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2022-05-08T14:11:53Z",
+    "created_at": "2022-05-04T04:06:46Z",
+    "head_sha": "1b54e9bdaeefd3aa8163020b5f8dee64f74c65ee",
+    "merge_commit_sha": "5435a744e8cc1e7ed4f3338b7d4b3cb69eda9eea",
+    "merged": true,
+    "merged_at": "2022-05-08T14:11:53Z",
+    "number": 667,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-05-08T14:12:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/667"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update k8s.io/client-go from 0.23.6 to 0.24.0. Merged into dev on 2022-05-08.",
+  "title": "PR #667 · Update k8s.io/client-go from 0.23.6 to 0.24.0"
+}

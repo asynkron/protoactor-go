@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #946 · 2023 · record 946",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-946",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2023-11-21T19:32:50Z",
+    "created_at": "2023-11-21T19:07:54Z",
+    "head_sha": "27c55c75bbf942f567c57341e70ef157075931e9",
+    "merge_commit_sha": "050314e02dd8f30d9c75a794f5acb92f79cba6d3",
+    "merged": true,
+    "merged_at": "2023-11-21T19:32:50Z",
+    "number": 946,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-21T19:32:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/946"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add README files for example programs. Merged into dev on 2023-11-21.",
+  "title": "PR #946 · Add README files for example programs"
+}

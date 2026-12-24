@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #378 · 2020 · record 378",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-378",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2020-07-29T12:07:18Z",
+    "created_at": "2020-02-24T12:21:10Z",
+    "head_sha": "f35dd0614f9db92532a28bf182cdb21a9327e237",
+    "merge_commit_sha": "be0cc59aab76d2e212251e91b841728c26ee1c03",
+    "merged": true,
+    "merged_at": "2020-07-29T12:07:18Z",
+    "number": 378,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      377
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-07-29T14:24:32Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/378"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Prevent Consul member re-registration after shutdown. Merged into dev on 2020-07-29. Related issue #377.",
+  "title": "PR #378 · Prevent Consul member re-registration after shutdown"
+}

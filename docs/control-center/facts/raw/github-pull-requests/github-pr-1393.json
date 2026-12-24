@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1393 · 2026 · record 1393",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1393",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2026-12-23T15:01:17Z",
+    "created_at": "2026-12-23T13:23:46Z",
+    "head_sha": "908bb76743d6216da96962f7b5b72d9a83fab06d",
+    "merge_commit_sha": "6bb739c5e6819bb6559e7252f4d8c63c770e0d60",
+    "merged": true,
+    "merged_at": "2026-12-23T15:01:17Z",
+    "number": 1393,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T15:01:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1393"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Reject nil JSON messages during remote serialization and type lookup. Merged into dev on 2026-12-23.",
+  "title": "PR #1393 · Reject nil JSON messages during remote serialization and type lookup"
+}

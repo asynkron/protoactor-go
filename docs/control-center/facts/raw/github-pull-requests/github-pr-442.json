@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #442 · 2021 · record 442",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-442",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-01-04T23:05:32Z",
+    "created_at": "2021-01-04T22:29:36Z",
+    "head_sha": "4776fbedcad92a846f807fb6976cfdbb6fc9697b",
+    "merge_commit_sha": "90c8f2d201d86d5215e1d6f39fd36f88ccf9fdf1",
+    "merged": true,
+    "merged_at": "2021-01-04T23:05:32Z",
+    "number": 442,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-01-04T23:08:20Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/442"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1. Merged into dev on 2021-01-04.",
+  "title": "PR #442 · Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1"
+}

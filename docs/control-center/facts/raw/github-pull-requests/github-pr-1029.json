@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1029 · 2024 · record 1029",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1029",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 35,
+    "closed_at": "2024-02-04T16:51:26Z",
+    "created_at": "2024-02-04T16:49:59Z",
+    "head_sha": "8306104932782852e5860e900172f66823c11fab",
+    "merge_commit_sha": "fb0ab3e1e075d815eabd41b2482855889dfba2b8",
+    "merged": true,
+    "merged_at": "2024-02-04T16:51:26Z",
+    "number": 1029,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-02-04T16:51:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1029"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update examples and generated protobuf bindings. Merged into dev on 2024-02-04.",
+  "title": "PR #1029 · Update examples and generated protobuf bindings"
+}

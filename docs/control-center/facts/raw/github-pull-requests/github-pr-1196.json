@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1196 · 2025 · record 1196",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1196",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2025-08-13T14:53:24Z",
+    "created_at": "2025-08-13T14:42:28Z",
+    "head_sha": "7640763823303ac23214f87204617c5bbfb01f84",
+    "merge_commit_sha": "74dace48f110e50ac004596a1ae753696c32c7ce",
+    "merged": true,
+    "merged_at": "2025-08-13T14:53:24Z",
+    "number": 1196,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T14:53:24Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1196"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Return failed activation for unknown cluster kinds. Merged into dev on 2025-08-13.",
+  "title": "PR #1196 · Return failed activation for unknown cluster kinds"
+}

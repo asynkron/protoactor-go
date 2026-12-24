@@ -120,7 +120,10 @@ func (p *AutoManagedProvider) StartMember(cluster *cluster.Cluster) error {
 	if err := p.init(cluster); err != nil {
 		return err
 	}
-	p.UpdateTTL()
+	if err := p.updateTTL(); err != nil {
+		p.cancel()
+		return err
+	}
 	p.monitorMemberStatusChanges()
 	return nil
 }
@@ -171,8 +174,13 @@ func (p *AutoManagedProvider) Shutdown(_ bool) error {
 	return err
 }
 
-// UpdateTTL sets up an endpoint to respond to other members
+// UpdateTTL sets up an endpoint to respond to other members.
+// Listener errors are available through GetHealthStatus.
 func (p *AutoManagedProvider) UpdateTTL() {
+	_ = p.updateTTL()
+}
+
+func (p *AutoManagedProvider) updateTTL() error {
 	p.activeProviderRunningMutex.Lock()
 	defer p.activeProviderRunningMutex.Unlock()
 	running := p.activeProviderRunning
@@ -183,11 +191,11 @@ func (p *AutoManagedProvider) UpdateTTL() {
 				p.cluster.Logger().Error("failed to close active provider", slog.Any("error", err))
 			}
 		}
-		return
+		return nil
 	}
 
 	if running {
-		return
+		return nil
 	}
 
 	// it's not running, and it's not shutdown or de-registered
@@ -196,8 +204,8 @@ func (p *AutoManagedProvider) UpdateTTL() {
 	if !p.activeProviderTesting {
 		p.activeProvider = echo.New()
 		p.activeProvider.HideBanner = true
-		p.activeProvider.GET("/_health", func(context echo.Context) error {
-			return context.JSON(http.StatusOK, p.getCurrentNode())
+		p.activeProvider.GET("/_health", func(ctx echo.Context) error {
+			return ctx.JSON(http.StatusOK, p.getCurrentNode())
 		})
 	}
 	appURI := fmt.Sprintf("0.0.0.0:%d", p.autoManagePort)
@@ -207,7 +215,7 @@ func (p *AutoManagedProvider) UpdateTTL() {
 		p.clusterTTLError = err
 		p.clusterTTLErrorMutex.Unlock()
 		p.cluster.Logger().Error("Failed to listen for automanaged health queries", slog.Any("error", err))
-		return
+		return err
 	}
 	// Publish the listener before starting Serve so Shutdown can close it even
 	// when the server goroutine has not been scheduled yet.
@@ -225,6 +233,7 @@ func (p *AutoManagedProvider) UpdateTTL() {
 		p.activeProviderRunning = false
 		p.activeProviderRunningMutex.Unlock()
 	}()
+	return nil
 }
 
 // MonitorMemberStatusChanges creates a go routine that continuously checks other members

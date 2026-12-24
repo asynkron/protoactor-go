@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #465 · 2021 · record 465",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-465",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-04-05T04:44:02Z",
+    "created_at": "2021-03-30T04:14:07Z",
+    "head_sha": "9f9894598482b6a4ba0bd09df2fde7aba90a6bf5",
+    "merge_commit_sha": "72e022be85390f2e3ed5b3c00a3d42977c6afe9b",
+    "merged": true,
+    "merged_at": "2021-04-05T04:44:02Z",
+    "number": 465,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-04-05T04:44:12Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/465"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/golang/protobuf from 1.4.3 to 1.5.2. Merged into dev on 2021-04-05.",
+  "title": "PR #465 · Update github.com/golang/protobuf from 1.4.3 to 1.5.2"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1380 · 2026 · record 1380",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1380",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2026-12-23T09:59:44Z",
+    "created_at": "2026-12-23T09:17:35Z",
+    "head_sha": "212f132954fb54fbf12c4cc60de7be6ed37a90af",
+    "merge_commit_sha": "4f00949efc73b2ff0f74eb93435cf87523b6f999",
+    "merged": true,
+    "merged_at": "2026-12-23T09:59:44Z",
+    "number": 1380,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T09:59:44Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1380"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document OpenTracing receive span ownership and test remote reads. Merged into dev on 2026-12-23.",
+  "title": "PR #1380 · Document OpenTracing receive span ownership and test remote reads"
+}

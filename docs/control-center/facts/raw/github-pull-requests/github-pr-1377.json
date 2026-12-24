@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1377 · 2026 · record 1377",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1377",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2026-12-23T09:35:01Z",
+    "created_at": "2026-12-23T08:59:21Z",
+    "head_sha": "5633073a4f5d4b24235907d2dd4d730205f6d707",
+    "merge_commit_sha": "03ecd031da92fe7bc6ff6d82adcd0d146e3e918c",
+    "merged": true,
+    "merged_at": "2026-12-23T09:35:01Z",
+    "number": 1377,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T09:35:01Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1377"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update the project roadmap and its README references. Merged into dev on 2026-12-23.",
+  "title": "PR #1377 · Update the project roadmap and its README references"
+}

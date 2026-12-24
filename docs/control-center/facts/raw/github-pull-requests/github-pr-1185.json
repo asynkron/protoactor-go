@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1185 · 2025 · record 1185",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1185",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-13T05:37:28Z",
+    "created_at": "2025-08-13T05:37:02Z",
+    "head_sha": "1790c815e9f0c8159d5d1b68b175fc50ef250d1c",
+    "merge_commit_sha": "534d7015c3ffe11aab6b96ac5a70e9a450bd6e41",
+    "merged": true,
+    "merged_at": "2025-08-13T05:37:27Z",
+    "number": 1185,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T05:37:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1185"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add missing comments. Merged into dev on 2025-08-13.",
+  "title": "PR #1185 · Add missing comments"
+}

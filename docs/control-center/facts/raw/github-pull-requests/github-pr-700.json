@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #700 · 2022 · record 700",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-700",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2022-10-02T14:21:08Z",
+    "created_at": "2022-07-31T22:41:24Z",
+    "head_sha": "d89a24d6ef64ba401d4f3e4c123652f8d7524aa6",
+    "merge_commit_sha": "880b460fcd1f08f9af7f266296e76a8032ab655e",
+    "merged": true,
+    "merged_at": "2022-10-02T14:21:08Z",
+    "number": 700,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      699
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-10-02T14:21:08Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/700"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Stop running actors on graceful shutdown. Merged into dev on 2022-10-02. Related issue #699.",
+  "title": "PR #700 · Stop running actors on graceful shutdown"
+}

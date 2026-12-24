@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1429 · 2026 · record 1429",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1429",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 21,
+    "closed_at": "2026-12-24T07:28:23Z",
+    "created_at": "2026-12-24T06:20:47Z",
+    "head_sha": "37ae724eb55d4133914599ac364494e853bf8b1a",
+    "merge_commit_sha": "339b88712d8bc1818d83fbd23efb3fbd9bd981fd",
+    "merged": true,
+    "merged_at": "2026-12-24T07:28:22Z",
+    "number": 1429,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T07:28:23Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1429"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Make actor ping-pong and spawn benchmarks reproducible for unattended runs. Merged into dev on 2026-12-24.",
+  "title": "PR #1429 · Make actor ping-pong and spawn benchmarks reproducible for unattended runs"
+}

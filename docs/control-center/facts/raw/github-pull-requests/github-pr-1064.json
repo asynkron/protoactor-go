@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1064 · 2024 · record 1064",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1064",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-13T04:12:53Z",
+    "created_at": "2024-04-12T17:25:41Z",
+    "head_sha": "ce50efd62d4ead530f1383f6c7893c2afdcfe6a0",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1064,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-04-13T04:12:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1064"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/opentelemetry-custom-provider. Closed without merging on 2024-04-13. The target branch was dev.",
+  "title": "PR #1064 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/opentelemetry-custom-provider"
+}

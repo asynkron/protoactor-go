@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1448 · 2026 · record 1448",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1448",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-24T13:34:18Z",
+    "created_at": "2026-12-24T12:38:22Z",
+    "head_sha": "151da9783749a4d2134e8830c0411b81369f76e3",
+    "merge_commit_sha": "e73ab205f315286f948537410d5ea54dd5042918",
+    "merged": true,
+    "merged_at": "2026-12-24T13:34:18Z",
+    "number": 1448,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T13:34:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1448"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Clarify local service reuse and isolated Compose ports for test runs. Merged into dev on 2026-12-24.",
+  "title": "PR #1448 · Clarify local service reuse and isolated Compose ports for test runs"
+}

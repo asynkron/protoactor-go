@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1230 · 2025 · record 1230",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1230",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-25T07:25:33Z",
+    "created_at": "2025-08-25T07:17:27Z",
+    "head_sha": "bed10d59d229b8fc7e2d0846b611b2047b947090",
+    "merge_commit_sha": "43f27bb6ea2a605dd68f3011339a0a81d1161024",
+    "merged": true,
+    "merged_at": "2025-08-25T07:25:33Z",
+    "number": 1230,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T07:25:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1230"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Avoid dead letter send for unknown system messages. Merged into dev on 2025-08-25.",
+  "title": "PR #1230 · Avoid dead letter send for unknown system messages"
+}

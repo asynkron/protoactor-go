@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #971 · 2023 · record 971",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-971",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 62,
+    "closed_at": "2023-11-24T15:39:35Z",
+    "created_at": "2023-11-24T15:35:53Z",
+    "head_sha": "432bd77687856de40b3a97a1684e2f0feb8bf434",
+    "merge_commit_sha": "e84a423131c58ba46ebd01b7223e43b8eeb3100f",
+    "merged": true,
+    "merged_at": "2023-11-24T15:39:35Z",
+    "number": 971,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-11-24T15:39:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/971"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refresh dependencies across the Go examples. Merged into dev on 2023-11-24.",
+  "title": "PR #971 · Refresh dependencies across the Go examples"
+}

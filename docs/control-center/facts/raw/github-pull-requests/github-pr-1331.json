@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1331 · 2026 · record 1331",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1331",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T20:45:17Z",
+    "created_at": "2026-11-07T19:55:22Z",
+    "head_sha": "9aa39735e3eea0829aede29b2306748b840fb99c",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1331,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-23T22:28:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1331"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Restore the empty routee guard in the round robin and random routers. Closed without merging on 2026-12-23. The target branch was dev.",
+  "title": "PR #1331 · Restore the empty routee guard in the round robin and random routers"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1017 · 2024 · record 1017",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1017",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 300,
+    "closed_at": "2024-01-19T07:35:57Z",
+    "created_at": "2024-01-17T10:23:27Z",
+    "head_sha": "b5d0285f088673eea46ea52e1fef111dd5a3aa7c",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1017,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-03-08T05:35:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1017"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Migrate examples to the current logger and document Go workspaces. Closed without merging on 2024-01-19. The target branch was dev.",
+  "title": "PR #1017 · Migrate examples to the current logger and document Go workspaces"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #834 · 2023 · record 834",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-834",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2024-04-13T05:14:05Z",
+    "created_at": "2023-03-26T21:08:16Z",
+    "head_sha": "60834d3a1a787a129705790ea263c6a79f2c4b49",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 834,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2024-04-13T05:14:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/834"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Support cancellation of long-running actor tasks. Closed without merging on 2024-04-13. The target branch was dev.",
+  "title": "PR #834 · Support cancellation of long-running actor tasks"
+}

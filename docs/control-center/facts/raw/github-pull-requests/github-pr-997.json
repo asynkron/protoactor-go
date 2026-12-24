@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #997 · 2023 · record 997",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-997",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 10,
+    "closed_at": "2023-12-20T17:12:09Z",
+    "created_at": "2023-12-20T17:06:38Z",
+    "head_sha": "6bb029eb9e2fadafda01d7cafbd8e91f6f5cb04d",
+    "merge_commit_sha": "aedca58e6cf3ae3c4fc1aa91325f1d2128851ab2",
+    "merged": true,
+    "merged_at": "2023-12-20T17:12:09Z",
+    "number": 997,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-12-20T17:12:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/997"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update build scripts and generated grain code in cluster examples. Merged into dev on 2023-12-20.",
+  "title": "PR #997 · Update build scripts and generated grain code in cluster examples"
+}

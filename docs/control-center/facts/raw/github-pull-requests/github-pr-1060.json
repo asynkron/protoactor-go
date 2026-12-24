@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1060 · 2024 · record 1060",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1060",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-12T17:23:34Z",
+    "created_at": "2024-04-12T17:19:16Z",
+    "head_sha": "74ae255de4c84c19862e9df6d29330d6bc591ec1",
+    "merge_commit_sha": "28319a45f9993b0d59a6cc672308d882af0aa7b0",
+    "merged": true,
+    "merged_at": "2024-04-12T17:23:34Z",
+    "number": 1060,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-12T17:23:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1060"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0. Merged into dev on 2024-04-12.",
+  "title": "PR #1060 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0"
+}

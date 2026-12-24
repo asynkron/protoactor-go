@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1204 · 2025 · record 1204",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1204",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2025-08-13T19:29:42Z",
+    "created_at": "2025-08-13T19:20:57Z",
+    "head_sha": "df77cb446739fcccfa673e51d87c35eb5a45a65b",
+    "merge_commit_sha": "b15b1f73128165f47ffc0d5732afd09bbc04ce0f",
+    "merged": true,
+    "merged_at": "2025-08-13T19:29:42Z",
+    "number": 1204,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-13T19:29:42Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1204"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Verify cluster identity for virtual actors. Merged into dev on 2025-08-13.",
+  "title": "PR #1204 · Verify cluster identity for virtual actors"
+}

@@ -1,0 +1,47 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #500 · 2021 · record 500",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-500",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-08-15T14:42:02Z",
+    "closure": {
+      "at": "2021-08-15T14:42:02Z",
+      "commit_sha": null,
+      "event_id": 5159808931
+    },
+    "created_at": "2021-07-30T14:58:18Z",
+    "number": 500,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "referenced_merge_commit",
+          "pr_title"
+        ],
+        "merged_at": "2021-08-15T14:29:21Z",
+        "number": 504,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said the grain generator emitted empty artifacts for imported proto files that defined no RPC services.",
+    "updated_at": "2021-08-15T14:42:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/500"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said the grain generator emitted empty artifacts for imported proto files that defined no RPC services. Closed on 2021-08-15. Related PR #504 merged.",
+  "title": "Issue #500 · Proto Grain generator generates code for imported files"
+}

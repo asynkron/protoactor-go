@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1367 · 2026 · record 1367",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1367",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 27,
+    "closed_at": "2026-12-23T02:03:59Z",
+    "created_at": "2026-12-23T01:38:52Z",
+    "head_sha": "43b4a610498bf2e94f3f90c074f020da7c7e0787",
+    "merge_commit_sha": "ff8452ccaafb60ac4bee73f3616901a1561bf58b",
+    "merged": true,
+    "merged_at": "2026-12-23T02:03:59Z",
+    "number": 1367,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T02:03:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1367"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Performance audit: Cluster membership, gossip, consensus and providers. Merged into dev on 2026-12-23.",
+  "title": "PR #1367 · Performance audit: Cluster membership, gossip, consensus and providers"
+}

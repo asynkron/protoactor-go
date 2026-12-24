@@ -1,0 +1,42 @@
+---
+schema_version: "fact.v1"
+id: "fact:github-pull-requests:github-pr-1264"
+source_type: "github-pull-requests"
+provider_id: "github"
+kind: "observation"
+title: "PR #1264 · Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6"
+summary: "Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6. Merged into dev on 2026-01-16."
+dedupe_key: "asynkron/protoactor-go/github-pull-requests/1264"
+state: "raw"
+buildable: false
+lineage_provider: "github"
+lineage_identity: "asynkron/protoactor-go/github-pull-requests/1264"
+evidence_links:
+  - {label: "PR #1264 · Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6", url: "https://github.com/asynkron/protoactor-go/pull/1264"}
+  - {label: "GitHub PR #1264 · 2025 · record 1264", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
+---
+
+# PR #1264 · Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6
+
+## Observation
+
+Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6. Merged into dev on 2026-01-16.
+
+- Status: merged
+- Created at: 2025-11-13T04:01:56Z
+- Updated at: 2026-01-16T19:15:22Z
+- Closed at: 2026-01-16T19:15:20Z
+- Merged at: 2026-01-16T19:15:20Z
+- Base branch: dev
+- Observed at: 2026-12-24T13:58:42Z
+
+## Evidence
+
+- [GitHub record](https://github.com/asynkron/protoactor-go/pull/1264)
+- [Structured observation](github-pr-1264.json)
+- [Snapshot evidence](../../../evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json)
+
+## Source Lineage
+
+- GitHub record: asynkron/protoactor-go/github-pull-requests/1264
+- Snapshot observed at: 2026-12-24T13:58:42Z

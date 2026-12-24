@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1226 · 2025 · record 1226",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1226",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-25T07:18:08Z",
+    "created_at": "2025-08-25T07:09:15Z",
+    "head_sha": "2c1947b3c5a3bf9a69b80dac77db9e92472a6842",
+    "merge_commit_sha": "37c7cce2dd6c6857eb68882952bf9f2ac5845de7",
+    "merged": true,
+    "merged_at": "2025-08-25T07:18:08Z",
+    "number": 1226,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T07:18:09Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1226"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle unexpected message type in endpoint writer. Merged into dev on 2025-08-25.",
+  "title": "PR #1226 · Handle unexpected message type in endpoint writer"
+}

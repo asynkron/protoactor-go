@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #381 · 2020 · record 381",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-381",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-11-01T17:30:36Z",
+    "closure": {
+      "at": "2020-11-01T17:30:36Z",
+      "commit_sha": null,
+      "event_id": 3945406631
+    },
+    "created_at": "2020-03-01T06:24:01Z",
+    "number": 381,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue requested benchmarks comparing protoactor-go with native Go channels.",
+    "updated_at": "2020-11-01T17:30:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/381"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue requested benchmarks comparing protoactor-go with native Go channels. Closed on 2020-11-01.",
+  "title": "Issue #381 · Are there any benchmark numbers available?"
+}

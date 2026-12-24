@@ -1,0 +1,46 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1108 · 2024 · record 1108",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1108",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2024-08-22T20:23:47Z",
+    "closure": {
+      "at": "2024-08-22T20:23:47Z",
+      "commit_sha": null,
+      "event_id": 13983647108
+    },
+    "created_at": "2024-05-02T13:14:19Z",
+    "number": 1108,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "timeline_cross_reference",
+          "pr_description"
+        ],
+        "merged_at": "2024-08-22T20:23:45Z",
+        "number": 1130,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a data race between the gossip loop reading the actor count and the distributed hash placement actor updating it.",
+    "updated_at": "2024-08-22T20:23:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1108"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a data race between the gossip loop reading the actor count and the distributed hash placement actor updating it. Closed on 2024-08-22. Related PR #1130 merged.",
+  "title": "Issue #1108 · Concurrent reads and writes to gossip actor counts"
+}

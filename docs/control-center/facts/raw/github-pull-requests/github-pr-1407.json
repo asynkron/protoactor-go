@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1407 · 2026 · record 1407",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1407",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2026-12-23T21:54:10Z",
+    "created_at": "2026-12-23T21:39:41Z",
+    "head_sha": "c2c37ecb6faa3b2cb8144856049c225b13300ffa",
+    "merge_commit_sha": "92929ae8d62884097ac86882a44ae868bef00b27",
+    "merged": true,
+    "merged_at": "2026-12-23T21:54:10Z",
+    "number": 1407,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T21:54:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1407"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Document the mapping between Kubernetes pods and cluster members. Merged into dev on 2026-12-23.",
+  "title": "PR #1407 · Document the mapping between Kubernetes pods and cluster members"
+}

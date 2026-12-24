@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1143 · 2025 · record 1143",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1143",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 91,
+    "closed_at": "2025-08-09T08:52:10Z",
+    "created_at": "2025-05-15T07:53:29Z",
+    "head_sha": "db0054397ff05b0ad8dd6f49f96e6a301fd40a7a",
+    "merge_commit_sha": "f136b53066f00d37aa8767cc10f433655a6a2220",
+    "merged": true,
+    "merged_at": "2025-08-09T08:52:10Z",
+    "number": 1143,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-09T08:52:10Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1143"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add an etcd singleton scheduler. Merged into dev on 2025-08-09.",
+  "title": "PR #1143 · Add an etcd singleton scheduler"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1135 · 2025 · record 1135",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1135",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2025-08-09T08:55:53Z",
+    "created_at": "2025-01-01T14:28:21Z",
+    "head_sha": "9c93871c98b6c522922822a214132f49695d4c19",
+    "merge_commit_sha": "9439f964a08243885b2bdee4f3d683e030c009dd",
+    "merged": true,
+    "merged_at": "2025-08-09T08:55:53Z",
+    "number": 1135,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-09T08:55:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1135"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Repair the graceful restart example with etcd. Merged into dev on 2025-08-09.",
+  "title": "PR #1135 · Repair the graceful restart example with etcd"
+}

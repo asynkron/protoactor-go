@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #508 · 2021 · record 508",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-508",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2021-08-19T09:51:45Z",
+    "created_at": "2021-08-18T20:45:29Z",
+    "head_sha": "ca89e993f326238605ddf8f89759d2487101bb41",
+    "merge_commit_sha": "4b4b14c686df94ae5ae3985fdf45093037384a53",
+    "merged": true,
+    "merged_at": "2021-08-19T09:51:45Z",
+    "number": 508,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-19T09:51:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/508"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Resolve protobuf method types separately from the generated Go package name. Merged into dev on 2021-08-19.",
+  "title": "PR #508 · Resolve protobuf method types separately from the generated Go package name"
+}

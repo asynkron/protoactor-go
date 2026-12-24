@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #786 · 2023 · record 786",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-786",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2023-01-21T16:46:43Z",
+    "created_at": "2023-01-21T16:38:57Z",
+    "head_sha": "7650fa73d277a85d96bd586963da1d58a3294654",
+    "merge_commit_sha": "e902bde6dd0e69c97cf8bce7544c280d7e3c160b",
+    "merged": true,
+    "merged_at": "2023-01-21T16:46:43Z",
+    "number": 786,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-21T16:46:44Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/786"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Run GitHub Actions checks with Go 1.19. Merged into dev on 2023-01-21.",
+  "title": "PR #786 · Run GitHub Actions checks with Go 1.19"
+}

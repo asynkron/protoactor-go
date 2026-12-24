@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #367 · 2020 · record 367",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-367",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 181,
+    "closed_at": "2020-01-20T17:12:26Z",
+    "created_at": "2020-01-14T11:22:29Z",
+    "head_sha": "2fc499e33b1bccbc35e0caef45beaee94bedf800",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 367,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2020-01-20T17:12:26Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/367"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Check cluster membership in the automanaged provider. Closed without merging on 2020-01-20. The target branch was dev.",
+  "title": "PR #367 · Check cluster membership in the automanaged provider"
+}

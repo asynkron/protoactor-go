@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #520 · 2021 · record 520",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-520",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 8,
+    "closed_at": "2021-11-18T16:48:16Z",
+    "created_at": "2021-11-18T14:53:12Z",
+    "head_sha": "7f2b448896ff271d4b53c8adf4f254bc00156cdf",
+    "merge_commit_sha": "75e0b181ad4c76bcb3d0391aca43027debb0d061",
+    "merged": true,
+    "merged_at": "2021-11-18T16:48:16Z",
+    "number": 520,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      519
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-11-18T16:48:16Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/520"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Allow cluster provider loggers to be configured. Merged into dev on 2021-11-18. Related issue #519.",
+  "title": "PR #520 · Allow cluster provider loggers to be configured"
+}

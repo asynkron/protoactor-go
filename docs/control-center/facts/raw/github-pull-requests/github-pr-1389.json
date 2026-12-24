@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1389 · 2026 · record 1389",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1389",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-23T14:41:34Z",
+    "created_at": "2026-12-23T13:01:25Z",
+    "head_sha": "4b7eb56901396c827c786d4ca1507d5bacabd7eb",
+    "merge_commit_sha": "ceb031753d5ccc0a1125ca9edc5339a5a0a7c997",
+    "merged": true,
+    "merged_at": "2026-12-23T14:41:34Z",
+    "number": 1389,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      1145
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T14:41:34Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1389"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address concurrent access to actor.Future results. Merged into dev on 2026-12-23. Related issue #1145.",
+  "title": "PR #1389 · Address concurrent access to actor.Future results"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #415 · 2020 · record 415",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-415",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 251,
+    "closed_at": "2020-11-08T11:32:02Z",
+    "created_at": "2020-11-07T23:36:28Z",
+    "head_sha": "d7415e6645caee75d2d314de906adb0991be6858",
+    "merge_commit_sha": "28110571d6a3931291bfc06476f23ec672337dd5",
+    "merged": true,
+    "merged_at": "2020-11-08T11:32:02Z",
+    "number": 415,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-11-08T12:41:25Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/415"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Migrate example programs to the ActorSystem API. Merged into dev on 2020-11-08.",
+  "title": "PR #415 · Migrate example programs to the ActorSystem API"
+}

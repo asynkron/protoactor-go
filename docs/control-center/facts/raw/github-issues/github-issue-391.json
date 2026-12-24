@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #391 · 2020 · record 391",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-391",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-08-24T11:40:12Z",
+    "closure": {
+      "at": "2020-08-24T11:40:12Z",
+      "commit_sha": null,
+      "event_id": 3685024162
+    },
+    "created_at": "2020-08-12T17:54:20Z",
+    "number": 391,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report said PoisonPill stopped an actor before it finished processing queued user messages.",
+    "updated_at": "2022-11-07T12:24:31Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/391"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report said PoisonPill stopped an actor before it finished processing queued user messages. Closed on 2020-08-24.",
+  "title": "Issue #391 · PoisonPill stops actors without waiting for the mailbox to be processed"
+}

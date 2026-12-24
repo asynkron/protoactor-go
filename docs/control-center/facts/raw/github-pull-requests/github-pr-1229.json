@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1229 · 2025 · record 1229",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1229",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-25T07:17:57Z",
+    "created_at": "2025-08-25T07:11:04Z",
+    "head_sha": "f6ec66d20ab89e4701911fcae5d96d3a6ccdc0ca",
+    "merge_commit_sha": "fd4b0d2ba9d7ec5556779ae8f14a7e89913ae298",
+    "merged": true,
+    "merged_at": "2025-08-25T07:17:57Z",
+    "number": 1229,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-25T07:17:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1229"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Handle missing proto types during deserialization. Merged into dev on 2025-08-25.",
+  "title": "PR #1229 · Handle missing proto types during deserialization"
+}

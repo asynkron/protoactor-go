@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1214 · 2025 · record 1214",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1214",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2025-08-21T18:34:54Z",
+    "created_at": "2025-08-21T18:26:33Z",
+    "head_sha": "5e7d58ed5bd22ab4cd61d771e8c633fa5fd877a2",
+    "merge_commit_sha": "61474ce2f2c5417eb53fb47ef1fee586f5371606",
+    "merged": true,
+    "merged_at": "2025-08-21T18:34:54Z",
+    "number": 1214,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-21T18:34:54Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1214"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add props extensions for TestMailboxStats. Merged into dev on 2025-08-21.",
+  "title": "PR #1214 · Add props extensions for TestMailboxStats"
+}

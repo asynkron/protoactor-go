@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #832 · 2023 · record 832",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-832",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-11-18T14:29:57Z",
+    "closure": {
+      "at": "2023-11-18T14:29:57Z",
+      "commit_sha": null,
+      "event_id": 11001863408
+    },
+    "created_at": "2023-03-22T05:15:45Z",
+    "number": 832,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked when Proto.Actor for Go would reach version 1.0.",
+    "updated_at": "2023-11-18T14:29:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/832"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked when Proto.Actor for Go would reach version 1.0. Closed on 2023-11-18.",
+  "title": "Issue #832 · Just curious. When is the Release 1.0?"
+}

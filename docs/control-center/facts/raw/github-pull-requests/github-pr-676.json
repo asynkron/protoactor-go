@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #676 · 2022 · record 676",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-676",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2022-05-28T09:00:35Z",
+    "created_at": "2022-05-27T10:22:21Z",
+    "head_sha": "a275b17b3e89b84e7c81730e5deb3e00705a9a70",
+    "merge_commit_sha": "6f3325109d9654e602ae20bd906856381a42205d",
+    "merged": true,
+    "merged_at": "2022-05-28T09:00:35Z",
+    "number": 676,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-05-28T09:00:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/676"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Throttle verbose debug logs from cluster gossip. Merged into dev on 2022-05-28.",
+  "title": "PR #676 · Throttle verbose debug logs from cluster gossip"
+}

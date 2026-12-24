@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #865 · 2023 · record 865",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-865",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-07-21T10:11:38Z",
+    "created_at": "2023-07-19T04:38:18Z",
+    "head_sha": "0b95038446efd48c608a58c927cbd0e9f5ee555c",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 865,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2023-07-21T10:11:40Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/865"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update go.opentelemetry.io/otel/sdk/metric from 0.35.0 to 0.39.0. Closed without merging on 2023-07-21. The target branch was dev.",
+  "title": "PR #865 · Update go.opentelemetry.io/otel/sdk/metric from 0.35.0 to 0.39.0"
+}

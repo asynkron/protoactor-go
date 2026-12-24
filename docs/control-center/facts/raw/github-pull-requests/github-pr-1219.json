@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1219 · 2025 · record 1219",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1219",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 7,
+    "closed_at": "2025-08-24T11:18:36Z",
+    "created_at": "2025-08-24T11:08:04Z",
+    "head_sha": "dada7036de813d0e97c7cd0045db50575887db44",
+    "merge_commit_sha": "44dc717a4e1c8f19dfbcff40ef287b6257fd0595",
+    "merged": true,
+    "merged_at": "2025-08-24T11:18:36Z",
+    "number": 1219,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-24T11:18:36Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1219"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Reduce lint warnings. Merged into dev on 2025-08-24.",
+  "title": "PR #1219 · Reduce lint warnings"
+}

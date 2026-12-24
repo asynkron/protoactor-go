@@ -1,0 +1,35 @@
+{
+  "component": "Project evidence",
+  "evidence": [
+    {
+      "label": "GitHub PR #1443 · 2026 · record 1443",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1443",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2026-12-24T12:55:00Z",
+    "created_at": "2026-12-24T11:37:45Z",
+    "head_sha": "9a6a3644935c4c8b5e329bbbc54f0714f245b6c6",
+    "merge_commit_sha": "4a98a3fa9b32ef404db0afdef03728965209d2a1",
+    "merged": true,
+    "merged_at": "2026-12-24T12:55:00Z",
+    "number": 1443,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T12:55:00Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1443"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Record Quality Runs evidence for the project. Merged into dev on 2026-12-24.",
+  "title": "PR #1443 · Record Quality Runs evidence for the project"
+}

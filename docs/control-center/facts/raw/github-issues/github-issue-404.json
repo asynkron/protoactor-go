@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #404 · 2020 · record 404",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-404",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:43:30Z",
+    "closure": {
+      "at": "2026-01-16T18:43:30Z",
+      "commit_sha": null,
+      "event_id": 22102780944
+    },
+    "created_at": "2020-10-14T05:22:11Z",
+    "number": 404,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The issue asked how to preserve grain state during rolling upgrades after reporting state loss when cluster nodes shut down gracefully.",
+    "updated_at": "2026-01-16T18:43:30Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/404"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The issue asked how to preserve grain state during rolling upgrades after reporting state loss when cluster nodes shut down gracefully. Closed on 2026-01-16.",
+  "title": "Issue #404 · How to rolling update protoactor cluster without losing states?"
+}

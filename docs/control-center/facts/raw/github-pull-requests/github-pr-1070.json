@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1070 · 2024 · record 1070",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1070",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 44,
+    "closed_at": "2024-04-13T04:11:58Z",
+    "created_at": "2024-04-13T04:11:15Z",
+    "head_sha": "cc1a41a494bb65f78d15caf3286bd808bb6934c0",
+    "merge_commit_sha": "f7d98a96d92d518417da833740a3baa9597ae0a5",
+    "merged": true,
+    "merged_at": "2024-04-13T04:11:58Z",
+    "number": 1070,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-13T04:11:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1070"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Refresh example dependencies and the build script. Merged into dev on 2024-04-13.",
+  "title": "PR #1070 · Refresh example dependencies and the build script"
+}

@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1062 · 2024 · record 1062",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1062",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2024-04-12T17:29:52Z",
+    "created_at": "2024-04-12T17:24:52Z",
+    "head_sha": "191074c11dadaae122aa8724a99f02a1b29d0828",
+    "merge_commit_sha": "b2661603e8a8440d26c0a22a820cd8f3e3fb0da4",
+    "merged": true,
+    "merged_at": "2024-04-12T17:29:52Z",
+    "number": 1062,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-04-12T17:29:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1062"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/kubernetes-sample. Merged into dev on 2024-04-12.",
+  "title": "PR #1062 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/kubernetes-sample"
+}

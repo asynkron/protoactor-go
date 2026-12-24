@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #610 · 2022 · record 610",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-610",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2022-04-11T11:49:50Z",
+    "created_at": "2022-04-11T11:33:05Z",
+    "head_sha": "565688171f621216109bf54ccc71e814e8e0f569",
+    "merge_commit_sha": "5cd0a46e3ed51dd11b5d88907f67dbf448e03237",
+    "merged": true,
+    "merged_at": "2022-04-11T11:49:50Z",
+    "number": 610,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-11T11:49:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/610"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Exercise the GitHub Actions test workflow. Merged into dev on 2022-04-11.",
+  "title": "PR #610 · Exercise the GitHub Actions test workflow"
+}

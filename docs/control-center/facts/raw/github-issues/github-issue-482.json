@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #482 · 2021 · record 482",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-482",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2021-05-15T13:17:59Z",
+    "closure": {
+      "at": "2021-05-15T13:17:59Z",
+      "commit_sha": null,
+      "event_id": 4749964719
+    },
+    "created_at": "2021-05-02T15:58:01Z",
+    "number": 482,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The request proposed porting PartitionIdentityActor to Go as part of the cluster identity lookup work.",
+    "updated_at": "2021-05-15T13:17:59Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/482"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The request proposed porting PartitionIdentityActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15.",
+  "title": "Issue #482 · Port PartitionIdentityActor"
+}

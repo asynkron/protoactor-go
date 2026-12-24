@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #380 · 2020 · record 380",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-380",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2020-08-15T18:40:34Z",
+    "created_at": "2020-02-27T16:26:57Z",
+    "head_sha": "ee7fce1e85fecbb08d558fe681d89a6ce08f2587",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 380,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      379
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2020-08-15T18:40:35Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/380"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add UnboundedPriority mailbox type. Closed without merging on 2020-08-15. The target branch was dev. Related issue #379.",
+  "title": "PR #380 · Add UnboundedPriority mailbox type"
+}

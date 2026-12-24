@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #499 · 2021 · record 499",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-499",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2021-08-01T18:06:57Z",
+    "created_at": "2021-07-21T03:10:27Z",
+    "head_sha": "3c88726be4e160df16c1be1141797f23b9b50954",
+    "merge_commit_sha": "24dbec3ec9babe3bad99d823c2a30fd8b24c01c7",
+    "merged": true,
+    "merged_at": "2021-08-01T18:06:57Z",
+    "number": 499,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-01T18:06:57Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/499"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Address intermittent hangs in ZooKeeper tests. Merged into dev on 2021-08-01.",
+  "title": "PR #499 · Address intermittent hangs in ZooKeeper tests"
+}

@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #778 · 2023 · record 778",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-778",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2023-01-21T16:34:28Z",
+    "created_at": "2023-01-19T04:02:08Z",
+    "head_sha": "14adf286fe86d11a220a0be1a690770af096611d",
+    "merge_commit_sha": "add388cd9fffd14f16564b42f251a23bd107aeed",
+    "merged": true,
+    "merged_at": "2023-01-21T16:34:28Z",
+    "number": 778,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-21T16:34:39Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/778"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3. Merged into dev on 2023-01-21.",
+  "title": "PR #778 · Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3"
+}

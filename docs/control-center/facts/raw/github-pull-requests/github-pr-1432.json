@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1432 · 2026 · record 1432",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1432",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2026-12-24T08:56:18Z",
+    "created_at": "2026-12-24T07:52:12Z",
+    "head_sha": "8f938cc6b9e1b398dfe6f7a3b4ca520d0f289392",
+    "merge_commit_sha": "e21061ec908c10431f2addf0376186ba52a00dc4",
+    "merged": true,
+    "merged_at": "2026-12-24T08:56:18Z",
+    "number": 1432,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T08:56:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1432"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Add test-scoped event assertions with automatic subscription cleanup. Merged into dev on 2026-12-24.",
+  "title": "PR #1432 · Add test-scoped event assertions with automatic subscription cleanup"
+}

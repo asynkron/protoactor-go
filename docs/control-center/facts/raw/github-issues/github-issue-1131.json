@@ -1,0 +1,45 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #1131 · 2024 · record 1131",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-1131",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:28Z",
+    "closure": {
+      "at": "2026-01-16T18:42:28Z",
+      "commit_sha": null,
+      "event_id": 22102765172
+    },
+    "created_at": "2024-11-11T23:17:33Z",
+    "number": 1131,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [
+      {
+        "basis": [
+          "pr_title"
+        ],
+        "merged_at": "2025-08-09T08:26:33Z",
+        "number": 1140,
+        "state": "closed"
+      }
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a possible race between cluster.Get and topology updates when looking up a PID immediately after a Consul cluster started.",
+    "updated_at": "2026-01-16T18:42:28Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/1131"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a possible race between cluster.Get and topology updates when looking up a PID immediately after a Consul cluster started. Closed on 2026-01-16. Related PR #1140 merged.",
+  "title": "Issue #1131 · Race during cluster PID lookup"
+}

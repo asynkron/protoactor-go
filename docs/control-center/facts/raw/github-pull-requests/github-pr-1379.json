@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1379 · 2026 · record 1379",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1379",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2026-12-23T10:17:47Z",
+    "created_at": "2026-12-23T09:15:40Z",
+    "head_sha": "382913337c900abb15e6213b875b1641e6c29299",
+    "merge_commit_sha": "cd5b2c113cbc535eb28602ff6ef34f512ff38e2f",
+    "merged": true,
+    "merged_at": "2026-12-23T10:17:47Z",
+    "number": 1379,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-23T10:17:47Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1379"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Validate remote batches and envelopes before endpoint reader lookups. Merged into dev on 2026-12-23.",
+  "title": "PR #1379 · Validate remote batches and envelopes before endpoint reader lookups"
+}

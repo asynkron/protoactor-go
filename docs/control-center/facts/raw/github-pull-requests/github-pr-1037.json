@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1037 · 2024 · record 1037",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2024-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1037",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 18,
+    "closed_at": "2024-03-08T12:06:43Z",
+    "created_at": "2024-03-08T05:35:34Z",
+    "head_sha": "f9650ee928f84ee9574e9c693a1eb2b80f9391f2",
+    "merge_commit_sha": "ef91a6abee75b06735b69a68f5c1477b274b94a9",
+    "merged": true,
+    "merged_at": "2024-03-08T12:06:42Z",
+    "number": 1037,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2024-03-08T12:06:43Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1037"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Generate error definitions even for files without services. Merged into dev on 2024-03-08.",
+  "title": "PR #1037 · Generate error definitions even for files without services"
+}

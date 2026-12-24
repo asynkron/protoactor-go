@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1166 · 2025 · record 1166",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1166",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2025-08-12T17:13:50Z",
+    "created_at": "2025-08-12T17:13:38Z",
+    "head_sha": "514bdf31582b84a901dca4eef5b865cfca8f9bd5",
+    "merge_commit_sha": "61c2047b5bbc93c7a455351fee97017325aeaeaf",
+    "merged": true,
+    "merged_at": "2025-08-12T17:13:49Z",
+    "number": 1166,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T17:13:50Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1166"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Remove unused thread pool latency metric. Merged into dev on 2025-08-12.",
+  "title": "PR #1166 · Remove unused thread pool latency metric"
+}

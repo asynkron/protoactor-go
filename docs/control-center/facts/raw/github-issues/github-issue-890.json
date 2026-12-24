@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #890 · 2023 · record 890",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-890",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2026-01-16T18:42:52Z",
+    "closure": {
+      "at": "2026-01-16T18:42:52Z",
+      "commit_sha": null,
+      "event_id": 22102771137
+    },
+    "created_at": "2023-09-13T15:19:58Z",
+    "number": 890,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The question asked how to build a WebSocket gateway that let clients send requests to a cluster and receive messages pushed by the cluster.",
+    "updated_at": "2026-01-16T18:42:52Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/890"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The question asked how to build a WebSocket gateway that let clients send requests to a cluster and receive messages pushed by the cluster. Closed on 2026-01-16.",
+  "title": "Issue #890 · WebSocket gateway for cluster requests and push messages"
+}

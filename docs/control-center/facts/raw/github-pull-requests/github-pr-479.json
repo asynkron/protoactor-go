@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #479 · 2021 · record 479",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-479",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 4,
+    "closed_at": "2021-05-02T15:54:42Z",
+    "created_at": "2021-05-01T09:01:22Z",
+    "head_sha": "151d70763c917dd49410afce6e0af8c795f3289c",
+    "merge_commit_sha": "baf2e8b0f5902ce4d91633ae5460622a6b1c9257",
+    "merged": true,
+    "merged_at": "2021-05-02T15:54:42Z",
+    "number": 479,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-05-03T09:41:19Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/479"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update Consul cluster membership handling. Merged into dev on 2021-05-02.",
+  "title": "PR #479 · Update Consul cluster membership handling"
+}

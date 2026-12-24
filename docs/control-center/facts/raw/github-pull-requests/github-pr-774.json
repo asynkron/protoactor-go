@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #774 · 2023 · record 774",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-774",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2023-01-18T08:26:18Z",
+    "created_at": "2023-01-08T17:02:29Z",
+    "head_sha": "27db06e09f67a0eedd728544d2b263ba1bf378f8",
+    "merge_commit_sha": "6f721fc4888a04f0fa36352a473b5e8b67388b5e",
+    "merged": true,
+    "merged_at": "2023-01-18T08:26:18Z",
+    "number": 774,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-18T08:26:19Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/774"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Fix stopping running actors on shutdown. Merged into dev on 2023-01-18.",
+  "title": "PR #774 · Fix stopping running actors on shutdown"
+}

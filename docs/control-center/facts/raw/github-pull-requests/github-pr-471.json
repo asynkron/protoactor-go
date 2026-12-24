@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #471 · 2021 · record 471",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-471",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 3,
+    "closed_at": "2021-04-09T12:23:49Z",
+    "created_at": "2021-04-09T12:17:38Z",
+    "head_sha": "369a09edc02c68eebd963f3bf2dd4c7c1ea2e328",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 471,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2021-04-09T12:23:49Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/471"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Repair and document the remote advertised address examples. Closed without merging on 2021-04-09. The target branch was dev.",
+  "title": "PR #471 · Repair and document the remote advertised address examples"
+}

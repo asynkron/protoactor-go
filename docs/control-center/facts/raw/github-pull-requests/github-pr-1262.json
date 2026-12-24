@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #1262 · 2025 · record 1262",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1262",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2026-01-16T20:06:17Z",
+    "created_at": "2025-11-12T04:01:54Z",
+    "head_sha": "1bc36a921a838c6f3a248068e888ba23b060cd1a",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1262,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-01-16T20:06:27Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1262"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update golang.org/x/net from 0.45.0 to 0.47.0. Closed without merging on 2026-01-16. The target branch was dev.",
+  "title": "PR #1262 · Update golang.org/x/net from 0.45.0 to 0.47.0"
+}

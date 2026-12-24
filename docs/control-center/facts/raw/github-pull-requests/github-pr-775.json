@@ -1,0 +1,37 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #775 · 2023 · record 775",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-775",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 2,
+    "closed_at": "2023-01-22T14:51:48Z",
+    "created_at": "2023-01-08T17:07:17Z",
+    "head_sha": "e8c3a1b6cc80ff695a8c896f7902d7efde699c53",
+    "merge_commit_sha": "da5dec305a49769c5ec0d0b5d1d0584eae196bc4",
+    "merged": true,
+    "merged_at": "2023-01-22T14:51:48Z",
+    "number": 775,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [
+      701
+    ],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2023-01-22T15:25:38Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/775"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Correct cluster member selection in GetByIdentity. Merged into dev on 2023-01-22. Related issue #701.",
+  "title": "PR #775 · Correct cluster member selection in GetByIdentity"
+}

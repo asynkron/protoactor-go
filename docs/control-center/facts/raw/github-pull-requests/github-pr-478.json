@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #478 · 2021 · record 478",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-478",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 415,
+    "closed_at": "2022-04-10T06:41:40Z",
+    "created_at": "2021-04-30T07:05:51Z",
+    "head_sha": "b6da074d42578d74cd4e6f74b5deb14de03a0ba6",
+    "merge_commit_sha": "987b368523dfaaf29ba783290e031fe1c0cd273a",
+    "merged": true,
+    "merged_at": "2022-04-10T06:41:40Z",
+    "number": 478,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-10T06:41:41Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/478"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Extend cluster identity lookup and its integration with the runtime. Merged into dev on 2022-04-10.",
+  "title": "PR #478 · Extend cluster identity lookup and its integration with the runtime"
+}

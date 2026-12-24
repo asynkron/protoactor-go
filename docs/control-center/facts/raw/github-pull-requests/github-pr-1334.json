@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1334 · 2026 · record 1334",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1334",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2026-12-20T09:00:58Z",
+    "created_at": "2026-12-15T11:51:00Z",
+    "head_sha": "c8a2ee4b4781d7b2860796d4039206f23283e016",
+    "merge_commit_sha": "bd2231709259b2a8364edda5f3f5edbbdcdac8cf",
+    "merged": true,
+    "merged_at": "2026-12-20T09:00:58Z",
+    "number": 1334,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-20T09:00:58Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1334"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Harden Kubernetes cluster provider membership, watch, patching, and lifecycle. Merged into dev on 2026-12-20.",
+  "title": "PR #1334 · Harden Kubernetes cluster provider membership, watch, patching, and lifecycle"
+}

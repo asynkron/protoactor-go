@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #795 · 2023 · record 795",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-795",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-02-02T11:28:01Z",
+    "closure": {
+      "at": "2023-02-02T11:28:01Z",
+      "commit_sha": null,
+      "event_id": 8420075466
+    },
+    "created_at": "2023-01-31T07:00:22Z",
+    "number": 795,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy.",
+    "updated_at": "2023-02-02T11:28:01Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/795"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy. Closed on 2023-02-02.",
+  "title": "Issue #795 · The actor is deadlocked in some cases"
+}

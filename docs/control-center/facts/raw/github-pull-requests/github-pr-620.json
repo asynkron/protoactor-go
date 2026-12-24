@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #620 · 2022 · record 620",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2022-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-620",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 5,
+    "closed_at": "2022-04-12T14:39:05Z",
+    "created_at": "2022-04-12T14:33:36Z",
+    "head_sha": "006ea8cc17966904d6398721054f6e1e586b4d1a",
+    "merge_commit_sha": "3c462f0f52e62bfc2b7cd118b812917a9390600c",
+    "merged": true,
+    "merged_at": "2022-04-12T14:39:05Z",
+    "number": 620,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2022-04-12T14:39:05Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/620"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Test gossip state exchange and the cluster informer. Merged into dev on 2022-04-12.",
+  "title": "PR #620 · Test gossip state exchange and the cluster informer"
+}

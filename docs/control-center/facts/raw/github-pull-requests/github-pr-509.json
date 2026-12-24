@@ -1,0 +1,34 @@
+{
+  "component": "Dependencies",
+  "evidence": [
+    {
+      "label": "GitHub PR #509 · 2021 · record 509",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-509",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "closed_at": "2021-08-30T04:11:42Z",
+    "created_at": "2021-08-30T04:11:09Z",
+    "head_sha": "e49ebe4d8f22d42def7a2ff213a2a323c94608b9",
+    "merge_commit_sha": "0355a3516f7dd96d884682aceee549f88d1ea85b",
+    "merged": true,
+    "merged_at": "2021-08-30T04:11:42Z",
+    "number": 509,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-08-30T04:11:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/509"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Update github.com/hashicorp/consul/api from 1.9.1 to 1.10.0. Merged into dev on 2021-08-30.",
+  "title": "PR #509 · Update github.com/hashicorp/consul/api from 1.9.1 to 1.10.0"
+}

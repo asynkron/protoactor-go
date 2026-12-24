@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1171 · 2025 · record 1171",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1171",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 6,
+    "closed_at": "2025-08-12T19:36:08Z",
+    "created_at": "2025-08-12T19:24:11Z",
+    "head_sha": "cde71c4ff050990f7bdeeb60ca2ca38e23a74a9a",
+    "merge_commit_sha": "d268c8384851b68011b3553f00c1d0db517222a2",
+    "merged": true,
+    "merged_at": "2025-08-12T19:36:08Z",
+    "number": 1171,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T19:36:08Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1171"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Instrument remote messaging metrics. Merged into dev on 2025-08-12.",
+  "title": "PR #1171 · Instrument remote messaging metrics"
+}

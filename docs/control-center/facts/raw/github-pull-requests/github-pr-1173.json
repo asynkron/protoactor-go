@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1173 · 2025 · record 1173",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2025-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1173",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 9,
+    "closed_at": "2025-08-12T20:55:18Z",
+    "created_at": "2025-08-12T20:50:11Z",
+    "head_sha": "ca2f27386bbe0b7f7f520f76ce2578aed989ae2b",
+    "merge_commit_sha": "810333c7cc1e95a63dba3b0d87973a5f12d3b6e0",
+    "merged": true,
+    "merged_at": "2025-08-12T20:55:18Z",
+    "number": 1173,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2025-08-12T20:55:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1173"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Unify OpenTelemetry labels across modules. Merged into dev on 2025-08-12.",
+  "title": "PR #1173 · Unify OpenTelemetry labels across modules"
+}

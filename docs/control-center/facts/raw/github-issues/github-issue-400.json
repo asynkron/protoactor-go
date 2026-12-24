@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #400 · 2020 · record 400",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-400",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2020-10-07T08:14:46Z",
+    "closure": {
+      "at": "2020-10-07T08:14:46Z",
+      "commit_sha": null,
+      "event_id": 3849186631
+    },
+    "created_at": "2020-10-06T17:17:30Z",
+    "number": 400,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The report described a load test in which a round-robin pool of five workers counted fewer than one million items after one million sends.",
+    "updated_at": "2020-10-07T08:14:46Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/400"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The report described a load test in which a round-robin pool of five workers counted fewer than one million items after one million sends. Closed on 2020-10-07.",
+  "title": "Issue #400 · Messages are lost when doing load testing on simple actor"
+}

@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #534 · 2021 · record 534",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2021-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-534",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 1,
+    "closed_at": "2021-12-09T17:14:50Z",
+    "created_at": "2021-12-09T07:16:32Z",
+    "head_sha": "d4ae5fd0585fc7bcf61e3e076daa25dfde5e8a64",
+    "merge_commit_sha": "6f829e09c9ea3e76f8107a6b8a5fc24dc62ff354",
+    "merged": true,
+    "merged_at": "2021-12-09T17:14:50Z",
+    "number": 534,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2021-12-09T17:14:55Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/534"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Preserve monitor errors in the automanaged cluster provider. Merged into dev on 2021-12-09.",
+  "title": "PR #534 · Preserve monitor errors in the automanaged cluster provider"
+}

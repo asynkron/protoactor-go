@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1433 · 2026 · record 1433",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1433",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 13,
+    "closed_at": "2026-12-24T13:24:02Z",
+    "created_at": "2026-12-24T07:54:49Z",
+    "head_sha": "a4171566e9554a2569117062680dbba1477428a4",
+    "merge_commit_sha": "282e55fd81a77484556ae27cbf3f8c04e0b2e178",
+    "merged": true,
+    "merged_at": "2026-12-24T13:24:01Z",
+    "number": 1433,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2026-12-24T13:24:02Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1433"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Make scheduler time controllable and expose timer registrations. Merged into dev on 2026-12-24.",
+  "title": "PR #1433 · Make scheduler time controllable and expose timer registrations"
+}

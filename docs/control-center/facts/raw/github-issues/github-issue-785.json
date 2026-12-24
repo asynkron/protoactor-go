@@ -1,0 +1,36 @@
+{
+  "component": "GitHub issues",
+  "evidence": [
+    {
+      "label": "GitHub Issue #785 · 2023 · record 785",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    }
+  ],
+  "id": "github-issue-785",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "closed_at": "2023-11-18T14:31:49Z",
+    "closure": {
+      "at": "2023-11-18T14:31:49Z",
+      "commit_sha": null,
+      "event_id": 11001866392
+    },
+    "created_at": "2023-01-21T14:10:58Z",
+    "number": 785,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_prs": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "state_reason": "completed",
+    "status": "closed",
+    "topic": "The discussion asked whether to adopt a standard logging library or expand log subscriptions and how to integrate logs with OpenTelemetry traces.",
+    "updated_at": "2023-11-18T14:31:49Z",
+    "url": "https://github.com/asynkron/protoactor-go/issues/785"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-issues",
+  "state": "observed",
+  "summary": "The discussion asked whether to adopt a standard logging library or expand log subscriptions and how to integrate logs with OpenTelemetry traces. Closed on 2023-11-18.",
+  "title": "Issue #785 · Logging discussion"
+}

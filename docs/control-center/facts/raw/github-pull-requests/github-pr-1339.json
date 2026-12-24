@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #1339 · 2026 · record 1339",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-1339",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 10,
+    "closed_at": "2026-12-24T00:31:53Z",
+    "created_at": "2026-12-20T14:02:24Z",
+    "head_sha": "ea1ce09452d28fbd09ef3c8267a512b9220c711a",
+    "merge_commit_sha": null,
+    "merged": false,
+    "merged_at": null,
+    "number": 1339,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "closed_unmerged",
+    "updated_at": "2026-12-24T00:31:53Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/1339"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Enforce handshake/BlockList, protect infra actors, preserve TLS options, and bound resource limits. Closed without merging on 2026-12-24. The target branch was dev.",
+  "title": "PR #1339 · Enforce handshake/BlockList, protect infra actors, preserve TLS options, and bound resource limits"
+}

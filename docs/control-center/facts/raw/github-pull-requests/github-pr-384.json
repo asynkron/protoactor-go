@@ -1,0 +1,35 @@
+{
+  "component": "GitHub pull requests",
+  "evidence": [
+    {
+      "label": "GitHub PR #384 · 2020 · record 384",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2020-20261224t135842z.json"
+    }
+  ],
+  "id": "github-pr-384",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "base_branch": "dev",
+    "changed_files": 137,
+    "closed_at": "2020-07-29T12:06:18Z",
+    "created_at": "2020-06-06T01:01:42Z",
+    "head_sha": "f0e1ff462e48d8783dc312a37fef892decbc0720",
+    "merge_commit_sha": "8fd21c5a8506e828052de2d4549b3320ed00e1c4",
+    "merged": true,
+    "merged_at": "2020-07-29T12:06:18Z",
+    "number": 384,
+    "observed_at": "2026-12-24T13:58:42Z",
+    "related_issues": [],
+    "repository": "asynkron/protoactor-go",
+    "state": "closed",
+    "status": "merged",
+    "updated_at": "2020-07-29T12:06:18Z",
+    "url": "https://github.com/asynkron/protoactor-go/pull/384"
+  },
+  "schema_version": "fact.v2",
+  "source_type": "github-pull-requests",
+  "state": "observed",
+  "summary": "Move example programs to the _examples directory. Merged into dev on 2020-07-29.",
+  "title": "PR #384 · Move example programs to the _examples directory"
+}
