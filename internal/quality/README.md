@@ -11,6 +11,12 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+Race counts and skipped test identities from both the race and module test
+passes are printed after verbose benchmark output so retained log tails keep
+these outcomes visible. Race counts remain separate from module counts to avoid
+duplicating test identities. Reporting does not suppress any test or benchmark
+error; those errors still fail the gate.
+
 Failed tests emit their diagnostics immediately as one `FAIL` line containing
 JSON with `output` and `omitted_bytes`. Newlines are escaped so verbose package
 output cannot consume the native log sink's line budget before assertions or
