@@ -1,6 +1,8 @@
 package automanaged
 
 import (
+	"context"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -68,4 +70,22 @@ func TestMemberShutdownClosesListener(t *testing.T) {
 		t.Fatal("listener remained open after shutdown")
 	}
 	require.Error(t, p.StartMember(lifecycleCluster(p)))
+}
+
+func TestMemberStartReportsOccupiedHealthPort(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = listener.Close() })
+	port := listener.Addr().(*net.TCPAddr).Port
+	p := NewWithConfig(time.Hour, port)
+	t.Cleanup(func() { _ = p.Shutdown(true) })
+
+	err = p.StartMember(lifecycleCluster(p))
+	var listenErr *net.OpError
+	require.ErrorAs(t, err, &listenErr)
+	require.Equal(t, "listen", listenErr.Op)
+	require.ErrorContains(t, p.GetHealthStatus(), err.Error())
+	require.ErrorIs(t, p.ctx.Err(), context.Canceled, "failed startup must release its initialization context")
+	require.NoError(t, p.Shutdown(true))
+	require.NoError(t, p.Shutdown(true))
 }
