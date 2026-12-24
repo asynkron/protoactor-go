@@ -123,53 +123,69 @@ func BenchmarkActorContext_ProcessMessageNoMiddleware(b *testing.B) {
 func TestActorContext_Respond(t *testing.T) {
 	t.Parallel()
 
-	var wg sync.WaitGroup
-
-	wg.Add(1)
+	sys := NewActorSystem()
+	defer sys.Shutdown()
 
 	// Defined a responder actor
 	// It simply echoes a received string.
-	responder := rootContext.Spawn(PropsFromFunc(func(ctx Context) {
+	responder := sys.Root.Spawn(PropsFromFunc(func(ctx Context) {
 		if m, ok := ctx.Message().(string); ok {
 			ctx.Respond(fmt.Sprintf("Got a string: %v", m))
 		}
 	}))
+	defer sys.Root.Stop(responder)
 
 	// Be prepared to catch a response that the responder will send to nil
-	var gotResponseToNil bool
-
-	deadLetterSubscriber := system.EventStream.Subscribe(func(msg interface{}) {
+	deadLetters := make(chan *DeadLetterEvent, 2)
+	deadLetterSubscriber := sys.EventStream.Subscribe(func(msg interface{}) {
 		if deadLetter, ok := msg.(*DeadLetterEvent); ok {
 			if deadLetter.PID == nil {
-				gotResponseToNil = true
-				wg.Done()
+				deadLetters <- deadLetter
 			}
 		}
 	})
+	defer sys.EventStream.Unsubscribe(deadLetterSubscriber)
 
 	// Send a message to the responder using Request
 	// The responder should send something back.
-	timeout := 3 * time.Millisecond
-	res, err := rootContext.RequestFuture(responder, "hello", timeout).Result()
-	assert.Nil(t, err)
-	assert.NotNil(t, res)
-
-	resStr, ok := res.(string)
-	assert.True(t, ok)
-	assert.Equal(t, "Got a string: hello", resStr)
+	// Disable the future timer; the deadline only bounds a hung test.
+	pending := sys.Root.RequestFuture(responder, "hello", -1)
+	type outcome struct {
+		message interface{}
+		err     error
+	}
+	result := make(chan outcome, 1)
+	go func() {
+		message, err := pending.Result()
+		result <- outcome{message, err}
+	}()
+	deadline := time.NewTimer(10 * time.Second)
+	defer deadline.Stop()
+	select {
+	case response := <-result:
+		assert.NoError(t, response.err)
+		assert.Equal(t, "Got a string: hello", response.message)
+	case <-deadline.C:
+		t.Fatal("responder did not reply to the request")
+	}
 
 	// Ensure that the responder did not send anything to nil
-	assert.False(t, gotResponseToNil)
+	select {
+	case event := <-deadLetters:
+		t.Fatalf("request response unexpectedly went to dead letters: %v", event.Message)
+	default:
+	}
 
 	// Send a message using Tell
-	rootContext.Send(responder, "hello")
+	sys.Root.Send(responder, "without sender")
 
 	// Ensure that the responder actually send something to nil
-	wg.Wait()
-	assert.True(t, gotResponseToNil)
-
-	// Cleanup
-	system.EventStream.Unsubscribe(deadLetterSubscriber)
+	select {
+	case event := <-deadLetters:
+		assert.Equal(t, "Got a string: without sender", event.Message)
+	case <-deadline.C:
+		t.Fatal("response without a sender did not reach dead letters")
+	}
 }
 
 func TestActorContext_Forward(t *testing.T) {
