@@ -91,7 +91,8 @@ func TestExponentialBackoffStrategy_DurationBounds(t *testing.T) {
 		{name: "jitter below limit", initialBackoff: maxDuration - 499*time.Millisecond - 1, failureCount: 1, jitter: 499, want: maxDuration - 1},
 		{name: "jitter exactly at limit", initialBackoff: maxDuration - 499*time.Millisecond, failureCount: 1, jitter: 499, want: maxDuration},
 		{name: "jitter overflow", initialBackoff: maxDuration - 1, failureCount: 1, jitter: 499, want: maxDuration},
-		{name: "zero initial delay", failureCount: 1, jitter: 499, want: 499 * time.Millisecond},
+		{name: "zero initial delay without jitter", failureCount: 1},
+		{name: "zero initial delay with jitter", failureCount: 1, jitter: 499, want: 499 * time.Millisecond},
 		{name: "negative initial delay", initialBackoff: -time.Second, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 		{name: "minimum initial duration", initialBackoff: -1 << 63, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 	}
@@ -201,11 +202,18 @@ func assertBackoffRestart(t *testing.T, clock *backoffTestClock, supervisor *bac
 	if got := clock.timers[0].due.Sub(clock.now); got != delay {
 		t.Fatalf("scheduled delay = %v, want %v", got, delay)
 	}
-	clock.advance(delay - time.Nanosecond)
 	if len(supervisor.restarts) != restartCount-1 {
-		t.Fatalf("early restarts = %d, want %d", len(supervisor.restarts), restartCount-1)
+		t.Fatalf("restarts before timer delivery = %d, want %d", len(supervisor.restarts), restartCount-1)
 	}
-	clock.advance(time.Nanosecond)
+	if delay > 0 {
+		clock.advance(delay - time.Nanosecond)
+		if len(supervisor.restarts) != restartCount-1 {
+			t.Fatalf("early restarts = %d, want %d", len(supervisor.restarts), restartCount-1)
+		}
+		clock.advance(time.Nanosecond)
+	} else {
+		clock.advance(0)
+	}
 	if len(supervisor.restarts) != restartCount || supervisor.restarts[restartCount-1] != child {
 		t.Fatalf("restarts = %v, want %d restarts of %v", supervisor.restarts, restartCount, child)
 	}
