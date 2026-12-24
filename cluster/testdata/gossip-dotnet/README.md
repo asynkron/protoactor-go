@@ -31,6 +31,19 @@ go test -tags=dotnet ./cluster/identitylookup/disthash -run '^TestDotNetClusterR
 
 The test uses `disthash.NewDotNetCompatible()` on Go and
 `PartitionActivatorLookup` on .NET. Both use the same partition activator
-actor name. Configure a single hosting member per kind for this setup.
-Placement across multiple hosts of the same kind and activation recovery
-after a member leaves are outside this test's scope.
+actor name and placement algorithm. This request test uses one host per kind.
+
+## Cluster request recovery
+
+The failover test gives the requested kind two hosts on the same runtime.
+After the first request identifies the active host, the test stops that host
+and publishes the resulting topology to the survivors. The same caller
+requests the same identity and checks the surviving host's address, echoed
+payload and header. It runs with both Go and .NET as the caller.
+
+The fixture supplies topology changes explicitly. This test covers activation
+recovery after a member is removed from topology.
+
+```sh
+go test -tags=dotnet ./cluster/identitylookup/disthash -run '^TestDotNetClusterFailover$' -count=1 -v
+```

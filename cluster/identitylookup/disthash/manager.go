@@ -28,12 +28,13 @@ type Manager struct {
 	topologySub    *eventstream.Subscription
 	placementActor *actor.PID
 	activatorName  string
+	newRouting     func() *clustering.Rendezvous
 	stopOnce       sync.Once
 	rdv            atomic.Pointer[clustering.Rendezvous]
 }
 
 func newPartitionManager(c *clustering.Cluster) *Manager {
-	return &Manager{cluster: c, activatorName: PartitionActivatorActorName}
+	return &Manager{cluster: c, activatorName: PartitionActivatorActorName, newRouting: clustering.NewRendezvous}
 }
 
 // Start initializes the manager and begins listening for topology changes.
@@ -82,7 +83,7 @@ func (pm *Manager) onClusterTopology(topology *clustering.ClusterTopology) {
 		}
 	}
 
-	routing := clustering.NewRendezvous()
+	routing := pm.newRouting()
 	routing.UpdateMembers(members)
 	pm.rdv.Store(routing)
 	pm.cluster.Logger().Info("Updated partition routing", slog.Uint64("topology-hash", topology.TopologyHash), slog.Int("members", len(members)))

@@ -9,7 +9,7 @@ import (
 // IdentityLookup resolves cluster identities to actor PIDs using a partition manager.
 type IdentityLookup struct {
 	partitionManager *Manager
-	activatorName    string
+	dotNetCompatible bool
 }
 
 // Get returns the PID for the given cluster identity if it exists.
@@ -33,10 +33,11 @@ func (p *IdentityLookup) RemovePid(clusterIdentity *cluster.ClusterIdentity, pid
 }
 
 // Setup initializes the identity lookup for the given cluster.
-func (p *IdentityLookup) Setup(cluster *cluster.Cluster, _ []string, _ bool) {
-	p.partitionManager = newPartitionManager(cluster)
-	if p.activatorName != "" {
-		p.partitionManager.activatorName = p.activatorName
+func (p *IdentityLookup) Setup(node *cluster.Cluster, _ []string, _ bool) {
+	p.partitionManager = newPartitionManager(node)
+	if p.dotNetCompatible {
+		p.partitionManager.activatorName = "$partition-activator"
+		p.partitionManager.newRouting = cluster.NewDotNetRendezvous
 	}
 	p.partitionManager.Start()
 }
@@ -53,10 +54,9 @@ func New() cluster.IdentityLookup {
 	return &IdentityLookup{}
 }
 
-// NewDotNetCompatible creates a lookup using the actor name expected by
-// Proto.Cluster's PartitionActivatorLookup. Use this constructor on all Go
-// peers and configure one hosting member per kind. Placement agreement for
-// kinds with multiple hosts is outside this mode's compatibility guarantee.
+// NewDotNetCompatible matches Proto.Cluster's PartitionActivatorLookup actor
+// name and placement algorithm. Configure every Go member in a mixed cluster
+// to use this constructor.
 func NewDotNetCompatible() cluster.IdentityLookup {
-	return &IdentityLookup{activatorName: "$partition-activator"}
+	return &IdentityLookup{dotNetCompatible: true}
 }

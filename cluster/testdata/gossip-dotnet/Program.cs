@@ -9,10 +9,12 @@ using Proto.Remote;
 using Proto.Remote.GrpcNet;
 
 var requests = args is ["requests"];
-var provider = new StaticProvider(requests ? new[] { "dotnet-echo" } : Array.Empty<string>());
+var failover = args is ["failover-host"] or ["failover-caller"];
+var hostsEcho = requests || args is ["failover-host"];
+var provider = new StaticProvider(hostsEcho ? new[] { "dotnet-echo" } : Array.Empty<string>());
 var config = ClusterConfig.Setup("interop", provider,
-    requests ? new PartitionActivatorLookup() : new PartitionIdentityLookup());
-if (requests)
+    requests || failover ? new PartitionActivatorLookup() : new PartitionIdentityLookup());
+if (hostsEcho)
 {
     config = config.WithClusterKind("dotnet-echo", Props.FromFunc(context =>
     {
@@ -30,6 +32,11 @@ await cluster.StartMemberAsync();
 try
 {
     Console.WriteLine($"READY {system.Id} {system.Address}");
+    if (failover)
+    {
+        await RunFailoverAsync(cluster, provider.Self);
+        return;
+    }
     var fields = (await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)))!.Split(' ');
     var peer = new Member { Id = fields[0], Host = fields[1], Port = int.Parse(fields[2]) };
     if (requests) peer.Kinds.Add("go-echo");
@@ -86,6 +93,42 @@ try
 finally
 {
     await cluster.ShutdownAsync();
+}
+
+static async Task RunFailoverAsync(Cluster cluster, Member self)
+{
+    while (await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)) is { } line)
+    {
+        var fields = line.Split(' ');
+        switch (fields[0])
+        {
+            case "topology":
+                var members = new List<Member> { self };
+                for (var i = 1; i < fields.Length; i += 4)
+                {
+                    var peer = new Member { Id = fields[i], Host = fields[i + 1], Port = int.Parse(fields[i + 2]) };
+                    if (fields[i + 3] != "-") peer.Kinds.Add(fields[i + 3].Split(','));
+                    members.Add(peer);
+                }
+                cluster.MemberList.UpdateClusterTopology(members);
+                Console.WriteLine("JOINED failover");
+                break;
+            case "request":
+                using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15)))
+                {
+                    var request = new Proto.MessageEnvelope(PID.FromAddress(self.Address, fields[2]), null,
+                        Proto.MessageHeader.Empty.With("interop", fields[3]));
+                    var reply = await cluster.RequestAsync<PID>(fields[1], "go-echo", request, timeout.Token)
+                        ?? throw new InvalidOperationException("No reply from Go");
+                    Console.WriteLine($"REPLY {reply.Address} {reply.Id}");
+                }
+                break;
+            case "stop":
+                return;
+            default:
+                throw new InvalidOperationException($"Unexpected command: {line}");
+        }
+    }
 }
 
 sealed class StaticProvider(string[] kinds) : IClusterProvider

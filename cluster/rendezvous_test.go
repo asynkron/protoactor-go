@@ -28,3 +28,28 @@ func Benchmark_Rendezvous_Get(b *testing.B) {
 		})
 	}
 }
+
+func TestDotNetRendezvousPlacement(t *testing.T) {
+	first := &Member{Id: "first", Host: "127.0.0.1", Port: 8001, Kinds: []string{"echo"}}
+	second := &Member{Id: "second", Host: "127.0.0.1", Port: 8002, Kinds: []string{"echo"}}
+	members := Members{first, second}
+	identity := NewClusterIdentity("alpha", "echo")
+
+	// Proto.Cluster's RendezvousFast places this identity on the second host.
+	compatible := NewDotNetRendezvous()
+	compatible.UpdateMembers(members)
+	if got := compatible.GetByClusterIdentity(identity); got != second.Address() {
+		t.Fatalf(".NET placement = %q, want %q", got, second.Address())
+	}
+
+	native := NewRendezvous()
+	native.UpdateMembers(members)
+	if got := native.GetByClusterIdentity(identity); got != first.Address() {
+		t.Fatalf("native placement = %q, want %q", got, first.Address())
+	}
+
+	compatible.UpdateMembers(Members{first})
+	if got := compatible.GetByClusterIdentity(identity); got != first.Address() {
+		t.Fatalf("placement after host removal = %q, want %q", got, first.Address())
+	}
+}
