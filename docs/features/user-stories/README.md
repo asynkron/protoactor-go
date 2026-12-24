@@ -5,7 +5,8 @@ This directory records the stories belonging to the bounded
 `F1-US1.md`. `F2` owns [F2-US1](F2-US1.md), reusable child Props with middleware
 propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
 across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
-scheduling. Feature IDs use `F` followed by a positive integer.
+scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
+Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
 Keep published feature and story IDs stable. Never renumber or reuse removed
@@ -18,6 +19,9 @@ current inventory and available all-ref history, which contained only F1/F2
 additions and no removed identities.
 F4/F4-US1 were allocated on 2026-12-24 after rechecking the current inventory
 and available all-ref history, which contained only F1-F3 and no removed IDs.
+F5/F5-US1 were allocated on 2026-12-24 after rechecking the current inventory
+and available all-ref history; no F5 or later allocation or removed identity
+was found in that bounded review.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
 `schema_version`, `generated_from` (`docs/features/features.json`),
@@ -84,3 +88,10 @@ clamped priorities, FIFO within priorities, and original envelope identity,
 payload, sender and headers for both Goring and MPSC backends. This is inspected
 test source, not an execution receipt. Mailbox registration is source-reviewed;
 actor delivery, concurrent scheduling and fairness remain outside mapped coverage.
+
+The supervision retry feature is `background` and F5-US1 is `current`. The four
+mapped `TestExponentialBackoffStrategy_*` declarations directly observe child
+restart requests with a controlled clock, covering progression, inactivity,
+pending failures and duration bounds. These are inspected test sources, not
+execution receipts. Real timers, end-to-end actor recovery, concurrent failures
+and random-distribution statistics remain outside mapped coverage.
