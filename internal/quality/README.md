@@ -77,5 +77,9 @@ local profile may remain from an earlier successful run.
 The root `coverage-evidence.json` declares the portable worker command.
 Faktorial sets `FAKTORIAL_COVERAGE_OUTPUT_DIR` for each revision. The worker
 reads `coverage-native/go-coverprofile.out` inside that directory and binds
-the measurement to the checked-out revision. The coverage pass leaves
-ordinary test evidence and tracked source files alone.
+the measurement to the checked-out revision. The same instrumented run
+supplies optional test statistics for coverage. A complete stream with
+failing tests records their package and test names, then rejects the
+profile. An incomplete stream or failed service cleanup supplies no
+test statistics. The coverage pass neither runs ordinary quality nor
+changes tracked source files.
