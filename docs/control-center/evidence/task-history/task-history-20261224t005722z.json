@@ -1,0 +1,156 @@
+{
+  "data": [
+    {
+      "task_id": "fk136",
+      "updated_at": "2026-12-23T19:27:46.963512Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T19:22:14.025659234Z",
+      "closed_at": "2026-12-23T19:27:36.0705513Z",
+      "execution_generation": 2
+    },
+    {
+      "task_id": "fk139",
+      "updated_at": "2026-12-23T19:37:53.093776Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T19:32:14.050134627Z",
+      "closed_at": "2026-12-23T19:37:42.6165873Z",
+      "execution_generation": 2
+    },
+    {
+      "task_id": "gh1133",
+      "updated_at": "2026-12-23T20:18:39.203429Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": false,
+      "created_at": "2024-12-23T11:34:01Z",
+      "closed_at": "2026-12-23T20:18:33Z",
+      "execution_generation": 3,
+      "pr": 1405
+    },
+    {
+      "task_id": "fk143",
+      "updated_at": "2026-12-23T20:59:49.671422Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": false,
+      "created_at": "2026-12-23T20:17:03.219637248Z",
+      "closed_at": "2026-12-23T20:59:39.2509373Z",
+      "execution_generation": 2,
+      "pr": 1406
+    },
+    {
+      "task_id": "fk146",
+      "updated_at": "2026-12-23T21:47:23.191315Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T21:32:14.045326145Z",
+      "closed_at": "2026-12-23T21:47:22.2872626Z",
+      "execution_generation": 2
+    },
+    {
+      "task_id": "fk145",
+      "updated_at": "2026-12-23T21:54:14.846721Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T21:27:13.959704638Z",
+      "closed_at": "2026-12-23T21:54:14.1040432Z",
+      "execution_generation": 2,
+      "pr": 1407
+    },
+    {
+      "task_id": "fk147",
+      "updated_at": "2026-12-23T22:48:18.012484Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T22:42:14.045478747Z",
+      "closed_at": "2026-12-23T22:48:17.0909264Z",
+      "execution_generation": 2
+    },
+    {
+      "task_id": "fk149",
+      "updated_at": "2026-12-23T23:59:04.557254Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": true,
+      "created_at": "2026-12-23T23:02:13.977234735Z",
+      "closed_at": "2026-12-23T23:59:03.6493383Z",
+      "execution_generation": 2,
+      "pr": 1409
+    },
+    {
+      "task_id": "fk153",
+      "updated_at": "2026-12-24T00:33:26.109186Z",
+      "state": "open",
+      "list_state": "open",
+      "detail_state": "open",
+      "stored_state": "open",
+      "automation_child": true,
+      "created_at": "2026-12-23T23:52:14.0337019Z",
+      "closed_at": null,
+      "execution_generation": 1
+    },
+    {
+      "task_id": "gh1279",
+      "updated_at": "2026-12-24T00:43:19.323386Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": false,
+      "created_at": "2026-01-16T21:11:15Z",
+      "closed_at": "2026-12-24T00:43:14Z",
+      "execution_generation": 4
+    },
+    {
+      "task_id": "gh1273",
+      "updated_at": "2026-12-24T00:43:25.504786Z",
+      "state": "closed",
+      "list_state": "closed",
+      "detail_state": "closed",
+      "stored_state": "closed",
+      "automation_child": false,
+      "created_at": "2026-01-16T11:07:51Z",
+      "closed_at": "2026-12-24T00:43:20Z",
+      "execution_generation": 4
+    }
+  ],
+  "limitations": "Latest task versions only. A task may have closed before this interval. A PR reference does not establish a merge.",
+  "observed_at": "2026-12-24T00:57:22.505919499Z",
+  "query": {
+    "after_utc": "2026-12-23T18:38:56.556762499Z",
+    "clock": "request UTC",
+    "excluded": [
+      "fact producers",
+      "delivery notices",
+      "question notices",
+      "build clarifications"
+    ],
+    "through_utc": "2026-12-24T00:57:22.505919499Z",
+    "tool": "list_tasks and get_task"
+  },
+  "schema_version": "task-history.v1",
+  "source": "task-history"
+}
