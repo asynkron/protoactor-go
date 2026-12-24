@@ -1,20 +1,20 @@
-# Actor CPU, allocation and live-heap profiles
+# Linked actor profiles and sanitized summaries
 
 Use the clean normal clone and Go/Git prerequisites in
 [actor baselines](actor-baselines.md). Commit source first. A linked worktree
 needs the documented disposable clone because Go VCS stamping requires a `.git`
-directory. Both nested modules measure their local `../..` replacement and
-check source identity before and after each run. Agents hand all execution to
+directory. Both nested modules retain their local `../..` replacement and
+check source identity before and after each run. Agents hand execution to
 Faktorial's native quality verifier.
 
 ## Repeatable commands
 
-Create a private artifact directory **outside every checkout**. The following
-PowerShell commands run separate bounded processes using exactly the same
-resolved measure parameters within each workload. Set `GOWORK=off`, clear
-`GOFLAGS`, and use the same hardware and Go toolchain. Each output file must be
-new; the runner never overwrites an artifact. On Windows, restrict the directory
-ACL to the verifier/operator account; Unix artifact files use mode 0600.
+Create a private artifact directory **outside every checkout**. These PowerShell
+commands launch separate bounded processes with matching fixed parameters for
+each workload. Use the same hardware and Go toolchain; set `GOWORK=off` and clear
+`GOFLAGS`. Every output must be new: the runner never overwrites a file. On
+Windows restrict the directory ACL to the verifier/operator account; Unix
+artifact files use mode 0600. Nothing uploads raw artifacts automatically.
 
 ```powershell
 $env:GOWORK = 'off'
@@ -36,115 +36,112 @@ Ping resolves to 1000000 round trips/client, four clients, batch 100, mailbox
 one tree, divisor 10, throughput 300, GOMAXPROCS 2. Both have one warm-up, five
 measured iterations and a five-minute workload deadline, followed by bounded
 joined cleanup and collector finalization. Parameters are recorded in every
-manifest. For larger captures, increase repeats in **all three matching runs**
-within the documented bounds; never silently rerun until an assertion passes.
+manifest. For larger captures increase repeats in **all three matching runs**
+within the documented bounds. Adequacy must be assessed from samples, never
+assumed from elapsed time or a successful capture.
 
-`-blockprof=<new-external-file>` still selects block profiling for ping, and is
-also available for spawn presets. Use only one collector per process; combining profiling with `-instrumented` is rejected. Original
-no-preset CPU/block (ping) and CPU/heap (spawn) usage remains available; those
-legacy paths do not emit the new manifest/summary contract.
+`-blockprof=<new-external-file>` remains available for ping and also works for
+spawn presets. Use one collector per fresh process; combinations and profiling
+with `-instrumented` telemetry are rejected. Original no-preset CPU/block (ping)
+and CPU/heap (spawn) usage remains available; those legacy paths do not emit
+the linked artifact contract. Ping's new memory flag requires a preset, as does
+spawn's new block flag.
 
-## Capture interpretation
+## Scope and sampling
 
-Baseline mode keeps its existing timing/work accounting, with no profiler or
+Baseline keeps its existing timing/work accounting, without a collector or
 forced GC. CPU uses runtime/pprof's fixed 100 Hz sampler, started immediately
 before the shared runner and stopped/joined on return. CPU and block include
-warm-up, setup, measured work, joined teardown, actor system shutdown and runner
-overhead between iterations. They are **not** restricted to the manifest's
-summed `elapsed_ns` measured intervals. Block uses rate 1 ns.
+warm-up, setup, measured work, joined teardown, actor system shutdown, runner
+overhead between iterations and collector overhead. They are **not** restricted
+to the summed `elapsed_ns` measured intervals. Block uses rate 1 ns. Allocation
+and timing overhead from collection must not be interpreted as a speedup.
 
 Memory keeps the runtime's unchanged process sampling rate (normally 524288
-bytes, recorded along with the actual pprof period). Changing MemProfileRate
-after startup would misrepresent early allocations, so this runner does not
-provide such a flag. After every iteration and all joined cleanup, it forces
-GC and writes the heap before summary generation. `alloc_objects`/`alloc_space`
-are **process-lifetime cumulative** estimated object counts/bytes, including
+bytes, recorded as `memory_rate_bytes`). Changing MemProfileRate after startup
+would misrepresent early allocations; this runner provides no such flag.
+After all iterations and joined cleanup, it forces GC and writes the heap
+before manifest encoding. `alloc_objects`/`alloc_space` represent
+**process-lifetime cumulative** estimated object counts/bytes, including
 startup, source attestation, runner and warm-up. They are not measured-phase
-deltas. `inuse_objects`/`inuse_space` are estimated live object counts/bytes at
-that post-cleanup GC point. Go's memory profiler may lag by up to two GC cycles. They are not peak working set and may include
-runtime caches or global pools. Sampled heap values are scaled estimates, not
-an exact allocation census. Do not compare profiled elapsed time to baseline
-as a speedup or add costs from allocation and live-heap types together.
+deltas. `inuse_objects`/`inuse_space` represent estimated live object counts/bytes
+at the post-cleanup GC sampling point. Go's memory profiler may lag by up to two
+GC cycles; this is the runtime's available heap snapshot, not an exact census
+or peak working set. Runtime caches and global pools may remain. Keep allocation
+and in-use sample types separate; do not add them together.
 
-## Capture and analysis boundaries
+## Artifact linkage and failures
 
-The capture owner first finalizes and hashes bytes using the
-[profile-artifact.v1.schema.json](profile-artifact.v1.schema.json) contract.
-Its `captured` status establishes finalization only, without claiming sample
-adequacy. The preset CLI then independently analyzes those finalized bytes and
-emits the linked sanitized summary below. Fact staging requires the summary's
-`valid` status; a captured artifact alone cannot publish a healthy fact.
-Capture and summary analysis live in separate source files so collector lifecycle
-and sample interpretation retain distinct responsibilities.
+The capture owner first finalizes bytes using
+[profile-artifact.v1.schema.json](profile-artifact.v1.schema.json). It repeats the
+manifest `run_id` and the actual attested `environment.git_sha`, and records
+kind, scope, sampling settings, SHA-256 and byte count. The digest identifies
+the private artifact without publishing its path. Hashing follows successful
+writes and is finalized only after the collector and output close successfully.
+No filenames, mappings, labels or local paths enter this metadata.
 
-The optional manifest file is written and closed before stdout is emitted.
-An output failure marks stdout's manifest and profile as failed without exposing
-private diagnostics. Require a zero exit and a successful manifest, rather than
-accepting partial output.
+`captured` means bytes were finalized, **not** that samples are valid or
+sufficient for analysis. There are no costs or hotspot claims in this capture
+contract. The preset CLI independently analyzes the finalized artifact against
+its manifest and emits a [sanitized summary](profile-summary.v1.schema.json)
+in `manifest.profile`. Missing, corrupt, empty-sample or undersampled inputs
+fail that analysis and the CLI run. Fact staging requires `valid` analysis;
+a captured artifact alone cannot publish a healthy fact. Never infer zero cost
+or a speedup from missing samples. A zero-byte output or collector write/short
+write/close failure produces `capture_failed` with no artifact digest. Workload,
+cleanup or post-run source-identity failure marks a finalized artifact
+`workload_failed` and fails the manifest. Its bytes may remain for private
+diagnosis, but must not be treated as a successful workload capture.
 
-## Linked sanitized summary
+Manifest file write/close failures return an error and emit failed status with
+`output_failed` metadata on stdout where possible. Stdout errors also return
+an error. Configuration, collector-start and initial source-attestation failures
+return before execution. **Require a zero process exit, successful manifest and
+`valid` summary together for preset CLI runs.** Capture-only manifests retain
+the `captured` artifact contract. Partial files or a successful-looking manifest
+from an output that later failed to close are not evidence of success. All
+preset capture/manifest paths reject outputs inside the measured checkout,
+including symlinked parents.
 
-The optional `profile` in `protoactor.workload-run.v1` is described by
-[profile-summary.v1.schema.json](profile-summary.v1.schema.json). It repeats the
-manifest `run_id` and attested `git_sha`, records kind, scope, sampling settings,
-actual period, raw-artifact SHA-256 and byte count. The digest safely identifies
-the private artifact without publishing its path. Every sample type gets its
-own units, exact sum of profile values, positive stack-record count and up to
-ten functions sorted by cumulative cost, flat cost, then name. Flat cost belongs
-to the leaf (including innermost inline frames); cumulative cost counts a
-function once per sample even when recursive. Cumulative rows overlap and must
-not be summed to estimate total cost. The bounded top list need not contain all
-flat cost.
+## Analyze existing artifacts
 
-Only recognized source namespaces/symbol characters survive; others aggregate
-as `[other]`. Missing symbols aggregate as `[unknown]`. Raw labels, function
-filenames, addresses, mappings, binary names and parser diagnostics are omitted.
-These are exploratory hotspots, not proof of a statistically significant ranking.
+Use the independent [sanitized summary command](profile-summaries.md) with an
+existing finalized artifact and its original successful run manifest, containing
+either capture metadata or an analyzed summary. It verifies
+linkage and sampling before emitting costs, reports invalid/insufficient captures
+explicitly, and keeps allocation and live-heap metrics separate.
 
-Missing files, corrupt encodings/sample types, empty captures, disabled sampling,
-write/close failures and undersampling are explicit errors. A valid CPU capture
-requires at least 20 sampled ticks and positive CPU cost. Allocation metrics each
-require at least ten positive stack records; each live-heap and block metric
-requires at least one. These are capture-adequacy floors, not confidence bounds
-or performance thresholds. Invalid/insufficient summaries omit metrics, never
-claim zero cost, fail the manifest and exit nonzero. A workload, cleanup or
-source-identity failure also prevents successful profile evidence. Artifacts
-above 64 MiB are unavailable to the bounded summarizer; decoded protobuf is
-bounded to 64 MiB too.
+## Verification, retention and cleanup
 
-## Inspection, verification and retention
+Deterministic capture-boundary tests check finalized byte digests/run linkage,
+sampling settings, workload/finalization/output failures and exclusive external
+outputs. Existing runner and workload tests retain accounting, cancellation and
+joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
+repository/service-backed tests and both nested-module tests. The base branch's
+native profile evidence adapter builds each executable privately in the owned
+clean candidate clone, runs the matched baseline, CPU and memory commands above
+and block smoke captures, then checks manifest identity and completed work.
+It independently recomputes artifact digests, sample totals, positive record
+counts and reported flat/cumulative costs from decoded profiles. It runs
+`go tool pprof -top` separately for every sample type with explicit units and
+retains only numeric columns and sanitized functions. It also checks immutable
+fact staging for valid CPU and memory summaries. No current-candidate adequacy,
+hotspot ranking or acceptance result is asserted by this documentation.
 
-For **private local inspection only**, use these views on each workload's files:
+For private inspection, use `go tool pprof -top -sample_index=cpu <cpu-artifact>`
+and separate `alloc_space`, `alloc_objects`, `inuse_space`, `inuse_objects` views
+of each memory artifact. Raw pprof output may disclose paths or machine data;
+do not paste it into public facts. Native quality logs retain sanitized commands,
+manifests and tables. `actor-profiles-*.json` under
+`FAKTORIAL_QUALITY_EVIDENCE_DIR` (or a new OS temporary directory when unset)
+retains the same evidence, including matching baseline manifests. Native quality
+removes private profiles and executables on both success and failure.
 
-```powershell
-go tool pprof -top -sample_index=cpu "$profileDirectory/ping-cpu.pprof"
-go tool pprof -top -sample_index=alloc_space "$profileDirectory/ping-memory.pprof"
-go tool pprof -top -sample_index=alloc_objects "$profileDirectory/ping-memory.pprof"
-go tool pprof -top -sample_index=inuse_space "$profileDirectory/ping-memory.pprof"
-go tool pprof -top -sample_index=inuse_objects "$profileDirectory/ping-memory.pprof"
-```
-
-Repeat with `spawn-cpu.pprof` and `spawn-memory.pprof`. Raw pprof output can
-disclose local paths or machine data; never paste it into public facts. The
-native quality runner builds each executable privately in its existing clean
-candidate clone, runs the six matched commands above and block smoke captures,
-checks manifest identity/work, recomputes artifact digests, every sample total,
-positive record counts and each reported flat/cumulative cost independently
-from decoded profile samples. It executes `go tool pprof -top` for every sample
-type with explicit units and retains only numeric table columns plus sanitized
-functions. The quality log shows the sanitized commands, manifests and top
-tables. `actor-profiles-*.json` under `FAKTORIAL_QUALITY_EVIDENCE_DIR` (or a new
-OS temporary directory when unset) retains the same evidence, including matching
-baseline manifests. Deterministic owner tests exercise missing, corrupt, empty,
-undersampled and invalid-cost cases and known arithmetic/recursion/inline costs.
-Full lint, repository/service tests and both nested-module tests remain in that
-same native gate. No candidate capture or hotspot ranking is asserted here;
-the native run provides measured output for the actual committed revision.
-
-Native quality removes private profiles and executables on both success and
-failure. Manually captured raw profiles/binaries stay in the operator's private
-directory only until inspection/reconciliation completes, then remove that
-explicitly owned directory. Do not commit raw profiles, binaries, generated
-manifests or evidence JSON. Retain sanitized evidence with the task's native
-verification logs; downstream scheduled publication and longer retention policy
-are separate work. There is no automatic upload of raw profiles.
+Keep raw profiles, binaries, generated manifests and run evidence outside Git
+and public task facts. Retain private artifacts only until inspection or failure
+diagnosis completes, then remove the explicitly owned artifact directory and
+any manually built binaries. On Windows first inspect the resolved absolute
+directory and ensure it is the one created above before using
+`Remove-Item -LiteralPath $profileDirectory -Recurse`. Retain only sanitized
+evidence in task logs. Scheduled publication and longer retention policy belong
+to downstream work.

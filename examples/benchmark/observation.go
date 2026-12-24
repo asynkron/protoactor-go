@@ -166,16 +166,16 @@ func validateObservationProfile(p ProfileSummary, m Manifest) (ProfileSummary, e
 		return ProfileSummary{}, errors.New("profile validity or manifest linkage is missing")
 	}
 	want := []struct{ kind, unit string }{{"samples", "count"}, {"cpu", "nanoseconds"}}
-	scope := "collector start through warm-up, iteration setup, work, joined teardown and inter-iteration runner overhead"
+	scope := collectorScope
 	if p.Kind == "cpu" {
 		if p.Sampling != (ProfileSampling{CPUHz: 100, PeriodType: "cpu", PeriodUnit: "nanoseconds", Period: 10000000}) {
 			return ProfileSummary{}, errors.New("invalid CPU sampling")
 		}
 	} else if p.Kind == "memory" {
 		want = []struct{ kind, unit string }{{"alloc_objects", "count"}, {"alloc_space", "bytes"}, {"inuse_objects", "count"}, {"inuse_space", "bytes"}}
-		scope = "process-lifetime cumulative allocations, including startup and warm-up; live heap after all iterations and joined cleanup, forced GC, before summary generation; not measured-phase deltas"
+		scope = memoryScope
 		if p.Sampling.MemoryRateBytes < 1 || p.Sampling.Period != int64(p.Sampling.MemoryRateBytes) || p.Sampling.PeriodType != "space" || p.Sampling.PeriodUnit != "bytes" ||
-			p.Sampling.CPUHz != 0 || p.Sampling.BlockRateNS != 0 || p.Sampling.HeapPoint != "after all iterations and joined cleanup; forced GC; before summary generation" {
+			p.Sampling.CPUHz != 0 || p.Sampling.BlockRateNS != 0 || p.Sampling.HeapPoint != memoryHeapPoint {
 			return ProfileSummary{}, errors.New("invalid memory sampling or heap capture point")
 		}
 	} else {

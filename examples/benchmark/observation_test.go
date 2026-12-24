@@ -26,7 +26,7 @@ func observationManifest() Manifest {
 func observationCPU(t *testing.T) Manifest {
 	t.Helper()
 	m := observationManifest()
-	p := SummarizeProfile(writeKnownProfile(t, knownCPUProfile()), "cpu")
+	p := summarizeKnownProfile(t, knownCPUProfile(), "cpu")
 	p.RunID, p.Revision, p.Sampling.CPUHz = m.RunID, m.Environment.GitSHA, 100
 	m.Profile = &p
 	return m
@@ -168,10 +168,10 @@ func TestObservationRejectsIncompleteEvidenceWithoutWriting(t *testing.T) {
 
 func TestObservationMemoryPreservesSampleTypesAndOwnsItsProjection(t *testing.T) {
 	m := observationManifest()
-	p := SummarizeProfile(writeKnownProfile(t, knownMemoryProfile()), "memory")
+	p := summarizeKnownProfile(t, knownMemoryProfile(), "memory")
 	p.RunID, p.Revision = m.RunID, observationRevision
 	p.Sampling.MemoryRateBytes = 524288
-	p.Sampling.HeapPoint = "after all iterations and joined cleanup; forced GC; before summary generation"
+	p.Sampling.HeapPoint = memoryHeapPoint
 	m.Profile = &p
 	o, err := PrepareObservation(m, observationRevision)
 	if err != nil {

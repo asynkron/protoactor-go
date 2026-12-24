@@ -227,21 +227,7 @@ func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration
 	} else if capture != nil {
 		m, runErr = capture.run(ctx, c, environment, iteration)
 		if m.Profile.Status == "captured" {
-			summary := SummarizeProfile(capture.path, capture.kind)
-			if summary.Status == "valid" && (summary.ArtifactSHA256 != m.Profile.ArtifactSHA256 ||
-				summary.ArtifactBytes != m.Profile.ArtifactBytes ||
-				capture.kind == "cpu" && summary.Sampling.Period != 10000000 ||
-				capture.kind == "memory" && summary.Sampling.Period != int64(capture.sampling.MemoryRateBytes) ||
-				capture.kind == "block" && summary.Sampling.Period != 1) {
-				summary.Status, summary.Metrics = "corrupt", nil
-			}
-			summary.RunID, summary.Revision = m.RunID, environment.GitSHA
-			summary.Sampling.CPUHz = capture.sampling.CPUHz
-			summary.Sampling.MemoryRateBytes = capture.sampling.MemoryRateBytes
-			summary.Sampling.BlockRateNS = capture.sampling.BlockRateNS
-			if capture.kind == "memory" {
-				summary.Sampling.HeapPoint = "after all iterations and joined cleanup; forced GC; before summary generation"
-			}
+			summary := SummarizeProfile(capture.path, m)
 			m.Profile = &summary
 			if summary.Status != "valid" {
 				runErr = errors.Join(runErr, errors.New("profile capture: "+summary.Status))

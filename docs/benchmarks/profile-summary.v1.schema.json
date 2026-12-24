@@ -3,16 +3,16 @@
   "title": "Proto.Actor profile summary v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "run_id", "git_sha", "kind", "status", "scope", "sampling"],
+  "required": ["schema_version", "status", "sampling"],
   "properties": {
     "schema_version": {"const": "protoactor.profile-summary.v1"},
     "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
     "git_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
     "kind": {"enum": ["cpu", "memory", "block"]},
-    "status": {"enum": ["valid", "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "output_failed", "unsupported"]},
+    "status": {"enum": ["valid", "invalid_manifest", "artifact_mismatch", "sampling_mismatch", "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "output_failed", "unsupported"]},
     "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "artifact_bytes": {"type": "integer", "minimum": 1},
-    "scope": {"type": "string", "minLength": 1},
+    "scope": {"enum": ["collector start through warm-up, iteration setup, work, joined teardown and inter-iteration runner overhead; includes collector overhead", "process-lifetime cumulative allocations, including startup, warm-up and collector overhead; live heap after all iterations and joined cleanup, forced GC; not measured-phase deltas or peak heap"]},
     "sampling": {
       "type": "object",
       "additionalProperties": false,
@@ -23,7 +23,7 @@
         "period_type": {"enum": ["cpu", "space", "contentions"]},
         "period_unit": {"enum": ["nanoseconds", "bytes", "count"]},
         "period": {"type": "integer", "minimum": 1},
-        "heap_point": {"type": "string", "minLength": 1}
+        "heap_point": {"const": "after all iterations and joined cleanup; forced GC; before artifact hashing and manifest encoding"}
       }
     },
     "metrics": {
@@ -53,6 +53,9 @@
     }
   },
   "allOf": [
-    {"if": {"properties": {"status": {"const": "valid"}}}, "then": {"required": ["artifact_sha256", "artifact_bytes", "metrics"]}, "else": {"not": {"required": ["metrics"]}}}
+    {"if": {"properties": {"status": {"const": "valid"}}}, "then": {"required": ["run_id", "git_sha", "kind", "scope", "artifact_sha256", "artifact_bytes", "metrics"], "properties": {"sampling": {"required": ["period_type", "period_unit", "period"]}}}, "else": {"not": {"required": ["metrics"]}}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "cpu"}}}, "then": {"properties": {"metrics": {"minItems": 2, "maxItems": 2, "prefixItems": [{"properties": {"type": {"const": "samples"}, "unit": {"const": "count"}}}, {"properties": {"type": {"const": "cpu"}, "unit": {"const": "nanoseconds"}}}]}}}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "memory"}}}, "then": {"properties": {"metrics": {"minItems": 4, "maxItems": 4, "prefixItems": [{"properties": {"type": {"const": "alloc_objects"}, "unit": {"const": "count"}}}, {"properties": {"type": {"const": "alloc_space"}, "unit": {"const": "bytes"}}}, {"properties": {"type": {"const": "inuse_objects"}, "unit": {"const": "count"}}}, {"properties": {"type": {"const": "inuse_space"}, "unit": {"const": "bytes"}}}]}}}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "block"}}}, "then": {"properties": {"metrics": {"minItems": 2, "maxItems": 2, "prefixItems": [{"properties": {"type": {"const": "contentions"}, "unit": {"const": "count"}}}, {"properties": {"type": {"const": "delay"}, "unit": {"const": "nanoseconds"}}}]}}}}
   ]
 }
