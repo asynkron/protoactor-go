@@ -59,7 +59,7 @@ type (
 	Snapshot struct{ protoMsg }
 )
 
-func (m *protoMsg) ProtoReflect() protoreflect.Message { return (*message)(m) }
+func (p *protoMsg) ProtoReflect() protoreflect.Message { return (*message)(p) }
 
 type message protoMsg
 
