@@ -59,26 +59,9 @@ func LocalEnvironment(ctx context.Context) (Environment, string, error) {
 	if !ok {
 		return Environment{}, "", errors.New("Go build metadata unavailable")
 	}
-	var revision, modified, replacement string
-	for _, setting := range info.Settings {
-		switch setting.Key {
-		case "-race", "-cover", "-asan", "-msan":
-			if setting.Value == "true" {
-				return Environment{}, "", errors.New("instrumented executable cannot report baseline mode")
-			}
-		case "vcs.revision":
-			revision = setting.Value
-		case "vcs.modified":
-			modified = setting.Value
-		}
-	}
-	for _, dependency := range info.Deps {
-		if dependency.Path == "github.com/asynkron/protoactor-go" && dependency.Replace != nil && dependency.Replace.Version == "" {
-			replacement = dependency.Replace.Path
-		}
-	}
-	if revision == "" || modified != "false" || replacement == "" {
-		return Environment{}, "", errors.New("baseline requires clean VCS metadata and the local library replacement; use go run -buildvcs=true . from the example module")
+	revision, replacement, err := buildSource(info)
+	if err != nil {
+		return Environment{}, "", err
 	}
 	root, err := git(ctx, ".", "rev-parse", "--show-toplevel")
 	if err != nil {
@@ -100,6 +83,40 @@ func LocalEnvironment(ctx context.Context) (Environment, string, error) {
 		return Environment{}, "", err
 	}
 	return Environment{GitSHA: revision, GoVersion: runtime.Version(), OS: runtime.GOOS, Arch: runtime.GOARCH, CPU: cpuDescription(ctx), LogicalCPUs: runtime.NumCPU()}, root, nil
+}
+
+func buildSource(info *debug.BuildInfo) (revision, replacement string, err error) {
+	var modified string
+	for _, setting := range info.Settings {
+		switch setting.Key {
+		case "-race", "-cover", "-asan", "-msan":
+			if setting.Value == "true" {
+				return "", "", errors.New("instrumented executable cannot report baseline mode")
+			}
+		case "vcs.revision":
+			revision = setting.Value
+		case "vcs.modified":
+			modified = setting.Value
+		}
+	}
+	for _, dependency := range info.Deps {
+		// Go's build metadata serializes versionless local modules as
+		// "(devel)". The resolved filesystem identity is checked separately.
+		if dependency.Path == "github.com/asynkron/protoactor-go" && dependency.Replace != nil &&
+			(dependency.Replace.Version == "" || dependency.Replace.Version == "(devel)") {
+			replacement = dependency.Replace.Path
+		}
+	}
+	if revision == "" {
+		return "", "", errors.New("executable VCS revision missing; use go run -buildvcs=true . from the example module")
+	}
+	if modified != "false" {
+		return "", "", errors.New("executable lacks clean VCS metadata; build from a clean checkout with -buildvcs=true")
+	}
+	if replacement == "" {
+		return "", "", errors.New("executable lacks the versionless local library replacement")
+	}
+	return revision, replacement, nil
 }
 
 func cpuDescription(ctx context.Context) string {
