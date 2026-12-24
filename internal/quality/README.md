@@ -73,6 +73,14 @@ parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
+Smoke scenarios build each workload once with read-only module resolution and
+VCS stamping in the clean candidate clone, then launch that private executable
+in a fresh process for every baseline and telemetry scenario. This avoids
+repeated `go run` build/link overhead within the native command budget. Workload
+parameters, scenario counts, source attestation and validators are unchanged.
+Build failure fails the gate; executables are removed with joined cleanup on
+every exit. Logged workload executable names are sanitized replay placeholders.
+
 The same clean candidate clone also owns matched measure baseline/CPU/memory
 runs for both actor workloads and separate block smoke runs. Native profile
 acceptance uses one warm-up and one measured iteration at the full measure
