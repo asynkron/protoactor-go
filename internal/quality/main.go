@@ -124,7 +124,6 @@ func (r *results) run(environment []string) error {
 	if raceReport.Counts.Failed > 0 {
 		problems = append(problems, fmt.Errorf("race tests: %d failed", raceReport.Counts.Failed))
 	}
-	fmt.Printf("Race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
@@ -132,6 +131,16 @@ func (r *results) run(environment []string) error {
 	}
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
+	}
+	// Keep phase results after verbose benchmark output so retained log tails
+	// include the race outcome and the identities of skipped tests.
+	fmt.Printf("Race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
+	for _, report := range []*results{&raceReport, r} {
+		for _, result := range report.Observations {
+			if result.Status == "skipped" {
+				fmt.Printf("Skipped test: %s %s\n", result.Suite, result.Test)
+			}
+		}
 	}
 	return errors.Join(problems...)
 }
