@@ -3,191 +3,94 @@ package actor
 import (
 	"testing"
 
-	"github.com/stretchr/testify/assert"
-
-	"github.com/asynkron/protoactor-go/internal/queue/goring"
-	"github.com/asynkron/protoactor-go/internal/queue/mpsc"
+	"github.com/stretchr/testify/require"
 )
 
-type Message interface {
-	GetMessage() string
-}
-
-type TestPriorityMessage struct {
-	message  string
+type priorityTestMessage struct {
 	priority int8
 }
 
-type TestMessage struct {
-	message string
+func (m *priorityTestMessage) GetPriority() int8 {
+	return m.priority
 }
 
-func (tpm *TestPriorityMessage) GetPriority() int8 {
-	return tpm.priority
-}
+func TestPriorityQueueOrdering(t *testing.T) {
+	backends := []struct {
+		name     string
+		newQueue func() *priorityQueue
+	}{
+		{"goring", NewPriorityGoringQueue},
+		{"mpsc", NewPriorityMpscQueue},
+	}
+	for _, backend := range backends {
+		t.Run(backend.name, func(t *testing.T) {
+			for _, mixed := range []bool{false, true} {
+				name := "raw"
+				if mixed {
+					name = "mixed envelopes"
+				}
+				t.Run(name, func(t *testing.T) {
+					fixtures := []struct {
+						name    string
+						message interface{}
+						wrap    bool
+					}{
+						{"low envelope", &priorityTestMessage{0}, true},
+						{"below minimum raw", &priorityTestMessage{-128}, false},
+						{"below minimum envelope", &priorityTestMessage{-1}, true},
+						{"low raw", &priorityTestMessage{0}, false},
+						{"default envelope", "wrapped default", true},
+						{"explicit default raw", &priorityTestMessage{4}, false},
+						{"default raw", "raw default", false},
+						{"explicit default envelope", &priorityTestMessage{4}, true},
+						{"high envelope", &priorityTestMessage{7}, true},
+						{"above maximum raw", &priorityTestMessage{127}, false},
+						{"above maximum envelope", &priorityTestMessage{8}, true},
+						{"high raw", &priorityTestMessage{7}, false},
+						{"priority five envelope", &priorityTestMessage{5}, true},
+						{"priority six raw", &priorityTestMessage{6}, false},
+					}
+					q := backend.newQueue()
+					messages := make([]interface{}, len(fixtures))
+					senders := make([]*PID, len(fixtures))
+					for i, fixture := range fixtures {
+						message := fixture.message
+						if mixed && fixture.wrap {
+							senders[i] = &PID{Id: fixture.name}
+							message = &MessageEnvelope{
+								Message: message,
+								Sender:  senders[i],
+								Header:  messageHeader{"test": fixture.name},
+							}
+						}
+						messages[i] = message
+						q.Push(message)
+					}
 
-func (tpm *TestPriorityMessage) GetMessage() string {
-	return tpm.message
-}
-
-func (tm *TestMessage) GetMessage() string {
-	return tm.message
-}
-
-func newTestGoringPriorityQueue() *priorityQueue {
-	return NewPriorityQueue(func() queue {
-		return &unboundedMailboxQueue{
-			userMailbox: goring.New(1),
-		}
-	})
-}
-
-func newTestMpscPriorityQueue() *priorityQueue {
-	return NewPriorityQueue(func() queue {
-		return mpsc.New()
-	})
-}
-
-func TestPushPopGoring(t *testing.T) {
-	q := newTestGoringPriorityQueue()
-	q.Push("hello")
-	res := q.Pop()
-	assert.Equal(t, "hello", res)
-}
-
-func TestPushPopGoringPriority(t *testing.T) {
-	q := newTestGoringPriorityQueue()
-
-	// pushes
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "7 hello",
-			priority: 7,
+					// Higher priorities first; equal (including clamped and default)
+					// priorities retain enqueue order across raw and wrapped messages.
+					for _, i := range []int{8, 9, 10, 11, 13, 12, 4, 5, 6, 7, 0, 1, 2, 3} {
+						got := q.Pop()
+						fixture := fixtures[i]
+						if mixed && fixture.wrap {
+							require.Same(t, messages[i], got, fixture.name)
+							envelope := got.(*MessageEnvelope)
+							if _, ok := fixture.message.(*priorityTestMessage); ok {
+								require.Same(t, fixture.message, envelope.Message, fixture.name)
+							} else {
+								require.Equal(t, fixture.message, envelope.Message, fixture.name)
+							}
+							require.Same(t, senders[i], envelope.Sender, fixture.name)
+							require.Equal(t, messageHeader{"test": fixture.name}, envelope.Header, fixture.name)
+						} else if _, ok := fixture.message.(*priorityTestMessage); ok {
+							require.Same(t, messages[i], got, fixture.name)
+						} else {
+							require.Equal(t, messages[i], got, fixture.name)
+						}
+					}
+					require.Nil(t, q.Pop())
+				})
+			}
 		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "5 hello",
-			priority: 5,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "0 hello",
-			priority: 0,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "6 hello",
-			priority: 6,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestMessage{message: "hello"})
-	}
-
-	// pops in priority order
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "7 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "6 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "5 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "0 hello", res.(Message).GetMessage())
-	}
-}
-
-func TestPushPopMpsc(t *testing.T) {
-	q := newTestMpscPriorityQueue()
-	q.Push("hello")
-	res := q.Pop()
-	assert.Equal(t, "hello", res)
-}
-
-func TestPushPopMpscPriority(t *testing.T) {
-	q := newTestMpscPriorityQueue()
-
-	// pushes
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "7 hello",
-			priority: 7,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "5 hello",
-			priority: 5,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "0 hello",
-			priority: 0,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestPriorityMessage{
-			message:  "6 hello",
-			priority: 6,
-		})
-	}
-
-	for i := 0; i < 2; i++ {
-		q.Push(&TestMessage{message: "hello"})
-	}
-
-	// pops in priority order
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "7 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "6 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "5 hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "hello", res.(Message).GetMessage())
-	}
-
-	for i := 0; i < 2; i++ {
-		res := q.Pop()
-		assert.Equal(t, "0 hello", res.(Message).GetMessage())
 	}
 }
