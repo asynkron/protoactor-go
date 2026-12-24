@@ -47,6 +47,7 @@ type Manifest struct {
 	Warmup        []Sample          `json:"warmup"`
 	Samples       []Sample          `json:"samples"`
 	Telemetry     *TelemetrySummary `json:"telemetry,omitempty"`
+	Profile       *ProfileSummary   `json:"profile,omitempty"`
 }
 
 // Iteration runs one bounded workload, including joined cleanup before return.
@@ -177,34 +178,40 @@ func Ready(ready chan<- struct{}) actor.PropsOption {
 // manifest even when a valid workload fails. Configuration/identity failures
 // return before workload allocation. The optional file is never overwritten.
 func (o *Options) Execute(ctx context.Context, workload string, iteration Iteration, stdout io.Writer) error {
+	return o.ExecuteProfile(ctx, workload, iteration, stdout, ProfileOptions{})
+}
+
+// ExecuteProfile runs an optional single profile mode. Callers must use a fresh
+// process per run; zero options preserve the uninstrumented baseline.
+func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration Iteration, stdout io.Writer, options ProfileOptions) error {
 	c, err := o.Resolve(workload)
 	if err != nil {
 		return err
+	}
+	if o.instrumented && (options.CPUPath != "" || options.MemoryPath != "" || options.BlockPath != "") {
+		return errors.New("use separate processes for profiling and instrumented telemetry")
 	}
 	environment, root, err := LocalEnvironment(ctx)
 	if err != nil {
 		return err
 	}
+	capture, err := prepareCapture(root, options)
+	if err != nil {
+		return err
+	}
+	if capture != nil {
+		defer capture.file.Close()
+	}
 	var file *os.File
 	if o.output != "" {
-		parent, pathErr := filepath.EvalSymlinks(filepath.Dir(o.output))
-		if pathErr != nil {
-			return pathErr
-		}
-		path, pathErr := filepath.Abs(filepath.Join(parent, filepath.Base(o.output)))
-		if pathErr != nil {
-			return pathErr
-		}
-		relative, pathErr := filepath.Rel(root, path)
-		// Different Windows volumes are necessarily outside this checkout.
-		if pathErr != nil && strings.EqualFold(filepath.VolumeName(root), filepath.VolumeName(path)) {
-			return pathErr
-		}
-		if pathErr == nil && relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
-			return errors.New("output must be outside the measured checkout")
-		}
-		file, err = os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		file, err = newPrivateOutput(root, o.output)
 		if err != nil {
+			return err
+		}
+		defer file.Close()
+	}
+	if capture != nil {
+		if err := capture.start(); err != nil {
 			return err
 		}
 	}
@@ -219,17 +226,52 @@ func (o *Options) Execute(ctx context.Context, workload string, iteration Iterat
 	} else {
 		m, runErr = Run(ctx, c, environment, iteration)
 	}
+	if capture != nil {
+		m.Mode = "profiling"
+		m.Profile = capture.finish(m.RunID, environment.GitSHA)
+		if m.Profile.Status != "valid" {
+			runErr = errors.Join(runErr, errors.New("profile capture: "+m.Profile.Status))
+		}
+	}
 	// Recheck source identity after the run. Never label changing source as a
 	// clean measurement, even when all actors completed their work.
 	if checkErr := checkCheckout(ctx, root, environment.GitSHA); checkErr != nil {
 		runErr = errors.Join(runErr, checkErr)
+	}
+	if runErr != nil {
 		m.Status, m.Error = "failed", runErr.Error()
+		if m.Profile != nil && m.Profile.Status == "valid" {
+			m.Profile.Status, m.Profile.Metrics = "workload_failed", nil
+		}
 	}
 	writeErr := json.NewEncoder(stdout).Encode(m)
 	if file != nil {
 		writeErr = errors.Join(writeErr, json.NewEncoder(file).Encode(m), file.Close())
 	}
 	return errors.Join(runErr, writeErr)
+}
+
+func newPrivateOutput(root, output string) (*os.File, error) {
+	parent, err := filepath.EvalSymlinks(filepath.Dir(output))
+	if err != nil {
+		return nil, errors.New("output parent unavailable")
+	}
+	path, err := filepath.Abs(filepath.Join(parent, filepath.Base(output)))
+	if err != nil {
+		return nil, errors.New("output path unavailable")
+	}
+	relative, err := filepath.Rel(root, path)
+	if err != nil && strings.EqualFold(filepath.VolumeName(root), filepath.VolumeName(path)) {
+		return nil, errors.New("output containment unavailable")
+	}
+	if err == nil && relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		return nil, errors.New("output must be outside the measured checkout")
+	}
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	if err != nil {
+		return nil, errors.New("output must be a new private file")
+	}
+	return file, nil
 }
 
 // CheckSampleResult rejects incorrect tree sums before work is acknowledged.

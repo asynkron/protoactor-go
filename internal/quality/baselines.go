@@ -20,10 +20,11 @@ import (
 )
 
 type smokeEvidence struct {
-	Command      []string           `json:"command"`
-	ExpectedExit int                `json:"expected_exit"`
-	Manifest     benchmark.Manifest `json:"manifest"`
-	Exclusion    *exclusionEvidence `json:"mixed_sink_exclusion,omitempty"`
+	Command      []string             `json:"command"`
+	ExpectedExit int                  `json:"expected_exit"`
+	Manifest     benchmark.Manifest   `json:"manifest"`
+	Exclusion    *exclusionEvidence   `json:"mixed_sink_exclusion,omitempty"`
+	Observation  *observationEvidence `json:"publication_input,omitempty"`
 }
 
 type exclusionEvidence struct {
@@ -131,7 +132,25 @@ func runBaselines(environment []string) (err error) {
 				return errors.New("smoke manifests repeat a run ID or measure different revisions")
 			}
 			seen[manifest.RunID] = true
-			evidence = append(evidence, smokeEvidence{Command: append([]string{"go"}, args...), ExpectedExit: expectedExit, Manifest: manifest, Exclusion: exclusion})
+			item := smokeEvidence{Command: append([]string{"go"}, args...), ExpectedExit: expectedExit, Manifest: manifest, Exclusion: exclusion}
+			if repeat == 3 {
+				// Use the real completed run plus the same mixed-service/run
+				// input as the existing collector boundary proof.
+				mixed := manifest
+				summary := *manifest.Telemetry
+				for _, identity := range exclusion.ExcludedIdentities {
+					span, log := summary.Signals.Spans[0], summary.Signals.Logs[0]
+					span.Identity, log.Identity = identity, identity
+					summary.Signals.Spans = append(append([]benchmark.SpanRecord{}, summary.Signals.Spans...), span)
+					summary.Signals.Logs = append(append([]benchmark.LogRecord{}, summary.Signals.Logs...), log)
+				}
+				mixed.Telemetry = &summary
+				item.Observation, err = validateObservationStaging(mixed, revision)
+				if err != nil {
+					return err
+				}
+			}
+			evidence = append(evidence, item)
 			fmt.Printf("Actor workload smoke manifest: %s", output)
 			if exclusion != nil {
 				encoded, err := json.Marshal(exclusion)
@@ -160,9 +179,9 @@ func runBaselines(environment []string) (err error) {
 	err = json.NewEncoder(file).Encode(evidence)
 	err = errors.Join(err, file.Close())
 	if err == nil {
-		fmt.Printf("Baseline smoke evidence: %s\n", filepath.Clean(file.Name()))
+		fmt.Println("Baseline smoke evidence saved: actor-baselines JSON (sanitized)")
 	}
-	return err
+	return errors.Join(err, runProfiles(checkout, revision, environment))
 }
 
 func validateInstrumentedSmoke(workload string, m benchmark.Manifest, outcome string, captured <-chan benchmark.TelemetrySummary) (*exclusionEvidence, error) {

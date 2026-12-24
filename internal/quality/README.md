@@ -63,6 +63,16 @@ parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
+The same clean candidate clone also owns matched measure baseline/CPU/memory
+runs for both actor workloads and separate block smoke runs. It verifies sample
+adequacy, separately reconciles allocation and in-use values and all summary
+costs against raw profiles, and executes pprof top for every sample type.
+Only sanitized commands, manifests and numeric/function top rows are printed
+and saved as `actor-profiles-*.json` in the evidence directory (OS temporary
+fallback). Raw profiles and executables are private and removed on every exit.
+Profile errors fail quality; no timing/speedup comparison is asserted. See
+[actor profiles](../../docs/benchmarks/actor-profiles.md) for scope and retention.
+
 Each actor workload also runs instrumented with export off, then with export to
 an owned local HTTP sink, followed by a 503 sink that must fail with exit 1.
 Quality validates the posted actor spans/logs against
@@ -70,6 +80,15 @@ the manifest, verifies correlation/parentage and sampling counts, and retains
 mixed-service/run exclusion evidence in the same artifact. No schedules or
 extra verifier recipes are involved. See
 [actor telemetry](../../docs/benchmarks/actor-telemetry.md).
+
+Real CPU/memory and successful export-on telemetry outputs also pass through
+the repository publication-input staging boundary. Telemetry includes mixed
+tooling/other-run signals. Retained `publication_input` evidence records
+sanitized output, identical retry reuse and rejection of changed/incomplete
+input with no duplicate artifacts. This does not validate native fact receipts,
+checkpoints or lineage and does not activate collectors. See
+[actor facts](../../docs/benchmarks/actor-facts.md) for the pending platform
+operations, original automation configuration and rollback instructions.
 
 The opt-in [self-termination wait analyzer](../analysis/selfterminate/README.md)
 checks actor `Receive` methods for synchronous waits on their own termination.
