@@ -72,7 +72,7 @@ and in-use sample types separate; do not add them together.
 
 ## Artifact linkage and failures
 
-The optional `profile` in `protoactor.workload-run.v1` is described by
+The capture owner first finalizes bytes using
 [profile-artifact.v1.schema.json](profile-artifact.v1.schema.json). It repeats the
 manifest `run_id` and the actual attested `environment.git_sha`, and records
 kind, scope, sampling settings, SHA-256 and byte count. The digest identifies
@@ -82,8 +82,11 @@ No filenames, mappings, labels or local paths enter this metadata.
 
 `captured` means bytes were finalized, **not** that samples are valid or
 sufficient for analysis. There are no costs or hotspot claims in this capture
-contract. Missing, corrupt, empty-sample or undersampled inputs must be identified
-by subsequent analysis before any costs are published. Never infer zero cost
+contract. The preset CLI independently analyzes the finalized artifact against
+its manifest and emits a [sanitized summary](profile-summary.v1.schema.json)
+in `manifest.profile`. Missing, corrupt, empty-sample or undersampled inputs
+fail that analysis and the CLI run. Fact staging requires `valid` analysis;
+a captured artifact alone cannot publish a healthy fact. Never infer zero cost
 or a speedup from missing samples. A zero-byte output or collector write/short
 write/close failure produces `capture_failed` with no artifact digest. Workload,
 cleanup or post-run source-identity failure marks a finalized artifact
@@ -94,7 +97,8 @@ Manifest file write/close failures return an error and emit failed status with
 `output_failed` metadata on stdout where possible. Stdout errors also return
 an error. Configuration, collector-start and initial source-attestation failures
 return before execution. **Require a zero process exit, successful manifest and
-`captured` artifact together.** Partial files or a successful-looking manifest
+`valid` summary together for preset CLI runs.** Capture-only manifests retain
+the `captured` artifact contract. Partial files or a successful-looking manifest
 from an output that later failed to close are not evidence of success. All
 preset capture/manifest paths reject outputs inside the measured checkout,
 including symlinked parents.
@@ -102,7 +106,8 @@ including symlinked parents.
 ## Analyze existing artifacts
 
 Use the independent [sanitized summary command](profile-summaries.md) with an
-existing finalized artifact and its original successful run manifest. It verifies
+existing finalized artifact and its original successful run manifest, containing
+either capture metadata or an analyzed summary. It verifies
 linkage and sampling before emitting costs, reports invalid/insufficient captures
 explicitly, and keeps allocation and live-heap metrics separate.
 
@@ -112,16 +117,25 @@ Deterministic capture-boundary tests check finalized byte digests/run linkage,
 sampling settings, workload/finalization/output failures and exclusive external
 outputs. Existing runner and workload tests retain accounting, cancellation and
 joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
-repository/service-backed tests and both nested-module tests. This capture
-delivery does not claim real-profile adequacy or hotspot results. Summary
-analysis is linked above; the full native real-profile/pprof evidence adapter
-remains a separate delivery in plan fk210.
+repository/service-backed tests and both nested-module tests. The base branch's
+native profile evidence adapter builds each executable privately in the owned
+clean candidate clone, runs the matched baseline, CPU and memory commands above
+and block smoke captures, then checks manifest identity and completed work.
+It independently recomputes artifact digests, sample totals, positive record
+counts and reported flat/cumulative costs from decoded profiles. It runs
+`go tool pprof -top` separately for every sample type with explicit units and
+retains only numeric columns and sanitized functions. It also checks immutable
+fact staging for valid CPU and memory summaries. No current-candidate adequacy,
+hotspot ranking or acceptance result is asserted by this documentation.
 
 For private inspection, use `go tool pprof -top -sample_index=cpu <cpu-artifact>`
 and separate `alloc_space`, `alloc_objects`, `inuse_space`, `inuse_objects` views
 of each memory artifact. Raw pprof output may disclose paths or machine data;
-do not paste it into public facts. The later evidence adapter owns sanitized
-tables and independent summary reconciliation for both workloads.
+do not paste it into public facts. Native quality logs retain sanitized commands,
+manifests and tables. `actor-profiles-*.json` under
+`FAKTORIAL_QUALITY_EVIDENCE_DIR` (or a new OS temporary directory when unset)
+retains the same evidence, including matching baseline manifests. Native quality
+removes private profiles and executables on both success and failure.
 
 Keep raw profiles, binaries, generated manifests and run evidence outside Git
 and public task facts. Retain private artifacts only until inspection or failure

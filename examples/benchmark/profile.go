@@ -25,32 +25,14 @@ type ProfileOptions struct {
 	BlockPath  string
 }
 
-// ProfileArtifact links finalized bytes to an attested workload run without
-// exposing filenames, mappings, labels or local paths. Captured means finalized,
-// not analyzed: sample validity and adequacy require independent analysis.
-type ProfileArtifact struct {
-	SchemaVersion  string          `json:"schema_version"`
-	RunID          string          `json:"run_id"`
-	Revision       string          `json:"git_sha"`
-	Kind           string          `json:"kind"`
-	Status         string          `json:"status"`
-	ArtifactSHA256 string          `json:"artifact_sha256,omitempty"`
-	ArtifactBytes  int64           `json:"artifact_bytes,omitempty"`
-	Scope          string          `json:"scope"`
-	Sampling       ProfileSampling `json:"sampling"`
-}
-
-// ProfileSampling records collector settings without changing the process's
-// memory sampling rate. HeapPoint describes the explicit GC and sampling point.
-type ProfileSampling struct {
-	CPUHz           int    `json:"cpu_hz,omitempty"`
-	MemoryRateBytes int    `json:"memory_rate_bytes,omitempty"`
-	BlockRateNS     int    `json:"block_rate_ns,omitempty"`
-	HeapPoint       string `json:"heap_point,omitempty"`
-}
+// ProfileArtifact uses the shared public-safe profile transport. Its artifact
+// schema and captured status mean finalized bytes only; valid sample metrics
+// belong to the separately analyzed profile-summary schema.
+type ProfileArtifact = ProfileSummary
 
 type profileCapture struct {
 	output   io.WriteCloser
+	path     string
 	writer   *captureWriter
 	kind     string
 	sampling ProfileSampling
@@ -97,7 +79,7 @@ func prepareCapture(root string, options ProfileOptions) (*profileCapture, error
 	if err != nil {
 		return nil, err
 	}
-	return &profileCapture{output: file, kind: kind, writer: &captureWriter{destination: file, digest: sha256.New()}}, nil
+	return &profileCapture{output: file, path: file.Name(), kind: kind, writer: &captureWriter{destination: file, digest: sha256.New()}}, nil
 }
 
 func (c *profileCapture) start() error {
@@ -160,8 +142,8 @@ func (c *profileCapture) finish(runID, revision string) *ProfileArtifact {
 func failManifest(m *Manifest, err error) {
 	if err != nil {
 		m.Status, m.Error = "failed", err.Error()
-		if m.Profile != nil && m.Profile.Status == "captured" {
-			m.Profile.Status = "workload_failed"
+		if m.Profile != nil && (m.Profile.Status == "captured" || m.Profile.Status == "valid") {
+			m.Profile.Status, m.Profile.Metrics = "workload_failed", nil
 		}
 	}
 }

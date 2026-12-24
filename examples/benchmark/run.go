@@ -48,7 +48,7 @@ type Manifest struct {
 	Warmup        []Sample          `json:"warmup"`
 	Samples       []Sample          `json:"samples"`
 	Telemetry     *TelemetrySummary `json:"telemetry,omitempty"`
-	Profile       *ProfileArtifact  `json:"profile,omitempty"`
+	Profile       *ProfileSummary   `json:"profile,omitempty"`
 }
 
 // Iteration runs one bounded workload, including joined cleanup before return.
@@ -226,6 +226,13 @@ func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration
 		})
 	} else if capture != nil {
 		m, runErr = capture.run(ctx, c, environment, iteration)
+		if m.Profile.Status == "captured" {
+			summary := SummarizeProfile(capture.path, m)
+			m.Profile = &summary
+			if summary.Status != "valid" {
+				runErr = errors.Join(runErr, errors.New("profile capture: "+summary.Status))
+			}
+		}
 	} else {
 		m, runErr = Run(ctx, c, environment, iteration)
 	}
@@ -247,7 +254,7 @@ func emitManifest(m Manifest, stdout io.Writer, file io.WriteCloser) error {
 			outputErr = errors.New("manifest output failed")
 			m.Status, m.Error = "failed", "manifest output failed"
 			if m.Profile != nil {
-				m.Profile.Status = "output_failed"
+				m.Profile.Status, m.Profile.Metrics = "output_failed", nil
 			}
 		}
 	}

@@ -28,6 +28,9 @@ manufacture run identity, sampling history or scope to analyze them here.
 Before publishing costs, analysis checks manifest/artifact schema versions,
 profiling mode, successful workload and iteration status, completed work, matching
 run/revision identity, finalized capture status, artifact SHA-256 and byte count.
+It also accepts preset CLI manifests containing a `valid` analyzed summary,
+checks their recorded period, and recomputes costs from the artifact rather than
+trusting the existing metrics. Neither input form is mutated.
 It accepts the existing capture contract's exact scope and sampling vocabulary,
 including the recorded heap point. It checks the parsed period against 100 Hz
 CPU (10000000 ns), the recorded memory sampling rate, or block rate 1. The source
@@ -97,6 +100,6 @@ Deterministic summary fixtures independently encode CPU totals and
 inline/recursive flat/cumulative costs, separate allocation/live-heap costs,
 unknown frames, privacy, invalid inputs, linkage, sampling and size limits.
 Existing capture/workload coverage owns finalization, accounting and cleanup.
-Native `make.cmd quality` owns execution. Real captures, sanitized pprof tables
-and independent reconciliation for both workloads remain fk210 batch-3 work;
-this capability alone makes no real-profile hotspot or speedup claim.
+Native `make.cmd quality` owns execution, including the base branch's real-profile
+evidence adapter described in the linked capture guide. This analysis capability
+alone makes no real-profile hotspot, current-candidate acceptance or speedup claim.

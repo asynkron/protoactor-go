@@ -118,6 +118,31 @@ func TestProfileSummaryKnownCostsAndPrivacy(t *testing.T) {
 			t.Fatalf("summary leaked %q", private)
 		}
 	}
+	// Preset CLI manifests contain the analyzed summary. Standalone analysis
+	// must recompute from bytes while preserving the supplied manifest.
+	manifest.Profile = &s
+	s.Metrics[0].Total = 1
+	reanalyzed := SummarizeProfile(path, manifest)
+	if reanalyzed.Status != "valid" || reanalyzed.Metrics[0].Total != 20 || s.Metrics[0].Total != 1 {
+		t.Fatalf("reanalyzed summary trusted or mutated prior costs: %+v", reanalyzed)
+	}
+}
+
+func TestFinalizationFailureRejectsEvenAnOtherwiseValidArtifact(t *testing.T) {
+	path := writeKnownProfile(t, knownMemoryProfile())
+	// An existing valid artifact must not hide a new collector write failure.
+	file, err := os.Open(path) // Read-only: all collector writes fail.
+	if err != nil {
+		t.Fatal(err)
+	}
+	capture := &profileCapture{output: file, path: file.Name(), kind: "memory", writer: &captureWriter{destination: file, digest: sha256.New()}}
+	if err := capture.start(); err != nil {
+		t.Fatal(err)
+	}
+	s := capture.finish("0123456789abcdef0123456789abcdef", strings.Repeat("a", 40))
+	if s.Status != "capture_failed" || s.Metrics != nil {
+		t.Fatalf("failed finalization accepted: %+v", s)
+	}
 }
 
 func TestUnsymbolizedLeafDoesNotChargeItsKnownCaller(t *testing.T) {

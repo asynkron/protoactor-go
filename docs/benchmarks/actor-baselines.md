@@ -111,8 +111,8 @@ The shared Go contract is `examples/benchmark.Manifest`; the portable schema
 is [workload-run.v1.schema.json](workload-run.v1.schema.json).
 `schema_version` is `protoactor.workload-run.v1`. Profiling reuses the identity,
 parameter, environment and work fields with optional versioned `profile`
-artifact metadata. The commands on this page emit `mode: "baseline"` without
-that field.
+artifact metadata or an analyzed profile summary. The commands on this page
+emit `mode: "baseline"` without that field.
 
 `run_id` is a fresh random 128-bit hex identifier. `environment` records the
 measured Git SHA, runtime Go version, OS, architecture, CPU description,

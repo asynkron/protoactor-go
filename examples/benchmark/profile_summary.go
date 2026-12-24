@@ -33,14 +33,21 @@ type ProfileSummary struct {
 	Metrics        []ProfileMetric         `json:"metrics,omitempty"`
 }
 
-// ProfileAnalysisSampling preserves collector settings and adds the actual
-// parsed period without changing the existing capture artifact schema.
-type ProfileAnalysisSampling struct {
-	ProfileSampling
-	PeriodType string `json:"period_type,omitempty"`
-	PeriodUnit string `json:"period_unit,omitempty"`
-	Period     int64  `json:"period,omitempty"`
+// ProfileSampling records collector settings and, for analyzed summaries, the
+// actual profile period. Capture artifacts omit the parsed period fields.
+type ProfileSampling struct {
+	CPUHz           int    `json:"cpu_hz,omitempty"`
+	MemoryRateBytes int    `json:"memory_rate_bytes,omitempty"`
+	BlockRateNS     int    `json:"block_rate_ns,omitempty"`
+	HeapPoint       string `json:"heap_point,omitempty"`
+	PeriodType      string `json:"period_type,omitempty"`
+	PeriodUnit      string `json:"period_unit,omitempty"`
+	Period          int64  `json:"period,omitempty"`
 }
+
+// ProfileAnalysisSampling is the shared sampling transport with parsed periods.
+// Capture artifacts continue to omit those fields.
+type ProfileAnalysisSampling = ProfileSampling
 
 // SummarizeProfile analyzes existing finalized bytes against their original
 // manifest, independently of capture execution. It accepts only the native
@@ -50,6 +57,25 @@ type ProfileAnalysisSampling struct {
 func SummarizeProfile(path string, manifest Manifest) ProfileSummary {
 	s := ProfileSummary{SchemaVersion: "protoactor.profile-summary.v1", Status: "invalid_manifest"}
 	artifact := manifest.Profile
+	// Preset runs now emit analyzed summaries. Reanalysis still checks the
+	// original capture metadata and bytes, ignoring previously published costs.
+	if artifact != nil && artifact.SchemaVersion == "protoactor.profile-summary.v1" && artifact.Status == "valid" {
+		captured := *artifact
+		sampling := captured.Sampling
+		periodType, periodUnit, period := "cpu", "nanoseconds", int64(10000000)
+		if captured.Kind == "memory" {
+			periodType, periodUnit, period = "space", "bytes", int64(sampling.MemoryRateBytes)
+		} else if captured.Kind == "block" {
+			periodType, periodUnit, period = "contentions", "count", 1
+		}
+		if sampling.PeriodType != periodType || sampling.PeriodUnit != periodUnit || sampling.Period != period {
+			s.Status = "sampling_mismatch"
+			return s
+		}
+		captured.SchemaVersion, captured.Status, captured.Metrics = "protoactor.profile-artifact.v1", "captured", nil
+		captured.Sampling.PeriodType, captured.Sampling.PeriodUnit, captured.Sampling.Period = "", "", 0
+		artifact = &captured
+	}
 	if manifest.SchemaVersion != "protoactor.workload-run.v1" || manifest.Mode != "profiling" || artifact == nil ||
 		artifact.SchemaVersion != "protoactor.profile-artifact.v1" || !validHex(manifest.RunID, 16) ||
 		!validHex(manifest.Environment.GitSHA, 20) && !validHex(manifest.Environment.GitSHA, 32) ||
@@ -79,7 +105,7 @@ func SummarizeProfile(path string, manifest Manifest) ProfileSummary {
 		return s
 	}
 	s.RunID, s.Revision, s.Kind = manifest.RunID, artifact.Revision, artifact.Kind
-	s.Scope, s.Sampling.ProfileSampling = artifact.Scope, artifact.Sampling
+	s.Scope, s.Sampling = artifact.Scope, artifact.Sampling
 	s.Status = "missing"
 	file, err := os.Open(path)
 	if err != nil {
@@ -279,7 +305,7 @@ func aggregateMetric(p *profile.Profile, index int, sampleType profile.ValueType
 			for _, line := range location.Line {
 				name := "[unknown]"
 				if line.Function != nil {
-					name = publicFunctionName(line.Function.Name)
+					name = PublicFunctionName(line.Function.Name)
 				}
 				stack = append(stack, name)
 			}
@@ -321,9 +347,9 @@ func aggregateMetric(p *profile.Profile, index int, sampleType profile.ValueType
 	return m, true
 }
 
-// publicFunctionName restricts public costs to known source namespaces and
+// PublicFunctionName restricts public costs to known source namespaces and
 // symbol characters. Unknown names aggregate as [other]; paths are never used.
-func publicFunctionName(name string) string {
+func PublicFunctionName(name string) string {
 	if len(name) > 240 || strings.Contains(name, "..") || strings.HasSuffix(name, ".go") || strings.Contains(name, "//") {
 		return "[other]"
 	}
