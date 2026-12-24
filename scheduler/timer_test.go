@@ -1,6 +1,7 @@
 package scheduler
 
 import (
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -62,9 +63,11 @@ func TestNewTimerScheduler(t *testing.T) {
 					synctest.Test(t, func(t *testing.T) {
 						pid := actor.NewPID("test", "target")
 						message := &struct{ value string }{"hello"}
-						calls := 0
+						// Timer callbacks and the test goroutine share this counter.
+						// Virtual time does not synchronize ordinary memory accesses.
+						var calls atomic.Int32
 						sender := &deliveryContext{deliver: func(request bool, gotPID *actor.PID, gotMessage interface{}) {
-							calls++
+							calls.Add(1)
 							if request != test.request || gotPID != pid || gotMessage != message {
 								t.Error("delivery changed dispatch, PID or message identity")
 							}
@@ -79,14 +82,14 @@ func TestNewTimerScheduler(t *testing.T) {
 						cancel := test.schedule(s, pid, message)
 						defer cancel()
 						synctest.Wait()
-						if calls != 0 {
+						if got := int(calls.Load()); got != 0 {
 							t.Fatal("delivered before initial delay")
 						}
 						// These are virtual timer deadlines, not wall-clock speed limits.
 						time.Sleep(delay)
 						synctest.Wait()
-						if calls != 1 {
-							t.Fatalf("initial deliveries = %d, want 1", calls)
+						if got := int(calls.Load()); got != 1 {
+							t.Fatalf("initial deliveries = %d, want 1", got)
 						}
 						time.Sleep(interval)
 						synctest.Wait()
@@ -94,14 +97,14 @@ func TestNewTimerScheduler(t *testing.T) {
 						if test.repeated {
 							want = 2
 						}
-						if calls != want {
-							t.Fatalf("deliveries after interval = %d, want %d", calls, want)
+						if got := int(calls.Load()); got != want {
+							t.Fatalf("deliveries after interval = %d, want %d", got, want)
 						}
 						cancel()
 						cancel()
 						time.Sleep(interval)
 						synctest.Wait()
-						if calls != want {
+						if got := int(calls.Load()); got != want {
 							t.Fatal("delivered after cancellation")
 						}
 					})

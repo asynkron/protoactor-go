@@ -1,3 +1,4 @@
+// Package main demonstrates how a parent supervises and stops a failed child.
 package main
 
 import (
@@ -49,7 +50,7 @@ func newChildActor() actor.Actor {
 
 func main() {
 	system := actor.NewActorSystem()
-	decider := func(reason interface{}) actor.Directive {
+	decider := func(_ interface{}) actor.Directive {
 		fmt.Println("handling failure for child")
 		return actor.StopDirective
 	}
