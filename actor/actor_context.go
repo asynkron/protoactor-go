@@ -510,9 +510,9 @@ func (ctx *actorContext) Stop(pid *PID) {
 	if ctx.actorSystem.Config.MetricsEnabled {
 		metricsSystem, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
 		if ok && metricsSystem.Enabled() {
-			_ctx := context.Background()
+			metricsContext := context.Background()
 			if instruments := metricsSystem.metrics.Get(metrics.InternalActorMetrics); instruments != nil {
-				instruments.ActorStoppedCount.Add(_ctx, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
+				instruments.ActorStoppedCount.Add(metricsContext, 1, metric.WithAttributes(metricsSystem.CommonLabels(ctx)...))
 			}
 		}
 	}

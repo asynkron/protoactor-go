@@ -59,6 +59,12 @@ are outside the root module's `./...` test scope; the three benchmark modules
 are explicitly included by the runner with read-only module resolution.
 Interactive benchmark programs are not run.
 
+The opt-in [self-termination wait analyzer](../analysis/selfterminate/README.md)
+checks actor `Receive` methods for synchronous waits on their own termination.
+It is independently runnable and does not change the default revive lint
+policy. Its fixtures and real-actor-package command smoke test run as part of
+the root-module tests.
+
 ## Coverage
 
 Run `make coverage` or `.\make.cmd coverage` for a separate, instrumented
