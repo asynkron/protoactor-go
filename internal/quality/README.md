@@ -1,8 +1,8 @@
 # Canonical quality
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
-for testkit, actor, actor/middleware/opentelemetry and actor/middleware/protozip, and
-uncached full root-module tests with vet, followed by short tests with vet in
+for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit and
+eventstream, and uncached full root-module tests with vet, followed by short tests with vet in
 the actor-inprocess-benchmark, actor-spawn-benchmark and remote-benchmark example
 modules. Root packages run serially because the
 integration suites use fixed ports. Test JSON is translated into the existing
@@ -62,6 +62,12 @@ unattended actor smoke presets twice each, validating exact work/results,
 parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
+
+The opt-in [self-termination wait analyzer](../analysis/selfterminate/README.md)
+checks actor `Receive` methods for synchronous waits on their own termination.
+It is independently runnable and does not change the default revive lint
+policy. Its fixtures and real-actor-package command smoke test run as part of
+the root-module tests.
 
 ## Coverage
 
