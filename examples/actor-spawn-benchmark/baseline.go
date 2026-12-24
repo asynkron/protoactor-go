@@ -9,15 +9,28 @@ import (
 	"github.com/asynkron/protoactor-go/examples/benchmark"
 )
 
-func baselineProps(throughput int) *actor.Props {
+func baselineProps(throughput int, options ...actor.PropsOption) *actor.Props {
 	var tree *actor.Props
 	tree = actor.PropsFromProducer(func() actor.Actor { return &state{childProps: tree} },
 		actor.WithMailbox(actor.Unbounded()), actor.WithDispatcher(actor.NewDefaultDispatcher(throughput)))
+	for _, option := range options {
+		option(tree)
+	}
 	return tree
 }
 
 func runBaseline(ctx context.Context, c benchmark.Config) (benchmark.Sample, error) {
-	return runBaselineTree(ctx, c, baselineProps(c.Throughput))
+	instrument := benchmark.InstrumentProps(ctx, func(message any) string {
+		switch message.(type) {
+		case *request:
+			return "spawn.request"
+		case int:
+			return "spawn.result"
+		default:
+			return ""
+		}
+	})
+	return runBaselineTree(ctx, c, baselineProps(c.Throughput, instrument))
 }
 
 func runBaselineTree(ctx context.Context, c benchmark.Config, tree *actor.Props) (sample benchmark.Sample, err error) {
@@ -27,7 +40,7 @@ func runBaselineTree(ctx context.Context, c benchmark.Config, tree *actor.Props)
 	}
 	setup := time.Now()
 	system := actor.NewActorSystem()
-	root := system.Root
+	root := benchmark.InstrumentRoot(ctx, system.Root)
 	pids := make([]*actor.PID, 0, c.Parallelism+1)
 	defer func() {
 		teardown := time.Now()

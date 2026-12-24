@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proto.Actor bounded benchmark telemetry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "workload_status", "identity", "started_at", "ended_at", "sampling_policy", "sample_limit", "eligible_receives", "sampled_receives", "sampling_drops", "export_status", "exported_spans", "exported_logs", "export_drops", "signals"],
+  "properties": {
+    "schema_version": {"const": "protoactor.benchmark-telemetry.v1"},
+    "workload_status": {"enum": ["success", "failed"]},
+    "identity": {"$ref": "#/$defs/identity"},
+    "started_at": {"$ref": "#/$defs/utc"},
+    "ended_at": {"$ref": "#/$defs/utc"},
+    "sampling_policy": {"const": "first-N-measured-receives-per-run/v1"},
+    "sample_limit": {"type": "integer", "minimum": 1, "maximum": 256},
+    "eligible_receives": {"type": "integer", "minimum": 0},
+    "sampled_receives": {"type": "integer", "minimum": 0, "maximum": 256},
+    "sampling_drops": {"type": "integer", "minimum": 0},
+    "export_status": {"enum": ["disabled", "pending", "success", "failed"]},
+    "exported_spans": {"type": "integer", "minimum": 0, "maximum": 356},
+    "exported_logs": {"type": "integer", "minimum": 0, "maximum": 256},
+    "export_drops": {"type": "integer", "minimum": 0, "maximum": 612},
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spans", "logs"],
+      "properties": {
+        "spans": {"type": "array", "maxItems": 356, "items": {"$ref": "#/$defs/span"}},
+        "logs": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/log"}}
+      }
+    }
+  },
+  "$defs": {
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "trace_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "span_id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+    "operation": {"enum": ["iteration", "ping.start", "ping.message", "spawn.request", "spawn.result"]},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service_name", "run_id", "workload", "revision", "configuration_id"],
+      "properties": {
+        "service_name": {"enum": ["protoactor.benchmark.ping", "protoactor.benchmark.spawn"]},
+        "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "workload": {"enum": ["ping", "spawn"]},
+        "revision": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+        "configuration_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "trace_id", "span_id", "parent_span_id", "operation", "started_at", "ended_at"],
+      "properties": {
+        "identity": {"$ref": "#/$defs/identity"},
+        "trace_id": {"$ref": "#/$defs/trace_id"},
+        "span_id": {"$ref": "#/$defs/span_id"},
+        "parent_span_id": {"$ref": "#/$defs/span_id"},
+        "operation": {"$ref": "#/$defs/operation"},
+        "started_at": {"$ref": "#/$defs/utc"},
+        "ended_at": {"$ref": "#/$defs/utc"}
+      }
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "trace_id", "span_id", "operation", "event", "timestamp"],
+      "properties": {
+        "identity": {"$ref": "#/$defs/identity"},
+        "trace_id": {"$ref": "#/$defs/trace_id"},
+        "span_id": {"$ref": "#/$defs/span_id"},
+        "operation": {"enum": ["ping.start", "ping.message", "spawn.request", "spawn.result"]},
+        "event": {"const": "actor.receive.completed"},
+        "timestamp": {"$ref": "#/$defs/utc"}
+      }
+    }
+  }
+}

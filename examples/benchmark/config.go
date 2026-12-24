@@ -1,5 +1,5 @@
 // Package benchmark defines the shared, versioned actor workload run contract.
-// It collects no profiles and installs no telemetry providers or exporters.
+// Baseline runs collect no profiles and install no telemetry providers or exporters.
 package benchmark
 
 import (
@@ -77,6 +77,8 @@ type Options struct {
 	preset, output string
 	values         Config
 	flags          *flag.FlagSet
+	instrumented   bool
+	telemetry      TelemetryOptions
 }
 
 // Register adds baseline flags to an example's flag set.
@@ -94,6 +96,9 @@ func Register(fs *flag.FlagSet) *Options {
 	fs.IntVar(&o.values.Warmup, "warmup", 0, "unmeasured warm-up iterations")
 	fs.IntVar(&o.values.Repeats, "repeats", 0, "measured iterations")
 	fs.DurationVar(&o.values.Timeout, "timeout", 0, "whole-run deadline, excluding bounded cleanup")
+	fs.BoolVar(&o.instrumented, "instrumented", false, "collect bounded actor telemetry; timings are not baseline measurements")
+	fs.IntVar(&o.telemetry.SampleLimit, "telemetry-samples", 32, "first N measured actor receives per run (1..256), with one log each")
+	fs.StringVar(&o.telemetry.Endpoint, "telemetry-endpoint", "", "optional HTTP(S) sink for sanitized telemetry JSON (empty disables external export)")
 	return o
 }
 
@@ -103,7 +108,7 @@ func (o *Options) Enabled() bool {
 	enabled := false
 	o.flags.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "preset", "output", "size", "parallelism", "throughput", "batch", "mailbox", "divisor", "gomaxprocs", "warmup", "repeats", "timeout":
+		case "preset", "output", "size", "parallelism", "throughput", "batch", "mailbox", "divisor", "gomaxprocs", "warmup", "repeats", "timeout", "instrumented", "telemetry-samples", "telemetry-endpoint":
 			enabled = true
 		}
 	})
@@ -120,6 +125,10 @@ func (o *Options) Resolve(workload string) (Config, error) {
 	var invalid error
 	o.flags.Visit(func(f *flag.Flag) {
 		switch f.Name {
+		case "telemetry-samples", "telemetry-endpoint":
+			if !o.instrumented {
+				invalid = errors.New("telemetry options require -instrumented")
+			}
 		case "size":
 			c.Size = o.values.Size
 		case "parallelism":
@@ -155,6 +164,11 @@ func (o *Options) Resolve(workload string) (Config, error) {
 	}
 	if invalid != nil {
 		return c, invalid
+	}
+	if o.instrumented {
+		if err := o.telemetry.validate(); err != nil {
+			return c, err
+		}
 	}
 	_, err = c.Expected()
 	return c, err

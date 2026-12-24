@@ -30,23 +30,23 @@ type Sample struct {
 	Status     string    `json:"status"`
 }
 
-// Manifest is the shared v1 contract for baseline and future profiling or
-// instrumented runs. Only baseline mode is currently produced by the examples.
+// Manifest is the shared v1 contract. Instrumented timings are never baselines.
 type Manifest struct {
-	SchemaVersion string      `json:"schema_version"`
-	RunID         string      `json:"run_id"`
-	Mode          string      `json:"mode"`
-	Config        Config      `json:"parameters"`
-	Environment   Environment `json:"environment"`
-	StartedAt     time.Time   `json:"started_at"`
-	EndedAt       time.Time   `json:"ended_at"`
-	Completed     Work        `json:"completed"`
-	ElapsedNS     int64       `json:"elapsed_ns"`
-	Unit          string      `json:"unit"`
-	Status        string      `json:"status"`
-	Error         string      `json:"error,omitempty"`
-	Warmup        []Sample    `json:"warmup"`
-	Samples       []Sample    `json:"samples"`
+	SchemaVersion string            `json:"schema_version"`
+	RunID         string            `json:"run_id"`
+	Mode          string            `json:"mode"`
+	Config        Config            `json:"parameters"`
+	Environment   Environment       `json:"environment"`
+	StartedAt     time.Time         `json:"started_at"`
+	EndedAt       time.Time         `json:"ended_at"`
+	Completed     Work              `json:"completed"`
+	ElapsedNS     int64             `json:"elapsed_ns"`
+	Unit          string            `json:"unit"`
+	Status        string            `json:"status"`
+	Error         string            `json:"error,omitempty"`
+	Warmup        []Sample          `json:"warmup"`
+	Samples       []Sample          `json:"samples"`
+	Telemetry     *TelemetrySummary `json:"telemetry,omitempty"`
 }
 
 // Iteration runs one bounded workload, including joined cleanup before return.
@@ -55,9 +55,30 @@ type Iteration func(context.Context, Config) (Sample, error)
 // Run executes warm-up and measured iterations under a whole-run deadline.
 // Work counts, not timings, decide completeness. Failures never become success.
 func Run(parent context.Context, c Config, environment Environment, iteration Iteration) (Manifest, error) {
+	return run(parent, c, environment, iteration, nil, nil)
+}
+
+// RunInstrumented executes the same workload with opt-in bounded telemetry.
+// It temporarily owns the global OTel provider; callers must not run unrelated
+// instrumented actor systems concurrently in the same process.
+func RunInstrumented(parent context.Context, c Config, environment Environment, iteration Iteration, options TelemetryOptions) (Manifest, error) {
+	if err := options.validate(); err != nil {
+		return Manifest{}, err
+	}
+	return run(parent, c, environment, iteration, &options, nil)
+}
+
+func run(parent context.Context, c Config, environment Environment, iteration Iteration, options *TelemetryOptions, verifySource func() error) (Manifest, error) {
 	want, err := c.Expected()
 	if err != nil {
 		return Manifest{}, err
+	}
+	if options != nil {
+		if !validHex(environment.GitSHA, 20) && !validHex(environment.GitSHA, 32) {
+			return Manifest{}, errors.New("instrumented run requires a measured revision")
+		}
+		telemetryOwner.Lock()
+		defer telemetryOwner.Unlock()
 	}
 	var id [16]byte
 	if _, err := rand.Read(id[:]); err != nil {
@@ -67,6 +88,12 @@ func Run(parent context.Context, c Config, environment Environment, iteration It
 	defer runtime.GOMAXPROCS(previous)
 	environment.GOMAXPROCS = runtime.GOMAXPROCS(0)
 	m := Manifest{SchemaVersion: "protoactor.workload-run.v1", RunID: hex.EncodeToString(id[:]), Mode: "baseline", Config: c, Environment: environment, StartedAt: time.Now().UTC(), Status: "failed", Unit: "actors", Warmup: []Sample{}, Samples: []Sample{}}
+	var telemetry *telemetryRun
+	if options != nil {
+		m.Mode = "instrumented"
+		telemetry = startTelemetry(m, *options)
+		defer telemetry.restore()
+	}
 	if c.Workload == "ping" {
 		m.Unit = "round_trips"
 	}
@@ -76,10 +103,18 @@ func Run(parent context.Context, c Config, environment Environment, iteration It
 		if err = ctx.Err(); err != nil {
 			break
 		}
-		sample, runErr := iteration(ctx, c)
+		iterationCtx := ctx
+		endIteration := func() {}
+		if telemetry != nil && index >= c.Warmup {
+			iterationCtx, endIteration = telemetry.iteration(ctx, index-c.Warmup)
+		}
+		sample, runErr := iteration(iterationCtx, c)
+		endIteration()
 		sample.Index = index
 		err = errors.Join(runErr, ctx.Err())
-		if err == nil && (sample.Completed != want || sample.ElapsedNS <= 0 || sample.StartedAt.IsZero() || sample.EndedAt.Before(sample.StartedAt) || sample.SetupNS < 0 || sample.TeardownNS < 0) {
+		// A completed short iteration can fall within one clock tick. Preserve
+		// that zero measurement; exact work, not clock resolution, proves completion.
+		if err == nil && (sample.Completed != want || sample.ElapsedNS < 0 || sample.StartedAt.IsZero() || sample.EndedAt.Before(sample.StartedAt) || sample.SetupNS < 0 || sample.TeardownNS < 0) {
 			err = errors.New("incomplete or invalid workload result")
 		}
 		sample.Status = "failed"
@@ -98,6 +133,12 @@ func Run(parent context.Context, c Config, environment Environment, iteration It
 		}
 	}
 	m.EndedAt = time.Now().UTC()
+	if verifySource != nil {
+		err = errors.Join(err, verifySource())
+	}
+	if telemetry != nil {
+		m.Telemetry, err = telemetry.finish(m, err)
+	}
 	if err == nil {
 		m.Status = "success"
 	} else {
@@ -167,7 +208,17 @@ func (o *Options) Execute(ctx context.Context, workload string, iteration Iterat
 			return err
 		}
 	}
-	m, runErr := Run(ctx, c, environment, iteration)
+	var m Manifest
+	var runErr error
+	if o.instrumented {
+		m, runErr = run(ctx, c, environment, iteration, &o.telemetry, func() error {
+			checkCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			return checkCheckout(checkCtx, root, environment.GitSHA)
+		})
+	} else {
+		m, runErr = Run(ctx, c, environment, iteration)
+	}
 	// Recheck source identity after the run. Never label changing source as a
 	// clean measurement, even when all actors completed their work.
 	if checkErr := checkCheckout(ctx, root, environment.GitSHA); checkErr != nil {
