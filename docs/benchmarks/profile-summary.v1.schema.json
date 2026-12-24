@@ -9,7 +9,7 @@
     "run_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
     "git_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
     "kind": {"enum": ["cpu", "memory", "block"]},
-    "status": {"enum": ["valid", "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "unsupported"]},
+    "status": {"enum": ["valid", "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "output_failed", "unsupported"]},
     "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "artifact_bytes": {"type": "integer", "minimum": 1},
     "scope": {"type": "string", "minLength": 1},

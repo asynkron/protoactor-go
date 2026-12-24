@@ -72,7 +72,7 @@ func Preset(workload, preset string) (Config, error) {
 	return c, nil
 }
 
-// Options registers baseline flags while leaving legacy example usage opt-in.
+// Options registers workload flags while leaving legacy example usage opt-in.
 type Options struct {
 	preset, output string
 	values         Config
@@ -81,10 +81,10 @@ type Options struct {
 	telemetry      TelemetryOptions
 }
 
-// Register adds baseline flags to an example's flag set.
+// Register adds unattended workload flags to an example's flag set.
 func Register(fs *flag.FlagSet) *Options {
 	o := &Options{flags: fs}
-	fs.StringVar(&o.preset, "preset", "", "unattended baseline: smoke or measure (empty keeps legacy example)")
+	fs.StringVar(&o.preset, "preset", "", "unattended workload: smoke or measure (empty keeps legacy example)")
 	fs.StringVar(&o.output, "output", "", "optional new JSON file outside the checkout; JSON is always written to stdout")
 	fs.IntVar(&o.values.Size, "size", 0, "round trips per client or leaves per tree")
 	fs.IntVar(&o.values.Parallelism, "parallelism", 0, "concurrent ping clients or spawn trees")

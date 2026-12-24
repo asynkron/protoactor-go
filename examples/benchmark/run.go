@@ -30,7 +30,8 @@ type Sample struct {
 	Status     string    `json:"status"`
 }
 
-// Manifest is the shared v1 contract. Instrumented timings are never baselines.
+// Manifest is the shared v1 contract. Profiled and instrumented timings are
+// never baselines.
 type Manifest struct {
 	SchemaVersion string            `json:"schema_version"`
 	RunID         string            `json:"run_id"`
@@ -200,9 +201,9 @@ func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration
 		return err
 	}
 	if capture != nil {
-		defer capture.file.Close()
+		defer capture.output.Close()
 	}
-	var file *os.File
+	var file io.WriteCloser
 	if o.output != "" {
 		file, err = newPrivateOutput(root, o.output)
 		if err != nil {
@@ -223,32 +224,58 @@ func (o *Options) ExecuteProfile(ctx context.Context, workload string, iteration
 			defer cancel()
 			return checkCheckout(checkCtx, root, environment.GitSHA)
 		})
+	} else if capture != nil {
+		m, runErr = capture.run(ctx, c, environment, iteration)
+		if m.Profile.Status == "captured" {
+			summary := SummarizeProfile(capture.path, capture.kind)
+			if summary.Status == "valid" && (summary.ArtifactSHA256 != m.Profile.ArtifactSHA256 ||
+				summary.ArtifactBytes != m.Profile.ArtifactBytes ||
+				capture.kind == "cpu" && summary.Sampling.Period != 10000000 ||
+				capture.kind == "memory" && summary.Sampling.Period != int64(capture.sampling.MemoryRateBytes) ||
+				capture.kind == "block" && summary.Sampling.Period != 1) {
+				summary.Status, summary.Metrics = "corrupt", nil
+			}
+			summary.RunID, summary.Revision = m.RunID, environment.GitSHA
+			summary.Sampling.CPUHz = capture.sampling.CPUHz
+			summary.Sampling.MemoryRateBytes = capture.sampling.MemoryRateBytes
+			summary.Sampling.BlockRateNS = capture.sampling.BlockRateNS
+			if capture.kind == "memory" {
+				summary.Sampling.HeapPoint = "after all iterations and joined cleanup; forced GC; before summary generation"
+			}
+			m.Profile = &summary
+			if summary.Status != "valid" {
+				runErr = errors.Join(runErr, errors.New("profile capture: "+summary.Status))
+			}
+		}
 	} else {
 		m, runErr = Run(ctx, c, environment, iteration)
-	}
-	if capture != nil {
-		m.Mode = "profiling"
-		m.Profile = capture.finish(m.RunID, environment.GitSHA)
-		if m.Profile.Status != "valid" {
-			runErr = errors.Join(runErr, errors.New("profile capture: "+m.Profile.Status))
-		}
 	}
 	// Recheck source identity after the run. Never label changing source as a
 	// clean measurement, even when all actors completed their work.
 	if checkErr := checkCheckout(ctx, root, environment.GitSHA); checkErr != nil {
 		runErr = errors.Join(runErr, checkErr)
 	}
-	if runErr != nil {
-		m.Status, m.Error = "failed", runErr.Error()
-		if m.Profile != nil && m.Profile.Status == "valid" {
-			m.Profile.Status, m.Profile.Metrics = "workload_failed", nil
+	failManifest(&m, runErr)
+	return errors.Join(runErr, emitManifest(m, stdout, file))
+}
+
+// Write the optional file first so its write/close failure is also visible in
+// stdout. A partial manifest is never evidence of success; require a zero exit.
+func emitManifest(m Manifest, stdout io.Writer, file io.WriteCloser) error {
+	var outputErr error
+	if file != nil {
+		if err := errors.Join(json.NewEncoder(file).Encode(m), file.Close()); err != nil {
+			outputErr = errors.New("manifest output failed")
+			m.Status, m.Error = "failed", "manifest output failed"
+			if m.Profile != nil {
+				m.Profile.Status, m.Profile.Metrics = "output_failed", nil
+			}
 		}
 	}
-	writeErr := json.NewEncoder(stdout).Encode(m)
-	if file != nil {
-		writeErr = errors.Join(writeErr, json.NewEncoder(file).Encode(m), file.Close())
+	if err := json.NewEncoder(stdout).Encode(m); err != nil {
+		outputErr = errors.Join(outputErr, errors.New("manifest stdout failed"))
 	}
-	return errors.Join(runErr, writeErr)
+	return outputErr
 }
 
 func newPrivateOutput(root, output string) (*os.File, error) {

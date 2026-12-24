@@ -40,7 +40,7 @@ manifest. For larger captures, increase repeats in **all three matching runs**
 within the documented bounds; never silently rerun until an assertion passes.
 
 `-blockprof=<new-external-file>` still selects block profiling for ping, and is
-also available for spawn presets. Use only one collector per process. Original
+also available for spawn presets. Use only one collector per process; combining profiling with `-instrumented` is rejected. Original
 no-preset CPU/block (ping) and CPU/heap (spawn) usage remains available; those
 legacy paths do not emit the new manifest/summary contract.
 
@@ -61,10 +61,26 @@ GC and writes the heap before summary generation. `alloc_objects`/`alloc_space`
 are **process-lifetime cumulative** estimated object counts/bytes, including
 startup, source attestation, runner and warm-up. They are not measured-phase
 deltas. `inuse_objects`/`inuse_space` are estimated live object counts/bytes at
-that post-cleanup GC point. They are not peak working set and may include
+that post-cleanup GC point. Go's memory profiler may lag by up to two GC cycles. They are not peak working set and may include
 runtime caches or global pools. Sampled heap values are scaled estimates, not
 an exact allocation census. Do not compare profiled elapsed time to baseline
 as a speedup or add costs from allocation and live-heap types together.
+
+## Capture and analysis boundaries
+
+The capture owner first finalizes and hashes bytes using the
+[profile-artifact.v1.schema.json](profile-artifact.v1.schema.json) contract.
+Its `captured` status establishes finalization only, without claiming sample
+adequacy. The preset CLI then independently analyzes those finalized bytes and
+emits the linked sanitized summary below. Fact staging requires the summary's
+`valid` status; a captured artifact alone cannot publish a healthy fact.
+Capture and summary analysis live in separate source files so collector lifecycle
+and sample interpretation retain distinct responsibilities.
+
+The optional manifest file is written and closed before stdout is emitted.
+An output failure marks stdout's manifest and profile as failed without exposing
+private diagnostics. Require a zero exit and a successful manifest, rather than
+accepting partial output.
 
 ## Linked sanitized summary
 

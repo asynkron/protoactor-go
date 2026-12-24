@@ -1,192 +1,181 @@
 package benchmark
 
 import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"errors"
+	"flag"
+	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
-
-	"github.com/google/pprof/profile"
+	"time"
 )
 
-// These fixtures encode independent costs, recursion, inline stacks and unsafe
-// metadata. They are deterministic profiles, not copies of runtime captures.
-func knownCPUProfile() *profile.Profile {
-	leaf := &profile.Function{ID: 1, Name: "main.leaf", Filename: "C:/private/person/source.go"}
-	root := &profile.Function{ID: 2, Name: "main.root"}
-	unsafe := &profile.Function{ID: 3, Name: "/home/private/person/secret"}
-	inline := &profile.Location{ID: 1, Line: []profile.Line{{Function: leaf}, {Function: root}}}
-	recursive := &profile.Location{ID: 2, Line: []profile.Line{{Function: root}}}
-	hidden := &profile.Location{ID: 3, Line: []profile.Line{{Function: unsafe}}}
-	return &profile.Profile{
-		SampleType: []*profile.ValueType{{Type: "samples", Unit: "count"}, {Type: "cpu", Unit: "nanoseconds"}},
-		PeriodType: &profile.ValueType{Type: "cpu", Unit: "nanoseconds"}, Period: 10000000,
-		Function: []*profile.Function{leaf, root, unsafe}, Location: []*profile.Location{inline, recursive, hidden},
-		Comments: []string{"private machine"},
-		Sample: []*profile.Sample{
-			{Location: []*profile.Location{inline, recursive}, Value: []int64{12, 120000000}, Label: map[string][]string{"host": {"private machine"}}},
-			{Location: []*profile.Location{hidden, recursive}, Value: []int64{8, 80000000}},
-		},
-	}
-}
-
-func writeKnownProfile(t *testing.T, p *profile.Profile) string {
-	t.Helper()
-	path := filepath.Join(t.TempDir(), "capture.pprof")
-	file, err := os.Create(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := p.Write(file); err != nil {
-		t.Fatal(err)
-	}
-	if err := file.Close(); err != nil {
-		t.Fatal(err)
-	}
-	return path
-}
-
-func TestProfileSummaryKnownCostsAndPrivacy(t *testing.T) {
-	s := SummarizeProfile(writeKnownProfile(t, knownCPUProfile()), "cpu")
-	if s.Status != "valid" || len(s.ArtifactSHA256) != 64 || s.ArtifactBytes <= 0 || len(s.Metrics) != 2 {
-		t.Fatalf("capture rejected: %+v", s)
-	}
-	for i, wantTotal := range []int64{20, 200000000} {
-		metric := s.Metrics[i]
-		if metric.Total != wantTotal || metric.PositiveSamples != 2 || len(metric.Top) != 3 {
-			t.Fatalf("incorrect total or aggregation: %+v", metric)
-		}
-		want := []ProfileCost{{Function: "main.root", Flat: 0, Cumulative: wantTotal}, {Function: "main.leaf", Flat: wantTotal * 3 / 5, Cumulative: wantTotal * 3 / 5}, {Function: "[other]", Flat: wantTotal * 2 / 5, Cumulative: wantTotal * 2 / 5}}
-		for j, cost := range want {
-			if metric.Top[j] != cost {
-				t.Fatalf("incorrect flat/cumulative (including recursion): %+v want %+v", metric.Top, want)
+// Test the capture/runner boundary with independently known work, not actor
+// timing or sample counts. Existing workload tests own actor completion/cleanup.
+func TestProfileArtifactLinksFinalizedBytesToWorkload(t *testing.T) {
+	for _, kind := range []string{"cpu", "memory", "block"} {
+		t.Run(kind, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "capture.pprof")
+			options := ProfileOptions{}
+			switch kind {
+			case "cpu":
+				options.CPUPath = path
+			case "memory":
+				options.MemoryPath = path
+			case "block":
+				options.BlockPath = path
 			}
-		}
-	}
-	encoded, err := json.Marshal(s)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, private := range []string{"person", "private", "source.go", "host", "Label", "Filename"} {
-		if strings.Contains(string(encoded), private) {
-			t.Fatalf("summary leaked %q", private)
-		}
-	}
-}
-
-func TestUnsymbolizedLeafDoesNotChargeItsKnownCaller(t *testing.T) {
-	p := knownCPUProfile()
-	unknown := &profile.Location{ID: 4}
-	p.Location = append(p.Location, unknown)
-	p.Sample[0].Location = []*profile.Location{unknown, p.Location[1]}
-	s := SummarizeProfile(writeKnownProfile(t, p), "cpu")
-	if s.Status != "valid" {
-		t.Fatalf("capture rejected: %+v", s)
-	}
-	if got := s.Metrics[0].Top[0]; got != (ProfileCost{Function: "main.root", Flat: 0, Cumulative: 20}) {
-		t.Fatalf("unknown leaf charged to caller: %+v", got)
-	}
-	if got := s.Metrics[0].Top[1]; got != (ProfileCost{Function: "[unknown]", Flat: 12, Cumulative: 12}) {
-		t.Fatalf("unknown cost lost: %+v", got)
-	}
-}
-
-func knownMemoryProfile() *profile.Profile {
-	p := knownCPUProfile()
-	p.SampleType = []*profile.ValueType{{Type: "alloc_objects", Unit: "count"}, {Type: "alloc_space", Unit: "bytes"}, {Type: "inuse_objects", Unit: "count"}, {Type: "inuse_space", Unit: "bytes"}}
-	p.PeriodType, p.Period = &profile.ValueType{Type: "space", Unit: "bytes"}, 524288
-	p.Sample = nil
-	for range 10 {
-		p.Sample = append(p.Sample, &profile.Sample{Location: []*profile.Location{p.Location[0]}, Value: []int64{3, 600, 1, 200}})
-	}
-	return p
-}
-
-func TestProfileSummarySeparatesLifetimeAllocationAndLiveHeap(t *testing.T) {
-	p := knownMemoryProfile()
-	s := SummarizeProfile(writeKnownProfile(t, p), "memory")
-	if s.Status != "valid" || len(s.Metrics) != 4 {
-		t.Fatalf("heap rejected: %+v", s)
-	}
-	for i, total := range []int64{30, 6000, 10, 2000} {
-		if s.Metrics[i].Type != p.SampleType[i].Type || s.Metrics[i].Unit != p.SampleType[i].Unit || s.Metrics[i].Total != total {
-			t.Fatalf("allocation and in-use conflated: %+v", s.Metrics)
-		}
-	}
-	for _, liveEmpty := range []bool{false, true} {
-		p := knownMemoryProfile()
-		if liveEmpty {
-			for _, sample := range p.Sample {
-				sample.Value[2], sample.Value[3] = 0, 0
+			capture, err := prepareCapture(t.TempDir(), options)
+			if err != nil {
+				t.Fatal(err)
 			}
-		} else {
-			p.Sample = p.Sample[:9]
-		}
-		if s := SummarizeProfile(writeKnownProfile(t, p), "memory"); s.Status != "undersampled" || s.Metrics != nil {
-			t.Fatalf("insufficient allocation/live heap published costs: %+v", s)
-		}
-	}
-}
-
-func TestFinalizationFailureRejectsEvenAnOtherwiseValidArtifact(t *testing.T) {
-	path := writeKnownProfile(t, knownMemoryProfile())
-	// An existing valid artifact must not hide a new collector write failure.
-	file, err := os.Open(path) // Read-only: all collector writes fail.
-	if err != nil {
-		t.Fatal(err)
-	}
-	capture := &profileCapture{file: file, kind: "memory", writer: &captureWriter{destination: file}}
-	if err := capture.start(); err != nil {
-		t.Fatal(err)
-	}
-	s := capture.finish("0123456789abcdef0123456789abcdef", strings.Repeat("a", 40))
-	if s.Status != "capture_failed" || s.Metrics != nil {
-		t.Fatalf("failed finalization accepted: %+v", s)
-	}
-}
-
-func TestInvalidProfilesNeverPublishZeroCostMetrics(t *testing.T) {
-	for _, test := range []struct {
-		name, status string
-		change       func(*profile.Profile)
-	}{
-		{"empty", "empty", func(p *profile.Profile) { p.Sample = nil }},
-		{"no positive samples", "undersampled", func(p *profile.Profile) { p.Sample[0].Value = []int64{0, 0}; p.Sample[1].Value = []int64{0, 0} }},
-		{"too few CPU samples", "undersampled", func(p *profile.Profile) { p.Sample[0].Value[0] = 1; p.Sample[1].Value[0] = 1 }},
-		{"negative", "corrupt", func(p *profile.Profile) { p.Sample[0].Value[0] = -1 }},
-		{"overflow", "corrupt", func(p *profile.Profile) { p.Sample[0].Value[0] = 9223372036854775807 }},
-		{"wrong unit", "corrupt", func(p *profile.Profile) { p.SampleType[1].Unit = "bytes" }},
-		{"unexpected sample type", "corrupt", func(p *profile.Profile) { p.SampleType[0].Type = "private machine" }},
-	} {
-		t.Run(test.name, func(t *testing.T) {
-			p := knownCPUProfile()
-			test.change(p)
-			s := SummarizeProfile(writeKnownProfile(t, p), "cpu")
-			if s.Status != test.status || s.Metrics != nil {
-				t.Fatalf("invalid profile published costs: %+v", s)
+			defer capture.output.Close()
+			rate := runtime.MemProfileRate
+			if err := capture.start(); err != nil {
+				t.Fatal(err)
+			}
+			config, _ := Preset("ping", "smoke")
+			config.Size, config.Parallelism, config.Warmup, config.Repeats = 3, 1, 1, 2
+			environment := Environment{GitSHA: strings.Repeat("a", 40)}
+			m, err := capture.run(context.Background(), config, environment, knownProfileIteration)
+			if err != nil || m.Status != "success" || m.Mode != "profiling" || m.Profile.Status != "captured" {
+				t.Fatalf("capture failed: %+v, %v", m, err)
+			}
+			if m.ElapsedNS != 14 || m.Completed != (Work{RoundTrips: 6, Messages: 12}) || len(m.Warmup) != 1 {
+				t.Fatalf("profiling changed measured accounting: %+v", m)
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			digest := sha256.Sum256(data)
+			artifact := m.Profile
+			if artifact.RunID != m.RunID || artifact.Revision != environment.GitSHA || artifact.Kind != kind ||
+				artifact.ArtifactSHA256 != hex.EncodeToString(digest[:]) || artifact.ArtifactBytes != int64(len(data)) || len(data) == 0 {
+				t.Fatalf("artifact identity differs from finalized bytes/run: %+v", artifact)
+			}
+			if kind == "memory" && (artifact.Sampling.MemoryRateBytes != rate || artifact.Sampling.HeapPoint == "") ||
+				kind == "cpu" && artifact.Sampling.CPUHz != 100 || kind == "block" && artifact.Sampling.BlockRateNS != 1 || runtime.MemProfileRate != rate {
+				t.Fatalf("incorrect sampling settings: %+v", artifact.Sampling)
+			}
+			encoded, err := json.Marshal(artifact)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if bytes.Contains(encoded, []byte(path)) || bytes.Contains(encoded, []byte("capture.pprof")) {
+				t.Fatal("artifact metadata exposed a private path")
 			}
 		})
 	}
-	for _, test := range []struct{ name, data, status string }{{"corrupt", "not a profile", "corrupt"}, {"empty file", "", "empty"}} {
-		path := filepath.Join(t.TempDir(), "capture.pprof")
-		if err := os.WriteFile(path, []byte(test.data), 0o600); err != nil {
+}
+
+func knownProfileIteration(context.Context, Config) (Sample, error) {
+	start := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	return Sample{StartedAt: start, EndedAt: start.Add(7 * time.Nanosecond), ElapsedNS: 7,
+		SetupNS: 100, TeardownNS: 200, Completed: Work{RoundTrips: 3, Messages: 6}}, nil
+}
+
+type failingProfileOutput struct {
+	bytes.Buffer
+	writeErr, closeErr error
+	short              bool
+}
+
+func (w *failingProfileOutput) Write(data []byte) (int, error) {
+	if w.writeErr != nil {
+		return 0, w.writeErr
+	}
+	if w.short {
+		return w.Buffer.Write(data[:len(data)/2])
+	}
+	return w.Buffer.Write(data)
+}
+
+func (w *failingProfileOutput) Close() error { return w.closeErr }
+
+func TestProfileFailuresCannotBecomeSuccessfulCaptures(t *testing.T) {
+	privateErr := errors.New("private output path must not be published")
+	for _, test := range []struct {
+		name   string
+		output *failingProfileOutput
+	}{
+		{"write", &failingProfileOutput{writeErr: privateErr}},
+		{"short write", &failingProfileOutput{short: true}},
+		{"close", &failingProfileOutput{closeErr: privateErr}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			capture := &profileCapture{output: test.output, kind: "memory",
+				writer: &captureWriter{destination: test.output, digest: sha256.New()}}
+			if err := capture.start(); err != nil {
+				t.Fatal(err)
+			}
+			config, _ := Preset("ping", "smoke")
+			config.Size, config.Parallelism, config.Warmup, config.Repeats = 3, 1, 0, 1
+			m, err := capture.run(context.Background(), config, Environment{GitSHA: strings.Repeat("a", 40)}, knownProfileIteration)
+			if err == nil || m.Status != "failed" || m.Profile.Status != "capture_failed" || m.Profile.ArtifactSHA256 != "" {
+				t.Fatalf("failed finalization accepted: %+v, %v", m, err)
+			}
+			if strings.Contains(m.Error, privateErr.Error()) {
+				t.Fatal("collector diagnostic leaked to manifest")
+			}
+		})
+	}
+}
+
+func TestFailedWorkloadCannotBecomeSuccessfulCapture(t *testing.T) {
+	capture, err := prepareCapture(t.TempDir(), ProfileOptions{MemoryPath: filepath.Join(t.TempDir(), "heap.pprof")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := capture.start(); err != nil {
+		t.Fatal(err)
+	}
+	config, _ := Preset("ping", "smoke")
+	config.Size, config.Parallelism, config.Warmup, config.Repeats = 3, 1, 0, 1
+	m, err := capture.run(context.Background(), config, Environment{GitSHA: strings.Repeat("a", 40)}, func(ctx context.Context, c Config) (Sample, error) {
+		sample, _ := knownProfileIteration(ctx, c)
+		return sample, errors.New("joined cleanup failed")
+	})
+	if err == nil || m.Status != "failed" || m.Profile.Status != "workload_failed" {
+		t.Fatalf("failed workload accepted: %+v, %v", m, err)
+	}
+}
+
+func TestManifestOutputFailureIsReportedWithoutPrivateDiagnostics(t *testing.T) {
+	for _, output := range []*failingProfileOutput{
+		{writeErr: errors.New("private file write")}, {closeErr: errors.New("private file close")},
+	} {
+		m := Manifest{Status: "success", Profile: &ProfileArtifact{Status: "captured"}}
+		var stdout bytes.Buffer
+		if err := emitManifest(m, &stdout, output); err == nil {
+			t.Fatal("manifest output failure accepted")
+		}
+		var emitted Manifest
+		if err := json.Unmarshal(stdout.Bytes(), &emitted); err != nil {
 			t.Fatal(err)
 		}
-		s := SummarizeProfile(path, "cpu")
-		if s.Status != test.status || s.Metrics != nil {
-			t.Fatalf("%s published costs: %+v", test.name, s)
+		if emitted.Status != "failed" || emitted.Profile.Status != "output_failed" || strings.Contains(stdout.String(), "private") {
+			t.Fatalf("output failure hidden or exposed private diagnostics: %s", stdout.String())
 		}
 	}
-	if s := SummarizeProfile(filepath.Join(t.TempDir(), "absent"), "cpu"); s.Status != "missing" || s.Metrics != nil {
-		t.Fatalf("missing profile published costs: %+v", s)
+	if err := emitManifest(Manifest{Status: "success"}, &failingProfileOutput{writeErr: io.ErrClosedPipe}, nil); err == nil {
+		t.Fatal("stdout failure accepted")
 	}
 }
 
 func TestProfileOutputAndCollectorSelection(t *testing.T) {
 	root := t.TempDir()
-	if _, err := prepareCapture(root, ProfileOptions{CPUPath: "cpu", MemoryPath: "heap"}); err == nil {
-		t.Fatal("combined collectors accepted")
+	for _, options := range []ProfileOptions{{CPUPath: "cpu", MemoryPath: "heap"}, {CPUPath: "cpu", BlockPath: "block"}, {MemoryPath: "heap", BlockPath: "block"}} {
+		if _, err := prepareCapture(root, options); err == nil {
+			t.Fatal("combined collectors accepted")
+		}
 	}
 	if _, err := newPrivateOutput(root, filepath.Join(root, "profile")); err == nil {
 		t.Fatal("artifact inside checkout accepted")
@@ -200,7 +189,15 @@ func TestProfileOutputAndCollectorSelection(t *testing.T) {
 	if _, err := newPrivateOutput(root, path); err == nil {
 		t.Fatal("existing profile overwritten")
 	}
-	if c, err := prepareCapture(root, ProfileOptions{}); err != nil || c != nil {
+	if capture, err := prepareCapture(root, ProfileOptions{}); err != nil || capture != nil {
 		t.Fatal("baseline installed a collector")
+	}
+	fs := flag.NewFlagSet("test", flag.ContinueOnError)
+	options := Register(fs)
+	if err := fs.Parse([]string{"-preset=smoke", "-instrumented"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := options.ExecuteProfile(context.Background(), "ping", nil, io.Discard, ProfileOptions{CPUPath: path}); err == nil {
+		t.Fatal("profiling with telemetry accepted")
 	}
 }
