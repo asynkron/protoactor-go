@@ -3,14 +3,28 @@ using Google.Protobuf.WellKnownTypes;
 using Proto;
 using Proto.Cluster;
 using Proto.Cluster.Partition;
+using Proto.Cluster.PartitionActivator;
 using Proto.Cluster.Gossip;
 using Proto.Remote;
 using Proto.Remote.GrpcNet;
 
-var provider = new StaticProvider();
+var requests = args is ["requests"];
+var provider = new StaticProvider(requests ? new[] { "dotnet-echo" } : Array.Empty<string>());
+var config = ClusterConfig.Setup("interop", provider,
+    requests ? new PartitionActivatorLookup() : new PartitionIdentityLookup());
+if (requests)
+{
+    config = config.WithClusterKind("dotnet-echo", Props.FromFunc(context =>
+    {
+        if (context.Message is PID payload)
+            context.Respond(PID.FromAddress(context.System.Address,
+                $"dotnet/{payload.Id}/{context.Headers.GetOrDefault("interop")}"));
+        return Task.CompletedTask;
+    }));
+}
 var system = new ActorSystem()
     .WithRemote(RemoteConfig.BindToLocalhost())
-    .WithCluster(ClusterConfig.Setup("interop", provider, new PartitionIdentityLookup()));
+    .WithCluster(config);
 var cluster = system.Cluster();
 await cluster.StartMemberAsync();
 try
@@ -18,7 +32,24 @@ try
     Console.WriteLine($"READY {system.Id} {system.Address}");
     var fields = (await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)))!.Split(' ');
     var peer = new Member { Id = fields[0], Host = fields[1], Port = int.Parse(fields[2]) };
+    if (requests) peer.Kinds.Add("go-echo");
     var members = new[] { provider.Self, peer };
+    if (requests)
+    {
+        cluster.MemberList.UpdateClusterTopology(members);
+        Console.WriteLine("JOINED requests");
+        if (await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(25)) != "request")
+            throw new InvalidOperationException("Expected Go to initiate the reverse request");
+        using var requestTimeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        var request = new Proto.MessageEnvelope(PID.FromAddress(system.Address, "from-dotnet"), null,
+            Proto.MessageHeader.Empty.With("interop", "dotnet-header"));
+        var reply = await cluster.RequestAsync<PID>("go-target", "go-echo", request, requestTimeout.Token);
+        if (reply?.Address != peer.Address || reply.Id != "go/from-dotnet/dotnet-header")
+            throw new InvalidOperationException($"Unexpected reply from Go: {reply}");
+        Console.WriteLine("PASS requests");
+        await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(10));
+        return;
+    }
     var broadcast = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
     system.EventStream.Subscribe<ActivationTerminated>(value =>
     {
@@ -57,14 +88,15 @@ finally
     await cluster.ShutdownAsync();
 }
 
-sealed class StaticProvider : IClusterProvider
+sealed class StaticProvider(string[] kinds) : IClusterProvider
 {
     public Member Self { get; private set; } = null!;
     public Task StartMemberAsync(Cluster cluster)
     {
         var (host, port) = cluster.System.GetAddress();
         Self = new Member { Id = cluster.System.Id, Host = host, Port = port };
-        cluster.MemberList.UpdateClusterTopology(new[] {Self});
+        Self.Kinds.Add(kinds);
+        cluster.MemberList.UpdateClusterTopology(new[] { Self });
         return Task.CompletedTask;
     }
     public Task StartClientAsync(Cluster cluster) => Task.CompletedTask;

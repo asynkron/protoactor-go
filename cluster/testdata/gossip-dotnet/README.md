@@ -18,3 +18,19 @@ go test -tags=dotnet ./cluster -run '^TestDotNetLoopback$' -count=1 -v
 
 The default Go suite uses fixed wire messages and hash values from the same
 revision. It runs without a .NET installation.
+
+## Cluster requests
+
+The same fixture also exercises a cold cluster activation followed by a
+request/reply in each direction. Each peer hosts its own kind, and the reply
+echoes the payload and the header observed by the receiving actor.
+
+```sh
+go test -tags=dotnet ./cluster/identitylookup/disthash -run '^TestDotNetClusterRequests$' -count=1 -v
+```
+
+The test uses `disthash.NewDotNetCompatible()` on Go and
+`PartitionActivatorLookup` on .NET. Both use the same partition activator
+actor name. Configure a single hosting member per kind for this setup.
+Placement across multiple hosts of the same kind and activation recovery
+after a member leaves are outside this test's scope.

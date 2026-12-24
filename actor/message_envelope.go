@@ -1,5 +1,7 @@
 package actor
 
+import "maps"
+
 type messageHeader map[string]string
 
 func (header messageHeader) Get(key string) string {
@@ -70,6 +72,13 @@ func WrapEnvelope(message interface{}) *MessageEnvelope {
 		return e
 	}
 	return &MessageEnvelope{nil, message, nil}
+}
+
+func requestEnvelope(message interface{}, sender *PID) *MessageEnvelope {
+	if envelope, ok := message.(*MessageEnvelope); ok && envelope != nil {
+		return &MessageEnvelope{Header: maps.Clone(envelope.Header), Message: envelope.Message, Sender: sender}
+	}
+	return &MessageEnvelope{Message: message, Sender: sender}
 }
 
 // UnwrapEnvelope extracts header, message and sender from an envelope.
