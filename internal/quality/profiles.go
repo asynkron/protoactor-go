@@ -2,8 +2,10 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -148,6 +150,14 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 		}
 	}
 	directory := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR")
+	return writeProfileEvidence(directory, evidence, os.Stdout)
+}
+
+// Keep a self-contained sanitized copy in the retained command output as well
+// as the evidence directory. A temporary fallback file alone is not discoverable
+// by later task stages, and progress output does not include every receipt.
+func writeProfileEvidence(directory string, evidence []profileEvidence, output io.Writer) error {
+	var err error
 	if directory == "" {
 		directory, err = os.MkdirTemp("", "protoactor-profile-evidence-*")
 		if err != nil {
@@ -161,12 +171,55 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 	if err != nil {
 		return errors.New("sanitized profile evidence file unavailable")
 	}
-	err = json.NewEncoder(file).Encode(evidence)
+	data, err := json.Marshal(evidence)
+	if err != nil {
+		file.Close()
+		os.Remove(file.Name())
+		return errors.New("sanitized profile evidence encoding failed")
+	}
+	data = append(data, '\n')
+	_, err = file.Write(data)
 	err = errors.Join(err, file.Close())
 	if err != nil {
+		os.Remove(file.Name())
 		return errors.New("sanitized profile evidence write failed")
 	}
-	fmt.Println("Profile acceptance evidence saved: actor-profiles JSON (sanitized); private artifacts removed on return")
+	digest := sha256.Sum256(data)
+	// Basename is generated here, never supplied by a workload or local path.
+	receipt := struct {
+		File     string            `json:"file"`
+		SHA256   string            `json:"sha256"`
+		Bytes    int               `json:"bytes"`
+		Evidence []profileEvidence `json:"evidence"`
+	}{filepath.Base(file.Name()), hex.EncodeToString(digest[:]), len(data), evidence}
+	encoded, err := json.Marshal(receipt)
+	if err != nil {
+		return errors.New("sanitized profile evidence receipt encoding failed")
+	}
+	// Compress the entire receipt without dropping fields. Bound total output
+	// as well as each line: authenticated retained reads have a 64 KiB tail cap.
+	var compressed bytes.Buffer
+	zipper := gzip.NewWriter(&compressed)
+	_, writeErr := zipper.Write(encoded)
+	if err := errors.Join(writeErr, zipper.Close()); err != nil {
+		return errors.New("sanitized profile evidence compression failed")
+	}
+	encoded = compressed.Bytes()
+	const partBytes = 2048
+	parts := (len(encoded) + partBytes - 1) / partBytes
+	var transport bytes.Buffer
+	for offset, part := 0, 1; offset < len(encoded); offset, part = offset+partBytes, part+1 {
+		chunk := encoded[offset:min(offset+partBytes, len(encoded))]
+		fmt.Fprintf(&transport, "Profile acceptance evidence gzip part %d/%d: %s\n", part, parts, base64.StdEncoding.EncodeToString(chunk))
+	}
+	// Leave space for native per-line prefixes and the final quality result.
+	// An oversized receipt is a retention failure, never a partial success.
+	if transport.Len() > 24*1024 {
+		return errors.New("sanitized profile evidence exceeds retained transport budget")
+	}
+	if written, err := output.Write(transport.Bytes()); err != nil || written != transport.Len() {
+		return errors.New("sanitized profile evidence output failed")
+	}
 	return nil
 }
 

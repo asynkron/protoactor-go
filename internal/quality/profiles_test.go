@@ -2,10 +2,13 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -14,6 +17,114 @@ import (
 	"github.com/asynkron/protoactor-go/examples/benchmark"
 	"github.com/google/pprof/profile"
 )
+
+func TestProfileEvidenceRetainsCompletePayloadAndFileIdentity(t *testing.T) {
+	_, summary := reconciliationFixture("cpu")
+	var varied []byte
+	for index := range 256 {
+		digest := sha256.Sum256([]byte(fmt.Sprint(index)))
+		varied = append(varied, digest[:]...)
+	}
+	evidence := []profileEvidence{{
+		Command:  []string{"ping-benchmark", "-cpuprofile=<private-profile>"},
+		Manifest: benchmark.Manifest{RunID: strings.Repeat("a", 32), Profile: &summary},
+		Top:      []string{strings.Repeat("sanitized pprof table ", 1000) + base64.StdEncoding.EncodeToString(varied)}, Reconciled: true,
+		Invalid:  []invalidProfileEvidence{{Case: "missing", Status: "missing", CostsOmitted: true}},
+		Findings: []string{"main.root ranks first by cumulative cost"},
+	}}
+	directory := t.TempDir()
+	var output bytes.Buffer
+	if err := writeProfileEvidence(directory, evidence, &output); err != nil {
+		t.Fatal(err)
+	}
+	const prefix = "Profile acceptance evidence gzip part "
+	if !strings.HasPrefix(output.String(), prefix) || strings.Contains(output.String(), directory) {
+		t.Fatal("receipt missing or exposed local evidence directory")
+	}
+	var receipt struct {
+		File     string          `json:"file"`
+		SHA256   string          `json:"sha256"`
+		Bytes    int             `json:"bytes"`
+		Evidence json.RawMessage `json:"evidence"`
+	}
+	var reconstructed bytes.Buffer
+	if output.Len() > 24*1024 {
+		t.Fatal("complete evidence exceeds retained transport budget")
+	}
+	lines := strings.Split(strings.TrimSpace(output.String()), "\n")
+	if len(lines) < 2 {
+		t.Fatal("fixture did not exercise ordered multipart retention")
+	}
+	for index, line := range lines {
+		if len(line) > 3000 {
+			t.Fatal("evidence line exceeds bounded transport size")
+		}
+		header := fmt.Sprintf("%s%d/%d: ", prefix, index+1, len(lines))
+		if !strings.HasPrefix(line, header) {
+			t.Fatal("evidence parts missing or out of order")
+		}
+		chunk, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(line, header))
+		if err != nil {
+			t.Fatal(err)
+		}
+		reconstructed.Write(chunk)
+	}
+	unzipper, err := gzip.NewReader(&reconstructed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoded, err := io.ReadAll(unzipper)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := unzipper.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(decoded, &receipt); err != nil {
+		t.Fatal(err)
+	}
+	if filepath.Base(receipt.File) != receipt.File || !strings.HasPrefix(receipt.File, "actor-profiles-") {
+		t.Fatal("receipt did not identify a safe evidence filename")
+	}
+	data, err := os.ReadFile(filepath.Join(directory, receipt.File))
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := sha256.Sum256(data)
+	if receipt.Bytes != len(data) || receipt.SHA256 != hex.EncodeToString(digest[:]) || !bytes.Equal(bytes.TrimSpace(data), receipt.Evidence) {
+		t.Fatal("retained log payload does not match identified artifact bytes")
+	}
+	var retained []profileEvidence
+	if err := json.Unmarshal(receipt.Evidence, &retained); err != nil {
+		t.Fatal(err)
+	}
+	if len(retained) != 1 || retained[0].Manifest.RunID != evidence[0].Manifest.RunID || retained[0].Manifest.Profile == nil || len(retained[0].Manifest.Profile.Metrics) != 2 || retained[0].Manifest.Profile.Metrics[0].Total != 20 ||
+		!retained[0].Reconciled || len(retained[0].Top) != 1 || retained[0].Top[0] != evidence[0].Top[0] || len(retained[0].Findings) != 1 || len(retained[0].Invalid) != 1 || !retained[0].Invalid[0].CostsOmitted {
+		t.Fatal("retained evidence lost capture identity, costs or acceptance receipts")
+	}
+	reader, writer := io.Pipe()
+	reader.Close()
+	defer writer.Close()
+	if err := writeProfileEvidence(t.TempDir(), evidence, writer); err == nil {
+		t.Fatal("failed log retention accepted")
+	}
+}
+
+func TestProfileEvidenceRejectsOversizedTransportWithoutPartialOutput(t *testing.T) {
+	// Deterministic high-entropy fixture prevents compression from hiding a
+	// transport overflow. No fields may be silently dropped to fit the budget.
+	var data []byte
+	for index := range 2048 {
+		digest := sha256.Sum256([]byte(fmt.Sprint(index)))
+		data = append(data, digest[:]...)
+	}
+	evidence := []profileEvidence{{Top: []string{base64.StdEncoding.EncodeToString(data)}}}
+	var output bytes.Buffer
+	err := writeProfileEvidence(t.TempDir(), evidence, &output)
+	if err == nil || !strings.Contains(err.Error(), "transport budget") || output.Len() != 0 {
+		t.Fatal("oversized receipt accepted or partially published")
+	}
+}
 
 func TestPublicPprofTopDropsIdentifyingMetadataAndDiagnostics(t *testing.T) {
 	private := []byte(`File: C:\private\person\benchmark.exe

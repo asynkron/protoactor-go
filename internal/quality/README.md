@@ -73,6 +73,14 @@ parameters, clean candidate identity and distinct run IDs without comparing
 timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
+Smoke scenarios build each workload once with read-only module resolution and
+VCS stamping in the clean candidate clone, then launch that private executable
+in a fresh process for every baseline and telemetry scenario. This avoids
+repeated `go run` build/link overhead within the native command budget. Workload
+parameters, scenario counts, source attestation and validators are unchanged.
+Build failure fails the gate; executables are removed with joined cleanup on
+every exit. Logged workload executable names are sanitized replay placeholders.
+
 The same clean candidate clone also owns matched measure baseline/CPU/memory
 runs for both actor workloads and separate block smoke runs. Native profile
 acceptance uses one warm-up and one measured iteration at the full measure
@@ -91,6 +99,16 @@ Only sanitized commands, manifests, invalid-case receipts, per-type hotspot
 findings and numeric/function top rows are printed
 and saved as `actor-profiles-*.json` in the evidence directory (OS temporary
 fallback). Raw profiles and executables are private and removed on every exit.
+The final numbered `Profile acceptance evidence gzip part i/n: <base64>` lines carry the entire
+saved array plus its generated basename, SHA-256 and exact byte count, allowing
+later stages to retain the sanitized evidence without finding a temporary
+directory or reconstructing progress messages. No local paths enter this record;
+log output errors fail acceptance. Truncated/unavailable logs remain incomplete.
+Decode all base64 parts in order, concatenate, decompress gzip, then parse JSON.
+Parts carry at most 2048 compressed bytes; the complete formatted transport is
+capped at 24 KiB before output, leaving space for native prefixes and the gate
+result within a 64 KiB retained read. Overflow fails quality without emitting
+partial parts or dropping evidence fields. Saved JSON bytes and digests are unchanged.
 The JSON is written only after every capture succeeds; logs retain completed
 steps on earlier failures. Profile/cleanup errors fail quality; no timing/speedup
 comparison is asserted. Known failure statuses are retained, including linkage
