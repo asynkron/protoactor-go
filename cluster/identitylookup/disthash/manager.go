@@ -27,12 +27,13 @@ type Manager struct {
 	cluster        *clustering.Cluster
 	topologySub    *eventstream.Subscription
 	placementActor *actor.PID
+	activatorName  string
 	stopOnce       sync.Once
 	rdv            atomic.Pointer[clustering.Rendezvous]
 }
 
 func newPartitionManager(c *clustering.Cluster) *Manager {
-	return &Manager{cluster: c}
+	return &Manager{cluster: c, activatorName: PartitionActivatorActorName}
 }
 
 // Start initializes the manager and begins listening for topology changes.
@@ -41,7 +42,7 @@ func (pm *Manager) Start() {
 	system := pm.cluster.ActorSystem
 
 	activatorProps := actor.PropsFromProducer(func() actor.Actor { return newPlacementActor(pm.cluster, pm) })
-	pm.placementActor, _ = system.Root.SpawnNamed(activatorProps, PartitionActivatorActorName)
+	pm.placementActor, _ = system.Root.SpawnNamed(activatorProps, pm.activatorName)
 	pm.cluster.Logger().Info("Started partition placement actor")
 
 	pm.topologySub = system.EventStream.
@@ -67,7 +68,7 @@ func (pm *Manager) Stop() {
 
 // PidOfActivatorActor returns the PID of the partition activator on the given node.
 func (pm *Manager) PidOfActivatorActor(addr string) *actor.PID {
-	return actor.NewPID(addr, PartitionActivatorActorName)
+	return actor.NewPID(addr, pm.activatorName)
 }
 
 func (pm *Manager) onClusterTopology(topology *clustering.ClusterTopology) {

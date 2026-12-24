@@ -20,6 +20,7 @@ var (
 	_ stopperPart    = &RootContext{}
 )
 
+// NewRootContext creates a root context with the given headers and sender middleware.
 func NewRootContext(actorSystem *ActorSystem, header map[string]string, middleware ...SenderMiddleware) *RootContext {
 	if header == nil {
 		header = make(map[string]string)
@@ -38,10 +39,12 @@ func (rc RootContext) Copy() *RootContext {
 	return &rc
 }
 
+// ActorSystem returns the actor system that owns the root context.
 func (rc *RootContext) ActorSystem() *ActorSystem {
 	return rc.actorSystem
 }
 
+// Logger returns the actor system logger.
 func (rc *RootContext) Logger() *slog.Logger {
 	return rc.actorSystem.Logger()
 }
@@ -145,12 +148,8 @@ func (rc *RootContext) RequestWithCustomSender(pid *PID, message interface{}, se
 // RequestFuture sends a message to a given PID and returns a Future.
 func (rc *RootContext) RequestFuture(pid *PID, message interface{}, timeout time.Duration) Future {
 	future := NewFuture(rc.actorSystem, timeout)
-	env := &MessageEnvelope{
-		Header:  nil,
-		Message: message,
-		Sender:  future.PID(),
-	}
-	rc.sendUserMessage(pid, env)
+	envelope := requestEnvelope(message, future.PID())
+	rc.sendUserMessage(pid, envelope)
 
 	return future
 }

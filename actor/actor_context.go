@@ -414,12 +414,8 @@ func (ctx *actorContext) RequestWithCustomSender(pid *PID, message interface{}, 
 
 func (ctx *actorContext) RequestFuture(pid *PID, message interface{}, timeout time.Duration) Future {
 	future := NewFuture(ctx.actorSystem, timeout)
-	env := &MessageEnvelope{
-		Header:  nil,
-		Message: message,
-		Sender:  future.PID(),
-	}
-	ctx.sendUserMessage(pid, env)
+	envelope := requestEnvelope(message, future.PID())
+	ctx.sendUserMessage(pid, envelope)
 
 	return future
 }
