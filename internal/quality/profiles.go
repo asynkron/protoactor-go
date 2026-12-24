@@ -9,10 +9,13 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -22,10 +25,13 @@ import (
 )
 
 type profileEvidence struct {
-	Command     []string             `json:"command"`
-	Manifest    benchmark.Manifest   `json:"manifest"`
-	Top         []string             `json:"pprof_top,omitempty"`
-	Observation *observationEvidence `json:"publication_input,omitempty"`
+	Command     []string                 `json:"command"`
+	Manifest    benchmark.Manifest       `json:"manifest"`
+	Top         []string                 `json:"pprof_top,omitempty"`
+	Observation *observationEvidence     `json:"publication_input,omitempty"`
+	Reconciled  bool                     `json:"artifact_reconciled,omitempty"`
+	Invalid     []invalidProfileEvidence `json:"invalid_captures,omitempty"`
+	Findings    []string                 `json:"hotspot_findings,omitempty"`
 }
 
 // runProfiles is called only by canonical quality in its owned clean clone.
@@ -105,7 +111,12 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 				if err := reconcileProfile(artifact, *m.Profile); err != nil {
 					return err
 				}
+				item.Reconciled = true
 				if kind == "cpu" || kind == "memory" {
+					item.Invalid, err = validateInvalidProfiles(private, artifact, m)
+					if err != nil {
+						return err
+					}
 					item.Observation, err = validateObservationStaging(m, revision)
 					if err != nil {
 						return err
@@ -118,6 +129,10 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 					}
 					item.Top = append(item.Top, top)
 					fmt.Print(top)
+					cost := metric.Top[0]
+					finding := fmt.Sprintf("%s/%s/%s: %s ranks first by cumulative cost, flat=%d cumulative=%d total=%d %s; sampled costs, no speedup comparison", workload, kind, metric.Type, cost.Function, cost.Flat, cost.Cumulative, metric.Total, metric.Unit)
+					item.Findings = append(item.Findings, finding)
+					fmt.Printf("Profile hotspot (%s): %s\n", metric.Type, finding)
 				}
 			}
 			encoded, err := json.Marshal(m)
@@ -175,7 +190,7 @@ func profileFailureStatus(output []byte) string {
 	var m benchmark.Manifest
 	if json.Unmarshal(output, &m) == nil && m.Profile != nil {
 		switch m.Profile.Status {
-		case "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed":
+		case "missing", "unavailable", "corrupt", "empty", "undersampled", "capture_failed", "workload_failed", "output_failed", "invalid_manifest", "artifact_mismatch", "sampling_mismatch", "unsupported":
 			return m.Profile.Status
 		}
 	}
@@ -218,17 +233,52 @@ func reconcileProfile(path string, summary benchmark.ProfileSummary) error {
 		return errors.New("profile reconciliation digest/size mismatch")
 	}
 	p, err := profile.ParseData(data)
-	if err != nil || p.CheckValid() != nil || len(p.SampleType) != len(summary.Metrics) || summary.Sampling.Period != p.Period {
+	if err != nil || p.CheckValid() != nil || summary.SchemaVersion != "protoactor.profile-summary.v1" || summary.Status != "valid" {
 		return errors.New("profile reconciliation schema mismatch")
 	}
+	want := []profile.ValueType{{Type: "samples", Unit: "count"}, {Type: "cpu", Unit: "nanoseconds"}}
+	periodType := profile.ValueType{Type: "cpu", Unit: "nanoseconds"}
+	period := int64(10000000)
+	sampling := benchmark.ProfileSampling{CPUHz: 100}
+	switch summary.Kind {
+	case "cpu":
+	case "memory":
+		want = []profile.ValueType{{Type: "alloc_objects", Unit: "count"}, {Type: "alloc_space", Unit: "bytes"}, {Type: "inuse_objects", Unit: "count"}, {Type: "inuse_space", Unit: "bytes"}}
+		periodType = profile.ValueType{Type: "space", Unit: "bytes"}
+		period = int64(summary.Sampling.MemoryRateBytes)
+		sampling = benchmark.ProfileSampling{MemoryRateBytes: summary.Sampling.MemoryRateBytes, HeapPoint: "after all iterations and joined cleanup; forced GC; before artifact hashing and manifest encoding"}
+	case "block":
+		want = []profile.ValueType{{Type: "contentions", Unit: "count"}, {Type: "delay", Unit: "nanoseconds"}}
+		periodType, period = profile.ValueType{Type: "contentions", Unit: "count"}, 1
+		sampling = benchmark.ProfileSampling{BlockRateNS: 1}
+	default:
+		return errors.New("profile reconciliation unsupported kind")
+	}
+	sampling.PeriodType, sampling.PeriodUnit, sampling.Period = periodType.Type, periodType.Unit, period
+	if period <= 0 || p.PeriodType == nil || *p.PeriodType != periodType || p.Period != period || summary.Sampling != sampling || len(p.SampleType) != len(want) || len(summary.Metrics) != len(want) {
+		return errors.New("profile reconciliation sampling/sample-type mismatch")
+	}
+	if summary.Kind == "cpu" {
+		for _, sample := range p.Sample {
+			if sample.Value[0] < 0 || sample.Value[0] > math.MaxInt64/period || sample.Value[1] != sample.Value[0]*period {
+				return errors.New("profile reconciliation inconsistent CPU time")
+			}
+		}
+	}
 	for index, metric := range summary.Metrics {
+		if *p.SampleType[index] != want[index] || metric.Type != want[index].Type || metric.Unit != want[index].Unit {
+			return errors.New("profile reconciliation sample-type mismatch")
+		}
 		var total int64
 		positive := 0
 		flat, cumulative := make(map[string]int64), make(map[string]int64)
 		for _, sample := range p.Sample {
 			value := sample.Value[index]
+			if value < 0 || total > math.MaxInt64-value {
+				return errors.New("profile reconciliation invalid sample cost")
+			}
 			total += value
-			if value <= 0 {
+			if value == 0 {
 				continue
 			}
 			positive++
@@ -242,10 +292,10 @@ func reconcileProfile(path string, summary benchmark.ProfileSummary) error {
 					}
 				}
 				for _, line := range location.Line {
-					if line.Function == nil {
-						continue
+					name := "[unknown]"
+					if line.Function != nil {
+						name = benchmark.PublicFunctionName(line.Function.Name)
 					}
-					name := benchmark.PublicFunctionName(line.Function.Name)
 					if leaf == "" {
 						leaf = name
 					}
@@ -261,13 +311,31 @@ func reconcileProfile(path string, summary benchmark.ProfileSummary) error {
 				cumulative[name] += value
 			}
 		}
-		if metric.Type != p.SampleType[index].Type || metric.Unit != p.SampleType[index].Unit || metric.Total != total || metric.PositiveSamples != positive || len(metric.Top) == 0 {
+		minimum := 1
+		if strings.HasPrefix(metric.Type, "alloc_") {
+			minimum = 10
+		}
+		if total <= 0 || positive < minimum || metric.Type == "samples" && total < 20 || metric.Total != total || metric.PositiveSamples != positive {
 			return errors.New("profile reconciliation totals/sample-type mismatch")
 		}
-		for _, cost := range metric.Top {
-			if cost.Flat != flat[cost.Function] || cost.Cumulative != cumulative[cost.Function] {
-				return errors.New("profile reconciliation flat/cumulative mismatch")
+		var costs []benchmark.ProfileCost
+		for name, cost := range cumulative {
+			costs = append(costs, benchmark.ProfileCost{Function: name, Flat: flat[name], Cumulative: cost})
+		}
+		sort.Slice(costs, func(i, j int) bool {
+			if costs[i].Cumulative != costs[j].Cumulative {
+				return costs[i].Cumulative > costs[j].Cumulative
 			}
+			if costs[i].Flat != costs[j].Flat {
+				return costs[i].Flat > costs[j].Flat
+			}
+			return costs[i].Function < costs[j].Function
+		})
+		if len(costs) > 10 {
+			costs = costs[:10]
+		}
+		if !slices.Equal(metric.Top, costs) {
+			return errors.New("profile reconciliation flat/cumulative ranking mismatch")
 		}
 	}
 	return nil
@@ -308,5 +376,5 @@ func sanitizeProfileTop(output []byte, metric benchmark.ProfileMetric) (string, 
 	if len(rows) == 0 {
 		return "", errors.New("pprof top returned no usable numeric rows")
 	}
-	return fmt.Sprintf("go tool pprof -top -sample_index=%s -unit=%s <private-profile>\nType: %s; unit: %s; exact total: %d\nflat flat%% sum%% cumulative cumulative%% function\n%s\n", metric.Type, metric.Unit, metric.Type, metric.Unit, metric.Total, strings.Join(rows, "\n")), nil
+	return fmt.Sprintf("go tool pprof -top -nodecount=10 -nodefraction=0 -symbolize=none -sample_index=%s -unit=%s <private-profile>\nType: %s; unit: %s; exact total: %d\nflat flat%% sum%% cumulative cumulative%% function\n%s\n", metric.Type, metric.Unit, metric.Type, metric.Unit, metric.Total, strings.Join(rows, "\n")), nil
 }

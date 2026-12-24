@@ -117,15 +117,26 @@ Deterministic capture-boundary tests check finalized byte digests/run linkage,
 sampling settings, workload/finalization/output failures and exclusive external
 outputs. Existing runner and workload tests retain accounting, cancellation and
 joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
-repository/service-backed tests and both nested-module tests. The base branch's
+repository/service-backed tests and both nested-module tests. The repository's
 native profile evidence adapter builds each executable privately in the owned
 clean candidate clone, runs the matched baseline, CPU and memory commands above
 and block smoke captures, then checks manifest identity and completed work.
-It independently recomputes artifact digests, sample totals, positive record
-counts and reported flat/cumulative costs from decoded profiles. It runs
+It independently recomputes artifact digests and byte counts, checks native
+sample types/units and collector periods, and recomputes sample totals, positive
+record counts and the complete ordered top-ten flat/cumulative costs from
+decoded profiles. Unknown frames retain their costs; inline frames and recursion
+follow the summary contract. Altered, omitted, duplicated or incorrectly ranked
+cost rows cannot pass reconciliation. Deterministic adapter fixtures specify
+their costs independently of the summary producer and exercise these mutations.
+It runs
 `go tool pprof -top` separately for every sample type with explicit units and
-retains only numeric columns and sanitized functions. It also checks immutable
-fact staging for valid CPU and memory summaries. No current-candidate adequacy,
+retains only numeric columns and sanitized functions. For every real CPU and
+memory capture it analyzes private damaged copies: a missing file, corrupt
+protobuf, truncated file, empty sample set and one-record undersampled profile.
+The expected statuses are respectively `missing`, `corrupt`, `empty`, `empty`
+and `undersampled`; each must omit costs. These are rejection exercises, never
+new workload measurements. It also checks immutable fact staging for valid CPU
+and memory summaries. No current-candidate adequacy,
 hotspot ranking or acceptance result is asserted by this documentation.
 
 For private inspection, use `go tool pprof -top -sample_index=cpu <cpu-artifact>`
@@ -134,8 +145,27 @@ of each memory artifact. Raw pprof output may disclose paths or machine data;
 do not paste it into public facts. Native quality logs retain sanitized commands,
 manifests and tables. `actor-profiles-*.json` under
 `FAKTORIAL_QUALITY_EVIDENCE_DIR` (or a new OS temporary directory when unset)
-retains the same evidence, including matching baseline manifests. Native quality
-removes private profiles and executables on both success and failure.
+retains the same evidence, including matching baseline manifests. Each profiled
+entry includes `artifact_reconciled: true`, `invalid_captures` case/status and
+`costs_omitted` receipts (CPU/memory), and `hotspot_findings` naming the leading
+cumulative function for each sample type with its flat, cumulative and total
+costs and units. Rankings inherit the documented adequacy limits and scope;
+allocation and live-heap findings remain separate. The full summary is in
+`manifest.profile`, linked by run ID, measured revision, digest and byte count.
+The `command` and `pprof_top` fields retain commands with only private executable
+and artifact paths replaced by placeholders. They are templates to replay in
+the owned clone with new private paths, not executable paths to retained files.
+
+Native quality prints accepted invalid-case receipts and findings as it
+progresses; the JSON array is written after all captures succeed. On an earlier
+failure, retained logs may therefore contain only partial evidence. No JSON or
+successful subset certifies the complete gate. Capture failures retain only a
+known status vocabulary, including `artifact_mismatch`, `sampling_mismatch`,
+`invalid_manifest`, `output_failed` and `unsupported`; unknown/malformed output
+becomes `unavailable`, with raw diagnostics withheld. Inspect the current
+candidate's canonical quality result before using any findings. Native quality
+removes private profiles, damaged copies and executables on both success and
+failure, and a cleanup error fails the gate.
 
 Keep raw profiles, binaries, generated manifests and run evidence outside Git
 and public task facts. Retain private artifacts only until inspection or failure
