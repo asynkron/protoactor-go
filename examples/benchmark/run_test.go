@@ -89,6 +89,28 @@ func TestRunRejectsIncompleteWorkAndExcludesWarmup(t *testing.T) {
 	}
 }
 
+func TestRunPreservesCompletedWorkWithinOneClockTick(t *testing.T) {
+	c, _ := Preset("ping", "smoke")
+	c.Size, c.Parallelism, c.Warmup, c.Repeats = 3, 1, 1, 1
+	start := time.Date(2026, 12, 24, 0, 0, 0, 0, time.UTC)
+	for _, elapsed := range []int64{0, -1} {
+		m, err := Run(context.Background(), c, Environment{}, func(context.Context, Config) (Sample, error) {
+			// Model clock granularity deterministically, without sleeping or
+			// depending on the machine's speed. Actor work is covered by app tests.
+			return Sample{StartedAt: start, EndedAt: start, ElapsedNS: elapsed, Completed: Work{RoundTrips: 3, Messages: 6}}, nil
+		})
+		if elapsed < 0 {
+			if err == nil || m.Status != "failed" {
+				t.Fatalf("negative duration accepted: %+v, %v", m, err)
+			}
+			continue
+		}
+		if err != nil || m.Status != "success" || m.Completed != (Work{RoundTrips: 3, Messages: 6}) || m.ElapsedNS != 0 || len(m.Warmup) != 1 || len(m.Samples) != 1 {
+			t.Fatalf("completed sub-tick work rejected or timing fabricated: %+v, %v", m, err)
+		}
+	}
+}
+
 func TestRunCancellationAndCleanupFailureCannotSucceed(t *testing.T) {
 	c, _ := Preset("ping", "smoke")
 	c.Warmup = 0

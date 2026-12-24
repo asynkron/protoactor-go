@@ -15,6 +15,19 @@ type MailboxMiddleware interface {
 	MailboxEmpty()
 }
 
+// MailboxMessageObserver optionally extends MailboxMiddleware with queue-aware
+// events from the default mailbox. systemMessage identifies the queue used,
+// regardless of the message's Go type. Posting happens before enqueueing;
+// processing is reported after the invocation and MessageReceived callbacks
+// return, including mailbox-handled suspend and resume messages. An invocation
+// that panics does not produce a processing event.
+type MailboxMessageObserver interface {
+	// MessagePostedToMailbox reports the selected queue before enqueueing.
+	MessagePostedToMailbox(message interface{}, systemMessage bool)
+	// MessageProcessed reports completion after legacy receive callbacks.
+	MessageProcessed(message interface{}, systemMessage bool)
+}
+
 // MessageInvoker is the interface used by a mailbox to forward messages for processing
 type MessageInvoker interface {
 	InvokeSystemMessage(interface{})
@@ -85,9 +98,7 @@ func (m *defaultMailbox) postUserMessage(message interface{}, depth int) {
 	}
 
 	// normal messages
-	for _, ms := range m.middlewares {
-		ms.MessagePosted(message)
-	}
+	m.notifyPosted(message, false)
 	if m.droppingMailbox != nil {
 		if !m.droppingMailbox.PushDropping(message) {
 			atomic.AddInt32(&m.userMessages, 1)
@@ -100,12 +111,30 @@ func (m *defaultMailbox) postUserMessage(message interface{}, depth int) {
 }
 
 func (m *defaultMailbox) PostSystemMessage(message interface{}) {
-	for _, ms := range m.middlewares {
-		ms.MessagePosted(message)
-	}
+	m.notifyPosted(message, true)
 	m.systemMailbox.Push(message)
 	atomic.AddInt32(&m.sysMessages, 1)
 	m.schedule()
+}
+
+func (m *defaultMailbox) notifyPosted(message interface{}, systemMessage bool) {
+	for _, middleware := range m.middlewares {
+		middleware.MessagePosted(message)
+		if observer, ok := middleware.(MailboxMessageObserver); ok {
+			observer.MessagePostedToMailbox(message, systemMessage)
+		}
+	}
+}
+
+func (m *defaultMailbox) notifyProcessed(message interface{}, systemMessage bool) {
+	for _, middleware := range m.middlewares {
+		middleware.MessageReceived(message)
+	}
+	for _, middleware := range m.middlewares {
+		if observer, ok := middleware.(MailboxMessageObserver); ok {
+			observer.MessageProcessed(message, systemMessage)
+		}
+	}
 }
 
 func (m *defaultMailbox) RegisterHandlers(invoker MessageInvoker, dispatcher Dispatcher) {
@@ -152,14 +181,14 @@ func (m *defaultMailbox) run() {
 		}
 	}()
 
-	i, t := 0, m.dispatcher.Throughput()
+	processed, throughput := 0, m.dispatcher.Throughput()
 	for {
-		if i > t {
-			i = 0
+		if processed > throughput {
+			processed = 0
 			runtime.Gosched()
 		}
 
-		i++
+		processed++
 
 		// keep processing system messages until queue is empty
 		if msg = m.systemMailbox.Pop(); msg != nil {
@@ -172,9 +201,7 @@ func (m *defaultMailbox) run() {
 			default:
 				m.invoker.InvokeSystemMessage(msg)
 			}
-			for _, ms := range m.middlewares {
-				ms.MessageReceived(msg)
-			}
+			m.notifyProcessed(msg, true)
 			continue
 		}
 
@@ -186,9 +213,7 @@ func (m *defaultMailbox) run() {
 		if msg = m.userMailbox.Pop(); msg != nil {
 			atomic.AddInt32(&m.userMessages, -1)
 			m.invoker.InvokeUserMessage(msg)
-			for _, ms := range m.middlewares {
-				ms.MessageReceived(msg)
-			}
+			m.notifyProcessed(msg, false)
 		} else {
 			return
 		}

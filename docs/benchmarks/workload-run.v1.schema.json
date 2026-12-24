@@ -22,9 +22,13 @@
     "status": {"enum": ["success", "failed"]},
     "error": {"type": "string", "minLength": 1},
     "profile": {"$ref": "profile-summary.v1.schema.json"},
+    "telemetry": {"$ref": "benchmark-telemetry.v1.schema.json"},
     "warmup": {"type": "array", "items": {"$ref": "#/$defs/sample"}},
     "samples": {"type": "array", "items": {"$ref": "#/$defs/sample"}}
   },
+  "if": {"properties": {"mode": {"const": "instrumented"}}},
+  "then": {"required": ["telemetry"]},
+  "else": {"not": {"required": ["telemetry"]}},
   "$defs": {
     "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
     "work": {
