@@ -1,7 +1,7 @@
 # Canonical quality
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
-for actor, actor/middleware/opentelemetry and actor/middleware/protozip, and
+for actor, testkit, actor/middleware/opentelemetry and actor/middleware/protozip, and
 uncached full root-module tests with vet, followed by short tests with vet in
 the actor-inprocess-benchmark, actor-spawn-benchmark and remote-benchmark example
 modules. Root packages run serially because the

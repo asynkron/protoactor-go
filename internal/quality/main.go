@@ -92,10 +92,10 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
-	// Keep race acceptance at Future and tracing middleware ownership boundaries.
+	// Keep race acceptance at Future, testkit and tracing middleware ownership boundaries.
 	// Retain the full ordinary suite below; separate counts avoid duplicate test identities.
 	var raceReport results
-	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip"}); err != nil {
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./testkit", "./actor/middleware/opentelemetry", "./actor/middleware/protozip"}); err != nil {
 		problems = append(problems, fmt.Errorf("actor race tests: %w", err))
 	}
 	if raceReport.Counts.Failed > 0 {
