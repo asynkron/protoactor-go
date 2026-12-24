@@ -174,6 +174,31 @@ candidate's canonical quality result before using any findings. Native quality
 removes private profiles, damaged copies and executables on both success and
 failure, and a cleanup error fails the gate.
 
+After saving the complete array, quality emits a JSON receipt with
+`file` (generated basename only), `sha256` and
+`bytes` identifying that exact saved file, and `evidence` containing the complete
+array. This makes the sanitized manifests, pprof views, reconciliation and
+invalid-case receipts available together in retained command output even when
+the OS temporary fallback directory is no longer discoverable. Failure to write
+this record fails acceptance. The digest covers the saved UTF-8 JSON bytes,
+including their trailing newline; it is separate from each raw profile digest.
+The complete receipt is gzip-compressed without omitting any fields, then
+transported as `Profile acceptance evidence gzip part i/n: <base64>` lines.
+Require every numbered part in order, base64-decode each payload, concatenate
+the decoded bytes, decompress the gzip stream, then parse the receipt JSON.
+Each part holds at most 2048 compressed bytes. The entire formatted transport
+must fit within 24 KiB before any part is emitted; otherwise quality fails
+with an explicit transport-budget error. This bounds both individual lines and
+the total receipt, leaving room within the 64 KiB retained tail for native line
+prefixes and the final quality result. No summary, view or receipt is dropped
+to meet the budget. The saved JSON and its digest remain uncompressed.
+After reconstruction, serialize `evidence` as compact Go JSON plus one newline
+and require its byte count and SHA-256 to match `bytes` and `sha256`.
+Missing parts, decompression errors or mismatched identity mean incomplete evidence.
+Read these parts from the exact candidate's native quality log and retain its
+sanitized payload in task evidence. A truncated or unavailable log remains
+incomplete evidence; a filename/digest receipt alone cannot establish findings.
+
 Keep raw profiles, binaries, generated manifests and run evidence outside Git
 and public task facts. Retain private artifacts only until inspection or failure
 diagnosis completes, then remove the explicitly owned artifact directory and

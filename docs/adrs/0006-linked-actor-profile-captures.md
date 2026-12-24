@@ -60,3 +60,17 @@ damaged copies exercise invalid analysis; only sanitized statuses, manifests,
 pprof rows and per-type hotspot findings survive joined raw-artifact cleanup.
 Failure and partial evidence never certify the complete gate. See the
 [profile guide](../benchmarks/actor-profiles.md) for evidence fields and retention.
+
+Canonical quality also emits the complete sanitized evidence array in a final
+structured log record, with the saved file's generated basename, byte count and
+SHA-256. A generic temporary-file success message does not let later stages
+recover its content. This record reuses the existing retained quality output
+without publishing paths or adding another acceptance runner. Failed output
+retention fails acceptance; truncated or unavailable logs remain unknown.
+The complete JSON receipt is gzip-compressed, then split into numbered base64
+parts of at most 2048 compressed bytes. The entire formatted transport is capped
+at 24 KiB before output so both native line limits and the 64 KiB retained-read
+bound can accommodate it, including native prefixes and the final gate result.
+Overflow fails acceptance without publishing partial parts or dropping fields.
+Consumers require every part, decode in order, concatenate, decompress gzip and
+check the reconstructed evidence against the saved JSON byte count and digest.
