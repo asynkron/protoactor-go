@@ -40,7 +40,7 @@ require (
 
 require (
 	github.com/labstack/echo/v4 v4.16.6
-	github.com/lmittmann/tint v1.1.2
+	github.com/lmittmann/tint v1.2.1
 )
 
 require (
@@ -106,7 +106,7 @@ require (
 	github.com/stretchr/objx v0.5.3 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
-	go.etcd.io/etcd/api/v3 v3.6.6 // indirect
+	go.etcd.io/etcd/api/v3 v3.6.6
 	go.etcd.io/etcd/client/pkg/v3 v3.6.6 // indirect
 	go.opentelemetry.io/otel/sdk v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
