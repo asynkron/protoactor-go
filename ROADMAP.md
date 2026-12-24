@@ -29,11 +29,15 @@ owners remain open. Progress on individual tasks does not establish phase comple
   `c01102d5f15521a8297782cbc8716249cc4e53c0`.
 - **Related retry-jitter fix:** existing owner
   [fk189](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk189)
-  remains open/waiting in Build. Its 2026-12-24 14:48 UTC comment says
-  "authorized", while the linked benchmark-telemetry scope clarification
+  now reports closed/done (record updated 2026-12-24 18:46:35 UTC). The linked
+  benchmark-telemetry scope clarification
   [fk213](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk213)
-  remains open with no recorded clarification answer. The operational effect of
-  that comment is unresolved here; neither record establishes delivery.
+  reports closed (record updated 18:44:48 UTC). Fresh owning `get_task` reads
+  confirm both states and a structured answer on fk189 authorizing benchmark
+  telemetry repair. These records supersede the earlier open/waiting and
+  open/unanswered snapshot, which had only the 14:48 UTC "authorized" comment.
+  Recorded closure and authorization do not independently establish delivery,
+  provider merge, or passing quality.
 
 This published proposal supersedes the completed 2026-12-23 Now snapshot as the
 documented focus. Existing owners are linked rather than replaced or duplicated;
