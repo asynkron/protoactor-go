@@ -108,7 +108,7 @@ func buildSource(info *debug.BuildInfo) (revision, replacement string, err error
 		}
 	}
 	if revision == "" {
-		return "", "", errors.New("executable VCS revision missing; use go run -buildvcs=true . from the example module")
+		return "", "", errors.New("executable VCS revision missing; run with -buildvcs=true from a normal Git clone (.git directory); linked worktrees may not be stamped by Go")
 	}
 	if modified != "false" {
 		return "", "", errors.New("executable lacks clean VCS metadata; build from a clean checkout with -buildvcs=true")

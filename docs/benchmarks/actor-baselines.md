@@ -5,6 +5,21 @@ replace `github.com/asynkron/protoactor-go` with `../..`, so they measure this
 checkout. Go and Git must be installed. No Consul or other service is needed
 for these two standalone workloads.
 
+Use a normal clone with a `.git` directory. The installed Go toolchain does
+not stamp linked worktrees (whose `.git` is a file), even with `-buildvcs=true`.
+For a linked worktree, first create a disposable normal clone at its exact HEAD:
+
+```powershell
+$candidate = git rev-parse HEAD
+$baselineClone = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+git clone --no-hardlinks --no-checkout . $baselineClone
+git -C $baselineClone checkout --detach $candidate
+```
+
+Run the commands below from that clone and remove the disposable clone when
+finished. Commit source changes first; never measure a clone as evidence for
+uncommitted source. Canonical quality manages this clone and its cleanup itself.
+
 ```powershell
 go -C examples/actor-inprocess-benchmark run -mod=readonly -buildvcs=true . -preset=smoke
 go -C examples/actor-spawn-benchmark run -mod=readonly -buildvcs=true . -preset=smoke
@@ -132,7 +147,9 @@ Collector/actor-system overhead is additional to the workload actor count.
 
 Faktorial's verifier owns `make quality` (`.\make.cmd quality` on Windows).
 It runs lint, root checks and tests explicitly in both nested example modules,
-then the exact smoke commands above **twice each** from the clean candidate.
+then the exact smoke commands above **twice each** from a disposable normal
+clone of the clean candidate's exact commit. The clone has independent Git
+objects (no hardlinks), and is removed after execution, including failures.
 It checks distinct run IDs, matching fixed inputs, revision identity, exact
 per-iteration and total counts/sums and complete successful intervals. It
 never asserts identical timings. Commands and sanitized manifests are printed

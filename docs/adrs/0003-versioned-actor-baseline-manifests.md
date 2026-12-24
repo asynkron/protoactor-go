@@ -30,6 +30,11 @@ packages. Their existing module identities and replacement directives stay intac
 Canonical quality owns twice-per-workload smoke execution, prints the commands
 and sanitized manifests, and retains generated receipts outside tracked source.
 Ordinary module tests retain stronger deterministic behavior and failure proofs.
+Because Go VCS discovery does not recognize linked-worktree `.git` files on
+the installed toolchain, quality runs the smokes in a disposable normal clone
+of the exact clean candidate commit, checks the manifest revision against that
+candidate, and joins clone cleanup on success and failure. Missing executable
+VCS metadata remains an error; runtime HEAD is never substituted for it.
 
 ## Consequences
 

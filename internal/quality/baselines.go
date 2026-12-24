@@ -25,10 +25,17 @@ type smokeEvidence struct {
 // runBaselines belongs to canonical quality, not to an agent-session proof.
 // Each CLI attests a clean checkout before and after its workload. Only
 // sanitized manifests (no paths, hostnames or environment dumps) are retained.
-func runBaselines(environment []string) error {
+func runBaselines(environment []string) (err error) {
+	// cmd/go's VCS discovery requires a .git directory and omits stamps in
+	// linked worktrees (.git files), even with -buildvcs=true. Measure a normal
+	// disposable clone of the exact clean candidate, never unstamped source.
+	checkout, revision, cleanup, err := baselineCheckout(".")
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, cleanup()) }()
 	var evidence []smokeEvidence
 	seen := make(map[string]bool)
-	var revision string
 	for _, workload := range []string{"ping", "spawn"} {
 		module := "examples/actor-inprocess-benchmark"
 		if workload == "spawn" {
@@ -39,6 +46,7 @@ func runBaselines(environment []string) error {
 			fmt.Printf("Baseline smoke command: go %s\n", strings.Join(args, " "))
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			cmd := exec.CommandContext(ctx, "go", args...)
+			cmd.Dir = checkout
 			cmd.Env = append(os.Environ(), environment...)
 			cmd.Env = append(cmd.Env, "GOWORK=off", "GOFLAGS=")
 			cmd.Stderr = os.Stderr
@@ -58,9 +66,6 @@ func runBaselines(environment []string) error {
 			}
 			if err := validateSmoke(workload, manifest); err != nil {
 				return err
-			}
-			if revision == "" {
-				revision = manifest.Environment.GitSHA
 			}
 			if seen[manifest.RunID] || manifest.Environment.GitSHA != revision {
 				return errors.New("smoke manifests repeat a run ID or measure different revisions")
@@ -91,6 +96,48 @@ func runBaselines(environment []string) error {
 		fmt.Printf("Baseline smoke evidence: %s\n", filepath.Clean(file.Name()))
 	}
 	return err
+}
+
+func baselineCheckout(directory string) (string, string, func() error, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	root, err := baselineGit(ctx, directory, "rev-parse", "--show-toplevel")
+	if err != nil {
+		return "", "", nil, err
+	}
+	revision, err := baselineGit(ctx, root, "rev-parse", "HEAD")
+	if err != nil {
+		return "", "", nil, err
+	}
+	status, err := baselineGit(ctx, root, "status", "--porcelain", "--untracked-files=normal")
+	if err != nil {
+		return "", "", nil, err
+	}
+	if status != "" {
+		return "", "", nil, errors.New("baseline smoke requires a clean candidate checkout")
+	}
+	temporary, err := os.MkdirTemp("", "protoactor-baseline-checkout-*")
+	if err != nil {
+		return "", "", nil, err
+	}
+	cleanup := func() error { return os.RemoveAll(temporary) }
+	checkout := filepath.Join(temporary, "source")
+	if _, err := baselineGit(ctx, root, "clone", "--no-hardlinks", "--no-checkout", "--", root, checkout); err != nil {
+		return "", "", nil, errors.Join(err, cleanup())
+	}
+	if _, err := baselineGit(ctx, checkout, "checkout", "--detach", revision); err != nil {
+		return "", "", nil, errors.Join(err, cleanup())
+	}
+	return checkout, revision, cleanup, nil
+}
+
+func baselineGit(ctx context.Context, directory string, args ...string) (string, error) {
+	cmd := exec.CommandContext(ctx, "git", append([]string{"-C", directory}, args...)...)
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		return "", fmt.Errorf("baseline checkout: %w: %s", err, output)
+	}
+	return strings.TrimSpace(string(output)), nil
 }
 
 func validateSmoke(workload string, m benchmark.Manifest) error {
