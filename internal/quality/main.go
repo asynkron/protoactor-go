@@ -38,6 +38,29 @@ type results struct {
 	Observations []observation `json:"observations"`
 }
 
+type failureOutput struct {
+	text    bytes.Buffer
+	omitted int
+}
+
+func (o *failureOutput) write(text string, limit int) {
+	o.text.WriteString(text)
+	if excess := o.text.Len() - limit; excess > 0 {
+		o.text.Next(excess)
+		o.omitted += excess
+	}
+}
+
+func (o *failureOutput) log(log io.Writer, id testID) {
+	// A single record keeps assertion and race details out of verbose package
+	// output bursts, which can exhaust the native log sink's line budget.
+	data, _ := json.Marshal(struct {
+		Output       string `json:"output"`
+		OmittedBytes int    `json:"omitted_bytes"`
+	}{o.text.String(), o.omitted})
+	fmt.Fprintf(log, "FAIL %s %s %s\n", id.Suite, id.Test, data)
+}
+
 func main() {
 	coverage := flag.Bool("coverage", false, "measure root-module test coverage")
 	lintOnly := flag.Bool("lint", false, "run only the repository revive lint check")
@@ -163,9 +186,9 @@ func (r *results) collect(input io.Reader, log io.Writer) error {
 	before := r.Counts.Total
 	decoder := json.NewDecoder(input)
 	type packageRun struct {
-		running map[string]bool
+		running map[string]*failureOutput
 		failed  bool
-		output  bytes.Buffer
+		output  failureOutput
 	}
 	packages := make(map[string]*packageRun)
 	var problem error
@@ -192,27 +215,35 @@ func (r *results) collect(input io.Reader, log io.Writer) error {
 			if pkg != nil || id.Suite == "" || id.Test != "" {
 				return fmt.Errorf("unexpected package start for %v", id)
 			}
-			packages[id.Suite] = &packageRun{running: make(map[string]bool)}
+			packages[id.Suite] = &packageRun{running: make(map[string]*failureOutput)}
 		case "output":
 			if pkg != nil {
-				// Keep only the last 64 KiB of diagnostics per active package.
-				pkg.output.WriteString(event.Output)
-				if excess := pkg.output.Len() - 64*1024; excess > 0 {
-					pkg.output.Next(excess)
+				if output := pkg.running[id.Test]; id.Test != "" && output != nil {
+					output.write(event.Output, 16*1024)
+				} else {
+					// Retain unattributed diagnostics for package-only failures.
+					pkg.output.write(event.Output, 64*1024)
 				}
 			}
 		case "run":
-			if pkg == nil || id.Test == "" || pkg.running[id.Test] {
+			if pkg == nil || id.Test == "" || pkg.running[id.Test] != nil {
 				return fmt.Errorf("unexpected test start for %v", id)
 			}
-			pkg.running[id.Test] = true
+			pkg.running[id.Test] = &failureOutput{}
 		case "pass", "fail", "skip":
-			if pkg == nil || id.Test != "" && !pkg.running[id.Test] {
+			if pkg == nil || id.Test != "" && pkg.running[id.Test] == nil {
 				return fmt.Errorf("unexpected %s for %v", event.Action, id)
 			}
 			if id.Test == "" {
 				if event.Action == "fail" {
-					fmt.Fprint(log, pkg.output.String())
+					if pkg.output.text.Len() > 0 {
+						pkg.output.log(log, id)
+					}
+					// A panic can end a package before its active tests report
+					// their terminal events. Preserve those diagnostics as well.
+					for name, output := range pkg.running {
+						output.log(log, testID{Suite: id.Suite, Test: name})
+					}
 				}
 				if len(pkg.running) != 0 || (event.Action == "fail") != pkg.failed {
 					problem = fmt.Errorf("incomplete test results for package %s", id.Suite)
@@ -220,12 +251,12 @@ func (r *results) collect(input io.Reader, log io.Writer) error {
 				delete(packages, id.Suite)
 				continue
 			}
-			delete(pkg.running, id.Test)
 			r.record(id, event.Action, event.Elapsed)
 			if event.Action == "fail" {
 				pkg.failed = true
-				fmt.Fprintf(log, "FAIL %s %s\n", id.Suite, id.Test)
+				pkg.running[id.Test].log(log, id)
 			}
+			delete(pkg.running, id.Test)
 		}
 	}
 	if problem != nil {

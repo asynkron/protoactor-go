@@ -11,6 +11,15 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+Failed tests emit their diagnostics immediately as one `FAIL` line containing
+JSON with `output` and `omitted_bytes`. Newlines are escaped so verbose package
+output cannot consume the native log sink's line budget before assertions or
+race reports are retained. The runner keeps the last 16 KiB per active test;
+successful test output is discarded. Unattributed package diagnostics retain a
+64 KiB tail, and an abrupt package failure also prints active-test diagnostics.
+Omitted byte counts explicitly identify truncated diagnostics. This changes
+logging only; incomplete streams and race failures still fail the gate.
+
 The runner first probes dedicated local test services: Consul must have an
 elected leader at `127.0.0.1:8500`, etcd must report healthy at
 `127.0.0.1:2379`, and ZooKeeper must establish a client session at
