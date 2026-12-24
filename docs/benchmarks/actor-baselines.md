@@ -1,5 +1,9 @@
 # Reproducible actor baselines
 
+For opt-in correlated traces/logs and export-on/off commands, see
+[actor telemetry](actor-telemetry.md). Instrumented timings stay separate from
+these baselines.
+
 Run these commands from a **clean Git checkout**. Both nested example modules
 replace `github.com/asynkron/protoactor-go` with `../..`, so they measure this
 checkout. Go and Git must be installed. No Consul or other service is needed

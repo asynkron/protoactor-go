@@ -14,7 +14,7 @@ import (
 // ErrTimeout is the error used when a future times out before receiving a result.
 var ErrTimeout = errors.New("future: timeout")
 
-// ErrDeadLetter is meaning you request to a unreachable PID.
+// ErrDeadLetter indicates that a request could not reach its target PID.
 var ErrDeadLetter = errors.New("future: dead letter")
 
 // Future defines the public interface for future responses.
@@ -23,10 +23,52 @@ type Future interface {
 	PID() *PID
 	// PipeTo forwards the result or error of the future to the specified PIDs.
 	PipeTo(pids ...*PID)
-	// Result waits for the future to resolve and returns the result or error.
+	// Result waits for the future to resolve and returns the payload or error.
+	// Use ResultWithEnvelope to also retrieve reply headers and sender.
 	Result() (interface{}, error)
 	// Wait blocks until the future resolves and returns the error, if any.
 	Wait() error
+}
+
+// ResultWithEnvelope waits for f to resolve and returns its reply envelope.
+// Futures created by this package preserve reply headers and sender without
+// changing the payload or error returned by Future.Result. A plain reply has a
+// nil Header and Sender. On error, the returned envelope is nil.
+//
+// The winning reply's envelope and headers are copied at completion. Each call
+// returns another copy, so callers may modify the returned envelope and headers
+// independently. Message and Sender retain their original references. As with
+// any send, the sender must not mutate the envelope during delivery.
+//
+// For other Future implementations, ResultWithEnvelope wraps the value returned
+// by Result, copying its envelope and headers if present. It cannot recover
+// metadata already discarded by that implementation.
+func ResultWithEnvelope(f Future) (*MessageEnvelope, error) {
+	result, err := f.Result()
+	if err != nil {
+		return nil, err
+	}
+	if concrete, ok := f.(*future); ok {
+		concrete.cond.L.Lock()
+		reply := cloneFutureEnvelope(concrete.reply)
+		concrete.cond.L.Unlock()
+		if reply != nil {
+			return reply, nil
+		}
+		return &MessageEnvelope{Message: result}, nil
+	}
+	return cloneFutureEnvelope(WrapEnvelope(result)), nil
+}
+
+func cloneFutureEnvelope(envelope *MessageEnvelope) *MessageEnvelope {
+	if envelope == nil {
+		return nil
+	}
+	clone := *envelope
+	if envelope.Header != nil {
+		clone.Header = envelope.Header.ToMap()
+	}
+	return &clone
 }
 
 type futureState uint8
@@ -66,7 +108,7 @@ func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
 		ref.cond.L.Lock()
 		if ref.state == futurePending {
 			ref.t = time.AfterFunc(d, func() {
-				ref.complete(pid, nil, ErrTimeout, true)
+				ref.complete(pid, nil, nil, ErrTimeout, true)
 			})
 		}
 		ref.cond.L.Unlock()
@@ -76,6 +118,7 @@ func newFuture(actorSystem *ActorSystem, d time.Duration) *future {
 }
 
 // NewFuture creates and returns a new Future with a timeout of duration d.
+// A negative duration disables the timeout.
 func NewFuture(actorSystem *ActorSystem, d time.Duration) Future {
 	return newFuture(actorSystem, d)
 }
@@ -87,6 +130,7 @@ type future struct {
 	// protected by cond
 	state       futureState
 	result      interface{}
+	reply       *MessageEnvelope
 	err         error
 	t           *time.Timer
 	pipes       []*PID
@@ -165,7 +209,7 @@ func (f *future) continueWith(continuation func(res interface{}, err error)) {
 	f.cond.L.Unlock()
 }
 
-// futureProcess is a struct carrying a response PID and a channel where the response is placed.
+// futureProcess accepts replies for a future's response PID.
 type futureProcess struct {
 	future
 }
@@ -176,17 +220,18 @@ func (ref *futureProcess) SendUserMessage(pid *PID, message interface{}) {
 	_, msg, _ := UnwrapEnvelope(message)
 
 	if _, ok := msg.(*DeadLetterResponse); ok {
-		ref.complete(pid, nil, ErrDeadLetter, true)
+		ref.complete(pid, nil, nil, ErrDeadLetter, true)
 		return
 	}
-	ref.complete(pid, msg, nil, true)
+	reply, _ := message.(*MessageEnvelope)
+	ref.complete(pid, msg, reply, nil, true)
 }
 
 func (ref *futureProcess) SendSystemMessage(pid *PID, message interface{}) {
-	ref.complete(pid, message, nil, true)
+	ref.complete(pid, message, nil, nil, true)
 }
 
-func (ref *futureProcess) complete(pid *PID, res interface{}, err error, recordMetrics bool) {
+func (ref *futureProcess) complete(pid *PID, res interface{}, reply *MessageEnvelope, err error, recordMetrics bool) {
 	ref.cond.L.Lock()
 	if ref.state != futurePending {
 		ref.cond.L.Unlock()
@@ -194,16 +239,17 @@ func (ref *futureProcess) complete(pid *PID, res interface{}, err error, recordM
 	}
 
 	ref.result = res
+	ref.reply = cloneFutureEnvelope(reply)
 	ref.err = err
 	ref.state = futureCompleting
 
-	tp := ref.t
+	timer := ref.t
 	ref.t = nil
 	pipes := ref.pipes
 	ref.pipes = nil
 
-	if tp != nil {
-		tp.Stop()
+	if timer != nil {
+		timer.Stop()
 	}
 
 	ref.actorSystem.ProcessRegistry.Remove(pid)
@@ -259,7 +305,7 @@ func (ref *futureProcess) Stop(pid *PID) {
 	res, err := ref.result, ref.err
 	ref.cond.L.Unlock()
 
-	ref.complete(pid, res, err, false)
+	ref.complete(pid, res, nil, err, false)
 }
 
 func (f *future) runCompletions(completions []func(res interface{}, err error), res interface{}, err error) {
