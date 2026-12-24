@@ -67,3 +67,6 @@ SHA-256. A generic temporary-file success message does not let later stages
 recover its content. This record reuses the existing retained quality output
 without publishing paths or adding another acceptance runner. Failed output
 retention fails acceptance; truncated or unavailable logs remain unknown.
+The JSON receipt is split into numbered base64 parts of at most 2048 decoded
+bytes so native per-line capture limits cannot truncate a large evidence array.
+Consumers must require every part, decode in order and concatenate before parsing.

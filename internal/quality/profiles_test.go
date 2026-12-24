@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -21,7 +22,7 @@ func TestProfileEvidenceRetainsCompletePayloadAndFileIdentity(t *testing.T) {
 	evidence := []profileEvidence{{
 		Command:  []string{"ping-benchmark", "-cpuprofile=<private-profile>"},
 		Manifest: benchmark.Manifest{RunID: strings.Repeat("a", 32), Profile: &summary},
-		Top:      []string{"sanitized pprof table"}, Reconciled: true,
+		Top:      []string{strings.Repeat("sanitized pprof table ", 1000)}, Reconciled: true,
 		Invalid:  []invalidProfileEvidence{{Case: "missing", Status: "missing", CostsOmitted: true}},
 		Findings: []string{"main.root ranks first by cumulative cost"},
 	}}
@@ -30,7 +31,7 @@ func TestProfileEvidenceRetainsCompletePayloadAndFileIdentity(t *testing.T) {
 	if err := writeProfileEvidence(directory, evidence, &output); err != nil {
 		t.Fatal(err)
 	}
-	const prefix = "Profile acceptance evidence: "
+	const prefix = "Profile acceptance evidence part "
 	if !strings.HasPrefix(output.String(), prefix) || strings.Contains(output.String(), directory) {
 		t.Fatal("receipt missing or exposed local evidence directory")
 	}
@@ -40,7 +41,23 @@ func TestProfileEvidenceRetainsCompletePayloadAndFileIdentity(t *testing.T) {
 		Bytes    int             `json:"bytes"`
 		Evidence json.RawMessage `json:"evidence"`
 	}
-	if err := json.Unmarshal(bytes.TrimPrefix(output.Bytes(), []byte(prefix)), &receipt); err != nil {
+	var reconstructed bytes.Buffer
+	lines := strings.Split(strings.TrimSpace(output.String()), "\n")
+	for index, line := range lines {
+		if len(line) > 3000 {
+			t.Fatal("evidence line exceeds bounded transport size")
+		}
+		header := fmt.Sprintf("%s%d/%d: ", prefix, index+1, len(lines))
+		if !strings.HasPrefix(line, header) {
+			t.Fatal("evidence parts missing or out of order")
+		}
+		chunk, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(line, header))
+		if err != nil {
+			t.Fatal(err)
+		}
+		reconstructed.Write(chunk)
+	}
+	if err := json.Unmarshal(reconstructed.Bytes(), &receipt); err != nil {
 		t.Fatal(err)
 	}
 	if filepath.Base(receipt.File) != receipt.File || !strings.HasPrefix(receipt.File, "actor-profiles-") {

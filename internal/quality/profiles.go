@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -194,8 +195,15 @@ func writeProfileEvidence(directory string, evidence []profileEvidence, output i
 	if err != nil {
 		return errors.New("sanitized profile evidence receipt encoding failed")
 	}
-	if _, err := fmt.Fprintf(output, "Profile acceptance evidence: %s\n", encoded); err != nil {
-		return errors.New("sanitized profile evidence output failed")
+	// Native logs cap individual lines. Encode bounded parts so even a long
+	// pprof table cannot silently truncate the complete receipt.
+	const partBytes = 2048
+	parts := (len(encoded) + partBytes - 1) / partBytes
+	for offset, part := 0, 1; offset < len(encoded); offset, part = offset+partBytes, part+1 {
+		chunk := encoded[offset:min(offset+partBytes, len(encoded))]
+		if _, err := fmt.Fprintf(output, "Profile acceptance evidence part %d/%d: %s\n", part, parts, base64.StdEncoding.EncodeToString(chunk)); err != nil {
+			return errors.New("sanitized profile evidence output failed")
+		}
 	}
 	return nil
 }

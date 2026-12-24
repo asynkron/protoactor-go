@@ -174,15 +174,20 @@ candidate's canonical quality result before using any findings. Native quality
 removes private profiles, damaged copies and executables on both success and
 failure, and a cleanup error fails the gate.
 
-After saving the complete array, quality emits a single `Profile acceptance
-evidence: ` JSON record with `file` (generated basename only), `sha256` and
+After saving the complete array, quality emits a JSON receipt with
+`file` (generated basename only), `sha256` and
 `bytes` identifying that exact saved file, and `evidence` containing the complete
 array. This makes the sanitized manifests, pprof views, reconciliation and
 invalid-case receipts available together in retained command output even when
 the OS temporary fallback directory is no longer discoverable. Failure to write
 this record fails acceptance. The digest covers the saved UTF-8 JSON bytes,
 including their trailing newline; it is separate from each raw profile digest.
-Read this record from the exact candidate's native quality log and retain its
+The receipt is transported as `Profile acceptance evidence part i/n: <base64>`
+lines. Require all numbered parts in order, decode each base64 payload and
+concatenate the decoded bytes before parsing the receipt JSON. Each part holds
+at most 2048 decoded bytes, keeping lines below the native per-line capture cap,
+including when a pprof table is long. Missing parts mean incomplete evidence.
+Read these parts from the exact candidate's native quality log and retain its
 sanitized payload in task evidence. A truncated or unavailable log remains
 incomplete evidence; a filename/digest receipt alone cannot establish findings.
 
