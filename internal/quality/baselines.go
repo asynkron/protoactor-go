@@ -8,6 +8,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -18,8 +20,17 @@ import (
 )
 
 type smokeEvidence struct {
-	Command  []string           `json:"command"`
-	Manifest benchmark.Manifest `json:"manifest"`
+	Command      []string           `json:"command"`
+	ExpectedExit int                `json:"expected_exit"`
+	Manifest     benchmark.Manifest `json:"manifest"`
+	Exclusion    *exclusionEvidence `json:"mixed_sink_exclusion,omitempty"`
+}
+
+type exclusionEvidence struct {
+	InputSpans         int                        `json:"input_spans"`
+	InputLogs          int                        `json:"input_logs"`
+	ExcludedIdentities []benchmark.SignalIdentity `json:"excluded_identities"`
+	Selected           benchmark.Signals          `json:"selected"`
 }
 
 // runBaselines belongs to canonical quality, not to an agent-session proof.
@@ -41,9 +52,36 @@ func runBaselines(environment []string) (err error) {
 		if workload == "spawn" {
 			module = "examples/actor-spawn-benchmark"
 		}
-		for repeat := 0; repeat < 2; repeat++ {
+		for repeat := 0; repeat < 5; repeat++ {
 			args := []string{"-C", module, "run", "-mod=readonly", "-buildvcs=true", ".", "-preset=smoke"}
-			fmt.Printf("Baseline smoke command: go %s\n", strings.Join(args, " "))
+			captured := make(chan benchmark.TelemetrySummary, 1)
+			var sink *httptest.Server
+			if repeat >= 2 {
+				args = append(args, "-instrumented", "-telemetry-samples=32")
+			}
+			if repeat >= 3 {
+				sink = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					var summary benchmark.TelemetrySummary
+					decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024*1024))
+					decoder.DisallowUnknownFields()
+					if r.Method != http.MethodPost || r.Header.Get("Content-Type") != "application/json" || decoder.Decode(&summary) != nil || decoder.Decode(new(any)) != io.EOF {
+						w.WriteHeader(http.StatusBadRequest)
+						return
+					}
+					select {
+					case captured <- summary:
+						if repeat == 4 {
+							w.WriteHeader(http.StatusServiceUnavailable)
+						} else {
+							w.WriteHeader(http.StatusNoContent)
+						}
+					default:
+						w.WriteHeader(http.StatusConflict)
+					}
+				}))
+				args = append(args, "-telemetry-endpoint="+sink.URL)
+			}
+			fmt.Printf("Actor workload smoke command: go %s\n", strings.Join(args, " "))
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			cmd := exec.CommandContext(ctx, "go", args...)
 			cmd.Dir = checkout
@@ -52,7 +90,17 @@ func runBaselines(environment []string) (err error) {
 			cmd.Stderr = os.Stderr
 			output, err := cmd.Output()
 			cancel()
-			if err != nil {
+			if sink != nil {
+				sink.Close()
+			}
+			expectedExit := 0
+			if repeat == 4 {
+				expectedExit = 1
+				exit, failed := err.(*exec.ExitError)
+				if !failed || exit.ExitCode() != expectedExit {
+					return fmt.Errorf("%s export failure smoke did not exit 1: %v", workload, err)
+				}
+			} else if err != nil {
 				return fmt.Errorf("%s smoke %d: %w\n%s", workload, repeat+1, err, output)
 			}
 			decoder := json.NewDecoder(bytes.NewReader(output))
@@ -64,15 +112,34 @@ func runBaselines(environment []string) (err error) {
 			if err := decoder.Decode(new(any)); err != io.EOF {
 				return errors.New("smoke stdout contains more than one JSON manifest")
 			}
-			if err := validateSmoke(workload, manifest); err != nil {
+			var exclusion *exclusionEvidence
+			if repeat >= 2 {
+				outcome := "disabled"
+				if repeat == 3 {
+					outcome = "success"
+				} else if repeat == 4 {
+					outcome = "failed"
+				}
+				exclusion, err = validateInstrumentedSmoke(workload, manifest, outcome, captured)
+			} else {
+				err = validateSmoke(workload, manifest)
+			}
+			if err != nil {
 				return err
 			}
 			if seen[manifest.RunID] || manifest.Environment.GitSHA != revision {
 				return errors.New("smoke manifests repeat a run ID or measure different revisions")
 			}
 			seen[manifest.RunID] = true
-			evidence = append(evidence, smokeEvidence{Command: append([]string{"go"}, args...), Manifest: manifest})
-			fmt.Printf("Baseline smoke manifest: %s", output)
+			evidence = append(evidence, smokeEvidence{Command: append([]string{"go"}, args...), ExpectedExit: expectedExit, Manifest: manifest, Exclusion: exclusion})
+			fmt.Printf("Actor workload smoke manifest: %s", output)
+			if exclusion != nil {
+				encoded, err := json.Marshal(exclusion)
+				if err != nil {
+					return err
+				}
+				fmt.Printf("Mixed sink exclusion evidence: %s\n", encoded)
+			}
 		}
 	}
 	directory := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR")
@@ -96,6 +163,78 @@ func runBaselines(environment []string) (err error) {
 		fmt.Printf("Baseline smoke evidence: %s\n", filepath.Clean(file.Name()))
 	}
 	return err
+}
+
+func validateInstrumentedSmoke(workload string, m benchmark.Manifest, outcome string, captured <-chan benchmark.TelemetrySummary) (*exclusionEvidence, error) {
+	if m.Mode != "instrumented" || m.Telemetry == nil {
+		return nil, errors.New("instrumented smoke omitted telemetry")
+	}
+	// Reuse the independent work/window validator, without relabelling the
+	// retained manifest or comparing instrumented timings to baseline timings.
+	work := m
+	work.Mode, work.Telemetry = "baseline", nil
+	if outcome == "failed" {
+		if m.Status != "failed" || m.Error != "telemetry sink did not acknowledge export" {
+			return nil, errors.New("failed sink did not fail the workload manifest")
+		}
+		work.Status, work.Error = "success", ""
+	}
+	if err := validateSmoke(workload, work); err != nil {
+		return nil, err
+	}
+	s := m.Telemetry
+	eligible := int64(8028) // (2 starts + 4012 messages) * 2 measured iterations.
+	if workload == "spawn" {
+		eligible = 4442 // (1111 requests + 1110 child results) * 2 iterations.
+	}
+	configID, configErr := hex.DecodeString(s.Identity.ConfigID)
+	if s.SchemaVersion != "protoactor.benchmark-telemetry.v1" || s.WorkloadStatus != "success" || s.Identity.Service != "protoactor.benchmark."+workload || s.Identity.Workload != workload ||
+		s.Identity.RunID != m.RunID || s.Identity.Revision != m.Environment.GitSHA || configErr != nil || len(configID) != 32 ||
+		!s.StartedAt.Equal(m.StartedAt) || !s.EndedAt.Equal(m.EndedAt) || s.Policy != "first-N-measured-receives-per-run/v1" || s.Limit != 32 ||
+		s.Eligible != eligible || s.Sampled != 32 || s.Dropped != eligible-32 || len(s.Signals.Spans) != 34 || len(s.Signals.Logs) != 32 {
+		return nil, errors.New("instrumented smoke identity, window or budget mismatch")
+	}
+	if outcome == "disabled" {
+		if s.ExportStatus != "disabled" || s.ExportedSpans != 0 || s.ExportedLogs != 0 || s.ExportDrops != 0 {
+			return nil, errors.New("export-off smoke claimed export")
+		}
+	} else {
+		if outcome == "success" && (s.ExportStatus != "success" || s.ExportedSpans != 34 || s.ExportedLogs != 32 || s.ExportDrops != 0) ||
+			outcome == "failed" && (s.ExportStatus != "failed" || s.ExportedSpans != 0 || s.ExportedLogs != 0 || s.ExportDrops != 66) {
+			return nil, errors.New("export-on smoke has incorrect acknowledgement/drop accounting")
+		}
+		select {
+		case received := <-captured:
+			expected := *s
+			expected.ExportStatus, expected.ExportedSpans, expected.ExportedLogs, expected.ExportDrops = "pending", 0, 0, 0
+			gotJSON, _ := json.Marshal(received)
+			wantJSON, _ := json.Marshal(expected)
+			if !bytes.Equal(gotJSON, wantJSON) {
+				return nil, errors.New("local sink differs from manifest signals")
+			}
+		default:
+			return nil, errors.New("export-on smoke has no local sink receipt")
+		}
+	}
+	if _, err := benchmark.SelectSignals(s.Identity, s.Signals); err != nil {
+		return nil, err
+	}
+	// Feed the real attribution boundary mixed local-sink records. Only service
+	// or run identity differs, so the exclusion cannot rely on another filter.
+	toolSpan, otherSpan := s.Signals.Spans[0], s.Signals.Spans[0]
+	toolLog, otherLog := s.Signals.Logs[0], s.Signals.Logs[0]
+	toolSpan.Identity.Service, toolLog.Identity.Service = "faktorial.worker", "faktorial.worker"
+	otherRun := strings.Repeat("0", 32)
+	if otherRun == s.Identity.RunID {
+		otherRun = strings.Repeat("1", 32)
+	}
+	otherSpan.Identity.RunID, otherLog.Identity.RunID = otherRun, otherRun
+	mixed := benchmark.Signals{Spans: append(append([]benchmark.SpanRecord{}, s.Signals.Spans...), toolSpan, otherSpan), Logs: append(append([]benchmark.LogRecord{}, s.Signals.Logs...), toolLog, otherLog)}
+	selected, err := benchmark.SelectSignals(s.Identity, mixed)
+	if err != nil || len(selected.Spans) != 34 || len(selected.Logs) != 32 {
+		return nil, errors.New("mixed sink selection included foreign service or run")
+	}
+	return &exclusionEvidence{InputSpans: len(mixed.Spans), InputLogs: len(mixed.Logs), ExcludedIdentities: []benchmark.SignalIdentity{toolSpan.Identity, otherSpan.Identity}, Selected: selected}, nil
 }
 
 func baselineCheckout(directory string) (string, string, func() error, error) {
@@ -156,7 +295,7 @@ func validateSmoke(workload string, m benchmark.Manifest) error {
 	id, err := hex.DecodeString(m.RunID)
 	sha, shaErr := hex.DecodeString(m.Environment.GitSHA)
 	if err != nil || len(id) != 16 || m.RunID != strings.ToLower(m.RunID) || shaErr != nil || len(sha) != 20 && len(sha) != 32 || m.SchemaVersion != "protoactor.workload-run.v1" || m.Mode != "baseline" ||
-		m.Status != "success" || m.Error != "" || m.Config != want || m.Completed != total || m.Unit != unit ||
+		m.Status != "success" || m.Error != "" || m.Telemetry != nil || m.Config != want || m.Completed != total || m.Unit != unit ||
 		len(m.Warmup) != 1 || len(m.Samples) != 2 || m.ElapsedNS <= 0 || m.StartedAt.IsZero() || m.EndedAt.Before(m.StartedAt) ||
 		m.Environment.GoVersion == "" || m.Environment.OS == "" || m.Environment.Arch == "" ||
 		m.Environment.CPU == "" || m.Environment.LogicalCPUs < 1 || m.Environment.GOMAXPROCS != 2 {
