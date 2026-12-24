@@ -8,7 +8,44 @@ import (
 	"time"
 
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+	"go.opentelemetry.io/otel/trace"
 )
+
+func TestReceiveCompletionSharesSpanAndLogBoundary(t *testing.T) {
+	identity := SignalIdentity{Service: "protoactor.benchmark.ping", Workload: "ping", RunID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", Revision: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", ConfigID: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}
+	run := &telemetryRun{identity: identity, options: TelemetryOptions{SampleLimit: 1}}
+	provider := sdktrace.NewTracerProvider(sdktrace.WithSyncer(run))
+	t.Cleanup(func() {
+		if err := provider.Shutdown(context.Background()); err != nil {
+			t.Error(err)
+		}
+	})
+	tracer := provider.Tracer("completion-boundary")
+	start := time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)
+	ctx, root := tracer.Start(context.Background(), "iteration", trace.WithTimestamp(start), trace.WithAttributes(attribute.String("benchmark.operation", "iteration")))
+	_, receive := tracer.Start(ctx, "receive", trace.WithTimestamp(start), trace.WithAttributes(attribute.String("benchmark.operation", "ping.message")))
+	// Fixed historical timestamps make a second, current wall-clock sample or
+	// an SDK default End observably wrong, without a sleep or speed assertion.
+	completed := start.Add(time.Nanosecond)
+	run.completeReceive(receive, "ping.message", completed)
+	receive.End() // Ordinary middleware cleanup must retain the completion boundary.
+	root.End(trace.WithTimestamp(completed))
+	selected, err := SelectSignals(identity, run.signals)
+	if err != nil || len(selected.Spans) != 2 || len(selected.Logs) != 1 {
+		t.Fatalf("completion lost correlation: %+v, %v", selected, err)
+	}
+	log := selected.Logs[0]
+	if !log.Timestamp.Equal(completed) || log.SpanID != receive.SpanContext().SpanID().String() {
+		t.Fatalf("incorrect completion log: %+v", log)
+	}
+	for _, span := range selected.Spans {
+		if span.SpanID == log.SpanID && !span.EndedAt.Equal(completed) {
+			t.Fatalf("receive span has a different completion boundary: %+v", span)
+		}
+	}
+}
 
 func TestCollectorSelectsExactRunAndRejectsBrokenCorrelation(t *testing.T) {
 	identity := SignalIdentity{Service: "protoactor.benchmark.ping", Workload: "ping", RunID: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", Revision: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", ConfigID: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}
