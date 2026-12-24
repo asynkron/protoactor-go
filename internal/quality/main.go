@@ -124,6 +124,17 @@ func (r *results) run(environment []string) error {
 	if raceReport.Counts.Failed > 0 {
 		problems = append(problems, fmt.Errorf("race tests: %d failed", raceReport.Counts.Failed))
 	}
+	// Execute the supervision regressions as a 32-bit binary. Compilation alone
+	// cannot prove that positive retry delays survive architecture narrowing.
+	// Keep phase counts separate from root-module test identities.
+	var backoffReport results
+	backoffEnvironment := append(append([]string{}, environment...), "GOARCH=386", "CGO_ENABLED=0")
+	if err := backoffReport.runGoTest(backoffEnvironment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-count=1", "-timeout=2m", "-run=^TestExponentialBackoffStrategy_", "./actor"}); err != nil {
+		problems = append(problems, fmt.Errorf("actor supervision 386 tests: %w", err))
+	}
+	if backoffReport.Counts.Failed > 0 || backoffReport.Counts.Skipped > 0 {
+		problems = append(problems, fmt.Errorf("actor supervision 386 tests: %d failed, %d skipped", backoffReport.Counts.Failed, backoffReport.Counts.Skipped))
+	}
 	for _, module := range []string{".", "examples/actor-inprocess-benchmark", "examples/actor-spawn-benchmark", "examples/remote-benchmark"} {
 		if err := r.runModule(module, environment, ""); err != nil {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
@@ -135,6 +146,12 @@ func (r *results) run(environment []string) error {
 	// Keep phase results after verbose benchmark output so retained log tails
 	// include the race outcome and the identities of skipped tests.
 	fmt.Printf("Race tests: %d passed, %d failed, %d skipped\n", raceReport.Counts.Passed, raceReport.Counts.Failed, raceReport.Counts.Skipped)
+	fmt.Printf("Actor supervision GOARCH=386 CGO_ENABLED=0 tests: %d passed, %d failed, %d skipped\n", backoffReport.Counts.Passed, backoffReport.Counts.Failed, backoffReport.Counts.Skipped)
+	for _, result := range backoffReport.Observations {
+		if result.Status == "skipped" {
+			fmt.Printf("Skipped 386 test: %s %s\n", result.Suite, result.Test)
+		}
+	}
 	for _, report := range []*results{&raceReport, r} {
 		for _, result := range report.Observations {
 			if result.Status == "skipped" {

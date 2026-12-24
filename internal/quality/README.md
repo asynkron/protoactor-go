@@ -2,8 +2,9 @@
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
-eventstream, scheduler and examples/benchmark, and uncached full root-module
-tests with vet, followed by short tests with vet in
+eventstream, scheduler and examples/benchmark, the actor supervision regressions
+with `GOARCH=386 CGO_ENABLED=0`, and uncached full root-module tests with vet,
+followed by short tests with vet in
 the actor-inprocess-benchmark, actor-spawn-benchmark and remote-benchmark example
 modules. Root packages run serially because the
 integration suites use fixed ports. Test JSON is translated into the existing
@@ -11,9 +12,18 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
-Race counts and skipped test identities from both the race and module test
+The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
+cases, including jitter endpoints, inactivity, pending restarts and duration
+overflow. It requires a verifier host that can execute 386 binaries; compilation
+alone or an execution error cannot pass. Failed, skipped, empty or incomplete
+386 results fail quality. Supported-host actor race execution remains in the
+race phase. Request canonical `.\make.cmd quality` on Windows for both phases,
+lint and the service-backed full repository suites. Cross-compilation does not
+substitute for execution.
+
+Race/386 counts and skipped test identities from the race, 386 and module test
 passes are printed after verbose benchmark output so retained log tails keep
-these outcomes visible. Race counts remain separate from module counts to avoid
+these outcomes visible. Race/386 counts remain separate from module counts to avoid
 duplicating test identities. Reporting does not suppress any test or benchmark
 error; those errors still fail the gate.
 
