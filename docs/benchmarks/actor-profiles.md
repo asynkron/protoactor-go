@@ -120,7 +120,14 @@ joined actor cleanup coverage. Canonical native `.\make.cmd quality` owns lint,
 repository/service-backed tests and both nested-module tests. The repository's
 native profile evidence adapter builds each executable privately in the owned
 clean candidate clone, runs the matched baseline, CPU and memory commands above
-and block smoke captures, then checks manifest identity and completed work.
+with `-repeats=1` for native acceptance, and block smoke captures, then checks
+manifest identity and completed work. Native acceptance keeps one warm-up and
+the full measure workload size, using identical resolved parameters across the
+three separate processes. This bounds repeated workload execution within the
+full quality gate; it does not change the measure preset defaults or the
+five-iteration commands above for manual profiling. Sample adequacy checks stay
+unchanged: a short capture fails rather than weakening a floor or publishing
+zero costs. Neither configuration promises statistical confidence or a speedup.
 It independently recomputes artifact digests and byte counts, checks native
 sample types/units and collector periods, and recomputes sample totals, positive
 record counts and the complete ordered top-ten flat/cumulative costs from

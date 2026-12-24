@@ -74,7 +74,11 @@ timings. Commands and sanitized manifests are printed and saved outside
 tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
 The same clean candidate clone also owns matched measure baseline/CPU/memory
-runs for both actor workloads and separate block smoke runs. It verifies sample
+runs for both actor workloads and separate block smoke runs. Native profile
+acceptance uses one warm-up and one measured iteration at the full measure
+workload size, identically for each baseline/CPU/memory process. It avoids
+repeating performance measurements within the full gate; manual profiling and
+the measure preset still default to five measured iterations. It verifies sample
 adequacy, separately reconciles allocation and in-use values and all summary
 costs against raw profiles, and executes pprof top for every sample type. Native
 types/units, collector periods, positive record counts and the entire ordered

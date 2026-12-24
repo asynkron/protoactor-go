@@ -65,7 +65,11 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 		}
 		var baseline benchmark.Manifest
 		for _, kind := range []string{"baseline", "cpu", "memory", "block"} {
-			args := []string{"-preset=measure", "-warmup=1", "-repeats=5"}
+			// Acceptance needs adequate real samples, not repeated performance
+			// measurements. Keep the full measure workload and a warm-up, with
+			// identical inputs for baseline/CPU/memory; the unchanged sample floors
+			// below still fail insufficient captures rather than accepting zero cost.
+			args := []string{"-preset=measure", "-warmup=1", "-repeats=1"}
 			if kind == "block" {
 				args = []string{"-preset=smoke"}
 			}
