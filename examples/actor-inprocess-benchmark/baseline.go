@@ -19,7 +19,7 @@ func runPing(ctx context.Context, c benchmark.Config, echo func(actor.Context)) 
 	}
 	setup := time.Now()
 	system := actor.NewActorSystem()
-	root := system.Root
+	root := benchmark.InstrumentRoot(ctx, system.Root)
 	clients := make([]*actor.PID, 0, c.Parallelism)
 	echos := make([]*actor.PID, 0, c.Parallelism)
 	defer func() {
@@ -32,9 +32,19 @@ func runPing(ctx context.Context, c benchmark.Config, echo func(actor.Context)) 
 	ready := make(chan struct{}, 2*c.Parallelism)
 	completed := make(chan struct{}, c.Parallelism)
 	dispatcher := actor.NewDefaultDispatcher(c.Throughput)
+	instrument := benchmark.InstrumentProps(ctx, func(message any) string {
+		switch message.(type) {
+		case *Start:
+			return "ping.start"
+		case *Msg:
+			return "ping.message"
+		default:
+			return ""
+		}
+	})
 	clientProps := actor.PropsFromProducer(newPingActor(func() { completed <- struct{}{} }, c.Size, c.Batch),
-		actor.WithMailbox(actor.Bounded(c.Mailbox)), actor.WithDispatcher(dispatcher), benchmark.Ready(ready))
-	echoProps := actor.PropsFromFunc(echo, actor.WithMailbox(actor.Bounded(c.Mailbox)), actor.WithDispatcher(dispatcher), benchmark.Ready(ready))
+		actor.WithMailbox(actor.Bounded(c.Mailbox)), actor.WithDispatcher(dispatcher), benchmark.Ready(ready), instrument)
+	echoProps := actor.PropsFromFunc(echo, actor.WithMailbox(actor.Bounded(c.Mailbox)), actor.WithDispatcher(dispatcher), benchmark.Ready(ready), instrument)
 	for i := 0; i < c.Parallelism; i++ {
 		if err = ctx.Err(); err != nil {
 			return sample, err

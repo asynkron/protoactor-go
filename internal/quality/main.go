@@ -95,7 +95,7 @@ func (r *results) run(environment []string) error {
 	// Keep race acceptance at actor, tracing middleware, and event probe
 	// ownership boundaries. Separate counts avoid duplicate test identities.
 	var raceReport results
-	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip", "./testkit", "./eventstream"}); err != nil {
+	if err := raceReport.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-race", "-count=1", "-timeout=2m", "./actor", "./actor/middleware/opentelemetry", "./actor/middleware/protozip", "./testkit", "./eventstream", "./examples/benchmark"}); err != nil {
 		problems = append(problems, fmt.Errorf("race tests: %w", err))
 	}
 	if raceReport.Counts.Failed > 0 {

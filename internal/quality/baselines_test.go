@@ -91,7 +91,21 @@ func TestSmokeEvidenceRejectsMisleadingManifests(t *testing.T) {
 	if err := validateSmoke("ping", smokeFixture()); err != nil {
 		t.Fatal(err)
 	}
+	// The evidence adapter must retain completed work even when every
+	// iteration fits in one clock tick, matching the runner's timing contract.
+	zero := smokeFixture()
+	zero.ElapsedNS = 0
+	for _, samples := range [][]benchmark.Sample{zero.Warmup, zero.Samples} {
+		for i := range samples {
+			samples[i].ElapsedNS = 0
+			samples[i].EndedAt = samples[i].StartedAt
+		}
+	}
+	if err := validateSmoke("ping", zero); err != nil {
+		t.Fatalf("zero-duration evidence rejected: %v", err)
+	}
 	for name, corrupt := range map[string]func(*benchmark.Manifest){
+		"negative duration":  func(m *benchmark.Manifest) { m.Samples[0].ElapsedNS = -1 },
 		"wrong input":        func(m *benchmark.Manifest) { m.Config.Batch = 99 },
 		"missing repeat":     func(m *benchmark.Manifest) { m.Samples = m.Samples[:1] },
 		"failed cleanup":     func(m *benchmark.Manifest) { m.Status, m.Error = "failed", "cleanup failed" },
