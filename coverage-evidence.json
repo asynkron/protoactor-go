@@ -11,5 +11,13 @@
       "native_file": "go-coverprofile.out",
       "module_path": "github.com/asynkron/protoactor-go"
     }
+  ],
+  "test_evidence": [
+    {
+      "producer_id": "go-tests",
+      "kind": "test-results",
+      "payload_schema": "test-results.v1",
+      "required": false
+    }
   ]
 }
