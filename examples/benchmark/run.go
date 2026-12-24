@@ -112,7 +112,9 @@ func run(parent context.Context, c Config, environment Environment, iteration It
 		endIteration()
 		sample.Index = index
 		err = errors.Join(runErr, ctx.Err())
-		if err == nil && (sample.Completed != want || sample.ElapsedNS <= 0 || sample.StartedAt.IsZero() || sample.EndedAt.Before(sample.StartedAt) || sample.SetupNS < 0 || sample.TeardownNS < 0) {
+		// A completed short iteration can fall within one clock tick. Preserve
+		// that zero measurement; exact work, not clock resolution, proves completion.
+		if err == nil && (sample.Completed != want || sample.ElapsedNS < 0 || sample.StartedAt.IsZero() || sample.EndedAt.Before(sample.StartedAt) || sample.SetupNS < 0 || sample.TeardownNS < 0) {
 			err = errors.New("incomplete or invalid workload result")
 		}
 		sample.Status = "failed"

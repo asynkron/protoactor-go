@@ -296,7 +296,7 @@ func validateSmoke(workload string, m benchmark.Manifest) error {
 	sha, shaErr := hex.DecodeString(m.Environment.GitSHA)
 	if err != nil || len(id) != 16 || m.RunID != strings.ToLower(m.RunID) || shaErr != nil || len(sha) != 20 && len(sha) != 32 || m.SchemaVersion != "protoactor.workload-run.v1" || m.Mode != "baseline" ||
 		m.Status != "success" || m.Error != "" || m.Telemetry != nil || m.Config != want || m.Completed != total || m.Unit != unit ||
-		len(m.Warmup) != 1 || len(m.Samples) != 2 || m.ElapsedNS <= 0 || m.StartedAt.IsZero() || m.EndedAt.Before(m.StartedAt) ||
+		len(m.Warmup) != 1 || len(m.Samples) != 2 || m.ElapsedNS < 0 || m.StartedAt.IsZero() || m.EndedAt.Before(m.StartedAt) ||
 		m.Environment.GoVersion == "" || m.Environment.OS == "" || m.Environment.Arch == "" ||
 		m.Environment.CPU == "" || m.Environment.LogicalCPUs < 1 || m.Environment.GOMAXPROCS != 2 {
 		return fmt.Errorf("%s smoke returned an invalid manifest", workload)
@@ -309,7 +309,7 @@ func validateSmoke(workload string, m benchmark.Manifest) error {
 	}
 	var elapsed int64
 	for i, sample := range append(append([]benchmark.Sample{}, m.Warmup...), m.Samples...) {
-		if sample.Index != i || sample.Status != "success" || sample.Completed != perIteration || sample.ElapsedNS <= 0 ||
+		if sample.Index != i || sample.Status != "success" || sample.Completed != perIteration || sample.ElapsedNS < 0 ||
 			sample.SetupNS < 0 || sample.TeardownNS < 0 || sample.StartedAt.Before(m.StartedAt) || sample.EndedAt.After(m.EndedAt) || sample.EndedAt.Before(sample.StartedAt) {
 			return fmt.Errorf("%s smoke returned incomplete iteration %d", workload, i)
 		}
