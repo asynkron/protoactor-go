@@ -11,6 +11,12 @@ deregistration. `Ticker.Stop` alone does not release a goroutine receiving from
 the ticker channel. Stop and join watches before returning from shutdown; keep
 caller-supplied clients open unless the API explicitly transfers ownership.
 
+Let an HTTP server close its tracked listener before performing raw-listener
+fallback cleanup. Keep the fallback for shutdown before Serve registration;
+ignore an already-closed error only there, while retaining operational close
+errors. The automanaged lifecycle tests cover serving readiness, a registered
+listener whose Accept is still returning, pre-Serve cleanup and close failures.
+
 Gossip delta construction must not mutate acknowledged watermarks. Capture only
 the prepared send's offsets and merge them monotonically after acknowledgement,
 so failed sends can retry and late acknowledgements cannot commit later sends.
