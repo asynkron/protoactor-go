@@ -217,8 +217,12 @@ func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerCon
 
 		message, err := Deserialize(data, typeName, envelope.SerializerId)
 		if err != nil {
-			s.remote.Logger().Error("EndpointReader failed to deserialize", slog.Any("error", err))
-			return err
+			// A codec failure belongs to this envelope, not the peer stream or
+			// the other deliveries sharing its batch.
+			s.remote.Logger().Error("EndpointReader failed to deserialize message",
+				slog.Any("error", err), slog.String("type", typeName),
+				slog.Int("serializer", int(envelope.SerializerId)), slog.String("target", target.Id))
+			continue
 		}
 
 		// translate from on-the-wire representation to in-process representation
@@ -226,8 +230,10 @@ func (s *endpointReader) handleMessageBatch(batch *MessageBatch, peer *ServerCon
 		if v, ok := message.(RootSerialized); ok {
 			message, err = v.Deserialize()
 			if err != nil {
-				s.remote.Logger().Error("EndpointReader failed to deserialize", slog.Any("error", err))
-				return err
+				s.remote.Logger().Error("EndpointReader failed to convert root message",
+					slog.Any("error", err), slog.String("type", typeName),
+					slog.Int("serializer", int(envelope.SerializerId)), slog.String("target", target.Id))
+				continue
 			}
 		}
 

@@ -68,6 +68,8 @@ func WithDialOptions(options ...grpc.DialOption) ConfigOption {
 }
 
 // WithServerOptions appends server options for the remote.
+// gRPC message-size limits apply to the encoded RemoteMessage, including batch
+// lookup tables and headers, and also apply to handshake messages.
 func WithServerOptions(options ...grpc.ServerOption) ConfigOption {
 	return func(config *Config) {
 		config.ServerOptions = append(config.ServerOptions, options...)
@@ -75,6 +77,8 @@ func WithServerOptions(options ...grpc.ServerOption) ConfigOption {
 }
 
 // WithCallOptions appends call options for the remote.
+// MaxCallSendMsgSize and MaxCallRecvMsgSize limit encoded RemoteMessage bytes,
+// including handshake messages, rather than individual actor payloads.
 func WithCallOptions(options ...grpc.CallOption) ConfigOption {
 	return func(config *Config) {
 		config.CallOptions = append(config.CallOptions, options...)
