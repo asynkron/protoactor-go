@@ -6,6 +6,7 @@ This directory records the stories belonging to the bounded
 propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
 across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
 scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
+`F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -21,6 +22,9 @@ F4/F4-US1 were allocated on 2026-12-24 after rechecking the current inventory
 and available all-ref history, which contained only F1-F3 and no removed IDs.
 F5/F5-US1 were allocated on 2026-12-24 after rechecking the current inventory
 and available all-ref history; no F5 or later allocation or removed identity
+was found in that bounded review.
+F6/F6-US1 were allocated on 2026-12-25 after rechecking the current inventory
+and available all-ref history; no F6 or later allocation or removed identity
 was found in that bounded review.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
@@ -95,3 +99,10 @@ restart requests with a controlled clock, covering progression, inactivity,
 pending failures and duration bounds. These are inspected test sources, not
 execution receipts. Real timers, end-to-end actor recovery, concurrent failures
 and random-distribution statistics remain outside mapped coverage.
+
+The custom-sender request feature is `background` and F6-US1 is `current`.
+`TestRequestWithCustomSender_Delivery` directly observes real root and actor
+delivery, chosen-sender reply routing, nil-sender override and header isolation
+through sender middleware. These are inspected test sources, not execution
+receipts. Remote transport and concurrent caller mutation remain outside mapped
+coverage; shallow envelope limits are recorded on the feature page.

@@ -5,7 +5,8 @@ resolution from merged change `bd223170` and reusable child Props with middlewar
 propagation from merged change `57e88ae6`, and overflow-safe cluster round-robin
 selection from merged changes `d4adf57e` and `46943dac`, and envelope-aware
 priority scheduling from merged change `94d14608`, and predictable supervision
-retries from merged change `5be4d348`. It is not a list of every
+retries from merged change `5be4d348`, and custom-sender request envelope
+preservation from merged change `31adce4b`. It is not a list of every
 Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -19,6 +20,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F3 | [Overflow-safe cluster round-robin member selection](cluster-round-robin.md) | [F3-US1](user-stories/F3-US1.md) |
 | F4 | [Envelope-aware priority scheduling](envelope-priority.md) | [F4-US1](user-stories/F4-US1.md) |
 | F5 | [Predictable supervision retries](supervision-retries.md) | [F5-US1](user-stories/F5-US1.md) |
+| F6 | [Custom-sender request envelope preservation](custom-sender-requests.md) | [F6-US1](user-stories/F6-US1.md) |
 
 ## Manifest structure
 
@@ -64,6 +66,9 @@ only F1-F3 additions and no F4 or later allocation or removed identities.
 The supervision retry review allocated `F5` and `F5-US1` on 2026-12-24 after
 rechecking the current inventory and available all-ref history; no F5 or later
 allocation or removed identity was found in that bounded review.
+The custom-sender request review allocated `F6` and `F6-US1` on 2026-12-25
+after rechecking the current inventory and available all-ref history; no F6
+or later allocation or removed identity was found in that bounded review.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive

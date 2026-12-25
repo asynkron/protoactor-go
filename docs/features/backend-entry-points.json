@@ -413,6 +413,40 @@
         "path": "actor/props_opts.go",
         "symbol": "WithSupervisor"
       }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
+      "protocol": "go",
+      "method": "RootContext.RequestWithCustomSender",
+      "path": "RootContext.RequestWithCustomSender",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.RequestWithCustomSender"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender",
+      "protocol": "go",
+      "method": "Context.RequestWithCustomSender",
+      "path": "Context.RequestWithCustomSender",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.RequestWithCustomSender"
+      }
     }
   ]
 }
