@@ -21,6 +21,13 @@ reject skipped/empty/incomplete results. Join cleanup errors into quality.
 Reuse the existing evidence producer, not a new verifier recipe or artifact
 format. Ordinary quality remains the sole acceptance command.
 
+The isolated peer phase overlaps Go suites, with independently owned results
+joined before smoke/profile acceptance. Its in-memory provider, dynamic loopback
+ports and private source/output directories avoid the fixed service ports used
+by root integration packages. Root packages remain serialized, and profiles
+remain isolated from the peer phase. This avoids serial cold preparation work
+without dropping acceptance or increasing timeouts.
+
 ## Consequences
 
 Verifier hosts now need Git, public source/NuGet download access, the .NET 8 SDK

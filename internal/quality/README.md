@@ -29,6 +29,14 @@ removed on every return. See [the fixture guide](../../cluster/testdata/gossip-d
 [comparison](../../docs/cluster/placement-dotnet.md) and
 [ADR 0009](../../docs/adrs/0009-native-dotnet-placement-acceptance.md).
 
+The .NET phase overlaps the Go test phases to avoid adding cold source fetch,
+restore and compilation serially to the gate. Its fixtures use private source
+and output directories, in-memory membership and dynamically allocated loopback
+ports. Its result has a separate owner and is joined before CLI smoke/profile
+acceptance; all errors, required scenario checks and counts are retained.
+Root package tests remain serialized. Profile captures do not overlap this peer
+phase or one another.
+
 The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
 cases, including jitter endpoints, inactivity, pending restarts and duration
 overflow. It requires a verifier host that can execute 386 binaries; compilation
@@ -113,6 +121,9 @@ repeated `go run` build/link overhead within the native command budget. Workload
 parameters, scenario counts, source attestation and validators are unchanged.
 Build failure fails the gate; executables are removed with joined cleanup on
 every exit. Logged workload executable names are sanitized replay placeholders.
+Profile acceptance reuses the same exact-candidate executables prepared for
+smoke acceptance, eliminating a second build of each workload. Every scenario
+still starts a fresh process with its own run identity, collectors and output.
 
 The same clean candidate clone also owns matched measure baseline/CPU/memory
 runs for both actor workloads and separate block smoke runs. Native profile
