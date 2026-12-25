@@ -156,6 +156,39 @@
         "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
         "actor-runtime:go:WithSupervisor:WithSupervisor"
       ]
+    },
+    {
+      "name": "Custom-sender request envelope preservation",
+      "description": "Deliver raw or shallow pointer-envelope payloads with the explicitly chosen sender, including nil, while copying envelope headers so sender-middleware edits leave caller input unchanged.",
+      "document": "docs/features/custom-sender-requests.md",
+      "reviewed_against_source": "2026-12-25",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/root_context.go",
+          "description": "RootContext.RequestWithCustomSender builds the request envelope before sender middleware and dispatch."
+        },
+        {
+          "path": "actor/context.go",
+          "description": "Public Context exposes RequestWithCustomSender through its embedded senderPart interface."
+        },
+        {
+          "path": "actor/actor_context.go",
+          "description": "Actor-context dispatch builds the request envelope before sender middleware; Respond routes replies to Sender."
+        },
+        {
+          "path": "actor/message_envelope.go",
+          "description": "requestEnvelope preserves the immediate payload, clones nonnil pointer-envelope headers and replaces the sender, including nil."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
+        "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+      ]
     }
   ]
 }

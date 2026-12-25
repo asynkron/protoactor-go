@@ -481,6 +481,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F6",
+      "document": "docs/features/custom-sender-requests.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Send a request on behalf of a chosen sender without losing envelope metadata or changing the caller's envelope.",
+        "current_limitations": "Only one nonnil *MessageEnvelope level is inspected; nested and value envelopes are not recursively unwrapped. Payload objects remain shared, and implicit root-context headers are not propagated. Remote transport, concurrent caller mutation and middleware that changes payload or sender are outside mapped coverage.",
+        "entry_points": [
+          "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
+          "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+        ],
+        "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. The API does not wait for a reply or return a delivery error.",
+        "recovery": "Supply the intended nonnil sender PID when a reply is needed and handle replies at that sender. The custom-sender API adds no timeout, retry or automatic recovery.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/root_context.go",
+          "actor/context.go",
+          "actor/actor_context.go",
+          "actor/message_envelope.go"
+        ],
+        "principal_states": [
+          "raw payload or caller envelope prepared",
+          "explicit sender applied before middleware",
+          "request delivered with copied headers",
+          "reply delivered to nonnil chosen sender"
+        ],
+        "outcome_signals": [
+          "Receiver observes the original immediate payload identity and chosen sender, including nil.",
+          "Sender middleware observes the original header values; its header edits reach the receiver while caller headers remain unchanged.",
+          "Caller envelope retains its original payload, sender and headers.",
+          "Respond reaches the nonnil chosen sender."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F6-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F6-US1",
+          "title": "Request on behalf of a chosen sender while preserving caller metadata",
+          "role": "actor application developer",
+          "action": "Call RequestWithCustomSender from a root or actor Context using a raw payload or one pointer envelope.",
+          "benefit": "Deliver payload and headers with an explicit reply address while retaining the caller's original envelope.",
+          "status": "current",
+          "preconditions": [
+            "A target actor and the intended sender PID are available; nil deliberately removes the reply address.",
+            "The supported wrapped form is a nonnil *MessageEnvelope; callers do not concurrently mutate shared payloads or input headers."
+          ],
+          "flow": [
+            "Prepare a raw payload or a nonnil *MessageEnvelope with payload, headers and an optional original sender.",
+            "Call RootContext.RequestWithCustomSender or Context.RequestWithCustomSender with the target, message and chosen sender.",
+            "The request retains the immediate payload, clones wrapped headers and assigns the chosen sender before sender middleware.",
+            "The receiver observes the payload, sender and resulting headers; when the sender is nonnil, Respond routes the reply to it."
+          ],
+          "variants": [
+            "Raw payloads start with no headers; a pointer envelope contributes its copied headers.",
+            "An explicit nil sender replaces the original envelope sender.",
+            "Sender middleware may edit request headers without changing caller headers.",
+            "Context exposes the actor API through embedded senderPart; actorContext is its unexported implementation."
+          ],
+          "expected_outcome": "The receiver gets the immediate payload and selected sender with preserved or middleware-edited copied headers; caller envelope fields remain unchanged and replies reach the nonnil chosen sender.",
+          "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. The API does not wait for a reply or return a delivery error.",
+          "recovery": "Supply the intended nonnil sender PID when a reply is needed and handle replies at that sender. The custom-sender API adds no timeout, retry or automatic recovery.",
+          "entry_point_refs": [
+            "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
+            "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+          ],
+          "source_anchors": [
+            "actor/root_context.go",
+            "actor/context.go",
+            "actor/actor_context.go",
+            "actor/message_envelope.go",
+            "docs/rules/message-envelope-ownership.md"
+          ],
+          "test_references": [
+            {
+              "path": "actor/custom_sender_test.go",
+              "name": "TestRequestWithCustomSender_Delivery",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Real root and actor dispatch cover raw, wrapped, wrapped-middleware and wrapped-nil-sender cases. Synchronized receiver observations check payload identity, sender and headers; replies reach the chosen nonnil sender, and original envelope payload, sender and headers remain unchanged. Test source reviewed; no execution claimed. Remote and concurrent-mutation scenarios are not mapped."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
