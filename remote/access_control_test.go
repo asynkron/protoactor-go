@@ -388,11 +388,12 @@ func TestEndpointWriterHandshakeTimeout(t *testing.T) {
 	var connection *grpc.ClientConn
 	var handshakeContext context.Context
 	cfg := Configure("127.0.0.1", 0, WithHandshakeTimeout(250*time.Millisecond),
-		WithDialOptions(grpc.WithStreamInterceptor(func(ctx context.Context, _ *grpc.StreamDesc, conn *grpc.ClientConn, _ string, _ grpc.Streamer, _ ...grpc.CallOption) (grpc.ClientStream, error) {
-			connection = conn
-			handshakeContext = ctx
-			return &stalledHandshakeStream{ctx: ctx}, nil
-		})))
+		WithDialOptions(grpc.WithTransportCredentials(insecure.NewCredentials()),
+			grpc.WithStreamInterceptor(func(ctx context.Context, _ *grpc.StreamDesc, conn *grpc.ClientConn, _ string, _ grpc.Streamer, _ ...grpc.CallOption) (grpc.ClientStream, error) {
+				connection = conn
+				handshakeContext = ctx
+				return &stalledHandshakeStream{ctx: ctx}, nil
+			})))
 	// The interceptor removes socket/HTTP2 setup from the timeout scenario.
 	writer := &endpointWriter{config: cfg, address: "passthrough:///handshake-test", remote: NewRemote(sys, cfg)}
 	err := writer.initializeInternal()
