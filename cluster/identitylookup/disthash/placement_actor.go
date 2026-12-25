@@ -17,19 +17,25 @@ type GrainMeta struct {
 	PID *actor.PID
 }
 
+// activationKey keeps the two identity components separate, including slashes.
+type activationKey struct {
+	kind     string
+	identity string
+}
+
 type placementActor struct {
 	cluster          *clustering.Cluster
 	partitionManager *Manager
-	actors           map[string]GrainMeta
-	pidToKey         map[string]string
+	actors           map[activationKey]GrainMeta
+	pidToKey         map[string]activationKey
 }
 
 func newPlacementActor(c *clustering.Cluster, pm *Manager) *placementActor {
 	return &placementActor{
 		cluster:          c,
 		partitionManager: pm,
-		actors:           map[string]GrainMeta{},
-		pidToKey:         map[string]string{},
+		actors:           map[activationKey]GrainMeta{},
+		pidToKey:         map[string]activationKey{},
 	}
 }
 
@@ -88,7 +94,7 @@ func (p *placementActor) onTerminated(msg *actor.Terminated) {
 }
 
 func (p *placementActor) onStopping(ctx actor.Context) {
-	futures := make(map[string]actor.Future, len(p.actors))
+	futures := make(map[activationKey]actor.Future, len(p.actors))
 
 	for key, meta := range p.actors {
 		futures[key] = ctx.PoisonFuture(meta.PID)
@@ -97,7 +103,7 @@ func (p *placementActor) onStopping(ctx actor.Context) {
 	for key, future := range futures {
 		err := future.Wait()
 		if err != nil {
-			ctx.Logger().Error("Failed to poison actor", slog.String("identity", key), slog.Any("error", err))
+			ctx.Logger().Error("Failed to poison actor", slog.String("identity", key.identity), slog.String("kind", key.kind), slog.Any("error", err))
 		}
 	}
 }
@@ -119,7 +125,7 @@ func (p *placementActor) onActivationRequest(msg *clustering.ActivationRequest, 
 		return
 	}
 
-	key := msg.ClusterIdentity.AsKey()
+	key := activationKey{kind: msg.ClusterIdentity.Kind, identity: msg.ClusterIdentity.Identity}
 	meta, found := p.actors[key]
 	if found {
 		response := &clustering.ActivationResponse{
@@ -152,7 +158,7 @@ func (p *placementActor) onActivationRequest(msg *clustering.ActivationRequest, 
 		p.updateVirtualActorsGauge()
 	}
 
-	p.track(key, msg.ClusterIdentity, pid)
+	p.track(msg.ClusterIdentity, pid)
 
 	response := &clustering.ActivationResponse{
 		Pid: pid,
@@ -168,7 +174,8 @@ func (p *placementActor) updateVirtualActorsGauge() {
 	p.cluster.Metrics().VirtualActorsCount.Set(p.cluster.VirtualActorCount())
 }
 
-func (p *placementActor) track(key string, identity *clustering.ClusterIdentity, pid *actor.PID) {
+func (p *placementActor) track(identity *clustering.ClusterIdentity, pid *actor.PID) {
+	key := activationKey{kind: identity.Kind, identity: identity.Identity}
 	p.actors[key] = GrainMeta{ID: identity, PID: pid}
 	p.pidToKey[pid.Id] = key
 }

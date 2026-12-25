@@ -97,6 +97,7 @@ finally
 
 static async Task RunFailoverAsync(Cluster cluster, Member self)
 {
+    var activeAddresses = new HashSet<string> { self.Address };
     while (await Console.In.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(45)) is { } line)
     {
         var fields = line.Split(' ');
@@ -111,14 +112,19 @@ static async Task RunFailoverAsync(Cluster cluster, Member self)
                     members.Add(peer);
                 }
                 cluster.MemberList.UpdateClusterTopology(members);
+                activeAddresses = members.Select(member => member.Address).ToHashSet();
                 Console.WriteLine("JOINED failover");
                 break;
             case "request":
                 using (var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15)))
                 {
+                    var identity = ClusterIdentity.Create(fields[1], "go-echo");
+                    if (cluster.PidCache.TryGet(identity, out var cached) && !activeAddresses.Contains(cached.Address))
+                        throw new InvalidOperationException($"Departed activation remained cached: {cached}");
                     var request = new Proto.MessageEnvelope(PID.FromAddress(self.Address, fields[2]), null,
                         Proto.MessageHeader.Empty.With("interop", fields[3]));
                     var reply = await cluster.RequestAsync<PID>(fields[1], "go-echo", request, timeout.Token)
+                        .WaitAsync(TimeSpan.FromSeconds(15))
                         ?? throw new InvalidOperationException("No reply from Go");
                     Console.WriteLine($"REPLY {reply.Address} {reply.Id}");
                 }
