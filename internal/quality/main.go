@@ -140,6 +140,9 @@ func (r *results) run(environment []string) error {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
+	if err := r.runDotNet(environment); err != nil {
+		problems = append(problems, fmt.Errorf("mixed-runtime cluster acceptance: %w", err))
+	}
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}

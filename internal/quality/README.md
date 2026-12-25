@@ -12,6 +12,23 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+Quality also requires real Go/.NET cluster acceptance. The runner fetches
+Proto.Actor .NET revision `6a5706283022e865f0e490e85ec7a7c5f4f891e0` into
+an owned temporary checkout, builds the checked-in gossip/activation fixture
+for `net8.0`, and passes its absolute assembly path through
+`PROTOACTOR_DOTNET_FIXTURE` to the tagged tests. Git, source/NuGet download
+access, a .NET 8 or later SDK and the .NET 8 runtime are required. The build
+limits referenced projects to `net8.0`; installing .NET 10 is unnecessary.
+The phase runs only `TestDotNetLoopback`, `TestDotNetClusterRequests` and
+`TestDotNetClusterFailover`, so it does not duplicate ordinary root tests.
+Gossip, bidirectional requests and both failover directions must pass;
+missing/skipped cases fail the gate.
+Results join the existing Go test evidence, while fetch/build/cleanup errors
+prevent complete acceptance. Temporary source, binaries and build outputs are
+removed on every return. See [the fixture guide](../../cluster/testdata/gossip-dotnet/README.md),
+[comparison](../../docs/cluster/placement-dotnet.md) and
+[ADR 0009](../../docs/adrs/0009-native-dotnet-placement-acceptance.md).
+
 The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
 cases, including jitter endpoints, inactivity, pending restarts and duration
 overflow. It requires a verifier host that can execute 386 binaries; compilation
