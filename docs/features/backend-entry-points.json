@@ -20,6 +20,11 @@
       "id": "cluster-round-robin",
       "root": "cluster",
       "module": "cluster/round_robin.go"
+    },
+    {
+      "id": "remoting",
+      "root": "remote",
+      "module": "remote/server.go"
     }
   ],
   "entry_points": [
@@ -446,6 +451,91 @@
       "source": {
         "path": "actor/context.go",
         "symbol": "Context.RequestWithCustomSender"
+      }
+    },
+    {
+      "id": "remoting:go:NewRemote:NewRemote",
+      "protocol": "go",
+      "method": "NewRemote",
+      "path": "NewRemote",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/server.go",
+        "symbol": "NewRemote"
+      }
+    },
+    {
+      "id": "remoting:go:Remote.Start:Remote.Start",
+      "protocol": "go",
+      "method": "Remote.Start",
+      "path": "Remote.Start",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/server.go",
+        "symbol": "Remote.Start"
+      }
+    },
+    {
+      "id": "remoting:go:Remote.SendMessage:Remote.SendMessage",
+      "protocol": "go",
+      "method": "Remote.SendMessage",
+      "path": "Remote.SendMessage",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/server.go",
+        "symbol": "Remote.SendMessage"
+      }
+    },
+    {
+      "id": "remoting:go:Remote.Shutdown:Remote.Shutdown",
+      "protocol": "go",
+      "method": "Remote.Shutdown",
+      "path": "Remote.Shutdown",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/server.go",
+        "symbol": "Remote.Shutdown"
+      }
+    },
+    {
+      "id": "remoting:grpc:Receive:/remote.Remoting/Receive",
+      "protocol": "grpc",
+      "method": "Receive",
+      "path": "/remote.Remoting/Receive",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/endpoint_reader.go",
+        "symbol": "endpointReader.Receive"
       }
     }
   ]

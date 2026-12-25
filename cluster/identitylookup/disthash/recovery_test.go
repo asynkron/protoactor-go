@@ -15,7 +15,7 @@ func startPlacementMember(t *testing.T, lookup cluster.IdentityLookup, kinds ...
 	t.Helper()
 	system := actor.NewActorSystem()
 	config := cluster.Configure("interop", test.NewTestProvider(test.NewInMemAgent()), lookup,
-		remote.Configure("127.0.0.1", 0), cluster.WithKinds(kinds...))
+		remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), cluster.WithKinds(kinds...))
 	member := cluster.New(system, config)
 	member.StartMember()
 	t.Cleanup(func() { member.Shutdown(false) })

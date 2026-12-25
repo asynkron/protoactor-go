@@ -12,6 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/connectivity"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 )
@@ -185,7 +186,7 @@ func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
 	var handshakes atomic.Int32
 	serverSys := actor.NewActorSystem()
 	t.Cleanup(serverSys.Shutdown)
-	server := NewRemote(serverSys, Configure("127.0.0.1", 0, WithServerOptions(
+	server := NewRemote(serverSys, Configure("127.0.0.1", 0, WithAuthentication("test-only-remote-secret-0000000000000"), WithServerOptions(
 		grpc.ChainStreamInterceptor(func(srv interface{}, stream grpc.ServerStream, _ *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
 			handshakes.Add(1)
 			return handler(srv, stream)
@@ -196,7 +197,7 @@ func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
 
 	clientSys := actor.NewActorSystem()
 	t.Cleanup(clientSys.Shutdown)
-	client := NewRemote(clientSys, Configure("127.0.0.1", 0))
+	client := NewRemote(clientSys, Configure("127.0.0.1", 0, WithAuthentication("test-only-remote-secret-0000000000000")))
 	client.Start()
 	defer client.Shutdown(true)
 
@@ -362,39 +363,59 @@ func TestEndpointWatcher_IgnoresUnrequestedRemoteTerminate(t *testing.T) {
 	}
 }
 
-func TestEndpointWriterHandshakeTimeout(t *testing.T) {
-	lis, err := net.Listen("tcp", "127.0.0.1:0")
-	require.NoError(t, err)
-	t.Cleanup(func() { _ = lis.Close() })
-	server := grpc.NewServer()
-	RegisterRemotingServer(server, &writerTestServer{receive: func(stream Remoting_ReceiveServer) error {
-		<-stream.Context().Done()
-		return stream.Context().Err()
-	}})
-	go func() { _ = server.Serve(lis) }()
-	t.Cleanup(server.Stop)
+// The transport accepts the request but leaves the handshake response pending.
+// Cancellation must come from the production handshake timer, not the fixture.
+type stalledHandshakeStream struct {
+	grpc.ClientStream
+	ctx context.Context
+}
 
+// Context returns the production handshake cancellation context.
+func (s *stalledHandshakeStream) Context() context.Context { return s.ctx }
+
+// SendMsg accepts the request without involving connection establishment.
+func (*stalledHandshakeStream) SendMsg(any) error { return nil }
+
+// RecvMsg leaves the response pending until the writer cancels the handshake.
+func (s *stalledHandshakeStream) RecvMsg(any) error {
+	<-s.ctx.Done()
+	return status.FromContextError(s.ctx.Err()).Err()
+}
+
+func TestEndpointWriterHandshakeTimeout(t *testing.T) {
 	sys := actor.NewActorSystem()
 	t.Cleanup(sys.Shutdown)
-	cfg := Configure("127.0.0.1", 0, WithHandshakeTimeout(250*time.Millisecond))
-	writer := &endpointWriter{config: cfg, address: lis.Addr().String(), remote: NewRemote(sys, cfg)}
-	err = writer.initializeInternal()
+	var connection *grpc.ClientConn
+	var handshakeContext context.Context
+	cfg := Configure("127.0.0.1", 0, WithHandshakeTimeout(250*time.Millisecond),
+		WithDialOptions(grpc.WithTransportCredentials(insecure.NewCredentials()),
+			grpc.WithStreamInterceptor(func(ctx context.Context, _ *grpc.StreamDesc, conn *grpc.ClientConn, _ string, _ grpc.Streamer, _ ...grpc.CallOption) (grpc.ClientStream, error) {
+				connection = conn
+				handshakeContext = ctx
+				return &stalledHandshakeStream{ctx: ctx}, nil
+			})))
+	// The interceptor removes socket/HTTP2 setup from the timeout scenario.
+	writer := &endpointWriter{config: cfg, address: "passthrough:///handshake-test", remote: NewRemote(sys, cfg)}
+	err := writer.initializeInternal()
 	require.Error(t, err)
 	require.Equal(t, codes.DeadlineExceeded, status.Code(err))
-	require.Nil(t, writer.conn)
-	require.Nil(t, writer.stream)
-	require.Nil(t, writer.streamCancel)
+	require.NotNil(t, handshakeContext)
+	require.ErrorIs(t, handshakeContext.Err(), context.Canceled)
+	require.NotNil(t, connection)
+	require.Equal(t, connectivity.Shutdown, connection.GetState(), "failed handshake must close its owned connection")
 }
 
 func TestEndpointWriterCredentialsBundle(t *testing.T) {
+	const secret = "test-only-remote-secret-0000000000000"
 	sys := actor.NewActorSystem()
 	t.Cleanup(sys.Shutdown)
-	server := NewRemote(sys, Configure("127.0.0.1", 0))
+	server := NewRemote(sys, Configure("127.0.0.1", 0, WithAuthentication(secret)))
 	server.Start()
 	defer server.Shutdown(true)
 	client := actor.NewActorSystem()
 	t.Cleanup(client.Shutdown)
 	cfg := Configure("127.0.0.1", 0,
+		WithAuthentication(secret),
 		WithDialOptions(grpc.WithCredentialsBundle(insecure.NewBundle())),
 		WithDialOptions(grpc.WithUserAgent("bundle-test")))
 	writer := &endpointWriter{config: cfg, address: sys.Address(), remote: NewRemote(client, cfg)}

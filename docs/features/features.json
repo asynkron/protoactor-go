@@ -189,6 +189,50 @@
         "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
         "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
       ]
+    },
+    {
+      "name": "Remoting send-failure retirement and replacement delivery",
+      "description": "Retire a failed batch-send endpoint so later requests can reach a same-address replacement; ignore stale transport events without replaying uncertain sends.",
+      "document": "docs/features/remoting-recovery.md",
+      "reviewed_against_source": "2026-12-25",
+      "route_scope": "Go library APIs and bidirectional gRPC Receive stream; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "remote/server.go",
+          "description": "Constructs remoting, registers address resolution and the Remoting gRPC service, exposes SendMessage and shuts down transport owners."
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "description": "Publishes owner-bound termination before stopping after batch-send failure; never replays the uncertain batch."
+        },
+        {
+          "path": "remote/endpoint_manager.go",
+          "description": "Removes the retiring owner and peer index, protects successors from stale events and creates endpoints lazily on later delivery."
+        },
+        {
+          "path": "remote/endpoint_watcher.go",
+          "description": "Reports AddressTerminated for registered remote watches and stops without restoring watches on replacement."
+        },
+        {
+          "path": "remote/endpoint_reader.go",
+          "description": "Receives negotiated peer streams and dispatches incoming message batches."
+        },
+        {
+          "path": "remote/remote_grpc.pb.go",
+          "description": "Declares the bidirectional Receive stream under the remote.Remoting service."
+        }
+      ],
+      "slice_refs": [
+        "remoting"
+      ],
+      "entry_point_refs": [
+        "remoting:go:NewRemote:NewRemote",
+        "remoting:go:Remote.Start:Remote.Start",
+        "remoting:go:Remote.SendMessage:Remote.SendMessage",
+        "remoting:go:Remote.Shutdown:Remote.Shutdown",
+        "remoting:grpc:Receive:/remote.Remoting/Receive"
+      ]
     }
   ]
 }

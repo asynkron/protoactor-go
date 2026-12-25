@@ -24,6 +24,39 @@ the real tagged scenarios. It requires Git, source/NuGet download access, a
 skipped or missing scenarios fail quality. `PROTOACTOR_DOTNET_FIXTURE` selects
 the temporary assembly; manual runs can keep the default local build path.
 
+The cluster fixture supplies the public test-only remoting token on outbound streams so
+the authenticated Go peer admits its traffic. It binds only to loopback; the
+fixture's .NET listener does not implement production admission. See the
+[cluster security and migration guide](../../../docs/security/cluster-remoting.md)
+before connecting an external runtime in a deployment. The pinned runtime's
+[RemoteConfig.CallOptions](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Remote/RemoteConfig.cs)
+provides the outbound gRPC metadata hook. This fixture migration has no separate
+cross-runtime acceptance receipt in the ordinary Go quality gate.
+
+## Direct remoting
+
+Canonical `make quality` / `.\make.cmd quality` additionally builds this fixture
+against the exact .NET revision above in an owned temporary checkout and runs
+`remote.TestDotNetRemoting`. Its `remoting` mode starts only Proto.Remote,
+without a cluster or identity lookup. It checks request/reply in both directions,
+nonzero and zero request IDs, sender address restoration and senderless delivery
+with and without headers. Missing prerequisites or skipped execution fail quality.
+See [the revision-pinned comparison and runtime requirements](../../../docs/remoting-dotnet.md).
+
+The canonical build uses `-p:RemotingOnly=true` to reference Proto.Remote directly;
+ordinary builds retain the cluster modes and Proto.Cluster dependency.
+
+For standalone verifier execution after the build command above, set
+`PROTOACTOR_DOTNET_INTEROP_DLL` to the absolute path of
+`cluster/testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll`, then run:
+
+```sh
+go test -tags=dotnet ./remote -run '^TestDotNetRemoting$' -count=1 -v
+```
+
+Managed task agents request native quality; they do not execute this command.
+Go-only fixed-message tests do not establish a live cross-runtime pass.
+
 ## Cluster requests
 
 The same fixture also exercises a cold cluster activation followed by a

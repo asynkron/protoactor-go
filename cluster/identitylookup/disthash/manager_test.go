@@ -15,7 +15,7 @@ func TestPlacementActorUnknownKind(t *testing.T) {
 	system := actor.NewActorSystem()
 	defer system.Shutdown()
 	provider := test.NewTestProvider(test.NewInMemAgent())
-	config := cluster.Configure("test-cluster", provider, New(), remote.Configure("127.0.0.1", 0))
+	config := cluster.Configure("test-cluster", provider, New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := cluster.New(system, config)
 
 	manager := newPartitionManager(c)

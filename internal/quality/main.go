@@ -36,6 +36,7 @@ type results struct {
 	Counts       counts        `json:"counts"`
 	Failures     []testID      `json:"failures,omitempty"`
 	Observations []observation `json:"observations"`
+	diagnostics  failureOutput
 }
 
 type failureOutput struct {
@@ -49,6 +50,12 @@ func (o *failureOutput) write(text string, limit int) {
 		o.text.Next(excess)
 		o.omitted += excess
 	}
+}
+
+// Write retains a bounded tail of failure diagnostics for final error reporting.
+func (o *failureOutput) Write(data []byte) (int, error) {
+	o.write(string(data), 16*1024)
+	return len(data), nil
 }
 
 func (o *failureOutput) log(log io.Writer, id testID) {
@@ -77,23 +84,32 @@ func main() {
 		}
 		return
 	}
-	lintErr := runLint()
 	if *lintOnly {
-		if lintErr != nil {
+		if lintErr := runLint(); lintErr != nil {
 			fmt.Fprintln(os.Stderr, lintErr)
 			os.Exit(1)
 		}
 		return
 	}
+	// Lint reads source and needs no test services. Overlap its cold tool build
+	// and scan with generation and tests, then join before smoke/profile work.
+	lintDone := make(chan error, 1)
+	go func() { lintDone <- runLint() }()
 
 	var report results
 	// Run tests even when lint fails, but never publish complete acceptance
 	// evidence when a required lint or service prerequisite failed.
-	err := lintErr
+	// Regenerate in isolation before consumer tests. A stale committed artifact
+	// or unavailable compiler cannot produce complete acceptance evidence.
+	err := runCommand("go", "run", "./internal/grainregen", "-check")
 	environment, cleanup, testErr := startServices()
 	if testErr == nil {
-		testErr = report.run(environment)
+		testErr = report.run(environment, lintDone)
 		err = errors.Join(err, cleanup())
+	} else {
+		// Even a service-start failure must join the owned lint process and
+		// retain its result before evidence is written or the command exits.
+		testErr = errors.Join(testErr, <-lintDone)
 	}
 	err = errors.Join(err, testErr)
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
@@ -110,11 +126,17 @@ func main() {
 	}
 }
 
-func (r *results) run(environment []string) error {
+func (r *results) run(environment []string, lintDone <-chan error) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
+	// The direct peer uses allocated loopback ports and no cluster services.
+	// Overlap its independent setup/execution with Go acceptance, but keep its
+	// report private until the join so counters and observations have one writer.
+	var interopReport results
+	interopDone := make(chan error, 1)
+	go func() { interopDone <- interopReport.runDotNetRemoting(environment) }()
 	// Peer fixtures use private source/output directories, an in-memory provider
 	// and dynamically allocated loopback ports. Their cold fetch/restore/build
 	// can overlap Go suites; join before profiles so captures stay isolated.
@@ -146,6 +168,15 @@ func (r *results) run(environment []string) error {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
+	if err := <-interopDone; err != nil {
+		problems = append(problems, fmt.Errorf("Go/.NET remoting: %w", err))
+	}
+	r.Counts.Total += interopReport.Counts.Total
+	r.Counts.Passed += interopReport.Counts.Passed
+	r.Counts.Failed += interopReport.Counts.Failed
+	r.Counts.Skipped += interopReport.Counts.Skipped
+	r.Failures = append(r.Failures, interopReport.Failures...)
+	r.Observations = append(r.Observations, interopReport.Observations...)
 	if err := <-dotNetDone; err != nil {
 		problems = append(problems, fmt.Errorf("mixed-runtime cluster acceptance: %w", err))
 	}
@@ -155,6 +186,9 @@ func (r *results) run(environment []string) error {
 	r.Counts.Skipped += dotNetReport.Counts.Skipped
 	r.Failures = append(r.Failures, dotNetReport.Failures...)
 	r.Observations = append(r.Observations, dotNetReport.Observations...)
+	if err := <-lintDone; err != nil {
+		problems = append(problems, fmt.Errorf("lint: %w", err))
+	}
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}
@@ -193,6 +227,9 @@ func (r *results) runModule(module string, environment []string, profile string)
 }
 
 func (r *results) runGoTest(environment []string, args []string) error {
+	// Retain the active phase even when the native deadline interrupts a quiet
+	// test stream before a final report can be written.
+	started := time.Now()
 	before := r.Counts
 	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), environment...)
@@ -201,12 +238,17 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	if err != nil {
 		return err
 	}
+	// Keep command boundaries visible when the native deadline interrupts a
+	// quiet test stream before the final phase summaries can be printed.
+	fmt.Printf("Go test starting: %q\n", args)
 	if err := cmd.Start(); err != nil {
 		return err
 	}
 	err = r.collect(stdout, os.Stdout)
 	stdout.Close()
 	waitErr := cmd.Wait()
+	fmt.Printf("Go test finished: %q duration=%s process_error=%v collection_error=%v tests=%d passed=%d failed=%d skipped=%d\n",
+		args, time.Since(started), waitErr, err, r.Counts.Total-before.Total, r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped)
 	if err != nil {
 		return err
 	}
@@ -224,6 +266,7 @@ func (r *results) runGoTest(environment []string, args []string) error {
 // Package events delimit the stream but never count as tests. A build or
 // package failure without a failed test cannot be compared to a test baseline.
 func (r *results) collect(input io.Reader, log io.Writer) error {
+	log = io.MultiWriter(log, &r.diagnostics)
 	before := r.Counts.Total
 	decoder := json.NewDecoder(input)
 	type packageRun struct {

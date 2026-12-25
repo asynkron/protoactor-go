@@ -1,0 +1,136 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 12932,
+      "revision": "c4d29e07b3cd244e42cbfcf80ae6651e934663bc",
+      "finished_at": "2026-12-25T08:53:52.612626Z",
+      "duration_ms": 190684
+    },
+    "runs": [
+      {
+        "duration_ms": 908403,
+        "finished_at": "2026-12-25T15:02:57.008494Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12974,
+        "revision": "351bf4750cb6834e50efb297dd6b96c15591f191",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 912315,
+        "finished_at": "2026-12-25T14:39:32.312278Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12965,
+        "revision": "eb1c3e27bd46e43c6c521a57010abc5e3a11caf5",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 911322,
+        "finished_at": "2026-12-25T14:39:20.87706Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12964,
+        "revision": "8174db319e4ce7babe98cc71b7dcd5987c6e1e04",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 909606,
+        "finished_at": "2026-12-25T14:10:57.406709Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12961,
+        "revision": "0910b1c370588f054c448d828dfa6aab191ff19e",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 918213,
+        "finished_at": "2026-12-25T13:47:34.492575Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12958,
+        "revision": "47fc9b06b347d9cd7b8c8fecfc423fcc31f4d528",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 915685,
+        "finished_at": "2026-12-25T13:47:30.61368Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "canceled",
+        "record_id": 12957,
+        "revision": "21d2d718de4560b86b768d4da6953ace57efcf17",
+        "state": "canceled"
+      },
+      {
+        "duration_ms": 154430,
+        "finished_at": "2026-12-25T12:09:34.673057Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12950,
+        "revision": "ed0f909986fb26df7731500f7179b8c6b64a54e3",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 193859,
+        "finished_at": "2026-12-25T10:36:15.836824Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12943,
+        "revision": "3a81bf488798af045bf46c2f9a74bc1485db1068",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 327521,
+        "finished_at": "2026-12-25T10:18:20.436408Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 12939,
+        "revision": "98bbc722aa67db094bbab365dc6129c827323304",
+        "state": "pass"
+      }
+    ],
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 12974,
+      "source_origin": "retained_native_task_log",
+      "timed_events": 0,
+      "truncated": false
+    }
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+  "observed_at": "2026-12-25T15:26:41.70418318Z",
+  "query": {
+    "days": 3,
+    "deferred_runs": 0,
+    "has_more": false,
+    "limit": 50,
+    "pages": 2,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 70
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}

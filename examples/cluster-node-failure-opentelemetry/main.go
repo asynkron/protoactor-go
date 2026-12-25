@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
@@ -63,7 +64,7 @@ func startNode(agent *test.InMemAgent, hostHello bool) node {
 
 	provider := test.NewTestProvider(agent)
 	lookup := disthash.New()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	opts := []cluster.ConfigOption{}
 	if hostHello {

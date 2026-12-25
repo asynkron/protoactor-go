@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"time"
 
 	"cluster-broadcast/shared"
@@ -57,7 +58,7 @@ func startNode(port int64) *cluster.Cluster {
 
 	provider := automanaged.NewWithConfig(2*time.Second, 6331, "localhost:6330", "localhost:6331")
 	lookup := disthash.New()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	calculatorKind := shared.NewCalculatorKind(func() shared.Calculator {
 		return &shared.CalcGrain{}

@@ -1,6 +1,10 @@
 package automanaged
 
 import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -14,7 +18,21 @@ import (
 
 func TestMemberList_Broadcast(t *testing.T) {
 	system := actor.NewActorSystem()
-	config := cluster.Configure("my-cluster", New(), disthash.New(), remote.Configure("127.0.0.1", 0))
+	t.Cleanup(system.Shutdown)
+	provider := NewWithConfig(time.Hour, 0)
+	providerReady := make(chan struct{})
+	releaseDiscovery := sync.OnceFunc(func() { close(providerReady) })
+	// Advertise this member through an owned discovery endpoint. Both HTTP
+	// listeners and Remoting use allocated ports, so concurrent native quality
+	// runs cannot collide on the default provider port 6330.
+	discovery := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		<-providerReady
+		_ = json.NewEncoder(w).Encode(provider.getCurrentNode())
+	}))
+	t.Cleanup(discovery.Close)
+	t.Cleanup(releaseDiscovery)
+	provider.hosts = []string{strings.TrimPrefix(discovery.URL, "http://")}
+	config := cluster.Configure("my-cluster", provider, disthash.New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := cluster.New(system, config)
 
 	// Discovery may retry after StartMember returns. Wait for our own join before broadcasting.
@@ -35,6 +53,7 @@ func TestMemberList_Broadcast(t *testing.T) {
 	})
 
 	c.StartMember()
+	releaseDiscovery()
 	defer c.Shutdown(true)
 	defer system.EventStream.Unsubscribe(subscription)
 

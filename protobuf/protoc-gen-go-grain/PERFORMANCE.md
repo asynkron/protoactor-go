@@ -1,5 +1,10 @@
 # Grain generation and generated runtime performance audit
 
+Historical audit at fk62. The subsequent [fk308 compatibility inventory](COMPATIBILITY.md)
+repairs the unknown-index reply and factory-ownership findings, adds generated
+runtime coverage and a regeneration phase to current canonical quality. The
+observations and verification limits below describe the original audit revision.
+
 Task: fk62. Requirement: fk49 / Performance / manual/fk49. Audit domain:
 `compliance`, `go`. Source review began at
 `5366289649febfa71c1a71bad98a74d31838fe49`.

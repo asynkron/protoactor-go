@@ -1,5 +1,9 @@
+#if REMOTING_ONLY
+await RemotingInterop.RunAsync();
+#else
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
+using Grpc.Core;
 using Proto;
 using Proto.Cluster;
 using Proto.Cluster.Partition;
@@ -7,6 +11,12 @@ using Proto.Cluster.PartitionActivator;
 using Proto.Cluster.Gossip;
 using Proto.Remote;
 using Proto.Remote.GrpcNet;
+
+if (args is ["remoting"])
+{
+    await RemotingInterop.RunAsync();
+    return;
+}
 
 var requests = args is ["requests"];
 var failover = args is ["failover-host"] or ["failover-caller"];
@@ -25,7 +35,14 @@ if (hostsEcho)
     }));
 }
 var system = new ActorSystem()
-    .WithRemote(RemoteConfig.BindToLocalhost())
+    .WithRemote(RemoteConfig.BindToLocalhost() with
+    {
+        // Public loopback-only fixture credential, shared with the Go tests.
+        CallOptions = new CallOptions(headers: new Metadata
+        {
+            { "protoactor-remoting-token", "test-only-cluster-secret-000000000000" }
+        })
+    })
     .WithCluster(config);
 var cluster = system.Cluster();
 await cluster.StartMemberAsync();
@@ -151,3 +168,4 @@ sealed class StaticProvider(string[] kinds) : IClusterProvider
     public Task StartClientAsync(Cluster cluster) => Task.CompletedTask;
     public Task ShutdownAsync(bool graceful) => Task.CompletedTask;
 }
+#endif

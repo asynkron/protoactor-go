@@ -67,6 +67,23 @@ as well as any plugins or additional repositories located under the asynkron/pro
 These guidelines are meant to be a living document that should be changed and adapted as needed.
 We encourage changes that make it easier to achieve our goals in an efficient way.
 
+## Local setup and checks
+
+Install the Go toolchain required by [go.mod](go.mod) (currently Go 1.26.0).
+From the repository root, download dependencies with `go mod download`, then use
+the supported check commands:
+
+| Check | Unix | Windows (PowerShell) |
+| --- | --- | --- |
+| Complete quality gate (lint and repository tests) | `make quality` | `.\make.cmd quality` |
+| Lint only | `make lint` | `.\make.cmd lint` |
+
+Before running quality, read the [quality runner guide](internal/quality/README.md)
+for dedicated test services, Docker Compose requirements, platform details, and
+test scope. The runner can borrow ready local test services or start missing
+services with Docker Compose. The legacy `make test` target omits persistence
+and scheduler packages; use the quality gate for the complete supported checks.
+
 ## General workflow
 
 The steps below describe how to get a patch into a main development branch (e.g. `dev`).

@@ -161,7 +161,6 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 		_, added := system.ProcessRegistry.Add(receiver, id)
 		require.True(t, added)
 	}
-	reader := newEndpointReader(&Remote{actorSystem: system})
 	batch := &MessageBatch{
 		Targets:   []string{"first-target", "last-target"},
 		TypeNames: []string{"unused.Type", "remote.ActorPidRequest"},
@@ -178,14 +177,14 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 				MessageData: []byte(`{"name":"four","kind":"worker"}`)},
 		},
 	}
-	require.NoError(t, reader.onMessageBatch(batch))
 	// An absent sender table is also valid when the envelope uses sender zero.
-	require.NoError(t, reader.onMessageBatch(&MessageBatch{
+	senderless := &MessageBatch{
 		Targets: []string{"first-target"}, TypeNames: []string{"remote.ActorPidRequest"},
 		Envelopes: []*MessageEnvelope{{SerializerId: 1,
 			MessageHeader: &MessageHeader{HeaderData: map[string]string{"trace": "five"}},
 			MessageData:   []byte(`{"name":"five","kind":"worker"}`)}},
-	}))
+	}
+	receiveAuthenticatedBatches(t, system, batch, senderless, &MessageBatch{})
 	require.Len(t, receiver.deliveries, 5)
 
 	want := []struct {
@@ -224,21 +223,50 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 	}
 	assert.Zero(t, batch.Senders[0].RequestId, "per-envelope requests must not mutate the sender table")
 	assert.Zero(t, batch.Senders[1].RequestId)
-	require.NoError(t, reader.onMessageBatch(&MessageBatch{}), "empty batches are harmless")
 }
 
+// TestEndpointReaderRestoresDotNetSenderAddress checks decoded process deliveries
+// from a batch using Proto.Remote's compressed local-sender representation.
 func TestEndpointReaderRestoresDotNetSenderAddress(t *testing.T) {
-	senders := []*actor.PID{actor.NewPID("", "caller"), actor.NewPID("forwarder:2", "forwarded")}
-	const peer = "peer:1"
-	require.Nil(t, deserializeSender(0, 99, senders, peer))
-	first := deserializeSender(1, 23, senders, peer)
-	require.Equal(t, peer, first.Address)
-	require.Equal(t, "caller", first.Id)
-	require.Equal(t, uint32(23), first.RequestId)
-	next := deserializeSender(1, 0, senders, peer)
-	require.Equal(t, peer, next.Address)
-	require.Zero(t, next.RequestId)
-	require.Empty(t, senders[0].Address)
-	require.Zero(t, senders[0].RequestId)
-	require.Equal(t, "forwarder:2", deserializeSender(2, 55, senders, peer).Address)
+	system := actor.NewActorSystem()
+	t.Cleanup(system.Shutdown)
+	receiver := &batchReceiver{}
+	_, added := system.ProcessRegistry.Add(receiver, "target")
+	require.True(t, added)
+	reader := newEndpointReader(&Remote{actorSystem: system})
+	batch := &MessageBatch{
+		Targets:   []string{"target"},
+		TypeNames: []string{"actor.PID"},
+		Senders:   []*actor.PID{actor.NewPID("", "caller"), actor.NewPID("forwarder:2", "forwarded")},
+		Envelopes: []*MessageEnvelope{
+			{Sender: 1, SenderRequestId: 23, TargetRequestId: 41, MessageData: []byte{0x12, 0x01, 'a'}},
+			{Sender: 1, TargetRequestId: 42, MessageData: []byte{0x12, 0x01, 'b'}},
+			{Sender: 2, SenderRequestId: 55, TargetRequestId: 43, MessageData: []byte{0x12, 0x01, 'c'}},
+			{SenderRequestId: 99, TargetRequestId: 44, MessageData: []byte{0x12, 0x01, 'd'}},
+		},
+	}
+	// Literal protobuf payloads use actor.PID.Id field 2. Serializer 0 is
+	// protobuf on both runtimes; no producer under test constructs the inputs.
+	require.NoError(t, reader.handleMessageBatch(batch, &ServerConnection{Address: "peer:1"}))
+	require.Len(t, receiver.deliveries, 4)
+	wantSenders := []*actor.PID{
+		{Address: "peer:1", Id: "caller", RequestId: 23},
+		{Address: "peer:1", Id: "caller"},
+		{Address: "forwarder:2", Id: "forwarded", RequestId: 55},
+		nil,
+	}
+	for i, delivery := range receiver.deliveries {
+		require.Equal(t, system.Address(), delivery.target.Address)
+		require.Equal(t, "target", delivery.target.Id)
+		require.Equal(t, uint32(41+i), delivery.target.RequestId)
+		_, message, sender := actor.UnwrapEnvelope(delivery.message)
+		payload, ok := message.(*actor.PID)
+		require.True(t, ok)
+		require.Equal(t, []string{"a", "b", "c", "d"}[i], payload.Id)
+		require.True(t, wantSenders[i].Equal(sender), "delivery %d sender: %v", i, sender)
+	}
+	require.Empty(t, batch.Senders[0].Address, "peer address restoration must not mutate the sender table")
+	require.Zero(t, batch.Senders[0].RequestId)
+	require.Equal(t, "forwarder:2", batch.Senders[1].Address)
+	require.Zero(t, batch.Senders[1].RequestId)
 }

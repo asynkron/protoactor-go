@@ -44,7 +44,7 @@ func (r *results) runDotNet(environment []string) (problem error) {
 	if err := os.Mkdir(fixture, 0o700); err != nil {
 		return err
 	}
-	for _, name := range []string{"GossipInterop.csproj", "Program.cs"} {
+	for _, name := range []string{"GossipInterop.csproj", "Program.cs", "RemotingInterop.cs"} {
 		content, err := os.ReadFile(filepath.Join("cluster", "testdata", "gossip-dotnet", name))
 		if err != nil {
 			return err
