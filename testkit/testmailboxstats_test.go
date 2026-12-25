@@ -11,27 +11,62 @@ import (
 
 func TestMailboxStatsCapturesMessages(t *testing.T) {
 	system := actor.NewActorSystem()
-	stats := NewTestMailboxStats(func(msg interface{}) bool { return msg == "hi" })
-	props := actor.PropsFromFunc(func(actor.Context) {}, actor.WithMailbox(actor.Unbounded(stats)))
+	turn := newHeldTurn(t)
+	stats := NewTestMailboxStats(func(message interface{}) bool { return message == turn })
+	props := actor.PropsFromFunc(func(ctx actor.Context) {
+		if ctx.Message() == turn {
+			close(turn.entered)
+			<-turn.release
+		}
+	}, WithMailboxStats(stats))
 	pid := system.Root.Spawn(props)
+	t.Cleanup(func() {
+		turn.unblock()
+		require.NoError(t, system.Root.StopFuture(pid).Wait())
+		system.Shutdown()
+	})
+
+	system.Root.Send(pid, turn)
+	awaitValue(t, turn.entered)
+	select {
+	case <-stats.Reset:
+		t.Fatal("receive predicate signaled before invocation completed")
+	default:
+	}
+	require.Len(t, stats.Snapshot().Received, 1) // Only Started has completed.
+	turn.unblock()
+	awaitValue(t, stats.Reset)
+
+	events := stats.Snapshot()
+	require.Len(t, events.Posted, 2)
+	require.Same(t, turn, events.Posted[1])
+	require.Len(t, events.Received, 2)
+	require.Same(t, turn, events.Received[1])
+}
+
+func TestMailboxStatsResetCoalescesWithoutBlockingProcessing(t *testing.T) {
+	system := actor.NewActorSystem()
+	stats := NewTestMailboxStats(func(message interface{}) bool { return message == "match" })
+	pid := system.Root.Spawn(actor.PropsFromFunc(func(actor.Context) {}, WithMailboxStats(stats),
+		actor.WithDispatcher(actor.NewSynchronizedDispatcher(300))))
 	t.Cleanup(func() {
 		require.NoError(t, system.Root.StopFuture(pid).Wait())
 		system.Shutdown()
 	})
 
-	system.Root.Send(pid, "hi")
+	// The synchronous dispatcher finishes each receive callback before Send
+	// returns. A full notification channel must not block the second match.
+	system.Root.Send(pid, "match")
+	system.Root.Send(pid, "match")
+	awaitValue(t, stats.Reset)
 	select {
 	case <-stats.Reset:
-	case <-time.After(time.Second):
-		t.Fatal("timeout waiting for message")
+		t.Fatal("matching receives did not coalesce")
+	default:
 	}
-
-	stats.mu.Lock()
-	defer stats.mu.Unlock()
-	require.Len(t, stats.Posted, 2)
-	require.Equal(t, "hi", stats.Posted[1])
-	require.Len(t, stats.Received, 2)
-	require.Equal(t, "hi", stats.Received[1])
+	system.Root.Send(pid, "match")
+	awaitValue(t, stats.Reset)
+	require.NoError(t, stats.ExpectMessages(3, 1, time.Second))
 }
 
 func TestMailboxStatsConcurrent(t *testing.T) {
