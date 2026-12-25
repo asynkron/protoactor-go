@@ -1,3 +1,4 @@
+// Package main demonstrates grain replies through actor-owned continuations.
 package main
 
 import (
@@ -6,8 +7,10 @@ import (
 	"github.com/asynkron/protoactor-go/cluster"
 )
 
+// HelloGrain implements the generated reentrant Hello service.
 type HelloGrain struct{}
 
+// NewHelloGrain creates a Hello service implementation for each activation.
 func NewHelloGrain() Hello {
 	return &HelloGrain{}
 }

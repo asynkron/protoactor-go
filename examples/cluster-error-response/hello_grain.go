@@ -1,3 +1,4 @@
+// Package main demonstrates caller-visible errors from generated grain methods.
 package main
 
 import (
@@ -6,8 +7,10 @@ import (
 	"github.com/asynkron/protoactor-go/cluster"
 )
 
+// HelloGrain implements the generated Hello service with structured errors.
 type HelloGrain struct{}
 
+// NewHelloGrain creates a Hello service implementation for each activation.
 func NewHelloGrain() Hello {
 	return &HelloGrain{}
 }
