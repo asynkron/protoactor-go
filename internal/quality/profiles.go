@@ -15,7 +15,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"sort"
 	"strconv"
@@ -39,7 +38,7 @@ type profileEvidence struct {
 // runProfiles is called only by canonical quality in its owned clean clone.
 // Executables/raw profiles and captured diagnostics stay private and are joined
 // with cleanup on every exit. Only sanitized manifests and pprof rows survive.
-func runProfiles(checkout, revision string, environment []string) (err error) {
+func runProfiles(checkout, revision string, environment []string, binaries map[string]string) (err error) {
 	private, err := os.MkdirTemp("", "protoactor-profiles-*")
 	if err != nil {
 		return errors.New("profile artifact directory unavailable")
@@ -56,14 +55,11 @@ func runProfiles(checkout, revision string, environment []string) (err error) {
 		if workload == "spawn" {
 			module = "examples/actor-spawn-benchmark"
 		}
-		binary := filepath.Join(private, workload)
-		if runtime.GOOS == "windows" {
-			binary += ".exe"
-		}
-		build := []string{"-C", module, "build", "-mod=readonly", "-buildvcs=true", "-o", binary, "."}
-		fmt.Printf("Profile executable: go -C %s build -mod=readonly -buildvcs=true -o <private-binary> .\n", module)
-		if _, err := profileCommand(checkout, environment, "go", build...); err != nil {
-			return fmt.Errorf("%s profile executable: %w", workload, err)
+		// Smoke preparation owns these exact-candidate executables until this
+		// phase returns. Reuse code only; each capture still gets a fresh process.
+		binary := binaries[workload]
+		if binary == "" {
+			return fmt.Errorf("%s prepared profile executable unavailable", workload)
 		}
 		var baseline benchmark.Manifest
 		for _, kind := range []string{"baseline", "cpu", "memory", "block"} {
