@@ -68,7 +68,7 @@ registries, custom serializers or every cluster feature interoperate.
 ## Native acceptance and prerequisites
 
 `make quality` / `.\make.cmd quality` now owns direct live interoperability.
-[internal/quality/dotnet.go](../internal/quality/dotnet.go) fetches the exact
+[internal/quality/dotnet_remoting.go](../internal/quality/dotnet_remoting.go) fetches the exact
 .NET commit above into an owned temporary checkout, copies the existing
 [gossip-dotnet fixture](../cluster/testdata/gossip-dotnet/README.md) source into
 that temporary area, and builds its .NET 8 target. It selects only
