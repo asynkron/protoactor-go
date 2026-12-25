@@ -6,7 +6,8 @@ propagation from merged change `57e88ae6`, and overflow-safe cluster round-robin
 selection from merged changes `d4adf57e` and `46943dac`, and envelope-aware
 priority scheduling from merged change `94d14608`, and predictable supervision
 retries from merged change `5be4d348`, and custom-sender request envelope
-preservation from merged change `31adce4b`. It is not a list of every
+preservation from merged change `31adce4b`, and remoting send-failure retirement
+and replacement delivery from merged change `30e362a5` (#1490). It is not a list of every
 Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -21,6 +22,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F4 | [Envelope-aware priority scheduling](envelope-priority.md) | [F4-US1](user-stories/F4-US1.md) |
 | F5 | [Predictable supervision retries](supervision-retries.md) | [F5-US1](user-stories/F5-US1.md) |
 | F6 | [Custom-sender request envelope preservation](custom-sender-requests.md) | [F6-US1](user-stories/F6-US1.md) |
+| F7 | [Remoting send-failure retirement and replacement delivery](remoting-recovery.md) | [F7-US1](user-stories/F7-US1.md) |
 
 ## Manifest structure
 
@@ -43,9 +45,9 @@ The backend manifest has `schema_version`, `slices`, and `entry_points`.
 A slice declares its `id`, repository-relative `root`, and `module`: an
 existing source file within that root. An entry point declares `id`,
 `protocol`, `method`, `path`, `profiles`, `owner`, and `source`.
-This library slice uses protocol `go`, a slice owner (`kind: slice` and
-the slice `id`), and a source `path` plus `symbol`. These are Go APIs,
-so the shared feature has no HTTP routes.
+Library entry points use protocol `go`, a slice owner (`kind: slice` and
+the slice `id`), and a source `path` plus `symbol`. The reviewed remoting slice
+also registers a bidirectional `grpc` Receive port. Neither has HTTP routes.
 
 All paths must stay within the repository and refer to existing files or
 directories as required by the native schema. Entry point and slice references
@@ -69,6 +71,9 @@ allocation or removed identity was found in that bounded review.
 The custom-sender request review allocated `F6` and `F6-US1` on 2026-12-25
 after rechecking the current inventory and available all-ref history; no F6
 or later allocation or removed identity was found in that bounded review.
+The remoting recovery review allocated `F7` and `F7-US1` on 2026-12-25 after
+rechecking the current inventory and available all-ref history; no F7 or later
+allocation or removed identity was found in that bounded review.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
