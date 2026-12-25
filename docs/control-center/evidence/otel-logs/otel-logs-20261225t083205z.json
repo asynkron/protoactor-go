@@ -1,0 +1,123 @@
+{
+  "data": [
+    {
+      "scope": "faktorial.portal",
+      "category": "span",
+      "count": 80
+    },
+    {
+      "scope": "faktorial.project.http",
+      "category": "other",
+      "count": 462
+    },
+    {
+      "scope": "faktorial.webui",
+      "category": "other",
+      "count": 1
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "other",
+      "count": 192
+    },
+    {
+      "scope": "faktorial/chat",
+      "category": "span",
+      "count": 240
+    },
+    {
+      "scope": "faktorial/hosting",
+      "category": "span",
+      "count": 24
+    },
+    {
+      "scope": "faktorial/native-store",
+      "category": "span",
+      "count": 52
+    },
+    {
+      "scope": "github.com/XSAM/otelsql",
+      "category": "span",
+      "count": 310
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent",
+      "category": "span",
+      "count": 480
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "error",
+      "count": 1
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp",
+      "category": "span",
+      "count": 237
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/backend/orchestrator/web",
+      "category": "span",
+      "count": 318
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "other",
+      "count": 11
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/apptrace",
+      "category": "span",
+      "count": 994
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "error",
+      "count": 1
+    },
+    {
+      "scope": "github.com/asynkron/faktorial-go/modules/otelsink/telemetry",
+      "category": "other",
+      "count": 1355
+    }
+  ],
+  "limitations": "Retained histogram only. Truncation, eviction and gaps limit comparisons. Export rows never contribute to totals.",
+  "observed_at": "2026-12-25T08:32:05.699401426Z",
+  "query": {
+    "buckets": 48,
+    "duration": "30m",
+    "end_unix_nano": "1798187525699401426",
+    "export_truncated": true,
+    "gap_ns": 13504582751430,
+    "limit": 1,
+    "query_windows": [
+      {
+        "start_unix_nano": "1798104283450916644",
+        "end_unix_nano": "1798106083450916644"
+      },
+      {
+        "start_unix_nano": "1798127832045714942",
+        "end_unix_nano": "1798129632045714942"
+      },
+      {
+        "start_unix_nano": "1798147922071429857",
+        "end_unix_nano": "1798149722071429857"
+      },
+      {
+        "start_unix_nano": "1798170421116649996",
+        "end_unix_nano": "1798172221116649996"
+      },
+      {
+        "start_unix_nano": "1798185725699401426",
+        "end_unix_nano": "1798187525699401426"
+      }
+    ],
+    "retention": "1h0m0s",
+    "source_truncated": true,
+    "start_unix_nano": "1798185725699401426",
+    "tool": "search_otel_logs",
+    "volatile": true
+  },
+  "schema_version": "otel-logs.v1",
+  "source": "otel-logs"
+}
