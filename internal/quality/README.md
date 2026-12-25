@@ -12,6 +12,28 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+The repository-owned `.faktorial/main-verify.json` gives the complete command a
+30-minute budget. This watchdog covers lint, service setup, Go suites, both .NET
+acceptance phases and the required baseline/profile scenarios together. The
+previous 15-minute budget canceled native runs as profile acceptance began,
+before the final evidence could be published. Individual test and workload
+timeouts are unchanged; cancellation or any failed check still prevents
+acceptance. This budget is not a product latency threshold or a passing result.
+
+Quality also builds the existing Go/.NET fixture against Proto.Actor .NET
+`6a5706283022e865f0e490e85ec7a7c5f4f891e0` and runs the direct
+`remote.TestDotNetRemoting` case with the `dotnet` tag. Git, a net8.0-capable
+.NET SDK, .NET 8/ASP.NET Core runtime and GitHub/NuGet access are required.
+The source checkout and copied fixture/build outputs live in an owned temporary
+directory removed after the phase. The regular root tests remain unchanged;
+this extra phase starts no cluster and selects no activation/failover tests.
+The independent direct-remoting phase runs alongside the Go suites within the
+same quality process, using allocated loopback ports and a private test report.
+It is joined before baseline/profile work; only then are its results merged.
+Failure to fetch, build, execute exactly one passing live case, or clean up
+fails quality. Its unique test result joins the existing Go test evidence.
+See [Go / .NET remoting compatibility](../../docs/remoting-dotnet.md).
+
 Quality also requires real Go/.NET cluster acceptance. The runner fetches
 Proto.Actor .NET revision `6a5706283022e865f0e490e85ec7a7c5f4f891e0` into
 an owned temporary checkout, builds the checked-in gossip/activation fixture
@@ -29,7 +51,7 @@ removed on every return. See [the fixture guide](../../cluster/testdata/gossip-d
 [comparison](../../docs/cluster/placement-dotnet.md) and
 [ADR 0009](../../docs/adrs/0009-native-dotnet-placement-acceptance.md).
 
-The .NET phase overlaps the Go test phases to avoid adding cold source fetch,
+The cluster .NET phase overlaps the Go test phases to avoid adding cold source fetch,
 restore and compilation serially to the gate. Its fixtures use private source
 and output directories, in-memory membership and dynamically allocated loopback
 ports. Its result has a separate owner and is joined before CLI smoke/profile
@@ -60,6 +82,9 @@ successful test output is discarded. Unattributed package diagnostics retain a
 64 KiB tail, and an abrupt package failure also prints active-test diagnostics.
 Omitted byte counts explicitly identify truncated diagnostics. This changes
 logging only; incomplete streams and race failures still fail the gate.
+The direct-remoting phase also appends its retained failure diagnostics to its
+final error after profile work. This copy is capped at 16 KiB with an omitted
+byte count so later verbose profile evidence cannot hide the assertion cause.
 
 The runner first probes dedicated local test services: Consul must have an
 elected leader at `127.0.0.1:8500`, etcd must report healthy at
@@ -103,7 +128,14 @@ warnings earlier in the log do not establish a lint command failure. Missing
 prerequisites remain failures rather than silently switching to short tests.
 
 `make lint`, `.\make.cmd lint`, and canonical quality share revive pinned to
-`v1.15.0`, the friendly formatter, and the full root-module package scope.
+`v1.15.0`, the unix formatter, and the full root-module package scope.
+Each finding retains its path, location, rule and message on one line. This
+avoids flooding the native log sink with multi-line lint presentation before
+test results arrive. Lint rules and exit handling are unchanged. Test subprocesses
+also print their command arguments at start and, after exit, their observed
+counts and parser/process errors. These progress records identify the phase
+reached during cancellation; they do not establish acceptance or replace the
+complete native result.
 Revive requires Go module download access on a cold cache. Both `-lint` and
 `-lint-only` run lint without tests or services. Nested modules under examples
 are outside the root module's `./...` test scope; the three benchmark modules

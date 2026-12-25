@@ -302,45 +302,45 @@ func (state *endpointWriter) sendEnvelopes(messages []interface{}, ctx actor.Con
 	}
 }
 
-func addToLookup(m map[string]int32, name string, a []string) (int32, []string) {
-	maxIdx := int32(len(m))
-	id, ok := m[name]
+func addToLookup(lookup map[string]int32, name string, names []string) (int32, []string) {
+	maxIdx := int32(len(lookup))
+	id, ok := lookup[name]
 	if !ok {
-		m[name] = maxIdx
+		lookup[name] = maxIdx
 		id = maxIdx
-		a = append(a, name)
+		names = append(names, name)
 	}
-	return id, a
+	return id, names
 }
 
-func addToTargetLookup(m map[string]int32, pid *actor.PID, arr []string) (int32, []string) {
-	maxIdx := int32(len(m))
+func addToTargetLookup(lookup map[string]int32, pid *actor.PID, targets []string) (int32, []string) {
+	maxIdx := int32(len(lookup))
 	key := pid.Address + "/" + pid.Id
-	id, ok := m[key]
+	id, ok := lookup[key]
 	if !ok {
-		m[key] = maxIdx
+		lookup[key] = maxIdx
 		id = maxIdx
-		arr = append(arr, pid.Id)
+		targets = append(targets, pid.Id)
 	}
-	return id, arr
+	return id, targets
 }
 
-func addToSenderLookup(m map[string]int32, pid *actor.PID, arr []*actor.PID) (int32, []*actor.PID) {
+func addToSenderLookup(lookup map[string]int32, pid *actor.PID, senders []*actor.PID) (int32, []*actor.PID) {
 	if pid == nil {
-		return 0, arr
+		return 0, senders
 	}
 
-	maxIdx := int32(len(m))
+	maxIdx := int32(len(lookup))
 	key := pid.Address + "/" + pid.Id
-	id, ok := m[key]
+	id, ok := lookup[key]
 	if !ok {
-		c, _ := proto.Clone(pid).(*actor.PID)
-		c.RequestId = 0
-		m[key] = maxIdx
+		clone, _ := proto.Clone(pid).(*actor.PID)
+		clone.RequestId = 0
+		lookup[key] = maxIdx
 		id = maxIdx
-		arr = append(arr, c)
+		senders = append(senders, clone)
 	}
-	return id + 1, arr
+	return id + 1, senders
 }
 
 // Receive handles writer lifecycle events and outbound message batches.

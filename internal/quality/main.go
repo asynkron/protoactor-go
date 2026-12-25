@@ -36,6 +36,7 @@ type results struct {
 	Counts       counts        `json:"counts"`
 	Failures     []testID      `json:"failures,omitempty"`
 	Observations []observation `json:"observations"`
+	diagnostics  failureOutput
 }
 
 type failureOutput struct {
@@ -49,6 +50,12 @@ func (o *failureOutput) write(text string, limit int) {
 		o.text.Next(excess)
 		o.omitted += excess
 	}
+}
+
+// Write retains a bounded tail of failure diagnostics for final error reporting.
+func (o *failureOutput) Write(data []byte) (int, error) {
+	o.write(string(data), 16*1024)
+	return len(data), nil
 }
 
 func (o *failureOutput) log(log io.Writer, id testID) {
@@ -115,6 +122,12 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
+	// The direct peer uses allocated loopback ports and no cluster services.
+	// Overlap its independent setup/execution with Go acceptance, but keep its
+	// report private until the join so counters and observations have one writer.
+	var interopReport results
+	interopDone := make(chan error, 1)
+	go func() { interopDone <- interopReport.runDotNetRemoting(environment) }()
 	// Peer fixtures use private source/output directories, an in-memory provider
 	// and dynamically allocated loopback ports. Their cold fetch/restore/build
 	// can overlap Go suites; join before profiles so captures stay isolated.
@@ -146,6 +159,15 @@ func (r *results) run(environment []string) error {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
+	if err := <-interopDone; err != nil {
+		problems = append(problems, fmt.Errorf("Go/.NET remoting: %w", err))
+	}
+	r.Counts.Total += interopReport.Counts.Total
+	r.Counts.Passed += interopReport.Counts.Passed
+	r.Counts.Failed += interopReport.Counts.Failed
+	r.Counts.Skipped += interopReport.Counts.Skipped
+	r.Failures = append(r.Failures, interopReport.Failures...)
+	r.Observations = append(r.Observations, interopReport.Observations...)
 	if err := <-dotNetDone; err != nil {
 		problems = append(problems, fmt.Errorf("mixed-runtime cluster acceptance: %w", err))
 	}
@@ -194,6 +216,7 @@ func (r *results) runModule(module string, environment []string, profile string)
 
 func (r *results) runGoTest(environment []string, args []string) error {
 	before := r.Counts
+	fmt.Printf("Go test command starting: %v\n", args)
 	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), environment...)
 	cmd.Stderr = os.Stderr
@@ -207,6 +230,8 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	err = r.collect(stdout, os.Stdout)
 	stdout.Close()
 	waitErr := cmd.Wait()
+	fmt.Printf("Go test command finished: %v; passed=%d failed=%d skipped=%d parse_error=%v process_error=%v\n",
+		args, r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped, err, waitErr)
 	if err != nil {
 		return err
 	}
@@ -224,6 +249,7 @@ func (r *results) runGoTest(environment []string, args []string) error {
 // Package events delimit the stream but never count as tests. A build or
 // package failure without a failed test cannot be compared to a test baseline.
 func (r *results) collect(input io.Reader, log io.Writer) error {
+	log = io.MultiWriter(log, &r.diagnostics)
 	before := r.Counts.Total
 	decoder := json.NewDecoder(input)
 	type packageRun struct {

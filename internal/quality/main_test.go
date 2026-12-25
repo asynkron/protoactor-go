@@ -135,6 +135,15 @@ func TestFailureDiagnosticsSurviveLaterSuccessfulOutput(t *testing.T) {
 	if got.Output != failure || got.OmittedBytes != 0 {
 		t.Fatalf("lost failure diagnostic: %+v", got)
 	}
+	var retained struct {
+		Output string `json:"output"`
+	}
+	if err := json.Unmarshal([]byte(strings.TrimPrefix(report.diagnostics.text.String(), "FAIL example TestFail ")), &retained); err != nil {
+		t.Fatal(err)
+	}
+	if retained.Output != failure || report.diagnostics.omitted != 0 {
+		t.Fatal("final-error diagnostics lost the failure after later successful output")
+	}
 }
 
 func TestFailureDiagnosticsReportTruncation(t *testing.T) {
@@ -162,6 +171,9 @@ func TestFailureDiagnosticsReportTruncation(t *testing.T) {
 	}
 	if got.OmittedBytes <= 0 || got.OmittedBytes > len(output) || got.Output != output[got.OmittedBytes:] || len(got.Output) > 16*1024 {
 		t.Fatalf("incorrect bounded diagnostic: retained=%d omitted=%d", len(got.Output), got.OmittedBytes)
+	}
+	if report.diagnostics.text.Len() > 16*1024 || report.diagnostics.omitted == 0 || !strings.Contains(report.diagnostics.text.String(), "final assertion failure") {
+		t.Fatal("final-error diagnostics must remain bounded and retain the assertion tail")
 	}
 }
 
