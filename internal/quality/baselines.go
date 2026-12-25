@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -174,14 +175,7 @@ func runBaselines(environment []string) (err error) {
 				}
 			}
 			evidence = append(evidence, item)
-			fmt.Printf("Actor workload smoke manifest: %s", output)
-			if exclusion != nil {
-				encoded, err := json.Marshal(exclusion)
-				if err != nil {
-					return err
-				}
-				fmt.Printf("Mixed sink exclusion evidence: %s\n", encoded)
-			}
+			fmt.Printf("Actor workload smoke result: workload=%s mode=%s status=%s\n", workload, manifest.Mode, manifest.Status)
 		}
 	}
 	directory := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR")
@@ -199,12 +193,32 @@ func runBaselines(environment []string) (err error) {
 	if err != nil {
 		return err
 	}
-	err = json.NewEncoder(file).Encode(evidence)
-	err = errors.Join(err, file.Close())
-	if err == nil {
-		fmt.Println("Baseline smoke evidence saved: actor-baselines JSON (sanitized)")
+	data, encodeErr := json.Marshal(evidence)
+	if encodeErr != nil {
+		return errors.Join(encodeErr, file.Close())
 	}
-	return errors.Join(err, runProfiles(checkout, revision, environment, binaries))
+	data = append(data, '\n')
+	_, err = file.Write(data)
+	err = errors.Join(err, file.Close())
+	if err != nil {
+		return err
+	}
+	digest := sha256.Sum256(data)
+	receipt := struct {
+		File     string          `json:"file"`
+		SHA256   string          `json:"sha256"`
+		Bytes    int             `json:"bytes"`
+		Evidence []smokeEvidence `json:"evidence"`
+	}{filepath.Base(file.Name()), hex.EncodeToString(digest[:]), len(data), evidence}
+	encoded, err := json.Marshal(receipt)
+	if err != nil {
+		return err
+	}
+	if err := writeCompressedEvidence(os.Stdout, "Baseline smoke", encoded); err != nil {
+		return err
+	}
+	fmt.Println("Baseline smoke evidence saved: actor-baselines JSON (sanitized)")
+	return runProfiles(checkout, revision, environment, binaries)
 }
 
 func validateInstrumentedSmoke(workload string, m benchmark.Manifest, outcome string, captured <-chan benchmark.TelemetrySummary) (*exclusionEvidence, error) {
