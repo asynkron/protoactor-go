@@ -572,6 +572,104 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F7",
+      "document": "docs/features/remoting-recovery.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Resume later request/reply delivery after retiring a failed remoting endpoint without stale events evicting its replacement.",
+        "current_limitations": "No per-message delivery acknowledgement or automatic replay of uncertain batches. Messages racing endpoint stop have no added delivery guarantee. The mapped test injects send failure before receive cancellation; it does not prove arbitrary network-fault ordering, cross-language interoperability or cluster failover.",
+        "entry_points": [
+          "remoting:go:NewRemote:NewRemote",
+          "remoting:go:Remote.Start:Remote.Start",
+          "remoting:go:Remote.SendMessage:Remote.SendMessage",
+          "remoting:go:Remote.Shutdown:Remote.Shutdown",
+          "remoting:grpc:Receive:/remote.Remoting/Receive"
+        ],
+        "failure_behavior": "A send error does not prove non-delivery. A failed request may still reply or finish with actor.ErrTimeout; fire-and-forget uncertain sends have no reliable negative acknowledgement. Remote watches report AddressTerminated for lost connectivity, not proven actor death.",
+        "recovery": "After retirement, send a later request to create a lazy endpoint when the peer is available. Application retries need an idempotency policy; re-register required watches explicitly.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "remote/server.go",
+          "remote/endpoint_writer.go",
+          "remote/endpoint_manager.go",
+          "remote/endpoint_watcher.go",
+          "remote/endpoint_reader.go",
+          "remote/remote_grpc.pb.go"
+        ],
+        "principal_states": [
+          "endpoint connected",
+          "batch send failed with uncertain delivery",
+          "old endpoint retired",
+          "later request establishes replacement"
+        ],
+        "outcome_signals": [
+          "A later request receives a reply from the same-address replacement.",
+          "Requests still receive replacement replies after late old-owner termination and connection events.",
+          "Registered remote watches receive AddressTerminated; the old transport closes."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F7-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F7-US1",
+          "title": "Resume requests after a remoting batch-send failure",
+          "role": "actor application developer",
+          "action": "Send later requests after a failed endpoint is retired and the peer is available at the same address.",
+          "benefit": "Recover request/reply delivery without stale transport events removing the replacement.",
+          "status": "current",
+          "preconditions": [
+            "Remoting is started on both actor systems and a serializable request target is reachable.",
+            "The peer replacement uses the same address and target actor ID; application retry semantics are defined separately."
+          ],
+          "flow": [
+            "Construct and start Remote; ordinary actor requests use its registered address resolver.",
+            "A batch-send failure publishes owner-bound termination before local stream cancellation.",
+            "The manager removes that owner and its peer index and terminates writer and watcher; registered watches receive AddressTerminated.",
+            "A later request creates a lazy endpoint and receives a reply from the available replacement.",
+            "Late transport events from the retired owner leave replacement requests working."
+          ],
+          "variants": [
+            "Remote.SendMessage also enters the manager delivery path.",
+            "Explicit address-only EndpointTerminatedEvent publication retains administrative removal semantics; later requests may reconnect."
+          ],
+          "expected_outcome": "Later requests receive replacement replies and continue doing so after stale old-owner events; the uncertain failed batch is not replayed.",
+          "failure_behavior": "A send error does not prove non-delivery. A failed request may still reply or finish with actor.ErrTimeout; fire-and-forget uncertain sends have no reliable negative acknowledgement. Remote watches report AddressTerminated for lost connectivity, not proven actor death.",
+          "recovery": "After retirement, send a later request to create a lazy endpoint when the peer is available. Application retries need an idempotency policy; re-register required watches explicitly.",
+          "entry_point_refs": [
+            "remoting:go:NewRemote:NewRemote",
+            "remoting:go:Remote.Start:Remote.Start",
+            "remoting:go:Remote.SendMessage:Remote.SendMessage",
+            "remoting:go:Remote.Shutdown:Remote.Shutdown",
+            "remoting:grpc:Receive:/remote.Remoting/Receive"
+          ],
+          "source_anchors": [
+            "remote/server.go",
+            "remote/endpoint_writer.go",
+            "remote/endpoint_manager.go",
+            "remote/endpoint_watcher.go",
+            "remote/endpoint_reader.go",
+            "remote/remote_grpc.pb.go"
+          ],
+          "test_references": [
+            {
+              "path": "remote/endpoint_recovery_test.go",
+              "name": "TestEndpointSendFailureRetiresOwnerAndReconnects",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Injects first-stream batch-send failure before receive cancellation, then observes real transport closure, remote-watch AddressTerminated, local writer/watcher completion, failed-request timeout, old peer-index removal, same-address replacement replies, stale-event survival and address-only administrative termination followed by delivery. Recorded peer payloads exclude the injected failed batch. Inspected test source, not an execution receipt; arbitrary network failure and interoperability remain unmapped."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -7,6 +7,7 @@ propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
 across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
 scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
+`F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -25,6 +26,10 @@ and available all-ref history; no F5 or later allocation or removed identity
 was found in that bounded review.
 F6/F6-US1 were allocated on 2026-12-25 after rechecking the current inventory
 and available all-ref history; no F6 or later allocation or removed identity
+was found in that bounded review.
+
+F7/F7-US1 were allocated on 2026-12-25 after rechecking the current inventory
+and available all-ref history; no F7 or later allocation or removed identity
 was found in that bounded review.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
@@ -106,3 +111,11 @@ delivery, chosen-sender reply routing, nil-sender override and header isolation
 through sender middleware. These are inspected test sources, not execution
 receipts. Remote transport and concurrent caller mutation remain outside mapped
 coverage; shallow envelope limits are recorded on the feature page.
+
+The remoting recovery feature is `background` and F7-US1 is `current`.
+`TestEndpointSendFailureRetiresOwnerAndReconnects` directly observes transport
+closure, watch termination, failed-request timeout, later replacement replies,
+stale-event survival and no replay of the injected failed batch. It controls
+send/receive ordering while using real gRPC and actor owners. This is inspected
+test source, not an execution receipt. Arbitrary network-fault ordering,
+cross-language interoperability and cluster failover remain outside mapped coverage.
