@@ -136,13 +136,10 @@ func (rc *RootContext) Request(pid *PID, message interface{}) {
 }
 
 // RequestWithCustomSender sends a message on behalf of the provided sender PID.
+// It preserves an enveloped payload and copies its headers without modifying the
+// caller's envelope. The provided sender overrides the envelope sender, even if nil.
 func (rc *RootContext) RequestWithCustomSender(pid *PID, message interface{}, sender *PID) {
-	env := &MessageEnvelope{
-		Header:  nil,
-		Message: message,
-		Sender:  sender,
-	}
-	rc.sendUserMessage(pid, env)
+	rc.sendUserMessage(pid, requestEnvelope(message, sender))
 }
 
 // RequestFuture sends a message to a given PID and returns a Future.

@@ -130,7 +130,9 @@ type senderPart interface {
 	// Request sends a message to the given PID
 	Request(pid *PID, message interface{})
 
-	// RequestWithCustomSender sends a message to the given PID and also provides a Sender PID
+	// RequestWithCustomSender sends a message with the provided sender, including nil.
+	// An enveloped payload and its headers are preserved without modifying the
+	// caller's envelope or headers; the provided sender replaces the envelope sender.
 	RequestWithCustomSender(pid *PID, message interface{}, sender *PID)
 
 	// RequestFuture sends a message to a given PID and returns a Future

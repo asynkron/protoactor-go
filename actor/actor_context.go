@@ -403,13 +403,10 @@ func (ctx *actorContext) Request(pid *PID, message interface{}) {
 	ctx.sendUserMessage(pid, env)
 }
 
+// RequestWithCustomSender preserves an enveloped payload and copies its headers,
+// replacing its sender with the provided PID (including nil) without mutating it.
 func (ctx *actorContext) RequestWithCustomSender(pid *PID, message interface{}, sender *PID) {
-	env := &MessageEnvelope{
-		Header:  nil,
-		Message: message,
-		Sender:  sender,
-	}
-	ctx.sendUserMessage(pid, env)
+	ctx.sendUserMessage(pid, requestEnvelope(message, sender))
 }
 
 func (ctx *actorContext) RequestFuture(pid *PID, message interface{}, timeout time.Duration) Future {
