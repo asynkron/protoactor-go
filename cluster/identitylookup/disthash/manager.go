@@ -1,6 +1,7 @@
 package disthash
 
 import (
+	"context"
 	"log/slog"
 	"sync"
 	"sync/atomic"
@@ -103,6 +104,13 @@ func (pm *Manager) getOwner(identity *clustering.ClusterIdentity) *clustering.Me
 // Get resolves the PID responsible for the given cluster identity.
 // Returns nil if the cluster kind is unknown or activation failed.
 func (pm *Manager) Get(identity *clustering.ClusterIdentity) *actor.PID {
+	return pm.getWithContext(context.Background(), identity)
+}
+
+func (pm *Manager) getWithContext(ctx context.Context, identity *clustering.ClusterIdentity) *actor.PID {
+	if ctx.Err() != nil {
+		return nil
+	}
 	owner := pm.getOwner(identity)
 	// The owner is a routing snapshot, not an activation lease. Topology changes
 	// must progress while the request waits; existing failure/retry handling
@@ -118,7 +126,7 @@ func (pm *Manager) Get(identity *clustering.ClusterIdentity) *actor.PID {
 		RequestId:       "",
 	}
 	future := pm.cluster.ActorSystem.Root.RequestFuture(ownerPID, request, 5*time.Second)
-	result, err := future.Result()
+	result, err := actor.ResultWithContext(ctx, future)
 	if err != nil {
 		return nil
 	}
