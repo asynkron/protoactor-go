@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/asynkron/protoactor-go/actor"
+	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/wrapperspb"
@@ -19,7 +20,8 @@ func TestPubSubDeliveryFailurePersistsCleanup(t *testing.T) {
 		// Keep real dead-letter responses without a logging ticker that can
 		// outlive the synctest bubble after the slow subscriber's late reply.
 		system := actor.NewActorSystem(actor.WithDeadLetterThrottleInterval(0))
-		node := New(system, Configure(t.Name(), nil, nil, nil))
+		remoteConfig := remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
+		node := New(system, Configure(t.Name(), nil, nil, remoteConfig))
 		root := system.Root
 		t.Cleanup(system.Shutdown)
 		store := &pubsubSubscriptionStore{}
