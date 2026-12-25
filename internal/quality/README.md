@@ -22,6 +22,31 @@ candidate. Root-module tests then compile the generated fixtures and exercise
 normal RPC, caller errors, independent factories and controlled reentrancy.
 See [grain compatibility](../../protobuf/protoc-gen-go-grain/COMPATIBILITY.md).
 
+Quality also requires real Go/.NET cluster acceptance. The runner fetches
+Proto.Actor .NET revision `6a5706283022e865f0e490e85ec7a7c5f4f891e0` into
+an owned temporary checkout, builds the checked-in gossip/activation fixture
+for `net8.0`, and passes its absolute assembly path through
+`PROTOACTOR_DOTNET_FIXTURE` to the tagged tests. Git, source/NuGet download
+access, a .NET 8 or later SDK and the .NET 8 runtime are required. The build
+limits referenced projects to `net8.0`; installing .NET 10 is unnecessary.
+The phase runs only `TestDotNetLoopback`, `TestDotNetClusterRequests` and
+`TestDotNetClusterFailover`, so it does not duplicate ordinary root tests.
+Gossip, bidirectional requests and both failover directions must pass;
+missing/skipped cases fail the gate.
+Results join the existing Go test evidence, while fetch/build/cleanup errors
+prevent complete acceptance. Temporary source, binaries and build outputs are
+removed on every return. See [the fixture guide](../../cluster/testdata/gossip-dotnet/README.md),
+[comparison](../../docs/cluster/placement-dotnet.md) and
+[ADR 0009](../../docs/adrs/0009-native-dotnet-placement-acceptance.md).
+
+The .NET phase overlaps the Go test phases to avoid adding cold source fetch,
+restore and compilation serially to the gate. Its fixtures use private source
+and output directories, in-memory membership and dynamically allocated loopback
+ports. Its result has a separate owner and is joined before CLI smoke/profile
+acceptance; all errors, required scenario checks and counts are retained.
+Root package tests remain serialized. Profile captures do not overlap this peer
+phase or one another.
+
 The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
 cases, including jitter endpoints, inactivity, pending restarts and duration
 overflow. It requires a verifier host that can execute 386 binaries; compilation
@@ -106,6 +131,9 @@ repeated `go run` build/link overhead within the native command budget. Workload
 parameters, scenario counts, source attestation and validators are unchanged.
 Build failure fails the gate; executables are removed with joined cleanup on
 every exit. Logged workload executable names are sanitized replay placeholders.
+Profile acceptance reuses the same exact-candidate executables prepared for
+smoke acceptance, eliminating a second build of each workload. Every scenario
+still starts a fresh process with its own run identity, collectors and output.
 
 The same clean candidate clone also owns matched measure baseline/CPU/memory
 runs for both actor workloads and separate block smoke runs. Native profile
