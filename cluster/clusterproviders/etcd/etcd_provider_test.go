@@ -34,7 +34,7 @@ func newClusterForTest(name string, addr string, cp cluster.ClusterProvider) *cl
 		panic(err)
 	}
 	port, _ := strconv.Atoi(portText)
-	remoteConfig := remote.Configure(host, port)
+	remoteConfig := remote.Configure(host, port, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
 	config := cluster.Configure(name, cp, nil, remoteConfig)
 
 	system := actor.NewActorSystem()
@@ -42,7 +42,6 @@ func newClusterForTest(name string, addr string, cp cluster.ClusterProvider) *cl
 	// use for test without start remote
 	c.ActorSystem.ProcessRegistry.Address = addr
 	c.MemberList = cluster.NewMemberList(c)
-	c.Remote = remote.NewRemote(c.ActorSystem, c.Config.RemoteConfig)
 
 	return c
 }

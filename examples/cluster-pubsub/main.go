@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os"
 	"strconv"
 
 	console "github.com/asynkron/goconsole"
@@ -28,7 +29,7 @@ func startNode() *cluster.Cluster {
 
 	provider := test.NewTestProvider(test.NewInMemAgent())
 	lookup := disthash.New()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	userKind := NewUserActorKind(func() UserActor {
 		return &User{}

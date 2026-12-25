@@ -186,7 +186,7 @@ func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
 	var handshakes atomic.Int32
 	serverSys := actor.NewActorSystem()
 	t.Cleanup(serverSys.Shutdown)
-	server := NewRemote(serverSys, Configure("127.0.0.1", 0, WithServerOptions(
+	server := NewRemote(serverSys, Configure("127.0.0.1", 0, WithAuthentication("test-only-remote-secret-0000000000000"), WithServerOptions(
 		grpc.ChainStreamInterceptor(func(srv interface{}, stream grpc.ServerStream, _ *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
 			handshakes.Add(1)
 			return handler(srv, stream)
@@ -197,7 +197,7 @@ func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
 
 	clientSys := actor.NewActorSystem()
 	t.Cleanup(clientSys.Shutdown)
-	client := NewRemote(clientSys, Configure("127.0.0.1", 0))
+	client := NewRemote(clientSys, Configure("127.0.0.1", 0, WithAuthentication("test-only-remote-secret-0000000000000")))
 	client.Start()
 	defer client.Shutdown(true)
 
@@ -406,14 +406,16 @@ func TestEndpointWriterHandshakeTimeout(t *testing.T) {
 }
 
 func TestEndpointWriterCredentialsBundle(t *testing.T) {
+	const secret = "test-only-remote-secret-0000000000000"
 	sys := actor.NewActorSystem()
 	t.Cleanup(sys.Shutdown)
-	server := NewRemote(sys, Configure("127.0.0.1", 0))
+	server := NewRemote(sys, Configure("127.0.0.1", 0, WithAuthentication(secret)))
 	server.Start()
 	defer server.Shutdown(true)
 	client := actor.NewActorSystem()
 	t.Cleanup(client.Shutdown)
 	cfg := Configure("127.0.0.1", 0,
+		WithAuthentication(secret),
 		WithDialOptions(grpc.WithCredentialsBundle(insecure.NewBundle())),
 		WithDialOptions(grpc.WithUserAgent("bundle-test")))
 	writer := &endpointWriter{config: cfg, address: sys.Address(), remote: NewRemote(client, cfg)}

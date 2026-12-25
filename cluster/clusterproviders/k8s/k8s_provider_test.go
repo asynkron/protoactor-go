@@ -22,11 +22,11 @@ func newClusterForTest(name string, addr string, cp cluster.ClusterProvider, id 
 		panic(err)
 	}
 	port, _ := strconv.Atoi(portText)
-	config := cluster.Configure(name, cp, id, remote.Configure(host, port))
+	config := cluster.Configure(name, cp, id, remote.Configure(host, port, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	system := actor.NewActorSystem()
 	c := cluster.New(system, config)
 	system.ProcessRegistry.Address = addr
-	c.Remote = remote.NewRemote(system, config.RemoteConfig)
+
 	return c
 }
 

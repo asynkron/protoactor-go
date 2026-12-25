@@ -68,7 +68,7 @@ func TestDotNetGossipWireContract(t *testing.T) {
 	require.Equal(t, "cluster:topology", TopologyKey)
 	require.Equal(t, "cluster:heartbeat", HeartbeatKey)
 	require.Equal(t, "cluster:left", GracefullyLeftKey)
-	config := Configure("gossip", nil, nil, remote.Configure("127.0.0.1", 0))
+	config := Configure("gossip", nil, nil, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	require.Equal(t, 300*time.Millisecond, config.GossipInterval)
 	require.Equal(t, 1500*time.Millisecond, config.GossipRequestTimeout)
 	require.Zero(t, config.HeartbeatExpiration)

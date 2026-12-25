@@ -32,7 +32,7 @@ func TestMemberList_Broadcast(t *testing.T) {
 	t.Cleanup(discovery.Close)
 	t.Cleanup(releaseDiscovery)
 	provider.hosts = []string{strings.TrimPrefix(discovery.URL, "http://")}
-	config := cluster.Configure("my-cluster", provider, disthash.New(), remote.Configure("127.0.0.1", 0))
+	config := cluster.Configure("my-cluster", provider, disthash.New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := cluster.New(system, config)
 
 	// Discovery may retry after StartMember returns. Wait for our own join before broadcasting.

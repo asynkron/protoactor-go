@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"cluster-basic/shared"
 
@@ -27,7 +28,7 @@ func startNode() *cluster.Cluster {
 
 	provider, _ := consul.New()
 	lookup := disthash.New()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	props := actor.PropsFromFunc(func(ctx actor.Context) {
 		switch msg := ctx.Message().(type) {

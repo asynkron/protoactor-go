@@ -13,7 +13,7 @@ func BenchmarkPlacementLookup(b *testing.B) {
 	system := actor.NewActorSystem()
 	provider := test.NewTestProvider(test.NewInMemAgent())
 	kind := cluster.NewKind("worker", actor.PropsFromFunc(func(actor.Context) {}))
-	c := cluster.New(system, cluster.Configure("bench", provider, New(), remote.Configure("127.0.0.1", 0), cluster.WithKinds(kind)))
+	c := cluster.New(system, cluster.Configure("bench", provider, New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), cluster.WithKinds(kind)))
 	c.StartMember()
 	b.Cleanup(func() { c.Shutdown(true) })
 	pid := c.Get("one", "worker")

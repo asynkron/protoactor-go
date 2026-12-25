@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"os"
 	"time"
 
 	"github.com/asynkron/protoactor-go/cluster/identitylookup/disthash"
@@ -18,7 +19,7 @@ import (
 
 func main() {
 	system := actor.NewActorSystem()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	provider, _ := consul.New()
 	lookup := disthash.New()

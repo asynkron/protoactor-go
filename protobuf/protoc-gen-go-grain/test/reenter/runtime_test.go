@@ -9,6 +9,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/cluster"
 	hello "github.com/asynkron/protoactor-go/protobuf/protoc-gen-go-grain/test/reenter"
+	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/require"
 )
 
@@ -66,9 +67,10 @@ func newCluster(t *testing.T) *cluster.Cluster {
 	t.Helper()
 	system := actor.NewActorSystem()
 	t.Cleanup(system.Shutdown)
-	// Use the real cluster request context and PID cache. Membership and remoting
-	// are outside the generated RPC contract, so no services or custom transport.
-	return cluster.New(system, cluster.Configure("generated", nil, nil, nil,
+	// Use the real cluster request context and PID cache with valid admission
+	// configuration, without starting membership services or a remoting listener.
+	remoteConfig := remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
+	return cluster.New(system, cluster.Configure("generated", nil, nil, remoteConfig,
 		cluster.WithRequestTimeout(harnessTimeout)))
 }
 

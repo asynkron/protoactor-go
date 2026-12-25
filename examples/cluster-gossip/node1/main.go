@@ -88,7 +88,7 @@ func startNode() *cluster.Cluster {
 
 	provider, _ := consul.New()
 	lookup := disthash.New()
-	config := remote.Configure("localhost", 0)
+	config := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 	clusterConfig := cluster.Configure("my-cluster", provider, lookup, config)
 	c := cluster.New(system, clusterConfig)
 	c.StartMember()

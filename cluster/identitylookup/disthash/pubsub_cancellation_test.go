@@ -18,7 +18,8 @@ func TestPublisherCancellationDuringActivation(t *testing.T) {
 		system.ProcessRegistry.Address = "127.0.0.1:12345" // Local routing, no listener.
 		t.Cleanup(system.Shutdown)
 		lookup := &IdentityLookup{}
-		config := cluster.Configure("cancel-activation", nil, lookup, remote.Configure("127.0.0.1", 0))
+		config := cluster.Configure("cancel-activation", nil, lookup,
+			remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 		node := cluster.New(system, config)
 		node.IdentityLookup = lookup
 		manager := newPartitionManager(node)

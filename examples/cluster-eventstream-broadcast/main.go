@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -37,7 +38,7 @@ func startNode(remotingPort int, clusteringPort int, clusterMembers []string) *c
 
 	provider := automanaged.NewWithConfig(2*time.Second, clusteringPort, clusterMembers...)
 	lookup := disthash.New()
-	config := remote.Configure("localhost", remotingPort)
+	config := remote.Configure("localhost", remotingPort, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 
 	clusterConfig := cluster.Configure("my-cluster", provider, lookup, config)
 	cluster := cluster.New(system, clusterConfig)

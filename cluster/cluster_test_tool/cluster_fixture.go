@@ -77,10 +77,11 @@ const InvalidIdentity string = "invalid"
 
 // BaseClusterFixture implements common functionality for cluster fixtures.
 type BaseClusterFixture struct {
-	clusterName string
-	clusterSize int
-	config      *ClusterFixtureConfig
-	members     []*cluster.Cluster
+	authenticationSecret string
+	clusterName          string
+	clusterSize          int
+	config               *ClusterFixtureConfig
+	members              []*cluster.Cluster
 }
 
 // NewBaseClusterFixture creates a BaseClusterFixture with the given cluster size.
@@ -97,10 +98,11 @@ func NewBaseClusterFixture(clusterSize int, opts ...ClusterFixtureOption) *BaseC
 	}
 
 	fixture := &BaseClusterFixture{
-		clusterSize: clusterSize,
-		clusterName: "test-cluster-" + uuid.NewString()[0:6],
-		config:      config,
-		members:     make([]*cluster.Cluster, 0),
+		authenticationSecret: uuid.NewString(),
+		clusterSize:          clusterSize,
+		clusterName:          "test-cluster-" + uuid.NewString()[0:6],
+		config:               config,
+		members:              make([]*cluster.Cluster, 0),
 	}
 	return fixture
 }
@@ -183,7 +185,7 @@ func (b *BaseClusterFixture) spawnClusterNodes() []*cluster.Cluster {
 // spawnClusterMember spawns a cluster members
 func (b *BaseClusterFixture) spawnClusterMember() *cluster.Cluster {
 	config := cluster.Configure(b.clusterName, b.config.GetClusterProvider(), b.config.GetIdentityLookup(b.clusterName),
-		remote.Configure("localhost", 0),
+		remote.Configure("localhost", 0, remote.WithAuthentication(b.authenticationSecret)),
 		cluster.WithKinds(b.config.GetClusterKinds()...),
 	)
 	config = b.config.Configure(config)

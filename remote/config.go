@@ -48,21 +48,23 @@ func newConfig(options ...ConfigOption) *Config {
 }
 
 // Address returns the address of the remote
-func (rc Config) Address() string {
-	return fmt.Sprintf("%v:%v", rc.Host, rc.Port)
+func (config Config) Address() string {
+	return fmt.Sprintf("%v:%v", config.Host, config.Port)
 }
 
 // Configure configures the remote
 func Configure(host string, port int, options ...ConfigOption) *Config {
-	c := newConfig(options...)
-	c.Host = host
-	c.Port = port
+	config := newConfig(options...)
+	config.Host = host
+	config.Port = port
 
-	return c
+	return config
 }
 
 // Config is the configuration for the remote
 type Config struct {
+	// authenticationSecret is configured only through WithAuthentication.
+	authenticationSecret     string
 	Host                     string
 	Port                     int
 	AdvertisedHost           string

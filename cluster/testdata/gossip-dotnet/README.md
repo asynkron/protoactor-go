@@ -24,6 +24,15 @@ the real tagged scenarios. It requires Git, source/NuGet download access, a
 skipped or missing scenarios fail quality. `PROTOACTOR_DOTNET_FIXTURE` selects
 the temporary assembly; manual runs can keep the default local build path.
 
+The cluster fixture supplies the public test-only remoting token on outbound streams so
+the authenticated Go peer admits its traffic. It binds only to loopback; the
+fixture's .NET listener does not implement production admission. See the
+[cluster security and migration guide](../../../docs/security/cluster-remoting.md)
+before connecting an external runtime in a deployment. The pinned runtime's
+[RemoteConfig.CallOptions](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Remote/RemoteConfig.cs)
+provides the outbound gRPC metadata hook. This fixture migration has no separate
+cross-runtime acceptance receipt in the ordinary Go quality gate.
+
 ## Direct remoting
 
 Canonical `make quality` / `.\make.cmd quality` additionally builds this fixture

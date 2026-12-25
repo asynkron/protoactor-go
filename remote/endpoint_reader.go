@@ -70,6 +70,10 @@ func newEndpointReader(r *Remote) *endpointReader {
 
 // Receive processes one peer stream and waits for pending sends before returning.
 func (s *endpointReader) Receive(stream Remoting_ReceiveServer) error {
+	// Admit the transport before reading caller-controlled identities or payloads.
+	if err := s.remote.authenticate(stream.Context()); err != nil {
+		return err
+	}
 	rs := newReaderStream(stream)
 	s.remote.edpManager.endpointReaderConnections.Store(stream, rs)
 	if s.remote.edpManager.stopped.Load() {

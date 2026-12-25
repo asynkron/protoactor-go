@@ -42,9 +42,9 @@ func TestGossiperShutdownReleasesLoopAndTopologySubscription(t *testing.T) {
 
 func TestStoppedMemberListDoesNotConsumeGossip(t *testing.T) {
 	system := actor.NewActorSystem()
-	config := Configure("lifecycle", nil, nil, remote.Configure("127.0.0.1", 0))
+	config := Configure("lifecycle", nil, nil, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := New(system, config)
-	c.Remote = remote.NewRemote(system, config.RemoteConfig)
+
 	publishBlocked := func(id string) {
 		value, err := anypb.New(&ClusterTopology{Blocked: []string{id}})
 		require.NoError(t, err)
@@ -70,7 +70,7 @@ func TestClusterShutdownBeforeStart(t *testing.T) {
 	require.Nil(t, GetCluster(system))
 	require.Nil(t, GetPubSub(system))
 	require.Nil(t, remote.GetRemote(system))
-	c := New(system, Configure("early", newInmemoryProvider(), nil, remote.Configure("127.0.0.1", 0)))
+	c := New(system, Configure("early", newInmemoryProvider(), nil, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))))
 	require.Nil(t, c.Get("id", "kind"))
 	require.Zero(t, c.GetBlockedMembers().Size())
 	c.Shutdown(true)
@@ -87,7 +87,7 @@ func TestClusterClientShutdownOnce(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			system := actor.NewActorSystem()
 			lookup := new(shutdownLookup)
-			c := New(system, Configure(t.Name(), newInmemoryProvider(), lookup, remote.Configure("127.0.0.1", 0)))
+			c := New(system, Configure(t.Name(), newInmemoryProvider(), lookup, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))))
 			c.StartClient()
 			c.PidCache.Set("id", "kind", actor.NewPID("peer:42", "worker"))
 			var calls sync.WaitGroup

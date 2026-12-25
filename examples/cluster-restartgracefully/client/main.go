@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
+	"os"
 	"sync"
 	"time"
 
@@ -70,7 +71,7 @@ func startNode(port int, provider string) {
 	}
 
 	id := disthash.New()
-	remoteCfg := remote.Configure("127.0.0.1", port)
+	remoteCfg := remote.Configure("127.0.0.1", port, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 	cfg := cluster.Configure("cluster-restartgracefully", cp, id, remoteCfg)
 	_cluster = cluster.New(system, cfg)
 	_cluster.StartClient()
