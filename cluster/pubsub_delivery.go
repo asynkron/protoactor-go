@@ -18,106 +18,105 @@ type PubSubMemberDeliveryActor struct {
 func NewPubSubMemberDeliveryActor(subscriberTimeout time.Duration, logger *slog.Logger) *PubSubMemberDeliveryActor {
 	return &PubSubMemberDeliveryActor{
 		subscriberTimeout: subscriberTimeout,
-		shouldThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, i int32) {
-			logger.Warn("[PubSubMemberDeliveryActor] Throttled logs", slog.Int("count", int(i)))
+		shouldThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, count int32) {
+			logger.Warn("[PubSubMemberDeliveryActor] Throttled logs", slog.Int("count", int(count)))
 		}),
 	}
 }
 
-// Receive delivers a batch to its subscribers and collects delivery reports.
-func (p *PubSubMemberDeliveryActor) Receive(c actor.Context) {
-	if batch, ok := c.Message().(*DeliverBatchRequest); ok {
-		if batch == nil || batch.PubSubBatch == nil || batch.Subscribers == nil {
-			return
+// Receive dispatches a batch and collects delivery reports on the actor's mailbox.
+func (p *PubSubMemberDeliveryActor) Receive(ctx actor.Context) {
+	batch, ok := ctx.Message().(*DeliverBatchRequest)
+	if !ok || batch == nil || batch.PubSubBatch == nil || batch.Subscribers == nil {
+		return
+	}
+
+	topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}
+	var pending int
+	var failures []*SubscriberDeliveryReport
+
+	for _, subscriber := range batch.Subscribers.Subscribers {
+		future := p.DeliverBatch(ctx, topicBatch, subscriber)
+		if future == nil {
+			continue
 		}
-		topicBatch := &PubSubAutoRespondBatch{Envelopes: batch.PubSubBatch.Envelopes}
-		subscribers := batch.Subscribers.Subscribers
-
-		var invalidDeliveries []*SubscriberDeliveryReport
-
-		type futureWithIdentity struct {
-			future   actor.Future
-			identity *SubscriberIdentity
-		}
-		pending := make([]futureWithIdentity, 0, len(subscribers))
-		for _, identity := range subscribers {
-			if future := p.DeliverBatch(c, topicBatch, identity); future != nil {
-				pending = append(pending, futureWithIdentity{future: future, identity: identity})
-			}
-		}
-
-		for _, delivery := range pending {
-			_, err := delivery.future.Result()
-			identityLog := func(err error) {
-				if p.shouldThrottle() == actor.Open {
-					if pid := delivery.identity.GetPid(); pid != nil {
-						c.Logger().Error("Pub-sub message failed to deliver to PID", slog.String("pid", pid.String()), slog.Any("error", err))
-					} else if identity := delivery.identity.GetClusterIdentity(); identity != nil {
-						c.Logger().Error("Pub-sub message failed to deliver to cluster identity", slog.String("cluster identity", identity.String()), slog.Any("error", err))
-					}
-				}
-			}
-
-			status := DeliveryStatus_Delivered
+		pending++
+		// Each continuation runs on the mailbox after this receive has
+		// dispatched the whole batch. Subsequent batches can dispatch meanwhile.
+		ctx.ReenterAfter(future, func(_ any, err error) {
 			if err != nil {
-				switch err {
-				case actor.ErrTimeout, remote.ErrTimeout:
-					identityLog(err)
-					status = DeliveryStatus_Timeout
-				case actor.ErrDeadLetter, remote.ErrDeadLetter:
-					identityLog(err)
-					status = DeliveryStatus_SubscriberNoLongerReachable
-				default:
-					identityLog(err)
-					status = DeliveryStatus_OtherError
-				}
+				failures = append(failures, p.failedDelivery(ctx, subscriber, err))
 			}
-			if status != DeliveryStatus_Delivered {
-				invalidDeliveries = append(invalidDeliveries, &SubscriberDeliveryReport{Status: status, Subscriber: delivery.identity})
+			pending--
+			if pending == 0 && len(failures) > 0 {
+				p.reportFailures(ctx, batch.Topic, failures)
 			}
-		}
+		})
+	}
+}
 
-		if len(invalidDeliveries) > 0 {
-			cluster := GetCluster(c.ActorSystem())
-			if cluster != nil && batch.Topic != "" && !cluster.ActorSystem.IsStopped() {
-				// The topic owns cleanup. Its reply need not block delivery of the next batch.
-				_, _ = cluster.RequestFuture(batch.Topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: invalidDeliveries})
-			}
+func failedDeliveryStatus(err error) DeliveryStatus {
+	switch err {
+	case actor.ErrTimeout, remote.ErrTimeout:
+		return DeliveryStatus_Timeout
+	case actor.ErrDeadLetter, remote.ErrDeadLetter:
+		return DeliveryStatus_SubscriberNoLongerReachable
+	default:
+		return DeliveryStatus_OtherError
+	}
+}
+
+func (p *PubSubMemberDeliveryActor) failedDelivery(ctx actor.Context, subscriber *SubscriberIdentity, err error) *SubscriberDeliveryReport {
+	if p.shouldThrottle() == actor.Open {
+		if pid := subscriber.GetPid(); pid != nil {
+			ctx.Logger().Error("Pub-sub message failed to deliver to PID", slog.String("pid", pid.String()), slog.Any("error", err))
+		} else if identity := subscriber.GetClusterIdentity(); identity != nil {
+			ctx.Logger().Error("Pub-sub message failed to deliver to cluster identity", slog.String("cluster identity", identity.String()), slog.Any("error", err))
 		}
+	}
+
+	return &SubscriberDeliveryReport{Status: failedDeliveryStatus(err), Subscriber: subscriber}
+}
+
+func (p *PubSubMemberDeliveryActor) reportFailures(ctx actor.Context, topic string, failures []*SubscriberDeliveryReport) {
+	cluster := GetCluster(ctx.ActorSystem())
+	if cluster != nil && topic != "" && !cluster.ActorSystem.IsStopped() {
+		// The topic owns cleanup and its reply need not hold up delivery.
+		_, _ = cluster.RequestFuture(topic, TopicActorKind, &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: failures})
 	}
 }
 
 // DeliverBatch delivers PubSubAutoRespondBatch to SubscriberIdentity.
-func (p *PubSubMemberDeliveryActor) DeliverBatch(c actor.Context, batch *PubSubAutoRespondBatch, s *SubscriberIdentity) actor.Future {
-	if _, valid := subscriberKeyOf(s); !valid || batch == nil {
+func (p *PubSubMemberDeliveryActor) DeliverBatch(ctx actor.Context, batch *PubSubAutoRespondBatch, subscriber *SubscriberIdentity) actor.Future {
+	if _, valid := subscriberKeyOf(subscriber); !valid || batch == nil {
 		return nil
 	}
-	if pid := s.GetPid(); pid != nil {
-		return p.DeliverToPid(c, batch, pid)
+	if pid := subscriber.GetPid(); pid != nil {
+		return p.DeliverToPid(ctx, batch, pid)
 	}
-	if ci := s.GetClusterIdentity(); ci != nil {
-		return p.DeliverToClusterIdentity(c, batch, ci)
+	if ci := subscriber.GetClusterIdentity(); ci != nil {
+		return p.DeliverToClusterIdentity(ctx, batch, ci)
 	}
 	return nil
 }
 
 // DeliverToPid delivers a batch only to a PID on this actor system.
-func (p *PubSubMemberDeliveryActor) DeliverToPid(c actor.Context, batch *PubSubAutoRespondBatch, pid *actor.PID) actor.Future {
-	if batch == nil || pid == nil || pid.Id == "" || pid.Address != c.ActorSystem().Address() {
+func (p *PubSubMemberDeliveryActor) DeliverToPid(ctx actor.Context, batch *PubSubAutoRespondBatch, pid *actor.PID) actor.Future {
+	if batch == nil || pid == nil || pid.Id == "" || pid.Address != ctx.ActorSystem().Address() {
 		return nil
 	}
-	return c.RequestFuture(pid, batch, p.subscriberTimeout)
+	return ctx.RequestFuture(pid, batch, p.subscriberTimeout)
 }
 
 // DeliverToClusterIdentity delivers PubSubAutoRespondBatch to ClusterIdentity.
-func (p *PubSubMemberDeliveryActor) DeliverToClusterIdentity(c actor.Context, batch *PubSubAutoRespondBatch, ci *ClusterIdentity) actor.Future {
-	cluster := GetCluster(c.ActorSystem())
-	if cluster == nil || batch == nil || ci == nil || ci.Identity == "" || ci.Kind == "" {
+func (p *PubSubMemberDeliveryActor) DeliverToClusterIdentity(ctx actor.Context, batch *PubSubAutoRespondBatch, identity *ClusterIdentity) actor.Future {
+	cluster := GetCluster(ctx.ActorSystem())
+	if cluster == nil || batch == nil || identity == nil || identity.Identity == "" || identity.Kind == "" {
 		return nil
 	}
-	pid := cluster.Get(ci.Identity, ci.Kind)
+	pid := cluster.Get(identity.Identity, identity.Kind)
 	if pid == nil {
 		return nil
 	}
-	return c.RequestFuture(pid, batch, p.subscriberTimeout)
+	return ctx.RequestFuture(pid, batch, p.subscriberTimeout)
 }

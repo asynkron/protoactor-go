@@ -4,7 +4,8 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
-// IdentityLookup contains
+// IdentityLookup resolves virtual actors. Lookups that support cancellation
+// can also implement GetWithContext(context.Context, *ClusterIdentity) *actor.PID.
 type IdentityLookup interface {
 	Get(clusterIdentity *ClusterIdentity) *actor.PID
 
