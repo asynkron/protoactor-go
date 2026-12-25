@@ -1,8 +1,9 @@
 package etcd
 
 import (
-	"github.com/asynkron/protoactor-go/actor"
 	"sync"
+
+	"github.com/asynkron/protoactor-go/actor"
 )
 
 // RoleType 表示节点在集群中的角色
@@ -15,6 +16,7 @@ const (
 	Leader
 )
 
+// String returns the role's display name.
 func (r RoleType) String() string {
 	switch r {
 	case Leader:
@@ -33,8 +35,8 @@ type SingletonScheduler struct {
 }
 
 // NewSingletonScheduler creates a new scheduler bound to the given root context.
-func NewSingletonScheduler(rc *actor.RootContext) *SingletonScheduler {
-	return &SingletonScheduler{root: rc}
+func NewSingletonScheduler(root *actor.RootContext) *SingletonScheduler {
+	return &SingletonScheduler{root: root}
 }
 
 // FromFunc registers an actor function to run when the node becomes leader.
@@ -53,11 +55,12 @@ func (s *SingletonScheduler) FromProducer(f actor.Producer) *SingletonScheduler 
 	return s
 }
 
-// OnRoleChanged reacts to leadership changes and spawns or poisons actors accordingly.
-func (s *SingletonScheduler) OnRoleChanged(rt RoleType) {
+// OnRoleChanged starts pending registrations on Leader and poisons owned actors on Follower.
+// Repeated Leader notifications retain actors already started during this leadership period.
+func (s *SingletonScheduler) OnRoleChanged(role RoleType) {
 	s.Lock()
 	defer s.Unlock()
-	switch rt {
+	switch role {
 	case Follower:
 		if len(s.pids) > 0 {
 			s.root.Logger().Info("I am follower, poison singleton actors")
@@ -67,11 +70,10 @@ func (s *SingletonScheduler) OnRoleChanged(rt RoleType) {
 			s.pids = nil
 		}
 	case Leader:
-		if len(s.props) > 0 {
+		if len(s.pids) < len(s.props) {
 			s.root.Logger().Info("I am leader now, start singleton actors")
-			s.pids = make([]*actor.PID, len(s.props))
-			for i, p := range s.props {
-				s.pids[i] = s.root.Spawn(p)
+			for _, props := range s.props[len(s.pids):] {
+				s.pids = append(s.pids, s.root.Spawn(props))
 			}
 		}
 	}
