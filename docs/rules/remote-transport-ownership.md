@@ -14,6 +14,12 @@ Select the serializer separately for each delivery, resolving the remoting
 ID on the envelope. Preserve ordering, headers and PID request IDs when invalid
 messages are skipped.
 
+On receipt, isolate returned codec and root-conversion errors to the affected
+envelope. Log the error, type, serializer ID and target, then continue with later
+deliveries. Keep malformed-reference errors, envelope-count limits, handshake
+requirements and protected-message restrictions at their existing rejection
+boundaries. Never turn untrusted indexes into recoverable codec failures.
+
 Protect these contracts at the transport/mailbox boundary with deterministic
 failure injection, actual gRPC completion and independent wire decoding.
 Deadlines may stop a hung harness; sleeps, global goroutine counts and arbitrary
