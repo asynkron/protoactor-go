@@ -171,6 +171,13 @@ func TestTopicDeliveryFailureLoggingAndCleanup(t *testing.T) {
 				require.Empty(t, output.String())
 			}
 			output.Reset()
+			ctx.sender = actor.NewPID("unrelated", "reporter")
+			ctx.message = &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: []*SubscriberDeliveryReport{
+				{Subscriber: unreachable, Status: DeliveryStatus_SubscriberNoLongerReachable},
+			}}
+			topic.Receive(ctx)
+			require.ElementsMatch(t, []*SubscriberIdentity{unreachable, timedOut, virtual}, store.subscribers.Subscribers,
+				"a report from another address must not remove the PID")
 			ctx.sender = unreachable.GetPid()
 			ctx.message = &NotifyAboutFailingSubscribersRequest{InvalidDeliveries: []*SubscriberDeliveryReport{
 				{Subscriber: unreachable, Status: DeliveryStatus_SubscriberNoLongerReachable},

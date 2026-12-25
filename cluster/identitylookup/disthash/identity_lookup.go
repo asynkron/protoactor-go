@@ -2,6 +2,8 @@
 package disthash
 
 import (
+	"context"
+
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/cluster"
 )
@@ -18,6 +20,14 @@ func (p *IdentityLookup) Get(clusterIdentity *cluster.ClusterIdentity) *actor.PI
 		return nil
 	}
 	return p.partitionManager.Get(clusterIdentity)
+}
+
+// GetWithContext resolves a cluster identity and stops waiting when ctx ends.
+func (p *IdentityLookup) GetWithContext(ctx context.Context, identity *cluster.ClusterIdentity) *actor.PID {
+	if p.partitionManager == nil {
+		return nil
+	}
+	return p.partitionManager.getWithContext(ctx, identity)
 }
 
 // RemovePid removes a PID from the cluster identity registry.
