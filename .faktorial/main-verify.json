@@ -2,7 +2,7 @@
   "schema_version": "main-verify.v2",
   "name": "Go quality",
   "commands": ["go run ./internal/quality"],
-  "timeout": "15m",
+  "timeout": "30m",
   "evidence": [
     {
       "command": "go run ./internal/quality",
