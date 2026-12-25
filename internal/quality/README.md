@@ -89,7 +89,14 @@ warnings earlier in the log do not establish a lint command failure. Missing
 prerequisites remain failures rather than silently switching to short tests.
 
 `make lint`, `.\make.cmd lint`, and canonical quality share revive pinned to
-`v1.15.0`, the friendly formatter, and the full root-module package scope.
+`v1.15.0`, the unix formatter, and the full root-module package scope.
+Each finding retains its path, location, rule and message on one line. This
+avoids flooding the native log sink with multi-line lint presentation before
+test results arrive. Lint rules and exit handling are unchanged. Test subprocesses
+also print their command arguments at start and, after exit, their observed
+counts and parser/process errors. These progress records identify the phase
+reached during cancellation; they do not establish acceptance or replace the
+complete native result.
 Revive requires Go module download access on a cold cache. Both `-lint` and
 `-lint-only` run lint without tests or services. Nested modules under examples
 are outside the root module's `./...` test scope; the three benchmark modules
