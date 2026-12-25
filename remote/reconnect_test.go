@@ -12,9 +12,17 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
-// TestRemoteReconnectAfterServerRestart verifies request/reply after a graceful
-// disconnect and a replacement server binding the same address.
+// TestRemoteReconnectAfterServerRestart verifies request/reply after graceful
+// and abrupt disconnects with a replacement server binding the same address.
 func TestRemoteReconnectAfterServerRestart(t *testing.T) {
+	for _, graceful := range []bool{true, false} {
+		t.Run(strconv.FormatBool(graceful), func(t *testing.T) {
+			testRemoteReconnectAfterServerRestart(t, graceful)
+		})
+	}
+}
+
+func testRemoteReconnectAfterServerRestart(t *testing.T, graceful bool) {
 	systemA := actor.NewActorSystem()
 	remoteA := NewRemote(systemA, Configure("127.0.0.1", 0))
 	remoteA.Start()
@@ -55,7 +63,7 @@ func TestRemoteReconnectAfterServerRestart(t *testing.T) {
 	_, err = fut.Result()
 	require.NoError(t, err)
 
-	remoteB.Shutdown(true)
+	remoteB.Shutdown(graceful)
 	stoppedB = true
 	select {
 	case <-disconnected:

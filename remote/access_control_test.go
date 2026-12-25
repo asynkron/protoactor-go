@@ -179,10 +179,18 @@ func TestEndpointReader_EnforcesBlockListOnConnectAndMidSession(t *testing.T) {
 	assert.Equal(t, codes.PermissionDenied, status.Code(err))
 }
 
+// TestEndpointWriter_HonorsBlockedResponseWithoutRetrying checks that a blocked
+// handshake terminates the endpoint without another protocol attempt.
 func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
+	var handshakes atomic.Int32
 	serverSys := actor.NewActorSystem()
 	t.Cleanup(serverSys.Shutdown)
-	server := NewRemote(serverSys, Configure("127.0.0.1", 0))
+	server := NewRemote(serverSys, Configure("127.0.0.1", 0, WithServerOptions(
+		grpc.ChainStreamInterceptor(func(srv interface{}, stream grpc.ServerStream, _ *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+			handshakes.Add(1)
+			return handler(srv, stream)
+		}),
+	)))
 	server.Start()
 	defer server.Shutdown(true)
 
@@ -206,14 +214,15 @@ func TestEndpointWriter_HonorsBlockedResponseWithoutRetrying(t *testing.T) {
 	})
 	defer clientSys.EventStream.Unsubscribe(sub)
 
-	start := time.Now()
 	clientSys.Root.Send(actor.NewPID(serverSys.Address(), "some-actor"), &ActorPidRequest{Kind: "k"})
 
 	select {
 	case addr := <-terminatedCh:
 		assert.Equal(t, serverSys.Address(), addr)
-		assert.Less(t, time.Since(start), 2*time.Second, "blocked endpointWriter must fail fast without 5x2s retries")
-	case <-time.After(3 * time.Second):
+		// Termination follows the completed attempt loop. Count actual protocol
+		// attempts instead of treating machine speed as proof of no retries.
+		assert.Equal(t, int32(1), handshakes.Load(), "a blocklist rejection must not be retried")
+	case <-time.After(10 * time.Second):
 		t.Fatal("expected EndpointTerminatedEvent when remote rejects blocked member")
 	}
 }
