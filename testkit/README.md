@@ -1,5 +1,8 @@
 # TestKit
 
+See the [revision-pinned Go/.NET mailbox comparison](mailbox-parity.md) for
+completion boundaries, intentional API differences and their behavior coverage.
+
 ## Mailbox barriers
 
 Spawn a probe with its instrumented props to observe mailbox processing:
