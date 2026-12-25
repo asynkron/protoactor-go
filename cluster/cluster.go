@@ -2,6 +2,7 @@
 package cluster
 
 import (
+	"context"
 	"log/slog"
 	"sync"
 	"time"
@@ -233,9 +234,33 @@ func (c *Cluster) Get(identity string, kind string) *actor.PID {
 	return c.IdentityLookup.Get(NewClusterIdentity(identity, kind))
 }
 
+func (c *Cluster) getWithContext(ctx context.Context, identity, kind string) *actor.PID {
+	if lookup, ok := c.IdentityLookup.(interface {
+		GetWithContext(context.Context, *ClusterIdentity) *actor.PID
+	}); ok && ctx.Done() != nil {
+		return lookup.GetWithContext(ctx, NewClusterIdentity(identity, kind))
+	}
+	return c.Get(identity, kind)
+}
+
 // Request sends a request to a virtual actor and waits for its reply.
 func (c *Cluster) Request(identity string, kind string, message interface{}, option ...GrainCallOption) (interface{}, error) {
 	return c.context.Request(identity, kind, message, option...)
+}
+
+// RequestWithContext sends a request to a virtual actor with cancellation.
+// Custom cluster contexts can implement RequestWithContext to honor cancellation
+// during the call. Legacy contexts are checked before the call.
+func (c *Cluster) RequestWithContext(ctx context.Context, identity, kind string, message any, opts ...GrainCallOption) (any, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if requester, ok := c.context.(interface {
+		RequestWithContext(context.Context, string, string, any, ...GrainCallOption) (any, error)
+	}); ok {
+		return requester.RequestWithContext(ctx, identity, kind, message, opts...)
+	}
+	return c.Request(identity, kind, message, opts...)
 }
 
 // RequestFuture sends a request and returns its future.

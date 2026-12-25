@@ -16,6 +16,7 @@ import (
 
 func TestPubSubClientDelivery(t *testing.T) {
 	const topic = "orders"
+	requestTimeout := WithTimeout(5 * time.Second)
 	member := newClusterForTest(t.Name(), newInmemoryProvider())
 	member.StartMember()
 	t.Cleanup(func() { member.Shutdown(false) })
@@ -30,22 +31,24 @@ func TestPubSubClientDelivery(t *testing.T) {
 	require.NotNil(t, target)
 	client.PidCache.Set(topic, TopicActorKind, actor.NewPID(target.Address, target.Id))
 	deliveries := make(chan string, 8)
-	subscriber := client.ActorSystem.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
+	subscriber, response, err := client.SubscribeWithReceivePID(topic, func(ctx actor.Context) {
 		if message, ok := ctx.Message().(*wrapperspb.StringValue); ok {
 			deliveries <- message.Value
 		}
-	}))
-	defer client.ActorSystem.Root.Stop(subscriber)
-	rejected, err := client.SubscribeByPid(topic, actor.NewPID("unknown:1234", "other"))
+	}, requestTimeout)
+	require.NoError(t, err)
+	require.NotNil(t, response)
+	require.NotNil(t, subscriber)
+	rejected, err := client.SubscribeByPid(topic, actor.NewPID("unknown:1234", "other"), requestTimeout)
 	require.Nil(t, rejected)
 	require.ErrorAs(t, err, new(*GrainErrorResponse))
 	subscribe := func() {
-		reply, err := client.SubscribeByPid(topic, subscriber)
+		reply, err := client.SubscribeByPid(topic, subscriber, requestTimeout)
 		require.NoError(t, err)
 		require.NotNil(t, reply)
 	}
 	publish := func(value string) {
-		reply, err := client.Publisher().Publish(t.Context(), topic, wrapperspb.String(value))
+		reply, err := client.Publisher().Publish(t.Context(), topic, wrapperspb.String(value), requestTimeout)
 		require.NoError(t, err)
 		require.Equal(t, PublishStatus_Ok, reply.Status)
 	}
@@ -58,10 +61,9 @@ func TestPubSubClientDelivery(t *testing.T) {
 		}
 	}
 	subscribe()
-	subscribe()
 	publish("first")
 	expect("first")
-	_, err = client.UnsubscribeByPid(topic, subscriber)
+	_, err = client.UnsubscribeByPid(topic, subscriber, requestTimeout)
 	require.NoError(t, err)
 	publish("unsubscribed")
 	// The next delivery takes the same ordered path, avoiding a sleep to
@@ -69,6 +71,9 @@ func TestPubSubClientDelivery(t *testing.T) {
 	subscribe()
 	publish("last")
 	expect("last")
+	_, err = client.UnsubscribeByPid(topic, subscriber, requestTimeout)
+	require.NoError(t, err)
+	require.NoError(t, client.ActorSystem.Root.StopFuture(subscriber).Wait())
 }
 
 func TestTopicPreservesSubscriptionsOnStoreFailure(t *testing.T) {

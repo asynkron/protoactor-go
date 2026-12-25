@@ -32,7 +32,7 @@ func (c *Cluster) BatchingProducer(topic string, opts ...BatchingProducerConfigO
 	return NewBatchingProducer(c.Publisher(), topic, opts...)
 }
 
-// SubscribeByPid subscribes to a PubSub topic by subscriber PID
+// SubscribeByPid subscribes to a PubSub topic by subscriber PID.
 func (c *Cluster) SubscribeByPid(topic string, pid *actor.PID, opts ...GrainCallOption) (*SubscribeResponse, error) {
 	res, err := c.Request(topic, TopicActorKind, &SubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_Pid{Pid: pid}},
@@ -40,7 +40,7 @@ func (c *Cluster) SubscribeByPid(topic string, pid *actor.PID, opts ...GrainCall
 	return pubSubResponse[SubscribeResponse](res, err)
 }
 
-// SubscribeByClusterIdentity subscribes to a PubSub topic by cluster identity
+// SubscribeByClusterIdentity subscribes to a PubSub topic by cluster identity.
 func (c *Cluster) SubscribeByClusterIdentity(topic string, identity *ClusterIdentity, opts ...GrainCallOption) (*SubscribeResponse, error) {
 	res, err := c.Request(topic, TopicActorKind, &SubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_ClusterIdentity{ClusterIdentity: identity}},
@@ -50,16 +50,25 @@ func (c *Cluster) SubscribeByClusterIdentity(topic string, identity *ClusterIden
 
 // SubscribeWithReceive spawns an actor to receive publications for the topic.
 func (c *Cluster) SubscribeWithReceive(topic string, receive actor.ReceiveFunc, opts ...GrainCallOption) (*SubscribeResponse, error) {
-	props := actor.PropsFromFunc(receive)
-	pid := c.ActorSystem.Root.Spawn(props)
-	response, err := c.SubscribeByPid(topic, pid, opts...)
-	if err != nil {
-		c.ActorSystem.Root.Stop(pid)
-	}
+	_, response, err := c.SubscribeWithReceivePID(topic, receive, opts...)
 	return response, err
 }
 
-// UnsubscribeByPid unsubscribes from a PubSub topic by subscriber PID
+// SubscribeWithReceivePID spawns and subscribes an actor to the topic.
+// Callers can unsubscribe and stop the actor using the returned PID.
+// A failed subscription stops the spawned actor and returns a nil PID.
+func (c *Cluster) SubscribeWithReceivePID(topic string, receive actor.ReceiveFunc, opts ...GrainCallOption) (*actor.PID, *SubscribeResponse, error) {
+	root := c.ActorSystem.Root
+	pid := root.Spawn(actor.PropsFromFunc(receive))
+	response, err := c.SubscribeByPid(topic, pid, opts...)
+	if err != nil {
+		root.Stop(pid)
+		return nil, response, err
+	}
+	return pid, response, nil
+}
+
+// UnsubscribeByPid unsubscribes from a PubSub topic by subscriber PID.
 func (c *Cluster) UnsubscribeByPid(topic string, pid *actor.PID, opts ...GrainCallOption) (*UnsubscribeResponse, error) {
 	res, err := c.Request(topic, TopicActorKind, &UnsubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_Pid{Pid: pid}},
@@ -67,7 +76,7 @@ func (c *Cluster) UnsubscribeByPid(topic string, pid *actor.PID, opts ...GrainCa
 	return pubSubResponse[UnsubscribeResponse](res, err)
 }
 
-// UnsubscribeByClusterIdentity unsubscribes from a PubSub topic by cluster identity
+// UnsubscribeByClusterIdentity unsubscribes from a PubSub topic by cluster identity.
 func (c *Cluster) UnsubscribeByClusterIdentity(topic string, identity *ClusterIdentity, opts ...GrainCallOption) (*UnsubscribeResponse, error) {
 	res, err := c.Request(topic, TopicActorKind, &UnsubscribeRequest{
 		Subscriber: &SubscriberIdentity{Identity: &SubscriberIdentity_ClusterIdentity{ClusterIdentity: identity}},
@@ -75,7 +84,7 @@ func (c *Cluster) UnsubscribeByClusterIdentity(topic string, identity *ClusterId
 	return pubSubResponse[UnsubscribeResponse](res, err)
 }
 
-// UnsubscribeByIdentityAndKind unsubscribes from a PubSub topic by cluster identity
+// UnsubscribeByIdentityAndKind unsubscribes from a PubSub topic by cluster identity.
 func (c *Cluster) UnsubscribeByIdentityAndKind(topic string, identity string, kind string, opts ...GrainCallOption) (*UnsubscribeResponse, error) {
 	return c.UnsubscribeByClusterIdentity(topic, NewClusterIdentity(identity, kind), opts...)
 }

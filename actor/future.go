@@ -30,6 +30,40 @@ type Future interface {
 	Wait() error
 }
 
+// ResultWithContext waits for a future's result or for ctx to end.
+// Ending the wait does not stop the future or cancel work at the recipient.
+func ResultWithContext(ctx context.Context, f Future) (any, error) {
+	if ctx.Done() == nil {
+		return f.Result()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
+	type outcome struct {
+		value any
+		err   error
+	}
+	done := make(chan outcome, 1)
+	if concrete, ok := f.(*future); ok {
+		concrete.continueWith(func(value any, err error) {
+			done <- outcome{value: value, err: err}
+		})
+	} else {
+		go func() {
+			value, err := f.Result()
+			done <- outcome{value: value, err: err}
+		}()
+	}
+
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	case result := <-done:
+		return result.value, result.err
+	}
+}
+
 // ResultWithEnvelope waits for f to resolve and returns its reply envelope.
 // Futures created by this package preserve reply headers and sender without
 // changing the payload or error returned by Future.Result. A plain reply has a
