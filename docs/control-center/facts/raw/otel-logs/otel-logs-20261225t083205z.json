@@ -1,0 +1,27 @@
+{
+  "component": "OTel logs",
+  "evidence": [
+    {
+      "label": "OTel logs · 2026-12-25T08:32:05.699401426Z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261225t083205z.json"
+    }
+  ],
+  "id": "otel-logs-20261225t083205z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "errors": 2,
+    "excluded_spans": 2735,
+    "observed_at": "2026-12-25T08:32:05.699401426Z",
+    "queried_minutes_24h": 150,
+    "query_gap_minutes_24h": 1290,
+    "timed_logs": 2023,
+    "untimed": 0,
+    "warnings": 0
+  },
+  "schema_version": "fact.v2",
+  "source_type": "otel-logs",
+  "state": "observed",
+  "summary": "The 30m histogram contained 2023 timed logs, 2 errors and 0 warnings. Excluded 2735 span events. github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp had the most errors (1).",
+  "title": "OTel logs · 2026-12-25 08:32 UTC"
+}
