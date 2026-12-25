@@ -1,5 +1,17 @@
 # Canonical quality
 
+The tracked `.faktorial/main-verify.json` grants the complete native gate a
+30-minute command budget. This includes cold compilation, lint, service readiness,
+all test phases and workload/profile acceptance, rather than only test execution.
+In retained run `35e0f1e1-027c-4701-a2a3-8acb2f1ec205-build-dnu0xdv69gr4-quality`,
+the root-module command completed with 1014 tests and no failures approximately
+14 minutes 39 seconds after gate launch. The former 15-minute budget then
+canceled the next module before the remaining checks could complete. The larger
+total budget leaves room for those required phases; individual test deadlines,
+scenario sizes, failure handling and evidence requirements remain unchanged.
+Completion within 30 minutes still requires native verification; the retained
+canceled run is not passing acceptance evidence.
+
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
 eventstream, scheduler and examples/benchmark, the actor supervision regressions
