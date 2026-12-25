@@ -3,13 +3,19 @@ package remote
 import "github.com/asynkron/protoactor-go/actor"
 
 // EndpointTerminatedEvent is published when a remote endpoint terminates.
+// Publishing an address-only event explicitly terminates the current endpoint.
 type EndpointTerminatedEvent struct {
 	Address string
+	// Internal transport events identify their owner so late failures cannot
+	// remove a replacement at the same address. Address-only events still
+	// explicitly terminate the current endpoint (for example on member removal).
+	endpoint *endpointLazy
 }
 
 // EndpointConnectedEvent is published when a remote endpoint establishes a connection.
 type EndpointConnectedEvent struct {
-	Address string
+	Address  string
+	endpoint *endpointLazy
 }
 
 type remoteWatch struct {
