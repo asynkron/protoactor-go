@@ -7,6 +7,7 @@ import (
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/eventstream"
+	"github.com/asynkron/protoactor-go/remote"
 	"golang.org/x/exp/maps"
 )
 
@@ -22,6 +23,8 @@ type TopicActor struct {
 	shouldThrottle       actor.ShouldThrottle
 	idleTimeoutSet       bool
 	loaded               bool
+	started              bool
+	watchedAddresses     map[string]bool
 }
 
 // NewTopicActor creates a new TopicActor using the provided store and logger.
@@ -44,6 +47,8 @@ func (t *TopicActor) Receive(c actor.Context) {
 		t.onStopping(c)
 	case *actor.ReceiveTimeout:
 		t.onReceiveTimeout(c)
+	case *actor.Terminated:
+		t.onTerminated(c, msg)
 	case *Initialize:
 		t.onInitialize(c, msg)
 	case *SubscribeRequest:
@@ -56,6 +61,8 @@ func (t *TopicActor) Receive(c actor.Context) {
 		t.onNotifyAboutFailingSubscribers(c, msg)
 	case localClusterTopology:
 		t.onClusterTopologyChanged(c, msg.ClusterTopology)
+	case localEndpointTerminated:
+		t.removeAddress(c, string(msg))
 	}
 }
 
@@ -72,12 +79,21 @@ func (t *TopicActor) onStarted(c actor.Context) {
 		if topology, ok := evt.(*ClusterTopology); ok && topology != nil {
 			root.Send(self, localClusterTopology{topology})
 		}
+		if endpoint, ok := evt.(*remote.EndpointTerminatedEvent); ok && endpoint != nil {
+			root.Send(self, localEndpointTerminated(endpoint.Address))
+		}
 	})
-	t.loadSubscriptions(c.Logger())
+	t.started = true
+	t.watchSubscribers(c)
 	c.Logger().Debug("Topic started", slog.String("topic", t.topic))
 }
 
 func (t *TopicActor) onStopping(c actor.Context) {
+	t.started = false
+	for address := range t.watchedAddresses {
+		c.Unwatch(actor.NewPID(address, PubSubDeliveryName))
+	}
+	t.watchedAddresses = nil
 	if t.topologySubscription != nil {
 		c.ActorSystem().EventStream.Unsubscribe(t.topologySubscription)
 		t.topologySubscription = nil
@@ -104,6 +120,7 @@ func (t *TopicActor) onPubSubBatch(c actor.Context, batch *PubSubBatch) {
 		c.Respond(&PublishResponse{Status: PublishStatus_Failed})
 		return
 	}
+	t.watchSubscribers(c)
 	members := make(map[string][]*SubscriberIdentity)
 	for _, identity := range t.subscribers {
 		if pid := t.getPID(c, identity); pid != nil {
@@ -262,6 +279,7 @@ func (t *TopicActor) onUnsubscribe(c actor.Context, msg *UnsubscribeRequest) {
 		c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not load subscriptions"))
 		return
 	}
+	t.watchSubscribers(c)
 	if previous, found := t.subscribers[key]; found {
 		delete(t.subscribers, key)
 		if err := t.saveSubscriptionsInTopicActor(c.Logger()); err != nil {
@@ -295,7 +313,49 @@ func (t *TopicActor) onSubscribe(c actor.Context, msg *SubscribeRequest) {
 			return
 		}
 	}
+	t.watchSubscribers(c)
 	c.Respond(&SubscribeResponse{})
+}
+
+// watchSubscribers registers one remote watch per address using the delivery actor.
+func (t *TopicActor) watchSubscribers(c actor.Context) {
+	if !t.started || !t.loadSubscriptions(c.Logger()) {
+		return
+	}
+	if t.watchedAddresses == nil {
+		t.watchedAddresses = make(map[string]bool)
+	}
+	for key := range t.subscribers {
+		if key.address != "" && key.address != c.ActorSystem().Address() && !t.watchedAddresses[key.address] {
+			t.watchedAddresses[key.address] = true
+			c.Watch(actor.NewPID(key.address, PubSubDeliveryName))
+		}
+	}
+}
+
+func (t *TopicActor) onTerminated(c actor.Context, msg *actor.Terminated) {
+	pid := msg.GetWho()
+	if pid == nil || pid.Id != PubSubDeliveryName || msg.GetWhy() != actor.TerminatedReason_AddressTerminated || !t.watchedAddresses[pid.Address] {
+		return
+	}
+	t.removeAddress(c, pid.Address)
+}
+
+type localEndpointTerminated string
+
+func (t *TopicActor) removeAddress(c actor.Context, address string) {
+	if !t.watchedAddresses[address] {
+		return
+	}
+	delete(t.watchedAddresses, address)
+	var keys []subscriberKey
+	for key := range t.subscribers {
+		if key.address == address {
+			keys = append(keys, key)
+		}
+	}
+	t.removeSubscribers(keys, c.Logger())
+	t.watchSubscribers(c)
 }
 
 // Clients may register PIDs at their own address. A separate destination
