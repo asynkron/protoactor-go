@@ -43,7 +43,7 @@ func TopologyHash(members Members) uint64 {
 		return 0
 	}
 	if len(members) == 1 {
-		return uint64(topologyHash([]byte(members[0].GetId())))
+		return uint64(dotNetMurmurHash2([]byte(members[0].GetId())))
 	}
 
 	ids := make([]string, len(members))
@@ -59,11 +59,11 @@ func TopologyHash(members Members) uint64 {
 	if simple {
 		slices.SortFunc(ids, compareMemberIDs)
 	} else {
-		order := topologyCollators.Get().(*collate.Collator)
+		order := dotNetCollators.Get().(*collate.Collator)
 		slices.SortStableFunc(ids, order.CompareString)
-		topologyCollators.Put(order)
+		dotNetCollators.Put(order)
 	}
-	return uint64(topologyHash([]byte(strings.Join(ids, ""))))
+	return uint64(dotNetMurmurHash2([]byte(strings.Join(ids, ""))))
 }
 
 // UUIDs and short actor system IDs only need the primary letter/digit
@@ -99,13 +99,13 @@ func compareMemberIDs(a, b string) int {
 }
 
 // Collators retain scratch buffers and must not be shared concurrently.
-var topologyCollators = sync.Pool{
+var dotNetCollators = sync.Pool{
 	New: func() any { return collate.New(language.Und) },
 }
 
 // Proto.Actor's MurmurHash2 uses this seed, little-endian words, and a
-// special zero result for an empty cluster. The calculation wraps at 32 bits.
-func topologyHash(key []byte) uint32 {
+// zero result for empty input. The calculation wraps at 32 bits.
+func dotNetMurmurHash2(key []byte) uint32 {
 	if len(key) == 0 {
 		return 0
 	}

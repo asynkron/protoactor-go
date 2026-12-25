@@ -24,10 +24,12 @@ func NewKind(kind string, props *actor.Props) *Kind {
 	}
 }
 
+// WithMemberStrategy sets the strategy builder for this kind.
 func (k *Kind) WithMemberStrategy(strategyBuilder func(*Cluster) MemberStrategy) {
 	k.StrategyBuilder = strategyBuilder
 }
 
+// Build creates the runtime representation of this kind for a cluster.
 func (k *Kind) Build(cluster *Cluster) *ActivatedKind {
 	var strategy MemberStrategy = nil
 	if k.StrategyBuilder != nil {
@@ -41,6 +43,7 @@ func (k *Kind) Build(cluster *Cluster) *ActivatedKind {
 	}
 }
 
+// ActivatedKind holds a kind and tracks its local activations.
 type ActivatedKind struct {
 	Kind     string
 	Props    *actor.Props
@@ -48,14 +51,17 @@ type ActivatedKind struct {
 	count    int32
 }
 
+// Inc records a new local activation.
 func (ak *ActivatedKind) Inc() {
 	atomic.AddInt32(&ak.count, 1)
 }
 
+// Dec records a local activation that terminated.
 func (ak *ActivatedKind) Dec() {
 	atomic.AddInt32(&ak.count, -1)
 }
 
+// Count returns the current number of local activations.
 func (ak *ActivatedKind) Count() int32 {
 	return atomic.LoadInt32(&ak.count)
 }

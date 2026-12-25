@@ -7,21 +7,26 @@ package cluster
 import (
 	"hash"
 	"hash/fnv"
+	"slices"
 	"strings"
 	"sync"
+
+	"golang.org/x/text/collate"
 )
 
 type memberData struct {
-	member    *Member
-	hashBytes []byte
+	member     *Member
+	hashBytes  []byte
+	dotNetHash uint32
 }
 
 // Rendezvous implements rendezvous hashing for distributing identities across cluster members.
 type Rendezvous struct {
-	mutex      sync.RWMutex
-	hasher     hash.Hash32
-	hasherLock sync.Mutex
-	members    []*memberData
+	mutex            sync.RWMutex
+	hasher           hash.Hash32
+	hasherLock       sync.Mutex
+	members          []*memberData
+	dotNetCompatible bool
 }
 
 // NewRendezvous creates a new rendezvous hashing instance.
@@ -30,6 +35,12 @@ func NewRendezvous() *Rendezvous {
 		hasher:  fnv.New32a(),
 		members: make([]*memberData, 0),
 	}
+}
+
+// NewDotNetRendezvous creates a rendezvous router compatible with Proto.Cluster's
+// PartitionActivatorLookup.
+func NewDotNetRendezvous() *Rendezvous {
+	return &Rendezvous{dotNetCompatible: true}
 }
 
 // GetByClusterIdentity returns the member address responsible for the given identity.
@@ -48,6 +59,9 @@ func (r *Rendezvous) GetMemberByClusterIdentity(ci *ClusterIdentity) *Member {
 	}
 	r.mutex.RLock()
 	defer r.mutex.RUnlock()
+	if r.dotNetCompatible {
+		return r.dotNetOwner(ci)
+	}
 
 	var owner *memberData
 	var key []byte
@@ -75,6 +89,28 @@ func (r *Rendezvous) GetMemberByClusterIdentity(ci *ClusterIdentity) *Member {
 	return owner.member
 }
 
+func (r *Rendezvous) dotNetOwner(identity *ClusterIdentity) *Member {
+	identityHash := dotNetMurmurHash2([]byte(identity.Identity))
+	var lastHost, owner *Member
+	var best uint32
+	hosts := 0
+	for _, node := range r.members {
+		if !node.member.HasKind(identity.Kind) {
+			continue
+		}
+		hosts++
+		lastHost = node.member
+		if score := node.dotNetHash ^ identityHash; score > best {
+			best, owner = score, node.member
+		}
+	}
+	// The .NET selector returns the only host even if its score is zero.
+	if hosts == 1 {
+		return lastHost
+	}
+	return owner
+}
+
 // GetByIdentity parses a combined kind/identity string and returns the member address.
 func (r *Rendezvous) GetByIdentity(identity string) string {
 	parts := strings.SplitN(identity, "/", 2)
@@ -94,11 +130,19 @@ func (r *Rendezvous) UpdateMembers(members Members) {
 	r.members = make([]*memberData, 0)
 
 	for _, m := range tmp.Members() {
-		keyBytes := []byte(m.Address()) // TODO: should be utf8 to match .net
-		r.members = append(r.members, &memberData{
-			member:    m,
-			hashBytes: keyBytes,
+		addressBytes := []byte(m.Address())
+		node := &memberData{member: m, hashBytes: addressBytes}
+		if r.dotNetCompatible {
+			node.dotNetHash = dotNetMurmurHash2(addressBytes)
+		}
+		r.members = append(r.members, node)
+	}
+	if r.dotNetCompatible {
+		order := dotNetCollators.Get().(*collate.Collator)
+		slices.SortStableFunc(r.members, func(a, b *memberData) int {
+			return order.Compare(a.hashBytes, b.hashBytes)
 		})
+		dotNetCollators.Put(order)
 	}
 }
 
