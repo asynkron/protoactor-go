@@ -12,6 +12,18 @@ the last allowed event. Do not retain cluster-specific sender/configuration in
 process-global mutable defaults. Gate expensive debug formatting on the logger's
 enabled level.
 
+Generated grain kinds created with an explicit factory must capture that factory
+per producer/actor. A later registration must not change earlier kinds or future
+activations. Keep legacy registration explicit and configure it before startup.
+Reject unknown method indexes with a caller-visible grain error while preserving
+original descriptor method numbers and kind names.
+
+Grain response callbacks belong to the actor's current request. Deferred replies
+and errors must execute through that request's ReenterAfter continuation so its
+message/sender is restored. Protect this with generated client/server tests that
+hold an operation, complete another request, and then release it; do not use
+sleeps to infer interleaving. See the grain generator's COMPATIBILITY.md.
+
 Hold topology locks only while selecting a consistent routing snapshot. Release
 them before waiting for activation or network responses. An address snapshot
 does not establish a distributed activation lease; preserve existing topology,

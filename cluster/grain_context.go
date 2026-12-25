@@ -4,6 +4,9 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 )
 
+// GrainContext adds virtual actor identity and cluster access to the actor context.
+// Like actor.Context, it belongs to the actor's current message turn. Deferred
+// replies must run through ReenterAfter to restore the original request's sender.
 type GrainContext interface {
 	actor.Context
 
@@ -32,9 +35,10 @@ func (g grainContextImpl) Cluster() *Cluster {
 	return g.cluster
 }
 
-func NewGrainContext(context actor.Context, identity *ClusterIdentity, cluster *Cluster) GrainContext {
+// NewGrainContext wraps ctx with the activation's identity and owning cluster.
+func NewGrainContext(ctx actor.Context, identity *ClusterIdentity, cluster *Cluster) GrainContext {
 	return &grainContextImpl{
-		Context: context,
+		Context: ctx,
 		ci:      identity,
 		cluster: cluster,
 	}
