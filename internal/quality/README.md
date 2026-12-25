@@ -11,6 +11,10 @@ total budget leaves room for those required phases; individual test deadlines,
 scenario sizes, failure handling and evidence requirements remain unchanged.
 Completion within 30 minutes still requires native verification; the retained
 canceled run is not passing acceptance evidence.
+The same former 15-minute aggregate budget canceled fk310 run
+`61f708f8-1b7c-4445-8e93-788b4f7131e2-build-dnu0xyadnu4w-quality` after
+successful race and root-module phases, only 30 seconds into the spawn-module
+phase. Such cancellation is incomplete acceptance, not a passing result.
 
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, grain artifact
 regeneration, race tests

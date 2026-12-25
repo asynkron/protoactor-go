@@ -227,6 +227,9 @@ func (r *results) runModule(module string, environment []string, profile string)
 }
 
 func (r *results) runGoTest(environment []string, args []string) error {
+	// Retain the active phase even when the native deadline interrupts a quiet
+	// test stream before a final report can be written.
+	started := time.Now()
 	before := r.Counts
 	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), environment...)
@@ -244,8 +247,8 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	err = r.collect(stdout, os.Stdout)
 	stdout.Close()
 	waitErr := cmd.Wait()
-	fmt.Printf("Go test finished: %q process_error=%v collection_error=%v tests=%d passed=%d failed=%d skipped=%d\n",
-		args, waitErr, err, r.Counts.Total-before.Total, r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped)
+	fmt.Printf("Go test finished: %q duration=%s process_error=%v collection_error=%v tests=%d passed=%d failed=%d skipped=%d\n",
+		args, time.Since(started), waitErr, err, r.Counts.Total-before.Total, r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped)
 	if err != nil {
 		return err
 	}
