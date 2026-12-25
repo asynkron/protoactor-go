@@ -1,3 +1,6 @@
+#if REMOTING_ONLY
+await RemotingInterop.RunAsync();
+#else
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
 using Proto;
@@ -151,3 +154,4 @@ sealed class StaticProvider(string[] kinds) : IClusterProvider
     public Task StartClientAsync(Cluster cluster) => Task.CompletedTask;
     public Task ShutdownAsync(bool graceful) => Task.CompletedTask;
 }
+#endif

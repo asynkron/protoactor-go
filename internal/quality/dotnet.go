@@ -44,7 +44,7 @@ func (r *results) runDotNetRemoting(environment []string) (err error) {
 		{"git", "init", "--quiet", source},
 		{"git", "-C", source, "fetch", "--quiet", "--depth=1", "https://github.com/asynkron/protoactor-dotnet.git", dotNetRevision},
 		{"git", "-C", source, "checkout", "--quiet", "--detach", dotNetRevision},
-		{"dotnet", "build", filepath.Join(fixture, "GossipInterop.csproj"), "-c", "Release", "--disable-build-servers", "-p:TargetFrameworks=net8.0", "-p:ProtoActorDotNetRoot=" + source},
+		{"dotnet", "build", filepath.Join(fixture, "GossipInterop.csproj"), "-c", "Release", "--disable-build-servers", "-p:TargetFrameworks=net8.0", "-p:RemotingOnly=true", "-p:ProtoActorDotNetRoot=" + source},
 	}
 	for _, command := range commands {
 		fmt.Printf("Go/.NET remoting prerequisite: %s (%s)\n", command[0], dotNetRevision)

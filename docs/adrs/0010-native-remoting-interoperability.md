@@ -18,6 +18,9 @@ select only remote.TestDotNetRemoting. Keep the existing cluster modes intact.
 Fetch Proto.Actor .NET commit
 `6a5706283022e865f0e490e85ec7a7c5f4f891e0` into an invocation-owned temporary
 checkout and build a temporary copy of the fixture against its net8.0 target.
+The canonical build sets `RemotingOnly=true`, selecting only the Proto.Remote
+project reference and direct entry point. Standalone cluster fixture builds keep
+their existing Proto.Cluster reference and modes.
 Use the Go candidate selected by canonical quality. Never substitute a moving
 .NET branch, a sibling worktree or a previously built fixture.
 

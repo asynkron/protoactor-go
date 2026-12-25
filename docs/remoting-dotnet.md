@@ -72,6 +72,8 @@ registries, custom serializers or every cluster feature interoperate.
 .NET commit above into an owned temporary checkout, copies the existing
 [gossip-dotnet fixture](../cluster/testdata/gossip-dotnet/README.md) source into
 that temporary area, and builds its .NET 8 target. It selects only
+the Proto.Remote dependency with `RemotingOnly=true`, avoiding compilation of
+the unused cluster fixture path. It executes
 `TestDotNetRemoting` under the `dotnet` tag in `./remote`. The fixture's new
 `remoting` mode starts no cluster. Required prerequisites are Git, a .NET SDK
 able to build net8.0, the .NET 8/ASP.NET Core runtime, and network access to

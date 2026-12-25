@@ -29,6 +29,9 @@ nonzero and zero request IDs, sender address restoration and senderless delivery
 with and without headers. Missing prerequisites or skipped execution fail quality.
 See [the revision-pinned comparison and runtime requirements](../../../docs/remoting-dotnet.md).
 
+The canonical build uses `-p:RemotingOnly=true` to reference Proto.Remote directly;
+ordinary builds retain the cluster modes and Proto.Cluster dependency.
+
 For standalone verifier execution after the build command above, set
 `PROTOACTOR_DOTNET_INTEROP_DLL` to the absolute path of
 `cluster/testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll`, then run:
