@@ -1,0 +1,15 @@
+// Same service and wire schema as Proto.Actor .NET's CodeGen.Tests/foo.proto
+// at 6a5706283022e865f0e490e85ec7a7c5f4f891e0; only go_package is added.
+syntax = "proto3";
+package Foo;
+option csharp_namespace = "Acme.OtherSystem.Foo";
+option go_package = "github.com/asynkron/protoactor-go/protobuf/protoc-gen-go-grain/test/dotnet;dotnetfixture";
+import "bar.proto";
+import "google/protobuf/empty.proto";
+
+service TestGrain {
+  rpc GetState (google.protobuf.Empty) returns (Bar.GetCurrentStateResponse) {}
+  rpc SendCommand (Bar.SomeCommand) returns (google.protobuf.Empty) {}
+  rpc RequestResponse (Bar.Query) returns (Bar.Response) {}
+  rpc NoParameterOrReturn (google.protobuf.Empty) returns (google.protobuf.Empty) {}
+}
