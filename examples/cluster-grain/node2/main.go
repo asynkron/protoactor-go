@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log/slog"
+	"os"
 
 	"cluster-grain/shared"
 
@@ -29,7 +30,7 @@ func main() {
 	system := actor.NewActorSystem()
 	provider, _ := consul.New()
 	lookup := disthash.New()
-	remoteConfig := remote.Configure("localhost", 0)
+	remoteConfig := remote.Configure("localhost", 0, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 	helloKind := shared.NewHelloKind(func() shared.Hello {
 		return &HelloGrain{}
 	}, 0)

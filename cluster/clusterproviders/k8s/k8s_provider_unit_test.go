@@ -57,14 +57,14 @@ func newClusterWithKinds(name, addr string, cp cluster.ClusterProvider, kinds ..
 	if err != nil {
 		panic(err)
 	}
-	remoteConfig := remote.Configure(host, port)
+	remoteConfig := remote.Configure(host, port, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
 	config := cluster.Configure(name, cp, disthash.New(), remoteConfig, cluster.WithKinds(kinds...))
 
 	system := actor.NewActorSystem()
 	c := cluster.New(system, config)
 	c.ActorSystem.ProcessRegistry.Address = addr
 	c.MemberList = cluster.NewMemberList(c)
-	c.Remote = remote.NewRemote(system, config.RemoteConfig)
+
 	return c
 }
 
@@ -134,7 +134,7 @@ func TestInit_ValidatesClusterNameKindsAndPort(t *testing.T) {
 	t.Run("invalid member port", func(t *testing.T) {
 		p, err := NewWithClient(client, WithNamespace("default"), WithPodName("pod-1"))
 		require.NoError(t, err)
-		remoteConfig := remote.Configure("127.0.0.1", 0)
+		remoteConfig := remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
 		config := cluster.Configure("my-cluster", p, disthash.New(), remoteConfig)
 		system := actor.NewActorSystem()
 		c := cluster.New(system, config)

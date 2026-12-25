@@ -113,14 +113,13 @@ func (l *fakeIdentityLookup) Setup(cluster *Cluster, _ []string, _ bool) {
 func (l *fakeIdentityLookup) Shutdown() {
 }
 
-func newClusterForTest(name string, cp ClusterProvider, opts ...ConfigOption) *Cluster {
+func newClusterForTest(name string, provider ClusterProvider, opts ...ConfigOption) *Cluster {
 	system := actor.NewActorSystem()
 	lookup := fakeIdentityLookup{}
-	cfg := Configure(name, cp, &lookup, remote.Configure("127.0.0.1", 0), opts...)
+	cfg := Configure(name, provider, &lookup, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), opts...)
 	c := New(system, cfg)
 
 	c.Config.RequestTimeoutTime = 1 * time.Second
-	c.Remote = remote.NewRemote(system, c.Config.RemoteConfig)
 	c.IdentityLookup = &lookup
 	return c
 }

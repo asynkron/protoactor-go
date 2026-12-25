@@ -12,6 +12,7 @@ import (
 	"go.opentelemetry.io/otel/metric"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 )
@@ -96,6 +97,13 @@ func (state *endpointWriter) initializeInternal() error {
 		}
 	}()
 	client := NewRemotingClient(conn)
+	if secret := state.remote.authenticationSecret; secret != "" {
+		// Copy metadata so other per-call headers and credentials keep their semantics.
+		outgoing, _ := metadata.FromOutgoingContext(ctx)
+		outgoing = outgoing.Copy()
+		outgoing.Set(authenticationMetadataKey, secret)
+		ctx = metadata.NewOutgoingContext(ctx, outgoing)
+	}
 	stream, err := client.Receive(ctx, state.config.CallOptions...)
 	if err != nil {
 		state.remote.Logger().Error("EndpointWriter failed to create receive stream", slog.String("address", state.address), slog.Any("error", err))

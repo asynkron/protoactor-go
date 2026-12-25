@@ -22,25 +22,36 @@ var extensionID = extensions.NextExtensionID()
 
 // Remote enables communication between actors across network boundaries.
 type Remote struct {
-	actorSystem    *actor.ActorSystem
-	s              *grpc.Server
-	edpReader      *endpointReader
-	edpManager     *endpointManager
-	config         *Config
-	kindsMu        sync.RWMutex
-	kinds          map[string]*actor.Props
-	blocklist      *BlockList
-	metrics        *remotemetrics.RemoteMetrics
-	metricsEnabled bool
+	actorSystem          *actor.ActorSystem
+	s                    *grpc.Server
+	edpReader            *endpointReader
+	edpManager           *endpointManager
+	config               *Config
+	authenticationSecret string
+	kindsMu              sync.RWMutex
+	kinds                map[string]*actor.Props
+	blocklist            *BlockList
+	metrics              *remotemetrics.RemoteMetrics
+	metricsEnabled       bool
 }
 
 // NewRemote creates a new Remote extension for the given actor system.
+// It panics if an endpoint is already configured for that actor system.
 func NewRemote(actorSystem *actor.ActorSystem, config *Config) *Remote {
+	if config.authenticationSecret != "" {
+		if err := config.ValidateAuthentication(); err != nil {
+			panic(err)
+		}
+	}
+	if GetRemote(actorSystem) != nil {
+		panic("remoting is already configured for this actor system")
+	}
 	r := &Remote{
-		actorSystem: actorSystem,
-		config:      config,
-		kinds:       make(map[string]*actor.Props),
-		blocklist:   NewBlockList(),
+		actorSystem:          actorSystem,
+		config:               config,
+		authenticationSecret: config.authenticationSecret,
+		kinds:                make(map[string]*actor.Props),
+		blocklist:            NewBlockList(),
 	}
 	for k, v := range config.Kinds {
 		r.kinds[k] = v

@@ -14,7 +14,7 @@ import (
 
 func TestMemberList_Broadcast(t *testing.T) {
 	system := actor.NewActorSystem()
-	config := cluster.Configure("my-cluster", New(), disthash.New(), remote.Configure("127.0.0.1", 0))
+	config := cluster.Configure("my-cluster", New(), disthash.New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := cluster.New(system, config)
 
 	// Discovery may retry after StartMember returns. Wait for our own join before broadcasting.

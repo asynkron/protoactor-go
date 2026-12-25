@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"log"
+	"os"
 	"time"
 
 	"github.com/asynkron/protoactor-go/cluster/identitylookup/disthash"
@@ -68,7 +69,7 @@ func main() {
 	port := flag.Int("port", 0, "")
 	flag.Parse()
 	system := actor.NewActorSystem()
-	remoteConfig := remote.Configure("127.0.0.1", *port)
+	remoteConfig := remote.Configure("127.0.0.1", *port, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 	helloKind := shared.NewHelloKind(func() shared.Hello { return &HelloGrain{} }, 0, actor.WithReceiverMiddleware(Logger))
 
 	provider, _ := consul.New()

@@ -74,7 +74,7 @@ func startNode(port int, provider string, timeout time.Duration) {
 		panic(err)
 	}
 
-	remoteCfg := remote.Configure("127.0.0.1", port)
+	remoteCfg := remote.Configure("127.0.0.1", port, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")))
 	cfg := cluster.Configure("cluster-restartgracefully", cp, id, remoteCfg, cluster.WithKinds(shared.GetCalculatorKind()))
 	_cluster = cluster.New(system, cfg)
 	_cluster.StartMember()

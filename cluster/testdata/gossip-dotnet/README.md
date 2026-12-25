@@ -19,6 +19,15 @@ go test -tags=dotnet ./cluster -run '^TestDotNetLoopback$' -count=1 -v
 The default Go suite uses fixed wire messages and hash values from the same
 revision. It runs without a .NET installation.
 
+The fixture supplies the public test-only remoting token on outbound streams so
+the authenticated Go peer admits its traffic. It binds only to loopback; the
+fixture's .NET listener does not implement production admission. See the
+[cluster security and migration guide](../../../docs/security/cluster-remoting.md)
+before connecting an external runtime in a deployment. The pinned runtime's
+[RemoteConfig.CallOptions](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Remote/RemoteConfig.cs)
+provides the outbound gRPC metadata hook. This fixture migration has no separate
+cross-runtime acceptance receipt in the ordinary Go quality gate.
+
 ## Cluster requests
 
 The same fixture also exercises a cold cluster activation followed by a

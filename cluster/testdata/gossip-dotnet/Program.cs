@@ -1,5 +1,6 @@
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
+using Grpc.Core;
 using Proto;
 using Proto.Cluster;
 using Proto.Cluster.Partition;
@@ -25,7 +26,14 @@ if (hostsEcho)
     }));
 }
 var system = new ActorSystem()
-    .WithRemote(RemoteConfig.BindToLocalhost())
+    .WithRemote(RemoteConfig.BindToLocalhost() with
+    {
+        // Public loopback-only fixture credential, shared with the Go tests.
+        CallOptions = new CallOptions(headers: new Metadata
+        {
+            { "protoactor-remoting-token", "test-only-cluster-secret-000000000000" }
+        })
+    })
     .WithCluster(config);
 var cluster = system.Cluster();
 await cluster.StartMemberAsync();

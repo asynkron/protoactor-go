@@ -116,9 +116,8 @@ func TestInformer_GetMemberStateDeltaDoesNotAliasCommittedOffsets(t *testing.T) 
 func TestGossipActor_RejectsUnknownMemberAndForgedTopology(t *testing.T) {
 	sys := actor.NewActorSystem()
 	t.Cleanup(sys.Shutdown)
-	cfg := Configure("test-cluster", nil, nil, remote.Configure("127.0.0.1", 0))
+	cfg := Configure("test-cluster", nil, nil, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := New(sys, cfg)
-	c.Remote = remote.NewRemote(sys, cfg.RemoteConfig)
 
 	ga := NewGossipActor(time.Second, sys.ID, c.GetBlockedMembers, 3, 10, sys)
 	pid := sys.Root.Spawn(actor.PropsFromProducer(func() actor.Actor { return ga }))
@@ -172,9 +171,9 @@ func TestGossipActor_RejectsUnknownMemberAndForgedTopology(t *testing.T) {
 func TestMemberList_NeverBlocksSelfFromGossipTopology(t *testing.T) {
 	sys := actor.NewActorSystem()
 	t.Cleanup(sys.Shutdown)
-	cfg := Configure("test-cluster", nil, nil, remote.Configure("127.0.0.1", 0))
+	cfg := Configure("test-cluster", nil, nil, remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := New(sys, cfg)
-	c.Remote = remote.NewRemote(sys, cfg.RemoteConfig)
+
 	defer c.MemberList.stopMemberList()
 
 	topAny, err := anypb.New(&ClusterTopology{

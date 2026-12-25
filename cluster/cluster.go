@@ -42,12 +42,18 @@ type Cluster struct {
 
 var _ extensions.Extension = &Cluster{}
 
-// New creates and registers a cluster extension for actorSystem.
+// New creates and registers a cluster extension and its remoting endpoint.
+// It panics before creating services if remoting authentication is missing or
+// invalid, or if the actor system already has a remoting endpoint.
 func New(actorSystem *actor.ActorSystem, config *Config) *Cluster {
+	if err := config.RemoteConfig.ValidateAuthentication(); err != nil {
+		panic(err)
+	}
 	c := &Cluster{
 		ActorSystem: actorSystem,
 		Config:      config,
 		kinds:       map[string]*ActivatedKind{},
+		Remote:      remote.NewRemote(actorSystem, config.RemoteConfig),
 	}
 	actorSystem.Extensions.Register(c)
 
@@ -124,12 +130,11 @@ func (c *Cluster) GetBlockedMembers() set.Set[string] {
 
 // StartMember starts remoting and joins the cluster as a member.
 func (c *Cluster) StartMember() {
+	c.requireAuthenticatedRemote()
 	cfg := c.Config
-	c.Remote = remote.NewRemote(c.ActorSystem, c.Config.RemoteConfig)
 
 	c.initKinds()
 
-	// TODO: make it possible to become a cluster even if remoting is already started
 	c.Remote.Start()
 
 	address := c.ActorSystem.Address()
@@ -165,8 +170,8 @@ func (c *Cluster) GetClusterKinds() []string {
 
 // StartClient starts a client that can locate actors without hosting kinds.
 func (c *Cluster) StartClient() {
+	c.requireAuthenticatedRemote()
 	cfg := c.Config
-	c.Remote = remote.NewRemote(c.ActorSystem, c.Config.RemoteConfig)
 
 	c.Remote.Start()
 
@@ -181,6 +186,12 @@ func (c *Cluster) StartClient() {
 	}
 	c.providerStarted = true
 	c.PubSub.Start()
+}
+
+func (c *Cluster) requireAuthenticatedRemote() {
+	if !c.Remote.AuthenticationEnabled() || c.Remote != remote.GetRemote(c.ActorSystem) {
+		panic("cluster members and clients require their own authenticated remoting endpoint")
+	}
 }
 
 // Shutdown stops the provider, routing and remoting once. Graceful members

@@ -67,7 +67,7 @@ func startNode() *cluster.Cluster {
 	}
 	lookup := disthash.New()
 
-	config := remote.Configure(host, port, remote.WithAdvertisedHost(advertisedHost))
+	config := remote.Configure(host, port, remote.WithAuthentication(os.Getenv("PROTOACTOR_CLUSTER_SECRET")), remote.WithAdvertisedHost(advertisedHost))
 
 	props := actor.PropsFromFunc(helloGrainReceive)
 	helloKind := cluster.NewKind("helloKind", props)

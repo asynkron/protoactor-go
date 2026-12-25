@@ -161,7 +161,6 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 		_, added := system.ProcessRegistry.Add(receiver, id)
 		require.True(t, added)
 	}
-	reader := newEndpointReader(&Remote{actorSystem: system})
 	batch := &MessageBatch{
 		Targets:   []string{"first-target", "last-target"},
 		TypeNames: []string{"unused.Type", "remote.ActorPidRequest"},
@@ -178,14 +177,14 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 				MessageData: []byte(`{"name":"four","kind":"worker"}`)},
 		},
 	}
-	require.NoError(t, reader.onMessageBatch(batch))
 	// An absent sender table is also valid when the envelope uses sender zero.
-	require.NoError(t, reader.onMessageBatch(&MessageBatch{
+	senderless := &MessageBatch{
 		Targets: []string{"first-target"}, TypeNames: []string{"remote.ActorPidRequest"},
 		Envelopes: []*MessageEnvelope{{SerializerId: 1,
 			MessageHeader: &MessageHeader{HeaderData: map[string]string{"trace": "five"}},
 			MessageData:   []byte(`{"name":"five","kind":"worker"}`)}},
-	}))
+	}
+	receiveAuthenticatedBatches(t, system, batch, senderless, &MessageBatch{})
 	require.Len(t, receiver.deliveries, 5)
 
 	want := []struct {
@@ -224,7 +223,6 @@ func TestEndpointReaderDeliversBatchMetadata(t *testing.T) {
 	}
 	assert.Zero(t, batch.Senders[0].RequestId, "per-envelope requests must not mutate the sender table")
 	assert.Zero(t, batch.Senders[1].RequestId)
-	require.NoError(t, reader.onMessageBatch(&MessageBatch{}), "empty batches are harmless")
 }
 
 func TestEndpointReaderRestoresDotNetSenderAddress(t *testing.T) {

@@ -22,6 +22,10 @@ See the [project roadmap](ROADMAP.md) for the current Now and Next priorities.
 The C# implementation can be found
 here [https://github.com/asynkron/protoactor-dotnet](https://github.com/asynkron/protoactor-dotnet)
 
+Cluster members and clients require remoting authentication. See the
+[configuration, transport security and migration guide](docs/security/cluster-remoting.md)
+before upgrading or running cluster examples.
+
 ## Design principles:
 
 **Minimalistic API** -

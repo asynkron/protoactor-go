@@ -12,10 +12,10 @@ import (
 
 func lifecycleCluster(p *Provider) *cluster.Cluster {
 	system := actor.NewActorSystem()
-	config := cluster.Configure("lifecycle", p, nil, remote.Configure("127.0.0.1", 8000))
+	config := cluster.Configure("lifecycle", p, nil, remote.Configure("127.0.0.1", 8000, remote.WithAuthentication("test-only-cluster-secret-000000000000")))
 	c := cluster.New(system, config)
 	system.ProcessRegistry.Address = "127.0.0.1:8000"
-	c.Remote = remote.NewRemote(system, config.RemoteConfig)
+
 	return c
 }
 

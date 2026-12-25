@@ -25,7 +25,7 @@ func TestPlacementActor_HardeningAndSpoofProtection(t *testing.T) {
 		"test-cluster",
 		provider,
 		lookup,
-		remote.Configure("127.0.0.1", 0),
+		remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")),
 		cluster.WithKinds(cluster.NewKind("worker", kindProps)),
 	)
 	c := cluster.New(sys, cfg)

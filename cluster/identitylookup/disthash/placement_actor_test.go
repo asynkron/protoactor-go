@@ -16,7 +16,7 @@ func TestPlacementActorTermination(t *testing.T) {
 	system := actor.NewActorSystem()
 	provider := test.NewTestProvider(test.NewInMemAgent())
 	kind := cluster.NewKind("worker", actor.PropsFromFunc(func(actor.Context) {}))
-	config := cluster.Configure("termination-test", provider, New(), remote.Configure("127.0.0.1", 0), cluster.WithKinds(kind))
+	config := cluster.Configure("termination-test", provider, New(), remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), cluster.WithKinds(kind))
 	c := cluster.New(system, config)
 	c.StartMember()
 	t.Cleanup(func() { c.Shutdown(true) })

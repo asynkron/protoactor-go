@@ -41,7 +41,7 @@ func (suite *ZookeeperTestSuite) start(name string, opts ...cluster.ConfigOption
 	}
 	cp, err := New([]string{endpoint})
 	suite.Require().NoError(err)
-	remoteConfig := remote.Configure("localhost", 0)
+	remoteConfig := remote.Configure("localhost", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000"))
 	config := cluster.Configure(name, cp, disthash.New(), remoteConfig, opts...)
 	system := actor.NewActorSystem()
 	// Subscribe before startup so neither node can publish readiness before its

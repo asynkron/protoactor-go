@@ -130,7 +130,7 @@ func startGoInteropMember(t *testing.T, hostEcho bool) (*cluster.Cluster, *clust
 		options = append(options, cluster.WithKinds(cluster.NewKind("go-echo", echo)))
 	}
 	config := cluster.Configure("interop", test.NewTestProvider(test.NewInMemAgent()), NewDotNetCompatible(),
-		remote.Configure("127.0.0.1", 0), options...)
+		remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), options...)
 	member := cluster.New(system, config)
 	member.StartMember()
 	t.Cleanup(func() { member.Shutdown(false) })
