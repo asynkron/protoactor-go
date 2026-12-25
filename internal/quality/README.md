@@ -19,6 +19,9 @@ Quality also builds the existing Go/.NET fixture against Proto.Actor .NET
 The source checkout and copied fixture/build outputs live in an owned temporary
 directory removed after the phase. The regular root tests remain unchanged;
 this extra phase starts no cluster and selects no activation/failover tests.
+The independent direct-remoting phase runs alongside the Go suites within the
+same quality process, using allocated loopback ports and a private test report.
+It is joined before baseline/profile work; only then are its results merged.
 Failure to fetch, build, execute exactly one passing live case, or clean up
 fails quality. Its unique test result joins the existing Go test evidence.
 See [Go / .NET remoting compatibility](../../docs/remoting-dotnet.md).

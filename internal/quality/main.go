@@ -115,6 +115,12 @@ func (r *results) run(environment []string) error {
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
 	var problems []error
+	// The direct peer uses allocated loopback ports and no cluster services.
+	// Overlap its independent setup/execution with Go acceptance, but keep its
+	// report private until the join so counters and observations have one writer.
+	var interopReport results
+	interopDone := make(chan error, 1)
+	go func() { interopDone <- interopReport.runDotNetRemoting(environment) }()
 	// Keep race acceptance at mailbox, actor, tracing middleware, event probe, and scheduler
 	// ownership boundaries. Separate counts avoid duplicate test identities.
 	var raceReport results
@@ -140,9 +146,15 @@ func (r *results) run(environment []string) error {
 			problems = append(problems, fmt.Errorf("module %s: %w", module, err))
 		}
 	}
-	if err := r.runDotNetRemoting(environment); err != nil {
+	if err := <-interopDone; err != nil {
 		problems = append(problems, fmt.Errorf("Go/.NET remoting: %w", err))
 	}
+	r.Counts.Total += interopReport.Counts.Total
+	r.Counts.Passed += interopReport.Counts.Passed
+	r.Counts.Failed += interopReport.Counts.Failed
+	r.Counts.Skipped += interopReport.Counts.Skipped
+	r.Failures = append(r.Failures, interopReport.Failures...)
+	r.Observations = append(r.Observations, interopReport.Observations...)
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}

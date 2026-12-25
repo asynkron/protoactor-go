@@ -29,6 +29,13 @@ runtime, fetch/build access, skipped execution and cleanup errors fail the
 gate. Preserve ordinary lint, Consul-backed full tests and Go-only reader/writer
 coverage. No additional Faktorial recipe or agent-session quality run is used.
 
+Run the independent direct-remoting phase alongside the Go suites inside the
+same quality process. It owns allocated loopback ports, temporary source/build
+outputs and a private result report. Join it before baseline/profile work and
+merge its observations only after completion, preserving one writer per report.
+Errors and cleanup failures still fail the gate. This overlaps prerequisite
+work without skipping checks or extending the native execution budget.
+
 ## Consequences
 
 Full quality now requires Git, a net8.0-capable SDK, the .NET 8/ASP.NET Core
