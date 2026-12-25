@@ -65,7 +65,11 @@ func (state *endpointWriter) initialize(_ actor.Context) {
 		case <-time.After(2 * time.Second):
 		}
 	}
-	state.remote.actorSystem.EventStream.Publish(&EndpointTerminatedEvent{Address: state.address})
+	state.publishTermination()
+}
+
+func (state *endpointWriter) publishTermination() {
+	state.remote.actorSystem.EventStream.Publish(&EndpointTerminatedEvent{Address: state.address, endpoint: state.lazy})
 }
 
 func (state *endpointWriter) initializeInternal() error {
@@ -152,10 +156,10 @@ func (state *endpointWriter) initializeInternal() error {
 		default: // DisconnectRequest
 			state.remote.Logger().Info("EndpointWriter got DisconnectRequest from remote", slog.String("address", state.address))
 		}
-		state.remote.actorSystem.EventStream.Publish(&EndpointTerminatedEvent{Address: state.address})
+		state.publishTermination()
 	}()
 
-	connected := &EndpointConnectedEvent{Address: state.address}
+	connected := &EndpointConnectedEvent{Address: state.address, endpoint: state.lazy}
 	state.remote.actorSystem.EventStream.Publish(connected)
 
 	if state.remote.metricsEnabled {
@@ -289,8 +293,11 @@ func (state *endpointWriter) sendEnvelopes(messages []interface{}, ctx actor.Con
 	}
 
 	if err != nil {
-		ctx.Stash()
 		state.remote.Logger().Debug("gRPC Failed to send", slog.String("address", state.address), slog.Any("error", err))
+		// The batch may already have reached the peer. Do not replay it. Retire
+		// this endpoint before local cleanup cancels the receive loop, which
+		// deliberately ignores locally cancelled streams.
+		state.publishTermination()
 		ctx.Stop(ctx.Self())
 	}
 }
