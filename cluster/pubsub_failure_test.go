@@ -15,8 +15,12 @@ import (
 
 func TestPubSubDeliveryFailurePersistsCleanup(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		node := newClusterForTest(t.Name(), nil)
-		system, root := node.ActorSystem, node.ActorSystem.Root
+		// This case owns delivery failures, not dead-letter log rate policy.
+		// Keep real dead-letter responses without a logging ticker that can
+		// outlive the synctest bubble after the slow subscriber's late reply.
+		system := actor.NewActorSystem(actor.WithDeadLetterThrottleInterval(0))
+		node := New(system, Configure(t.Name(), nil, nil, nil))
+		root := system.Root
 		t.Cleanup(system.Shutdown)
 		store := &pubsubSubscriptionStore{}
 		topic := root.Spawn(WithClusterIdentity(actor.PropsFromProducer(func() actor.Actor {

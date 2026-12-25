@@ -134,3 +134,22 @@ requirements; failures or unavailable services remain failures/unknowns, not
 passing claims. There are no separate code-proof script obligations.
 
 There is no Faktorial Runtime Notes section in the assigned task.
+
+## Verification repair
+
+Native quality run
+`0876f6a8-5bcf-4a8b-91db-e4c59906c682-build-dntuvsh7ji4g-quality`
+on `85421abc283504bc227a4dd73d3f2f5a9fac07ae` failed in
+`TestPubSubDeliveryFailurePersistsCleanup`: after its assertions, synctest
+reported a blocked dead-letter logging throttle goroutine. The slow subscriber's
+late response correctly reached an expired future and started another log timer.
+The panic also left unrelated paused cluster tests without terminal results.
+
+The fixture now constructs its actor system with the existing zero
+DeadLetterThrottleInterval option. Dead-letter responses, real topic/delivery
+actors, the virtual subscriber timeout and persisted cleanup assertions remain
+unchanged. Log rate policy is outside this test's contract; no test is deleted
+or product failure behavior mocked. Production configuration is unchanged.
+The retained log includes lint warnings and passing race/386 phases, but no
+complete cluster or overall quality acceptance. The repair requires ordinary
+native run-quality; no agent-session test run is claimed.
