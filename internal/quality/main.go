@@ -36,6 +36,7 @@ type results struct {
 	Counts       counts        `json:"counts"`
 	Failures     []testID      `json:"failures,omitempty"`
 	Observations []observation `json:"observations"`
+	diagnostics  failureOutput
 }
 
 type failureOutput struct {
@@ -49,6 +50,12 @@ func (o *failureOutput) write(text string, limit int) {
 		o.text.Next(excess)
 		o.omitted += excess
 	}
+}
+
+// Write retains a bounded tail of failure diagnostics for final error reporting.
+func (o *failureOutput) Write(data []byte) (int, error) {
+	o.write(string(data), 16*1024)
+	return len(data), nil
 }
 
 func (o *failureOutput) log(log io.Writer, id testID) {
@@ -242,6 +249,7 @@ func (r *results) runGoTest(environment []string, args []string) error {
 // Package events delimit the stream but never count as tests. A build or
 // package failure without a failed test cannot be compared to a test baseline.
 func (r *results) collect(input io.Reader, log io.Writer) error {
+	log = io.MultiWriter(log, &r.diagnostics)
 	before := r.Counts.Total
 	decoder := json.NewDecoder(input)
 	type packageRun struct {

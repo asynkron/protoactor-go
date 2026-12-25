@@ -82,6 +82,9 @@ successful test output is discarded. Unattributed package diagnostics retain a
 64 KiB tail, and an abrupt package failure also prints active-test diagnostics.
 Omitted byte counts explicitly identify truncated diagnostics. This changes
 logging only; incomplete streams and race failures still fail the gate.
+The direct-remoting phase also appends its retained failure diagnostics to its
+final error after profile work. This copy is capped at 16 KiB with an omitted
+byte count so later verbose profile evidence cannot hide the assertion cause.
 
 The runner first probes dedicated local test services: Consul must have an
 elected leader at `127.0.0.1:8500`, etcd must report healthy at

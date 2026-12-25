@@ -14,6 +14,13 @@ import (
 // runDotNetRemoting is part of native quality, never an agent-session proof.
 // Source and build outputs belong to this invocation's temporary directory.
 func (r *results) runDotNetRemoting(environment []string) (err error) {
+	// Profiles run after this phase and can displace its immediate FAIL line
+	// from retained native logs. Repeat bounded diagnostics in the final error.
+	defer func() {
+		if err != nil && r.diagnostics.text.Len() > 0 {
+			err = fmt.Errorf("%w\nretained remoting diagnostics (omitted_bytes=%d): %s", err, r.diagnostics.omitted, r.diagnostics.text.String())
+		}
+	}()
 	if _, err := exec.LookPath("dotnet"); err != nil {
 		return fmt.Errorf(".NET 8 SDK/runtime required for live remoting acceptance: %w", err)
 	}
