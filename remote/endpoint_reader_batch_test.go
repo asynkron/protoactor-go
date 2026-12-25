@@ -1,12 +1,80 @@
 package remote
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+type rejectedRoot struct{}
+
+// Deserialize rejects this root representation after the wire codec succeeds.
+func (*rejectedRoot) Deserialize() (RootSerializable, error) {
+	return nil, errors.New("root conversion rejected")
+}
+
+type rejectedRootSerializer struct{}
+
+// Deserialize supplies the independently failing root conversion fixture.
+func (rejectedRootSerializer) Deserialize(string, []byte) (interface{}, error) {
+	return &rejectedRoot{}, nil
+}
+
+// Serialize is unused by this inbound-only fixture.
+func (rejectedRootSerializer) Serialize(interface{}) ([]byte, error) {
+	return nil, errors.New("inbound-only serializer")
+}
+
+// GetTypeName is unused by this inbound-only fixture.
+func (rejectedRootSerializer) GetTypeName(interface{}) (string, error) {
+	return "test.rejectedRoot", nil
+}
+
+func TestEndpointReaderContinuesAfterCodecFailure(t *testing.T) {
+	RegisterSerializer(rejectedRootSerializer{})
+	rootSerializerID := int32(len(*serializersSnapshot.Load()) - 1)
+	for _, test := range []struct {
+		name, typeName string
+		serializerID   int32
+		data           []byte
+	}{
+		{"invalid protobuf", "remote.ActorPidRequest", 0, []byte{0xff}},
+		{"unknown protobuf type", "unknown.Type", 0, nil},
+		{"invalid JSON", "remote.ActorPidRequest", 1, []byte(`{`)},
+		{"invalid serializer", "remote.ActorPidRequest", -1, nil},
+		{"root conversion", "test.rejectedRoot", rootSerializerID, nil},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			system := actor.NewActorSystem()
+			t.Cleanup(system.Shutdown)
+			receiver := &batchReceiver{}
+			_, added := system.ProcessRegistry.Add(receiver, "target")
+			require.True(t, added)
+			reader := newEndpointReader(&Remote{actorSystem: system})
+			batch := &MessageBatch{
+				Targets: []string{"target"}, TypeNames: []string{"remote.ActorPidRequest", test.typeName},
+				Envelopes: []*MessageEnvelope{
+					{SerializerId: 1, MessageData: []byte(`{"name":"before"}`)},
+					{TypeId: 1, SerializerId: test.serializerID, MessageData: test.data},
+					{SerializerId: 1, MessageData: []byte(`{"name":"after"}`),
+						MessageHeader: &MessageHeader{HeaderData: map[string]string{"trace": "preserved"}}},
+				},
+			}
+			require.NoError(t, reader.onMessageBatch(batch))
+			require.Len(t, receiver.deliveries, 2)
+			_, before, _ := actor.UnwrapEnvelope(receiver.deliveries[0].message)
+			require.IsType(t, &ActorPidRequest{}, before)
+			require.Equal(t, "before", before.(*ActorPidRequest).Name)
+			header, after, _ := actor.UnwrapEnvelope(receiver.deliveries[1].message)
+			require.IsType(t, &ActorPidRequest{}, after)
+			require.Equal(t, "after", after.(*ActorPidRequest).Name)
+			require.Equal(t, "preserved", header.Get("trace"))
+		})
+	}
+}
 
 // batchDelivery records the receiving process boundary without an actor mailbox
 // or network, so rejection, delivery order and metadata need no timing assumptions.
