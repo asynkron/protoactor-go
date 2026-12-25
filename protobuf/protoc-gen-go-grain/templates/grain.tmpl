@@ -1,7 +1,8 @@
 {{ $service := . }}
 var x{{ $service.Name }}Factory func() {{ $service.Name }}
 
-// {{ $service.Name }}Factory produces a {{ $service.Name }}
+// {{ $service.Name }}Factory registers the legacy factory used by Get{{ $service.Name }}Kind.
+// Register it before starting actors. New{{ $service.Name }}Kind owns its factory independently.
 func {{ $service.Name }}Factory(factory func() {{ $service.Name }}) {
 	x{{ $service.Name }}Factory = factory
 }
@@ -28,11 +29,11 @@ func Get{{ $service.Name }}Kind(opts ...actor.PropsOption) *cluster.Kind {
 	return kind
 }
 
-// Get{{ $service.Name }}Kind instantiates a new cluster.Kind for {{ $service.Name }}
+// New{{ $service.Name }}Kind creates a kind with its own factory and receive timeout.
 func New{{ $service.Name }}Kind(factory func() {{ $service.Name }}, timeout time.Duration, opts ...actor.PropsOption) *cluster.Kind {
-	x{{ $service.Name }}Factory = factory
 	props := actor.PropsFromProducer(func() actor.Actor {
 		return &{{ $service.Name }}Actor{
+			factory: factory,
 			Timeout: timeout,
 		}
 	}, opts...)
@@ -47,6 +48,8 @@ type {{ $service.Name }} interface {
 	ReceiveDefault(ctx cluster.GrainContext)
 	{{- range $method := .Methods }}
 	{{ if $method.Options.Reenterable -}}
+	// {{ $method.Name }} replies once, either immediately or from ctx.ReenterAfter.
+	// Deferred respond and onError callbacks must run on the original actor turn's continuation.
 	{{ $method.Name }}(req *{{ $method.Input }}, respond func(*{{ $method.Output }}), onError func(error), ctx cluster.GrainContext) error
 	{{- else -}}
 	{{ $method.Name }}(req *{{ $method.Input }}, ctx cluster.GrainContext) (*{{ $method.Output }}, error)
@@ -61,32 +64,32 @@ type {{ $service.Name }}GrainClient struct {
 }
 {{ range $method := .Methods}}
 {{ if $method.Options.Future -}}
-// {{ $method.Name }}Future return a future for the execution of {{ $method.Name }} on the cluster
-func (g *{{ $service.Name }}GrainClient) {{ $method.Name }}Future(r *{{ $method.Input }}, opts ...cluster.GrainCallOption) (actor.Future, error) {
-	bytes, err := proto.Marshal(r)
+// {{ $method.Name }}Future returns a future for the execution of {{ $method.Name }} on the cluster.
+func (g *{{ $service.Name }}GrainClient) {{ $method.Name }}Future(request *{{ $method.Input }}, opts ...cluster.GrainCallOption) (actor.Future, error) {
+	messageData, err := proto.Marshal(request)
 	if err != nil {
 		return nil, err
 	}
 
-	reqMsg := &cluster.GrainRequest{MethodIndex: {{ $method.Index }}, MessageData: bytes}
-        f, err := g.cluster.RequestFuture(g.Identity, "{{ $service.Name }}", reqMsg, opts...)
+	reqMsg := &cluster.GrainRequest{MethodIndex: {{ $method.Index }}, MessageData: messageData}
+        future, err := g.cluster.RequestFuture(g.Identity, "{{ $service.Name }}", reqMsg, opts...)
         if err != nil {
                 return nil, fmt.Errorf("error request future: %w", err)
         }
 
-        return f, nil
+        return future, nil
 }
 {{ end }}
 // {{ $method.Name }} requests the execution on to the cluster with CallOptions
-func (g *{{ $service.Name }}GrainClient) {{ $method.Name }}(r *{{ $method.Input }}, opts ...cluster.GrainCallOption) (*{{ $method.Output }}, error) {
+func (g *{{ $service.Name }}GrainClient) {{ $method.Name }}(request *{{ $method.Input }}, opts ...cluster.GrainCallOption) (*{{ $method.Output }}, error) {
 	if g.cluster.Config.RequestLog {
-		g.cluster.Logger().Info("Requesting", slog.String("identity", g.Identity), slog.String("kind", "{{ $service.Name }}"), slog.String("method", "{{ $method.Name }}"), slog.Any("request", r))
+		g.cluster.Logger().Info("Requesting", slog.String("identity", g.Identity), slog.String("kind", "{{ $service.Name }}"), slog.String("method", "{{ $method.Name }}"), slog.Any("request", request))
 	}
-	bytes, err := proto.Marshal(r)
+	messageData, err := proto.Marshal(request)
 	if err != nil {
 		return nil, err
 	}
-	reqMsg := &cluster.GrainRequest{MethodIndex: {{ $method.Index }}, MessageData: bytes}
+	reqMsg := &cluster.GrainRequest{MethodIndex: {{ $method.Index }}, MessageData: messageData}
 	resp, err := g.cluster.Request(g.Identity, "{{ $service.Name }}", reqMsg, opts...)
 	if err != nil {
 		return nil, fmt.Errorf("error request: %w", err)
@@ -108,6 +111,7 @@ func (g *{{ $service.Name }}GrainClient) {{ $method.Name }}(r *{{ $method.Input 
 type {{ $service.Name }}Actor struct {
 	ctx     cluster.GrainContext
 	inner   {{ $service.Name }}
+	factory func() {{ $service.Name }}
 	Timeout time.Duration
 }
 
@@ -117,7 +121,11 @@ func (a *{{ $service.Name }}Actor) Receive(ctx actor.Context) {
 	case *actor.Started: //pass
 	case *cluster.ClusterInit:
 		a.ctx = cluster.NewGrainContext(ctx, msg.Identity, msg.Cluster)
-		a.inner = x{{ $service.Name }}Factory()
+		factory := a.factory
+		if factory == nil {
+			factory = x{{ $service.Name }}Factory
+		}
+		a.inner = factory()
 		a.inner.Init(a.ctx)
 
 		if a.Timeout > 0 {
@@ -148,7 +156,7 @@ func (a *{{ $service.Name }}Actor) Receive(ctx actor.Context) {
 			{{ if $method.Options.Reenterable -}}
 			err = a.inner.{{ $method.Name }}(req, respond[*{{ $method.Output }}](a.ctx), a.onError, a.ctx)
 			{{ else }}
-			r0, err := a.inner.{{ $method.Name }}(req, a.ctx)
+			response, err := a.inner.{{ $method.Name }}(req, a.ctx)
 			{{ end -}}
 			if err != nil {
 				resp := cluster.FromError(err)
@@ -156,9 +164,12 @@ func (a *{{ $service.Name }}Actor) Receive(ctx actor.Context) {
 				return
 			}
 			{{ if not $method.Options.Reenterable -}}
-			ctx.Respond(r0)
+			ctx.Respond(response)
 			{{ end -}}
 		{{ end -}}
+		default:
+			ctx.Respond(cluster.NewGrainErrorResponsef(cluster.ErrorReason_UNIMPLEMENTED,
+				"unknown {{ $service.Name }} method index %d", msg.MethodIndex))
 		}
 	default:
 		a.inner.ReceiveDefault(a.ctx)

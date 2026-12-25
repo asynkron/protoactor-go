@@ -16,7 +16,7 @@ type messageAndSender struct {
 }
 
 // TestProbe is an actor used in tests to intercept and assert on messages.
-// It stores every incoming message along with its sender.
+// It stores every incoming message after initial startup along with its sender.
 type TestProbe struct {
 	mailbox      chan messageAndSender
 	ctx          actor.Context
@@ -56,14 +56,16 @@ func (tp *TestProbe) ExpectEmpty(timeout time.Duration) error {
 
 // Receive implements actor.Actor. It records all messages after initialization.
 func (tp *TestProbe) Receive(ctx actor.Context) {
-	switch ctx.Message().(type) {
-	case *actor.Started:
+	if _, started := ctx.Message().(*actor.Started); started {
 		tp.mu.Lock()
-		tp.ctx = ctx
+		if tp.ctx == nil {
+			tp.ctx = ctx
+			tp.mu.Unlock()
+			return
+		}
 		tp.mu.Unlock()
-	default:
-		tp.mailbox <- messageAndSender{message: ctx.Message(), sender: ctx.Sender()}
 	}
+	tp.mailbox <- messageAndSender{message: ctx.Message(), sender: ctx.Sender()}
 }
 
 // Context returns the probe's context. It panics before the actor receives Started.

@@ -27,3 +27,8 @@ Root Go package patterns do not cross nested module boundaries. Add a changed
 harness module explicitly to the existing native quality owner when its tests
 must protect the delivery. Keep service and unselected module gaps explicit;
 do not execute interactive example programs as a substitute for regression tests.
+
+Likewise, an opt-in build tag does not run as part of ordinary root tests.
+When cross-runtime execution is required, select its live fixture explicitly
+inside canonical quality, pin the peer revision, and fail on missing or skipped
+execution. Keep Go-only wire evidence separate from a real peer's completion.

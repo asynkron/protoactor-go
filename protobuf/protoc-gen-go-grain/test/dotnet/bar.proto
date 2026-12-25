@@ -1,0 +1,11 @@
+// Wire schema from Proto.Actor .NET's CodeGen.Tests/bar.proto at
+// 6a5706283022e865f0e490e85ec7a7c5f4f891e0; only go_package is added.
+syntax = "proto3";
+package Bar;
+option csharp_namespace = "Acme.Mysystem.Bar";
+option go_package = "github.com/asynkron/protoactor-go/protobuf/protoc-gen-go-grain/test/dotnet;dotnetfixture";
+
+message SomeCommand {}
+message GetCurrentStateResponse {}
+message Query {}
+message Response {}

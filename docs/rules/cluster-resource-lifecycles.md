@@ -11,6 +11,14 @@ deregistration. `Ticker.Stop` alone does not release a goroutine receiving from
 the ticker channel. Stop and join watches before returning from shutdown; keep
 caller-supplied clients open unless the API explicitly transfers ownership.
 
+Recover discovery watches with a complete authoritative snapshot, replacing the
+old cache even when the snapshot is empty. Start the new watch at the snapshot's
+continuation revision, and retain that cursor in the watch attempt rather than
+shared state that unrelated reads can advance. Use the same bounded namespace
+for snapshot and watch. A failed list must not publish an empty topology.
+Preserve local lease recovery separately from permanent departed-incarnation
+blocking; a fresh snapshot does not authorize reviving a blocked identity.
+
 Let an HTTP server close its tracked listener before performing raw-listener
 fallback cleanup. Keep the fallback for shutdown before Serve registration;
 ignore an already-closed error only there, while retaining operational close

@@ -1,6 +1,16 @@
 # Canonical quality
 
-`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
+The tracked native command definition in `.faktorial/main-verify.json` gives the
+complete gate 30 minutes. This covers compilation, lint, service readiness,
+race/386/root and nested-module tests, mixed-runtime acceptance, and the final
+smoke/profile checks. Individual test and workload deadlines remain separate.
+The former 15-minute aggregate budget canceled fk310 run
+`61f708f8-1b7c-4445-8e93-788b4f7131e2-build-dnu0xyadnu4w-quality` after
+successful race and root-module phases, only 30 seconds into the spawn-module
+phase. Such cancellation is incomplete acceptance, not a passing result.
+
+`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, grain artifact
+regeneration, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
 eventstream, scheduler and examples/benchmark, the actor supervision regressions
 with `GOARCH=386 CGO_ENABLED=0`, and uncached full root-module tests with vet,
@@ -11,6 +21,44 @@ integration suites use fixed ports. Test JSON is translated into the existing
 Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
+
+In normal quality, read-only lint overlaps grain regeneration, service setup and
+the test phases. Its process/result is joined even if service startup fails, and
+before CLI smoke/profile work or final evidence publication. This avoids placing
+the cold lint tool build and scan entirely before the other checks while keeping
+profile captures isolated. Lint-only mode still runs just lint; coverage mode is
+unchanged. All required checks, scopes, failure conditions and deadlines remain.
+
+Grain regeneration runs `go run ./internal/grainregen -check` in an owned temporary
+directory. It downloads pinned official protoc 29.3, builds the repository grain
+generator and module-pinned protobuf Go generator, and compares maintained fixture
+and example artifacts, normalizing checkout line endings. Missing download/tool
+access, generation errors or stale output fail quality. It does not edit the
+candidate. Root-module tests then compile the generated fixtures and exercise
+normal RPC, caller errors, independent factories and controlled reentrancy.
+See [grain compatibility](../../protobuf/protoc-gen-go-grain/COMPATIBILITY.md).
+
+The repository-owned `.faktorial/main-verify.json` gives the complete command a
+30-minute budget. This watchdog covers lint, service setup, Go suites, both .NET
+acceptance phases and the required baseline/profile scenarios together. The
+previous 15-minute budget canceled native runs as profile acceptance began,
+before the final evidence could be published. Individual test and workload
+timeouts are unchanged; cancellation or any failed check still prevents
+acceptance. This budget is not a product latency threshold or a passing result.
+
+Quality also builds the existing Go/.NET fixture against Proto.Actor .NET
+`6a5706283022e865f0e490e85ec7a7c5f4f891e0` and runs the direct
+`remote.TestDotNetRemoting` case with the `dotnet` tag. Git, a net8.0-capable
+.NET SDK, .NET 8/ASP.NET Core runtime and GitHub/NuGet access are required.
+The source checkout and copied fixture/build outputs live in an owned temporary
+directory removed after the phase. The regular root tests remain unchanged;
+this extra phase starts no cluster and selects no activation/failover tests.
+The independent direct-remoting phase runs alongside the Go suites within the
+same quality process, using allocated loopback ports and a private test report.
+It is joined before baseline/profile work; only then are its results merged.
+Failure to fetch, build, execute exactly one passing live case, or clean up
+fails quality. Its unique test result joins the existing Go test evidence.
+See [Go / .NET remoting compatibility](../../docs/remoting-dotnet.md).
 
 Quality also requires real Go/.NET cluster acceptance. The runner fetches
 Proto.Actor .NET revision `6a5706283022e865f0e490e85ec7a7c5f4f891e0` into
@@ -29,7 +77,7 @@ removed on every return. See [the fixture guide](../../cluster/testdata/gossip-d
 [comparison](../../docs/cluster/placement-dotnet.md) and
 [ADR 0009](../../docs/adrs/0009-native-dotnet-placement-acceptance.md).
 
-The .NET phase overlaps the Go test phases to avoid adding cold source fetch,
+The cluster .NET phase overlaps the Go test phases to avoid adding cold source fetch,
 restore and compilation serially to the gate. Its fixtures use private source
 and output directories, in-memory membership and dynamically allocated loopback
 ports. Its result has a separate owner and is joined before CLI smoke/profile
@@ -60,6 +108,9 @@ successful test output is discarded. Unattributed package diagnostics retain a
 64 KiB tail, and an abrupt package failure also prints active-test diagnostics.
 Omitted byte counts explicitly identify truncated diagnostics. This changes
 logging only; incomplete streams and race failures still fail the gate.
+The direct-remoting phase also appends its retained failure diagnostics to its
+final error after profile work. This copy is capped at 16 KiB with an omitted
+byte count so later verbose profile evidence cannot hide the assertion cause.
 
 The runner first probes dedicated local test services: Consul must have an
 elected leader at `127.0.0.1:8500`, etcd must report healthy at
@@ -103,7 +154,14 @@ warnings earlier in the log do not establish a lint command failure. Missing
 prerequisites remain failures rather than silently switching to short tests.
 
 `make lint`, `.\make.cmd lint`, and canonical quality share revive pinned to
-`v1.15.0`, the friendly formatter, and the full root-module package scope.
+`v1.15.0`, the unix formatter, and the full root-module package scope.
+Each finding retains its path, location, rule and message on one line. This
+avoids flooding the native log sink with multi-line lint presentation before
+test results arrive. Lint rules and exit handling are unchanged. Test subprocesses
+also print their command arguments at start and, after exit, their observed
+counts and parser/process errors. These progress records identify the phase
+reached during cancellation; they do not establish acceptance or replace the
+complete native result.
 Revive requires Go module download access on a cold cache. Both `-lint` and
 `-lint-only` run lint without tests or services. Nested modules under examples
 are outside the root module's `./...` test scope; the three benchmark modules
@@ -111,8 +169,15 @@ are explicitly included by the runner with read-only module resolution.
 Legacy benchmark programs are not run. Quality additionally executes the two
 unattended actor smoke presets twice each, validating exact work/results,
 parameters, clean candidate identity and distinct run IDs without comparing
-timings. Commands and sanitized manifests are printed and saved outside
-tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
+timings. Commands and short per-run results are printed. Complete sanitized
+manifests, exclusion and publication receipts are saved outside tracked source
+and retained once as `Baseline smoke evidence gzip part N/M` lines, using the
+same bounded transport as profile receipts. Concatenate the ordered base64-decoded
+parts and gunzip to recover the JSON receipt, including the evidence file's
+basename, SHA-256 and exact byte count. No fields are dropped to meet the 24 KiB
+transport budget; overflow or failed output fails quality. This replaces repeated
+raw telemetry payloads that can displace earlier failures from the native log
+tail. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
 Smoke scenarios build each workload once with read-only module resolution and
 VCS stamping in the clean candidate clone, then launch that private executable
