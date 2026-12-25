@@ -8,6 +8,7 @@ import (
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/cluster"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 )
 
 func waitDeliveries(t *testing.T, f *PubSubClusterFixture, count int) []Delivery {
@@ -28,19 +29,39 @@ func TestPubSubTwoMembersBatchOrderAndUnsubscribe(t *testing.T) {
 	t.Cleanup(f.ShutDown)
 	members := f.GetMembers()
 	const topic = "two-member-order"
-	pid := members[1].ActorSystem.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
+	topicPID := members[0].Get(topic, cluster.TopicActorKind)
+	require.NotNil(t, topicPID)
+	topicMember, subscriberMember := members[0], members[1]
+	if topicPID.Address == subscriberMember.ActorSystem.Address() {
+		topicMember, subscriberMember = subscriberMember, topicMember
+	}
+	require.Equal(t, topicPID.Address, topicMember.ActorSystem.Address())
+	pid := subscriberMember.ActorSystem.Root.Spawn(actor.PropsFromFunc(func(ctx actor.Context) {
 		if msg, ok := ctx.Message().(*DataPublished); ok {
 			f.AppendDelivery(Delivery{Identity: "pid", Data: int(msg.Data)})
 		}
 	}))
-	_, err := members[1].SubscribeByPid(topic, pid, cluster.WithTimeout(5*time.Second))
-	require.NoError(t, err)
 	identity := cluster.NewClusterIdentity("virtual", PubSubSubscriberKind)
-	_, err = members[0].SubscribeByClusterIdentity(topic, identity, cluster.WithTimeout(5*time.Second))
-	require.NoError(t, err)
-	response, err := f.PublishDataBatch(topic, []int{1, 2, 3})
-	require.NoError(t, err)
-	require.Equal(t, cluster.PublishStatus_Ok, response.Status)
+	subscribe := func() {
+		t.Helper()
+		_, err := subscriberMember.SubscribeByPid(topic, pid, cluster.WithTimeout(5*time.Second))
+		require.NoError(t, err)
+		_, err = topicMember.SubscribeByClusterIdentity(topic, identity, cluster.WithTimeout(5*time.Second))
+		require.NoError(t, err)
+	}
+	publish := func(values ...int32) {
+		t.Helper()
+		batch := &cluster.PubSubBatch{Envelopes: make([]proto.Message, 0, len(values))}
+		for _, value := range values {
+			batch.Envelopes = append(batch.Envelopes, &DataPublished{Data: value})
+		}
+		response, err := subscriberMember.Publisher().PublishBatch(t.Context(), topic, batch, cluster.WithTimeout(5*time.Second))
+		require.NoError(t, err)
+		require.Equal(t, cluster.PublishStatus_Ok, response.Status)
+	}
+
+	subscribe()
+	publish(1, 2, 3)
 	deliveries := waitDeliveries(t, f, 6)
 	for _, name := range []string{"pid", "virtual"} {
 		var values []int
@@ -51,16 +72,16 @@ func TestPubSubTwoMembersBatchOrderAndUnsubscribe(t *testing.T) {
 		}
 		require.Equal(t, []int{1, 2, 3}, values, name)
 	}
-	_, err = members[1].UnsubscribeByPid(topic, pid, cluster.WithTimeout(5*time.Second))
+	_, err := subscriberMember.UnsubscribeByPid(topic, pid, cluster.WithTimeout(5*time.Second))
 	require.NoError(t, err)
-	_, err = members[0].UnsubscribeByClusterIdentity(topic, identity, cluster.WithTimeout(5*time.Second))
+	_, err = topicMember.UnsubscribeByClusterIdentity(topic, identity, cluster.WithTimeout(5*time.Second))
 	require.NoError(t, err)
-	_, err = f.PublishDataBatch(topic, []int{4, 5})
-	require.NoError(t, err)
-	time.Sleep(500 * time.Millisecond)
-	f.DeliveriesLock.RLock()
-	defer f.DeliveriesLock.RUnlock()
-	require.Len(t, f.Deliveries, 6)
+	publish(4, 5)
+	// These deliveries follow the same routes, so they also detect any
+	// earlier messages that were delivered after the unsubscribe.
+	subscribe()
+	publish(6)
+	require.ElementsMatch(t, []Delivery{{Identity: "pid", Data: 6}, {Identity: "virtual", Data: 6}}, waitDeliveries(t, f, 8)[6:])
 }
 
 func TestPubSubTopicIdleReactivation(t *testing.T) {
