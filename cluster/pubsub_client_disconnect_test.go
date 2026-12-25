@@ -29,7 +29,12 @@ func (s *disconnectStore) Set(_ context.Context, _ string, value *Subscribers) e
 	return nil
 }
 
-func (s *disconnectStore) Clear(context.Context, string) error { return nil }
+func (s *disconnectStore) Clear(context.Context, string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.state = nil
+	return nil
+}
 
 func TestTopicPrunesDisconnectedClient(t *testing.T) {
 	member := newClusterForTest(t.Name(), newInmemoryProvider())
@@ -74,7 +79,7 @@ func TestTopicDisconnectPersistsOnlyWatchedAddress(t *testing.T) {
 	store := &pubsubSubscriptionStore{subscribers: &Subscribers{Subscribers: []*SubscriberIdentity{left, other, virtual}}}
 	topic := NewTopicActor(store, slog.Default())
 	require.True(t, topic.loadSubscriptions(slog.Default()))
-	topic.watchedAddresses = map[string]bool{"left:1": true}
+	topic.watchedAddresses = map[string]struct{}{"left:1": {}}
 	ctx := &pubsubTopicContext{logger: slog.Default()}
 	ctx.message = &actor.Terminated{Who: actor.NewPID("left:1", PubSubDeliveryName), Why: actor.TerminatedReason_Stopped}
 	topic.Receive(ctx)

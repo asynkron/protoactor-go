@@ -24,7 +24,7 @@ type TopicActor struct {
 	idleTimeoutSet       bool
 	loaded               bool
 	started              bool
-	watchedAddresses     map[string]bool
+	watchedAddresses     map[string]struct{}
 }
 
 // NewTopicActor creates a new TopicActor using the provided store and logger.
@@ -84,7 +84,8 @@ func (t *TopicActor) onStarted(c actor.Context) {
 		}
 	})
 	t.started = true
-	t.watchSubscribers(c)
+	t.loadSubscriptions(c.Logger())
+	t.syncSubscriberWatches(c)
 	c.Logger().Debug("Topic started", slog.String("topic", t.topic))
 }
 
@@ -116,11 +117,14 @@ func (t *TopicActor) onInitialize(c actor.Context, msg *Initialize) {
 
 // Group subscribers by destination so one request delivers a whole batch.
 func (t *TopicActor) onPubSubBatch(c actor.Context, batch *PubSubBatch) {
+	alreadyLoaded := t.loaded
 	if batch == nil || !t.loadSubscriptions(c.Logger()) {
 		c.Respond(&PublishResponse{Status: PublishStatus_Failed})
 		return
 	}
-	t.watchSubscribers(c)
+	if !alreadyLoaded {
+		t.syncSubscriberWatches(c)
+	}
 	members := make(map[string][]*SubscriberIdentity)
 	for _, identity := range t.subscribers {
 		if pid := t.getPID(c, identity); pid != nil {
@@ -186,6 +190,7 @@ func (t *TopicActor) unsubscribeUnreachablePidSubscribers(c actor.Context, allIn
 		}
 	}
 	t.removeSubscribers(subscribers, c.Logger())
+	t.syncSubscriberWatches(c)
 }
 
 // onClusterTopologyChanged handles a ClusterTopology message
@@ -209,6 +214,7 @@ func (t *TopicActor) onClusterTopologyChanged(ctx actor.Context, msg *ClusterTop
 		}
 		t.removeSubscribers(subscribersThatLeft, ctx.Logger())
 	}
+	t.syncSubscriberWatches(ctx)
 }
 
 func (t *TopicActor) removeSubscribers(keys []subscriberKey, logger *slog.Logger) {
@@ -279,7 +285,6 @@ func (t *TopicActor) onUnsubscribe(c actor.Context, msg *UnsubscribeRequest) {
 		c.Respond(NewGrainErrorResponse(ErrorReason_UNAVAILABLE, "could not load subscriptions"))
 		return
 	}
-	t.watchSubscribers(c)
 	if previous, found := t.subscribers[key]; found {
 		delete(t.subscribers, key)
 		if err := t.saveSubscriptionsInTopicActor(c.Logger()); err != nil {
@@ -288,6 +293,7 @@ func (t *TopicActor) onUnsubscribe(c actor.Context, msg *UnsubscribeRequest) {
 			return
 		}
 	}
+	t.syncSubscriberWatches(c)
 	c.Respond(&UnsubscribeResponse{})
 }
 
@@ -313,49 +319,71 @@ func (t *TopicActor) onSubscribe(c actor.Context, msg *SubscribeRequest) {
 			return
 		}
 	}
-	t.watchSubscribers(c)
+	t.syncSubscriberWatches(c)
 	c.Respond(&SubscribeResponse{})
 }
 
-// watchSubscribers registers one remote watch per address using the delivery actor.
-func (t *TopicActor) watchSubscribers(c actor.Context) {
-	if !t.started || !t.loadSubscriptions(c.Logger()) {
+// syncSubscriberWatches follows the delivery actors of remote clients. Cluster
+// members have their own removal signal through the topology.
+func (t *TopicActor) syncSubscriberWatches(ctx actor.Context) {
+	if !t.started || !t.loaded {
 		return
 	}
-	if t.watchedAddresses == nil {
-		t.watchedAddresses = make(map[string]bool)
-	}
+	system := ctx.ActorSystem()
+	cluster := GetCluster(system)
+	addresses := make(map[string]struct{}, len(t.watchedAddresses))
 	for key := range t.subscribers {
-		if key.address != "" && key.address != c.ActorSystem().Address() && !t.watchedAddresses[key.address] {
-			t.watchedAddresses[key.address] = true
-			c.Watch(actor.NewPID(key.address, PubSubDeliveryName))
+		if key.address != "" && key.address != system.Address() {
+			addresses[key.address] = struct{}{}
 		}
 	}
-}
-
-func (t *TopicActor) onTerminated(c actor.Context, msg *actor.Terminated) {
-	pid := msg.GetWho()
-	if pid == nil || pid.Id != PubSubDeliveryName || msg.GetWhy() != actor.TerminatedReason_AddressTerminated || !t.watchedAddresses[pid.Address] {
-		return
+	for address := range addresses {
+		if cluster != nil && cluster.MemberList != nil && cluster.memberIDAt(address) != "" {
+			delete(addresses, address)
+			continue
+		}
+		if _, watched := t.watchedAddresses[address]; !watched {
+			ctx.Watch(actor.NewPID(address, PubSubDeliveryName))
+		}
 	}
-	t.removeAddress(c, pid.Address)
+	for address := range t.watchedAddresses {
+		if _, subscribed := addresses[address]; !subscribed {
+			ctx.Unwatch(actor.NewPID(address, PubSubDeliveryName))
+		}
+	}
+	t.watchedAddresses = addresses
 }
 
+func (t *TopicActor) onTerminated(ctx actor.Context, msg *actor.Terminated) {
+	pid := msg.GetWho()
+	if pid != nil && pid.Id == PubSubDeliveryName && msg.GetWhy() == actor.TerminatedReason_AddressTerminated {
+		t.removeAddress(ctx, pid.Address)
+	}
+}
+
+// A graceful client may stop its delivery actor and clear the watch before
+// closing the connection, so the endpoint event also reaches the topic.
 type localEndpointTerminated string
 
-func (t *TopicActor) removeAddress(c actor.Context, address string) {
-	if !t.watchedAddresses[address] {
+func (t *TopicActor) removeAddress(ctx actor.Context, address string) {
+	if _, watched := t.watchedAddresses[address]; !watched {
 		return
 	}
 	delete(t.watchedAddresses, address)
+	if t.started {
+		cluster := GetCluster(ctx.ActorSystem())
+		if cluster != nil && cluster.MemberList != nil && cluster.memberIDAt(address) != "" {
+			return
+		}
+	}
 	var keys []subscriberKey
 	for key := range t.subscribers {
 		if key.address == address {
 			keys = append(keys, key)
 		}
 	}
-	t.removeSubscribers(keys, c.Logger())
-	t.watchSubscribers(c)
+	t.removeSubscribers(keys, ctx.Logger())
+	t.syncSubscriberWatches(ctx)
 }
 
 // Clients may register PIDs at their own address. A separate destination
