@@ -4,6 +4,7 @@ package automanaged
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net"
@@ -147,7 +148,7 @@ func (p *AutoManagedProvider) DeregisterMember() error {
 	return nil
 }
 
-// Shutdown set the shutdown to true preventing anymore TTL updates.
+// Shutdown cancels monitoring, closes the health server and joins background work.
 func (p *AutoManagedProvider) Shutdown(_ bool) error {
 	p.shutdownMutex.Lock()
 	p.shutdown = true
@@ -158,10 +159,17 @@ func (p *AutoManagedProvider) Shutdown(_ bool) error {
 	p.activeProviderRunningMutex.Lock()
 	var err error
 	if p.activeProvider != nil {
-		if p.activeProvider.Listener != nil {
-			_ = p.activeProvider.Listener.Close()
-		}
+		// Let the server close its tracked listener first. Closing the raw
+		// listener first can make Server.Close report our own net.ErrClosed.
 		err = p.activeProvider.Close()
+		if p.activeProvider.Listener != nil {
+			// Close also covers shutdown before Serve registers the listener.
+			// Only this fallback may ignore an already-closed listener; retain
+			// operational errors from both the server and listener cleanup.
+			if closeErr := p.activeProvider.Listener.Close(); closeErr != nil && !errors.Is(closeErr, net.ErrClosed) {
+				err = errors.Join(err, closeErr)
+			}
+		}
 	}
 	p.activeProviderRunningMutex.Unlock()
 	if p.monitorDone != nil {
