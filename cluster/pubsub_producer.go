@@ -49,8 +49,8 @@ func newBatchingProducerConfig(logger *slog.Logger, opts ...BatchingProducerConf
 		OnPublishingError: func(_ int, _ error, _ *PubSubBatch) *PublishingErrorDecision {
 			return FailBatchAndStop
 		},
-		LogThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, i int32) {
-			logger.Info("[BatchingProducer] Throttled logs", slog.Int("count", int(i)))
+		LogThrottle: actor.NewThrottleWithLogger(logger, 10, time.Second, func(logger *slog.Logger, count int32) {
+			logger.Info("[BatchingProducer] Throttled logs", slog.Int("count", int(count)))
 		}),
 	}
 
@@ -93,15 +93,15 @@ func NewBatchingProducer(publisher Publisher, topic string, opts ...BatchingProd
 }
 
 type pubsubBatchWithReceipts struct {
-	batch  *PubSubBatch
-	ctxArr []context.Context
+	batch    *PubSubBatch
+	contexts []context.Context
 }
 
 // newPubSubBatchWithReceipts creates a new pubsubBatchWithReceipts
 func newPubSubBatchWithReceipts() *pubsubBatchWithReceipts {
 	return &pubsubBatchWithReceipts{
-		batch:  &PubSubBatch{Envelopes: make([]proto.Message, 0, 10)},
-		ctxArr: make([]context.Context, 0, 10),
+		batch:    &PubSubBatch{Envelopes: make([]proto.Message, 0, 10)},
+		contexts: make([]context.Context, 0, 10),
 	}
 }
 
@@ -239,7 +239,7 @@ loop:
 					p.getProduceProcessInfo(msg.ctx).cancel()
 				default:
 					batchWrapper.batch.Envelopes = append(batchWrapper.batch.Envelopes, msg.message)
-					batchWrapper.ctxArr = append(batchWrapper.ctxArr, msg.ctx)
+					batchWrapper.contexts = append(batchWrapper.contexts, msg.ctx)
 				}
 
 				if len(batchWrapper.batch.Envelopes) < p.config.BatchSize {
@@ -282,7 +282,7 @@ func (p *BatchingProducer) cancelPendingMessages() {
 
 // cancelBatch cancels all contexts in the batch wrapper
 func (p *BatchingProducer) cancelBatch(batchWrapper *pubsubBatchWithReceipts) {
-	for _, ctx := range batchWrapper.ctxArr {
+	for _, ctx := range batchWrapper.contexts {
 		p.getProduceProcessInfo(ctx).cancel()
 	}
 
@@ -303,7 +303,7 @@ func (p *BatchingProducer) failPendingMessages(err error) {
 
 // failBatch marks all contexts in the batch wrapper as failed
 func (p *BatchingProducer) failBatch(batchWrapper *pubsubBatchWithReceipts, err error) {
-	for _, ctx := range batchWrapper.ctxArr {
+	for _, ctx := range batchWrapper.contexts {
 		p.getProduceProcessInfo(ctx).setErr(err)
 	}
 
@@ -314,13 +314,13 @@ func (p *BatchingProducer) failBatch(batchWrapper *pubsubBatchWithReceipts, err 
 // clearBatch clears the batch wrapper
 func (p *BatchingProducer) clearBatch(batchWrapper *pubsubBatchWithReceipts) {
 	batchWrapper.batch = &PubSubBatch{Envelopes: make([]proto.Message, 0, 10)}
-	clear(batchWrapper.ctxArr)
-	batchWrapper.ctxArr = batchWrapper.ctxArr[:0]
+	clear(batchWrapper.contexts)
+	batchWrapper.contexts = batchWrapper.contexts[:0]
 }
 
 // completeBatch marks all contexts in the batch wrapper as completed
 func (p *BatchingProducer) completeBatch(batchWrapper *pubsubBatchWithReceipts) {
-	for _, ctx := range batchWrapper.ctxArr {
+	for _, ctx := range batchWrapper.contexts {
 		p.getProduceProcessInfo(ctx).success()
 	}
 
@@ -331,20 +331,20 @@ func (p *BatchingProducer) completeBatch(batchWrapper *pubsubBatchWithReceipts) 
 // removeCancelledFromBatch removes all cancelled contexts from the batch wrapper
 func (p *BatchingProducer) removeCancelledFromBatch(batchWrapper *pubsubBatchWithReceipts) {
 	kept := 0
-	for i, ctx := range batchWrapper.ctxArr {
+	for i, ctx := range batchWrapper.contexts {
 		select {
 		case <-ctx.Done():
 			p.getProduceProcessInfo(ctx).cancel()
 		default:
 			batchWrapper.batch.Envelopes[kept] = batchWrapper.batch.Envelopes[i]
-			batchWrapper.ctxArr[kept] = ctx
+			batchWrapper.contexts[kept] = ctx
 			kept++
 		}
 	}
 	clear(batchWrapper.batch.Envelopes[kept:])
-	clear(batchWrapper.ctxArr[kept:])
+	clear(batchWrapper.contexts[kept:])
 	batchWrapper.batch.Envelopes = batchWrapper.batch.Envelopes[:kept]
-	batchWrapper.ctxArr = batchWrapper.ctxArr[:kept]
+	batchWrapper.contexts = batchWrapper.contexts[:kept]
 }
 
 // stopAcceptingNewMessages stops accepting new messages into the channel.
@@ -367,6 +367,10 @@ loop:
 			retries++
 			_, err := p.publisher.PublishBatch(ctx, p.topic, batchWrapper.batch, WithTimeout(p.config.PublishTimeout))
 			if err != nil {
+				if ctx.Err() != nil {
+					p.cancelBatch(batchWrapper)
+					return nil
+				}
 				decision := p.config.OnPublishingError(retries, err, batchWrapper.batch)
 				if decision == FailBatchAndStop {
 					p.stopAcceptingNewMessages()

@@ -17,8 +17,6 @@ import (
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/cluster"
-	"github.com/asynkron/protoactor-go/cluster/clusterproviders/test"
-	"github.com/asynkron/protoactor-go/remote"
 	"github.com/stretchr/testify/require"
 )
 
@@ -69,7 +67,11 @@ type dotNetFixture struct {
 func startDotNetFixture(t *testing.T, mode string) *dotNetFixture {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(t.Context(), 90*time.Second)
-	cmd := exec.CommandContext(ctx, "dotnet", "../../testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll", mode)
+	assembly := os.Getenv("PROTOACTOR_DOTNET_FIXTURE")
+	if assembly == "" {
+		assembly = "../../testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll"
+	}
+	cmd := exec.CommandContext(ctx, "dotnet", assembly, mode)
 	t.Cleanup(func() {
 		cancel()
 		if cmd.Process != nil && cmd.ProcessState == nil {
@@ -119,27 +121,16 @@ func (f *dotNetFixture) member(t *testing.T, kind string) *cluster.Member {
 
 func startGoInteropMember(t *testing.T, hostEcho bool) (*cluster.Cluster, *cluster.Member) {
 	t.Helper()
-	system := actor.NewActorSystem()
 	echo := actor.PropsFromFunc(func(ctx actor.Context) {
 		if payload, ok := ctx.Message().(*actor.PID); ok {
 			ctx.Respond(actor.NewPID(ctx.ActorSystem().Address(), "go/"+payload.Id+"/"+ctx.MessageHeader().Get("interop")))
 		}
 	})
-	var options []cluster.ConfigOption
+	var kinds []*cluster.Kind
 	if hostEcho {
-		options = append(options, cluster.WithKinds(cluster.NewKind("go-echo", echo)))
+		kinds = append(kinds, cluster.NewKind("go-echo", echo))
 	}
-	config := cluster.Configure("interop", test.NewTestProvider(test.NewInMemAgent()), NewDotNetCompatible(),
-		remote.Configure("127.0.0.1", 0, remote.WithAuthentication("test-only-cluster-secret-000000000000")), options...)
-	member := cluster.New(system, config)
-	member.StartMember()
-	t.Cleanup(func() { member.Shutdown(false) })
-
-	host, localPort, err := system.GetHostPort()
-	require.NoError(t, err)
-	self := &cluster.Member{Id: system.ID, Host: host, Port: int32(localPort), Kinds: member.GetClusterKinds()}
-
-	return member, self
+	return startPlacementMember(t, NewDotNetCompatible(), kinds...)
 }
 
 // TestDotNetClusterFailover verifies requests to the same identity after its host goes down.
@@ -157,7 +148,8 @@ func TestDotNetClusterFailover(t *testing.T) {
 		request := func(payload, header string) string {
 			envelope := &actor.MessageEnvelope{Message: actor.NewPID(self.Address(), payload)}
 			envelope.SetHeader("interop", header)
-			reply, err := caller.Request(identity, "dotnet-echo", envelope, cluster.WithTimeout(3*time.Second))
+			reply, err := caller.Request(identity, "dotnet-echo", envelope, cluster.WithTimeout(3*time.Second),
+				cluster.WithRetryCount(1), cluster.WithRetryAction(func(attempt int) int { return attempt + 1 }))
 			require.NoError(t, err)
 			pid, ok := reply.(*actor.PID)
 			require.True(t, ok, "unexpected reply %T", reply)
@@ -167,6 +159,9 @@ func TestDotNetClusterFailover(t *testing.T) {
 
 		address := request("before", "first-header")
 		require.Contains(t, []string{firstHost.Address(), secondHost.Address()}, address)
+		cached, ok := caller.PidCache.Get(identity, "dotnet-echo")
+		require.True(t, ok)
+		require.Equal(t, address, cached.Address)
 		if address == secondHost.Address() {
 			first, second = second, first
 			secondHost = firstHost
@@ -175,6 +170,8 @@ func TestDotNetClusterFailover(t *testing.T) {
 		require.Error(t, first.cmd.Wait())
 		second.topology(t, self)
 		caller.MemberList.UpdateClusterTopology(cluster.Members{self, secondHost})
+		_, ok = caller.PidCache.Get(identity, "dotnet-echo")
+		require.False(t, ok, "departed PID must be evicted before the next request")
 		require.Equal(t, secondHost.Address(), request("after", "second-header"))
 		second.stop(t)
 	})

@@ -12,12 +12,17 @@ Run these commands from the Go repository root, substituting the absolute
 path to that checkout.
 
 ```sh
-dotnet build cluster/testdata/gossip-dotnet/GossipInterop.csproj -c Release -p:ProtoActorDotNetRoot=/absolute/path/to/protoactor-dotnet
+dotnet build cluster/testdata/gossip-dotnet/GossipInterop.csproj -c Release -p:TargetFrameworks=net8.0 -p:ProtoActorDotNetRoot=/absolute/path/to/protoactor-dotnet
 go test -tags=dotnet ./cluster -run '^TestDotNetLoopback$' -count=1 -v
 ```
 
-The default Go suite uses fixed wire messages and hash values from the same
-revision. It runs without a .NET installation.
+The untagged Go tests use fixed wire messages and hash values from the same
+revision and run without .NET. Canonical `make quality` additionally builds this
+fixture in an owned temporary directory against the exact pin above and runs
+the real tagged scenarios. It requires Git, source/NuGet download access, a
+.NET 8 or later SDK and the .NET 8 runtime. Missing prerequisites or failed,
+skipped or missing scenarios fail quality. `PROTOACTOR_DOTNET_FIXTURE` selects
+the temporary assembly; manual runs can keep the default local build path.
 
 The fixture supplies the public test-only remoting token on outbound streams so
 the authenticated Go peer admits its traffic. It binds only to loopback; the

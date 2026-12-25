@@ -38,6 +38,15 @@ func newDefaultClusterContext(cluster *Cluster) Context {
 
 // Request sends a cluster request and retries lookup or delivery failures.
 func (dcc *DefaultContext) Request(identity, kind string, message interface{}, opts ...GrainCallOption) (interface{}, error) {
+	return dcc.RequestWithContext(context.Background(), identity, kind, message, opts...)
+}
+
+// RequestWithContext sends a cluster request with the usual retry options
+// and stops waiting or starting new attempts when the caller's context ends.
+func (dcc *DefaultContext) RequestWithContext(ctx context.Context, identity, kind string, message any, opts ...GrainCallOption) (any, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	var err error
 
 	var resp interface{}
@@ -60,7 +69,7 @@ func (dcc *DefaultContext) Request(identity, kind string, message interface{}, o
 	// Create a timeout context for the retry loop.
 	ttl := callConfig.Timeout
 
-	ctx, cancel := context.WithTimeout(context.Background(), ttl)
+	retryContext, cancel := context.WithTimeout(ctx, ttl)
 	defer cancel()
 
 	var fromCache bool
@@ -69,9 +78,8 @@ func (dcc *DefaultContext) Request(identity, kind string, message interface{}, o
 selectloop:
 	for {
 		select {
-		case <-ctx.Done():
-			// TODO: handler throttling and messaging here
-			err = fmt.Errorf("request failed: %w", ctx.Err())
+		case <-retryContext.Done():
+			err = fmt.Errorf("request failed: %w", retryContext.Err())
 
 			break selectloop
 		default:
@@ -80,7 +88,10 @@ selectloop:
 
 				break selectloop
 			}
-			pid, fromCache = dcc.getPid(identity, kind)
+			pid, fromCache = dcc.getPID(ctx, identity, kind)
+			if err = ctx.Err(); err != nil {
+				break selectloop
+			}
 			if pid == nil {
 				dcc.cluster.Logger().Debug("Requesting PID from IdentityLookup but got nil", slog.String("identity", identity), slog.String("kind", kind))
 				counter = callConfig.RetryAction(counter)
@@ -96,9 +107,13 @@ selectloop:
 				continue
 			}
 
-			// TODO: why is err != nil when res != nil?
-			resp, err = senderContext.RequestFuture(pid, message, ttl).Result()
+			future := senderContext.RequestFuture(pid, message, ttl)
+			resp, err = actor.ResultWithContext(ctx, future)
 			if resp != nil {
+				break selectloop
+			}
+			if contextErr := ctx.Err(); contextErr != nil {
+				err = contextErr
 				break selectloop
 			}
 			if err != nil {
@@ -142,7 +157,7 @@ selectloop:
 		dcc.cluster.metrics.ClusterRequestDuration.Record(metricsContext, totalTime.Seconds(), metric.WithAttributes(attrs...))
 	}
 
-	if contextError := ctx.Err(); contextError != nil && dcc.requestLogThrottle() != actor.Closed {
+	if retryContext.Err() != nil && ctx.Err() == nil && dcc.requestLogThrottle() != actor.Closed {
 		// context timeout exceeded, report and return
 		dcc.cluster.Logger().Warn("Request retried but failed", slog.String("identity", identity), slog.String("kind", kind), slog.Duration("duration", totalTime))
 	}
@@ -182,7 +197,7 @@ func (dcc *DefaultContext) RequestFuture(identity string, kind string, message i
 				return nil, fmt.Errorf("have reached max retries: %v", callConfig.RetryCount)
 			}
 
-			pid, _ := dcc.getPid(identity, kind)
+			pid, _ := dcc.getPID(context.Background(), identity, kind)
 			if pid == nil {
 				dcc.cluster.Logger().Debug("Requesting PID from IdentityLookup but got nil", slog.String("identity", identity), slog.String("kind", kind))
 				counter = callConfig.RetryAction(counter)
@@ -204,32 +219,27 @@ func (dcc *DefaultContext) RequestFuture(identity string, kind string, message i
 	}
 }
 
-// gets the cached PID for the given identity
-// it can return nil if none is found.
-func (dcc *DefaultContext) getPid(identity, kind string) (*actor.PID, bool) {
+// getPID resolves a cluster identity and reports whether it was cached.
+func (dcc *DefaultContext) getPID(ctx context.Context, identity, kind string) (*actor.PID, bool) {
 	if pid, ok := dcc.cluster.PidCache.Get(identity, kind); ok {
 		return pid, true
 	}
 
-	var pid *actor.PID
+	var start time.Time
 	if dcc.cluster.metricsEnabled {
-		start := time.Now()
-		pid = dcc.cluster.Get(identity, kind)
-		if pid != nil {
-			dcc.cluster.PidCache.Set(identity, kind, pid)
-		}
+		start = time.Now()
+	}
+	pid := dcc.cluster.getWithContext(ctx, identity, kind)
+	if pid != nil {
+		dcc.cluster.PidCache.Set(identity, kind, pid)
+	}
+	if dcc.cluster.metricsEnabled {
 		elapsed := time.Since(start)
-		metricsContext := context.Background()
 		attrs := append(
 			actor.SystemLabels(dcc.cluster.ActorSystem),
 			attribute.String("clusterkind", kind),
 		)
-		dcc.cluster.metrics.ClusterResolvePidDuration.Record(metricsContext, elapsed.Seconds(), metric.WithAttributes(attrs...))
-	} else {
-		pid = dcc.cluster.Get(identity, kind)
-		if pid != nil {
-			dcc.cluster.PidCache.Set(identity, kind, pid)
-		}
+		dcc.cluster.metrics.ClusterResolvePidDuration.Record(context.Background(), elapsed.Seconds(), metric.WithAttributes(attrs...))
 	}
 
 	return pid, false

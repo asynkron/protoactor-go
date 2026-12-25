@@ -42,7 +42,7 @@ func TestPlacementActorTermination(t *testing.T) {
 	placement := newPlacementActor(c, newPartitionManager(c))
 	identity := cluster.NewClusterIdentity("one", "worker")
 	pid := actor.NewPID(system.Address(), "activation")
-	placement.track(identity.AsKey(), identity, pid)
+	placement.track(identity, pid)
 	activatedKind := c.GetClusterKind("worker")
 	activatedKind.Inc()
 
