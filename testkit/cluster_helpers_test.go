@@ -1,29 +1,29 @@
 package testkit
 
 import (
+	"context"
+	"errors"
+	"strings"
 	"testing"
 	"time"
-
-	"github.com/asynkron/protoactor-go/actor"
-	"github.com/asynkron/protoactor-go/cluster"
-	"github.com/asynkron/protoactor-go/remote"
 )
 
+type memberLookup func(string) bool
+
+func (lookup memberLookup) ContainsMemberID(memberID string) bool {
+	return lookup(memberID)
+}
+
 func TestExpectMemberToExist(t *testing.T) {
-	sys := actor.NewActorSystem()
-	c := &cluster.Cluster{ActorSystem: sys}
-	c.Remote = remote.NewRemote(sys, remote.Configure("127.0.0.1", 0))
-	c.MemberList = cluster.NewMemberList(c)
-
-	member := &cluster.Member{Id: "node1"}
-	members := cluster.Members{member}
-	c.MemberList.UpdateClusterTopology(members)
-
-	if err := ExpectMemberToExist(c.MemberList, member.Id, time.Second); err != nil {
-		t.Fatalf("expected member to exist: %v", err)
+	members := map[string]bool{"node1": true}
+	lookup := memberLookup(func(memberID string) bool { return members[memberID] })
+	for _, timeout := range []time.Duration{time.Second, 0, -time.Second} {
+		if err := ExpectMemberToExist(lookup, "node1", timeout); err != nil {
+			t.Fatalf("expected requested member with timeout %v: %v", timeout, err)
+		}
 	}
-
-	if err := ExpectMemberToExist(c.MemberList, "missing", 50*time.Millisecond); err == nil {
-		t.Fatalf("expected error for missing member")
+	err := ExpectMemberToExist(lookup, "missing", 50*time.Millisecond)
+	if !errors.Is(err, context.DeadlineExceeded) || !strings.Contains(err.Error(), "Member missing was not found within 50ms") {
+		t.Fatalf("expected missing-member deadline and diagnostic, got %v", err)
 	}
 }
