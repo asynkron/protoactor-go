@@ -118,9 +118,15 @@ func TestDotNetRemoting(t *testing.T) {
 	deliveries := make(chan incoming, 8)
 	echo, err := system.Root.SpawnNamed(actor.PropsFromFunc(func(ctx actor.Context) {
 		if payload, ok := ctx.Message().(*actor.PID); ok {
-			deliveries <- incoming{payload.Id, ctx.MessageHeader().Get("interop"), ctx.Sender()}
+			// Plain senderless deliveries use the reader's unenveloped fast path.
+			// Their absent header is valid and must still reach the assertions.
+			header := ""
+			if headers := ctx.MessageHeader(); headers != nil {
+				header = headers.Get("interop")
+			}
+			deliveries <- incoming{payload.Id, header, ctx.Sender()}
 			if ctx.Sender() != nil {
-				ctx.Respond(actor.NewPID(ctx.Sender().Address, "go/"+payload.Id+"/"+ctx.MessageHeader().Get("interop")))
+				ctx.Respond(actor.NewPID(ctx.Sender().Address, "go/"+payload.Id+"/"+header))
 			}
 		}
 	}), "go-remoting")
