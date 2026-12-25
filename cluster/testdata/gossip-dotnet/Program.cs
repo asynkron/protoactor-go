@@ -8,6 +8,12 @@ using Proto.Cluster.Gossip;
 using Proto.Remote;
 using Proto.Remote.GrpcNet;
 
+if (args is ["remoting"])
+{
+    await RemotingInterop.RunAsync();
+    return;
+}
+
 var requests = args is ["requests"];
 var failover = args is ["failover-host"] or ["failover-caller"];
 var hostsEcho = requests || args is ["failover-host"];

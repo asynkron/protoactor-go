@@ -12,6 +12,17 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+Quality also builds the existing Go/.NET fixture against Proto.Actor .NET
+`6a5706283022e865f0e490e85ec7a7c5f4f891e0` and runs the direct
+`remote.TestDotNetRemoting` case with the `dotnet` tag. Git, a net8.0-capable
+.NET SDK, .NET 8/ASP.NET Core runtime and GitHub/NuGet access are required.
+The source checkout and copied fixture/build outputs live in an owned temporary
+directory removed after the phase. The regular root tests remain unchanged;
+this extra phase starts no cluster and selects no activation/failover tests.
+Failure to fetch, build, execute exactly one passing live case, or clean up
+fails quality. Its unique test result joins the existing Go test evidence.
+See [Go / .NET remoting compatibility](../../docs/remoting-dotnet.md).
+
 The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
 cases, including jitter endpoints, inactivity, pending restarts and duration
 overflow. It requires a verifier host that can execute 386 binaries; compilation

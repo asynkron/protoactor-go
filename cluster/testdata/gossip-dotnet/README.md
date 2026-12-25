@@ -19,6 +19,27 @@ go test -tags=dotnet ./cluster -run '^TestDotNetLoopback$' -count=1 -v
 The default Go suite uses fixed wire messages and hash values from the same
 revision. It runs without a .NET installation.
 
+## Direct remoting
+
+Canonical `make quality` / `.\make.cmd quality` additionally builds this fixture
+against the exact .NET revision above in an owned temporary checkout and runs
+`remote.TestDotNetRemoting`. Its `remoting` mode starts only Proto.Remote,
+without a cluster or identity lookup. It checks request/reply in both directions,
+nonzero and zero request IDs, sender address restoration and senderless delivery
+with and without headers. Missing prerequisites or skipped execution fail quality.
+See [the revision-pinned comparison and runtime requirements](../../../docs/remoting-dotnet.md).
+
+For standalone verifier execution after the build command above, set
+`PROTOACTOR_DOTNET_INTEROP_DLL` to the absolute path of
+`cluster/testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll`, then run:
+
+```sh
+go test -tags=dotnet ./remote -run '^TestDotNetRemoting$' -count=1 -v
+```
+
+Managed task agents request native quality; they do not execute this command.
+Go-only fixed-message tests do not establish a live cross-runtime pass.
+
 ## Cluster requests
 
 The same fixture also exercises a cold cluster activation followed by a
