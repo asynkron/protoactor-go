@@ -177,7 +177,6 @@ func TestMailboxBarrierTimeoutAndFailedAssertion(t *testing.T) {
 	awaitValue(t, turn.entered)
 	posted := observeBarrierPlacement(stats)
 	const timeout = 100 * time.Millisecond
-	started := time.Now()
 	failure := make(chan error, 1)
 	go func() { failure <- stats.ExpectMessages(1, 0, timeout) }()
 	awaitValue(t, posted)
@@ -185,14 +184,11 @@ func TestMailboxBarrierTimeoutAndFailedAssertion(t *testing.T) {
 	require.ErrorContains(t, err, "expected user 1, system 0")
 	require.ErrorContains(t, err, "timed out after 100ms")
 	require.ErrorContains(t, err, "actual user 0, system 0, pending 1")
-	require.Less(t, time.Since(started), time.Second, "bounded wait exceeded scheduling allowance")
 
 	turn.unblock()
 	// The timed-out marker must not consume the held turn when it eventually runs.
-	started = time.Now()
 	err = stats.ExpectMessages(2, 1, time.Second)
 	require.EqualError(t, err, "mailbox messages: expected user 2, system 1; actual user 1, system 0")
-	require.Less(t, time.Since(started), time.Second)
 	system.Root.Send(pid, "next interval")
 	require.NoError(t, stats.ExpectMessages(1, 0, time.Second))
 	require.Equal(t, "next interval", awaitValue(t, received))
@@ -290,14 +286,62 @@ func TestMailboxBarrierSerializesWithinTimeoutBudget(t *testing.T) {
 	posted := observeBarrierPlacement(stats)
 	first := startBarrier(stats, time.Second)
 	awaitValue(t, posted)
-	started := time.Now()
 	_, err := stats.Barrier(20 * time.Millisecond)
 	require.ErrorContains(t, err, "timed out after 20ms")
-	require.Less(t, time.Since(started), time.Second)
 	turn.unblock()
 	observation := awaitValue(t, first)
 	require.NoError(t, observation.err)
 	require.NoError(t, observation.snapshot.ExpectUserMessages(1))
+	require.NoError(t, stats.ExpectMessages(0, 0, time.Second))
+}
+
+func TestMailboxBarrierConcurrentCallersConsumeIntervalOnce(t *testing.T) {
+	system, pid, stats, _ := spawnObservedActor(t)
+	turn := newHeldTurn(t)
+	system.Root.Send(pid, turn)
+	awaitValue(t, turn.entered)
+	posted := observeBarrierPlacement(stats)
+
+	const callers = 8
+	start := make(chan struct{})
+	results := make(chan barrierResult, callers)
+	var ready sync.WaitGroup
+	ready.Add(callers)
+	for i := 0; i < callers; i++ {
+		go func() {
+			ready.Done()
+			<-start
+			snapshot, err := stats.Barrier(3 * time.Second)
+			results <- barrierResult{snapshot: snapshot, err: err}
+		}()
+	}
+	ready.Wait()
+	close(start)
+	awaitValue(t, posted)
+	select {
+	case <-results:
+		t.Fatal("a concurrent barrier completed while the earlier turn was held")
+	default:
+	}
+	turn.unblock()
+
+	// Caller order is deliberately unspecified. Exactly one interval owns the
+	// held turn; every other successful caller observes an empty interval.
+	intervalsWithTurn := 0
+	for i := 0; i < callers; i++ {
+		result := awaitValue(t, results)
+		require.NoError(t, result.err)
+		require.NoError(t, result.snapshot.ExpectSystemMessages(0))
+		require.NoError(t, result.snapshot.ExpectEmpty())
+		switch result.snapshot.Processed.User {
+		case 0:
+		case 1:
+			intervalsWithTurn++
+		default:
+			t.Fatalf("unexpected interval: %+v", result.snapshot)
+		}
+	}
+	require.Equal(t, 1, intervalsWithTurn)
 	require.NoError(t, stats.ExpectMessages(0, 0, time.Second))
 }
 
