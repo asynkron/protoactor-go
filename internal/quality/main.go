@@ -89,7 +89,9 @@ func main() {
 	var report results
 	// Run tests even when lint fails, but never publish complete acceptance
 	// evidence when a required lint or service prerequisite failed.
-	err := lintErr
+	// Regenerate in isolation before consumer tests. A stale committed artifact
+	// or unavailable compiler cannot produce complete acceptance evidence.
+	err := errors.Join(lintErr, runCommand("go", "run", "./internal/grainregen", "-check"))
 	environment, cleanup, testErr := startServices()
 	if testErr == nil {
 		testErr = report.run(environment)

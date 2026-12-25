@@ -1,6 +1,7 @@
 # Canonical quality
 
-`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
+`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, grain artifact
+regeneration, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
 eventstream, scheduler and examples/benchmark, the actor supervision regressions
 with `GOARCH=386 CGO_ENABLED=0`, and uncached full root-module tests with vet,
@@ -11,6 +12,15 @@ integration suites use fixed ports. Test JSON is translated into the existing
 Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
+
+Grain regeneration runs `go run ./internal/grainregen -check` in an owned temporary
+directory. It downloads pinned official protoc 29.3, builds the repository grain
+generator and module-pinned protobuf Go generator, and compares maintained fixture
+and example artifacts, normalizing checkout line endings. Missing download/tool
+access, generation errors or stale output fail quality. It does not edit the
+candidate. Root-module tests then compile the generated fixtures and exercise
+normal RPC, caller errors, independent factories and controlled reentrancy.
+See [grain compatibility](../../protobuf/protoc-gen-go-grain/COMPATIBILITY.md).
 
 The 386 supervision phase executes the deterministic `TestExponentialBackoffStrategy_`
 cases, including jitter endpoints, inactivity, pending restarts and duration
