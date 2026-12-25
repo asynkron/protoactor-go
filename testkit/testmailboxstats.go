@@ -13,6 +13,9 @@ import (
 type TestMailboxStats struct {
 	waitForReceived func(interface{}) bool
 	// Reset is signaled, without blocking, when the receive predicate matches.
+	// Notifications coalesce until consumed; this is not a broadcast event.
+	// With mailbox middleware, invocation has returned before the signal, but
+	// later middleware callbacks and queue-aware completion may still be pending.
 	Reset chan struct{}
 	// Stats records start, post, receive and empty events in callback order.
 	Stats []interface{}

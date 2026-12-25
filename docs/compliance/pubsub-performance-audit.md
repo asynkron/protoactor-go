@@ -1,5 +1,9 @@
 # Cluster pubsub performance audit (fk56)
 
+This is a historical bounded audit. Current cancellation, overlapping delivery
+and disconnected-client behavior is described in the
+[fk307 delivery comparison](pubsub-delivery-parity.md).
+
 Requirement: installed template **fk49 / Performance / manual/fk49**, assigned
 by fk50. Proto.Actor is performance critical; core changes require CPU and memory
 assessment and must avoid performance degradation. This is a bounded source

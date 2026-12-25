@@ -52,11 +52,12 @@ func (p *PubSub) ExtensionID() extensions.ExtensionID {
 }
 
 // PubSubConfig configures subscriber delivery timeouts.
+// Topics use an empty subscription store by default. To retain subscriptions
+// across activations, register TopicActorKind with WithKinds and construct the
+// topic actor with NewTopicActor and a shared KeyValueStore.
 type PubSubConfig struct {
-	// SubscriberTimeout is a timeout used when delivering a message batch to a subscriber. Default is 5s.
-	//
-	// This value gets rounded to seconds for optimization of cancellation token creation. Note that internally,
-	// cluster request is used to deliver messages to ClusterIdentity subscribers.
+	// SubscriberTimeout is how long the delivery actor waits for a
+	// subscriber's acknowledgement of a batch. It defaults to five seconds.
 	SubscriberTimeout time.Duration
 }
 

@@ -58,6 +58,7 @@ func runBaselines(environment []string) (err error) {
 	}()
 	var evidence []smokeEvidence
 	seen := make(map[string]bool)
+	binaries := make(map[string]string)
 	for _, workload := range []string{"ping", "spawn"} {
 		module := "examples/actor-inprocess-benchmark"
 		if workload == "spawn" {
@@ -73,6 +74,7 @@ func runBaselines(environment []string) (err error) {
 		if _, err := profileCommand(checkout, environment, "go", "-C", module, "build", "-mod=readonly", "-buildvcs=true", "-o", binary, "."); err != nil {
 			return fmt.Errorf("%s smoke executable: %w", workload, err)
 		}
+		binaries[workload] = binary
 		for repeat := 0; repeat < 5; repeat++ {
 			args := []string{"-preset=smoke"}
 			captured := make(chan benchmark.TelemetrySummary, 1)
@@ -202,7 +204,7 @@ func runBaselines(environment []string) (err error) {
 	if err == nil {
 		fmt.Println("Baseline smoke evidence saved: actor-baselines JSON (sanitized)")
 	}
-	return errors.Join(err, runProfiles(checkout, revision, environment))
+	return errors.Join(err, runProfiles(checkout, revision, environment, binaries))
 }
 
 func validateInstrumentedSmoke(workload string, m benchmark.Manifest, outcome string, captured <-chan benchmark.TelemetrySummary) (*exclusionEvidence, error) {

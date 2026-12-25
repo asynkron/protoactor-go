@@ -24,7 +24,11 @@ import (
 func TestDotNetLoopback(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 85*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "dotnet", "testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll")
+	assembly := os.Getenv("PROTOACTOR_DOTNET_FIXTURE")
+	if assembly == "" {
+		assembly = "testdata/gossip-dotnet/bin/Release/net8.0/GossipInterop.dll"
+	}
+	cmd := exec.CommandContext(ctx, "dotnet", assembly)
 	out, err := cmd.StdoutPipe()
 	require.NoError(t, err)
 	in, err := cmd.StdinPipe()
