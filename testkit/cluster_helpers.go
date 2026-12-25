@@ -14,13 +14,14 @@ type memberLister interface {
 }
 
 // ExpectMemberToExist waits until the supplied member list reports the given member ID.
-// A default timeout of 10 seconds is used when timeout is zero.
-func ExpectMemberToExist(ml memberLister, memberID string, timeout time.Duration) error {
+// A nonpositive timeout defaults to 10 seconds. Errors include the member ID and
+// wrap context.DeadlineExceeded. This helper has no caller cancellation context.
+func ExpectMemberToExist(members memberLister, memberID string, timeout time.Duration) error {
 	if timeout <= 0 {
 		timeout = 10 * time.Second
 	}
 
 	return AwaitCondition(context.Background(), func() bool {
-		return ml.ContainsMemberID(memberID)
+		return members.ContainsMemberID(memberID)
 	}, timeout, fmt.Sprintf("Member %s was not found within %v", memberID, timeout))
 }
