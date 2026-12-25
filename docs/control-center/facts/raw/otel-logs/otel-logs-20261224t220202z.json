@@ -1,0 +1,27 @@
+{
+  "component": "OTel logs",
+  "evidence": [
+    {
+      "label": "OTel logs · 2026-12-24T22:02:02.071429857Z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261224t220202z.json"
+    }
+  ],
+  "id": "otel-logs-20261224t220202z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "errors": 3,
+    "excluded_spans": 3097,
+    "observed_at": "2026-12-24T22:02:02.071429857Z",
+    "queried_minutes_24h": 150,
+    "query_gap_minutes_24h": 1290,
+    "timed_logs": 2051,
+    "untimed": 0,
+    "warnings": 0
+  },
+  "schema_version": "fact.v2",
+  "source_type": "otel-logs",
+  "state": "observed",
+  "summary": "The 30m histogram contained 2051 timed logs, 3 errors and 0 warnings. Excluded 3097 span events. faktorial.webui had the most errors (2).",
+  "title": "OTel logs · 2026-12-24 22:02 UTC"
+}

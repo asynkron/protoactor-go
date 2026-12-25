@@ -1,9 +1,9 @@
 {
   "cursor": {
-    "end_unix_nano": "1798129632045714942"
+    "end_unix_nano": "1798149722071429857"
   },
-  "fact_id": "otel-logs-20261224t162712z",
-  "observed_at": "2026-12-24T16:27:12.045714942Z",
+  "fact_id": "otel-logs-20261224t220202z",
+  "observed_at": "2026-12-24T22:02:02.071429857Z",
   "schema_version": "otel-logs.v1",
   "source": "otel-logs"
 }
