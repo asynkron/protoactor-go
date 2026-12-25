@@ -1,0 +1,26 @@
+{
+  "component": "Agent outcomes",
+  "evidence": [
+    {
+      "label": "Agent outcomes · 2026-12-25T19:21:30.358930523Z",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json"
+    }
+  ],
+  "id": "agent-runs-20261225t192130z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "billed_evidence": 0,
+    "exact_merge_evidence": 3,
+    "missing_usage": 3,
+    "observed_at": "2026-12-25T19:21:30.358930523Z",
+    "reported_usage": 0,
+    "tasks": 3,
+    "tool_calls": 1250
+  },
+  "schema_version": "fact.v2",
+  "source_type": "agent-runs",
+  "state": "observed",
+  "summary": "3 closed tasks had 3 exact merge receipts and 0 explicit usage reports.",
+  "title": "Agent outcomes · 2026-12-25 19:21 UTC"
+}
