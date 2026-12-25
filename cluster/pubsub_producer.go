@@ -367,6 +367,10 @@ loop:
 			retries++
 			_, err := p.publisher.PublishBatch(ctx, p.topic, batchWrapper.batch, WithTimeout(p.config.PublishTimeout))
 			if err != nil {
+				if ctx.Err() != nil {
+					p.cancelBatch(batchWrapper)
+					return nil
+				}
 				decision := p.config.OnPublishingError(retries, err, batchWrapper.batch)
 				if decision == FailBatchAndStop {
 					p.stopAcceptingNewMessages()
