@@ -1,10 +1,10 @@
 {
   "cursor": {
-    "generated_at": "2026-12-24T15:32:02Z",
-    "revision": "0dbd542f26ecead3518c6ac41cab165e75ef12fc"
+    "generated_at": "2026-12-25T16:51:49Z",
+    "revision": "58da9dd3e0c7433f6c04d0671bcd5af77f4fe24b"
   },
-  "fact_id": "test-coverage-20261224t155201z",
-  "observed_at": "2026-12-24T15:52:01.2953105Z",
+  "fact_id": "test-coverage-20261225t191432z",
+  "observed_at": "2026-12-25T19:14:32.0622123Z",
   "schema_version": "test-coverage.v1",
   "source": "test-coverage"
 }
