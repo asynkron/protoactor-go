@@ -143,8 +143,15 @@ are explicitly included by the runner with read-only module resolution.
 Legacy benchmark programs are not run. Quality additionally executes the two
 unattended actor smoke presets twice each, validating exact work/results,
 parameters, clean candidate identity and distinct run IDs without comparing
-timings. Commands and sanitized manifests are printed and saved outside
-tracked source. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
+timings. Commands and short per-run results are printed. Complete sanitized
+manifests, exclusion and publication receipts are saved outside tracked source
+and retained once as `Baseline smoke evidence gzip part N/M` lines, using the
+same bounded transport as profile receipts. Concatenate the ordered base64-decoded
+parts and gunzip to recover the JSON receipt, including the evidence file's
+basename, SHA-256 and exact byte count. No fields are dropped to meet the 24 KiB
+transport budget; overflow or failed output fails quality. This replaces repeated
+raw telemetry payloads that can displace earlier failures from the native log
+tail. See [actor baselines](../../docs/benchmarks/actor-baselines.md).
 
 Smoke scenarios build each workload once with read-only module resolution and
 VCS stamping in the clean candidate clone, then launch that private executable
