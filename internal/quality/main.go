@@ -77,25 +77,32 @@ func main() {
 		}
 		return
 	}
-	lintErr := runLint()
 	if *lintOnly {
-		if lintErr != nil {
+		if lintErr := runLint(); lintErr != nil {
 			fmt.Fprintln(os.Stderr, lintErr)
 			os.Exit(1)
 		}
 		return
 	}
+	// Lint reads source and needs no test services. Overlap its cold tool build
+	// and scan with generation and tests, then join before smoke/profile work.
+	lintDone := make(chan error, 1)
+	go func() { lintDone <- runLint() }()
 
 	var report results
 	// Run tests even when lint fails, but never publish complete acceptance
 	// evidence when a required lint or service prerequisite failed.
 	// Regenerate in isolation before consumer tests. A stale committed artifact
 	// or unavailable compiler cannot produce complete acceptance evidence.
-	err := errors.Join(lintErr, runCommand("go", "run", "./internal/grainregen", "-check"))
+	err := runCommand("go", "run", "./internal/grainregen", "-check")
 	environment, cleanup, testErr := startServices()
 	if testErr == nil {
-		testErr = report.run(environment)
+		testErr = report.run(environment, lintDone)
 		err = errors.Join(err, cleanup())
+	} else {
+		// Even a service-start failure must join the owned lint process and
+		// retain its result before evidence is written or the command exits.
+		testErr = errors.Join(testErr, <-lintDone)
 	}
 	err = errors.Join(err, testErr)
 	if dir := os.Getenv("FAKTORIAL_QUALITY_EVIDENCE_DIR"); dir != "" {
@@ -112,7 +119,7 @@ func main() {
 	}
 }
 
-func (r *results) run(environment []string) error {
+func (r *results) run(environment []string, lintDone <-chan error) error {
 	// Nested modules are not included by the root ./... pattern. Keep the
 	// audited benchmark harnesses in the same native gate. The bounded CLI
 	// smoke presets run separately below; legacy main programs stay opt-in.
@@ -157,6 +164,9 @@ func (r *results) run(environment []string) error {
 	r.Counts.Skipped += dotNetReport.Counts.Skipped
 	r.Failures = append(r.Failures, dotNetReport.Failures...)
 	r.Observations = append(r.Observations, dotNetReport.Observations...)
+	if err := <-lintDone; err != nil {
+		problems = append(problems, fmt.Errorf("lint: %w", err))
+	}
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}

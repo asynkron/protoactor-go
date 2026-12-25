@@ -13,6 +13,13 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+In normal quality, read-only lint overlaps grain regeneration, service setup and
+the test phases. Its process/result is joined even if service startup fails, and
+before CLI smoke/profile work or final evidence publication. This avoids placing
+the cold lint tool build and scan entirely before the other checks while keeping
+profile captures isolated. Lint-only mode still runs just lint; coverage mode is
+unchanged. All required checks, scopes, failure conditions and deadlines remain.
+
 Grain regeneration runs `go run ./internal/grainregen -check` in an owned temporary
 directory. It downloads pinned official protoc 29.3, builds the repository grain
 generator and module-pinned protobuf Go generator, and compares maintained fixture
