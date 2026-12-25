@@ -201,12 +201,17 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	if err != nil {
 		return err
 	}
+	// Keep command boundaries visible when the native deadline interrupts a
+	// quiet test stream before the final phase summaries can be printed.
+	fmt.Printf("Go test starting: %q\n", args)
 	if err := cmd.Start(); err != nil {
 		return err
 	}
 	err = r.collect(stdout, os.Stdout)
 	stdout.Close()
 	waitErr := cmd.Wait()
+	fmt.Printf("Go test finished: %q process_error=%v collection_error=%v tests=%d failed=%d\n",
+		args, waitErr, err, r.Counts.Total-before.Total, r.Counts.Failed-before.Failed)
 	if err != nil {
 		return err
 	}
