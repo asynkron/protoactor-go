@@ -231,7 +231,6 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	// test stream before a final report can be written.
 	started := time.Now()
 	before := r.Counts
-	fmt.Printf("Go test command starting: %v\n", args)
 	cmd := exec.Command("go", args...)
 	cmd.Env = append(os.Environ(), environment...)
 	cmd.Stderr = os.Stderr
@@ -239,14 +238,17 @@ func (r *results) runGoTest(environment []string, args []string) error {
 	if err != nil {
 		return err
 	}
+	// Keep command boundaries visible when the native deadline interrupts a
+	// quiet test stream before the final phase summaries can be printed.
+	fmt.Printf("Go test starting: %q\n", args)
 	if err := cmd.Start(); err != nil {
 		return err
 	}
 	err = r.collect(stdout, os.Stdout)
 	stdout.Close()
 	waitErr := cmd.Wait()
-	fmt.Printf("Go test command finished: %v; duration=%s passed=%d failed=%d skipped=%d parse_error=%v process_error=%v\n",
-		args, time.Since(started), r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped, err, waitErr)
+	fmt.Printf("Go test finished: %q duration=%s process_error=%v collection_error=%v tests=%d passed=%d failed=%d skipped=%d\n",
+		args, time.Since(started), waitErr, err, r.Counts.Total-before.Total, r.Counts.Passed-before.Passed, r.Counts.Failed-before.Failed, r.Counts.Skipped-before.Skipped)
 	if err != nil {
 		return err
 	}

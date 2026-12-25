@@ -1,10 +1,17 @@
 # Canonical quality
 
-The tracked native command definition in `.faktorial/main-verify.json` gives the
-complete gate 30 minutes. This covers compilation, lint, service readiness,
-race/386/root and nested-module tests, mixed-runtime acceptance, and the final
-smoke/profile checks. Individual test and workload deadlines remain separate.
-The former 15-minute aggregate budget canceled fk310 run
+The tracked `.faktorial/main-verify.json` grants the complete native gate a
+30-minute command budget. This includes cold compilation, lint, service readiness,
+all test phases and workload/profile acceptance, rather than only test execution.
+In retained run `35e0f1e1-027c-4701-a2a3-8acb2f1ec205-build-dnu0xdv69gr4-quality`,
+the root-module command completed with 1014 tests and no failures approximately
+14 minutes 39 seconds after gate launch. The former 15-minute budget then
+canceled the next module before the remaining checks could complete. The larger
+total budget leaves room for those required phases; individual test deadlines,
+scenario sizes, failure handling and evidence requirements remain unchanged.
+Completion within 30 minutes still requires native verification; the retained
+canceled run is not passing acceptance evidence.
+The same former 15-minute aggregate budget canceled fk310 run
 `61f708f8-1b7c-4445-8e93-788b4f7131e2-build-dnu0xyadnu4w-quality` after
 successful race and root-module phases, only 30 seconds into the spawn-module
 phase. Such cancellation is incomplete acceptance, not a passing result.
