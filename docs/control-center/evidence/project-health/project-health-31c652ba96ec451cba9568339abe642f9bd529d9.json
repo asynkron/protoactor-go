@@ -1,0 +1,243 @@
+{
+  "data": {
+    "high_priority_files": 1,
+    "map": {
+      "source": "CodeGraph repository structure",
+      "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+      "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+      "generated_at": "2026-12-25T09:26:44.544751756Z",
+      "state": "ok"
+    },
+    "ranked": [
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.910680994787812,
+          "commits": 15,
+          "complexity_pressure": 0.9382103375621837,
+          "high_priority_files": 1,
+          "max_complexity": 39,
+          "scored_files": 1,
+          "size_pressure": 0.767980721215913,
+          "source_lines": 342,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "internal/quality/main.go",
+        "score": 79.19758008580534,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.7216976134290604,
+          "commits": 8,
+          "complexity_pressure": 0.7351220597983265,
+          "high_priority_files": 0,
+          "max_complexity": 17,
+          "scored_files": 1,
+          "size_pressure": 0.8937122169776628,
+          "source_lines": 891,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "actor/actor_context.go",
+        "score": 64.13646765105048,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.5286339468194481,
+          "commits": 4,
+          "complexity_pressure": 1,
+          "high_priority_files": 0,
+          "max_complexity": 52,
+          "scored_files": 1,
+          "size_pressure": 0.777948955383389,
+          "source_lines": 369,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "internal/quality/baselines.go",
+        "score": 57.020050146368185,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.5885190554114832,
+          "commits": 5,
+          "complexity_pressure": 0.8564204378649686,
+          "high_priority_files": 0,
+          "max_complexity": 28,
+          "scored_files": 1,
+          "size_pressure": 0.7494792718161507,
+          "source_lines": 297,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "examples/benchmark/run.go",
+        "score": 55.39186315751743,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.455340497393906,
+          "commits": 3,
+          "complexity_pressure": 1,
+          "high_priority_files": 0,
+          "max_complexity": 58,
+          "scored_files": 1,
+          "size_pressure": 0.8001443210951311,
+          "source_lines": 437,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "internal/quality/profiles.go",
+        "score": 52.91062085601721,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.455340497393906,
+          "commits": 3,
+          "complexity_pressure": 0.9681666598049818,
+          "high_priority_files": 0,
+          "max_complexity": 44,
+          "scored_files": 1,
+          "size_pressure": 0.7620980121033654,
+          "source_lines": 327,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "remote/endpoint_reader.go",
+        "score": 50.80882714129191,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.455340497393906,
+          "commits": 3,
+          "complexity_pressure": 0.9382103375621837,
+          "high_priority_files": 0,
+          "max_complexity": 39,
+          "scored_files": 1,
+          "size_pressure": 0.7687455761215622,
+          "source_lines": 344,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "internal/quality/profiles_test.go",
+        "score": 50.23427233379331,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.5286339468194481,
+          "commits": 4,
+          "complexity_pressure": 0.7488732345249669,
+          "high_priority_files": 0,
+          "max_complexity": 18,
+          "scored_files": 1,
+          "size_pressure": 0.7600771632539894,
+          "source_lines": 322,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "actor/safety_test.go",
+        "score": 48.7736256256009,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.455340497393906,
+          "commits": 3,
+          "complexity_pressure": 0.8082896158713685,
+          "high_priority_files": 0,
+          "max_complexity": 23,
+          "scored_files": 1,
+          "size_pressure": 0.7838586132878436,
+          "source_lines": 386,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "remote/endpoint_writer.go",
+        "score": 47.082667609974294,
+        "state": "partial"
+      },
+      {
+        "evidence": "partial_lower_bound",
+        "formula_version": "cleanup-priority.v1",
+        "metrics": {
+          "activity_pressure": 0.3608488067145301,
+          "commits": 2,
+          "complexity_pressure": 1,
+          "high_priority_files": 0,
+          "max_complexity": 52,
+          "scored_files": 1,
+          "size_pressure": 0.7807630663907745,
+          "source_lines": 377,
+          "window_days": 30
+        },
+        "partial": true,
+        "path": "examples/benchmark/profile_summary.go",
+        "score": 46.00386600892057,
+        "state": "partial"
+      }
+    ],
+    "root_metrics": {
+      "high_priority_files": 1,
+      "scored_files": 435
+    },
+    "root_partial": true,
+    "root_score": 79.19758008580534,
+    "scored_files": 435,
+    "sources": [
+      {
+        "source": "CodeGraph file measurements",
+        "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+        "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+        "generated_at": "2026-12-25T09:26:44.544751756Z",
+        "state": "partial"
+      },
+      {
+        "source": "Git activity",
+        "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+        "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+        "generated_at": "2026-12-25T09:25:10.552419Z",
+        "state": "ok",
+        "window_days": 30
+      }
+    ],
+    "total": 531,
+    "truncated": true,
+    "warning_count": 4
+  },
+  "limitations": "Only ten ranked files. Measurements may lag main. A score measures relative cleanup priority and cannot establish a defect.",
+  "observed_at": "2026-12-25T09:36:58.9748275Z",
+  "query": {
+    "clock": "request UTC",
+    "days": 30,
+    "lens": "cleanup-priority",
+    "limit": 10,
+    "tool": "get_project_health",
+    "view": "files"
+  },
+  "schema_version": "project-health.v1",
+  "source": "project-health"
+}
