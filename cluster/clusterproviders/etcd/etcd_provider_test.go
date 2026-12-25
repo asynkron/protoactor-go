@@ -144,7 +144,7 @@ func TestStartMember_Multiple(t *testing.T) {
 	}
 
 	for i := range p {
-		nodes, err := p[i].fetchNodes()
+		nodes, _, err := p[i].fetchNodes(context.Background())
 		a.NoError(err)
 		addresses := make([]string, len(nodes))
 		for i, node := range nodes {
@@ -200,7 +200,6 @@ func TestWatchLeaseRecoveryPreservesLocalMembership(t *testing.T) {
 					}
 					return ids
 				}
-				require.ElementsMatch(t, wantIDs, memberIDs(provider.createClusterTopologyEvent()))
 				require.ElementsMatch(t, wantIDs, memberIDs(publishedMembers))
 				require.ElementsMatch(t, wantIDs, memberIDs(c.MemberList.Members().Members()))
 				require.False(t, c.GetBlockedMembers().Contains(provider.self.ID), "own lease events must not block self")

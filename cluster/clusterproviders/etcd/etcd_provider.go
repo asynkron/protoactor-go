@@ -38,7 +38,6 @@ type Provider struct {
 	healthMu      sync.RWMutex
 	keepAliveTTL  time.Duration
 	retryInterval time.Duration
-	revision      uint64
 	// deregisterCritical time.Duration
 	schedulers          []*SingletonScheduler
 	role                RoleType
@@ -126,7 +125,7 @@ func (p *Provider) StartMember(c *cluster.Cluster) error {
 	}
 
 	// fetch memberlist
-	nodes, err := p.fetchNodes()
+	nodes, _, err := p.fetchNodes(p.ctx)
 	if err != nil {
 		_ = p.Shutdown(false)
 		return err
@@ -147,7 +146,7 @@ func (p *Provider) StartClient(c *cluster.Cluster) error {
 		_ = p.Shutdown(false)
 		return err
 	}
-	nodes, err := p.fetchNodes()
+	nodes, _, err := p.fetchNodes(p.ctx)
 	if err != nil {
 		_ = p.Shutdown(false)
 		return err
@@ -311,10 +310,14 @@ func (p *Provider) handleWatchResponse(resp clientv3.WatchResponse) map[string]*
 				p.cluster.Logger().Debug("New member.", slog.String("key", key))
 			}
 			changes[nodeID] = node
-			node.SetMeta(metaKeySeq, nodeID)
+			node.SetMeta(metaKeyID, nodeID)
 			node.SetMeta(metaKeySeq, fmt.Sprintf("%d", ev.Kv.Lease))
 		case clientv3.EventTypeDelete:
-			node, ok := p.members[nodeID]
+			// Earlier events in this response may have introduced this member.
+			node, ok := changes[nodeID]
+			if !ok {
+				node, ok = p.members[nodeID]
+			}
 			if !ok {
 				continue
 			}
@@ -329,20 +332,36 @@ func (p *Provider) handleWatchResponse(resp clientv3.WatchResponse) map[string]*
 			cloned := *node
 			cloned.SetAlive(false)
 			changes[nodeID] = &cloned
-			node.SetMeta(metaKeySeq, nodeID)
-			node.SetMeta(metaKeySeq, fmt.Sprintf("%d", ev.Kv.Lease))
 		default:
 			p.cluster.Logger().Error("Invalid etcd event.type.", slog.String("key", key),
 				slog.String("type", ev.Type.String()))
 		}
 	}
-	p.revision = uint64(resp.Header.GetRevision())
 	return changes
 }
 
 func (p *Provider) keepWatching(ctx context.Context) error {
-	clusterKey := p.buildKey(p.clusterName)
-	stream := p.client.Watch(ctx, clusterKey, clientv3.WithPrefix())
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	// Every new stream starts with an authoritative snapshot, including after
+	// closure or compaction. Replace the cache to purge missed deletions.
+	nodes, revision, err := p.fetchNodes(ctx)
+	if err != nil {
+		return err
+	}
+	if p.registered {
+		p.updateNodesWithSelf(nodes)
+		p.updateLeadership()
+	} else {
+		p.updateNodes(nodes)
+	}
+	p.publishClusterTopologyEvent()
+
+	// Keep this cursor local: leadership reads can observe a later revision.
+	// etcd replays changes committed between the snapshot and Watch creation.
+	clusterKey := p.buildKey(p.clusterName) + "/"
+	stream := p.client.Watch(ctx, clusterKey, clientv3.WithPrefix(), clientv3.WithRev(revision+1))
 	return p.consumeWatch(ctx, stream)
 }
 
@@ -365,8 +384,8 @@ func (p *Provider) consumeWatch(ctx context.Context, stream clientv3.WatchChan) 
 		if len(resp.Events) <= 0 {
 			continue
 		}
-		nodesChanges := p.handleWatchResponse(resp)
-		p.updateNodesWithChanges(nodesChanges)
+		changes := p.handleWatchResponse(resp)
+		p.updateNodesWithChanges(changes)
 		if p.registered {
 			p.updateLeadership()
 		}
@@ -426,34 +445,31 @@ func (p *Provider) buildKey(names ...string) string {
 	return strings.Join(append([]string{p.baseKey}, names...), "/")
 }
 
-func (p *Provider) fetchNodes() ([]*Node, error) {
-	key := p.buildKey(p.clusterName)
-	resp, err := p.client.Get(p.ctx, key, clientv3.WithPrefix())
+func (p *Provider) fetchNodes(ctx context.Context) ([]*Node, int64, error) {
+	key := p.buildKey(p.clusterName) + "/"
+	resp, err := p.client.Get(ctx, key, clientv3.WithPrefix())
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	var nodes []*Node
-	for _, v := range resp.Kvs {
-		n := Node{}
-		if err := n.Deserialize(v.Value); err != nil {
-			return nil, err
+	for _, kv := range resp.Kvs {
+		node := Node{}
+		if err := node.Deserialize(kv.Value); err != nil {
+			return nil, 0, err
 		}
-		nodes = append(nodes, &n)
-		if v.Lease > 0 {
-			n.SetMeta(metaKeySeq, fmt.Sprintf("%d", v.Lease))
-			n.SetMeta(metaKeyID, n.ID)
+		nodes = append(nodes, &node)
+		if kv.Lease > 0 {
+			node.SetMeta(metaKeySeq, fmt.Sprintf("%d", kv.Lease))
+			node.SetMeta(metaKeyID, node.ID)
 		}
 	}
-	p.revision = uint64(resp.Header.GetRevision())
-	// plog.Debug("fetch nodes",
-	// 	log.Uint64("raft term", resp.Header.GetRaftTerm()),
-	// 	log.Int64("revision", resp.Header.GetRevision()))
-	return nodes, nil
+	return nodes, resp.Header.GetRevision(), nil
 }
 
 func (p *Provider) updateNodes(members []*Node) {
-	for _, n := range members {
-		p.members[n.ID] = n
+	p.members = make(map[string]*Node, len(members))
+	for _, member := range members {
+		p.members[member.ID] = member
 	}
 }
 
@@ -533,7 +549,7 @@ func (p *Provider) RegisterSingletonScheduler(scheduler *SingletonScheduler) {
 // 修改现有的角色变化处理逻辑
 func (p *Provider) updateLeadership() {
 	role := Follower
-	ns, err := p.fetchNodes()
+	nodes, _, err := p.fetchNodes(p.ctx)
 	if err != nil {
 		if p.ctx.Err() == nil {
 			p.cluster.Logger().Error("Failed to fetch nodes in updateLeadership.", slog.Any("error", err))
@@ -541,7 +557,7 @@ func (p *Provider) updateLeadership() {
 		return
 	}
 
-	if p.isLeaderOf(ns) {
+	if p.isLeaderOf(nodes) {
 		role = Leader
 	}
 	if role != p.role {
