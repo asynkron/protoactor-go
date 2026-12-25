@@ -1,85 +1,89 @@
 package main
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
-	"time"
 )
 
 const dotNetRevision = "6a5706283022e865f0e490e85ec7a7c5f4f891e0"
 
-// runDotNetRemoting is part of native quality, never an agent-session proof.
-// Source and build outputs belong to this invocation's temporary directory.
-func (r *results) runDotNetRemoting(environment []string) (err error) {
+// runDotNet builds the existing peer from a pinned source checkout, then runs
+// only the tagged interoperability cases. Ordinary root tests run separately.
+func (r *results) runDotNet(environment []string) (problem error) {
 	if _, err := exec.LookPath("dotnet"); err != nil {
-		return fmt.Errorf(".NET 8 SDK/runtime required for live remoting acceptance: %w", err)
+		return fmt.Errorf("mixed-runtime acceptance requires the .NET 8 SDK (or later) and .NET 8 runtime: %w", err)
 	}
-	private, err := os.MkdirTemp("", "protoactor-dotnet-*")
+	dir, err := os.MkdirTemp("", "protoactor-dotnet-quality-")
 	if err != nil {
 		return err
 	}
-	defer func() { err = errors.Join(err, os.RemoveAll(private)) }()
-	source := filepath.Join(private, "source")
-	fixture := filepath.Join(private, "fixture")
-	if err := os.MkdirAll(fixture, 0o700); err != nil {
+	defer func() { problem = errors.Join(problem, os.RemoveAll(dir)) }()
+	root := filepath.Join(dir, "source")
+	if err := runCommand("git", "init", "--quiet", root); err != nil {
+		return err
+	}
+	if err := runCommand("git", "-C", root, "-c", "credential.interactive=false", "fetch", "--depth=1",
+		"https://github.com/asynkron/protoactor-dotnet.git", dotNetRevision); err != nil {
+		return fmt.Errorf("fetch pinned .NET peer %s: %w", dotNetRevision, err)
+	}
+	if err := runCommand("git", "-C", root, "checkout", "--quiet", "--detach", "FETCH_HEAD"); err != nil {
+		return err
+	}
+	output, err := exec.Command("git", "-C", root, "rev-parse", "HEAD").Output()
+	if err != nil {
+		return err
+	}
+	if strings.TrimSpace(string(output)) != dotNetRevision {
+		return fmt.Errorf("unexpected .NET peer revision %q", strings.TrimSpace(string(output)))
+	}
+	fixture := filepath.Join(dir, "fixture")
+	if err := os.Mkdir(fixture, 0o700); err != nil {
 		return err
 	}
 	for _, name := range []string{"GossipInterop.csproj", "Program.cs", "RemotingInterop.cs"} {
-		data, err := os.ReadFile(filepath.Join("cluster", "testdata", "gossip-dotnet", name))
+		content, err := os.ReadFile(filepath.Join("cluster", "testdata", "gossip-dotnet", name))
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(fixture, name), data, 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(fixture, name), content, 0o600); err != nil {
 			return err
 		}
 	}
-	// Fetch exactly the assessed public revision, never moving main, an installed
-	// package version, or a developer's possibly modified sibling checkout.
-	commands := [][]string{
-		{"git", "init", "--quiet", source},
-		{"git", "-C", source, "fetch", "--quiet", "--depth=1", "https://github.com/asynkron/protoactor-dotnet.git", dotNetRevision},
-		{"git", "-C", source, "checkout", "--quiet", "--detach", dotNetRevision},
-		{"dotnet", "build", filepath.Join(fixture, "GossipInterop.csproj"), "-c", "Release", "--disable-build-servers", "-p:TargetFrameworks=net8.0", "-p:RemotingOnly=true", "-p:ProtoActorDotNetRoot=" + source},
+	if err := runCommand("dotnet", "build", filepath.Join(fixture, "GossipInterop.csproj"),
+		"--configuration", "Release", "--nologo", "-p:TargetFrameworks=net8.0", "-p:ProtoActorDotNetRoot="+root); err != nil {
+		return fmt.Errorf("build pinned .NET peer: %w", err)
 	}
-	for _, command := range commands {
-		fmt.Printf("Go/.NET remoting prerequisite: %s (%s)\n", command[0], dotNetRevision)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
-		cmd := exec.CommandContext(ctx, command[0], command[1:]...)
-		cmd.Env = append(os.Environ(), "DOTNET_NOLOGO=1", "DOTNET_CLI_TELEMETRY_OPTOUT=1")
-		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
-		err := cmd.Run()
-		cancel()
-		if err != nil {
-			return fmt.Errorf("%s prerequisite for .NET %s: %w", command[0], dotNetRevision, err)
+	fmt.Printf("Mixed-runtime peer revision: %s\n", dotNetRevision)
+	environment = append(append([]string{}, environment...),
+		"PROTOACTOR_DOTNET_FIXTURE="+filepath.Join(fixture, "bin", "Release", "net8.0", "GossipInterop.dll"))
+	var report results
+	err = report.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-count=1",
+		"-p=1", "-timeout=5m", "-tags=dotnet", "-run=^(TestDotNetLoopback|TestDotNetClusterRequests|TestDotNetClusterFailover)$",
+		"./cluster", "./cluster/identitylookup/disthash"})
+	r.Counts.Total += report.Counts.Total
+	r.Counts.Passed += report.Counts.Passed
+	r.Counts.Failed += report.Counts.Failed
+	r.Counts.Skipped += report.Counts.Skipped
+	r.Failures = append(r.Failures, report.Failures...)
+	r.Observations = append(r.Observations, report.Observations...)
+	fmt.Printf("Mixed-runtime tests: %d passed, %d failed, %d skipped\n", report.Counts.Passed, report.Counts.Failed, report.Counts.Skipped)
+	// An absent or skipped scenario must never masquerade as peer acceptance.
+	passed := make(map[string]bool)
+	for _, item := range report.Observations {
+		passed[item.Test] = item.Status == "passed"
+	}
+	for _, name := range []string{"TestDotNetLoopback", "TestDotNetClusterRequests", "TestDotNetClusterFailover",
+		"TestDotNetClusterFailover/Go_to_.NET", "TestDotNetClusterFailover/.NET_to_Go"} {
+		if !passed[name] {
+			err = errors.Join(err, fmt.Errorf("required mixed-runtime scenario did not pass: %s", name))
 		}
 	}
-	dll := filepath.Join(fixture, "bin", "Release", "net8.0", "GossipInterop.dll")
-	environment = append(append([]string{}, environment...), "PROTOACTOR_DOTNET_INTEROP_DLL="+dll)
-	before := len(r.Observations)
-	fmt.Printf("Go/.NET remoting acceptance: .NET %s; go test -tags=dotnet -run=^TestDotNetRemoting$ ./remote\n", dotNetRevision)
-	if err := r.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-count=1", "-timeout=2m", "-tags=dotnet", "-run=^TestDotNetRemoting$", "./remote"}); err != nil {
-		return err
+	if report.Counts.Failed != 0 || report.Counts.Skipped != 0 {
+		err = errors.Join(err, fmt.Errorf("mixed-runtime acceptance: %d failed, %d skipped", report.Counts.Failed, report.Counts.Skipped))
 	}
-	if err := validateDotNetRemoting(r.Observations[before:]); err != nil {
-		return err
-	}
-	fmt.Printf("Go/.NET remoting: TestDotNetRemoting passed against .NET %s\n", dotNetRevision)
-	return nil
-}
-
-func validateDotNetRemoting(observations []observation) error {
-	if len(observations) != 1 || observations[0].Suite != "github.com/asynkron/protoactor-go/remote" ||
-		observations[0].Test != "TestDotNetRemoting" || observations[0].Status != "passed" {
-		var statuses []string
-		for _, result := range observations {
-			statuses = append(statuses, result.Suite+"/"+result.Test+"="+result.Status)
-		}
-		return fmt.Errorf("required live TestDotNetRemoting did not pass exactly once: %s", strings.Join(statuses, ", "))
-	}
-	return nil
+	return err
 }

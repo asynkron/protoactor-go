@@ -121,6 +121,12 @@ func (r *results) run(environment []string) error {
 	var interopReport results
 	interopDone := make(chan error, 1)
 	go func() { interopDone <- interopReport.runDotNetRemoting(environment) }()
+	// Peer fixtures use private source/output directories, an in-memory provider
+	// and dynamically allocated loopback ports. Their cold fetch/restore/build
+	// can overlap Go suites; join before profiles so captures stay isolated.
+	var dotNetReport results
+	dotNetDone := make(chan error, 1)
+	go func() { dotNetDone <- dotNetReport.runDotNet(environment) }()
 	// Keep race acceptance at mailbox, actor, tracing middleware, event probe, and scheduler
 	// ownership boundaries. Separate counts avoid duplicate test identities.
 	var raceReport results
@@ -155,6 +161,15 @@ func (r *results) run(environment []string) error {
 	r.Counts.Skipped += interopReport.Counts.Skipped
 	r.Failures = append(r.Failures, interopReport.Failures...)
 	r.Observations = append(r.Observations, interopReport.Observations...)
+	if err := <-dotNetDone; err != nil {
+		problems = append(problems, fmt.Errorf("mixed-runtime cluster acceptance: %w", err))
+	}
+	r.Counts.Total += dotNetReport.Counts.Total
+	r.Counts.Passed += dotNetReport.Counts.Passed
+	r.Counts.Failed += dotNetReport.Counts.Failed
+	r.Counts.Skipped += dotNetReport.Counts.Skipped
+	r.Failures = append(r.Failures, dotNetReport.Failures...)
+	r.Observations = append(r.Observations, dotNetReport.Observations...)
 	if err := runBaselines(environment); err != nil {
 		problems = append(problems, fmt.Errorf("actor baseline smokes: %w", err))
 	}
