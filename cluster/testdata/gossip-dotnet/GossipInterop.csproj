@@ -5,7 +5,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-  <ItemGroup>
+  <PropertyGroup Condition="'$(RemotingOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);REMOTING_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RemotingOnly)' != 'true'">
     <ProjectReference Include="$(ProtoActorDotNetRoot)/src/Proto.Cluster/Proto.Cluster.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RemotingOnly)' == 'true'">
+    <ProjectReference Include="$(ProtoActorDotNetRoot)/src/Proto.Remote/Proto.Remote.csproj" />
   </ItemGroup>
 </Project>

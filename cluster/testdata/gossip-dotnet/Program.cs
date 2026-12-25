@@ -1,3 +1,6 @@
+#if REMOTING_ONLY
+await RemotingInterop.RunAsync();
+#else
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
 using Proto;
@@ -7,6 +10,12 @@ using Proto.Cluster.PartitionActivator;
 using Proto.Cluster.Gossip;
 using Proto.Remote;
 using Proto.Remote.GrpcNet;
+
+if (args is ["remoting"])
+{
+    await RemotingInterop.RunAsync();
+    return;
+}
 
 var requests = args is ["requests"];
 var failover = args is ["failover-host"] or ["failover-caller"];
@@ -151,3 +160,4 @@ sealed class StaticProvider(string[] kinds) : IClusterProvider
     public Task StartClientAsync(Cluster cluster) => Task.CompletedTask;
     public Task ShutdownAsync(bool graceful) => Task.CompletedTask;
 }
+#endif

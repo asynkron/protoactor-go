@@ -18,6 +18,14 @@ keepalive or watch attempts (default: 1 second). Non-positive values use the
 defaults. A longer TTL can tolerate longer interruptions, at the cost of slower
 discovery of departed peers; it does not guarantee recovery.
 
+Each watch attempt reads a complete membership snapshot and replaces the local
+cache, then watches from the snapshot revision plus one. This also happens after
+a closed or compacted watch, so missed deletions are removed and intervening
+changes are replayed. A failed snapshot leaves the last known topology intact
+until a later retry succeeds. Leadership reads do not advance the membership
+watch cursor. Reads and watches use the same `<baseKey>/<clusterName>/` range,
+so similarly named clusters do not share membership.
+
 When a member's lease expires, the provider retains that running member in its
 local topology. Its own DELETE and subsequent registration PUT events must not
 remove it from the local MemberList. Genuine peer joins and departures still
@@ -29,3 +37,6 @@ identity. Renewing a lease, increasing its TTL, or reducing the retry interval
 does not unblock that identity on peers. Local membership retention therefore
 does not establish that the same identity can rejoin every peer after a network
 partition; that broader failure-detection policy is separate.
+
+See the [Go/.NET membership comparison](../../../docs/changes/fk305-cluster-membership.md)
+for the pinned sources, deliberate differences and verification coverage.
