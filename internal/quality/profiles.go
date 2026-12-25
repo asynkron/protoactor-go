@@ -192,6 +192,12 @@ func writeProfileEvidence(directory string, evidence []profileEvidence, output i
 	if err != nil {
 		return errors.New("sanitized profile evidence receipt encoding failed")
 	}
+	return writeCompressedEvidence(output, "Profile acceptance", encoded)
+}
+
+// writeCompressedEvidence retains complete receipts without flooding the native
+// log sink with repeated telemetry identities and displacing test failures.
+func writeCompressedEvidence(output io.Writer, label string, encoded []byte) error {
 	// Compress the entire receipt without dropping fields. Bound total output
 	// as well as each line: authenticated retained reads have a 64 KiB tail cap.
 	var compressed bytes.Buffer
@@ -206,7 +212,7 @@ func writeProfileEvidence(directory string, evidence []profileEvidence, output i
 	var transport bytes.Buffer
 	for offset, part := 0, 1; offset < len(encoded); offset, part = offset+partBytes, part+1 {
 		chunk := encoded[offset:min(offset+partBytes, len(encoded))]
-		fmt.Fprintf(&transport, "Profile acceptance evidence gzip part %d/%d: %s\n", part, parts, base64.StdEncoding.EncodeToString(chunk))
+		fmt.Fprintf(&transport, "%s evidence gzip part %d/%d: %s\n", label, part, parts, base64.StdEncoding.EncodeToString(chunk))
 	}
 	// Leave space for native per-line prefixes and the final quality result.
 	// An oversized receipt is a retention failure, never a partial success.
