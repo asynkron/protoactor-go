@@ -1,5 +1,14 @@
 # Canonical quality
 
+The tracked native command definition in `.faktorial/main-verify.json` gives the
+complete gate 30 minutes. This covers compilation, lint, service readiness,
+race/386/root and nested-module tests, mixed-runtime acceptance, and the final
+smoke/profile checks. Individual test and workload deadlines remain separate.
+The former 15-minute aggregate budget canceled fk310 run
+`61f708f8-1b7c-4445-8e93-788b4f7131e2-build-dnu0xyadnu4w-quality` after
+successful race and root-module phases, only 30 seconds into the spawn-module
+phase. Such cancellation is incomplete acceptance, not a passing result.
+
 `make quality` (or `.\make.cmd quality` on Windows) runs revive lint, grain artifact
 regeneration, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
