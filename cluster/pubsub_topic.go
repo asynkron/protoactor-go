@@ -7,7 +7,6 @@ import (
 
 	"github.com/asynkron/protoactor-go/actor"
 	"github.com/asynkron/protoactor-go/eventstream"
-	"github.com/asynkron/protoactor-go/remote"
 	"golang.org/x/exp/maps"
 )
 
@@ -61,8 +60,6 @@ func (t *TopicActor) Receive(c actor.Context) {
 		t.onNotifyAboutFailingSubscribers(c, msg)
 	case localClusterTopology:
 		t.onClusterTopologyChanged(c, msg.ClusterTopology)
-	case localEndpointTerminated:
-		t.removeAddress(c, string(msg))
 	}
 }
 
@@ -78,9 +75,6 @@ func (t *TopicActor) onStarted(c actor.Context) {
 	t.topologySubscription = c.ActorSystem().EventStream.Subscribe(func(evt any) {
 		if topology, ok := evt.(*ClusterTopology); ok && topology != nil {
 			root.Send(self, localClusterTopology{topology})
-		}
-		if endpoint, ok := evt.(*remote.EndpointTerminatedEvent); ok && endpoint != nil {
-			root.Send(self, localEndpointTerminated(endpoint.Address))
 		}
 	})
 	t.started = true
@@ -355,21 +349,22 @@ func (t *TopicActor) syncSubscriberWatches(ctx actor.Context) {
 }
 
 func (t *TopicActor) onTerminated(ctx actor.Context, msg *actor.Terminated) {
+	// Use registered watch notifications. Raw endpoint events may refer to a
+	// retired connection; the remote manager filters those before watch delivery.
+	// Stopped also covers graceful client shutdown before its endpoint closes.
 	pid := msg.GetWho()
-	if pid != nil && pid.Id == PubSubDeliveryName && msg.GetWhy() == actor.TerminatedReason_AddressTerminated {
+	if pid != nil && pid.Id == PubSubDeliveryName &&
+		(msg.GetWhy() == actor.TerminatedReason_AddressTerminated || msg.GetWhy() == actor.TerminatedReason_Stopped) {
 		t.removeAddress(ctx, pid.Address)
 	}
 }
-
-// A graceful client may stop its delivery actor and clear the watch before
-// closing the connection, so the endpoint event also reaches the topic.
-type localEndpointTerminated string
 
 func (t *TopicActor) removeAddress(ctx actor.Context, address string) {
 	if _, watched := t.watchedAddresses[address]; !watched {
 		return
 	}
-	delete(t.watchedAddresses, address)
+	// Keep the consumed watch recorded until persistence succeeds. Rewatching
+	// a stopped delivery actor after every failed save would spin on Terminated.
 	if t.started {
 		cluster := GetCluster(ctx.ActorSystem())
 		if cluster != nil && cluster.MemberList != nil && cluster.memberIDAt(address) != "" {

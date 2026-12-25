@@ -20,8 +20,10 @@ Owners: `cluster/pubsub_producer.go`, `pubsub_publisher.go`,
 - Treat timeouts as uncertain delivery, not permission to erase subscriptions.
   Remove PIDs only on trusted unreachable-address/departure evidence and persist
   through the rollback-aware topic owner. Preserve virtual identities and valid
-  clients absent from the topology. Forward local endpoint callbacks to the
-  topic mailbox before changing actor state.
+  clients absent from the topology. Consume registered watch notifications on
+  the topic mailbox; raw endpoint events can refer to an older connection and
+  must pass remote-owner validation. A failed cleanup save must not spin by
+  immediately rewatching a dead actor.
 - Compact cancelled messages stably and clear discarded references. Preserve the
   batch order and the matching receipt-to-message relationship.
 - Protect these observable contracts at the producer boundary using explicit

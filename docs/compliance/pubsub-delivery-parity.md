@@ -17,6 +17,18 @@ publisher comments and producer cancellation handling. Its receive-helper API
 and unrelated multi-member idle-storage scenarios are excluded. Its PR-reported
 test runs are historical claims, not acceptance for this candidate.
 
+## Refreshed base integration
+
+The first Build handoff was returned before quality because dev advanced.
+Faktorial merged base `30e362a5340f07d7ca9a47cfc574b08203d292ac` into candidate
+`2e3bff3ddc8b826ba8c6813e57cf99cc72bf4473`. Incoming remoting changes isolate
+codec failures per envelope and bind endpoint lifecycle events to their owner.
+The pub/sub cleanup now consumes registered watch notifications only, so stale
+raw events cannot bypass the remote manager's connection-owner checks.
+The endpoint integration covers both full client shutdown and delivery-actor
+stop with the connection still usable. No quality failure or pass preceded this
+base refresh.
+
 ## Comparison and outcome
 
 The .NET links below are pinned to that reference revision. Go paths refer to
@@ -29,7 +41,7 @@ this implementation and its committed tests.
 | Cancellation during activation | `cluster/identitylookup/disthash/identity_lookup.go`, `manager.go`; `TestPublisherCancellationDuringActivation` | Publisher's asynchronous request path receives the token; no identical Go optional-interface API exists in .NET | Go extends its native lookup compatibly with GetWithContext. A real admitted partition activation is held while publication is cancelled. Legacy custom lookups remain cooperative synchronous calls. |
 | Producer disposal | `cluster/pubsub_producer.go`; `TestPubSubProducerDisposeCancelsAdmittedWork` | [BatchingProducer.DisposeAsync and PublishBatch](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Cluster/PubSub/BatchingProducer.cs) cancel and await the loop, linking publication to its token | Repaired for the real default publisher during initialization and publication. Disposal stops admission and settles active and queued receipts as cancelled. The publishing error handler is bypassed for producer cancellation. Existing Go cancellable retry delays remain; .NET's shown retry Task.Delay has no cancellation token. |
 | Dead PID versus slow acknowledgement | `cluster/pubsub_delivery.go`, `pubsub_topic.go`; `TestPubSubDeliveryFailurePersistsCleanup`, `TestTopicDeliveryFailureLoggingAndCleanup` | [Member delivery](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Cluster/PubSub/PubSubMemberDeliveryActor.cs) distinguishes dead letter and timeout; [TopicActor](https://github.com/asynkron/protoactor-dotnet/blob/6a5706283022e865f0e490e85ec7a7c5f4f891e0/src/Proto.Cluster/PubSub/TopicActor.cs) removes unreachable PID reports | Preserved: dead-letter PID failures authorize removal; timeouts and virtual identities remain. The real delivery actor reports through cluster requests to the real topic and recording store. Go additionally checks the report sender's address; an unrelated address cannot remove the PID. |
-| Disconnected client | `cluster/pubsub_topic.go`, `remote/endpoint_watcher.go`; `TestTopicPrunesDisconnectedClient`, `TestTopicDisconnectPersistsOnlyWatchedAddress` | TopicActor requests member delivery so it can receive DeadLetterResponse; its handler removes one matching address subscription | Confirmed Go gap repaired using existing endpoint/watch evidence. Topic watches nonmember client delivery actors, handles AddressTerminated and mailbox-forwarded local EndpointTerminatedEvent, then persists removal of all PIDs at that watched address. Other addresses and virtual identities remain. A Stopped delivery-actor notification alone is deliberately insufficient; graceful shutdown's subsequent endpoint event handles disconnect. No exact .NET counterpart exists for these Go endpoint/watch APIs. |
+| Disconnected client | `cluster/pubsub_topic.go`, `remote/endpoint_watcher.go`; `TestTopicPrunesDisconnectedClient`, `TestTopicDisconnectPersistsOnlyWatchedAddress` | TopicActor requests member delivery so it can receive DeadLetterResponse; its handler removes one matching address subscription | Confirmed Go gap repaired using existing endpoint/watch evidence. Topic watches nonmember client delivery actors and handles registered Stopped and AddressTerminated notifications, then persists removal of all PIDs at that watched address. Other addresses and virtual identities remain. Stopped covers graceful shutdown before the connection closes. Raw endpoint events are left to the remote manager's owner validation. No exact .NET counterpart exists for these Go endpoint/watch APIs. |
 | Member departure, activation and persistence | `cluster/pubsub_topic.go`; `TestTopicMemberDeparturePreservesStoreRollback`, `TestTopicPreservesSubscriptionsOnStoreFailure` | TopicActor removes PIDs on topology.Left, also prunes nonmember PIDs on activation, and saves after removal | Keep Go's explicit-departure cleanup and rollback on a store error. Do not copy .NET's activation pruning: valid clients are absent from topology. Persisted clients are watched after load, including a successful retry of a failed initial load. Virtual identities survive departure of their current host. |
 
 The issue-named `cluster/pubsub_batch.go` preserves envelope order through
@@ -68,7 +80,7 @@ owning proofs for their existing contracts.
 - Timeout alone never removes a subscription. A known member departure,
   authenticated-address unreachable-PID report, or watched client endpoint
   failure does. A temporary endpoint outage may remove PIDs; applications must
-  resubscribe. Failed persistence rolls removals back; cleanup is not promised
+  resubscribe. Failed persistence rolls removals back and retains the consumed watch record to avoid a dead-actor rewatch loop; another failure signal can retry cleanup. Cleanup is not promised
   to succeed while the store is unavailable. The default empty store does not
   retain subscriptions across activations.
 - Member delivery does not automatically redeliver failed batches. Cluster

@@ -19,8 +19,8 @@ Reuse PR #1487's changes within the existing owners:
   changing the existing Context, IdentityLookup or Future interfaces.
   The default request context and distributed-hash lookup honor caller
   cancellation. Future cancellation ends waiting; it does not stop recipients.
-- Watch remote client delivery actors and forward local endpoint-termination
-  events to the topic mailbox. Remove only PID subscriptions at an evidenced
+- Watch remote client delivery actors and consume registered Stopped or
+  AddressTerminated notifications on the topic mailbox. Remove only PID subscriptions at an evidenced
   failed client address. Member departures retain their topology owner.
   Timeouts and virtual identities do not authorize removal.
 - Persist cleanup through the existing rollback-aware subscription store path.
@@ -42,6 +42,13 @@ Endpoint failure is stronger evidence than an acknowledgement timeout, but may
 still reflect a temporary disconnect. Applications must maintain subscriptions.
 Go retains persisted clients absent from topology rather than copying .NET's
 activation-time pruning of all nonmember PIDs.
+
+Raw endpoint EventStream events are not consumed by topics: they can name a
+retired connection and must first pass the remote manager's owner validation.
+A graceful delivery-actor stop is sufficient watch evidence even before its
+connection closes. Failed cleanup saves retain the consumed watch record to
+avoid repeatedly rewatching a dead actor; another failure signal can retry
+cleanup after storage recovers.
 
 The pinned comparison, guarantees and owner-boundary coverage are recorded in
 [the delivery comparison](../compliance/pubsub-delivery-parity.md).
