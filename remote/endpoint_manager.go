@@ -223,7 +223,16 @@ func (em *endpointManager) endpointEvent(event interface{}) {
 		em.remote.Logger().Debug("EndpointManager received endpoint terminated event, removing endpoint", slog.Any("message", event))
 		em.removeEndpoint(msg)
 	case *EndpointConnectedEvent:
-		endpoint := em.ensureConnected(msg.Address)
+		// A delayed connection notification must not create another endpoint.
+		entry, ok := em.connections.Load(msg.Address)
+		if !ok {
+			return
+		}
+		lazy := entry.(*endpointLazy)
+		if (msg.endpoint != nil && msg.endpoint != lazy) || lazy.unloaded.Load() {
+			return
+		}
+		endpoint := lazy.Get()
 		if endpoint == nil {
 			em.remote.Logger().Error("EndpointManager failed to handle endpoint connected event", slog.String("address", msg.Address))
 			return
@@ -316,7 +325,7 @@ func (em *endpointManager) ensureConnected(address string) *endpoint {
 	}
 	el := e.(*endpointLazy)
 	ep := el.Get()
-	if ep == nil || em.stopped.Load() {
+	if ep == nil || em.stopped.Load() || el.unloaded.Load() {
 		em.connections.CompareAndDelete(address, el)
 		return nil
 	}
@@ -326,11 +335,14 @@ func (em *endpointManager) ensureConnected(address string) *endpoint {
 func (em *endpointManager) removeEndpoint(msg *EndpointTerminatedEvent) {
 	v, ok := em.connections.Load(msg.Address)
 	if ok {
-		le := v.(*endpointLazy)
-		if le.unloaded.CompareAndSwap(false, true) {
-			le.setPeerID("")
-			em.connections.Delete(msg.Address)
-			ep := le.Get()
+		lazy := v.(*endpointLazy)
+		if msg.endpoint != nil && msg.endpoint != lazy {
+			return
+		}
+		if lazy.unloaded.CompareAndSwap(false, true) {
+			lazy.setPeerID("")
+			em.connections.CompareAndDelete(msg.Address, lazy)
+			ep := lazy.Get()
 			if ep == nil {
 				return
 			}
