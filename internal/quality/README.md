@@ -12,6 +12,14 @@ Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
 
+The repository-owned `.faktorial/main-verify.json` gives the complete command a
+30-minute budget. This watchdog covers lint, service setup, Go suites, both .NET
+acceptance phases and the required baseline/profile scenarios together. The
+previous 15-minute budget canceled native runs as profile acceptance began,
+before the final evidence could be published. Individual test and workload
+timeouts are unchanged; cancellation or any failed check still prevents
+acceptance. This budget is not a product latency threshold or a passing result.
+
 Quality also builds the existing Go/.NET fixture against Proto.Actor .NET
 `6a5706283022e865f0e490e85ec7a7c5f4f891e0` and runs the direct
 `remote.TestDotNetRemoting` case with the `dotnet` tag. Git, a net8.0-capable

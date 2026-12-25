@@ -34,7 +34,13 @@ same quality process. It owns allocated loopback ports, temporary source/build
 outputs and a private result report. Join it before baseline/profile work and
 merge its observations only after completion, preserving one writer per report.
 Errors and cleanup failures still fail the gate. This overlaps prerequisite
-work without skipping checks or extending the native execution budget.
+work without skipping checks.
+
+The repository command watchdog is 30 minutes for the complete quality gate.
+The former 15-minute budget repeatedly expired before profile acceptance could
+finish after lint, suites and peer setup. Keep individual test/workload timeouts
+and required evidence unchanged; the overall budget must allow all required
+phases to finish, rather than silently accepting a canceled partial run.
 
 ## Consequences
 
