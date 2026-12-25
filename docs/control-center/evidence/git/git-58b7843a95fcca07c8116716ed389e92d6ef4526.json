@@ -1,0 +1,904 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+  "through_inclusive": "58b7843a95fcca07c8116716ed389e92d6ef4526",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "9c99f647c06a3e53bf56befc37dd380eb49f7582",
+      "committed_at": "2026-12-24T21:18:18Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 34,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/supervision-retries.md",
+          "added": 83,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F5-US1.md",
+          "added": 50,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 12,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 108,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "05e3719c21d495c0955cb33eb9390bb0247f189c",
+      "committed_at": "2026-12-24T21:52:22Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 2,
+          "deleted": 6
+        },
+        {
+          "path": "actor/message_envelope.go",
+          "added": 9,
+          "deleted": 0
+        },
+        {
+          "path": "actor/root_context.go",
+          "added": 5,
+          "deleted": 6
+        },
+        {
+          "path": "cluster/identitylookup/disthash/dotnet_test.go",
+          "added": 102,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/identitylookup/disthash/identity_lookup.go",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/identitylookup/disthash/manager.go",
+          "added": 4,
+          "deleted": 3
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/Program.cs",
+          "added": 36,
+          "deleted": 4
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/README.md",
+          "added": 16,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "31adce4b8dd764c425eb9613496f05c6b216d843",
+      "committed_at": "2026-12-25T03:11:04Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 3,
+          "deleted": 6
+        },
+        {
+          "path": "actor/context.go",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "actor/custom_sender_test.go",
+          "added": 125,
+          "deleted": 0
+        },
+        {
+          "path": "actor/root_context.go",
+          "added": 3,
+          "deleted": 6
+        },
+        {
+          "path": "docs/rules/message-envelope-ownership.md",
+          "added": 12,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "a06668235e2aff2ad0b4621ba4bf7f74f9f51d1c",
+      "committed_at": "2026-12-25T05:40:50Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 34,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/custom-sender-requests.md",
+          "added": 82,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 33,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F6-US1.md",
+          "added": 50,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 91,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "1e3609e907edc9f31f90ff167e57474a71a874b2",
+      "committed_at": "2026-12-25T10:22:02Z",
+      "changes": [
+        {
+          "path": "cluster/cluster_identity.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "cluster/identitylookup/disthash/dotnet_test.go",
+          "added": 163,
+          "deleted": 37
+        },
+        {
+          "path": "cluster/identitylookup/disthash/identity_lookup.go",
+          "added": 10,
+          "deleted": 10
+        },
+        {
+          "path": "cluster/identitylookup/disthash/manager.go",
+          "added": 3,
+          "deleted": 2
+        },
+        {
+          "path": "cluster/kind.go",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/member.go",
+          "added": 7,
+          "deleted": 7
+        },
+        {
+          "path": "cluster/rendezvous.go",
+          "added": 54,
+          "deleted": 10
+        },
+        {
+          "path": "cluster/rendezvous_test.go",
+          "added": 25,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/Program.cs",
+          "added": 46,
+          "deleted": 3
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/README.md",
+          "added": 16,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "ed0f909986fb26df7731500f7179b8c6b64a54e3",
+      "committed_at": "2026-12-25T12:02:18Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/automanaged/automanaged.go",
+          "added": 11,
+          "deleted": 3
+        },
+        {
+          "path": "cluster/clusterproviders/automanaged/lifecycle_test.go",
+          "added": 107,
+          "deleted": 2
+        },
+        {
+          "path": "docs/rules/cluster-resource-lifecycles.md",
+          "added": 6,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "043b607b1713e936acdeb856754934a071eacb4f",
+      "committed_at": "2026-12-25T13:28:04Z",
+      "changes": [
+        {
+          "path": "docs/adrs/0008-remote-envelope-codec-errors.md",
+          "added": 36,
+          "deleted": 0
+        },
+        {
+          "path": "docs/remote/endpoint-message-handling.md",
+          "added": 112,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/remote-transport-ownership.md",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "remote/config-opts.go",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_reader.go",
+          "added": 10,
+          "deleted": 4
+        },
+        {
+          "path": "remote/endpoint_reader_batch_test.go",
+          "added": 68,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_size_test.go",
+          "added": 187,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "30e362a5340f07d7ca9a47cfc574b08203d292ac",
+      "committed_at": "2026-12-25T13:30:28Z",
+      "changes": [
+        {
+          "path": "docs/remote/connection-lifecycle.md",
+          "added": 84,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/remote-transport-ownership.md",
+          "added": 7,
+          "deleted": 0
+        },
+        {
+          "path": "remote/access_control_test.go",
+          "added": 13,
+          "deleted": 4
+        },
+        {
+          "path": "remote/endpoint_manager.go",
+          "added": 19,
+          "deleted": 7
+        },
+        {
+          "path": "remote/endpoint_recovery_test.go",
+          "added": 258,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "added": 11,
+          "deleted": 4
+        },
+        {
+          "path": "remote/messages.go",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "remote/reconnect_test.go",
+          "added": 11,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "1bed9292e597a36b6bd4f4c0010ef3df4e6bbab3",
+      "committed_at": "2026-12-25T14:31:02Z",
+      "changes": [
+        {
+          "path": ".github/dependabot.yml",
+          "added": 0,
+          "deleted": 8
+        }
+      ]
+    },
+    {
+      "sha": "bdaa0395d9ca1de5edb2690c48ea93b74dcdeb17",
+      "committed_at": "2026-12-25T14:35:47Z",
+      "changes": [
+        {
+          "path": ".github/workflows/quickdup.yml",
+          "added": 0,
+          "deleted": 28
+        }
+      ]
+    },
+    {
+      "sha": "a1cf6a269c73dce60fd994384b0b6898bc436aed",
+      "committed_at": "2026-12-25T15:08:21Z",
+      "changes": [
+        {
+          "path": "actor/future.go",
+          "added": 35,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/cluster.go",
+          "added": 25,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/default_context.go",
+          "added": 35,
+          "deleted": 25
+        },
+        {
+          "path": "cluster/identity_lookup.go",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/identitylookup/disthash/identity_lookup.go",
+          "added": 10,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/identitylookup/disthash/manager.go",
+          "added": 9,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/identitylookup/disthash/pubsub_cancellation_test.go",
+          "added": 67,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub.go",
+          "added": 5,
+          "deleted": 4
+        },
+        {
+          "path": "cluster/pubsub_cancellation_test.go",
+          "added": 184,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_client_disconnect_test.go",
+          "added": 158,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_delivery.go",
+          "added": 67,
+          "deleted": 68
+        },
+        {
+          "path": "cluster/pubsub_delivery_test.go",
+          "added": 82,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_failure_test.go",
+          "added": 70,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_producer.go",
+          "added": 20,
+          "deleted": 16
+        },
+        {
+          "path": "cluster/pubsub_publisher.go",
+          "added": 25,
+          "deleted": 30
+        },
+        {
+          "path": "cluster/pubsub_topic.go",
+          "added": 83,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/pubsub_topic_test.go",
+          "added": 7,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0011-pubsub-delivery-lifetimes.md",
+          "added": 54,
+          "deleted": 0
+        },
+        {
+          "path": "docs/compliance/pubsub-delivery-parity.md",
+          "added": 155,
+          "deleted": 0
+        },
+        {
+          "path": "docs/compliance/pubsub-performance-audit.md",
+          "added": 4,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/pubsub-producer-lifecycle.md",
+          "added": 20,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "a954cc15a8b8c108cdda00fcfca62a7cc10f6705",
+      "committed_at": "2026-12-25T15:19:46Z",
+      "changes": [
+        {
+          "path": "testkit/README.md",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/mailbox-parity.md",
+          "added": 66,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/mailbox_barrier_test.go",
+          "added": 50,
+          "deleted": 6
+        },
+        {
+          "path": "testkit/testmailboxstats.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "testkit/testmailboxstats_test.go",
+          "added": 46,
+          "deleted": 11
+        }
+      ]
+    },
+    {
+      "sha": "58da9dd3e0c7433f6c04d0671bcd5af77f4fe24b",
+      "committed_at": "2026-12-25T16:03:35Z",
+      "changes": [
+        {
+          "path": "cluster/gossip_dotnet_test.go",
+          "added": 5,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/identitylookup/disthash/dotnet_test.go",
+          "added": 15,
+          "deleted": 18
+        },
+        {
+          "path": "cluster/identitylookup/disthash/placement_actor.go",
+          "added": 16,
+          "deleted": 9
+        },
+        {
+          "path": "cluster/identitylookup/disthash/placement_actor_test.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/identitylookup/disthash/recovery_test.go",
+          "added": 136,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/Program.cs",
+          "added": 6,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/README.md",
+          "added": 8,
+          "deleted": 3
+        },
+        {
+          "path": "docs/adrs/0009-native-dotnet-placement-acceptance.md",
+          "added": 44,
+          "deleted": 0
+        },
+        {
+          "path": "docs/cluster/placement-dotnet.md",
+          "added": 58,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/README.md",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/cluster-identity-keys.md",
+          "added": 16,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 28,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/dotnet.go",
+          "added": 89,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 15,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/profiles.go",
+          "added": 6,
+          "deleted": 10
+        }
+      ]
+    },
+    {
+      "sha": "6b057e84525ce8aa4136cc080948fd31c2313d91",
+      "committed_at": "2026-12-25T19:29:28Z",
+      "changes": [
+        {
+          "path": "cluster/clusterproviders/etcd/README.md",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/discovery_test.go",
+          "added": 215,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+          "added": 49,
+          "deleted": 33
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider_test.go",
+          "added": 1,
+          "deleted": 2
+        },
+        {
+          "path": "docs/changes/fk305-cluster-membership.md",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/cluster-resource-lifecycles.md",
+          "added": 8,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 9,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/baselines.go",
+          "added": 26,
+          "deleted": 12
+        },
+        {
+          "path": "internal/quality/profiles.go",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "remote/access_control_test.go",
+          "added": 36,
+          "deleted": 17
+        }
+      ]
+    },
+    {
+      "sha": "b7a89999f33bc4d419a3dcdf946978d9bb5d127b",
+      "committed_at": "2026-12-25T19:52:43Z",
+      "changes": [
+        {
+          "path": ".faktorial/main-verify.json",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/clusterproviders/automanaged/member_list_broadcast_test.go",
+          "added": 20,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/GossipInterop.csproj",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/Program.cs",
+          "added": 10,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/README.md",
+          "added": 24,
+          "deleted": 0
+        },
+        {
+          "path": "cluster/testdata/gossip-dotnet/RemotingInterop.cs",
+          "added": 71,
+          "deleted": 0
+        },
+        {
+          "path": "docs/adrs/0010-native-remoting-interoperability.md",
+          "added": 69,
+          "deleted": 0
+        },
+        {
+          "path": "docs/remoting-dotnet.md",
+          "added": 103,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/remote-batch-lookups.md",
+          "added": 8,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/test-harness-ownership.md",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 34,
+          "deleted": 2
+        },
+        {
+          "path": "internal/quality/dotnet.go",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/dotnet_remoting.go",
+          "added": 90,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/dotnet_test.go",
+          "added": 29,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/lint.go",
+          "added": 3,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 26,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/main_test.go",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "remote/dotnet_test.go",
+          "added": 168,
+          "deleted": 0
+        },
+        {
+          "path": "remote/endpoint_reader_batch_test.go",
+          "added": 43,
+          "deleted": 13
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "added": 21,
+          "deleted": 21
+        }
+      ]
+    },
+    {
+      "sha": "58b7843a95fcca07c8116716ed389e92d6ef4526",
+      "committed_at": "2026-12-25T20:41:59Z",
+      "changes": [
+        {
+          "path": "cluster/grain_context.go",
+          "added": 6,
+          "deleted": 2
+        },
+        {
+          "path": "docs/rules/cluster-request-ownership.md",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "examples/cluster-basic/shared/protos_grain.pb.go",
+          "added": 0,
+          "deleted": 7
+        },
+        {
+          "path": "examples/cluster-broadcast/shared/protos_grain.pb.go",
+          "added": 63,
+          "deleted": 45
+        },
+        {
+          "path": "examples/cluster-error-response/hello_grain.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "examples/cluster-error-response/protos_grain.pb.go",
+          "added": 32,
+          "deleted": 21
+        },
+        {
+          "path": "examples/cluster-gossip/shared/protos_grain.pb.go",
+          "added": 0,
+          "deleted": 7
+        },
+        {
+          "path": "examples/cluster-grain/shared/protos_grain.pb.go",
+          "added": 20,
+          "deleted": 11
+        },
+        {
+          "path": "examples/cluster-metrics/shared/protos_grain.pb.go",
+          "added": 32,
+          "deleted": 23
+        },
+        {
+          "path": "examples/cluster-pubsub/protos_grain.pb.go",
+          "added": 20,
+          "deleted": 11
+        },
+        {
+          "path": "examples/cluster-reentrancy/hello_grain.go",
+          "added": 3,
+          "deleted": 0
+        },
+        {
+          "path": "examples/cluster-reentrancy/hello_grain.pb.go",
+          "added": 38,
+          "deleted": 27
+        },
+        {
+          "path": "examples/cluster-restartgracefully/shared/protos_grain.pb.go",
+          "added": 32,
+          "deleted": 23
+        },
+        {
+          "path": "internal/grainregen/main.go",
+          "added": 205,
+          "deleted": 0
+        },
+        {
+          "path": "internal/quality/README.md",
+          "added": 18,
+          "deleted": 1
+        },
+        {
+          "path": "internal/quality/main.go",
+          "added": 17,
+          "deleted": 5
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/COMPATIBILITY.md",
+          "added": 114,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/PERFORMANCE.md",
+          "added": 5,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/README.md",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/template_test.go",
+          "added": 82,
+          "deleted": 73
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/templates/grain.tmpl",
+          "added": 27,
+          "deleted": 16
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/dotnet/bar.pb.go",
+          "added": 231,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/dotnet/bar.proto",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/dotnet/foo.pb.go",
+          "added": 84,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/dotnet/foo.proto",
+          "added": 15,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/dotnet/foo_grain.pb.go",
+          "added": 319,
+          "deleted": 0
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/error/error_grain.pb.go",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/hello/hello_grain.pb.go",
+          "added": 21,
+          "deleted": 12
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/multi-services/services_grain.pb.go",
+          "added": 40,
+          "deleted": 22
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/reenter/hello_grain.pb.go",
+          "added": 33,
+          "deleted": 22
+        },
+        {
+          "path": "protobuf/protoc-gen-go-grain/test/reenter/runtime_test.go",
+          "added": 198,
+          "deleted": 0
+        }
+      ]
+    }
+  ]
+}
