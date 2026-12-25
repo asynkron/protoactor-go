@@ -1,24 +1,39 @@
 # Project roadmap
 
-Updated 2026-12-24. This is a dated view of existing Proto.Actor Go work,
+Updated 2026-12-25. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. Current task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
-obtained in this refresh.
+obtained in that refresh. The Dec 25 correction below refreshes only cancellation
+priority intent and fk185's owning task state; other entries retain their dates.
 
-## Now — 2026-12-24
+## Now — 2026-12-25
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
-overview proposes controlling the clock and observing the mailbox, holding a
-reply until the replacement actor starts, fixing stale callbacks, then exposing
-cancellation for actor-owned work. Its Phase 1 sheet also covers event assertions,
+overview dated Dec 24 proposes controlling the clock and observing the mailbox,
+holding a reply until the replacement actor starts, and fixing stale callbacks.
+Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
 owners remain open. Progress on individual tasks does not establish phase completion.
 
-- **Actor-instance cancellation:** existing owner
+**Actor-lifetime cancellation deferred.** The newer Dec 25
+[saved Product Info note](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
+describes cancellation as possible future work, with no implementation decided
+or planned now. API, restart behavior and effects on custom `actor.Context`
+implementations need investigation. This supersedes the Dec 24 proposal's
+cancellation priority wording; cancellation is no longer proposed Now work.
+Exact evidence: canvas revision 59, version
+`2b0f3d24-32ca-44be-8109-11f612f9c6ea`; sticky
+`83e7091a-4aa8-4a31-a190-745dcd37db9c`, version
+`d12236d4-ce93-4e9a-93b8-634e8dedc1cd`, updated 2026-12-25 10:40:29 UTC.
+This planning deferral does not reverse the historical completion below or
+establish that the previously implemented API was removed.
+
+- **Actor-instance cancellation — historical completion (2026-12-24):** existing owner
   [fk185](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk185)
-  now reports closed/done, superseding the investigation's open/review snapshot.
+  still reports closed/done in the Dec 25 owning API refresh, superseding the
+  earlier investigation's open/review snapshot.
   The per-instance context implementation is present in this checkout at
   `6958f018`; that commit alone is not independent delivery or execution evidence.
 - **Stale continuation ownership:** existing predecessor
@@ -39,8 +54,9 @@ owners remain open. Progress on individual tasks does not establish phase comple
   Recorded closure and authorization do not independently establish delivery,
   provider merge, or passing quality.
 
-This published proposal supersedes the completed 2026-12-23 Now snapshot as the
-documented focus. Existing owners are linked rather than replaced or duplicated;
+The remaining published proposal, with the Dec 25 cancellation deferral above,
+supersedes the completed 2026-12-23 Now snapshot as the documented focus.
+Existing owners are linked rather than replaced or duplicated;
 this refresh creates no new commitment. The prior delivery history remains below.
 
 ### Completed prior Now focus — 2026-12-23
@@ -128,8 +144,9 @@ concurrent actor runtime; this entry does not authorize production adoption.
   added by [48d694c1](https://github.com/asynkron/protoactor-go/commit/48d694c100ba53d5d1589c87bcee32dcc728e698),
   likewise limits historical quality and partial cleanup observations; it does
   not establish current release readiness.
-- This status refresh uses only this project's evidence and existing owners.
-  Historical status wording is superseded; priority intent is retained and no
+- This refresh uses only this project's evidence and existing owners.
+  Cancellation priority intent is corrected by the Dec 25 note; other priorities
+  retain their dated evidence. Historical status wording is superseded and no
   duplicate task or new commitment is created. Refresh
   owning task and issue records before changing priorities
   or recording completion; commits and PR links alone do not establish either.
