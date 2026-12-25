@@ -1,6 +1,7 @@
 # Canonical quality
 
-`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, race tests
+`make quality` (or `.\make.cmd quality` on Windows) runs revive lint, grain artifact
+regeneration, race tests
 for actor, actor/middleware/opentelemetry, actor/middleware/protozip, testkit,
 eventstream, scheduler and examples/benchmark, the actor supervision regressions
 with `GOARCH=386 CGO_ENABLED=0`, and uncached full root-module tests with vet,
@@ -11,6 +12,22 @@ integration suites use fixed ports. Test JSON is translated into the existing
 Faktorial evidence format; lint, service startup, cleanup, and test errors all
 fail the gate. Lint failure does not suppress test execution. Infrastructure or
 lint errors also prevent publishing comparable test-only baseline evidence.
+
+In normal quality, read-only lint overlaps grain regeneration, service setup and
+the test phases. Its process/result is joined even if service startup fails, and
+before CLI smoke/profile work or final evidence publication. This avoids placing
+the cold lint tool build and scan entirely before the other checks while keeping
+profile captures isolated. Lint-only mode still runs just lint; coverage mode is
+unchanged. All required checks, scopes, failure conditions and deadlines remain.
+
+Grain regeneration runs `go run ./internal/grainregen -check` in an owned temporary
+directory. It downloads pinned official protoc 29.3, builds the repository grain
+generator and module-pinned protobuf Go generator, and compares maintained fixture
+and example artifacts, normalizing checkout line endings. Missing download/tool
+access, generation errors or stale output fail quality. It does not edit the
+candidate. Root-module tests then compile the generated fixtures and exercise
+normal RPC, caller errors, independent factories and controlled reentrancy.
+See [grain compatibility](../../protobuf/protoc-gen-go-grain/COMPATIBILITY.md).
 
 The repository-owned `.faktorial/main-verify.json` gives the complete command a
 30-minute budget. This watchdog covers lint, service setup, Go suites, both .NET
