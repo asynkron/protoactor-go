@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-api-usage-inference-limits",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Task-heavy API activity cannot establish human adoption or reliability improvement",
+  "summary": "Two disjoint partial-day observations record 15030 and 10183 Faktorial API requests, with 98.948769% and 99.234017% in task and execution APIs. These counts establish observed activity, but unequal windows, unclassified callers and separate partial reliability samples leave human adoption and reliability trends unverified.",
+  "component": "Product usage evidence",
+  "derived_from": [
+    "usage-20261225t092702z",
+    "usage-20261226t063154z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 usage fact at merge revision 98bbc722aa67db094bbab365dc6129c827323304",
+      "path": "docs/control-center/facts/raw/usage/usage-20261225t092702z.json"
+    },
+    {
+      "label": "Original usage route records at merge revision 98bbc722aa67db094bbab365dc6129c827323304",
+      "path": "docs/control-center/evidence/usage/usage-20261225t092702z.json"
+    },
+    {
+      "label": "Direct level-0 usage fact at merge revision 84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+      "path": "docs/control-center/facts/raw/usage/usage-20261226t063154z.json"
+    },
+    {
+      "label": "Original usage route records at merge revision 84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+      "path": "docs/control-center/evidence/usage/usage-20261226t063154z.json"
+    }
+  ],
+  "body": "Decision: withhold claims of increasing or decreasing human adoption and improved reliability from these two usage observations. They measure this project's Faktorial API activity, not a measured protoactor-go application workload. This comparison uses only asynkron/protoactor-go dev records and its own Faktorial project.\n\nProvenance and independence: usage-20261225t092702z and usage-20261226t063154z are distinct direct level-0 observations, supporting this level-1 comparison. Their facts and linked original evidence match immutable merge revisions 98bbc722aa67db094bbab365dc6129c827323304 and 84d982f7903e7c9bbb7d0560db3c2112d4580f7e respectively at inspected task base 84d982f7903e7c9bbb7d0560db3c2112d4580f7e. They cover disjoint daily windows through the same get_api_usage collector, so they are independent records of separate time periods, not independent instrumentation or controlled experiments. Existing health, OTel attribution and closure-cohort syntheses concern different decisions.\n\nRecomputation from original data.routes: sum requests across all 20 Dec 25 rows to obtain 15030, and across all 21 Dec 26 rows to obtain 10183, matching each data.total. Both data.omitted values are zero. Selecting group 'task and execution APIs' gives 14461 + 219 + 79 + 59 + 38 + 7 + 5 + 4 = 14872 and 9836 + 131 + 48 + 41 + 34 + 8 + 5 + 2 = 10105. Thus 100 * 14872 / 15030 = 98.9487691284% and 100 * 10105 / 10183 = 99.2340174801%. Task-detail GET /api/tasks/{issue_ref} alone contributes 14461 and 9836 requests: 100 * 14461 / 15030 = 96.2142381903% and 100 * 9836 / 10183 = 96.5923598154%. Remaining group totals are 95 other + 44 code intelligence + 19 diagnostics = 158 on Dec 25, and 44 other + 24 code intelligence + 9 diagnostics + 1 canvas operation = 78 on Dec 26. Withheld route identities remain withheld; their counts remain in the totals.\n\nUsage window and caller limits: the requested UTC windows are 2026-12-25T00:00:00Z through 2026-12-25T09:27:02.377306458Z and 2026-12-26T00:00:00Z through 2026-12-26T06:31:54.366126773Z. These are unequal partial days, not comparable full-day totals. Both records explicitly include automation and diagnostics and do not measure unique users. Route groups identify API functions, not human or automated callers; the exact automation share cannot be calculated, and task-detail calls cannot all be classified as automation. Request frequency can reflect repeated reads without identifying distinct users or successful user outcomes. Neither the lower later total nor its higher task share establishes an adoption trend.\n\nSeparate reliability population: Dec 25 retains 155 selected/identified spans, 154 measured requests and 1 error, observed from 2026-12-25T09:22:28.115694309Z through 2026-12-25T09:27:01.371636244Z. Dec 26 retains 183 selected/identified spans, 183 measured requests and 0 errors, observed from 2026-12-26T06:25:43.487340996Z through 2026-12-26T06:31:53.632958976Z. Each reliability record has coverage partial, sampling_state unknown, truncated true and state non_comparable. Both report zero missing and conflicting spans within their selected samples; that does not establish complete population coverage. Reliability counts have independent coverage and cannot use daily API totals as denominators. One error versus zero in these differently bounded samples does not establish reliability improvement or an error-free API population.\n\nProcess, revision and release limits: the observed reliability revisions are c52468bdc45ff4d34640411750fe75d97609562a and 68384ce46f3a33ebf2f63521e07b132fbb019e06. These differ from each other and from the evidence merge revisions, which identify committed records rather than deployed processes. Running-process identity, comparable workload composition, sampling rate and representative protoactor-go application/release coverage remain unknown. The records cannot establish actor throughput, application adoption, release health or reliability change attributable to a protoactor-go revision.\n\nContrary evidence: substantial observed API activity on both days and zero retained errors in the later measured sample are real bounded observations. They argue against describing this as no activity or claiming an observed later error, but cannot resolve unique-user adoption or comparable reliability. Conversely, the earlier retained error is real within its sample without establishing a product regression or its cause.\n\nNext discriminating measurement: aligned workload windows with caller classification, a defined unique-user/adoption measure, known process and deployed revision, representative application/release scope, and explicit sampling, retention and coverage denominators would distinguish repeated automated or diagnostic activity from human adoption and allow reliability comparison for the same population. No collection, collector change or follow-up task is performed or assigned here; Outcome Reviews owns follow-up evaluations."
+}
