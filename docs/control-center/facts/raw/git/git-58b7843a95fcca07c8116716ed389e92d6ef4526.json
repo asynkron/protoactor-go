@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-58b7843a95fcca07c8116716ed389e92d6ef4526",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through 58b7843a95 · 2026-12-25",
+  "summary": "Across 128 distinct paths, 16 commits added 6868 lines and deleted 819. Changes outside docs/ appeared in 14 commits. \"cluster/testdata/gossip-dotnet/Program.cs\" changed in 4 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-58b7843a95fcca07c8116716ed389e92d6ef4526.json",
+      "label": "Commit paths and line counts · 9c99f647c0 to 58b7843a95"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "5be4d34871c90fe38e71c7a04d6db921d417ae5b",
+    "commit_count": 16,
+    "commits_outside_docs": 14,
+    "distinct_paths": 128,
+    "lines_added": 6868,
+    "lines_deleted": 819,
+    "observed_at": "2026-12-25T20:41:59Z",
+    "through_inclusive": "58b7843a95fcca07c8116716ed389e92d6ef4526"
+  }
+}
