@@ -74,9 +74,10 @@ func (g *guardianProcess) EscalateFailure(_ interface{}, _ interface{}) {
 	panic(errors.New("guardian cannot escalate failure"))
 }
 
-func (g *guardianProcess) RestartChildren(pids ...*PID) {
+// RestartChildren delivers the original reason in each child's Restart message.
+func (g *guardianProcess) RestartChildren(reason interface{}, pids ...*PID) {
 	for _, pid := range pids {
-		pid.sendSystemMessage(g.guardians.actorSystem, restartMessage)
+		pid.sendSystemMessage(g.guardians.actorSystem, &Restart{Reason: reason})
 	}
 }
 

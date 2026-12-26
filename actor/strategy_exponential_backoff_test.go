@@ -71,10 +71,14 @@ func TestExponentialBackoffStrategy_PendingFailures(t *testing.T) {
 	if len(supervisor.restarts) != 2 {
 		t.Fatalf("scheduled failures restarted %d times, want 2", len(supervisor.restarts))
 	}
+	if len(supervisor.reasons) != 2 || supervisor.reasons[0] != "first failure" || supervisor.reasons[1] != "second failure" {
+		t.Fatalf("pending restarts lost their reasons: %v", supervisor.reasons)
+	}
 }
 
 func TestExponentialBackoffStrategy_DurationBounds(t *testing.T) {
 	const maxDuration time.Duration = 1<<63 - 1
+	const maxWholeMilliseconds = maxDuration / time.Millisecond * time.Millisecond
 	tests := []struct {
 		name           string
 		initialBackoff time.Duration
@@ -84,21 +88,23 @@ func TestExponentialBackoffStrategy_DurationBounds(t *testing.T) {
 	}{
 		{name: "above int32 nanoseconds", initialBackoff: 3 * time.Second, failureCount: 1, want: 3 * time.Second},
 		{name: "successive delay above int32 nanoseconds", initialBackoff: 3 * time.Second, failureCount: 2, jitter: 499, want: 6499 * time.Millisecond},
-		{name: "maximum duration", initialBackoff: maxDuration, failureCount: 1, want: maxDuration},
-		{name: "multiplication below limit", initialBackoff: maxDuration / 2, failureCount: 2, want: maxDuration - 1},
-		{name: "multiplication overflow", initialBackoff: maxDuration/2 + 1, failureCount: 2, want: maxDuration},
+		{name: "maximum duration quantized", initialBackoff: maxDuration, failureCount: 1, want: maxWholeMilliseconds},
+		{name: "multiplication below limit", initialBackoff: maxWholeMilliseconds / 2, failureCount: 2, want: maxWholeMilliseconds},
+		{name: "multiplication overflow", initialBackoff: maxWholeMilliseconds/2 + time.Millisecond, failureCount: 2, want: maxDuration},
 		{name: "multiplication and jitter overflow", initialBackoff: maxDuration, failureCount: 2, jitter: 499, want: maxDuration},
-		{name: "jitter below limit", initialBackoff: maxDuration - 499*time.Millisecond - 1, failureCount: 1, jitter: 499, want: maxDuration - 1},
-		{name: "jitter exactly at limit", initialBackoff: maxDuration - 499*time.Millisecond, failureCount: 1, jitter: 499, want: maxDuration},
+		{name: "jitter below limit", initialBackoff: maxWholeMilliseconds - 500*time.Millisecond, failureCount: 1, jitter: 499, want: maxWholeMilliseconds - time.Millisecond},
+		{name: "jitter at largest whole millisecond", initialBackoff: maxWholeMilliseconds - 499*time.Millisecond, failureCount: 1, jitter: 499, want: maxWholeMilliseconds},
 		{name: "jitter overflow", initialBackoff: maxDuration - 1, failureCount: 1, jitter: 499, want: maxDuration},
 		{name: "zero initial delay without jitter", failureCount: 1},
 		{name: "zero initial delay with jitter", failureCount: 1, jitter: 499, want: 499 * time.Millisecond},
+		{name: "submillisecond delay", initialBackoff: time.Millisecond - time.Nanosecond, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
+		{name: "quantize before multiplication", initialBackoff: 1999 * time.Microsecond, failureCount: 2, want: 2 * time.Millisecond},
 		{name: "negative initial delay", initialBackoff: -time.Second, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 		{name: "minimum initial duration", initialBackoff: -1 << 63, failureCount: 2, jitter: 499, want: 499 * time.Millisecond},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			strategy, clock := newBackoffTestStrategy(0, test.initialBackoff, test.jitter)
+			strategy, clock := newBackoffTestStrategy(UnlimitedRetryWindow, test.initialBackoff, test.jitter)
 			stats := NewRestartStatistics()
 			for failureCount := 1; failureCount < test.failureCount; failureCount++ {
 				stats.failAt(clock.now)
@@ -122,7 +128,8 @@ func TestExponentialBackoffStrategy_FailureCount(t *testing.T) {
 	}{
 		{name: "at window boundary", window: 10 * time.Second, failureAges: []time.Duration{10 * time.Second}, wantFailures: 1},
 		{name: "some history still active", window: 10 * time.Second, failureAges: []time.Duration{11 * time.Second, 9 * time.Second}, wantFailures: 3},
-		{name: "zero window retains history", failureAges: []time.Duration{time.Hour, 2 * time.Hour}, wantFailures: 3},
+		{name: "zero window resets history", failureAges: []time.Duration{time.Hour, 0}, wantFailures: 1},
+		{name: "unlimited window retains history", window: UnlimitedRetryWindow, failureAges: []time.Duration{time.Hour, 2 * time.Hour}, wantFailures: 3},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -175,11 +182,13 @@ func (clock *backoffTestClock) advance(elapsed time.Duration) {
 type backoffTestSupervisor struct {
 	Supervisor
 	restarts []*PID
+	reasons  []interface{}
 }
 
 // RestartChildren records each child restart requested by the strategy.
-func (supervisor *backoffTestSupervisor) RestartChildren(children ...*PID) {
+func (supervisor *backoffTestSupervisor) RestartChildren(reason interface{}, children ...*PID) {
 	supervisor.restarts = append(supervisor.restarts, children...)
+	supervisor.reasons = append(supervisor.reasons, reason)
 }
 
 func newBackoffTestStrategy(window, initialBackoff time.Duration, jitter int) (*exponentialBackoffStrategy, *backoffTestClock) {

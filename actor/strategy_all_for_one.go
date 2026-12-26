@@ -8,24 +8,35 @@ import "time"
 //
 // This strategy is appropriate when children depend on each other and one
 // failing could leave the others in an invalid state.
-func NewAllForOneStrategy(maxNrOfRetries int, withinDuration time.Duration, decider DeciderFunc) SupervisorStrategy {
+// A zero window is empty; use UnlimitedRetryWindow to count all failures.
+func NewAllForOneStrategy(maxRetries int, withinDuration time.Duration, decider DeciderFunc) SupervisorStrategy {
+	return NewAllForOneStrategyWithChildDecider(maxRetries, withinDuration, func(_ *PID, reason interface{}) Directive {
+		return decider(reason)
+	})
+}
+
+// NewAllForOneStrategyWithChildDecider uses the failing child and reason to
+// decide. Restart and stop affect all children; resume affects only the failing
+// child. A zero window is empty; UnlimitedRetryWindow counts all history.
+func NewAllForOneStrategyWithChildDecider(maxRetries int, withinDuration time.Duration, decider ChildDeciderFunc) SupervisorStrategy {
 	return &allForOneStrategy{
-		maxNrOfRetries: maxNrOfRetries,
+		maxRetries:     maxRetries,
 		withinDuration: withinDuration,
 		decider:        decider,
 	}
 }
 
 type allForOneStrategy struct {
-	maxNrOfRetries int
+	maxRetries     int
 	withinDuration time.Duration
-	decider        DeciderFunc
+	decider        ChildDeciderFunc
 }
 
 var _ SupervisorStrategy = &allForOneStrategy{}
 
-func (strategy *allForOneStrategy) HandleFailure(actorSystem *ActorSystem, supervisor Supervisor, child *PID, rs *RestartStatistics, reason interface{}, message interface{}) {
-	directive := strategy.decider(reason)
+// HandleFailure applies restart/stop to siblings and resume to the failing child.
+func (strategy *allForOneStrategy) HandleFailure(actorSystem *ActorSystem, supervisor Supervisor, child *PID, stats *RestartStatistics, reason interface{}, message interface{}) {
+	directive := strategy.decider(child, reason)
 	switch directive {
 	case ResumeDirective:
 		// resume the failing child
@@ -33,17 +44,17 @@ func (strategy *allForOneStrategy) HandleFailure(actorSystem *ActorSystem, super
 		supervisor.ResumeChildren(child)
 	case RestartDirective:
 		children := supervisor.Children()
-		// try restart the all the children
-		if strategy.shouldStop(rs) {
+		// try restarting all the children
+		if shouldStopAfterFailure(strategy.maxRetries, strategy.withinDuration, stats) {
 			logFailure(actorSystem, child, reason, StopDirective)
 			supervisor.StopChildren(children...)
 		} else {
 			logFailure(actorSystem, child, reason, RestartDirective)
-			supervisor.RestartChildren(children...)
+			supervisor.RestartChildren(reason, children...)
 		}
 	case StopDirective:
 		children := supervisor.Children()
-		// stop all the children, no need to involve the crs
+		// stop all the children without updating retry statistics
 		logFailure(actorSystem, child, reason, directive)
 		supervisor.StopChildren(children...)
 	case EscalateDirective:
@@ -52,20 +63,4 @@ func (strategy *allForOneStrategy) HandleFailure(actorSystem *ActorSystem, super
 		// do not log here, log in the parent handling the error
 		supervisor.EscalateFailure(reason, message)
 	}
-}
-
-func (strategy *allForOneStrategy) shouldStop(rs *RestartStatistics) bool {
-	// supervisor says this child may not restart
-	if strategy.maxNrOfRetries == 0 {
-		return true
-	}
-
-	rs.Fail()
-
-	if rs.NumberOfFailures(strategy.withinDuration) > strategy.maxNrOfRetries {
-		rs.Reset()
-		return true
-	}
-
-	return false
 }

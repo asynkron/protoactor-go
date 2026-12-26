@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"runtime/debug"
 	"sync"
@@ -170,6 +171,7 @@ func (ctxExt *actorContextExtras) unwatch(watcher *PID) {
 
 type actorContext struct {
 	actor             Actor
+	actorClosed       bool              // mailbox-owned; marked before invoking user cleanup
 	incarnation       *actorIncarnation // mailbox-owned lifetime and continuation identity
 	actorSystem       *ActorSystem
 	extras            *actorContextExtras
@@ -624,6 +626,7 @@ func (ctx *actorContext) incarnateActor() {
 	ctx.incarnation = newActorIncarnation()
 	atomic.StoreInt32(&ctx.state, stateAlive)
 	ctx.actor = ctx.props.producer(ctx.actorSystem)
+	ctx.actorClosed = false
 
 	if ctx.actorSystem.Config.MetricsEnabled {
 		metricsSystem, ok := ctx.actorSystem.Extensions.Get(extensionID).(*Metrics)
@@ -692,6 +695,9 @@ func (ctx *actorContext) handleUnwatch(msg *Unwatch) {
 }
 
 func (ctx *actorContext) handleRestart() {
+	if atomic.LoadInt32(&ctx.state) >= stateStopping {
+		return
+	}
 	atomic.StoreInt32(&ctx.state, stateRestarting)
 	ctx.cancelLifetime()
 	ctx.InvokeUserMessage(restartingMessage)
@@ -772,6 +778,12 @@ func (ctx *actorContext) tryRestartOrTerminate() {
 }
 
 func (ctx *actorContext) restart() {
+	if err := ctx.closeActor(); err != nil {
+		ctx.Logger().Error("Actor cleanup failed; stopping instead of restarting", slog.Any("child", ctx.self), slog.Any("reason", err))
+		atomic.StoreInt32(&ctx.state, stateStopping)
+		ctx.finalizeStop()
+		return
+	}
 	ctx.incarnateActor()
 	ctx.self.sendSystemMessage(ctx.actorSystem, resumeMailboxMessage)
 	ctx.InvokeUserMessage(startedMessage)
@@ -788,6 +800,9 @@ func (ctx *actorContext) finalizeStop() {
 	ctx.actorSystem.ProcessRegistry.Remove(ctx.self)
 	func() {
 		defer func() {
+			if err := ctx.closeActor(); err != nil {
+				ctx.Logger().Error("Actor cleanup failed during stop", slog.Any("child", ctx.self), slog.Any("reason", err))
+			}
 			if ctx.extras != nil {
 				ctx.extras.extensions.Finalize()
 			}
@@ -808,6 +823,24 @@ func (ctx *actorContext) finalizeStop() {
 	}
 
 	atomic.StoreInt32(&ctx.state, stateStopped)
+}
+
+// closeActor releases an incarnation once, even if Close fails or panics, or
+// replacement production fails and supervision re-enters the restart path.
+func (ctx *actorContext) closeActor() (err error) {
+	if ctx.actorClosed {
+		return nil
+	}
+	ctx.actorClosed = true
+	defer func() {
+		if reason := recover(); reason != nil {
+			err = fmt.Errorf("actor Close panicked: %v", reason)
+		}
+	}()
+	if closer, ok := ctx.actor.(io.Closer); ok {
+		return closer.Close()
+	}
+	return nil
 }
 
 //
@@ -844,9 +877,10 @@ func (ctx *actorContext) EscalateFailure(reason interface{}, message interface{}
 	}
 }
 
-func (ctx *actorContext) RestartChildren(pids ...*PID) {
+// RestartChildren delivers the original reason in each child's Restart message.
+func (ctx *actorContext) RestartChildren(reason interface{}, pids ...*PID) {
 	for _, pid := range pids {
-		pid.sendSystemMessage(ctx.actorSystem, restartMessage)
+		pid.sendSystemMessage(ctx.actorSystem, &Restart{Reason: reason})
 	}
 }
 

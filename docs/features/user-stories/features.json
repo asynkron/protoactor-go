@@ -387,7 +387,7 @@
           "actor-runtime:go:WithSupervisor:WithSupervisor"
         ],
         "failure_behavior": "Each failure schedules its own restart; pending failures are not cancelled or coalesced. Non-positive initialBackoff contributes zero before jitter, and duration arithmetic saturates rather than overflowing.",
-        "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero window retains all history. Configure the strategy on the supervising actor's Props before spawning.",
+        "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero resets history; UnlimitedRetryWindow retains it. Configure the strategy on the supervising actor's Props before spawning.",
         "roles": [
           "actor application developer"
         ],
@@ -429,17 +429,17 @@
           "flow": [
             "Construct the strategy and register it through WithSupervisor.",
             "On a child failure, reset history if no recorded failure is younger than backoffWindow, then record the new failure.",
-            "Calculate failureCount*max(initialBackoff, 0), add uniform whole-millisecond jitter from 0 through 499, saturating both arithmetic operations at maximum time.Duration.",
+            "Truncate initialBackoff to whole milliseconds, calculate failureCount*max(initialBackoff, 0), add uniform whole-millisecond jitter from 0 through 499, saturating both arithmetic operations at maximum time.Duration.",
             "Schedule a callback that logs the failure and calls Supervisor.RestartChildren for that child."
           ],
           "variants": [
             "Despite its API name, the strategy uses arithmetic progression, not exponential doubling.",
             "An active failure retains the entire accumulated count, including older entries; a failure exactly at a positive window boundary is inactive.",
-            "Zero window retains all history; each pending failure has its own restart callback."
+            "Zero resets history; UnlimitedRetryWindow retains it. Each pending failure has its own restart callback."
           ],
           "expected_outcome": "Each failure schedules one child restart request after the bounded calculated delay, and inactivity can reset subsequent progression.",
           "failure_behavior": "Each failure schedules its own restart; pending failures are not cancelled or coalesced. Non-positive initialBackoff contributes zero before jitter, and duration arithmetic saturates rather than overflowing.",
-          "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero window retains all history. Configure the strategy on the supervising actor's Props before spawning.",
+          "recovery": "For a positive backoffWindow, the next failure resets the count only when no recorded failure is younger than the window. Zero resets history; UnlimitedRetryWindow retains it. Configure the strategy on the supervising actor's Props before spawning.",
           "entry_point_refs": [
             "actor-runtime:go:NewExponentialBackoffStrategy:NewExponentialBackoffStrategy",
             "actor-runtime:go:WithSupervisor:WithSupervisor"

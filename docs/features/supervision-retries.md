@@ -6,7 +6,8 @@ This is background Go library behavior with no HTTP routes or standalone UI.
 The current story is [F5-US1](user-stories/F5-US1.md); see the
 [inventory](README.md) for manifests and identity policy.
 
-Reviewed against source on 2026-12-24, including merged change `5be4d348`.
+Updated for the [supervision parity and API migration](../changes/supervision-dotnet-parity.md)
+on 2026-12-27, building on merged change `5be4d348`.
 
 ## Configuration and restart progression
 
@@ -22,16 +23,17 @@ For each failure:
    a failure is active only if its age is strictly less than the window. If none
    is active, clear history before recording the new failure. A failure exactly
    at the window boundary is inactive. If any failure remains active, retain
-   the entire accumulated count, including older entries. A zero window counts
-   all history and never resets an existing count through inactivity.
-2. Record the new failure and calculate `failureCount * initialBackoff`.
+   the entire accumulated count, including older entries. A zero window resets
+   the count on each failure. Use `actor.UnlimitedRetryWindow` to retain all history.
+2. Record the new failure and calculate `failureCount * initialBackoff`, truncating
+   initialBackoff to whole milliseconds before multiplication.
    Non-positive `initialBackoff` contributes zero before jitter. Despite the
    public API name, this is arithmetic progression, not exponential doubling.
 3. Add uniformly random jitter sampled in whole milliseconds from 0 through 499.
    Multiplication and jitter addition each saturate at the maximum
    `time.Duration`, `1<<63 - 1` nanoseconds, instead of overflowing.
 4. Schedule one callback for that delay. When delivered, it logs the failure
-   and calls `Supervisor.RestartChildren(child)` for the failing child.
+   and calls `Supervisor.RestartChildren(reason, child)` for the failing child.
 
 For example, an initial backoff of 3 seconds gives counts 1, 2 and 3 delays of
 3, 6 and 9 seconds respectively, each plus 0-499 ms jitter. After a positive
@@ -68,7 +70,7 @@ are direct story evidence at the strategy-to-supervisor boundary:
 | `TestExponentialBackoffStrategy_DelaysAndInactivity` | No early restart, 3/6/9-second progression at jitter endpoints, inactivity reset and one restart per scheduled failure. |
 | `TestExponentialBackoffStrategy_PendingFailures` | Two pending failures restart the expected child independently at one and two seconds, with no early or extra restarts. |
 | `TestExponentialBackoffStrategy_DurationBounds` | Restart timing for non-positive initial delay, delays above the 32-bit nanosecond limit, multiplication overflow and jitter-addition saturation. |
-| `TestExponentialBackoffStrategy_FailureCount` | Restart timing reflects reset at the inactivity boundary, whole-history retention when any failure is active, and zero-window history retention. |
+| `TestExponentialBackoffStrategy_FailureCount` | Restart timing reflects reset at the inactivity boundary, whole-history retention when any failure is active, zero-window reset and explicit unlimited-window retention. |
 
 These tests replace the clock, timer delivery and jitter endpoints while using
 the production strategy and a supervisor that records restart requests. Literal
