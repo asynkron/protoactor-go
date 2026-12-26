@@ -1,13 +1,13 @@
 {
   "cursor": {
-    "through_utc": "2026-12-24T20:31:47.505121Z",
+    "through_utc": "2026-12-25T20:46:23.2104421Z",
     "versions": {
       "46d5959d205485e1d8e0c278": "a94b2cdebf1b3d0bde96be85",
-      "f58f127d99c91b197419e601": "45c27283555456b729496979"
+      "f58f127d99c91b197419e601": "d9e980d932a933d0e66f8fe6"
     }
   },
-  "fact_id": "canvas-20261224t203147z",
-  "observed_at": "2026-12-24T20:31:47.505121Z",
+  "fact_id": "canvas-20261225t204623z",
+  "observed_at": "2026-12-25T20:46:23.2104421Z",
   "schema_version": "canvas.v1",
   "source": "canvas"
 }
