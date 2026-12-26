@@ -176,43 +176,34 @@ go run .
 The example logs a Hello greeting with `who=Roger` and waits for Enter to exit.
 It has its own Go module, which uses the Proto.Actor source in this checkout.
 
-## State machines / SetBehavior, PushBehavior and PopBehavior
+<a id="state-machines--setbehavior-pushbehavior-and-popbehavior"></a>
 
-```go
-type Hello struct{ Who string }
-type SetBehaviorActor struct{}
+## State machines / Behavior switching
 
-func (state *SetBehaviorActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case Hello:
-        fmt.Printf("Hello %v\n", msg.Who)
-        context.SetBehavior(state.Other)
-    }
-}
+Use `actor.Behavior` to dispatch messages to the current receive function. Initialize
+it with `actor.NewBehavior()`, select the initial handler with `Become`, and forward
+messages from the actor's `Receive` method to `Behavior.Receive`.
 
-func (state *SetBehaviorActor) Other(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case Hello:
-        fmt.Printf("%v, ey we are now handling messages in another behavior", msg.Who)
-    }
-}
+`Become` replaces the entire handler stack. To preserve earlier handlers, use
+`BecomeStacked` to push a handler and `UnbecomeStacked` to remove the top handler
+and return to the previous one.
 
-func NewSetBehaviorActor() actor.Actor {
-    return &SetBehaviorActor{}
-}
+The [behavior-switch example](examples/actor-setbehavior/main.go) initializes its
+`One` handler, creates an actor system, and spawns the actor with
+`pid := rootContext.Spawn(props)`, where `rootContext` is `system.Root`.
+The first greeting prints `Hello Roger` and switches to `Other` using `Become`.
+The second greeting is handled by `Other`, which prints
+`Roger, ey we are now handling messages in another behavior`.
 
-func main() {
-    context := actor.EmptyRootContext
-    props := actor.PropsFromProducer(NewSetBehaviorActor)
-    pid, err := context.Spawn(props)
-    if err != nil {
-        panic(err)
-    }
-    context.Send(pid, Hello{Who: "Roger"})
-    context.Send(pid, Hello{Who: "Roger"})
-    console.ReadLine()
-}
+With Go installed, run these commands from the repository root:
+
+```sh
+cd examples/actor-setbehavior
+go run .
 ```
+
+This example has its own Go module, which uses the Proto.Actor source in this
+checkout. Wait for both greetings, then press Enter to exit.
 
 ## Lifecycle events
 
