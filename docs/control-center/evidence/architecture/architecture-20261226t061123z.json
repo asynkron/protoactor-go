@@ -1,0 +1,376 @@
+{
+  "data": {
+    "edge_groups": [
+      {
+        "edges": 19,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "implements"
+      },
+      {
+        "edges": 6,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "imports"
+      },
+      {
+        "edges": 22,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "unknown"
+      },
+      {
+        "edges": 3,
+        "has_observation": false,
+        "has_static": true,
+        "relation": "uses"
+      }
+    ],
+    "map": {
+      "source": "CodeGraph repository structure",
+      "revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+      "current_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+      "generated_at": "2026-12-26T05:42:14.06841077Z",
+      "state": "ok"
+    },
+    "page_complete": false,
+    "ranked": [
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 64,
+          "merge_pressure": 0.03125,
+          "model_relations": 160,
+          "production_files": 123,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "actor",
+        "score": 97,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 37,
+          "merge_pressure": 0.02702702702702703,
+          "model_relations": 46,
+          "production_files": 135,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "cluster",
+        "score": 98,
+        "state": "ok"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 5
+        },
+        "partial": true,
+        "path": "cmd",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 1,
+          "merge_pressure": 0,
+          "model_relations": 1,
+          "production_files": 2,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "ctxext",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 5
+        },
+        "partial": true,
+        "path": "eventstream",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0.25,
+          "internal_dependencies": 8,
+          "merge_pressure": 0.125,
+          "model_relations": 8,
+          "production_files": 131,
+          "tree_excess": 0.25
+        },
+        "partial": false,
+        "path": "examples",
+        "score": 59,
+        "state": "ok"
+      },
+      {
+        "evidence": "insufficient_components",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 1
+        },
+        "partial": true,
+        "path": "extensions",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 3,
+          "production_files": 28,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "internal",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "insufficient_components",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 1
+        },
+        "partial": true,
+        "path": "log",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 3
+        },
+        "partial": true,
+        "path": "metrics",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 7,
+          "merge_pressure": 0,
+          "model_relations": 12,
+          "production_files": 15,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "persistence",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 3,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "plugin",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "no_internal_dependencies",
+        "metrics": {
+          "internal_dependencies": 0,
+          "model_relations": 0,
+          "production_files": 8
+        },
+        "partial": true,
+        "path": "protobuf",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 4,
+          "merge_pressure": 0,
+          "model_relations": 5,
+          "production_files": 40,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "remote",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 15,
+          "merge_pressure": 0.06666666666666667,
+          "model_relations": 19,
+          "production_files": 19,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "router",
+        "score": 95,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 1,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 7,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "scheduler",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 6,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "stream",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "evidence": "scored",
+        "metrics": {
+          "cycle_pressure": 0,
+          "internal_dependencies": 2,
+          "merge_pressure": 0,
+          "model_relations": 2,
+          "production_files": 12,
+          "tree_excess": 0
+        },
+        "partial": false,
+        "path": "testkit",
+        "score": 100,
+        "state": "ok"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "Makefile",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "buildall.sh",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "doc.go",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "make.cmd",
+        "score": null,
+        "state": "unavailable"
+      },
+      {
+        "metrics": {},
+        "partial": true,
+        "path": "modtidy.sh",
+        "score": null,
+        "state": "unavailable"
+      }
+    ],
+    "root_metrics": {
+      "cycle_pressure": 0.008695652173913044,
+      "internal_dependencies": 230,
+      "merge_pressure": 0.04782608695652174,
+      "model_relations": 421,
+      "production_files": 549,
+      "tree_excess": 0.03571428571428571
+    },
+    "root_partial": false,
+    "root_score": 93,
+    "snapshot": {
+      "code_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+      "mapping_revision": "29dfa983ff08fc9da49c3b06e1b2ed8444c2e36e33f085665874dd45c65525f2:aliases=false",
+      "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+      "generated_at": "2026-12-26T05:42:14.06841077Z",
+      "observed_state": "available",
+      "observed_span_count": 1714
+    },
+    "sources": [
+      {
+        "source": "Architectural score",
+        "revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+        "current_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+        "generated_at": "2026-12-26T05:42:14.06841077Z",
+        "state": "ok"
+      }
+    ],
+    "state": "ok",
+    "total": 23,
+    "traversal_complete": true,
+    "truncated": false,
+    "warning_count": 0
+  },
+  "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+  "observed_at": "2026-12-26T06:11:23.0202146Z",
+  "query": {
+    "clock": "request UTC",
+    "days": 30,
+    "diagram": {
+      "depth": "1",
+      "exclude_tests": true,
+      "limit": 50
+    },
+    "lens": "architecture",
+    "limit": 50,
+    "tool": "get_project_health",
+    "view": "children"
+  },
+  "schema_version": "architecture.v1",
+  "source": "architecture"
+}
