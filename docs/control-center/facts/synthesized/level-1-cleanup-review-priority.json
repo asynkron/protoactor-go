@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-cleanup-review-priority",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Persistent cleanup priority supports reviewing the quality entry point",
+  "summary": "internal/quality/main.go leads both retained cleanup rankings: its score rises from 79.19758008580534 to 86.01223224149524 while reported maximum complexity remains 39. This supports retaining it as a source-review candidate; partial measurements and overlapping activity windows cannot establish defect growth or release health.",
+  "component": "Cleanup priority",
+  "derived_from": [
+    "project-health-31c652ba96ec451cba9568339abe642f9bd529d9",
+    "project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 cleanup fact at merge revision 3a81bf488798af045bf46c2f9a74bc1485db1068",
+      "path": "docs/control-center/facts/raw/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+    },
+    {
+      "label": "Original cleanup evidence at merge revision 3a81bf488798af045bf46c2f9a74bc1485db1068",
+      "path": "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+    },
+    {
+      "label": "Direct level-0 cleanup fact at merge revision 74318acb1d0ea5e05d910dc50a0ecc212ced1c83",
+      "path": "docs/control-center/facts/raw/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+    },
+    {
+      "label": "Original cleanup evidence at merge revision 74318acb1d0ea5e05d910dc50a0ecc212ced1c83",
+      "path": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+    }
+  ],
+  "body": "Decision: retain internal/quality/main.go as a candidate for focused source review because it leads both retained cleanup-priority rankings. The score is a prioritization signal, not proof that cleanup is necessary or that defects are growing. This comparison uses only asynkron/protoactor-go on dev and its own Faktorial project. It addresses which source file merits review, distinct from level-1-health-evidence-limits, which addresses retained quality executions and cleanup completeness as release-health evidence.\n\nProvenance and lineage: the two direct level-0 facts are project-health-31c652ba96ec451cba9568339abe642f9bd529d9, observed at 2026-12-25T09:36:58.9748275Z and merged at 3a81bf488798af045bf46c2f9a74bc1485db1068, and project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e, observed at 2026-12-26T06:51:24.4136869Z and merged at 74318acb1d0ea5e05d910dc50a0ecc212ced1c83. Both direct facts and their original evidence match those immutable merged objects at inspected task revision bd28b2c5ec3e861d1fad01525385cc0a01269887. This level-1 comparison raises their common level exactly once. They are distinct observation records, but share the same collector, CodeGraph/Git source types and overlapping rolling 30-day activity windows; they are not independent instrumentation, disjoint activity cohorts or controlled experiments.\n\nRecomputation from original evidence: scored-file completeness is 435/531 * 100 = 81.9209039548% in the earlier record and 453/549 * 100 = 82.5136612022% in the later record, an increase of 0.5927572474 percentage points. Total files and scored files each increase by 18; 531 - 435 = 549 - 453 = 96 files remain unscored. These are cleanup-score completeness figures, not test coverage. Each record reports one high-priority file. The first ranked path is internal/quality/main.go in both: 86.01223224149524 - 79.19758008580534 = 6.8146521557 additional score points, rounded to ten decimal places. Its reported maximum complexity stays 39, rolling-window commits rise from 15 to 20 (+5), and measured source lines rise from 342 to 400 (+58). The records therefore support persistent review priority with changing activity and size, without establishing a complexity regression or a causal explanation for defects.\n\nContrary evidence and coverage limits: unchanged reported maximum complexity and an unchanged count of one high-priority file argue against interpreting the score increase as broader deterioration. Slightly higher scored-file completeness is reassuring about the measured fraction, but leaves the same absolute unscored count. Both rankings use cleanup-priority.v1 with partial_lower_bound evidence; the root and ranked file measurements are partial, each receipt reports four warnings, and each list is truncated to ten rows. Warning details and complete per-file measurements are absent. An absent ranked path may be outside the retained top ten rather than unscored or newly introduced. Changing repository populations prevent treating the completeness increase as proof that the same files gained measurements. The two snapshots do not establish that this file remained the leader between observations.\n\nRevision, process and release limits: the earlier map, file measurements and Git activity identify measured revision 31c652ba96ec451cba9568339abe642f9bd529d9; the later sources identify 84d982f7903e7c9bbb7d0560db3c2112d4580f7e. These differ from the merge revisions that preserve the evidence and from the inspected task revision. In the earlier receipt, map/file measurements were generated at 2026-12-25T09:26:44.544751756Z and Git activity at 2026-12-25T09:25:10.552419Z; in the later receipt those times are 2026-12-26T06:51:16.059034735Z and 2026-12-26T06:48:14.635416Z. Measurements may lag main. The collector describes repository structure, partial file measurements and Git activity, not running-process behavior, attributed defects, parsed quality results or a deployed release. No claim about current-source correctness, runtime reliability or release readiness follows.\n\nNext discriminating measurement: revision-aligned per-file measurement completeness and warning details, together with attributed defect evidence and parsed native quality results for the same source revision, would help distinguish a review-worthy maintenance concern from activity/size changes or incomplete measurement. A focused source review would still need to establish a concrete behavior or maintenance problem before proposing cleanup. Release and process-health claims require evidence for those populations. No fresh collection, code cleanup or follow-up evaluation is performed or assigned here; Outcome Reviews owns follow-up evaluations."
+}
