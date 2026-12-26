@@ -4,3 +4,4 @@ Rules record source-level prevention guidance discovered during maintenance.
 
 - [Authenticate transport before actor dispatch](authenticated-actor-ingress.md)
 - [Cluster identity keys](cluster-identity-keys.md)
+- [Singleton actor ownership](singleton-ownership.md)
