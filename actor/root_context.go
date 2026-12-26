@@ -35,6 +35,7 @@ func NewRootContext(actorSystem *ActorSystem, header map[string]string, middlewa
 	}
 }
 
+// Copy returns a shallow copy of the root context with the same middleware.
 func (rc RootContext) Copy() *RootContext {
 	return &rc
 }
@@ -69,8 +70,8 @@ func (rc *RootContext) WithSenderMiddleware(middleware ...SenderMiddleware) *Roo
 
 // WithSpawnMiddleware applies spawn middleware when creating child actors.
 func (rc *RootContext) WithSpawnMiddleware(middleware ...SpawnMiddleware) *RootContext {
-	rc.spawnMiddleware = makeSpawnMiddlewareChain(middleware, func(actorSystem *ActorSystem, id string, props *Props, _ SpawnerContext) (pid *PID, e error) {
-		return props.spawn(actorSystem, id, rc)
+	rc.spawnMiddleware = makeSpawnMiddlewareChain(middleware, func(actorSystem *ActorSystem, id string, props *Props, parentContext SpawnerContext) (*PID, error) {
+		return props.spawn(actorSystem, id, parentContext)
 	})
 
 	return rc
