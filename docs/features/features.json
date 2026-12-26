@@ -233,6 +233,58 @@
         "remoting:go:Remote.Shutdown:Remote.Shutdown",
         "remoting:grpc:Receive:/remote.Remoting/Receive"
       ]
+    },
+    {
+      "name": "Singleton scheduler ownership across leadership notifications",
+      "description": "Retain existing etcd and ZooKeeper singleton actors on repeated Leader notifications, start only pending registrations, poison all owned actors on Follower and start fresh actors on reacquisition.",
+      "document": "docs/features/singleton-scheduler.md",
+      "reviewed_against_source": "2026-12-26",
+      "route_scope": "Go library scheduler and role-listener APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "cluster/clusterproviders/etcd/singleton.go",
+          "description": "Owns etcd passive registrations, pending-only startup, retained actor PIDs and demotion."
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/config.go",
+          "description": "Registers the etcd role listener option."
+        },
+        {
+          "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+          "description": "Stores registered schedulers and delivers role transitions and shutdown demotion; also dispatches the configured listener."
+        },
+        {
+          "path": "cluster/clusterproviders/zk/singleton.go",
+          "description": "Owns ZooKeeper passive registrations, pending-only startup, retained actor PIDs and demotion."
+        },
+        {
+          "path": "cluster/clusterproviders/zk/config.go",
+          "description": "Registers ZooKeeper role listener and function adapter options."
+        },
+        {
+          "path": "cluster/clusterproviders/zk/zk_provider.go",
+          "description": "Dispatches role changes and shutdown demotion to the configured ZooKeeper listener."
+        }
+      ],
+      "slice_refs": [
+        "etcd-provider",
+        "zookeeper-provider"
+      ],
+      "entry_point_refs": [
+        "etcd-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+        "etcd-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+        "etcd-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+        "etcd-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+        "etcd-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+        "etcd-provider:go:Provider.RegisterSingletonScheduler:Provider.RegisterSingletonScheduler",
+        "zookeeper-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+        "zookeeper-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+        "zookeeper-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+        "zookeeper-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+        "zookeeper-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+        "zookeeper-provider:go:WithRoleChangedFunc:WithRoleChangedFunc"
+      ]
     }
   ]
 }
