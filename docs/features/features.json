@@ -285,6 +285,32 @@
         "zookeeper-provider:go:WithRoleChangedListener:WithRoleChangedListener",
         "zookeeper-provider:go:WithRoleChangedFunc:WithRoleChangedFunc"
       ]
+    },
+    {
+      "name": "TestKit condition and membership waits",
+      "description": "Wait for observable readiness or a requested member ID, with immediate condition evaluation, timeout defaults, termination precedence and classifiable wrapped context causes.",
+      "document": "docs/features/testkit-waits.md",
+      "reviewed_against_source": "2026-12-26",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "testkit/await.go",
+          "description": "Owns synchronous condition polling, context termination precedence, wrapped diagnostics and the blocking Background wrapper."
+        },
+        {
+          "path": "testkit/cluster_helpers.go",
+          "description": "Owns requested-ID lookup through a minimal ContainsMemberID interface and a 10-second default timeout."
+        }
+      ],
+      "slice_refs": [
+        "testkit"
+      ],
+      "entry_point_refs": [
+        "testkit:go:AwaitCondition:AwaitCondition",
+        "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
+        "testkit:go:ExpectMemberToExist:ExpectMemberToExist"
+      ]
     }
   ]
 }
