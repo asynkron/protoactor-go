@@ -670,6 +670,122 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F8",
+      "document": "docs/features/singleton-scheduler.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Retain scheduled singleton actors across repeated leadership notifications, retire every owned actor on demotion and start fresh actors on reacquisition.",
+        "current_limitations": "No global exclusivity or termination barrier. Late registration waits for another Leader notification; provider registration does not guarantee an immediate notification. Live elections, provider listener delivery, shutdown integration, concurrent notifications and asynchronous overlap have no mapped behavioral test evidence in this review.",
+        "entry_points": [
+          "etcd-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+          "etcd-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+          "etcd-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+          "etcd-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+          "etcd-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+          "etcd-provider:go:Provider.RegisterSingletonScheduler:Provider.RegisterSingletonScheduler",
+          "zookeeper-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+          "zookeeper-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+          "zookeeper-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+          "zookeeper-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+          "zookeeper-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+          "zookeeper-provider:go:WithRoleChangedFunc:WithRoleChangedFunc"
+        ],
+        "failure_behavior": "Poison is asynchronous in production: clearing ownership does not wait for actors to stop. Actors may overlap across leadership periods or nodes; the scheduler provides no distributed fencing. An independently stopped actor is not automatically replaced within the same leadership period.",
+        "recovery": "Registrations remain after Follower clears local ownership. A later Leader notification starts fresh actors for every registration; application state persistence and external coordination belong to the application.",
+        "roles": [
+          "cluster application developer"
+        ],
+        "runtime_owners": [
+          "cluster/clusterproviders/etcd/singleton.go",
+          "cluster/clusterproviders/etcd/config.go",
+          "cluster/clusterproviders/etcd/etcd_provider.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/clusterproviders/zk/config.go",
+          "cluster/clusterproviders/zk/zk_provider.go"
+        ],
+        "principal_states": [
+          "registrations pending without actors",
+          "Leader starts pending registrations",
+          "repeated Leader retains existing actors",
+          "Follower poisons all owned actors and clears ownership",
+          "reacquired Leader starts fresh actors"
+        ],
+        "outcome_signals": [
+          "Repeated Leader produces no duplicate Started events for existing registrations.",
+          "A registration added while leader produces no Started event until another Leader notification, which starts only that registration.",
+          "Demotion targets every actor started during that leadership period; synchronized test dispatch observes matching Stopped events.",
+          "Reacquisition produces fresh actor PIDs for retained registrations."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F8-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F8-US1",
+          "title": "Retain singleton actors until leadership is lost",
+          "role": "cluster application developer",
+          "action": "Register functions or producers with an etcd or ZooKeeper singleton scheduler and connect its role notifications before provider startup.",
+          "benefit": "Avoid duplicate starts on repeated Leader notifications, request termination of every owned actor on demotion and start fresh actors on reacquisition.",
+          "status": "current",
+          "preconditions": [
+            "Create the provider-specific NewSingletonScheduler with a valid actor root context.",
+            "Before provider startup, wire etcd through RegisterSingletonScheduler or WithRoleChangedListener; wire ZooKeeper through WithRoleChangedListener or WithRoleChangedFunc(scheduler.OnRoleChanged)."
+          ],
+          "flow": [
+            "FromFunc and FromProducer record registrations without spawning actors.",
+            "OnRoleChanged(Leader) starts pending registrations and retains actors already started in the current leadership period.",
+            "A late registration remains passive until another Leader notification starts it without replacing existing actors.",
+            "OnRoleChanged(Follower) sends Poison to every owned actor and clears local ownership.",
+            "A later Leader starts fresh actors for all retained registrations."
+          ],
+          "variants": [
+            "Empty schedulers safely accept both roles; repeated Follower has no additional effect on the cleared set.",
+            "Functions and producers share the same ownership lifecycle.",
+            "Provider registration does not itself guarantee an immediate Leader notification."
+          ],
+          "expected_outcome": "Repeated Leader does not duplicate existing actors; demotion targets every owned actor, and reacquisition starts fresh actors for retained registrations.",
+          "failure_behavior": "Poison is asynchronous in production: clearing ownership does not wait for actors to stop. Actors may overlap across leadership periods or nodes; the scheduler provides no distributed fencing. An independently stopped actor is not automatically replaced within the same leadership period.",
+          "recovery": "Registrations remain after Follower clears local ownership. A later Leader notification starts fresh actors for every registration; application state persistence and external coordination belong to the application.",
+          "entry_point_refs": [
+            "etcd-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+            "etcd-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+            "etcd-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+            "etcd-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+            "etcd-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+            "etcd-provider:go:Provider.RegisterSingletonScheduler:Provider.RegisterSingletonScheduler",
+            "zookeeper-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+            "zookeeper-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+            "zookeeper-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+            "zookeeper-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+            "zookeeper-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+            "zookeeper-provider:go:WithRoleChangedFunc:WithRoleChangedFunc"
+          ],
+          "source_anchors": [
+            "cluster/clusterproviders/etcd/singleton.go",
+            "cluster/clusterproviders/etcd/config.go",
+            "cluster/clusterproviders/etcd/etcd_provider.go",
+            "cluster/clusterproviders/zk/singleton.go",
+            "cluster/clusterproviders/zk/config.go",
+            "cluster/clusterproviders/zk/zk_provider.go",
+            "docs/rules/singleton-ownership.md"
+          ],
+          "test_references": [
+            {
+              "path": "cluster/clusterproviders/singleton_test.go",
+              "name": "TestSingletonSchedulerRoleNotifications",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Both provider schedulers use real actors with synchronized lifecycle events and PID observations to cover empty/repeated notifications, function/producer registration, passive late registration, pending-only startup, demotion of all actors and fresh actors on reacquisition. Inspected source, not an execution receipt; live elections, listener/shutdown integration, concurrency and asynchronous overlap remain unmapped."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

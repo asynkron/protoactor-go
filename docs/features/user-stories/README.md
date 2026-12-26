@@ -8,6 +8,7 @@ across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priorit
 scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
 `F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
+`F8` owns [F8-US1](F8-US1.md), singleton scheduler ownership across leadership notifications.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -30,6 +31,10 @@ was found in that bounded review.
 
 F7/F7-US1 were allocated on 2026-12-25 after rechecking the current inventory
 and available all-ref history; no F7 or later allocation or removed identity
+was found in that bounded review.
+
+F8/F8-US1 were allocated on 2026-12-26 after rechecking the current inventory
+and available all-ref history; no F8 or later allocation or removed identity
 was found in that bounded review.
 
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
@@ -70,6 +75,14 @@ Use an empty `test_references` array for an unmapped gap. A Go test reference
 must use framework `go`, a repository-relative path, the exact declaration name,
 an evidence type, and nonempty `supports` text. Cite only inspected tests.
 Evidence type describes the relationship to the story, not whether a test ran.
+
+The singleton scheduler feature is `background` and F8-US1 is `current`.
+`TestSingletonSchedulerRoleNotifications` directly observes real actor lifecycle
+events and PIDs for both etcd and ZooKeeper schedulers under synchronized
+dispatch. It covers empty/repeated notifications, passive late registration,
+pending-only startup, demotion and reacquisition. This is inspected source,
+not an execution receipt. Live elections, provider listener/shutdown wiring,
+concurrency and asynchronous termination overlap remain outside mapped coverage.
 
 The namespace provider is `background` and its implemented story is `current`.
 `TestInit_FailsClosedWithoutNamespace` is direct evidence because it calls both

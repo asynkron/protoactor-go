@@ -25,6 +25,16 @@
       "id": "remoting",
       "root": "remote",
       "module": "remote/server.go"
+    },
+    {
+      "id": "etcd-provider",
+      "root": "cluster/clusterproviders/etcd",
+      "module": "cluster/clusterproviders/etcd/singleton.go"
+    },
+    {
+      "id": "zookeeper-provider",
+      "root": "cluster/clusterproviders/zk",
+      "module": "cluster/clusterproviders/zk/singleton.go"
     }
   ],
   "entry_points": [
@@ -536,6 +546,210 @@
       "source": {
         "path": "remote/endpoint_reader.go",
         "symbol": "endpointReader.Receive"
+      }
+    },
+    {
+      "id": "etcd-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+      "protocol": "go",
+      "method": "NewSingletonScheduler",
+      "path": "NewSingletonScheduler",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/singleton.go",
+        "symbol": "NewSingletonScheduler"
+      }
+    },
+    {
+      "id": "etcd-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+      "protocol": "go",
+      "method": "SingletonScheduler.FromFunc",
+      "path": "SingletonScheduler.FromFunc",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/singleton.go",
+        "symbol": "SingletonScheduler.FromFunc"
+      }
+    },
+    {
+      "id": "etcd-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+      "protocol": "go",
+      "method": "SingletonScheduler.FromProducer",
+      "path": "SingletonScheduler.FromProducer",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/singleton.go",
+        "symbol": "SingletonScheduler.FromProducer"
+      }
+    },
+    {
+      "id": "etcd-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+      "protocol": "go",
+      "method": "SingletonScheduler.OnRoleChanged",
+      "path": "SingletonScheduler.OnRoleChanged",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/singleton.go",
+        "symbol": "SingletonScheduler.OnRoleChanged"
+      }
+    },
+    {
+      "id": "etcd-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+      "protocol": "go",
+      "method": "WithRoleChangedListener",
+      "path": "WithRoleChangedListener",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/config.go",
+        "symbol": "WithRoleChangedListener"
+      }
+    },
+    {
+      "id": "etcd-provider:go:Provider.RegisterSingletonScheduler:Provider.RegisterSingletonScheduler",
+      "protocol": "go",
+      "method": "Provider.RegisterSingletonScheduler",
+      "path": "Provider.RegisterSingletonScheduler",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "etcd-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/etcd/etcd_provider.go",
+        "symbol": "Provider.RegisterSingletonScheduler"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:NewSingletonScheduler:NewSingletonScheduler",
+      "protocol": "go",
+      "method": "NewSingletonScheduler",
+      "path": "NewSingletonScheduler",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "symbol": "NewSingletonScheduler"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:SingletonScheduler.FromFunc:SingletonScheduler.FromFunc",
+      "protocol": "go",
+      "method": "SingletonScheduler.FromFunc",
+      "path": "SingletonScheduler.FromFunc",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "symbol": "SingletonScheduler.FromFunc"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:SingletonScheduler.FromProducer:SingletonScheduler.FromProducer",
+      "protocol": "go",
+      "method": "SingletonScheduler.FromProducer",
+      "path": "SingletonScheduler.FromProducer",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "symbol": "SingletonScheduler.FromProducer"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:SingletonScheduler.OnRoleChanged:SingletonScheduler.OnRoleChanged",
+      "protocol": "go",
+      "method": "SingletonScheduler.OnRoleChanged",
+      "path": "SingletonScheduler.OnRoleChanged",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "symbol": "SingletonScheduler.OnRoleChanged"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:WithRoleChangedListener:WithRoleChangedListener",
+      "protocol": "go",
+      "method": "WithRoleChangedListener",
+      "path": "WithRoleChangedListener",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/config.go",
+        "symbol": "WithRoleChangedListener"
+      }
+    },
+    {
+      "id": "zookeeper-provider:go:WithRoleChangedFunc:WithRoleChangedFunc",
+      "protocol": "go",
+      "method": "WithRoleChangedFunc",
+      "path": "WithRoleChangedFunc",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "zookeeper-provider"
+      },
+      "source": {
+        "path": "cluster/clusterproviders/zk/config.go",
+        "symbol": "WithRoleChangedFunc"
       }
     }
   ]
