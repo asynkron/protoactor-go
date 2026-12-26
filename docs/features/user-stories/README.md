@@ -9,6 +9,7 @@ scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
 `F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
 `F8` owns [F8-US1](F8-US1.md), singleton scheduler ownership across leadership notifications.
+`F9` owns [F9-US1](F9-US1.md), TestKit condition and membership waits.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -37,6 +38,10 @@ F8/F8-US1 were allocated on 2026-12-26 after rechecking the current inventory
 and available all-ref history; no F8 or later allocation or removed identity
 was found in that bounded review.
 
+F9/F9-US1 were allocated on 2026-12-26 after rechecking the current inventory
+and available all-ref history; no F9 or later allocation or removed identity
+was found in that bounded review.
+
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
 `schema_version`, `generated_from` (`docs/features/features.json`),
 `identity_policy`, and `features`. Each feature has `id`, `document`,
@@ -58,6 +63,15 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+The TestKit wait feature is `background` and F9-US1 is `current`. The seven
+mapped `TestAwaitCondition*` declarations and `TestExpectMemberToExist` directly
+observe helper outcomes, context causes, diagnostics and requested-ID lookup.
+Readiness/cancellation cases use explicit synchronization; timeouts have no
+elapsed-speed assertions. This is inspected source, not an execution receipt.
+The controlled membership map does not prove live cluster convergence. Blocking
+callbacks, Background wrappers and the membership cancellation gap remain
+explicit on the feature page.
 
 The schema values below were supplied in the accepted fk91 operator answer,
 verified there against Faktorial `27290f77eb`,
