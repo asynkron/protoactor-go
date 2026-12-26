@@ -35,6 +35,11 @@
       "id": "zookeeper-provider",
       "root": "cluster/clusterproviders/zk",
       "module": "cluster/clusterproviders/zk/singleton.go"
+    },
+    {
+      "id": "testkit",
+      "root": "testkit",
+      "module": "testkit/await.go"
     }
   ],
   "entry_points": [
@@ -750,6 +755,57 @@
       "source": {
         "path": "cluster/clusterproviders/zk/config.go",
         "symbol": "WithRoleChangedFunc"
+      }
+    },
+    {
+      "id": "testkit:go:AwaitCondition:AwaitCondition",
+      "protocol": "go",
+      "method": "AwaitCondition",
+      "path": "AwaitCondition",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/await.go",
+        "symbol": "AwaitCondition"
+      }
+    },
+    {
+      "id": "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
+      "protocol": "go",
+      "method": "AwaitConditionAsync",
+      "path": "AwaitConditionAsync",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/await.go",
+        "symbol": "AwaitConditionAsync"
+      }
+    },
+    {
+      "id": "testkit:go:ExpectMemberToExist:ExpectMemberToExist",
+      "protocol": "go",
+      "method": "ExpectMemberToExist",
+      "path": "ExpectMemberToExist",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/cluster_helpers.go",
+        "symbol": "ExpectMemberToExist"
       }
     }
   ]

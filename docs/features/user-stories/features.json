@@ -786,6 +786,142 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F9",
+      "document": "docs/features/testkit-waits.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Test authors can wait for observable readiness or a requested member ID and distinguish success, cancellation and deadline outcomes.",
+        "current_limitations": "AwaitConditionAsync blocks and uses context.Background. ExpectMemberToExist has no caller cancellation context. Synchronous predicates cannot be interrupted. Controlled membership lookup does not prove live cluster convergence. References describe inspected source, not executed tests.",
+        "entry_points": [
+          "testkit:go:AwaitCondition:AwaitCondition",
+          "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
+          "testkit:go:ExpectMemberToExist:ExpectMemberToExist"
+        ],
+        "failure_behavior": "Observed context cancellation or deadline before or after a predicate takes precedence over success. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
+        "recovery": "Classify errors with errors.Is, resolve the readiness or membership cause and explicitly start another wait with an appropriate context and timeout. Helpers do not repair readiness or membership.",
+        "roles": [
+          "test author"
+        ],
+        "runtime_owners": [
+          "testkit/await.go",
+          "testkit/cluster_helpers.go"
+        ],
+        "principal_states": [
+          "active context evaluates immediately",
+          "unmatched condition polls",
+          "matched condition returns nil while context remains active",
+          "observed cancellation or deadline returns wrapped cause"
+        ],
+        "outcome_signals": [
+          "An active-context matching predicate returns nil.",
+          "A readiness state transition is observed after polling.",
+          "Terminal context causes remain detectable with errors.Is even with a custom prefix.",
+          "Membership lookup targets the requested ID; missing IDs produce deadline diagnostics."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F9-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F9-US1",
+          "title": "Wait for readiness and classify termination",
+          "role": "test author",
+          "action": "Wait on a synchronous readiness predicate or a requested member ID using the public TestKit helpers.",
+          "benefit": "Observe readiness without fixed sleeps and diagnose cancellation or timeout by its wrapped cause.",
+          "status": "current",
+          "preconditions": [
+            "Provide a valid context and a synchronous predicate that returns.",
+            "For membership waits, provide an object implementing ContainsMemberID(string) bool."
+          ],
+          "flow": [
+            "Call AwaitCondition with a context, predicate, timeout and optional diagnostic prefix.",
+            "Evaluate immediately unless the derived context is already terminal; recheck termination after evaluation before accepting success.",
+            "If unmatched, wait for the 20ms polling interval or context completion and repeat.",
+            "Return nil on an active-context match, otherwise a diagnostic wrapping the terminal cause."
+          ],
+          "variants": [
+            "Nonpositive condition timeouts default to 1 second; an earlier parent deadline still limits the wait.",
+            "AwaitConditionAsync delegates to AwaitCondition with context.Background and blocks.",
+            "ExpectMemberToExist delegates with context.Background and a requested-ID predicate; nonpositive membership timeouts default to 10 seconds."
+          ],
+          "expected_outcome": "Observable readiness or requested-ID presence yields nil; cancellation and deadline failures retain classifiable causes and useful diagnostics.",
+          "failure_behavior": "Observed context cancellation or deadline before or after a predicate takes precedence over success. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
+          "recovery": "Classify errors with errors.Is, resolve the readiness or membership cause and explicitly start another wait with an appropriate context and timeout. Helpers do not repair readiness or membership.",
+          "entry_point_refs": [
+            "testkit:go:AwaitCondition:AwaitCondition",
+            "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
+            "testkit:go:ExpectMemberToExist:ExpectMemberToExist"
+          ],
+          "source_anchors": [
+            "testkit/await.go",
+            "testkit/cluster_helpers.go"
+          ],
+          "test_references": [
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionImmediateSuccess",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Active-context immediate success with positive and nonpositive timeout arguments."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionStateChange",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Explicit readiness synchronization and atomic state transition satisfy the wait without elapsed-speed assertions."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionTimeout",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "AwaitConditionAsync reports deadline cause and default/custom diagnostic prefixes."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionTerminalContext",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Already canceled or expired contexts skip the predicate, preserve errors.Is causes and custom prefixes."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionCancellationWhileWaiting",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Explicit readiness synchronization triggers cancellation while waiting and preserves a custom diagnostic."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionCancellationDuringMatch",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Cancellation during a true-returning callback takes precedence over success."
+            },
+            {
+              "path": "testkit/await_test.go",
+              "name": "TestAwaitConditionDeadlineDuringMatch",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A callback waiting for its parent deadline then returning true yields DeadlineExceeded."
+            },
+            {
+              "path": "testkit/cluster_helpers_test.go",
+              "name": "TestExpectMemberToExist",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Controlled ID map verifies requested-ID success for positive/nonpositive timeouts and missing-ID deadline diagnostics. No live cluster convergence evidence."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
