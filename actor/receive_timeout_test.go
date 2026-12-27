@@ -45,13 +45,19 @@ type receiveTimeoutBarrier struct{}
 
 func (receiveTimeoutBarrier) NotInfluenceReceiveTimeout() {}
 
+type receiveTimeoutProbe struct {
+	observed chan *MessageEnvelope
+}
+
+func (*receiveTimeoutProbe) NotInfluenceReceiveTimeout() {}
+
 type receiveTimeoutStatus struct {
 	count    int
 	duration time.Duration
 }
 
 func TestReceiveTimeout_ExpiredCallbackOverlapsMessage(t *testing.T) {
-	for _, operation := range []string{"reset", "cancel", "rearm"} {
+	for _, operation := range []string{"reset", "cancel", "rearm", "raw", "envelope", "future"} {
 		t.Run(operation, func(t *testing.T) {
 			system := NewActorSystem()
 			done := make(chan struct{})
@@ -73,6 +79,15 @@ func TestReceiveTimeout_ExpiredCallbackOverlapsMessage(t *testing.T) {
 					timeoutCount++
 				case receiveTimeoutBarrier:
 					ctx.Respond(receiveTimeoutStatus{timeoutCount, ctx.ReceiveTimeout()})
+				case *receiveTimeoutProbe:
+					header := ""
+					if headers := ctx.MessageHeader(); headers != nil {
+						header = headers.Get("probe")
+					}
+					message.observed <- &MessageEnvelope{Message: ctx.Message(), Header: messageHeader{"probe": header}, Sender: ctx.Sender()}
+					if ctx.Sender() != nil {
+						ctx.Respond("observed")
+					}
 				}
 			}, WithMailbox(func() Mailbox { return mailbox }))
 			pid := system.Root.Spawn(props)
@@ -123,6 +138,39 @@ func TestReceiveTimeout_ExpiredCallbackOverlapsMessage(t *testing.T) {
 
 			require.Equal(t, receiveTimeoutStatus{0, time.Hour}, status())
 			stale := expire()
+			if operation == "raw" || operation == "envelope" || operation == "future" {
+				probe := &receiveTimeoutProbe{observed: make(chan *MessageEnvelope, 1)}
+				envelope := &MessageEnvelope{Message: probe, Header: messageHeader{"probe": "preserved"}, Sender: NewPID(system.Address(), "probe-sender")}
+				var sender *PID
+				header := ""
+				switch operation {
+				case "raw":
+					system.Root.Send(pid, probe)
+				case "envelope":
+					sender, header = envelope.Sender, "preserved"
+					system.Root.Send(pid, envelope)
+				case "future":
+					future := system.Root.RequestFuture(pid, envelope, 5*time.Second)
+					sender, header = future.PID(), "preserved"
+					result, err := future.Result()
+					require.NoError(t, err)
+					require.Equal(t, "observed", result)
+				}
+				select {
+				case observed := <-probe.observed:
+					require.Same(t, probe, observed.Message)
+					require.Equal(t, sender, observed.Sender)
+					require.Equal(t, header, observed.GetHeader("probe"))
+				case <-time.After(5 * time.Second):
+					t.Fatal("marked message was not delivered")
+				}
+				require.Equal(t, receiveTimeoutStatus{0, time.Hour}, status())
+				deliver(stale)
+				require.Equal(t, receiveTimeoutStatus{1, 0}, status(), "marked traffic must preserve the pending timeout")
+				mailbox.Mailbox.PostUserMessage(stale.trigger)
+				require.Equal(t, receiveTimeoutStatus{1, 0}, status())
+				return
+			}
 			system.Root.Send(pid, func(ctx Context) {
 				switch operation {
 				case "cancel":

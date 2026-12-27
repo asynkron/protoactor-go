@@ -566,7 +566,8 @@ func (ctx *actorContext) InvokeUserMessage(md interface{}) {
 
 	influenceTimeout := true
 	if ctx.receiveTimeout > 0 {
-		_, influenceTimeout = md.(NotInfluenceReceiveTimeout)
+		// Classify the payload while preserving the original envelope for dispatch.
+		_, influenceTimeout = UnwrapEnvelopeMessage(md).(NotInfluenceReceiveTimeout)
 		influenceTimeout = !influenceTimeout
 
 		if influenceTimeout {
