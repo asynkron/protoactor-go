@@ -960,6 +960,40 @@
         "path": "actor/bounded.go",
         "symbol": "BoundedDropping"
       }
+    },
+    {
+      "id": "actor-runtime:go:PropsFromProducer:PropsFromProducer",
+      "protocol": "go",
+      "method": "PropsFromProducer",
+      "path": "PropsFromProducer",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/props_opts.go",
+        "symbol": "PropsFromProducer"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.Stop:RootContext.Stop",
+      "protocol": "go",
+      "method": "RootContext.Stop",
+      "path": "RootContext.Stop",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.Stop"
+      }
     }
   ]
 }

@@ -12,6 +12,7 @@ scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F8` owns [F8-US1](F8-US1.md), singleton scheduler ownership across leadership notifications.
 `F9` owns [F9-US1](F9-US1.md), TestKit condition and membership waits.
 `F10` owns [F10-US1](F10-US1.md), default mailbox nil user-payload preservation.
+`F11` owns [F11-US1](F11-US1.md), actor incarnation resource cleanup.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -69,6 +70,14 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F11/F11-US1 were allocated on 2026-12-27 after rechecking the current inventory
+and available all-ref documentation history; no F11 or later allocation or
+removed identity was found in that bounded review. The feature is `background`
+and the story is `current`. The three mapped `TestActorCleanup*` declarations
+use actual mailboxes with controlled dispatch to observe cleanup ordering,
+replacement and failure termination. These are inspected sources, not execution
+receipts. Concurrency, blocking cleanup and external-resource effects remain gaps.
 
 The nil user-payload feature is `background` and F10-US1 is `current`.
 `TestMailboxNilPayloadProgress` directly observes invoker and observer values,

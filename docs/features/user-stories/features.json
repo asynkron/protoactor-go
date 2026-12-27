@@ -1066,6 +1066,110 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F11",
+      "document": "docs/features/actor-incarnation-cleanup.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Release each incarnation's resources without overlapping successful cleanup with replacement production.",
+        "current_limitations": "Close is synchronous on the mailbox and must not wait for work on that mailbox. Tests do not establish concurrent teardown, blocking cleanup, real external-resource release or final-stop Close failure logging.",
+        "entry_points": [
+          "actor-runtime:go:PropsFromProducer:PropsFromProducer",
+          "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
+          "actor-runtime:go:RootContext.Stop:RootContext.Stop"
+        ],
+        "failure_behavior": "Close errors or panics are logged and stop recovery without replacement. Final termination still notifies watchers. Each produced incarnation receives at most one cleanup attempt.",
+        "recovery": "No automatic Close retry occurs. Repair or release failed external resources in application code before explicitly spawning a new actor. Replacement producer failure follows supervision without closing the old incarnation again.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/actor_context.go",
+          "actor/props_opts.go",
+          "actor/root_context.go"
+        ],
+        "principal_states": [
+          "live incarnation",
+          "lifetime cancelled and children stopping",
+          "cleanup attempted",
+          "replacement with fresh lifetime",
+          "final termination"
+        ],
+        "outcome_signals": [
+          "Children terminate before Close.",
+          "Successful Close precedes replacement production.",
+          "Stopped precedes final-stop Close.",
+          "Cleanup failure terminates without replacement or repeated Close."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F11-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F11-US1",
+          "title": "Release actor-owned resources on restart and stop",
+          "role": "actor application developer",
+          "action": "Return an io.Closer actor from a producer and let supervision restart it or request its stop.",
+          "benefit": "Release each incarnation's resources without overlapping successful cleanup with replacement production.",
+          "status": "current",
+          "preconditions": [
+            "The produced actor implements io.Closer.",
+            "Close returns without waiting for work on the same actor mailbox."
+          ],
+          "flow": [
+            "Configure PropsFromProducer and spawn through RootContext.SpawnNamed.",
+            "On restart, cancel lifetime, deliver Restarting and finish child termination.",
+            "Attempt Close once before replacement production; successful production gets a fresh lifetime and Started.",
+            "On stop, cancel lifetime, deliver Stopping and finish child termination, then deliver Stopped before cleanup.",
+            "Notify watchers and parent when final termination completes."
+          ],
+          "variants": [
+            "Actors without io.Closer retain ordinary lifecycle behavior.",
+            "Failed replacement production does not reset the old cleanup guard."
+          ],
+          "expected_outcome": "Children finish before cleanup; successful restart cleanup precedes replacement; final-stop cleanup follows Stopped; each produced incarnation receives at most one Close attempt.",
+          "failure_behavior": "Close errors or panics are logged and stop recovery without replacement. Final termination still notifies watchers. Each produced incarnation receives at most one cleanup attempt.",
+          "recovery": "No automatic Close retry occurs. Repair or release failed external resources in application code before explicitly spawning a new actor. Replacement producer failure follows supervision without closing the old incarnation again.",
+          "entry_point_refs": [
+            "actor-runtime:go:PropsFromProducer:PropsFromProducer",
+            "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
+            "actor-runtime:go:RootContext.Stop:RootContext.Stop"
+          ],
+          "source_anchors": [
+            "actor/actor_context.go",
+            "actor/props_opts.go",
+            "actor/root_context.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/supervision_lifecycle_test.go",
+              "name": "TestActorCleanupOrdering",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Child termination before Close, Close before replacement, fresh replacement lifetime, Stopped before final cleanup, non-Closer behavior and late-message non-reentry. Controlled-dispatch test source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/supervision_lifecycle_test.go",
+              "name": "TestActorCleanupFailureStopsWithoutReplacement",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Close error/panic termination, watcher notification, registry removal, error logging, no replacement and no repeated Close. Controlled-dispatch test source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/supervision_lifecycle_test.go",
+              "name": "TestActorCleanupReplacementProducerFailure",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Failed replacement production without duplicate old cleanup, later replacement and its final cleanup. Controlled-dispatch test source inspected; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

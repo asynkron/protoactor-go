@@ -362,6 +362,36 @@
         "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
         "actor-runtime:go:WithMailbox:WithMailbox"
       ]
+    },
+    {
+      "name": "Actor incarnation resource cleanup",
+      "description": "Release resources owned by an io.Closer actor once per incarnation after children terminate, before replacement or after Stopped on final stop.",
+      "document": "docs/features/actor-incarnation-cleanup.md",
+      "reviewed_against_source": "2026-12-27",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/actor_context.go",
+          "description": "Owns incarnation lifetime, child completion, cleanup ordering, failure termination and the attempted guard."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "Configures initial and replacement actor production."
+        },
+        {
+          "path": "actor/root_context.go",
+          "description": "Provides public spawning and stop requests."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:PropsFromProducer:PropsFromProducer",
+        "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
+        "actor-runtime:go:RootContext.Stop:RootContext.Stop"
+      ]
     }
   ]
 }
