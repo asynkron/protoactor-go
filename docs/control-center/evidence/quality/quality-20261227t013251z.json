@@ -1,0 +1,69 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 13132,
+      "revision": "b87be054344799a569a3642b77d2f81d9cc56929",
+      "finished_at": "2026-12-26T18:03:54.985457Z",
+      "duration_ms": 384826
+    },
+    "runs": [
+      {
+        "duration_ms": 226205,
+        "finished_at": "2026-12-27T00:58:09.393717Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13171,
+        "revision": "ef85459a3e37fd84e93b005da6d30c94de0c38c4",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 412046,
+        "finished_at": "2026-12-27T00:21:56.265399Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13162,
+        "revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 268130,
+        "finished_at": "2026-12-26T22:58:14.461763Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13158,
+        "revision": "bab6e8008cb9b0b1e63d2196eb15bbd81c467af2",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 269518,
+        "finished_at": "2026-12-26T19:47:59.779991Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13134,
+        "revision": "168ecf8941dab98e7f799c8c12721c5b40319611",
+        "state": "pass"
+      }
+    ]
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+  "observed_at": "2026-12-27T01:32:51.688955076Z",
+  "query": {
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 34
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
