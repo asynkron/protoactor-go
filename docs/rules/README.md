@@ -2,6 +2,8 @@
 
 Rules record source-level prevention guidance discovered during maintenance.
 
+- [Classify message semantics from the payload](message-envelope-classification.md)
+
 - [Authenticate transport before actor dispatch](authenticated-actor-ingress.md)
 - [Cluster identity keys](cluster-identity-keys.md)
 - [Singleton actor ownership](singleton-ownership.md)
