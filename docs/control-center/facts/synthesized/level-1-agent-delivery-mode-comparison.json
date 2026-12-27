@@ -1,0 +1,86 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-agent-delivery-mode-comparison",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "title": "Higher merge-receipt share describes delivery modes, not improved success",
+  "summary": "The earlier ten tasks have four exact merge/quality receipts and six exact no-change receipts; the later three have three exact merge/quality receipts. The rise from 4/10 to 3/3 changes recorded delivery-mode composition. All task updates precede collection, and independent partial tool captures cannot establish contemporary throughput, usefulness or efficiency.",
+  "component": "Agent outcomes",
+  "derived_from": [
+    "agent-runs-20261224t210444z",
+    "agent-runs-20261225t192130z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 earlier agent outcome observation",
+      "path": "docs/control-center/facts/raw/agent-runs/agent-runs-20261224t210444z.json"
+    },
+    {
+      "label": "Direct level-0 later agent outcome observation",
+      "path": "docs/control-center/facts/raw/agent-runs/agent-runs-20261225t192130z.json"
+    },
+    {
+      "label": "Original earlier receipts and independent partial tool capture",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json"
+    },
+    {
+      "label": "Original later receipts and independent partial tool capture",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json"
+    },
+    {
+      "label": "Shared historical task-selection reference named by both receipt queries",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t183856z.json"
+    },
+    {
+      "label": "Closest existing synthesis: closure ages and API activity need linked outcomes",
+      "path": "docs/control-center/facts/synthesized/level-2-automation-efficiency-evidence.json"
+    }
+  ],
+  "comparison": {
+    "samples": [
+      {
+        "fact_id": "agent-runs-20261224t210444z",
+        "observed_at": "2026-12-24T21:04:44.427738788Z",
+        "tasks": 10,
+        "exact_merge_quality": 4,
+        "exact_no_change": 6,
+        "updated_at_min": "2026-12-23T09:56:18.854101Z",
+        "updated_at_max": "2026-12-23T13:26:23.282225Z",
+        "tool_calls": 1590,
+        "tool_window_days": 1,
+        "tool_capture": {
+          "state": "partial",
+          "runs": 7,
+          "incomplete_runs": 0,
+          "unavailable_runs": 0,
+          "window_covered": false
+        },
+        "exact_proof": 0,
+        "unavailable_proof": 10
+      },
+      {
+        "fact_id": "agent-runs-20261225t192130z",
+        "observed_at": "2026-12-25T19:21:30.358930523Z",
+        "tasks": 3,
+        "exact_merge_quality": 3,
+        "exact_no_change": 0,
+        "updated_at_min": "2026-12-23T09:44:31.403143Z",
+        "updated_at_max": "2026-12-23T09:54:28.073624Z",
+        "tool_calls": 1250,
+        "tool_window_days": 1,
+        "tool_capture": {
+          "state": "partial",
+          "runs": 13,
+          "incomplete_runs": 1,
+          "unavailable_runs": 0,
+          "window_covered": false
+        },
+        "exact_proof": 1,
+        "unavailable_proof": 2
+      }
+    ],
+    "task_sets_disjoint": true
+  },
+  "body": "Decision: retain separate merge and no-change delivery modes when interpreting these agent outcomes. The rise in exact merge-receipt share from 4/10 (40%) to 3/3 (100%) does not establish improved delivery success. Treating every task without merge evidence as failed would misclassify six exact no-change receipts. Conversely, exact no-change evidence alone does not establish that the decision was useful or correct. A success comparison requires an explicit usefulness and correctness criterion appropriate to each delivery mode.\n\nRetained comparison: the Dec 24 collection selects ten distinct tasks, four with exact merge and quality evidence and six with exact no-change evidence, unavailable merge and unavailable quality. The Dec 25 collection selects three distinct tasks, all with exact merge and quality evidence. The two task sets are disjoint, so this is not repeated measurement of the same tasks improving. All thirteen receipt states are exact. These are receipt categories, not a comparable workload or a controlled outcome experiment.\n\nHistorical selection versus collection time: the earlier selected updated_at range is 2026-12-23T09:56:18.854101Z through 2026-12-23T13:26:23.282225Z; the later range is 2026-12-23T09:44:31.403143Z through 2026-12-23T09:54:28.073624Z. Every update is on Dec 23, before the Dec 24/25 observed_at collection timestamps; the later collection even selects earlier updates. Both receipt queries name task-history-20261223t183856z. Collection order is therefore not evidence of contemporary delivery order, new deliveries during those days or throughput improvement. The retained query reference identifies selection provenance, not a complete capture interval or task execution revision.\n\nActivity and unavailable evidence: tool totals 1590 and 1250 come from independent partial one-day captures covering 7 and 13 reported runs respectively. The later capture has one incomplete run; both have window_covered=false, and zero unavailable_runs does not make either window complete. These aggregate calls are not linked to the ten and three selected tasks. Do not divide calls by selected tasks, or infer less effort, lower cost, efficiency improvement or waste. All thirteen selected usage, estimated_cost and provider_billed_actual fields are unavailable. The observations' zero reported-usage and billed-evidence counts mean no retained reports, not zero consumption or free work. Senior review is unavailable for all thirteen tasks. Proof is unavailable for all ten earlier tasks and two later tasks, while fk91 has exact proof evidence; missing proof or review is unknown, not failure. Exact quality evidence belongs only to its recorded receipts and does not establish current acceptance or operational health.\n\nContrary evidence and competing explanations: seven exact merge/quality receipts are positive delivery evidence, and six exact no-change receipts demonstrate a recorded alternative to code change. These records are compatible with useful automation. The later all-merge sample could also reflect selection or workload mix rather than a better process. No retained task-linked resource usage, comparable workload, complete capture window or usefulness judgment chooses among these explanations. No causal effect, current task acceptance, released result or protoactor-go runtime health follows.\n\nHierarchy, novelty and bounded provenance: exactly agent-runs-20261224t210444z and agent-runs-20261225t192130z are direct level-0 inputs, promoted once to level 1. Original receipts and contextual documents are supporting evidence, not additional direct lineage. At inspected task base 47d5771a9d0686491a3da57f90168211af5347d2, the bounded synthesized-fact inventory and closest level-2-automation-efficiency-evidence comparison do not express this delivery-mode inference. That level-2 fact combines task-history closure ages with API requests; this fact adds merge versus no-change composition and historical update dates versus collection dates. The records share a collector and project, so disjoint IDs do not imply independent causal experiments. Inventory and direct reads provide bounded novelty evidence, not exhaustive semantic assurance; repository publication identity does not identify executed worker code. Original observations, receipts, checkpoints and existing syntheses are preserved.\n\nNext discriminating observation: define a comparable task cohort with observation bounds, workload class, task execution revision and task-linked resource/activity evidence, then evaluate useful accepted outcomes separately for merge and no-change deliveries. Include unfinished or unavailable outcomes explicitly. Such evidence could distinguish a delivery-mode selection shift from improved useful delivery and permit a time-bounded throughput comparison. No fresh collection, collector or automation change, follow-up task or evaluation is performed or assigned here."
+}
