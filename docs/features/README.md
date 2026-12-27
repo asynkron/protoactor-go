@@ -2,7 +2,8 @@
 
 This is a deliberately bounded inventory covering Kubernetes provider namespace
 resolution from merged change `bd223170` and reusable child Props with middleware
-propagation from merged change `57e88ae6`, and overflow-safe cluster round-robin
+propagation from merged change `57e88ae6` and root spawn parent forwarding from
+`b87be054` (#1525), and overflow-safe cluster round-robin
 selection from merged changes `d4adf57e` and `46943dac`, and envelope-aware
 priority scheduling from merged change `94d14608`, and predictable supervision
 retries from merged change `5be4d348`, and custom-sender request envelope

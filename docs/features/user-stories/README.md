@@ -3,8 +3,9 @@
 This directory records the stories belonging to the bounded
 [feature inventory](../README.md). `F1` owns `F1-US1`; its filename is
 `F1-US1.md`. `F2` owns [F2-US1](F2-US1.md), reusable child Props with middleware
-propagation. `F3` owns [F3-US1](F3-US1.md), cluster round-robin member selection
-across counter boundaries. `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
+propagation with selected root parent forwarding. `F3` owns [F3-US1](F3-US1.md),
+cluster round-robin member selection across counter boundaries.
+`F4` owns [F4-US1](F4-US1.md), envelope-aware priority
 scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
 `F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
@@ -108,8 +109,12 @@ The middleware propagation feature is also `background` and its story is
 `current`. `TestPropagator_SharedPropsDoesNotAmplify` directly observes child
 replies, callback amplification and plain-root reuse. `TestPropagator_EmptyFastPath`
 directly observes replies with an empty propagator. These references describe
-inspected test source, not executed results; the feature page records coverage
-limits.
+inspected test source, not executed results. `TestRootSpawnPreservesPropsGuardian`,
+`TestRootSpawnMiddlewareUsesCopiedRoot` and `TestRootSpawnMiddlewareCanReplaceParent`
+in `actor/root_context_test.go` directly observe the selected parent through
+synchronous `WithOnInit` callbacks. These cover Props guardian precedence, copied
+roots and deliberate parent substitution; later failure/restart behavior and
+propagator-specific end-to-end guardian behavior remain gaps on the feature page.
 
 The round-robin feature is `background` and F3-US1 is `current`.
 `TestSimpleRoundRobinSelection` directly checks returned addresses for empty,
