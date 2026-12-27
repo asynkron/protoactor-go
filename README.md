@@ -207,46 +207,27 @@ checkout. Wait for both greetings, then press Enter to exit.
 
 ## Lifecycle events
 
-Unlike Akka, Proto Actor uses messages for lifecycle events instead of OOP method overrides
+Proto Actor delivers lifecycle events as messages to the actor's `Receive` method.
 
-```go
-type Hello struct{ Who string }
-type HelloActor struct{}
+The [lifecycle example](examples/actor-lifecycleevents/main.go) handles
+`Started`, `Stopping`, `Stopped`, and `Restarting` messages alongside a greeting.
+It creates an actor system with `actor.NewActorSystem()` and spawns the actor with
+`pid := system.Root.Spawn(props)`.
 
-func (state *HelloActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case *actor.Started:
-        fmt.Println("Started, initialize actor here")
-    case *actor.Stopping:
-        fmt.Println("Stopping, actor is about shut down")
-    case *actor.Stopped:
-        fmt.Println("Stopped, actor and its children are stopped")
-    case *actor.Restarting:
-        fmt.Println("Restarting, actor is about restart")
-    case Hello:
-        fmt.Printf("Hello %v\n", msg.Who)
-    }
-}
+With Go installed, run these commands from the repository root:
 
-func main() {
-    context := actor.EmptyRootContext
-    props := actor.PropsFromProducer(func() actor.Actor { return &HelloActor{} })
-    pid, err := context.Spawn(props)
-    if err != nil {
-        panic(err)
-    }
-    context.Send(pid, Hello{Who: "Roger"})
-
-    // why wait?
-    // Stop is a system message and is not processed through the user message mailbox
-    // thus, it will be handled _before_ any user message
-    // we only do this to show the correct order of events in the console
-    time.Sleep(1 * time.Second)
-    context.Stop(pid)
-
-    console.ReadLine()
-}
+```sh
+cd examples/actor-lifecycleevents
+go run .
 ```
+
+This example has its own Go module, which uses the Proto.Actor source in this
+checkout. It sends a Hello greeting with `Who=Roger`, pauses for one second, and
+requests that the actor stop. The actor logs its greeting and lifecycle messages;
+an ordinary run exercises `Started`, `Stopping`, and `Stopped`, but does not
+trigger `Restarting`. The pause is illustrative, not synchronization: it does
+not guarantee that the greeting is processed before the stop request. Wait for
+the lifecycle logs, then press Enter to exit.
 
 ## Supervision
 
