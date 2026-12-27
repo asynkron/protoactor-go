@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through 1bfc4d5ac4 · 2026-12-27",
+  "summary": "Across 115 distinct paths, 14 commits added 4209 lines and deleted 775. Changes outside docs/ appeared in 10 commits. \"docs/features/features.json\" changed in 5 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json",
+      "label": "Commit paths and line counts · f1d140ca1e to 1bfc4d5ac4"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "58b7843a95fcca07c8116716ed389e92d6ef4526",
+    "commit_count": 14,
+    "commits_outside_docs": 10,
+    "distinct_paths": 115,
+    "lines_added": 4209,
+    "lines_deleted": 775,
+    "observed_at": "2026-12-27T01:24:54Z",
+    "through_inclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608"
+  }
+}
