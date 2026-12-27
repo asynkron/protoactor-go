@@ -33,9 +33,9 @@
     },
     {
       "name": "Reusable child Props with middleware propagation",
-      "description": "Propagate configured middleware and decorators through cloned child Props so repeated spawns can reuse the original Props without accumulating callbacks.",
+      "description": "Propagate configured middleware and decorators through cloned child Props without accumulating callbacks, while preserving the selected root spawn parent and guardian unless middleware deliberately replaces it.",
       "document": "docs/features/middleware-propagation.md",
-      "reviewed_against_source": "2026-12-23",
+      "reviewed_against_source": "2026-12-27",
       "route_scope": "Go library APIs; no HTTP routes",
       "routes": [],
       "code_paths": [
@@ -45,11 +45,11 @@
         },
         {
           "path": "actor/props_opts.go",
-          "description": "Props.Clone clamps slice capacities to isolate subsequent appends; Props options build middleware chains."
+          "description": "Props.Clone isolates subsequent slice appends; WithGuardian selects a Props guardian override and Props options build middleware chains."
         },
         {
           "path": "actor/root_context.go",
-          "description": "RootContext.WithSpawnMiddleware registers the propagator at the root spawn boundary."
+          "description": "RootContext.SpawnNamed selects the root or Props guardian copy; WithSpawnMiddleware forwards the supplied parent so copied roots and deliberate middleware substitution are honored."
         }
       ],
       "slice_refs": [
@@ -64,7 +64,11 @@
         "middleware-propagator:go:MiddlewarePropagator.WithReceiverMiddleware:MiddlewarePropagator.WithReceiverMiddleware",
         "middleware-propagator:go:MiddlewarePropagator.WithContextDecorator:MiddlewarePropagator.WithContextDecorator",
         "middleware-propagator:go:MiddlewarePropagator.SpawnMiddleware:MiddlewarePropagator.SpawnMiddleware",
-        "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware"
+        "actor-runtime:go:RootContext.WithSpawnMiddleware:RootContext.WithSpawnMiddleware",
+        "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
+        "actor-runtime:go:RootContext.Copy:RootContext.Copy",
+        "actor-runtime:go:RootContext.WithGuardian:RootContext.WithGuardian",
+        "actor-runtime:go:WithGuardian:WithGuardian"
       ]
     },
     {

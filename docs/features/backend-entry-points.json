@@ -807,6 +807,74 @@
         "path": "testkit/cluster_helpers.go",
         "symbol": "ExpectMemberToExist"
       }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
+      "protocol": "go",
+      "method": "RootContext.SpawnNamed",
+      "path": "RootContext.SpawnNamed",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.SpawnNamed"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.Copy:RootContext.Copy",
+      "protocol": "go",
+      "method": "RootContext.Copy",
+      "path": "RootContext.Copy",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.Copy"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.WithGuardian:RootContext.WithGuardian",
+      "protocol": "go",
+      "method": "RootContext.WithGuardian",
+      "path": "RootContext.WithGuardian",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.WithGuardian"
+      }
+    },
+    {
+      "id": "actor-runtime:go:WithGuardian:WithGuardian",
+      "protocol": "go",
+      "method": "WithGuardian",
+      "path": "WithGuardian",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/props_opts.go",
+        "symbol": "WithGuardian"
+      }
     }
   ]
 }
