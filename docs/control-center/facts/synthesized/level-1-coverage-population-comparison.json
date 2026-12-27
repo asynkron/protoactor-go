@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-coverage-population-comparison",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "More covered lines can coexist with lower coverage across changing reported populations",
+  "summary": "Covered lines rise from 11553 to 11767, while reported lines rise from 15928 to 16301 and line coverage falls from 72.5326469111% to 72.1857554751%. Function coverage rises from 81.8245125348% to 82.1748107364%. Compare numerators, denominators and aligned per-file evidence before judging regression or improvement; these snapshots describe changing reported populations.",
+  "component": "Test coverage",
+  "derived_from": [
+    "test-coverage-20261225t191432z",
+    "test-coverage-20261227t002233z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 coverage fact observed on December 25",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261225t191432z.json"
+    },
+    {
+      "label": "Original December 25 coverage receipt and denominators",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261225t191432z.json"
+    },
+    {
+      "label": "Direct level-0 coverage fact observed on December 27",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261227t002233z.json"
+    },
+    {
+      "label": "Original December 27 coverage receipt and denominators",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json"
+    }
+  ],
+  "body": "Decision: compare covered counts, reported denominators and revision-aligned per-file evidence before interpreting an aggregate coverage change as regression or improvement. More covered lines and a lower line percentage are compatible when the reported denominator grows faster. This comparison uses retained asynkron/protoactor-go dev evidence and its own Faktorial project. It addresses coverage interpretation, distinct from existing quality-execution, cleanup-priority and architecture syntheses.\n\nLineage and provenance: test-coverage-20261225t191432z and test-coverage-20261227t002233z are distinct direct level-0 observations, raised exactly once to level 1 here. They use the same get_project_health coverage collector, not independent instrumentation or controlled experiments. The earlier observation is dated 2026-12-25T19:14:32.0622123Z, with measured source revision 58da9dd3e0c7433f6c04d0671bcd5af77f4fe24b and merged-coverage generation time 2026-12-25T16:51:49Z. The later observation is dated 2026-12-27T00:22:33.589713Z, with measured source revision f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c and merged-coverage generation time 2026-12-27T00:21:56Z. Each raw fact's observation time, measured revision, reported-file count and rounded percentages agree with its linked receipt. These measured revisions identify the retained coverage sources, not this synthesis's task or publication revision, a running process or a deployed release.\n\nRecomputation from each original receipt's data.metrics: earlier line coverage is 100 * 11553 / 15928 = 72.5326469111%; later it is 100 * 11767 / 16301 = 72.1857554751%, a decrease of 0.3468914360 percentage points. Covered lines increase by 11767 - 11553 = 214, while reported lines increase by 16301 - 15928 = 373. Reported uncovered lines are 15928 - 11553 = 4375 and 16301 - 11767 = 4534, an increase of 159. Covered-line growth is 214 / 11553 * 100 = 1.8523327274%, less than reported-line growth of 373 / 15928 * 100 = 2.3417880462%. These are aggregate differences between snapshots, not identified newly added or newly uncovered lines.\n\nContrary positive evidence: covered-line counts rise, reported files rise from 207 to 210, and function coverage moves in the opposite direction to line coverage. Covered functions rise from 1175 to 1194 (+19), while reported functions rise from 1436 to 1453 (+17). Recomputing 100 * 1175 / 1436 = 81.8245125348% and 100 * 1194 / 1453 = 82.1748107364% gives an increase of 0.3502982016 percentage points. Reported uncovered functions decrease from 261 to 259. Percentages and percentage-point differences are rounded to ten decimal places. These observations prevent a uniform deterioration claim, but neither increased counts nor higher function coverage establishes improved testing of the same code.\n\nCompleteness and comparability: both receipts use lens coverage, view files, days=30, request UTC and limit=8. Both report root_partial=false, warning_count=0 and source/map state ok, with matching source revision and current_revision within each receipt. Nevertheless both explicitly report truncated=true and retain only eight ranked files; data.total changes from 540 to 549, distinct from the 207 and 210 files with reported coverage. Only reported units contribute, missing denominators remain unknown, and the first eight ranked files cannot represent all files. The query horizon does not establish a common test-execution window or complete suite coverage. Full per-file membership, comparable execution conditions and causal attribution remain unknown. Changing source revisions and reported populations prevent treating these ratios as same-code regression or improvement.\n\nConclusion and next discriminating evidence: retain both the positive count/function observations and the lower line percentage, then align per-file membership, covered and total units, measured revision and execution conditions before attributing a change. The retained aggregates establish neither repository-wide test completeness, correctness, defect absence, runtime health nor release acceptance. Existing facts, evidence, checkpoints and collectors remain unchanged; no new collection, source cleanup or follow-up task is performed or assigned here."
+}
