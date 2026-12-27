@@ -1,0 +1,29 @@
+{
+  "component": "Architecture",
+  "evidence": [
+    {
+      "label": "Architecture · 2026-12-27T02:47:33.464597Z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"
+    }
+  ],
+  "id": "architecture-20261227t024733z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "cycle_pressure": 0.008264462809917356,
+    "internal_dependencies": 243,
+    "model_relations": 448,
+    "observed_at": "2026-12-27T02:47:33.464597Z",
+    "observed_edges": 0,
+    "production_files": 550,
+    "returned_edges": 50,
+    "revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+    "score": 93,
+    "static_edges": 50
+  },
+  "schema_version": "fact.v2",
+  "source_type": "architecture",
+  "state": "observed",
+  "summary": "Architecture health scored 93.0. The first 50 relations included 50 with static support and 0 observed.",
+  "title": "Architecture · 2026-12-27 02:47 UTC"
+}
