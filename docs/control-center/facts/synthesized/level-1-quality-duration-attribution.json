@@ -1,0 +1,118 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-quality-duration-attribution",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Same-source quality durations vary without identifying test performance or its cause",
+  "summary": "Two retained cohorts contain 16 distinct executions across 13 revisions, with 15 passed outcomes and one unavailable quality outcome. At one revision, passes took 411248 and 282109 ms around an unavailable-evidence execution. Separate aggregate duration, gate outcome and evidence availability before judging performance; comparable conditions and phase/test evidence are missing.",
+  "component": "Quality runs",
+  "derived_from": [
+    "quality-20261227t141431z",
+    "quality-20261227t204120z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 quality fact published at c16727469ae4ff908e89eed9b42863ccdfb1d427",
+      "path": "docs/control-center/facts/raw/quality/quality-20261227t141431z.json"
+    },
+    {
+      "label": "Original quality receipt published at c16727469ae4ff908e89eed9b42863ccdfb1d427",
+      "path": "docs/control-center/evidence/quality/quality-20261227t141431z.json"
+    },
+    {
+      "label": "Direct level-0 quality fact published at 47d5771a9d0686491a3da57f90168211af5347d2",
+      "path": "docs/control-center/facts/raw/quality/quality-20261227t204120z.json"
+    },
+    {
+      "label": "Original quality receipt published at 47d5771a9d0686491a3da57f90168211af5347d2",
+      "path": "docs/control-center/evidence/quality/quality-20261227t204120z.json"
+    },
+    {
+      "label": "Context only: existing conclusion about reported execution repeatability",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Context only: existing conclusion about coverage and execution linkage",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    }
+  ],
+  "comparison": {
+    "cohorts": [
+      {
+        "fact_id": "quality-20261227t141431z",
+        "record_ids": [
+          13210,
+          13216,
+          13218,
+          13224,
+          13228,
+          13229,
+          13238,
+          13246
+        ]
+      },
+      {
+        "fact_id": "quality-20261227t204120z",
+        "record_ids": [
+          13252,
+          13261,
+          13270,
+          13273,
+          13278,
+          13283,
+          13286,
+          13291
+        ]
+      }
+    ],
+    "distinct_executions": 16,
+    "distinct_revisions": 13,
+    "execution_states": {
+      "fail": 1,
+      "pass": 15
+    },
+    "quality_outcomes": {
+      "passed": 15,
+      "quality_evidence_unavailable": 1
+    },
+    "parser_statuses": {
+      "unknown": 16
+    },
+    "passing_duration_ms": {
+      "min": 190147,
+      "max": 560713
+    },
+    "repeated_boundary_record_id": 13246,
+    "same_revision": {
+      "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+      "runs_by_finish": [
+        {
+          "record_id": 13224,
+          "finished_at": "2026-12-27T10:58:40.404109Z",
+          "duration_ms": 411248,
+          "state": "pass",
+          "quality_outcome": "passed",
+          "parser_status": "unknown"
+        },
+        {
+          "record_id": 13228,
+          "finished_at": "2026-12-27T11:15:05.648956Z",
+          "duration_ms": 114406,
+          "state": "fail",
+          "quality_outcome": "quality_evidence_unavailable",
+          "parser_status": "unknown"
+        },
+        {
+          "record_id": 13229,
+          "finished_at": "2026-12-27T11:20:53.083373Z",
+          "duration_ms": 282109,
+          "state": "pass",
+          "quality_outcome": "passed",
+          "parser_status": "unknown"
+        }
+      ]
+    }
+  },
+  "body": "Decision: keep aggregate quality execution duration, reported gate outcome and evidence availability separate when deciding whether test performance changed. Successful executions can take different amounts of time at identical source. Neither a reported pass nor a shorter aggregate execution establishes stable or improved test performance. These saved observations concern asynkron/protoactor-go on dev and its own Faktorial project; they do not measure an application workload.\n\nHierarchy and provenance: exactly quality-20261227t141431z and quality-20261227t204120z are direct level-0 observations, promoted once to level 1. Their original receipts and the two contextual syntheses support interpretation without becoming extra direct lineage. The earlier fact and receipt match publication c16727469ae4ff908e89eed9b42863ccdfb1d427; the later pair match 47d5771a9d0686491a3da57f90168211af5347d2 at inspected task base 1944e18617e40d7b3715c959e3937ca32d78ecad. Collection times are 2026-12-27T14:14:31.004157688Z and 2026-12-27T20:41:20.383881057Z. Publication commits preserve records, while run revision fields identify measured source; neither identifies a running application or the current task's acceptance. The inputs have disjoint execution IDs but share one collection process, so they are distinct observations rather than independent controlled experiments.\n\nRecomputation from original data.runs: each receipt contributes eight executions, yielding 16 distinct IDs across 13 measured revisions. Quality outcomes are 15 passed and one quality_evidence_unavailable. Execution states separately total 15 pass and one fail; parser_status is unknown for all 16. The passing aggregate durations range from 190147 to 560713 ms. These are execution durations, not individual test timings or product latency guarantees. The later retained_main_boundary repeats earlier record 13246, including its 200088 ms duration, and contributes no new execution. The earlier boundary 13192 is outside these two incremental cohorts. Query total_count values 48 and 56 describe query populations, not the sizes of these incremental cohorts; neither is added to data.runs.\n\nSame-source contrast: at revision 48898ff4f11a7db476472d4069beceda9c0c54bd, record 13224 finished at 2026-12-27T10:58:40.404109Z with state pass, quality_outcome passed and duration 411248 ms. Record 13228 finished at 2026-12-27T11:15:05.648956Z with state fail, quality_outcome quality_evidence_unavailable and duration 114406 ms. Record 13229 finished at 2026-12-27T11:20:53.083373Z with state pass, quality_outcome passed and duration 282109 ms. All three have parser_status unknown. The two successful durations at identical source show that differing source revisions alone cannot explain all observed duration variation. They do not identify its actual cause. The shorter unavailable-evidence execution cannot be ranked as a performance improvement or classified as a demonstrated test failure.\n\nContrary positive evidence and attribution limits: 15 reported passes, including passes both before and after the unavailable outcome at the same revision, demonstrate successful execution observations. They argue against claiming that all runs failed or that longer execution implies failure. They neither erase the unavailable result nor establish repeatable test performance. Suite configuration, phase timings, machine load, cache state and environment equivalence are absent; changes in any of these remain possible explanations, not observed causes. The later cohort's larger maximum is not evidence of a source-caused slowdown, and the same-revision shorter pass is not proof of optimization.\n\nSampling, parsing and retention: both receipts use days=3, limit=50 and has_more=false; the later reports two pages and zero deferred runs. These are retained incremental observations, not a complete historical population or a representative performance sample. No missing historical run count can be inferred from ID gaps. The timing sample bound is 65536 bytes, and the receipts limit timing evidence to complete Go test events in one bounded task log, with possible parent/child failure overlap. This does not supply parsed per-test results for these executions. Empty failure_signatures and the raw summaries' zero verification failures do not establish zero failing tests, suite completeness or coverage. Unknown parser evidence and unavailable quality evidence remain unknown rather than being converted to passes or test failures.\n\nDistinct insight and bounded novelty: level-1-main-quality-stability asks whether reported execution outcomes repeat; level-2-test-confidence-evidence asks whether coverage and outcomes share an execution population. This comparison adds a duration-attribution decision: even the same source with positive gate outcomes does not isolate test performance, and outcome availability must be retained when comparing elapsed execution time. At the inspected task base, the bounded synthesized JSON title/summary inventory and direct reading of those closest conclusions do not express this same-source duration contrast. This is bounded novelty evidence, not exhaustive semantic assurance. Original facts, receipts, checkpoints and existing syntheses remain intact. No causal regression, release-health, runtime-health or current acceptance claim follows.\n\nNext discriminating observation, proposed only: retain comparable executions with known suite/configuration and environment identity, machine/load and cache conditions, phase timings and parsed test evidence, tied to source revision, execution identity, outcome and sampling/retention bounds. Repeated same-source observations under comparable conditions would help separate execution overhead and evidence gaps from test-duration variation; comparable observations across revisions would still be needed for change attribution. This evidence is a proposal, not a delivery prerequisite or queued work. No fresh measurement, threshold, runtime or collector change, automation change or follow-up task is performed or assigned here."
+}
