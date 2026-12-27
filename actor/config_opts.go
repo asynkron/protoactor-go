@@ -65,12 +65,12 @@ func WithMetricProviders(provider metric.MeterProvider) ConfigOption {
 
 // WithDefaultPrometheusProvider sets the default prometheus provider
 func WithDefaultPrometheusProvider(port ...int) ConfigOption {
-	_port := 2222
+	selectedPort := 2222
 	if len(port) > 0 {
-		_port = port[0]
+		selectedPort = port[0]
 	}
 
-	return WithMetricProviders(defaultPrometheusProvider(_port))
+	return WithMetricProviders(defaultPrometheusProvider(selectedPort))
 }
 
 // WithLoggerFactory sets the logger factory to use for the actor system
