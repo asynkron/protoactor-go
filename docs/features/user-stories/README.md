@@ -11,6 +11,7 @@ scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
 `F8` owns [F8-US1](F8-US1.md), singleton scheduler ownership across leadership notifications.
 `F9` owns [F9-US1](F9-US1.md), TestKit condition and membership waits.
+`F10` owns [F10-US1](F10-US1.md), default mailbox nil user-payload preservation.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -43,6 +44,10 @@ F9/F9-US1 were allocated on 2026-12-26 after rechecking the current inventory
 and available all-ref history; no F9 or later allocation or removed identity
 was found in that bounded review.
 
+F10/F10-US1 were allocated on 2026-12-27 after rechecking the current inventory
+and available all-ref documentation history; no F10 or later allocation or
+removed identity was found in that bounded review.
+
 `features.json` uses `docs.feature-user-stories.v2`. Its top-level fields are
 `schema_version`, `generated_from` (`docs/features/features.json`),
 `identity_policy`, and `features`. Each feature has `id`, `document`,
@@ -64,6 +69,13 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+The nil user-payload feature is `background` and F10-US1 is `current`.
+`TestMailboxNilPayloadProgress` directly observes invoker and observer values,
+batch/envelope preservation, zero queue counts and later-post progress across six
+default mailbox producers with controlled dispatch. This is inspected source,
+not an execution receipt. Actor delivery, concurrency, remote transport,
+full-capacity dropping and nil system messages remain outside mapped coverage.
 
 The TestKit wait feature is `background` and F9-US1 is `current`. The seven
 mapped `TestAwaitCondition*` declarations and `TestExpectMemberToExist` directly

@@ -875,6 +875,91 @@
         "path": "actor/props_opts.go",
         "symbol": "WithGuardian"
       }
+    },
+    {
+      "id": "actor-runtime:go:Mailbox.PostUserMessage:Mailbox.PostUserMessage",
+      "protocol": "go",
+      "method": "Mailbox.PostUserMessage",
+      "path": "Mailbox.PostUserMessage",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/mailbox.go",
+        "symbol": "Mailbox.PostUserMessage"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Unbounded:Unbounded",
+      "protocol": "go",
+      "method": "Unbounded",
+      "path": "Unbounded",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded.go",
+        "symbol": "Unbounded"
+      }
+    },
+    {
+      "id": "actor-runtime:go:UnboundedLockfree:UnboundedLockfree",
+      "protocol": "go",
+      "method": "UnboundedLockfree",
+      "path": "UnboundedLockfree",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/unbounded_lock_free.go",
+        "symbol": "UnboundedLockfree"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Bounded:Bounded",
+      "protocol": "go",
+      "method": "Bounded",
+      "path": "Bounded",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/bounded.go",
+        "symbol": "Bounded"
+      }
+    },
+    {
+      "id": "actor-runtime:go:BoundedDropping:BoundedDropping",
+      "protocol": "go",
+      "method": "BoundedDropping",
+      "path": "BoundedDropping",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/bounded.go",
+        "symbol": "BoundedDropping"
+      }
     }
   ]
 }

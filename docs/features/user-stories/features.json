@@ -957,6 +957,115 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F10",
+      "document": "docs/features/mailbox-nil-payloads.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Preserve valid nil work and its observer values while pending and later work continue to drain.",
+        "current_limitations": "Inspected coverage uses sequential posting and controlled dispatch, not end-to-end actor delivery, concurrent scheduling, remote transport, full-capacity dropping or nil system messages. Priority ordering still applies; batch expansion stops at depth 32. Custom mailboxes are outside this contract.",
+        "entry_points": [
+          "actor-runtime:go:Mailbox.PostUserMessage:Mailbox.PostUserMessage",
+          "actor-runtime:go:Unbounded:Unbounded",
+          "actor-runtime:go:UnboundedLockfree:UnboundedLockfree",
+          "actor-runtime:go:Bounded:Bounded",
+          "actor-runtime:go:BoundedDropping:BoundedDropping",
+          "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+          "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+          "actor-runtime:go:WithMailbox:WithMailbox"
+        ],
+        "failure_behavior": "A bare nil user payload is valid and does not terminate draining. Bounded capacity and dropping policies still apply. System-message nil handling is outside this contract; invoker panics follow existing escalation and do not produce a processed event.",
+        "recovery": "Choose a supported default mailbox through WithMailbox before spawning. No nil-specific retry or restart is required; after draining, a later post schedules work again. This behavior adds no replay guarantee.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/mailbox.go",
+          "actor/unbounded.go",
+          "actor/unbounded_lock_free.go",
+          "actor/bounded.go",
+          "actor/unbounded_priority.go",
+          "actor/props_opts.go"
+        ],
+        "principal_states": [
+          "supported default mailbox selected",
+          "original value observed on posting",
+          "bare nil encoded in user queue",
+          "nil decoded before invocation and completion observers",
+          "user queue drained",
+          "later work scheduled and processed"
+        ],
+        "outcome_signals": [
+          "Bare nil reaches InvokeUserMessage and legacy/queue-aware callbacks as nil.",
+          "Raw and enveloped batch children and original batch items are retained.",
+          "Nonnil envelopes retain identity, sender and headers.",
+          "UserMessageCount reaches zero after the first and later drains."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F10-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F10-US1",
+          "title": "Deliver nil user work and continue mailbox progress",
+          "role": "actor application developer",
+          "action": "Select a supported default mailbox and post nil user payloads alongside ordinary, batch and enveloped work.",
+          "benefit": "Preserve valid nil work and its observer values while pending and later work continue to drain.",
+          "status": "current",
+          "preconditions": [
+            "Use one of the six supported default mailbox producers; custom mailbox implementations have their own contracts.",
+            "Register an invoker and dispatcher when using a mailbox directly, or select its producer on Props before spawning.",
+            "Use sufficient bounded capacity for the non-dropping sequence demonstrated by the reviewed test."
+          ],
+          "flow": [
+            "Select Unbounded, UnboundedLockfree, Bounded, BoundedDropping, UnboundedPriority or UnboundedPriorityMpsc through WithMailbox before spawning.",
+            "Post user work, including a bare nil, a raw or pointer-enveloped MessageBatch, or an envelope with a nil payload.",
+            "Posting callbacks see the original value. Batch children are posted before the original batch or batch envelope, subject to the depth bound.",
+            "The mailbox encodes only bare nil internally and restores nil before InvokeUserMessage, MessageReceived and MessageProcessed; envelopes remain original objects.",
+            "Drain pending work to zero user messages, then post later work and observe another completed drain."
+          ],
+          "variants": [
+            "Raw and pointer-enveloped batches expand their children before posting the original batch item.",
+            "A nonnil *MessageEnvelope with Message == nil remains that envelope, including sender and headers.",
+            "Priority mailboxes retain their priority rules; nil preservation does not impose global FIFO ordering."
+          ],
+          "expected_outcome": "The invoker and observers receive the original nil or envelope values, the user queue drains to zero, and a later post is processed after the first drain.",
+          "failure_behavior": "A bare nil user payload is valid and does not terminate draining. Bounded capacity and dropping policies still apply. System-message nil handling is outside this contract; invoker panics follow existing escalation and do not produce a processed event.",
+          "recovery": "Choose a supported default mailbox through WithMailbox before spawning. No nil-specific retry or restart is required; after draining, a later post schedules work again. This behavior adds no replay guarantee.",
+          "entry_point_refs": [
+            "actor-runtime:go:Mailbox.PostUserMessage:Mailbox.PostUserMessage",
+            "actor-runtime:go:Unbounded:Unbounded",
+            "actor-runtime:go:UnboundedLockfree:UnboundedLockfree",
+            "actor-runtime:go:Bounded:Bounded",
+            "actor-runtime:go:BoundedDropping:BoundedDropping",
+            "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+            "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+            "actor-runtime:go:WithMailbox:WithMailbox"
+          ],
+          "source_anchors": [
+            "actor/mailbox.go",
+            "actor/unbounded.go",
+            "actor/unbounded_lock_free.go",
+            "actor/bounded.go",
+            "actor/unbounded_priority.go",
+            "actor/props_opts.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/mailbox_nil_test.go",
+              "name": "TestMailboxNilPayloadProgress",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Six production mailbox producers use controlled parityDispatcher dispatch and literal nil/batch sequences to check invoker delivery, legacy and queue-aware observer values, original envelope identity and headers, zero queue counts and later-post progress. Test source inspected; no execution claimed. Bounded cases use capacity 32 without overflow."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
