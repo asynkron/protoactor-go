@@ -10,7 +10,8 @@ retries from merged change `5be4d348`, and custom-sender request envelope
 preservation from merged change `31adce4b`, and remoting send-failure retirement
 and replacement delivery from merged change `30e362a5` (#1490), and singleton
 scheduler ownership from merged change `f4bb6eee` (#1510), and TestKit condition
-and membership waits from merged change `040f3d40` (#1499). It is not a list of every
+and membership waits from merged change `040f3d40` (#1499), and default mailbox
+nil user-payload preservation from merged change `5d532026` (#1534). It is not a list of every
 Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -28,6 +29,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F7 | [Remoting send-failure retirement and replacement delivery](remoting-recovery.md) | [F7-US1](user-stories/F7-US1.md) |
 | F8 | [Singleton scheduler ownership across leadership notifications](singleton-scheduler.md) | [F8-US1](user-stories/F8-US1.md) |
 | F9 | [TestKit condition and membership waits](testkit-waits.md) | [F9-US1](user-stories/F9-US1.md) |
+| F10 | [Default mailbox nil user-payload preservation](mailbox-nil-payloads.md) | [F10-US1](user-stories/F10-US1.md) |
 
 ## Manifest structure
 
@@ -85,6 +87,9 @@ allocation or removed identity was found in that bounded review.
 The TestKit wait review allocated `F9` and `F9-US1` on 2026-12-26 after
 rechecking the current inventory and available all-ref history; no F9 or later
 allocation or removed identity was found in that bounded review.
+The nil user-payload review allocated `F10` and `F10-US1` on 2026-12-27 after
+rechecking the current inventory and available all-ref documentation history;
+no F10 or later allocation or removed identity was found in that bounded review.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive

@@ -315,6 +315,53 @@
         "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
         "testkit:go:ExpectMemberToExist:ExpectMemberToExist"
       ]
+    },
+    {
+      "name": "Default mailbox nil user-payload preservation",
+      "description": "Deliver nil user payloads to the invoker and mailbox observers without confusing them with an empty queue, preserving batch/envelope semantics and continued draining.",
+      "document": "docs/features/mailbox-nil-payloads.md",
+      "reviewed_against_source": "2026-12-27",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/mailbox.go",
+          "description": "Owns nil encoding after posting callbacks, decoding before invocation and receive/processed callbacks, batch expansion and scheduling."
+        },
+        {
+          "path": "actor/unbounded.go",
+          "description": "Constructs the unbounded default mailbox."
+        },
+        {
+          "path": "actor/unbounded_lock_free.go",
+          "description": "Constructs the lock-free default mailbox."
+        },
+        {
+          "path": "actor/bounded.go",
+          "description": "Constructs bounded and bounded-dropping default mailboxes."
+        },
+        {
+          "path": "actor/unbounded_priority.go",
+          "description": "Constructs both priority default mailboxes."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "Registers the selected mailbox producer on Props."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:Mailbox.PostUserMessage:Mailbox.PostUserMessage",
+        "actor-runtime:go:Unbounded:Unbounded",
+        "actor-runtime:go:UnboundedLockfree:UnboundedLockfree",
+        "actor-runtime:go:Bounded:Bounded",
+        "actor-runtime:go:BoundedDropping:BoundedDropping",
+        "actor-runtime:go:UnboundedPriority:UnboundedPriority",
+        "actor-runtime:go:UnboundedPriorityMpsc:UnboundedPriorityMpsc",
+        "actor-runtime:go:WithMailbox:WithMailbox"
+      ]
     }
   ]
 }
