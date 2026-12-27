@@ -13,13 +13,13 @@ including inactivity reset and duration limits.
    `WithSupervisor(NewExponentialBackoffStrategy(backoffWindow, initialBackoff))`.
 2. On each child failure, the strategy clears history only when no recorded
    failure is younger than the positive backoff window, then records the new
-   failure. A zero window retains all history. If any failure is active, the
+   failure. A zero window resets history; `UnlimitedRetryWindow` retains it. If any failure is active, the
    count includes the entire accumulated history.
-3. Calculate `failureCount * max(initialBackoff, 0)` and add uniformly random
+3. Truncate initialBackoff to whole milliseconds, calculate `failureCount * max(initialBackoff, 0)` and add uniformly random
    whole-millisecond jitter from 0 through 499. Both arithmetic operations
    saturate at maximum `time.Duration` on overflow.
 4. When each scheduled callback is delivered, log the failure and request
-   `Supervisor.RestartChildren(child)` for the failing child.
+   `Supervisor.RestartChildren(reason, child)` for the failing child.
 
 Expected outcome: counts 1, 2 and 3 with a 3-second initial backoff schedule
 restart requests after 3, 6 and 9 seconds plus jitter. The public API name does

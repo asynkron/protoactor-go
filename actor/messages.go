@@ -61,8 +61,11 @@ type Stopped struct{}
 // A Started message is sent to an actor once it has been started and ready to begin receiving messages.
 type Started struct{}
 
-// Restart is message sent by the actor system to control the lifecycle of an actor
-type Restart struct{}
+// Restart is a system message requesting replacement of an actor. Reason is the
+// original failure value; it is not forwarded to the Restarting notification.
+type Restart struct {
+	Reason interface{}
+}
 
 // Failure message is sent to an actor parent when an exception is thrown by one of its methods
 type Failure struct {

@@ -12,7 +12,7 @@ import (
 const dotNetRevision = "6a5706283022e865f0e490e85ec7a7c5f4f891e0"
 
 // runDotNet builds the existing peer from a pinned source checkout, then runs
-// only the tagged interoperability cases. Ordinary root tests run separately.
+// tagged interoperability and supervision cases. Ordinary root tests run separately.
 func (r *results) runDotNet(environment []string) (problem error) {
 	if _, err := exec.LookPath("dotnet"); err != nil {
 		return fmt.Errorf("mixed-runtime acceptance requires the .NET 8 SDK (or later) and .NET 8 runtime: %w", err)
@@ -44,7 +44,7 @@ func (r *results) runDotNet(environment []string) (problem error) {
 	if err := os.Mkdir(fixture, 0o700); err != nil {
 		return err
 	}
-	for _, name := range []string{"GossipInterop.csproj", "Program.cs", "RemotingInterop.cs"} {
+	for _, name := range []string{"GossipInterop.csproj", "Program.cs", "RemotingInterop.cs", "SupervisionParity.cs"} {
 		content, err := os.ReadFile(filepath.Join("cluster", "testdata", "gossip-dotnet", name))
 		if err != nil {
 			return err
@@ -62,8 +62,8 @@ func (r *results) runDotNet(environment []string) (problem error) {
 		"PROTOACTOR_DOTNET_FIXTURE="+filepath.Join(fixture, "bin", "Release", "net8.0", "GossipInterop.dll"))
 	var report results
 	err = report.runGoTest(environment, []string{"test", "-mod=readonly", "-json", "-vet=all", "-count=1",
-		"-p=1", "-timeout=5m", "-tags=dotnet", "-run=^(TestDotNetLoopback|TestDotNetClusterRequests|TestDotNetClusterFailover)$",
-		"./cluster", "./cluster/identitylookup/disthash"})
+		"-p=1", "-timeout=5m", "-tags=dotnet", "-run=^(TestDotNetSupervisionParity|TestDotNetLoopback|TestDotNetClusterRequests|TestDotNetClusterFailover)$",
+		"./actor", "./cluster", "./cluster/identitylookup/disthash"})
 	r.Counts.Total += report.Counts.Total
 	r.Counts.Passed += report.Counts.Passed
 	r.Counts.Failed += report.Counts.Failed
@@ -76,7 +76,7 @@ func (r *results) runDotNet(environment []string) (problem error) {
 	for _, item := range report.Observations {
 		passed[item.Test] = item.Status == "passed"
 	}
-	for _, name := range []string{"TestDotNetLoopback", "TestDotNetClusterRequests", "TestDotNetClusterFailover",
+	for _, name := range []string{"TestDotNetSupervisionParity", "TestDotNetLoopback", "TestDotNetClusterRequests", "TestDotNetClusterFailover",
 		"TestDotNetClusterFailover/Go_to_.NET", "TestDotNetClusterFailover/.NET_to_Go"} {
 		if !passed[name] {
 			err = errors.Join(err, fmt.Errorf("required mixed-runtime scenario did not pass: %s", name))

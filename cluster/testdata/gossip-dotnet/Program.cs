@@ -12,6 +12,12 @@ using Proto.Cluster.Gossip;
 using Proto.Remote;
 using Proto.Remote.GrpcNet;
 
+if (args is ["supervision"])
+{
+    SupervisionParity.Run();
+    return;
+}
+
 if (args is ["remoting"])
 {
     await RemotingInterop.RunAsync();

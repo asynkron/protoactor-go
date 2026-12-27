@@ -8,8 +8,10 @@ import (
 // NewExponentialBackoffStrategy creates a strategy that restarts a failing child
 // after failureCount*initialBackoff plus uniformly random jitter of 0-499 milliseconds,
 // sampled in whole milliseconds. The failure count increases by one per failure
-// and resets after backoffWindow of inactivity. A zero window never resets it.
-// Non-positive initialBackoff is treated as zero. Multiplication and jitter addition
+// and resets after backoffWindow of inactivity. A zero window resets the count on
+// each failure; UnlimitedRetryWindow retains all history.
+// initialBackoff is truncated to whole milliseconds; non-positive values are
+// treated as zero. Multiplication and jitter addition
 // saturate at the maximum time.Duration (1<<63 - 1 nanoseconds) on overflow.
 func NewExponentialBackoffStrategy(backoffWindow time.Duration, initialBackoff time.Duration) SupervisorStrategy {
 	return &exponentialBackoffStrategy{
@@ -40,6 +42,7 @@ func (strategy *exponentialBackoffStrategy) HandleFailure(actorSystem *ActorSyst
 	if delay < 0 {
 		delay = 0
 	}
+	delay = delay / time.Millisecond * time.Millisecond
 	failureCount := time.Duration(stats.FailureCount())
 	if delay > maxDelay/failureCount {
 		delay = maxDelay
@@ -54,7 +57,7 @@ func (strategy *exponentialBackoffStrategy) HandleFailure(actorSystem *ActorSyst
 	}
 	strategy.afterFunc(delay, func() {
 		logFailure(actorSystem, child, reason, RestartDirective)
-		supervisor.RestartChildren(child)
+		supervisor.RestartChildren(reason, child)
 	})
 }
 

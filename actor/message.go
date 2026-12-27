@@ -9,6 +9,11 @@ type ProducerWithActorSystem func(system *ActorSystem) Actor
 // Actor is the interface that defines the Receive method.
 //
 // Receive is sent messages to be processed from the mailbox associated with the instance of the actor
+//
+// Actors may also implement io.Closer for synchronous resource cleanup. Close
+// runs once per incarnation after children terminate, before replacement or
+// after Stopped on final termination. A Close error or panic prevents replacement
+// and terminates the actor. Close must finish without waiting for its own mailbox.
 type Actor interface {
 	Receive(c Context)
 }

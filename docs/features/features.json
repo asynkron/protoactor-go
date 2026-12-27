@@ -130,9 +130,9 @@
     },
     {
       "name": "Predictable supervision retries",
-      "description": "Schedule one child restart per failure after failureCount*initialBackoff plus whole-millisecond jitter of 0-499 ms, with inactivity reset and saturating duration arithmetic.",
+      "description": "Schedule one child restart per failure after failureCount*initialBackoff (quantized to milliseconds) plus whole-millisecond jitter of 0-499 ms, with inactivity reset and saturating duration arithmetic.",
       "document": "docs/features/supervision-retries.md",
-      "reviewed_against_source": "2026-12-24",
+      "reviewed_against_source": "2026-12-27",
       "route_scope": "Go library APIs; no HTTP routes",
       "routes": [],
       "code_paths": [
@@ -142,7 +142,7 @@
         },
         {
           "path": "actor/child_restart_stats.go",
-          "description": "Owns failure history and strict inactivity-window counting; zero window counts all history."
+          "description": "Owns failure history and strict inactivity-window counting; zero is empty and UnlimitedRetryWindow counts all history."
         },
         {
           "path": "actor/props_opts.go",
