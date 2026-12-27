@@ -994,6 +994,23 @@
         "path": "actor/root_context.go",
         "symbol": "RootContext.Stop"
       }
+    },
+    {
+      "id": "actor-runtime:go:LifetimeContext:LifetimeContext",
+      "protocol": "go",
+      "method": "LifetimeContext",
+      "path": "LifetimeContext",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/lifetime_context.go",
+        "symbol": "LifetimeContext"
+      }
     }
   ]
 }

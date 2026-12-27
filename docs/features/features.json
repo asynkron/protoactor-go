@@ -392,6 +392,30 @@
         "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed",
         "actor-runtime:go:RootContext.Stop:RootContext.Stop"
       ]
+    },
+    {
+      "name": "Actor instance lifetime context",
+      "description": "Signal background work to stop with its actor incarnation, retaining cancellation across replacement at the same PID.",
+      "document": "docs/features/actor-lifetime-context.md",
+      "reviewed_against_source": "2026-12-27",
+      "route_scope": "Go library API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/lifetime_context.go",
+          "description": "Provides LifetimeContext, incarnation-specific cancellation and the Background fallback."
+        },
+        {
+          "path": "actor/actor_context.go",
+          "description": "Owns lifetime creation, mailbox-time cancellation, child shutdown, replacement and extension Get access."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:LifetimeContext:LifetimeContext"
+      ]
     }
   ]
 }

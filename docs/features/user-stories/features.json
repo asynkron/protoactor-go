@@ -1170,6 +1170,119 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F12",
+      "document": "docs/features/actor-lifetime-context.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Signal incarnation-bound background work to exit when its actor instance stops or restarts, independently of PID reuse.",
+        "current_limitations": "Cancellation signals but does not join workers or interrupt an active turn. Unsupported contexts return Background. Resume, derived contexts, arbitrary custom decorators and application joining policies are outside mapped behavioral coverage. Inspected test sources do not claim execution.",
+        "entry_points": [
+          "actor-runtime:go:LifetimeContext:LifetimeContext"
+        ],
+        "failure_behavior": "Workers must cooperate with cancellation. Cleanup failure may prevent replacement. Nil or custom contexts without runtime support have no cancellation signal.",
+        "recovery": "Obtain a fresh lifetime on each replacement Started. Derive and release worker-specific contexts for deadlines or values; keep actor state on the mailbox and own any worker joining in application code.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/lifetime_context.go",
+          "actor/actor_context.go"
+        ],
+        "principal_states": [
+          "live incarnation before Started",
+          "old lifetime canceled before Stopping or Restarting",
+          "children stopping with old lifetime still canceled",
+          "successfully produced replacement with distinct live lifetime",
+          "final Stopped with canceled lifetime"
+        ],
+        "outcome_signals": [
+          "Old lifetime Done closes and Err reports context.Canceled before lifecycle delivery and child shutdown.",
+          "A worker observing Done exits; the application can observe its completion separately.",
+          "A replacement at the same PID has a distinct live context while the old context remains canceled.",
+          "Nil and unsupported custom contexts return Background with nil Done and no error."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F12-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F12-US1",
+          "title": "Stop work belonging to an actor instance",
+          "role": "actor application developer",
+          "action": "Capture LifetimeContext on an actor turn and pass the returned standard Go context to cooperative background work.",
+          "benefit": "Let old work exit when its actor instance stops or restarts without confusing a replacement at the same PID with the original owner.",
+          "status": "current",
+          "preconditions": [
+            "Obtain LifetimeContext on the mailbox from a runtime-backed context or decorator forwarding Get.",
+            "Workers observe Done and do not access actor Context or mutable actor state."
+          ],
+          "flow": [
+            "Capture the fresh lifetime on Started and pass only the standard Go context to a worker.",
+            "The mailbox processes Stop or Restart and cancels the old lifetime before lifecycle delivery and child shutdown.",
+            "The worker observes cancellation and exits; application code owns any joining.",
+            "After child shutdown and successful cleanup/production, capture the replacement's distinct live context on Started. The old context stays canceled."
+          ],
+          "variants": [
+            "Stop retains system-message priority; Poison waits behind preceding user messages before requesting Stop.",
+            "Nil or custom contexts without runtime support return context.Background().",
+            "Decorators forwarding Get retain access. Runtime lifetime contexts have no deadline or message values."
+          ],
+          "expected_outcome": "Old Done closes and Err becomes context.Canceled before Stopping/Restarting and child shutdown. A successfully produced replacement at the same PID gets a distinct live lifetime before Started.",
+          "failure_behavior": "Cancellation does not interrupt an active turn or force worker exit. Cleanup failure can prevent replacement. Background fallback has no cancellation signal.",
+          "recovery": "Capture the replacement lifetime again on Started. Derive worker-specific deadlines or values and release derived cancel functions. Do not join work that needs the same mailbox from inside it.",
+          "entry_point_refs": [
+            "actor-runtime:go:LifetimeContext:LifetimeContext"
+          ],
+          "source_anchors": [
+            "actor/lifetime_context.go",
+            "actor/actor_context.go",
+            "actor/lifetime_context.md"
+          ],
+          "test_references": [
+            {
+              "path": "actor/lifetime_context_test.go",
+              "name": "TestLifetimeContextStopAndPoison",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Active-turn non-interruption, Stop versus Poison queue ordering, worker exit, cancellation before lifecycle delivery and canceled lifetime through finalization. Channel/barrier-driven source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/lifetime_context_test.go",
+              "name": "TestLifetimeContextPhase1Restart",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Repeated replacement at the same PID, distinct live lifetimes, old worker exit and suppression of stale reentry. Channel/barrier-driven source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/lifetime_context_test.go",
+              "name": "TestLifetimeContextCancelsBeforeChildShutdown",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Old worker exits while a child is held in Stopping; no early replacement, followed by a live replacement after child release. Channel/barrier-driven source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/lifetime_context_test.go",
+              "name": "TestLifetimeContextWithoutRuntimeSupport",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Nil and unsupported custom contexts return Background with nil Done and no error. Test source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/lifetime_context_example_test.go",
+              "name": "ExampleLifetimeContext",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Capture on Started, pass only the standard context to a worker and separately observe worker exit after stop. Example source inspected; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
