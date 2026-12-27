@@ -1,13 +1,15 @@
 # Project roadmap
 
-Updated 2026-12-25. This is a dated view of existing Proto.Actor Go work,
+Updated 2026-12-27. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. Current task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
 obtained in that refresh. The Dec 25 correction below refreshes only cancellation
-priority intent and fk185's owning task state; other entries retain their dates.
+priority intent and fk185's owning task state. The Dec 27 correction refreshes
+only clock/mailbox groundwork and gh1250's owning task state; other entries
+retain their dates.
 
-## Now — 2026-12-25
+## Now — 2026-12-27
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -16,6 +18,23 @@ holding a reply until the replacement actor starts, and fixing stale callbacks.
 Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
 owners remain open. Progress on individual tasks does not establish phase completion.
+
+**Clock and mailbox groundwork completed — 2026-12-27 status correction.**
+Fresh owning Faktorial `get_task` reads on Dec 27 report both
+[scheduler clock control and timer registrations (fk182)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk182)
+and [TestKit mailbox barriers and assertions (fk183)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk183)
+as closed/done, with recorded merges `282e55fd81a77484556ae27cbf3f8c04e0b2e178`
+and `8162e13c87ec212b08db56238a86f1fd6e6d958e`, respectively.
+This corrects the saved proposal's untouched starting-work wording; remaining
+Phase 1 work stays a proposal, with cancellation deferred below. It does not
+declare Phase 1 complete, promote Phase 2, establish current release readiness
+or claim newly executed acceptance. Live provider PR status was not loaded by
+these task reads. Product Info remains at canvas revision 59, version
+`2b0f3d24-32ca-44be-8109-11f612f9c6ea`, with the saved overview and Phase 1
+proposal unchanged. Related request-header propagation
+[gh1250](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/gh1250)
+still reports open in the Dec 27 owning API read and remains independent of
+the proposed reply metadata API.
 
 **Actor-lifetime cancellation deferred.** The newer Dec 25
 [saved Product Info note](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
