@@ -4,7 +4,10 @@ go 1.26.0
 
 replace github.com/asynkron/protoactor-go => ../..
 
-require github.com/asynkron/protoactor-go v0.0.0-20240406090656-8c90bda12e81
+require (
+	github.com/asynkron/protoactor-go v0.0.0-20240406090656-8c90bda12e81
+	go.opentelemetry.io/otel v1.48.0
+)
 
 require (
 	github.com/Workiva/go-datastructures v1.1.8 // indirect
@@ -16,7 +19,7 @@ require (
 	github.com/google/pprof v0.0.0-20241029153458-d1b30febd7db // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/lithammer/shortuuid/v4 v4.2.0 // indirect
-	github.com/lmittmann/tint v1.1.2 // indirect
+	github.com/lmittmann/tint v1.1.3 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/orcaman/concurrent-map v1.0.0 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
@@ -27,7 +30,6 @@ require (
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/twmb/murmur3 v1.1.8 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
-	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/exporters/prometheus v0.70.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
