@@ -1,0 +1,33 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-architecture-growth-concentration",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Reported architecture growth points to actor inspection, with traversal limits",
+  "summary": "Root and actor each gain 13 internal dependencies, 27 model relations and one production file between the two receipts. Actor is the only changed returned ranked entry, making it a useful inspection priority; incomplete later traversal prevents exhaustive localization or a causal regression claim.",
+  "component": "Architecture",
+  "derived_from": [
+    "architecture-20261226t061123z",
+    "architecture-20261227t024733z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 fact published at b90c5054808d6b6cd522e6a22611915d09cddd3d",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Original receipt published at b90c5054808d6b6cd522e6a22611915d09cddd3d",
+      "path": "docs/control-center/evidence/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Direct level-0 fact published at 612143e1687ac077b11fc43f4156503827ca23e7",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t024733z.json"
+    },
+    {
+      "label": "Original receipt published at 612143e1687ac077b11fc43f4156503827ca23e7",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"
+    }
+  ],
+  "body": "Decision: prioritize inspecting actor's changed dependency and relation evidence before choosing a maintenance repair. Reported growth is concentrated in actor among the returned entries, but that is not proof that all structural changes occur in actor. This uses only sanitized asynkron/protoactor-go dev records from its own Faktorial project. The two distinct direct level-0 inputs are separate collections from the same measurement process, not independent experiments or corroboration from different source types. This level-1 comparison raises those observations exactly once. Existing level-1-architecture-score-drift compares older examples score changes; the new decision concerns count concentration and traversal completeness in the newer pair.\n\nImmutable publication provenance: architecture-20261226t061123z was collected at 2026-12-26T06:11:23.0202146Z and its fact and original receipt were published at b90c5054808d6b6cd522e6a22611915d09cddd3d. architecture-20261227t024733z was collected at 2026-12-27T02:47:33.464597Z and published at 612143e1687ac077b11fc43f4156503827ca23e7. Both direct facts and receipts match those immutable Git objects at inspected task base c16727469ae4ff908e89eed9b42863ccdfb1d427. Publication commits identify retained records, not the measured source or running process. Existing inputs, checkpoints, receipts, syntheses and proof obligations remain unchanged.\n\nRecomputation from original data.root_metrics and ranked entries: root internal_dependencies 230 to 243 gives 243 - 230 = 13; model_relations 421 to 448 gives 448 - 421 = 27; production_files 549 to 550 gives 550 - 549 = 1. Actor internal_dependencies 64 to 77 gives 77 - 64 = 13; model_relations 160 to 187 gives 187 - 160 = 27; production_files 123 to 124 gives 124 - 123 = 1. Thus the reported root and actor count deltas are equal. Both receipts return the same 23 ranked paths, and comparing entire entries by path finds actor is the only changed returned ranked entry. Actor merge_pressure also changes from 0.03125 to 0.039473684210526314. Aggregate counts do not identify the dependencies or establish why they changed.\n\nComparability and completeness: the earlier measured CodeGraph code revision and map.current_revision are 9f6f978a6281b34a659f9a79f1feea89b543a3b6, generated at 2026-12-26T05:42:14.06841077Z; the later values are 5d532026dcedb45876f33fc51cd9726db1ee4dee, generated at 2026-12-27T02:37:40.417808811Z. Mapping revisions change from 29dfa983ff08fc9da49c3b06e1b2ed8444c2e36e33f085665874dd45c65525f2:aliases=false to 53127c55510d642efcd439d93b579b08b93d14aae81164d5e2194bf832cfc341:aliases=false. Both retain spec_revision 3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8. Source and mapping changes are not causally isolated. Both map.state values are ok, root_partial=false, truncated=false and warning_count=0. Nevertheless data.state changes from ok to incomplete and traversal_complete from true to false. These fields describe different completeness boundaries: a fresh map or zero warnings does not establish complete traversal. Partial traversal is a lower bound, so equal reported deltas do not exhaustively localize source changes.\n\nContrary evidence: root score stays 93, actor stays 97 and examples stays 59. Actor cycle_pressure and tree_excess both remain zero. Root cycle_pressure decreases from 0.008695652173913044 to 0.008264462809917356 and tree_excess from 0.03571428571428571 to 0.03225806451612903, while merge_pressure rises from 0.04782608695652174 to 0.049586776859504134. These mixed indicators support inspection rather than an assertion of uniform deterioration or improvement. Unchanged scores also do not explain away the changed counts.\n\nSampling, process and release limits: both get_project_health requests use architecture lens, children view, request UTC clock, days=30 and limit 50; depth-1 diagram queries exclude tests with limit 50. Both relation pages have page_complete=false. Earlier edge groups total 19 + 6 + 22 + 3 = 50; later groups total 19 + 7 + 21 + 3 = 50. Every returned group has static support and no observation support, while snapshot.observed_state is available and observed_span_count changes from 1714 to 1617. Static and observed evidence can overlap. Zero observed edges on these incomplete pages cannot prove unused dependencies or absence of runtime calls. Neither the 30-day window nor span counts establish representative workload coverage or a sampling denominator. Measured source snapshots and publication commits establish no running-process revision, release identity, production health, verified release outcome, product regression or defect absence.\n\nNext discriminating measurement: obtain aligned fresh source, spec and mapping provenance with complete traversal and complete actor/root relation evidence, then inspect dependency identities to distinguish source changes from measurement changes before selecting a repair. Retain relation coverage and runtime attribution limits even with complete static traversal. No fresh collection, collector change or follow-up task is performed here."
+}
