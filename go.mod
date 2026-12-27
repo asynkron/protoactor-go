@@ -40,7 +40,7 @@ require (
 
 require (
 	github.com/labstack/echo/v4 v4.16.6
-	github.com/lmittmann/tint v1.1.2
+	github.com/lmittmann/tint v1.1.3
 )
 
 require (
