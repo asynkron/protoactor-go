@@ -1,0 +1,37 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-request-header-backlog-cohort",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "title": "Near-complete issue backlog leaves a request-header question open",
+  "summary": "At the 2026-12-24T13:58:42Z snapshot, 148 of 150 issues were closed and all seven issues created in 2026 were closed, while the 2025 request-header question remained open.",
+  "component": "GitHub issues",
+  "derived_from": [
+    "level-1-request-header-roadmap-status",
+    "fact:synthesized:github-history-snapshot-status"
+  ],
+  "evidence": [
+    {
+      "label": "Level-1 request-header and roadmap comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-request-header-roadmap-status.json"
+    },
+    {
+      "label": "Level-1 snapshot coverage and status",
+      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+    },
+    {
+      "label": "History totals, creation-year groups and collection limits",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "2025 issue source records, including #1144 and #1250",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    },
+    {
+      "label": "2026 issue source records, including #1273",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    }
+  ],
+  "body": "At the 2026-12-24T13:58:42Z collection horizon, 148 of the snapshot's 150 issues were closed. All seven issues created in 2026 were closed, but the two open issues were created in 2025: #1250, which asks about RootContext request headers, and #1144, which asks about the lack of recent project updates. The history table groups issues by creation year, not closure year, so the closed 2026 cohort excludes #1250. Aggregate and cohort closure counts cannot substitute for evidence that a specific question was answered.\n\nThe two level-1 parents share the same collection process and overlapping issue evidence; they are not independent corroboration. The records do not establish a shared cause or formal dependency between the issues. Issue bodies, comment text and patches were omitted; why roadmap #1273 was closed, whether request headers were implemented or released, and the answer to #1250 remain unknown. GitHub closure does not itself establish linked implementation, runtime behavior or released capability."
+}
