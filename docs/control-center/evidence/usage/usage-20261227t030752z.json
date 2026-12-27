@@ -1,0 +1,152 @@
+{
+  "data": {
+    "endpoints": 23,
+    "omitted": 0,
+    "reliability": {
+      "conflicting_span_count": 0,
+      "coverage": "partial",
+      "error_count": 1,
+      "identified_span_count": 167,
+      "measured_count": 167,
+      "missing_span_count": 0,
+      "observed_from": "2026-12-27T03:01:49.525157191Z",
+      "observed_revisions": [
+        "0758136827cb5b38f4d80dd205d60b053e7579e4"
+      ],
+      "observed_to": "2026-12-27T03:07:49.649633312Z",
+      "sampling_state": "unknown",
+      "selected_span_count": 167,
+      "state": "non_comparable",
+      "truncated": true
+    },
+    "routes": [
+      {
+        "group": "task and execution APIs",
+        "requests": 4936,
+        "route": "GET /api/tasks/{issue_ref}"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 85,
+        "route": "GET /api/tasks"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 31,
+        "route": "GET /api/logs/{issue_ref}/summary"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 23,
+        "route": "GET /api/queue"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 17,
+        "route": "GET /api/agent-management"
+      },
+      {
+        "group": "code intelligence",
+        "requests": 15,
+        "route": "GET /api/graph/search"
+      },
+      {
+        "group": "other",
+        "requests": 12,
+        "route": "GET /api/settings/workers"
+      },
+      {
+        "group": "other",
+        "requests": 8,
+        "route": "withheld"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 7,
+        "route": "GET /api/logs/{issue_ref}/receipt"
+      },
+      {
+        "group": "code intelligence",
+        "requests": 7,
+        "route": "GET /api/project-health"
+      },
+      {
+        "group": "diagnostics",
+        "requests": 7,
+        "route": "GET /api/quality-logs/{issue_ref}/{run_id}"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 7,
+        "route": "GET /api/tasks/labels"
+      },
+      {
+        "group": "other",
+        "requests": 6,
+        "route": "withheld"
+      },
+      {
+        "group": "canvas operations",
+        "requests": 5,
+        "route": "GET /api/canvases/{canvas_id}"
+      },
+      {
+        "group": "canvas operations",
+        "requests": 3,
+        "route": "GET /api/canvases/{canvas_id}/elements/{element_id}"
+      },
+      {
+        "group": "task and execution APIs",
+        "requests": 3,
+        "route": "GET /api/logs/{issue_ref}/prompts"
+      },
+      {
+        "group": "diagnostics",
+        "requests": 3,
+        "route": "GET /api/metrics/quality-runs"
+      },
+      {
+        "group": "canvas operations",
+        "requests": 2,
+        "route": "GET /api/canvases"
+      },
+      {
+        "group": "other",
+        "requests": 2,
+        "route": "withheld"
+      },
+      {
+        "group": "code intelligence",
+        "requests": 2,
+        "route": "GET /api/graph/explain-calls"
+      },
+      {
+        "group": "background context checks",
+        "requests": 2,
+        "route": "POST /api/canvases/{canvas_id}/context-check"
+      },
+      {
+        "group": "other",
+        "requests": 1,
+        "route": "withheld"
+      },
+      {
+        "group": "code intelligence",
+        "requests": 1,
+        "route": "GET /api/graph/diagram"
+      }
+    ],
+    "total": 5185
+  },
+  "limitations": "Requests include automation and diagnostics. Counts do not measure unique users. Retained reliability has independent coverage.",
+  "observed_at": "2026-12-27T03:07:52.186043324Z",
+  "query": {
+    "days": 1,
+    "limit": 50,
+    "requested_from": "2026-12-27T00:00:00Z",
+    "requested_to": "2026-12-27T03:07:52.186043324Z",
+    "tool": "get_api_usage"
+  },
+  "schema_version": "usage.v1",
+  "source": "usage"
+}
