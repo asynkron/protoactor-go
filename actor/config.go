@@ -65,14 +65,14 @@ func defaultPrometheusProvider(port int) metric.MeterProvider {
 	otel.SetMeterProvider(provider)
 
 	http.Handle("/", promhttp.Handler())
-	_port := fmt.Sprintf(":%d", port)
+	address := fmt.Sprintf(":%d", port)
 
 	go func() {
-		_ = http.ListenAndServe(_port, nil)
+		_ = http.ListenAndServe(address, nil)
 	}()
 
 	//TODO: fix
-	//plog.Debug(fmt.Sprintf("Prometheus server running on %s", _port))
+	//plog.Debug(fmt.Sprintf("Prometheus server running on %s", address))
 
 	return provider
 }

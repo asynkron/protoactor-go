@@ -37,6 +37,7 @@ type MessageInvoker interface {
 
 // Mailbox interface is used to enqueue messages to the mailbox
 type Mailbox interface {
+	// PostUserMessage enqueues a user payload. Default mailboxes accept nil.
 	PostUserMessage(message interface{})
 	PostSystemMessage(message interface{})
 	RegisterHandlers(invoker MessageInvoker, dispatcher Dispatcher)
@@ -53,6 +54,10 @@ const (
 )
 
 const maxMessageBatchDepth = 32
+
+// nilUserMessage distinguishes a nil payload from a queue's empty sentinel.
+// It never escapes the mailbox through invocation or middleware callbacks.
+type nilUserMessage struct{}
 
 type droppingQueue interface {
 	PushDropping(interface{}) bool
@@ -99,6 +104,9 @@ func (m *defaultMailbox) postUserMessage(message interface{}, depth int) {
 
 	// normal messages
 	m.notifyPosted(message, false)
+	if message == nil {
+		message = nilUserMessage{}
+	}
 	if m.droppingMailbox != nil {
 		if !m.droppingMailbox.PushDropping(message) {
 			atomic.AddInt32(&m.userMessages, 1)
@@ -212,6 +220,9 @@ func (m *defaultMailbox) run() {
 
 		if msg = m.userMailbox.Pop(); msg != nil {
 			atomic.AddInt32(&m.userMessages, -1)
+			if _, ok := msg.(nilUserMessage); ok {
+				msg = nil
+			}
 			m.invoker.InvokeUserMessage(msg)
 			m.notifyProcessed(msg, false)
 		} else {
