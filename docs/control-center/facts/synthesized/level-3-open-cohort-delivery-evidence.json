@@ -1,0 +1,270 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-3-open-cohort-delivery-evidence",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 3,
+  "title": "Later delivery receipts fill the open cohort outcome gap without supplying closure or efficiency",
+  "summary": "All seven automation children observed open in the December 23 task snapshot join later exact delivery receipts: six merge/quality and one no-change. This task-ID overlap supplies later positive delivery evidence for the previously unfinished cohort, but no closure timestamps, useful acceptance criterion or task-linked effort; it cannot establish eventual closure or efficiency.",
+  "component": "Automation cohort delivery evidence",
+  "derived_from": [
+    "level-2-automation-efficiency-evidence",
+    "level-2-delivery-and-verification-populations"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-2 input: level-2-automation-efficiency-evidence",
+      "path": "docs/control-center/facts/synthesized/level-2-automation-efficiency-evidence.json"
+    },
+    {
+      "label": "Direct level-2 input: level-2-delivery-and-verification-populations",
+      "path": "docs/control-center/facts/synthesized/level-2-delivery-and-verification-populations.json"
+    },
+    {
+      "label": "Supporting ancestor: agent-runs-20261224t210444z",
+      "path": "docs/control-center/facts/raw/agent-runs/agent-runs-20261224t210444z.json"
+    },
+    {
+      "label": "Supporting ancestor: agent-runs-20261225t192130z",
+      "path": "docs/control-center/facts/raw/agent-runs/agent-runs-20261225t192130z.json"
+    },
+    {
+      "label": "Supporting ancestor: level-1-agent-delivery-mode-comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-agent-delivery-mode-comparison.json"
+    },
+    {
+      "label": "Supporting ancestor: level-1-api-usage-inference-limits",
+      "path": "docs/control-center/facts/synthesized/level-1-api-usage-inference-limits.json"
+    },
+    {
+      "label": "Supporting ancestor: level-1-closure-lead-cohorts",
+      "path": "docs/control-center/facts/synthesized/level-1-closure-lead-cohorts.json"
+    },
+    {
+      "label": "Supporting ancestor: level-1-main-quality-stability",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Supporting ancestor: quality-20261223t184004z",
+      "path": "docs/control-center/facts/raw/quality/quality-20261223t184004z.json"
+    },
+    {
+      "label": "Supporting ancestor: quality-20261224t021657z",
+      "path": "docs/control-center/facts/raw/quality/quality-20261224t021657z.json"
+    },
+    {
+      "label": "Supporting ancestor: task-history-20261223t033204z",
+      "path": "docs/control-center/facts/raw/task-history/task-history-20261223t033204z.json"
+    },
+    {
+      "label": "Supporting ancestor: task-history-20261223t094146z",
+      "path": "docs/control-center/facts/raw/task-history/task-history-20261223t094146z.json"
+    },
+    {
+      "label": "Supporting ancestor: usage-20261225t092702z",
+      "path": "docs/control-center/facts/raw/usage/usage-20261225t092702z.json"
+    },
+    {
+      "label": "Supporting ancestor: usage-20261226t063154z",
+      "path": "docs/control-center/facts/raw/usage/usage-20261226t063154z.json"
+    },
+    {
+      "label": "Original saved source for cohort join",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json"
+    },
+    {
+      "label": "Original saved source for cohort join",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json"
+    },
+    {
+      "label": "Original saved source for cohort join",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json"
+    },
+    {
+      "label": "Closest synthesis about deduplicating shared quality ancestry",
+      "path": "docs/control-center/facts/synthesized/level-2-shared-quality-lineage.json"
+    }
+  ],
+  "snapshots": [
+    {
+      "receipt": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json",
+      "observed_at": "2026-12-23T09:41:46.162657499Z",
+      "query": {
+        "after_utc": "2026-12-23T03:32:04.6567842Z",
+        "clock": "request UTC",
+        "excluded": [
+          "fact producers",
+          "delivery notices",
+          "question notices",
+          "build clarifications"
+        ],
+        "through_utc": "2026-12-23T09:41:46.162657499Z",
+        "tool": "list_tasks and get_task"
+      }
+    },
+    {
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "observed_at": "2026-12-24T21:04:44.427738788Z",
+      "query": {
+        "days": 1,
+        "limit": 10,
+        "task_history": "task-history-20261223t183856z",
+        "tool": "task delivery receipts and get_agent_tool_usage"
+      }
+    },
+    {
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json",
+      "observed_at": "2026-12-25T19:21:30.358930523Z",
+      "query": {
+        "days": 1,
+        "limit": 10,
+        "task_history": "task-history-20261223t183856z",
+        "tool": "task delivery receipts and get_agent_tool_usage"
+      }
+    }
+  ],
+  "comparison": {
+    "historical_automation_children": 11,
+    "historical_closed_children": 4,
+    "historical_open_children": 7,
+    "matched_tasks": 7,
+    "exact_merge_quality": 6,
+    "exact_no_change": 1
+  },
+  "cohort": [
+    {
+      "task_id": "fk89",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:21:18.309258Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "receipt_updated_at": "2026-12-23T12:29:32.038263Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "unavailable",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk91",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:33:12.286452Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json",
+      "receipt_updated_at": "2026-12-23T09:54:28.073624Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "exact",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk92",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:40:29.235263Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "receipt_updated_at": "2026-12-23T09:59:48.707607Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "unavailable",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk93",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:40:30.957738Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "receipt_updated_at": "2026-12-23T10:17:51.857035Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "unavailable",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk94",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:32:42.788459Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "receipt_updated_at": "2026-12-23T09:56:18.854101Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "unavailable",
+        "no_change": "exact",
+        "proof": "unavailable",
+        "quality": "unavailable",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_no_change",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk95",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:24:42.481282Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json",
+      "receipt_updated_at": "2026-12-23T09:44:31.403143Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "unavailable",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    },
+    {
+      "task_id": "fk96",
+      "historical_state": "open",
+      "historical_updated_at": "2026-12-23T09:21:37.621378Z",
+      "receipt": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json",
+      "receipt_updated_at": "2026-12-23T12:29:41.473637Z",
+      "receipt_state": "exact",
+      "delivery": {
+        "merge": "exact",
+        "no_change": "unavailable",
+        "proof": "unavailable",
+        "quality": "exact",
+        "senior_review": "unavailable"
+      },
+      "mode": "exact_merge_quality",
+      "usage": "unavailable",
+      "estimated_cost": "unavailable",
+      "provider_billed_actual": "unavailable"
+    }
+  ],
+  "body": "Decision: revise the missing-outcome interpretation for the seven automation children observed open on December 23: each has later exact delivery evidence in the saved receipts. Keep closure, useful acceptance and efficiency unresolved. The task-history cohort and agent-delivery population overlap by task ID; they are successive evidence about the same seven tasks, not seven unfinished tasks plus seven independent deliveries.\n\nHierarchy: exactly level-2-automation-efficiency-evidence and level-2-delivery-and-verification-populations are direct inputs, each promoted once to level 3. Supporting level-1 and level-0 ancestry is cited once per identity. Original receipts support the join and arithmetic; they are not direct level-3 inputs. This concerns retained asynkron/protoactor-go dev records in its own Faktorial project. Publication of records does not identify a current running process or accepted candidate.\n\nRecomputation: select automation_child=true and state=open in task-history-20261223t094146z data, then join task_id to the two agent-runs data.receipts arrays. The historical eleven children comprise four closed and seven open. The seven matches are fk89, fk91, fk92, fk93, fk94, fk95 and fk96. fk89, fk91, fk92, fk93, fk95 and fk96 have exact merge and quality with unavailable no_change; fk94 has exact no_change with unavailable merge and quality. All seven have exact receipt_state. No-change is a distinct recorded delivery mode, not a failed delivery; exactness alone does not establish its usefulness or correctness. gh755 is excluded because it was not an automation child, and the other delivery rows are outside this open cohort.\n\nTime and retention: snapshots retains the original observation times and full queries, and cohort retains each task snapshot update and later receipt update. The historical query covers updates after 2026-12-23T03:32:04.6567842Z through 2026-12-23T09:41:46.162657499Z. Agent receipt observations are December 24 at 21:04:44.427738788Z and December 25 at 19:21:30.358930523Z; both refer to task-history-20261223t183856z. Their selected matched updates span December 23 09:44:31.403143Z through 12:29:41.473637Z, after the historical snapshot. Thus later collection does not mean delivery on December 24/25. updated_at is not closed_at or a measured merge time. Historical closed_at is null for all seven; the delivery receipts supply no closure timestamps. The four closed and seven open historical observations remain valid at their original horizon. Neither all eleven eventually closed nor an eventual closure rate or duration follows. Latest-version changed-task windows with exclusions are not complete creation cohorts or representative automation samples.\n\nNew inference and bounded novelty: the efficiency parent leaves seven unfinished children's future outcomes missing while requiring effort-to-accepted-outcome linkage. The delivery parent distinguishes thirteen task receipts from fourteen main executions, with task-to-execution overlap unknown. The present task-ID join resolves one narrower overlap: all seven historical open children are within that thirteen-task delivery population, contributing six of its seven exact merge/quality and one of its six exact no-change receipts. This supplies positive later delivery evidence for that specific cohort without supplying the efficiency parent's missing effort, usefulness or closure fields. level-2-shared-quality-lineage deduplicates common quality-run ancestry; this synthesis instead joins task identities across observation types. Novelty is bounded to the 33 existing synthesized JSON summaries and closest parent/shared-quality bodies inspected at base be51bdc2e9472dec5f3c8d625c939fc4a5909bad. It is not exhaustive semantic assurance.\n\nContrary evidence and limits: the six exact merge/quality receipts are positive evidence of delivery, and the exact no-change record is positive evidence of a recorded outcome decision. Treating the seven historical open tasks as permanent failures would discard that evidence. Conversely, senior_review, task-linked usage and cost are unavailable for all seven; proof is exact only for fk91 and unavailable for the other six. A mode-appropriate usefulness criterion is missing. The agent tool captures are independent partial windows, not effort for these tasks. The main executions have no task-ID linkage to these receipts. Shared infrastructure, selection and repeated verification can explain positive observations without proving representative efficiency or causation. No current task acceptance, library runtime health or release readiness is asserted.\n\nNext discriminating evidence, proposed only: retain explicit closure times and observation horizons, mode-appropriate useful acceptance judgments, task-linked execution IDs/revisions and resource/workflow timing for a comparable cohort. That would distinguish later recorded delivery from timely useful completion and permit a bounded effort-to-outcome comparison. No fresh collection, telemetry change, automation setting, Canvas edit or follow-up task is made here; existing facts, receipts and checkpoints remain unchanged."
+}
