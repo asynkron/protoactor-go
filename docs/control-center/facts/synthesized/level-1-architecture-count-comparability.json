@@ -1,0 +1,76 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-architecture-count-comparability",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Lower architecture counts do not discharge component inspection",
+  "summary": "Reported root files, dependencies and relations fall while examples scores lower, actor gains a relation and the ranked population expands. Reconcile source, mapping and traversal differences before interpreting the reductions or retiring component inspection.",
+  "component": "Architecture",
+  "derived_from": ["architecture-20261227t024733z", "architecture-20261227t231717z"],
+  "evidence": [
+    {"label": "Direct level-0 observation published at 612143e1687ac077b11fc43f4156503827ca23e7", "path": "docs/control-center/facts/raw/architecture/architecture-20261227t024733z.json"},
+    {"label": "Original receipt published at 612143e1687ac077b11fc43f4156503827ca23e7", "path": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"},
+    {"label": "Direct level-0 observation published at 1944e18617e40d7b3715c959e3937ca32d78ecad", "path": "docs/control-center/facts/raw/architecture/architecture-20261227t231717z.json"},
+    {"label": "Original receipt published at 1944e18617e40d7b3715c959e3937ca32d78ecad", "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"},
+    {"label": "Earlier actor growth decision, context only", "path": "docs/control-center/facts/synthesized/level-1-architecture-growth-concentration.json"},
+    {"label": "Earlier examples score decision, context only", "path": "docs/control-center/facts/synthesized/level-1-architecture-score-drift.json"},
+    {"label": "Earlier activity versus structural inspection decision, context only", "path": "docs/control-center/facts/synthesized/level-2-change-activity-structural-review.json"}
+  ],
+  "comparison": {
+    "root": {
+      "score": {"before": 93, "after": 93, "delta": 0},
+      "production_files": {"before": 550, "after": 492, "delta": -58},
+      "internal_dependencies": {"before": 243, "after": 233, "delta": -10},
+      "model_relations": {"before": 448, "after": 439, "delta": -9},
+      "cycle_pressure": {"before": 0.008264462809917356, "after": 0.008620689655172414},
+      "merge_pressure": {"before": 0.049586776859504134, "after": 0.04741379310344827},
+      "tree_excess": {"before": 0.03225806451612903, "after": 0.034482758620689655}
+    },
+    "ranked": {
+      "added_paths": ["scripts"],
+      "removed_paths": [],
+      "changed_common_paths": ["actor", "examples"],
+      "unchanged_common_count": 21,
+      "actor": {
+        "score": {"before": 97, "after": 97, "delta": 0},
+        "production_files": {"before": 124, "after": 124, "delta": 0},
+        "internal_dependencies": {"before": 77, "after": 77, "delta": 0},
+        "model_relations": {"before": 187, "after": 188, "delta": 1},
+        "cycle_pressure": {"before": 0, "after": 0},
+        "merge_pressure": {"before": 0.039473684210526314, "after": 0.039473684210526314},
+        "tree_excess": {"before": 0, "after": 0}
+      },
+      "examples": {
+        "score": {"before": 59, "after": 52, "delta": -7},
+        "production_files": {"before": 131, "after": 66, "delta": -65},
+        "internal_dependencies": {"before": 8, "after": 6, "delta": -2},
+        "model_relations": {"before": 8, "after": 6, "delta": -2},
+        "cycle_pressure": {"before": 0.25, "after": 0.3333333333333333},
+        "merge_pressure": {"before": 0.125, "after": 0.16666666666666666},
+        "tree_excess": {"before": 0.25, "after": 0.25}
+      },
+      "added_scripts": {"production_files": 7, "internal_dependencies": 0, "model_relations": 0, "score": null, "state": "unavailable", "partial": true}
+    },
+    "coverage": {
+      "state": ["incomplete", "ok"],
+      "total": [23, 24],
+      "traversal_complete": [false, true],
+      "page_complete": [false, false],
+      "root_partial": [false, false],
+      "truncated": [false, false],
+      "warning_count": [0, 0],
+      "returned_edges": [50, 50],
+      "static_edges": [50, 50],
+      "observed_edges": [0, 0],
+      "observed_state": ["available", "available"],
+      "observed_span_count": [1617, 0]
+    },
+    "query": {"clock": "request UTC", "days": 30, "diagram": {"depth": "1", "exclude_tests": true, "limit": 50}, "lens": "architecture", "limit": 50, "tool": "get_project_health", "view": "children"},
+    "provenance": [
+      {"observed_at": "2026-12-27T02:47:33.464597Z", "code_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee", "mapping_revision": "53127c55510d642efcd439d93b579b08b93d14aae81164d5e2194bf832cfc341:aliases=false", "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8", "generated_at": "2026-12-27T02:37:40.417808811Z", "map_state": "ok"},
+      {"observed_at": "2026-12-27T23:17:17.9091218Z", "code_revision": "79fb4ed88927025654f13988334afb8b54319bf1", "mapping_revision": "ee907874f75c96d2ad442094601137aae96dff46b65377dcfc4670c212b7c252:aliases=false", "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8", "generated_at": "2026-12-27T22:37:38.349034478Z", "map_state": "ok"}
+    ]
+  },
+  "body": "Decision: keep component inspection open when reporting the lower root counts; reconcile measurement population and provenance before choosing a repair or treating the reductions as evidence of improvement. Inspect examples' dependency/cycle identities and actor's relation identities rather than inferring that fewer files retired their inspection candidates. This compares only sanitized asynkron/protoactor-go dev records from its own Faktorial project. The two distinct level-0 inputs are separate observations from the same collection process, not independent controlled experiments. They are promoted exactly once to level 1; receipts and prior syntheses are supporting evidence, not additional direct inputs.\n\nNovelty: level-1-architecture-growth-concentration prioritized actor after earlier count growth; level-1-architecture-score-drift considered older examples scores; level-2-change-activity-structural-review separated earlier Git activity from structural review. This comparison adds a later reversal in root counts with a changed ranked population and completed traversal, yet contrary component indicators. It tests whether that new apparent reduction discharges inspection, rather than repeating an earlier growth or activity comparison.\n\nImmutable publication: at inspected task base 1876e903330b8fd49ac00cea5f7463485cc2410f the two raw facts and original receipts match their respective publication Git objects named in evidence. Publication identity is distinct from the measured code and mapping identities in comparison.provenance, and supplies no runtime or release identity. Existing observations, receipts, checkpoints, syntheses and proofs are preserved.\n\nRecomputation: comparison.root reports 492 - 550 = -58 files, 233 - 243 = -10 dependencies and 439 - 448 = -9 relations, with score 93 in both. Comparing full ranked entries by path adds scripts, removes none, changes actor and examples, and leaves 21 common entries unchanged. Actor relations rise 187 to 188 while its score, files and dependencies remain equal. Examples files fall 131 to 66 (-65), dependencies and relations each fall 8 to 6 (-2), but score falls 59 to 52 (-7) and cycle/merge pressure rise; tree excess remains 0.25. Scripts contributes seven reported files with no dependencies or relations, unavailable score and partial=true. The -65 examples file difference plus seven scripts files numerically equals the -58 root difference; this arithmetic does not establish that root aggregates are additive over ranked entries or identify changed source files. In particular root dependency and relation changes are not exhausted by the changed returned entries.\n\nContrary evidence: fewer reported counts and complete later traversal are positive recorded signals, but examples' lower score and higher pressures and actor's extra relation argue against uniform improvement. Root cycle pressure and tree excess also rise while merge pressure falls and score stays 93. These mixed indicators support inspection, not a causal deterioration claim either. Aggregate measurements do not identify changed dependency identities.\n\nComparability: the shared query is recorded in comparison.query. Code and mapping revisions both differ; spec revision stays equal. Each map revision/current_revision matches its snapshot code revision and both maps report ok, yet traversal changes incomplete/false to ok/true and ranked total changes 23 to 24. Complete traversal is a different boundary from per-entry partial/unavailable state or relation pagination: both relation pages still have page_complete=false. The earlier partial traversal is a lower bound. Source edits, mapping changes and measurement coverage are not causally isolated; neither smaller aggregate counts nor fresh map state establishes architectural improvement.\n\nObservation and release limits: the earlier relation groups sum 19 + 7 + 21 + 3 = 50; the later groups sum 17 + 10 + 22 + 1 = 50. All returned groups have static support and no observed support. Snapshot observed_state is available in both while observed_span_count falls 1617 to 0. Available status alone does not establish useful telemetry coverage, and zero observations on incomplete relation pages cannot prove unused dependencies or absence of runtime calls. Static and observed evidence can overlap. The 30-day query and span counts supply no representative workload or sampling denominator. These receipts establish no running-process revision, deployment/release identity, runtime health, release readiness, verified outcome, product regression or defect absence.\n\nNext discriminating measurement, proposed only: align source/spec/mapping provenance and ranked population, obtain complete actor/examples/root relation identities, and inspect which differences survive coverage reconciliation before selecting a maintenance repair. Runtime conclusions would additionally need identified process/release and representative workload evidence. No fresh collection, collector or runtime repair, automation or Canvas edit, production Go change or follow-up assignment is performed here."
+}
