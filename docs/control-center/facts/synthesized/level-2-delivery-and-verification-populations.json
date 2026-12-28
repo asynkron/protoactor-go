@@ -1,0 +1,59 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-delivery-and-verification-populations",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Task delivery receipts and main quality executions need linkage before they corroborate delivery success",
+  "summary": "Thirteen distinct tasks retain seven exact merge/quality and six exact no-change receipts; separately, fourteen main executions across thirteen revisions retain thirteen passed quality outcomes and one unknown. Count task outcomes by delivery mode and join executions to tasks before judging corroborated delivery success. Missing linkage leaves actual overlap unknown, and repeated execution passes cannot supply a task usefulness criterion.",
+  "component": "Delivery and verification evidence",
+  "derived_from": [
+    "level-1-agent-delivery-mode-comparison",
+    "level-1-main-quality-stability"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 agent comparison published at 79fb4ed88927025654f13988334afb8b54319bf1",
+      "path": "docs/control-center/facts/synthesized/level-1-agent-delivery-mode-comparison.json"
+    },
+    {
+      "label": "Direct level-1 main quality comparison published at f53530508b918ce3583089d61605c62be4e57acc",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Original earlier agent receipts published at b04c1bcc0d75526d5d74ce6f11eaf6eae94e2b88",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261224t210444z.json"
+    },
+    {
+      "label": "Original later agent receipts published at eaf72a9837e1ca46926be50877c1a24ac9102fce",
+      "path": "docs/control-center/evidence/agent-runs/agent-runs-20261225t192130z.json"
+    },
+    {
+      "label": "Original earlier main executions published at 757b6770db34372e4ac5c4418e55f820516f963f",
+      "path": "docs/control-center/evidence/quality/quality-20261223t184004z.json"
+    },
+    {
+      "label": "Original later main executions published at 731c7ea252701be19b0f1e90cb7b9b5c43b6d17f",
+      "path": "docs/control-center/evidence/quality/quality-20261224t021657z.json"
+    },
+    {
+      "label": "Closest synthesis about activity/resource-to-outcome linkage",
+      "path": "docs/control-center/facts/synthesized/level-2-automation-efficiency-evidence.json"
+    },
+    {
+      "label": "Closest synthesis about coverage-to-execution linkage",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    }
+  ],
+  "comparison": {
+    "tasks": 13,
+    "exact_merge_quality": 7,
+    "exact_no_change": 6,
+    "executions": 14,
+    "revisions": 13,
+    "passed_quality": 13,
+    "unknown_quality": 1,
+    "parsed_runs": 0
+  },
+  "body": "Decision: count delivered-task evidence separately by merge and no-change mode, and require explicit task/execution/measured-revision linkage before using main quality executions as corroboration of useful delivery. A task receipt is an outcome record; a main quality execution is a repeatable event. These counting units cannot be pooled into one success fraction, added as independent deliveries, or assumed to corroborate each other merely because both contain positive evidence. This synthesis concerns retained asynkron/protoactor-go dev records in its own Faktorial project.\n\nHierarchy and immutable provenance: exactly level-1-agent-delivery-mode-comparison and level-1-main-quality-stability are the two distinct level-1 direct inputs, promoted once to level 2. At inspected task base b10d4fa1e57abba7275b6ccbd9e487c5d91676b9, their blobs and the four original receipt blobs match the six publication commits named in evidence. Original receipts and closest syntheses support arithmetic, provenance and novelty; they are not extra direct lineage. Shared project and collection infrastructure do not establish independent experiments. Publication commits identify saved records, run revisions identify measured source, and neither identifies this task's accepted candidate, a running worker process or a deployed release.\n\nTask recomputation from original data.receipts: the earlier ten distinct IDs are fk113, fk117, fk114, fk106, fk109, fk96, fk89, fk93, fk92 and fk94; the later three are fk91, gh755 and fk95. The disjoint union is thirteen tasks, all receipt_state exact. Earlier four plus later three have both merge and quality exact; earlier six have no_change exact with merge and quality unavailable. These six are a recorded delivery mode, not six failed deliveries. Conversely, an exact no-change receipt cannot establish that the decision was useful or correct. A usefulness and correctness criterion appropriate to each mode is absent. Senior review is unavailable for all thirteen; proof is exact for fk91 and unavailable for the other twelve.\n\nMain recomputation from original data.runs: earlier IDs 12601, 12612, 12636 and 12648 plus later IDs 12650, 12655, 12659, 12663, 12667, 12671, 12677, 12705, 12709 and 12710 give fourteen unique executions across thirteen measured revisions. Thirteen quality_outcome values are passed and one is unknown; execution states separately comprise thirteen pass and one fail. Parser statuses are four unparsed and ten unknown, with zero parsed runs. The later retained_main_boundary repeats earlier record 12648 and adds no execution; its total_count 14 is not fourteen additional runs. At revision f75d78e0307111105548fab6c6250004073605a7, failed execution 12709 with unknown quality is followed by passing execution 12710. Counting the revision once would hide the repeat; counting both executions as two delivered tasks would invent deliveries.\n\nMissing join and timing: the thirteen agent receipt rows contain task IDs and historical updated_at values but no execution IDs or measured revisions. The fourteen main run rows contain execution record IDs and revisions but no task IDs. Actual overlap between the underlying work is unknown: neither independence nor duplication across these two populations is established. Seven exact quality receipt fields cannot be equated to seven of these main runs. Agent collection on December 24/25 follows all selected task updates on December 23, and the later collection selects earlier updates. Main finishes span December 23 13:53:56.235514Z through December 24 02:12:46.322475Z. Collection dates do not supply delivery order, matching cohorts, contemporary throughput or a task-to-main join.\n\nContrary positive evidence and competing explanations: seven exact merge/quality receipts, six exact no-change receipts and thirteen passed main outcomes document real positive observations compatible with useful automation. The later same-revision pass is reassuring evidence that successful execution occurred. These observations also fit differing workload selection, repeated verification or shared underlying work. The records cannot choose among those explanations, classify the earlier unknown outcome, or demonstrate improved useful delivery. Missing linkage is an evidence limit, not a finding of failed or wasteful automation.\n\nRetention and interpretation limits: both main queries use days=3, limit=50 and has_more=false, but the earlier checkpoint starts after retention loss with an unknown missing-run count. ID gaps cannot quantify losses and complete retained query pages do not establish a complete historical population. Empty failure signatures and zero parsed runs cannot establish zero failing tests, suite completeness or per-test correctness. Agent tool captures are independent partial windows, not task-linked effort; usage and monetary fields are unavailable. Comparable workload, complete observation bounds, useful accepted delivery criteria and execution conditions are missing. No combined success rate, causal productivity effect, current task acceptance, library runtime health or release readiness follows.\n\nDistinct insight and bounded novelty: at this task base, the 26 synthesized JSON IDs/summaries and the closest bodies do not express this task-outcome versus repeatable-main-execution counting decision. level-2-automation-efficiency-evidence joins activity/resource evidence to accepted outcomes; level-2-test-confidence-evidence joins coverage units to measured executions. The direct agent fact distinguishes delivery-mode composition, while the direct quality fact distinguishes execution repeatability. This synthesis adds the cross-population delivery judgment: main passes cannot fill the task receipts' missing usefulness criterion or establish additional independent delivered tasks. Novelty is bounded to that inventory and those closest reads, not exhaustive semantic assurance.\n\nNext discriminating evidence, proposed only: retain a bounded comparable task cohort with delivery mode, mode-appropriate usefulness and correctness judgments, explicit task-to-execution IDs and measured revisions, and main execution roles, times, parsed outcomes, attributed failures, environments and retention bounds. Preserve repeated executions and unavailable or unfinished outcomes. That join could distinguish additional verification of the same delivered work from separate work; a shared revision alone would not prove causation, equivalent workloads or useful acceptance. No fresh collection, collector/runtime repair, automation configuration, Canvas edit or follow-up assignment is performed here. Existing facts, receipts and checkpoints remain unchanged; Outcome Reviews owns follow-up evaluations."
+}
