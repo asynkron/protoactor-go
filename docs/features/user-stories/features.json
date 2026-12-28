@@ -1283,6 +1283,102 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F13",
+      "document": "docs/features/receive-timeout-exemption.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Receive pending inactivity notification despite marked traffic while retaining the payload, sender and headers through one pointer-envelope layer.",
+        "current_limitations": "One *MessageEnvelope layer only; no recursive wrapping or remote-transport claim. A consumed timeout sets ReceiveTimeout to zero, so periodic notification is not guaranteed. Sub-millisecond disabling is source-reviewed but not covered by the mapped test. Test source inspection is not execution evidence.",
+        "entry_points": [
+          "actor-runtime:go:Context.SetReceiveTimeout:Context.SetReceiveTimeout",
+          "actor-runtime:go:Context.CancelReceiveTimeout:Context.CancelReceiveTimeout",
+          "actor-runtime:go:Context.ReceiveTimeout:Context.ReceiveTimeout",
+          "actor-runtime:go:RootContext.Send:RootContext.Send",
+          "actor-runtime:go:RootContext.RequestFuture:RootContext.RequestFuture"
+        ],
+        "failure_behavior": "Ordinary traffic resets an active timeout. Canceling, resetting or rearming invalidates an already-expired old callback; a consumed tick cannot deliver twice.",
+        "recovery": "SetReceiveTimeout again on an actor turn when another inactivity notification is wanted; CancelReceiveTimeout disables it. Mark only traffic that should not count as activity.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/context.go",
+          "actor/messages.go",
+          "actor/actor_context.go",
+          "actor/message_envelope.go",
+          "actor/root_context.go"
+        ],
+        "principal_states": [
+          "timeout armed",
+          "marked payload delivered without timer reset",
+          "ordinary traffic resets or explicit cancellation invalidates old generation",
+          "current tick consumed and duration cleared"
+        ],
+        "outcome_signals": [
+          "Marked raw, enveloped and future payloads reach the actor with expected sender and headers.",
+          "Pending timeout survives marked traffic and delivers once.",
+          "Stale ticks after reset/cancel/rearm and replayed consumed ticks produce no extra notification."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F13-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F13-US1",
+          "title": "Keep inactivity detection independent of marked traffic",
+          "role": "actor application developer",
+          "action": "Arm an inactivity timeout and mark messages that should not postpone it, including enveloped or future requests.",
+          "benefit": "Receive pending inactivity notification despite marked traffic while retaining the payload, sender and headers through one pointer-envelope layer.",
+          "status": "current",
+          "preconditions": [
+            "Configure the timeout on an actor turn; durations below 1ms disable it.",
+            "The payload implements NotInfluenceReceiveTimeout; enveloping uses one *MessageEnvelope layer."
+          ],
+          "flow": [
+            "On an actor turn, call Context.SetReceiveTimeout with a duration of at least 1ms.",
+            "Implement NotInfluenceReceiveTimeout on the payload type and send it raw or inside one *MessageEnvelope with RootContext.Send, or use RootContext.RequestFuture.",
+            "The runtime classifies UnwrapEnvelopeMessage while dispatching the original message or envelope; future requests retain headers and use the future PID as sender.",
+            "Marked delivery leaves the pending timer generation intact; ordinary traffic stops and resets an active timeout after processing.",
+            "An accepted current tick delivers one ReceiveTimeout and clears the duration. Cancel or rearm on an actor turn as needed; stale and replayed ticks are discarded."
+          ],
+          "variants": [
+            "Raw marked payloads and one pointer-envelope layer retain the same exemption.",
+            "RootContext.RequestFuture preserves payload and headers while replacing the sender with its future PID."
+          ],
+          "expected_outcome": "Receive pending inactivity notification despite marked traffic while retaining the payload, sender and headers through one pointer-envelope layer.",
+          "failure_behavior": "Ordinary traffic resets an active timeout. Canceling, resetting or rearming invalidates an already-expired old callback; a consumed tick cannot deliver twice.",
+          "recovery": "SetReceiveTimeout again on an actor turn when another inactivity notification is wanted; CancelReceiveTimeout disables it. Mark only traffic that should not count as activity.",
+          "entry_point_refs": [
+            "actor-runtime:go:Context.SetReceiveTimeout:Context.SetReceiveTimeout",
+            "actor-runtime:go:Context.CancelReceiveTimeout:Context.CancelReceiveTimeout",
+            "actor-runtime:go:Context.ReceiveTimeout:Context.ReceiveTimeout",
+            "actor-runtime:go:RootContext.Send:RootContext.Send",
+            "actor-runtime:go:RootContext.RequestFuture:RootContext.RequestFuture"
+          ],
+          "source_anchors": [
+            "actor/context.go",
+            "actor/messages.go",
+            "actor/actor_context.go",
+            "actor/message_envelope.go",
+            "actor/root_context.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/receive_timeout_test.go",
+              "name": "TestReceiveTimeout_ExpiredCallbackOverlapsMessage",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Paused real timer callbacks and FIFO mailbox barriers observe raw/envelope/future marked delivery, payload/sender/header values, preservation of a pending timeout, stale callback rejection after ordinary reset/cancel/rearm, and once-only delivery of current ticks. Source inspected; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
