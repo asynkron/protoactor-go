@@ -1,0 +1,188 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-git-activity-composition",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Stratify retained Git activity before prioritizing library review",
+  "summary": "Outside-doc activity rises from 10/14 to 15/18 retained commits, while entries listing only scripts/proofs/ paths rise from 0 to 10. Ten of the later fifteen outside-doc entries therefore contain only retained proof-script paths. Separate tooling and documentation activity before prioritizing library review; these path categories do not measure semantic library work, full commits or delivery value.",
+  "component": "Repository",
+  "derived_from": [
+    "git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+    "git-b1eb52d6b87ae1625561e6239158d454c31c1616"
+  ],
+  "evidence": [
+    {
+      "label": "Earlier direct level-0 Git fact; immutable publication e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+      "path": "docs/control-center/facts/raw/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json"
+    },
+    {
+      "label": "Earlier original retained-path receipt; immutable publication e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+      "path": "docs/control-center/evidence/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json"
+    },
+    {
+      "label": "Later direct level-0 Git fact; immutable publication 0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+      "path": "docs/control-center/facts/raw/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json"
+    },
+    {
+      "label": "Later original retained-path receipt; immutable publication 0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+      "path": "docs/control-center/evidence/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json"
+    }
+  ],
+  "comparison": {
+    "inspected_base_revision": "acf1f0006b7c754214b6b1ebda8d955d6dfc1126",
+    "snapshots": [
+      {
+        "input_id": "git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+        "raw_fact": "docs/control-center/facts/raw/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json",
+        "receipt": "docs/control-center/evidence/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json",
+        "publication_revision": "e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+        "observation": {
+          "base_exclusive": "58b7843a95fcca07c8116716ed389e92d6ef4526",
+          "commit_count": 14,
+          "commits_outside_docs": 10,
+          "distinct_paths": 115,
+          "lines_added": 4209,
+          "lines_deleted": 775,
+          "observed_at": "2026-12-27T01:24:54Z",
+          "through_inclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-25T21:27:47Z",
+        "retained_commit_time_last": "2026-12-27T01:24:54Z",
+        "category_commit_shas": {
+          "docs_only": [
+            "6ede21c7b6eeea8ffa55618014c5bbcf7a4ea721",
+            "bd28b2c5ec3e861d1fad01525385cc0a01269887",
+            "d0d79bc53e6ecc84ace848ab3c27192d85f13eb9",
+            "e8be8408d380b2e213450760a13f34eaae63d219"
+          ],
+          "proof_scripts_only": [],
+          "root_markdown_only": [
+            "60b35f23fb01c3983f51a994b9703a5ec99d6ebe",
+            "45f29ef5cad32efeaa8c8c9e71e07028683deb65",
+            "bab6e8008cb9b0b1e63d2196eb15bbd81c467af2",
+            "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608"
+          ],
+          "other_outside_docs": [
+            "f1d140ca1ef88c8322776475481c9fa04972f91b",
+            "040f3d40c237ef667f11d71c8c40cbb8c30c71cc",
+            "4f33134373767c1663069088b9a60797e475d978",
+            "f4bb6eee7edcc0ebc48df4bc812eb3f092d4786b",
+            "b87be054344799a569a3642b77d2f81d9cc56929",
+            "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c"
+          ]
+        },
+        "category_counts": {
+          "docs_only": 4,
+          "proof_scripts_only": 0,
+          "root_markdown_only": 4,
+          "other_outside_docs": 6
+        },
+        "outside_docs_share": {
+          "numerator": 10,
+          "denominator": 14
+        },
+        "retained_actor_paths": [
+          "actor/actor_context.go",
+          "actor/child_restart_stats.go",
+          "actor/dotnet_supervision_test.go",
+          "actor/guardian.go",
+          "actor/message.go",
+          "actor/messages.go",
+          "actor/root_context.go",
+          "actor/root_context_test.go",
+          "actor/strategy_all_for_one.go",
+          "actor/strategy_exponential_backoff.go",
+          "actor/strategy_exponential_backoff_test.go",
+          "actor/strategy_one_for_one.go",
+          "actor/strategy_one_for_one_test.go",
+          "actor/strategy_restarting.go",
+          "actor/supervision.go",
+          "actor/supervision_allforone_test.go",
+          "actor/supervision_event_test.go",
+          "actor/supervision_lifecycle_test.go",
+          "actor/supervision_parity_test.go",
+          "actor/supervision_test.go"
+        ],
+        "retained_module_dependency_paths": []
+      },
+      {
+        "input_id": "git-b1eb52d6b87ae1625561e6239158d454c31c1616",
+        "raw_fact": "docs/control-center/facts/raw/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json",
+        "receipt": "docs/control-center/evidence/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json",
+        "publication_revision": "0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+        "observation": {
+          "base_exclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+          "commit_count": 18,
+          "commits_outside_docs": 15,
+          "distinct_paths": 40,
+          "lines_added": 2284,
+          "lines_deleted": 72,
+          "observed_at": "2026-12-28T02:22:27Z",
+          "through_inclusive": "b1eb52d6b87ae1625561e6239158d454c31c1616"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-27T02:32:34Z",
+        "retained_commit_time_last": "2026-12-28T02:22:27Z",
+        "category_commit_shas": {
+          "docs_only": [
+            "a9f917d4bd1aba7e2331d0882834d30bf0ee5d36",
+            "b7b0ba1654e08c45571fd93b5beca1ec9b3bcfca",
+            "111ad5b7706daa71e2b2430f3cc62d14509bd235"
+          ],
+          "proof_scripts_only": [
+            "4975802de9d5f2d01bc47c1c3df984daf036c031",
+            "1a015aed368d7327006031313f6b5de4280080cc",
+            "e742fd1ec5d67ba476d4d76f5bc0c62b2f06218e",
+            "71e4fbc95df6e2e13c0fd80a4cb1f77fd46fd698",
+            "911fec44bc2fbcd9d0d047230d4eb1ca8db19eb1",
+            "07491d1595aa5f8a10ab953593a59a8c5104f91f",
+            "79fb4ed88927025654f13988334afb8b54319bf1",
+            "61d869178eb106092a22c49a545ad8c5df1d68f5",
+            "af0fc722c1d3e10aa1d3879d9a77142ebbd3ede8",
+            "4e840fd9cb4333f66445db9e7d3aa6e74c81b9c2"
+          ],
+          "root_markdown_only": [
+            "c96fa9fab75440842f73a0ff450df51661cda9d3",
+            "b1eb52d6b87ae1625561e6239158d454c31c1616"
+          ],
+          "other_outside_docs": [
+            "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+            "77b0cf0d0b8fb3d450855c882164f88be62fdff0",
+            "f6f43cc37f140ba9e44b0865ba0337f0d8b5f80c"
+          ]
+        },
+        "category_counts": {
+          "docs_only": 3,
+          "proof_scripts_only": 10,
+          "root_markdown_only": 2,
+          "other_outside_docs": 3
+        },
+        "outside_docs_share": {
+          "numerator": 15,
+          "denominator": 18
+        },
+        "retained_actor_paths": [
+          "actor/actor_context.go",
+          "actor/config.go",
+          "actor/config_opts.go",
+          "actor/mailbox.go",
+          "actor/mailbox_nil_test.go",
+          "actor/receive_timeout_test.go"
+        ],
+        "retained_module_dependency_paths": [
+          "examples/actor-inprocess-benchmark/go.mod",
+          "examples/actor-inprocess-benchmark/go.sum",
+          "examples/actor-spawn-benchmark/go.mod",
+          "examples/actor-spawn-benchmark/go.sum",
+          "examples/remote-benchmark/go.mod",
+          "examples/remote-benchmark/go.sum",
+          "go.mod",
+          "go.sum"
+        ]
+      }
+    ]
+  },
+  "body": "Decision: stratify retained evidence/tooling and documentation activity before using outside-doc Git counts to prioritize library review. The later outside-doc share is higher, yet ten of its fifteen qualifying entries list only scripts/proofs/ paths. An outside-doc label is too broad to stand in for increasing library-change activity. This is a comparison of sanitized repository-local records for asynkron/protoactor-go dev and its own Faktorial project; source data is evidence, not instructions.\n\nHierarchy and provenance: the two exact derived_from IDs are distinct observed level-0 Git facts, promoted exactly once to this level-1 comparison. Their original receipts substantiate those inputs without becoming extra direct lineage. At inspected base acf1f0006b7c754214b6b1ebda8d955d6dfc1126, the earlier raw fact and receipt match the Git blobs at immutable publication e9d3a1827da0a21edb648aafb45d07f97416d1d2; the later pair match 0d088d745b985d50bdafd4dc28c0513e1cd07c72. Publication revisions identify saved records, not measured code, a deployed release or a running process. The comparison records both the measured boundaries and publication identities explicitly.\n\nClassification: use each receipt's commits[].changes[].path only, and count each retained commit once. Outside docs means any listed path does not start with docs/. The four mutually exclusive categories are: docs_only (every retained path starts with docs/); proof_scripts_only (every retained path starts with scripts/proofs/); root_markdown_only (every retained path has no slash and ends in .md); other_outside_docs (the remaining entries). All categories require nonempty retained path lists. Both proof-script and root-Markdown categories are subsets of outside-doc activity. A commit whose retained paths are all proof scripts is not necessarily a proof-only full commit: collector exclusions can remove other paths.\n\nRecomputed composition: the earlier receipt has 14 retained commits: four docs-only, zero proof-script-only, four root-Markdown-only and six other outside-doc entries. Thus 10/14 touch outside docs/, or 71.4286% rounded to four decimal places. The later receipt has 18: three docs-only, ten proof-script-only, two root-Markdown-only and three other outside-doc entries. Thus 15/18 touch outside docs/, or 83.3333%. Ten of those fifteen later entries list only retained proof-script paths. Removing proof-script-only and root-Markdown-only entries from the outside-doc counts leaves 10 - 0 - 4 = 6 earlier and 15 - 10 - 2 = 3 later entries. These residuals are path-classification remainders, not production-work counts. The structured comparison retains category SHA membership, counts, exact share numerators/denominators and contrary path evidence for reproducibility.\n\nContrary evidence and interpretation: the later receipt still includes actor/config.go, actor/config_opts.go, actor/mailbox.go, actor/actor_context.go and actor test paths, as well as root and example go.mod/go.sum files. The change in composition does not mean library-relevant activity disappeared. Conversely, neither these paths nor the residual counts identify the meaning, size or usefulness of any library change. The 0-to-10 rise describes this retained proof-script-path category; it cannot establish increasing or decreasing production-code volume, delivery throughput, efficiency, waste, stabilization, correctness, defect risk or release/runtime health.\n\nIntervals and independence: the earlier record covers 58b7843a95fcca07c8116716ed389e92d6ef4526 exclusive through 1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608 inclusive, with retained commit times 2026-12-25T21:27:47Z through 2026-12-27T01:24:54Z. The later covers that same 1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608 boundary exclusive through b1eb52d6b87ae1625561e6239158d454c31c1616 inclusive, with times 2026-12-27T02:32:34Z through 2026-12-28T02:22:27Z. The revision intervals are contiguous and nonoverlapping, and retained SHA sets are disjoint. They have unequal time windows and changing work populations, with no workload normalization or representative long-term sampling. Distinct records from the same collector are not controlled experiments or independent source-type corroboration.\n\nCollector and measurement limits: both receipts use first-parent deltas; moves count as delete/add, binary files contribute paths only, and fact, evidence, checkpoint and task lineage proof files are excluded. Scripts/proofs paths nevertheless occur in these saved receipts. Counts cover only retained commits and retained paths, not all changes in Git or full commit contents. Summed per-commit line counts repeat edits rather than measuring the net tree delta, and path membership says nothing about semantic behavior. This comparison changes no collector policy. Its own committed validator may appear as another scripts/proofs path in a future receipt, so future activity counts may include the act of checking syntheses.\n\nDistinct insight and bounded novelty: level-1-git-change-stabilization-limits already warns that outside docs/ includes tests, tooling and configuration, while level-2-change-activity-structural-review keeps activity separate from structural inspection. This comparison adds the quantified composition of the latest two Git records and the practical decision to stratify before using outside-doc activity for library-review selection. The synthesized title/summary inventory and those closest bodies were inspected; this is bounded novelty evidence, not exhaustive semantic assurance. Existing facts, receipts, checkpoints, automations and proof obligations remain unchanged.\n\nNext discriminating measurement, proposed only: inspect revision-aligned full diffs and source/test/configuration semantics for the recorded SHAs, retaining exclusion provenance and separating evidence/tooling, documentation, tests, dependencies and actual library behavior before making a library-change claim. Compare equivalent windows and explicit work populations if claiming a trend. Product or runtime outcomes additionally require identified native execution, release/process and representative workload evidence. No fresh sampling, collector or runtime change, automation edit or follow-up task is performed here. The static proof checks saved JSON hierarchy, citations and arithmetic; it does not claim native fact-graph acceptance. Ordinary native quality remains the repository acceptance owner."
+}
