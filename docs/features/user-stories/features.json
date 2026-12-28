@@ -523,14 +523,15 @@
       "capability": {
         "classification": "background",
         "product_role": "customer_outcome",
-        "customer_outcome": "Send a request on behalf of a chosen sender without losing envelope metadata or changing the caller's envelope.",
-        "current_limitations": "Only one nonnil *MessageEnvelope level is inspected; nested and value envelopes are not recursively unwrapped. Payload objects remain shared, and implicit root-context headers are not propagated. Remote transport, concurrent caller mutation and middleware that changes payload or sender are outside mapped coverage.",
+        "customer_outcome": "Send a request as the requesting actor or on behalf of a chosen sender without losing envelope metadata or changing the caller's envelope.",
+        "current_limitations": "Only one nonnil *MessageEnvelope level is inspected; nested and value envelopes are not recursively unwrapped. Payload objects remain shared, and implicit root-context headers are not propagated. Remote transport, concurrent caller mutation and middleware that changes payload or sender are outside mapped coverage. RootContext.Request forwards the message without selecting an actor-self sender and is outside this sender-replacement contract.",
         "entry_points": [
           "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
-          "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+          "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender",
+          "actor-runtime:go:Context.Request:Context.Request"
         ],
-        "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. The API does not wait for a reply or return a delivery error.",
-        "recovery": "Supply the intended nonnil sender PID when a reply is needed and handle replies at that sender. The custom-sender API adds no timeout, retry or automatic recovery.",
+        "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. Ordinary actor Context.Request selects Self. These request APIs do not wait for a reply or return a delivery error.",
+        "recovery": "Supply the intended nonnil sender PID for custom-sender replies, or receive ordinary Context.Request replies at the requesting actor. These APIs add no timeout, retry or automatic recovery.",
         "roles": [
           "actor application developer"
         ],
@@ -542,7 +543,7 @@
         ],
         "principal_states": [
           "raw payload or caller envelope prepared",
-          "explicit sender applied before middleware",
+          "explicit sender or requesting actor Self applied before middleware",
           "request delivered with copied headers",
           "reply delivered to nonnil chosen sender"
         ],
@@ -561,33 +562,35 @@
       "user_stories": [
         {
           "id": "F6-US1",
-          "title": "Request on behalf of a chosen sender while preserving caller metadata",
+          "title": "Request as self or a chosen sender while preserving caller metadata",
           "role": "actor application developer",
-          "action": "Call RequestWithCustomSender from a root or actor Context using a raw payload or one pointer envelope.",
-          "benefit": "Deliver payload and headers with an explicit reply address while retaining the caller's original envelope.",
+          "action": "Call RequestWithCustomSender from a root or actor Context, or ordinary Context.Request during an actor turn, using a raw payload or one pointer envelope.",
+          "benefit": "Deliver payload and copied headers with the requesting actor or an explicit reply address while retaining the caller's original envelope.",
           "status": "current",
           "preconditions": [
-            "A target actor and the intended sender PID are available; nil deliberately removes the reply address.",
+            "A target actor is available; custom-sender requests use the intended sender PID or nil to deliberately remove the reply address.",
             "The supported wrapped form is a nonnil *MessageEnvelope; callers do not concurrently mutate shared payloads or input headers."
           ],
           "flow": [
             "Prepare a raw payload or a nonnil *MessageEnvelope with payload, headers and an optional original sender.",
-            "Call RootContext.RequestWithCustomSender or Context.RequestWithCustomSender with the target, message and chosen sender.",
-            "The request retains the immediate payload, clones wrapped headers and assigns the chosen sender before sender middleware.",
+            "Call RootContext.RequestWithCustomSender or Context.RequestWithCustomSender with the target, message and chosen sender, or Context.Request to request as the sending actor.",
+            "The request retains the immediate payload, clones wrapped headers and assigns the explicit sender or requesting actor Self before sender middleware.",
             "The receiver observes the payload, sender and resulting headers; when the sender is nonnil, Respond routes the reply to it."
           ],
           "variants": [
             "Raw payloads start with no headers; a pointer envelope contributes its copied headers.",
             "An explicit nil sender replaces the original envelope sender.",
             "Sender middleware may edit request headers without changing caller headers.",
-            "Context exposes the actor API through embedded senderPart; actorContext is its unexported implementation."
+            "Context exposes the actor API through embedded senderPart; actorContext is its unexported implementation.",
+            "Ordinary actor Context.Request replaces the original envelope sender with Self; RootContext.Request only forwards the message and is outside this contract."
           ],
           "expected_outcome": "The receiver gets the immediate payload and selected sender with preserved or middleware-edited copied headers; caller envelope fields remain unchanged and replies reach the nonnil chosen sender.",
-          "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. The API does not wait for a reply or return a delivery error.",
-          "recovery": "Supply the intended nonnil sender PID when a reply is needed and handle replies at that sender. The custom-sender API adds no timeout, retry or automatic recovery.",
+          "failure_behavior": "A nil explicit sender removes the original reply address; the reviewed receiver replies only when Sender is nonnil. Ordinary actor Context.Request selects Self. These request APIs do not wait for a reply or return a delivery error.",
+          "recovery": "Supply the intended nonnil sender PID for custom-sender replies, or receive ordinary Context.Request replies at the requesting actor. These APIs add no timeout, retry or automatic recovery.",
           "entry_point_refs": [
             "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
-            "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+            "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender",
+            "actor-runtime:go:Context.Request:Context.Request"
           ],
           "source_anchors": [
             "actor/root_context.go",
@@ -599,10 +602,10 @@
           "test_references": [
             {
               "path": "actor/custom_sender_test.go",
-              "name": "TestRequestWithCustomSender_Delivery",
+              "name": "TestRequest_Delivery",
               "framework": "go",
               "evidence_type": "direct",
-              "supports": "Real root and actor dispatch cover raw, wrapped, wrapped-middleware and wrapped-nil-sender cases. Synchronized receiver observations check payload identity, sender and headers; replies reach the chosen nonnil sender, and original envelope payload, sender and headers remain unchanged. Test source reviewed; no execution claimed. Remote and concurrent-mutation scenarios are not mapped."
+              "supports": "Real root custom-sender, actor custom-sender and actor-self dispatch cover raw, wrapped and wrapped-middleware cases; custom-sender cases also cover wrapped nil senders. Synchronized receiver observations check payload identity, sender and headers; replies reach the chosen nonnil sender, including the requesting actor for ordinary requests, and original envelope fields remain unchanged. Source reviewed on 2026-12-28 against merged change 3eba3cfa; no execution claimed. Remote and concurrent-mutation scenarios are not mapped."
             }
           ]
         }

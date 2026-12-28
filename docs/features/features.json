@@ -162,10 +162,10 @@
       ]
     },
     {
-      "name": "Custom-sender request envelope preservation",
-      "description": "Deliver raw or shallow pointer-envelope payloads with the explicitly chosen sender, including nil, while copying envelope headers so sender-middleware edits leave caller input unchanged.",
+      "name": "Request envelope preservation",
+      "description": "Deliver raw or shallow pointer-envelope payloads as the requesting actor or an explicitly chosen sender, including nil, while copying envelope headers so sender-middleware edits leave caller input unchanged.",
       "document": "docs/features/custom-sender-requests.md",
-      "reviewed_against_source": "2026-12-25",
+      "reviewed_against_source": "2026-12-28",
       "route_scope": "Go library APIs; no HTTP routes",
       "routes": [],
       "code_paths": [
@@ -175,11 +175,11 @@
         },
         {
           "path": "actor/context.go",
-          "description": "Public Context exposes RequestWithCustomSender through its embedded senderPart interface."
+          "description": "Public Context exposes Request and RequestWithCustomSender through its embedded senderPart interface."
         },
         {
           "path": "actor/actor_context.go",
-          "description": "Actor-context dispatch builds the request envelope before sender middleware; Respond routes replies to Sender."
+          "description": "Request selects Self and RequestWithCustomSender selects the explicit sender before sender middleware; Respond routes replies to Sender."
         },
         {
           "path": "actor/message_envelope.go",
@@ -191,7 +191,8 @@
       ],
       "entry_point_refs": [
         "actor-runtime:go:RootContext.RequestWithCustomSender:RootContext.RequestWithCustomSender",
-        "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender"
+        "actor-runtime:go:Context.RequestWithCustomSender:Context.RequestWithCustomSender",
+        "actor-runtime:go:Context.Request:Context.Request"
       ]
     },
     {
