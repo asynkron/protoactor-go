@@ -14,6 +14,7 @@ scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
 `F10` owns [F10-US1](F10-US1.md), default mailbox nil user-payload preservation.
 `F11` owns [F11-US1](F11-US1.md), actor incarnation resource cleanup.
 `F12` owns [F12-US1](F12-US1.md), actor instance lifetime context.
+`F13` owns [F13-US1](F13-US1.md), envelope-aware receive-timeout exemption.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -71,6 +72,18 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F13/F13-US1 were allocated on 2026-12-28 after rechecking the current inventory
+and available all-ref documentation history; no F13 or later allocation or
+removed identity was found in that bounded review. The feature is `background`
+and the story is `current`.
+`TestReceiveTimeout_ExpiredCallbackOverlapsMessage` directly observes marked
+raw/envelope/future delivery and metadata, pending-timeout preservation,
+stale-tick rejection after reset/cancel/rearm and once-only delivery. Channels
+and FIFO barriers synchronize the real actor mailbox and paused timer callback.
+This is inspected Go source, not an execution receipt. Sub-millisecond disabling
+is source-reviewed only; nested envelopes, remote transport, arbitrary middleware
+mutation and periodic timing guarantees remain outside mapped coverage.
 
 F12/F12-US1 were allocated on 2026-12-27 after rechecking the current inventory
 and available all-ref documentation history; no F12 or later allocation or

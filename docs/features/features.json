@@ -416,6 +416,46 @@
       "entry_point_refs": [
         "actor-runtime:go:LifetimeContext:LifetimeContext"
       ]
+    },
+    {
+      "name": "Envelope-aware receive-timeout exemption",
+      "description": "Receive pending inactivity notification despite marked traffic while retaining the payload, sender and headers through one pointer-envelope layer.",
+      "document": "docs/features/receive-timeout-exemption.md",
+      "reviewed_against_source": "2026-12-28",
+      "route_scope": "Go library API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/context.go",
+          "description": "Public Context timeout configuration, cancellation and duration observation."
+        },
+        {
+          "path": "actor/messages.go",
+          "description": "NotInfluenceReceiveTimeout marker and ReceiveTimeout notification."
+        },
+        {
+          "path": "actor/actor_context.go",
+          "description": "Payload classification, original-envelope dispatch and generation-guarded timer lifecycle."
+        },
+        {
+          "path": "actor/message_envelope.go",
+          "description": "Single pointer-envelope unwrapping and request payload/header preservation."
+        },
+        {
+          "path": "actor/root_context.go",
+          "description": "Public root Send and RequestFuture delivery, with future sender substitution."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:Context.SetReceiveTimeout:Context.SetReceiveTimeout",
+        "actor-runtime:go:Context.CancelReceiveTimeout:Context.CancelReceiveTimeout",
+        "actor-runtime:go:Context.ReceiveTimeout:Context.ReceiveTimeout",
+        "actor-runtime:go:RootContext.Send:RootContext.Send",
+        "actor-runtime:go:RootContext.RequestFuture:RootContext.RequestFuture"
+      ]
     }
   ]
 }
