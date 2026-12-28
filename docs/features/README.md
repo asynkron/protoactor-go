@@ -6,8 +6,9 @@ propagation from merged change `57e88ae6` and root spawn parent forwarding from
 `b87be054` (#1525), and overflow-safe cluster round-robin
 selection from merged changes `d4adf57e` and `46943dac`, and envelope-aware
 priority scheduling from merged change `94d14608`, and predictable supervision
-retries from merged change `5be4d348`, and custom-sender request envelope
-preservation from merged change `31adce4b`, and remoting send-failure retirement
+retries from merged change `5be4d348`, and request envelope preservation for
+custom senders from `31adce4b` and ordinary actor requests from `3eba3cfa`
+(#1568), and remoting send-failure retirement
 and replacement delivery from merged change `30e362a5` (#1490), and singleton
 scheduler ownership from merged change `f4bb6eee` (#1510), and TestKit condition
 and membership waits from merged change `040f3d40` (#1499), and default mailbox
@@ -28,7 +29,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F3 | [Overflow-safe cluster round-robin member selection](cluster-round-robin.md) | [F3-US1](user-stories/F3-US1.md) |
 | F4 | [Envelope-aware priority scheduling](envelope-priority.md) | [F4-US1](user-stories/F4-US1.md) |
 | F5 | [Predictable supervision retries](supervision-retries.md) | [F5-US1](user-stories/F5-US1.md) |
-| F6 | [Custom-sender request envelope preservation](custom-sender-requests.md) | [F6-US1](user-stories/F6-US1.md) |
+| F6 | [Request envelope preservation](custom-sender-requests.md) | [F6-US1](user-stories/F6-US1.md) |
 | F7 | [Remoting send-failure retirement and replacement delivery](remoting-recovery.md) | [F7-US1](user-stories/F7-US1.md) |
 | F8 | [Singleton scheduler ownership across leadership notifications](singleton-scheduler.md) | [F8-US1](user-stories/F8-US1.md) |
 | F9 | [TestKit condition and membership waits](testkit-waits.md) | [F9-US1](user-stories/F9-US1.md) |
@@ -84,6 +85,8 @@ allocation or removed identity was found in that bounded review.
 The custom-sender request review allocated `F6` and `F6-US1` on 2026-12-25
 after rechecking the current inventory and available all-ref history; no F6
 or later allocation or removed identity was found in that bounded review.
+The 2026-12-28 request review extends F6/F6-US1 to ordinary actor
+`Context.Request` from merged change `3eba3cfa`, retaining their IDs and paths.
 The remoting recovery review allocated `F7` and `F7-US1` on 2026-12-25 after
 rechecking the current inventory and available all-ref history; no F7 or later
 allocation or removed identity was found in that bounded review.

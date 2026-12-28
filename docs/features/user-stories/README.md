@@ -7,7 +7,8 @@ propagation with selected root parent forwarding. `F3` owns [F3-US1](F3-US1.md),
 cluster round-robin member selection across counter boundaries.
 `F4` owns [F4-US1](F4-US1.md), envelope-aware priority
 scheduling. `F5` owns [F5-US1](F5-US1.md), predictable supervision retries.
-`F6` owns [F6-US1](F6-US1.md), custom-sender request envelope preservation.
+`F6` owns [F6-US1](F6-US1.md), request envelope preservation for ordinary actor
+and custom-sender requests.
 `F7` owns [F7-US1](F7-US1.md), remoting send-failure retirement and replacement delivery.
 `F8` owns [F8-US1](F8-US1.md), singleton scheduler ownership across leadership notifications.
 `F9` owns [F9-US1](F9-US1.md), TestKit condition and membership waits.
@@ -182,12 +183,16 @@ pending failures and duration bounds. These are inspected test sources, not
 execution receipts. Real timers, end-to-end actor recovery, concurrent failures
 and random-distribution statistics remain outside mapped coverage.
 
-The custom-sender request feature is `background` and F6-US1 is `current`.
-`TestRequestWithCustomSender_Delivery` directly observes real root and actor
-delivery, chosen-sender reply routing, nil-sender override and header isolation
-through sender middleware. These are inspected test sources, not execution
-receipts. Remote transport and concurrent caller mutation remain outside mapped
-coverage; shallow envelope limits are recorded on the feature page.
+The request envelope feature is `background` and F6-US1 is `current`.
+The 2026-12-28 review of merged change `3eba3cfa` extends the existing identities
+to ordinary actor `Context.Request` and registers its public port.
+`TestRequest_Delivery` directly observes real root and actor custom-sender plus
+actor-self delivery, reply routing to the selected nonnil sender, explicit nil
+override and header isolation through sender middleware. Ordinary actor replies
+reach the requesting actor; `RootContext.Request` is outside this sender-selection
+contract. This is inspected test source, not an execution receipt. Remote
+transport and concurrent caller mutation remain outside mapped coverage;
+shallow envelope limits are recorded on the feature page.
 
 The remoting recovery feature is `background` and F7-US1 is `current`.
 `TestEndpointSendFailureRetiresOwnerAndReconnects` directly observes transport

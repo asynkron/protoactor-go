@@ -469,6 +469,23 @@
       }
     },
     {
+      "id": "actor-runtime:go:Context.Request:Context.Request",
+      "protocol": "go",
+      "method": "Context.Request",
+      "path": "Context.Request",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.Request"
+      }
+    },
+    {
       "id": "remoting:go:NewRemote:NewRemote",
       "protocol": "go",
       "method": "NewRemote",
