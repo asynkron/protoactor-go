@@ -1,0 +1,367 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-coverage-cleanup-selection",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Cleanup-only review selection omits the retained zero-coverage cohort",
+  "summary": "Both coverage receipts retain the same eight zero-covered paths (119 reported lines, 19 functions), with no path in either cleanup top-ten list. Retain these as separate contract-based review candidates: cleanup-only selection would omit all eight. Truncated rankings at different revisions cannot establish disjoint full populations, defects or a need for more tests.",
+  "component": "Coverage and maintenance review evidence",
+  "derived_from": [
+    "level-1-persistent-zero-coverage-cohort",
+    "level-1-cleanup-review-priority"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 coverage comparison published at a093cd8412e8320eb52e9e8b02acce39d38ba1b3",
+      "path": "docs/control-center/facts/synthesized/level-1-persistent-zero-coverage-cohort.json"
+    },
+    {
+      "label": "Direct level-1 cleanup comparison published at 01e6c7cf8d06edced662682c776b02fe62771cbc",
+      "path": "docs/control-center/facts/synthesized/level-1-cleanup-review-priority.json"
+    },
+    {
+      "label": "Original coverage receipt published at ef85459a3e37fd84e93b005da6d30c94de0c38c4",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json"
+    },
+    {
+      "label": "Original coverage receipt published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original cleanup receipt published at 3a81bf488798af045bf46c2f9a74bc1485db1068",
+      "path": "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+    },
+    {
+      "label": "Original cleanup receipt published at 74318acb1d0ea5e05d910dc50a0ecc212ced1c83",
+      "path": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+    },
+    {
+      "label": "Closest existing architecture-versus-cleanup synthesis; novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-maintenance-triage-lenses.json"
+    },
+    {
+      "label": "Closest existing coverage-to-execution synthesis; novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    }
+  ],
+  "body": "Decision: retain the persistent returned zero-coverage cohort as a separate source of candidates for contract-based review. A review backlog selected only from either retained cleanup top-ten list, or their union, would omit all eight observed coverage-gap paths. Cleanup priority can guide maintainability review, but cannot substitute for selecting these coverage-review candidates. Before proposing tests, identify the intended product contracts and determine whether sufficient existing deterministic coverage already protects them. Zero reported coverage establishes neither absent tests nor defects, and increasing a percentage is not a test-value criterion. This finding uses only saved asynkron/protoactor-go dev records from its own Faktorial project.\n\nHierarchy and immutable provenance: exactly level-1-persistent-zero-coverage-cohort and level-1-cleanup-review-priority are the distinct direct inputs, both level 1, promoted once to level 2. At inspected task base 3eba3cfa7c5706e1ed0cdcdf5b4231427369fe84, their current blobs match publications a093cd8412e8320eb52e9e8b02acce39d38ba1b3 and 01e6c7cf8d06edced662682c776b02fe62771cbc. All four original receipts likewise match the immutable publications named in evidence. Receipts and closest syntheses are supporting evidence, not additional direct lineage. Both collectors use get_project_health and shared Faktorial/CodeGraph infrastructure; distinct records do not imply independent instrumentation or controlled experiments.\n\nRecomputation: each December 27/28 coverage receipt returns the same eight zero-covered paths with identical reported counts: actor/middleware/logging.go (7 lines, 1 function), cluster/clusterproviders/zk/singleton.go (32, 4), cluster/grain_context.go (16, 4), cluster/member_status.go (3, 1), cluster/member_status_events.go (11, 2), cmd/benchmark-observation/main.go (28, 2), cmd/protoactor-analyzer/main.go (3, 1), and extensions/extensions.go (19, 4). Each reports zero covered lines and functions, totaling 119 reported lines and 19 functions per receipt. Comparing each coverage path set with each December 25/26 cleanup top-ten path set gives four empty intersections. The structured comparison publishes all sets, omitted paths, totals and provenance. This is a bounded selection omission, not evidence that the full populations are disjoint, that these are the most valuable tests, or that a file absent from the top ten is unscored or low priority.\n\nContrary positive evidence and complementary value: aggregate covered lines increase from 11767/16301 to 11793/16308 (+26 covered lines against +7 reported lines), and covered functions from 1194/1453 to 1197/1453 (+3). Both coverage percentages rise while the returned zero-coverage cohort persists. Cleanup still supplies useful source-review nominations: internal/quality/main.go leads both lists at scores 79.19758008580534 and 86.01223224149524 with maximum complexity unchanged at 39. Scored-file counts rise from 435/531 to 453/549, leaving 96 unscored in each. These cleanup completeness counts are distinct from test coverage. Neither cleanup scores nor zero-coverage counts rank defects or determine test value; no calibrated joint ranking follows.\n\nSampling, revision and time limits: coverage rankings are truncated to eight out of reported ranked totals 549 and 493, with 210 coverage-reported files each, root_partial=false and warning_count=0. Only reported units contribute; missing denominators and full membership remain unknown. Cleanup rankings are truncated to ten out of totals 531 and 549, with partial root/file scoring, cleanup-priority.v1 partial_lower_bound evidence and four unspecified warnings each. All queries use files view and a 30-day horizon, but this supplies neither aligned execution windows nor matching suites, environments or populations. Cleanup observations at 2026-12-25T09:36:58.9748275Z and 2026-12-26T06:51:24.4136869Z measure 31c652ba96ec451cba9568339abe642f9bd529d9 and 84d982f7903e7c9bbb7d0560db3c2112d4580f7e. Coverage observations at 2026-12-27T00:22:33.589713Z and 2026-12-28T00:56:09.1666774Z measure f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c and e39bdf419976b007e0adfdba11b43fafaefc02f9, generated at 2026-12-27T00:21:56Z and 2026-12-28T00:42:16Z. Exact source/map generation times are retained in comparison. Measurement revisions differ from publication and inspected revisions; the cross-lens lists are not contemporaneous or revision-aligned. Unchanged paths/counts do not establish unchanged source or explain zero coverage.\n\nBounded novelty: level-2-maintenance-triage-lenses chooses between architecture and cleanup review questions and notes an actor overlap; level-2-test-confidence-evidence requires coverage/quality execution linkage. Neither expresses this concrete omission of all eight retained coverage-gap candidates by cleanup-only selection. The two direct facts separately retain the coverage cohort and cleanup leader; their combination adds the reproducible selection consequence. Inspection of the synthesized inventory and these closest bodies supports this bounded distinction, not exhaustive semantic novelty across every document.\n\nNext discriminating review or observation, proposed only: inspect the intended behavior and existing deterministic contract coverage for the eight paths before considering a test proposal. A revision-aligned comparison with complete per-file membership, coverage execution identity, suite/configuration, environment and cleanup warning/completeness details would distinguish a persistent selection omission from revision, sampling or reporting differences. The current evidence does not establish current acceptance, correctness, production health, release readiness or causation. No fresh collection, Go API/runtime or collector change, automation edit, task creation or follow-up assignment is performed. Original facts, receipts, checkpoints, existing syntheses and proofs remain intact.",
+  "comparison": {
+    "coverage_snapshots": [
+      {
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json",
+        "observed_at": "2026-12-27T00:22:33.589713Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+          "current_revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+          "generated_at": "2026-12-27T00:13:52.335468032Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "Merged coverage",
+            "revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+            "current_revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+            "generated_at": "2026-12-27T00:21:56Z",
+            "state": "ok"
+          }
+        ],
+        "ranked_population_total": 549,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0,
+        "aggregate_metrics": {
+          "functions_covered": 1194,
+          "functions_total": 1453,
+          "lines_covered": 11767,
+          "lines_total": 16301,
+          "reported_files": 210
+        }
+      },
+      {
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+        "observed_at": "2026-12-28T00:56:09.1666774Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:37:55.885499078Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "Merged coverage",
+            "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+            "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+            "generated_at": "2026-12-28T00:42:16Z",
+            "state": "ok"
+          }
+        ],
+        "ranked_population_total": 493,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0,
+        "aggregate_metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11793,
+          "lines_total": 16308,
+          "reported_files": 210
+        }
+      }
+    ],
+    "cleanup_snapshots": [
+      {
+        "receipt": "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json",
+        "observed_at": "2026-12-25T09:36:58.9748275Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "cleanup-priority",
+          "limit": 10,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+          "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+          "generated_at": "2026-12-25T09:26:44.544751756Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "CodeGraph file measurements",
+            "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+            "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+            "generated_at": "2026-12-25T09:26:44.544751756Z",
+            "state": "partial"
+          },
+          {
+            "source": "Git activity",
+            "revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+            "current_revision": "31c652ba96ec451cba9568339abe642f9bd529d9",
+            "generated_at": "2026-12-25T09:25:10.552419Z",
+            "state": "ok",
+            "window_days": 30
+          }
+        ],
+        "ranked_population_total": 531,
+        "truncated": true,
+        "root_partial": true,
+        "warning_count": 4,
+        "scored_files": 435,
+        "unscored_files": 96,
+        "top_ten_paths": [
+          "internal/quality/main.go",
+          "actor/actor_context.go",
+          "internal/quality/baselines.go",
+          "examples/benchmark/run.go",
+          "internal/quality/profiles.go",
+          "remote/endpoint_reader.go",
+          "internal/quality/profiles_test.go",
+          "actor/safety_test.go",
+          "remote/endpoint_writer.go",
+          "examples/benchmark/profile_summary.go"
+        ],
+        "leader": {
+          "path": "internal/quality/main.go",
+          "score": 79.19758008580534,
+          "max_complexity": 39
+        }
+      },
+      {
+        "receipt": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json",
+        "observed_at": "2026-12-26T06:51:24.4136869Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "cleanup-priority",
+          "limit": 10,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+          "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+          "generated_at": "2026-12-26T06:51:16.059034735Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "CodeGraph file measurements",
+            "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "generated_at": "2026-12-26T06:51:16.059034735Z",
+            "state": "partial"
+          },
+          {
+            "source": "Git activity",
+            "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "generated_at": "2026-12-26T06:48:14.635416Z",
+            "state": "ok",
+            "window_days": 30
+          }
+        ],
+        "ranked_population_total": 549,
+        "truncated": true,
+        "root_partial": true,
+        "warning_count": 4,
+        "scored_files": 453,
+        "unscored_files": 96,
+        "top_ten_paths": [
+          "internal/quality/main.go",
+          "internal/quality/baselines.go",
+          "actor/actor_context.go",
+          "internal/quality/profiles.go",
+          "remote/endpoint_reader.go",
+          "remote/endpoint_writer.go",
+          "examples/benchmark/run.go",
+          "remote/access_control_test.go",
+          "internal/quality/profiles_test.go",
+          "actor/safety_test.go"
+        ],
+        "leader": {
+          "path": "internal/quality/main.go",
+          "score": 86.01223224149524,
+          "max_complexity": 39
+        }
+      }
+    ],
+    "persistent_zero_coverage_cohort": [
+      {
+        "path": "actor/middleware/logging.go",
+        "lines_total": 7,
+        "functions_total": 1
+      },
+      {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "lines_total": 32,
+        "functions_total": 4
+      },
+      {
+        "path": "cluster/grain_context.go",
+        "lines_total": 16,
+        "functions_total": 4
+      },
+      {
+        "path": "cluster/member_status.go",
+        "lines_total": 3,
+        "functions_total": 1
+      },
+      {
+        "path": "cluster/member_status_events.go",
+        "lines_total": 11,
+        "functions_total": 2
+      },
+      {
+        "path": "cmd/benchmark-observation/main.go",
+        "lines_total": 28,
+        "functions_total": 2
+      },
+      {
+        "path": "cmd/protoactor-analyzer/main.go",
+        "lines_total": 3,
+        "functions_total": 1
+      },
+      {
+        "path": "extensions/extensions.go",
+        "lines_total": 19,
+        "functions_total": 4
+      }
+    ],
+    "cohort_totals_each": {
+      "paths": 8,
+      "lines_total": 119,
+      "functions_total": 19
+    },
+    "coverage_aggregate_delta": {
+      "functions_covered": 3,
+      "functions_total": 0,
+      "lines_covered": 26,
+      "lines_total": 7,
+      "reported_files": 0
+    },
+    "retained_ranking_intersections": [
+      {
+        "coverage_receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json",
+        "cleanup_receipt": "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json",
+        "matching_paths": [],
+        "omitted_coverage_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "extensions/extensions.go"
+        ]
+      },
+      {
+        "coverage_receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json",
+        "cleanup_receipt": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json",
+        "matching_paths": [],
+        "omitted_coverage_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "extensions/extensions.go"
+        ]
+      },
+      {
+        "coverage_receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+        "cleanup_receipt": "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json",
+        "matching_paths": [],
+        "omitted_coverage_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "extensions/extensions.go"
+        ]
+      },
+      {
+        "coverage_receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+        "cleanup_receipt": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json",
+        "matching_paths": [],
+        "omitted_coverage_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "extensions/extensions.go"
+        ]
+      }
+    ]
+  }
+}
