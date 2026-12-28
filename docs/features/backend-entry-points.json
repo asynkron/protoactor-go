@@ -1011,6 +1011,91 @@
         "path": "actor/lifetime_context.go",
         "symbol": "LifetimeContext"
       }
+    },
+    {
+      "id": "actor-runtime:go:Context.SetReceiveTimeout:Context.SetReceiveTimeout",
+      "protocol": "go",
+      "method": "Context.SetReceiveTimeout",
+      "path": "Context.SetReceiveTimeout",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.SetReceiveTimeout"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Context.CancelReceiveTimeout:Context.CancelReceiveTimeout",
+      "protocol": "go",
+      "method": "Context.CancelReceiveTimeout",
+      "path": "Context.CancelReceiveTimeout",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.CancelReceiveTimeout"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Context.ReceiveTimeout:Context.ReceiveTimeout",
+      "protocol": "go",
+      "method": "Context.ReceiveTimeout",
+      "path": "Context.ReceiveTimeout",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.ReceiveTimeout"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.Send:RootContext.Send",
+      "protocol": "go",
+      "method": "RootContext.Send",
+      "path": "RootContext.Send",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.Send"
+      }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.RequestFuture:RootContext.RequestFuture",
+      "protocol": "go",
+      "method": "RootContext.RequestFuture",
+      "path": "RootContext.RequestFuture",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.RequestFuture"
+      }
     }
   ]
 }
