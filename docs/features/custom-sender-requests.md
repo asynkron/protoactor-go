@@ -1,25 +1,30 @@
-# Custom-sender request envelope preservation
+# Request envelope preservation
 
-Feature **F6** lets an actor application developer send on behalf of a chosen
-sender while retaining a caller-supplied payload and headers. Sender middleware
-can edit the request headers without changing the caller's envelope.
+Feature **F6** lets an actor application developer request as the sending actor
+or on behalf of a chosen sender while retaining a caller-supplied payload and
+headers. Sender middleware can edit the request headers without changing the
+caller's envelope.
 This is background Go library behavior with no HTTP routes or standalone UI.
 The current story is [F6-US1](user-stories/F6-US1.md); see the
 [inventory](README.md) for manifests and identity policy.
 
-Reviewed against source on 2026-12-25, including merged change `31adce4b`.
+Reviewed against source on 2026-12-28, including merged changes `31adce4b`
+and `3eba3cfa` (#1568).
 
 ## Request and reply behavior
 
 Call `RootContext.RequestWithCustomSender(target, message, sender)` from a root,
 or `Context.RequestWithCustomSender(target, message, sender)` during an actor
-turn. Both create a request envelope before sender middleware and dispatch:
+turn. For an ordinary actor request, call `Context.Request(target, message)`
+during an actor turn. All three create a request envelope before sender
+middleware and dispatch:
 
 1. A raw message becomes the request payload with no initial headers.
 2. For a nonnil `*MessageEnvelope`, retain its immediate `Message` and copy its
    header map into a new request envelope. Payload objects are shared, not cloned.
-3. Assign the explicit `sender`, replacing the original envelope sender even
-   when the explicit sender is nil.
+3. For custom-sender requests, assign the explicit `sender`, replacing the
+   original envelope sender even when the explicit sender is nil. For ordinary
+   actor `Context.Request`, replace it with the requesting actor's `Self()`.
 4. Run configured sender middleware on the request envelope, then deliver it.
    Header edits affect the request seen by the receiver but leave the caller's
    original headers unchanged.
@@ -31,16 +36,20 @@ For example, a pointer envelope containing payload `P`, sender `A` and header
 If middleware changes the request header to `request-id=middleware`, the receiver
 sees that value while the caller still owns `P`, sender `A` and `request-id=42`.
 Supplying nil instead of `B` delivers a nil sender; it does not fall back to `A`.
+An ordinary actor request delivers `P` with the requesting actor as sender,
+and `Respond` returns there. `RootContext.Request` forwards its message without
+selecting an actor-self sender; it is outside this sender-replacement contract.
 
-The custom-sender API returns no delivery error and does not wait for a reply.
-Supply a nonnil sender and handle replies there when a reply is required.
+These request APIs return no delivery error and do not wait for a reply.
+For custom-sender requests, supply a nonnil sender and handle replies there;
+ordinary actor requests receive replies at the requesting actor.
 The reviewed nil-sender receiver guards `Respond` with `Sender() != nil`.
-No timeout, retry or automatic recovery is added by this API.
+These APIs add no timeout, retry or automatic recovery.
 
 ## Ownership and limits
 
-The existing `actor-runtime` slice owns both public Go entry points in the
-[backend manifest](backend-entry-points.json). `Context` exposes its method
+The existing `actor-runtime` slice owns all three public Go entry points in the
+[backend manifest](backend-entry-points.json). `Context` exposes its methods
 through embedded `senderPart`; the unexported `actorContext` implementation is
 not a separate public port.
 
@@ -48,7 +57,7 @@ not a separate public port.
 | --- | --- |
 | [root_context.go](../../actor/root_context.go) | `RootContext.RequestWithCustomSender` constructs the request before root sender middleware and dispatch. |
 | [context.go](../../actor/context.go) | Public `Context` embeds the `senderPart` method contract. |
-| [actor_context.go](../../actor/actor_context.go) | Actor implementation constructs the request before sender middleware; `Respond` uses the selected sender. |
+| [actor_context.go](../../actor/actor_context.go) | `Request` selects `Self()` and `RequestWithCustomSender` selects the explicit sender before sender middleware; `Respond` uses the selected sender. |
 | [message_envelope.go](../../actor/message_envelope.go) | `requestEnvelope` retains immediate payload identity, copies headers and replaces the sender. |
 
 Envelope handling is shallow: nested pointer envelopes are not recursively
@@ -62,12 +71,14 @@ the existing [request envelope ownership rule](../rules/message-envelope-ownersh
 ## Reviewed evidence
 
 The exact Go declaration
-[`TestRequestWithCustomSender_Delivery`](../../actor/custom_sender_test.go)
-is direct story evidence through real root and actor dispatch. For each dispatch
-it checks raw payloads, pointer envelopes, wrapped sender middleware and a wrapped
-nil sender. Receiver observations check immediate payload identity, selected
-sender and resulting headers. A future receives the receiver's reply at the
-chosen nonnil sender. The original envelope retains payload, sender and headers,
+[`TestRequest_Delivery`](../../actor/custom_sender_test.go)
+is direct story evidence through real root custom-sender, actor custom-sender
+and actor-self request dispatch. Each checks raw payloads, pointer envelopes and
+wrapped sender middleware; custom-sender cases also check a wrapped nil sender.
+Receiver observations check immediate payload identity, selected sender and
+resulting headers. Replies reach the chosen nonnil sender; actor-self cases
+complete only after `Respond` reaches the requesting actor. The original
+envelope retains payload, sender and headers,
 including after sender-middleware header edits.
 
 Delivery is synchronized through channels; deadlines only bound a hung test.
