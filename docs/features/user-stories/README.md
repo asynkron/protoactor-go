@@ -16,6 +16,7 @@ and custom-sender requests.
 `F11` owns [F11-US1](F11-US1.md), actor incarnation resource cleanup.
 `F12` owns [F12-US1](F12-US1.md), actor instance lifetime context.
 `F13` owns [F13-US1](F13-US1.md), envelope-aware receive-timeout exemption.
+`F14` owns [F14-US1](F14-US1.md), actor-instance-owned ReenterAfter continuations.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -73,6 +74,18 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F14/F14-US1 were allocated on 2026-12-28 after rechecking the current inventory
+and available all-ref documentation history; no F14 or later allocation or
+removed identity was found in that bounded review. The feature is `background`
+and the story is `current`. The seven mapped `TestReenterAfter*` declarations
+directly observe later mailbox execution with original message/sender/headers,
+occupied-mailbox ordering, stale callback rejection across restart, stop, PID
+reuse and child-blocked teardown, and fresh replacement registrations. They use
+handshakes, mailbox barriers and a manual clock; deadlines bound hangs. This is
+inspected source, not an execution receipt. Custom futures, callback errors/panics,
+concurrent caller mutation and remote transport remain outside mapped coverage;
+captured-reference and future-cancellation limits are explicit on the feature page.
 
 F13/F13-US1 were allocated on 2026-12-28 after rechecking the current inventory
 and available all-ref documentation history; no F13 or later allocation or

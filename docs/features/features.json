@@ -457,6 +457,38 @@
         "actor-runtime:go:RootContext.Send:RootContext.Send",
         "actor-runtime:go:RootContext.RequestFuture:RootContext.RequestFuture"
       ]
+    },
+    {
+      "name": "Actor-instance-owned ReenterAfter continuations",
+      "description": "Resume future work on the registering actor instance's mailbox with its original message context, without running retired-instance callbacks on a replacement.",
+      "document": "docs/features/reenter-after.md",
+      "reviewed_against_source": "2026-12-28",
+      "route_scope": "Go library API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/context.go",
+          "description": "Public Context.ReenterAfter API through embedded basePart, actor-turn and package-future restrictions."
+        },
+        {
+          "path": "actor/actor_context.go",
+          "description": "Registration context/incarnation capture, mailbox dispatch guard, stop/restart states and replacement identity."
+        },
+        {
+          "path": "actor/messages.go",
+          "description": "Internal continuation carries the registering message and incarnation."
+        },
+        {
+          "path": "actor/future.go",
+          "description": "Pending and already-completed future completion registration."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:Context.ReenterAfter:Context.ReenterAfter"
+      ]
     }
   ]
 }
