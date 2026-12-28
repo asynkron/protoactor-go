@@ -1,0 +1,392 @@
+{
+    "schema_version":  "fact.v2",
+    "id":  "level-3-actor-review-selection",
+    "state":  "synthesized",
+    "kind":  "synthesis",
+    "level":  3,
+    "title":  "Choosing actor still leaves distinct dependency, maintainability and coverage questions",
+    "summary":  "Actor component selection does not complete review selection: actor_context.go is a cleanup candidate while middleware/logging.go is a separate zero-coverage candidate omitted by both cleanup top tens. Retain a separate answer or unknown for dependency identities, file maintainability and intended contract coverage before retiring the component nomination.",
+    "component":  "Actor review selection evidence",
+    "derived_from":  [
+                         "level-2-maintenance-triage-lenses",
+                         "level-2-coverage-cleanup-selection"
+                     ],
+    "evidence":  [
+                     {
+                         "label":  "Supporting fact level-2-maintenance-triage-lenses (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/synthesized/level-2-maintenance-triage-lenses.json"
+                     },
+                     {
+                         "label":  "Supporting fact level-1-cleanup-review-priority (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/synthesized/level-1-cleanup-review-priority.json"
+                     },
+                     {
+                         "label":  "Supporting fact project-health-31c652ba96ec451cba9568339abe642f9bd529d9 (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+                     },
+                     {
+                         "label":  "Supporting fact project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+                     },
+                     {
+                         "label":  "Supporting fact level-1-architecture-growth-concentration (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/synthesized/level-1-architecture-growth-concentration.json"
+                     },
+                     {
+                         "label":  "Supporting fact architecture-20261226t061123z (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/architecture/architecture-20261226t061123z.json"
+                     },
+                     {
+                         "label":  "Supporting fact architecture-20261227t024733z (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/architecture/architecture-20261227t024733z.json"
+                     },
+                     {
+                         "label":  "Supporting fact level-2-coverage-cleanup-selection (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/synthesized/level-2-coverage-cleanup-selection.json"
+                     },
+                     {
+                         "label":  "Supporting fact level-1-persistent-zero-coverage-cohort (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/synthesized/level-1-persistent-zero-coverage-cohort.json"
+                     },
+                     {
+                         "label":  "Supporting fact test-coverage-20261227t002233z (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/test-coverage/test-coverage-20261227t002233z.json"
+                     },
+                     {
+                         "label":  "Supporting fact test-coverage-20261228t005609z (direct only if named in derived_from)",
+                         "path":  "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json"
+                     },
+                     {
+                         "label":  "Closest inspected synthesis; novelty context only",
+                         "path":  "docs/control-center/facts/synthesized/level-2-architecture-retained-actor-growth.json"
+                     },
+                     {
+                         "label":  "Closest inspected synthesis; novelty context only",
+                         "path":  "docs/control-center/facts/synthesized/level-2-change-activity-structural-review.json"
+                     },
+                     {
+                         "label":  "Closest inspected synthesis; novelty context only",
+                         "path":  "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/architecture/architecture-20261226t061123z.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json"
+                     },
+                     {
+                         "label":  "Original saved receipt; measured identity and query retained in comparison",
+                         "path":  "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+                     }
+                 ],
+    "body":  "Decision: selecting actor as a review component is not a file-level review plan. Keep three questions open: which dependency identities changed in actor; whether actor/actor_context.go presents a concrete maintainability burden; and which intended behavior and existing deterministic contract coverage explain actor/middleware/logging.go\u0027s reported zero coverage. Reviewing actor_context.go cannot discharge the logging coverage question, and reviewing either file cannot identify the dependency changes from component counts. Record a separate answer or explicit unknown for each question before retiring the component nomination. This is a proposed review protocol, not a finding that three repairs are needed.\n\nHierarchy: exactly level-2-maintenance-triage-lenses and level-2-coverage-cleanup-selection are the direct inputs, both level 2, promoted once to level 3. Their shared level-1-cleanup-review-priority ancestor is cited once in supporting provenance; repeated ancestry is not independent corroboration. Lower-level facts and six original receipts support the selection claims without becoming extra direct inputs. Original records retain their identities. This synthesis uses only saved sanitized asynkron/protoactor-go dev evidence from its own Faktorial project.\n\nReceipt-backed distinction: the two architecture records show the same reported root and actor changes: +13 internal dependencies, +27 model relations, +1 production file. Actor\u0027s score remains 97 and root\u0027s 93; counts nominate dependency-identity inspection but do not identify a changed file, edge or owner. Both cleanup top tens contain actor/actor_context.go at score 64.13646765105048, ranked second then third. Both coverage lists contain actor/middleware/logging.go with 0/7 reported covered lines and 0/1 functions. Neither cleanup top ten contains logging.go. These are different files within the nominated component, not evidence that the full review populations are disjoint. The cleanup leader remains internal/quality/main.go outside actor; selecting actor does not supersede that separate maintainability nomination.\n\nNew consequence and bounded novelty: maintenance-triage-lenses separates architecture and cleanup questions; coverage-cleanup-selection shows that cleanup-only selection omits the returned coverage cohort. Combining them exposes a second selection boundary: even after choosing a common component, substituting its cleanup-nominated file for its coverage-nominated file would still omit a distinct question. The next review must name both the question and its grain (component dependency identities or a particular file contract), not merely the component. Closest inspected level-2-architecture-retained-actor-growth preserves the structural candidate after root contraction, level-2-change-activity-structural-review separates Git activity from structure, and level-2-test-confidence-evidence addresses execution linkage. None supplies this within-actor substitution consequence. This novelty assessment is bounded to the synthesized inventory and these nearby bodies, not an exhaustive semantic search of all documents.\n\nProvenance and limits: comparison retains exact observation times, source/map identities, generation times, queries and completeness per receipt. Architecture observations on December 26/27 measure 9f6f978a6281b34a659f9a79f1feea89b543a3b6 and 5d532026dcedb45876f33fc51cd9726db1ee4dee; cleanup on December 25/26 measures 31c652ba96ec451cba9568339abe642f9bd529d9 and 84d982f7903e7c9bbb7d0560db3c2112d4580f7e; coverage on December 27/28 measures f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c and e39bdf419976b007e0adfdba11b43fafaefc02f9. Publication and this task\u0027s revisions do not identify those measured sources, a running process or release. Source and mapping differences are not causally isolated. Shared 30-day query horizons do not align executions or populations.\n\nArchitecture has incomplete relation pages and later incomplete traversal despite fresh maps and untruncated ranked children; counts remain bounded observations. Cleanup is partial_lower_bound scoring, truncated to ten with four unspecified warnings each. Coverage is truncated to eight, with unknown full reported-file membership, suite and execution linkage. Omission from a top ten cannot establish low priority or an unscored file. Zero reported coverage establishes neither absent tests nor a requirement to add tests. Aggregate covered lines and functions rise in the two coverage receipts; stable architecture scores and useful cleanup nominations also oppose a uniform deterioration claim. No calibrated joint defect ranking, current-source correctness, changed dependency owner, runtime receiver, causation, operational health or release readiness follows.\n\nNext discriminating review, proposed only: first declare which of the three actor questions is being answered. For structure, reconcile complete actor/root dependency identities under aligned source, spec, mapping and traversal provenance. For actor_context.go maintainability, inspect a concrete burden with complete file measurements and warning details. For logging.go coverage, identify the intended behavior and strongest existing deterministic owner-boundary coverage before proposing any test; sufficient coverage may already exist or no meaningful independent contract may need a new test. Align source revisions and execution/configuration identities before comparing findings across lenses. A result for one question leaves the others explicit until separately answered; no fresh collection, repair, follow-up task or assignment is performed here. Existing facts, receipts, checkpoints, automation and runtime behavior remain intact.",
+    "comparison":  {
+                       "shared_ancestors":  [
+                                                "level-1-cleanup-review-priority"
+                                            ],
+                       "snapshots":  [
+                                         {
+                                             "receipt":  "docs/control-center/evidence/architecture/architecture-20261226t061123z.json",
+                                             "observed_at":  "2026-12-26T06:11:23.0202146Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "diagram":  {
+                                                                           "depth":  "1",
+                                                                           "exclude_tests":  true,
+                                                                           "limit":  50
+                                                                       },
+                                                           "lens":  "architecture",
+                                                           "limit":  50,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "children"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+                                                         "current_revision":  "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+                                                         "generated_at":  "2026-12-26T05:42:14.06841077Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "Architectural score",
+                                                                 "revision":  "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+                                                                 "current_revision":  "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+                                                                 "generated_at":  "2026-12-26T05:42:14.06841077Z",
+                                                                 "state":  "ok"
+                                                             }
+                                                         ],
+                                             "snapshot":  {
+                                                              "code_revision":  "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+                                                              "mapping_revision":  "29dfa983ff08fc9da49c3b06e1b2ed8444c2e36e33f085665874dd45c65525f2:aliases=false",
+                                                              "spec_revision":  "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+                                                              "generated_at":  "2026-12-26T05:42:14.06841077Z",
+                                                              "observed_state":  "available",
+                                                              "observed_span_count":  1714
+                                                          },
+                                             "total":  23,
+                                             "truncated":  false,
+                                             "root_partial":  false,
+                                             "warning_count":  0,
+                                             "traversal_complete":  true,
+                                             "page_complete":  false
+                                         },
+                                         {
+                                             "receipt":  "docs/control-center/evidence/architecture/architecture-20261227t024733z.json",
+                                             "observed_at":  "2026-12-27T02:47:33.464597Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "diagram":  {
+                                                                           "depth":  "1",
+                                                                           "exclude_tests":  true,
+                                                                           "limit":  50
+                                                                       },
+                                                           "lens":  "architecture",
+                                                           "limit":  50,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "children"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+                                                         "current_revision":  "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+                                                         "generated_at":  "2026-12-27T02:37:40.417808811Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "Architectural score",
+                                                                 "revision":  "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+                                                                 "current_revision":  "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+                                                                 "generated_at":  "2026-12-27T02:37:40.417808811Z",
+                                                                 "state":  "ok"
+                                                             }
+                                                         ],
+                                             "snapshot":  {
+                                                              "code_revision":  "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+                                                              "mapping_revision":  "53127c55510d642efcd439d93b579b08b93d14aae81164d5e2194bf832cfc341:aliases=false",
+                                                              "spec_revision":  "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+                                                              "generated_at":  "2026-12-27T02:37:40.417808811Z",
+                                                              "observed_state":  "available",
+                                                              "observed_span_count":  1617
+                                                          },
+                                             "total":  23,
+                                             "truncated":  false,
+                                             "root_partial":  false,
+                                             "warning_count":  0,
+                                             "traversal_complete":  false,
+                                             "page_complete":  false
+                                         },
+                                         {
+                                             "receipt":  "docs/control-center/evidence/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json",
+                                             "observed_at":  "2026-12-25T09:36:58.9748275Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "lens":  "cleanup-priority",
+                                                           "limit":  10,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "files"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                         "current_revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                         "generated_at":  "2026-12-25T09:26:44.544751756Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "CodeGraph file measurements",
+                                                                 "revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                                 "current_revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                                 "generated_at":  "2026-12-25T09:26:44.544751756Z",
+                                                                 "state":  "partial"
+                                                             },
+                                                             {
+                                                                 "source":  "Git activity",
+                                                                 "revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                                 "current_revision":  "31c652ba96ec451cba9568339abe642f9bd529d9",
+                                                                 "generated_at":  "2026-12-25T09:25:10.552419Z",
+                                                                 "state":  "ok",
+                                                                 "window_days":  30
+                                                             }
+                                                         ],
+                                             "snapshot":  null,
+                                             "total":  531,
+                                             "truncated":  true,
+                                             "root_partial":  true,
+                                             "warning_count":  4,
+                                             "traversal_complete":  null,
+                                             "page_complete":  null
+                                         },
+                                         {
+                                             "receipt":  "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json",
+                                             "observed_at":  "2026-12-26T06:51:24.4136869Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "lens":  "cleanup-priority",
+                                                           "limit":  10,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "files"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                         "current_revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                         "generated_at":  "2026-12-26T06:51:16.059034735Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "CodeGraph file measurements",
+                                                                 "revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                                 "current_revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                                 "generated_at":  "2026-12-26T06:51:16.059034735Z",
+                                                                 "state":  "partial"
+                                                             },
+                                                             {
+                                                                 "source":  "Git activity",
+                                                                 "revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                                 "current_revision":  "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+                                                                 "generated_at":  "2026-12-26T06:48:14.635416Z",
+                                                                 "state":  "ok",
+                                                                 "window_days":  30
+                                                             }
+                                                         ],
+                                             "snapshot":  null,
+                                             "total":  549,
+                                             "truncated":  true,
+                                             "root_partial":  true,
+                                             "warning_count":  4,
+                                             "traversal_complete":  null,
+                                             "page_complete":  null
+                                         },
+                                         {
+                                             "receipt":  "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json",
+                                             "observed_at":  "2026-12-27T00:22:33.589713Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "lens":  "coverage",
+                                                           "limit":  8,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "files"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+                                                         "current_revision":  "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+                                                         "generated_at":  "2026-12-27T00:13:52.335468032Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "Merged coverage",
+                                                                 "revision":  "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+                                                                 "current_revision":  "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+                                                                 "generated_at":  "2026-12-27T00:21:56Z",
+                                                                 "state":  "ok"
+                                                             }
+                                                         ],
+                                             "snapshot":  null,
+                                             "total":  549,
+                                             "truncated":  true,
+                                             "root_partial":  false,
+                                             "warning_count":  0,
+                                             "traversal_complete":  null,
+                                             "page_complete":  null
+                                         },
+                                         {
+                                             "receipt":  "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+                                             "observed_at":  "2026-12-28T00:56:09.1666774Z",
+                                             "query":  {
+                                                           "clock":  "request UTC",
+                                                           "days":  30,
+                                                           "lens":  "coverage",
+                                                           "limit":  8,
+                                                           "tool":  "get_project_health",
+                                                           "view":  "files"
+                                                       },
+                                             "map":  {
+                                                         "source":  "CodeGraph repository structure",
+                                                         "revision":  "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+                                                         "current_revision":  "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+                                                         "generated_at":  "2026-12-28T00:37:55.885499078Z",
+                                                         "state":  "ok"
+                                                     },
+                                             "sources":  [
+                                                             {
+                                                                 "source":  "Merged coverage",
+                                                                 "revision":  "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+                                                                 "current_revision":  "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+                                                                 "generated_at":  "2026-12-28T00:42:16Z",
+                                                                 "state":  "ok"
+                                                             }
+                                                         ],
+                                             "snapshot":  null,
+                                             "total":  493,
+                                             "truncated":  true,
+                                             "root_partial":  false,
+                                             "warning_count":  0,
+                                             "traversal_complete":  null,
+                                             "page_complete":  null
+                                         }
+                                     ],
+                       "actor_delta":  {
+                                           "internal_dependencies":  13,
+                                           "model_relations":  27,
+                                           "production_files":  1
+                                       },
+                       "root_delta":  {
+                                          "internal_dependencies":  13,
+                                          "model_relations":  27,
+                                          "production_files":  1
+                                      },
+                       "context_cleanup_ranks":  [
+                                                     2,
+                                                     3
+                                                 ],
+                       "context_cleanup_scores":  [
+                                                      64.136467651050481,
+                                                      64.136467651050481
+                                                  ],
+                       "logging_coverage_metrics":  [
+                                                        {
+                                                            "functions_covered":  0,
+                                                            "functions_total":  1,
+                                                            "lines_covered":  0,
+                                                            "lines_total":  7,
+                                                            "reported_files":  1
+                                                        },
+                                                        {
+                                                            "functions_covered":  0,
+                                                            "functions_total":  1,
+                                                            "lines_covered":  0,
+                                                            "lines_total":  7,
+                                                            "reported_files":  1
+                                                        }
+                                                    ],
+                       "logging_in_cleanup_top_ten":  [
+                                                          false,
+                                                          false
+                                                      ]
+                   }
+}
