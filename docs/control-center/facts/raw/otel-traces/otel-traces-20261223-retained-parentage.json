@@ -1,0 +1,22 @@
+{
+  "schema_version": "fact.v2",
+  "id": "otel-traces-20261223-retained-parentage",
+  "state": "observed",
+  "kind": "observation",
+  "level": 0,
+  "title": "Retained trace timestamps and missing-parent concentration",
+  "summary": "In the historical 49-row usable trace sample, 11 of 12 daemon rows have missing parents, compared with 5 of 37 other rows; the retained timestamp endpoints span 321.615526991 seconds.",
+  "component": "OTel traces",
+  "source_type": "otel-traces",
+  "evidence": [
+    {
+      "label": "Retained trace export observed 2026-12-23T19:27:33.437992527Z",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Existing attribution limits and log context",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-attribution-limits.json"
+    }
+  ],
+  "body": "The historical export's newest retained timestamp 1798054053406043891 minus its oldest 1798053731790516900 is 321615526991 ns, or 321.615526991 seconds. The oldest retained timestamp minus the query start 1798052253437992527 is 1478352524373 ns, or 1478.352524373 seconds. These describe endpoint differences within a 30-minute query, not continuous event coverage. The export does not attach timestamps to individual retained rows.\n\nCounting the 49 usable data.rows by service and summing missing_parents independently gives: faktorial-daemon, 12 rows, 11 affected rows and 11 missing parents; faktorial-agent, 24 rows, 2 affected and 4 missing parents; projectgateway, 10 rows, 2 affected and 2 missing parents; other, 3 rows, 1 affected and 1 missing parent. An affected row has a positive missing_parents count. Thus 11/12 daemon rows are affected versus 5/37 non-daemon rows; all services together have 16 affected rows and 18 missing parents. The query loaded 50 rows, one of which is excluded from the usable aggregate.\n\nThis sharpens the existing aggregate attribution limits only for this retained sample. The volatile export has one-hour retention, a 50-row cap and explicit truncation; sampling is unknown and the sample is not established as representative. The causes of missing parents and of the short timestamp envelope are unknown. Neither the concentration nor the endpoint envelope establishes a daemon instrumentation defect, an absent caller, a product regression or a causal relationship. The three cloudmcp log errors in the existing attribution fact lack retained correlation to these rows. Continue to withhold protoactor-go latency, error-causality and release-health attribution."
+}
