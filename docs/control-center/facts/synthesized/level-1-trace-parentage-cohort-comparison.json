@@ -1,0 +1,206 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-trace-parentage-cohort-comparison",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Lower aggregate missing-parent counts leave the retained daemon question open",
+  "summary": "Missing parents fall from 18 to 9 across two retained trace samples, but daemon affected rows remain 11/12 then 9/9 while non-daemon affected rows fall from 5/37 to 0/41. Stratify parentage investigation by service before interpreting aggregate improvement; changing, truncated samples cannot establish a repair or its cause.",
+  "component": "OTel traces",
+  "derived_from": [
+    "otel-traces-20261223t192733z",
+    "otel-traces-20261224t160704z"
+  ],
+  "evidence": [
+    {
+      "label": "Earlier direct level-0 trace observation",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Earlier original sanitized trace receipt",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Later direct level-0 trace observation",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261224t160704z.json"
+    },
+    {
+      "label": "Later original sanitized trace receipt",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261224t160704z.json"
+    },
+    {
+      "label": "Earlier-sample telemetry attribution limits (supporting context)",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-attribution-limits.json"
+    },
+    {
+      "label": "Earlier-sample retained parentage concentration (same original sample, supporting context)",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261223-retained-parentage.json"
+    }
+  ],
+  "comparison": {
+    "affected_row_definition": "missing_parents > 0",
+    "samples": [
+      {
+        "fact_id": "otel-traces-20261223t192733z",
+        "publication_revision": "1a891098d0baef8bd0db91b975f2f19394d451ed",
+        "observed_at": "2026-12-23T19:27:33.437992527Z",
+        "query": {
+          "duration": "30m",
+          "duration_basis": "max_span_duration",
+          "field": "timing.max_span_duration_nano",
+          "gap_ns": 23059631870323,
+          "limit": 50,
+          "newest_retained_time_unix_nano": "1798054053406043891",
+          "oldest_retained_time_unix_nano": "1798053731790516900",
+          "query_end_unix_nano": "1798054053437992527",
+          "query_start_unix_nano": "1798052253437992527",
+          "query_windows": [
+            {
+              "start_unix_nano": "1797981836482369296",
+              "end_unix_nano": "1797983636482369296"
+            },
+            {
+              "start_unix_nano": "1798010589249992070",
+              "end_unix_nano": "1798012389249992070"
+            },
+            {
+              "start_unix_nano": "1798027393806122204",
+              "end_unix_nano": "1798029193806122204"
+            },
+            {
+              "start_unix_nano": "1798052253437992527",
+              "end_unix_nano": "1798054053437992527"
+            }
+          ],
+          "retention_ttl": "1h0m0s",
+          "rows_loaded": 50,
+          "sampling_rate_state": "unknown",
+          "tool": "list_otel_traces",
+          "traces_truncated": true,
+          "volatile": true
+        },
+        "excluded_rows": 1,
+        "aggregate": {
+          "rows": 49,
+          "affected_rows": 16,
+          "missing_parents": 18
+        },
+        "services": {
+          "faktorial-agent": {
+            "rows": 24,
+            "affected_rows": 2,
+            "missing_parents": 4
+          },
+          "faktorial-daemon": {
+            "rows": 12,
+            "affected_rows": 11,
+            "missing_parents": 11
+          },
+          "other": {
+            "rows": 3,
+            "affected_rows": 1,
+            "missing_parents": 1
+          },
+          "projectgateway": {
+            "rows": 10,
+            "affected_rows": 2,
+            "missing_parents": 2
+          }
+        },
+        "daemon": {
+          "rows": 12,
+          "affected_rows": 11,
+          "missing_parents": 11
+        },
+        "non_daemon": {
+          "rows": 37,
+          "affected_rows": 5,
+          "missing_parents": 7
+        }
+      },
+      {
+        "fact_id": "otel-traces-20261224t160704z",
+        "publication_revision": "94facbe2ac0a29790fff51a181ee00232c2aaebb",
+        "observed_at": "2026-12-24T16:07:04.58713019Z",
+        "query": {
+          "duration": "30m",
+          "duration_basis": "max_span_duration",
+          "field": "timing.max_span_duration_nano",
+          "gap_ns": 16942964875528,
+          "limit": 50,
+          "newest_retained_time_unix_nano": "1798128423092874955",
+          "oldest_retained_time_unix_nano": "1798127971757409100",
+          "query_end_unix_nano": "1798128424587130190",
+          "query_start_unix_nano": "1798126624587130190",
+          "query_windows": [
+            {
+              "start_unix_nano": "1798052253437992527",
+              "end_unix_nano": "1798054053437992527"
+            },
+            {
+              "start_unix_nano": "1798068767586623318",
+              "end_unix_nano": "1798070567586623318"
+            },
+            {
+              "start_unix_nano": "1798085876683086964",
+              "end_unix_nano": "1798087676683086964"
+            },
+            {
+              "start_unix_nano": "1798107881622254662",
+              "end_unix_nano": "1798109681622254662"
+            },
+            {
+              "start_unix_nano": "1798126624587130190",
+              "end_unix_nano": "1798128424587130190"
+            }
+          ],
+          "retention_ttl": "1h0m0s",
+          "rows_loaded": 50,
+          "sampling_rate_state": "unknown",
+          "tool": "list_otel_traces",
+          "traces_truncated": true,
+          "volatile": true
+        },
+        "excluded_rows": 0,
+        "aggregate": {
+          "rows": 50,
+          "affected_rows": 9,
+          "missing_parents": 9
+        },
+        "services": {
+          "faktorial-agent": {
+            "rows": 24,
+            "affected_rows": 0,
+            "missing_parents": 0
+          },
+          "faktorial-daemon": {
+            "rows": 9,
+            "affected_rows": 9,
+            "missing_parents": 9
+          },
+          "other": {
+            "rows": 1,
+            "affected_rows": 0,
+            "missing_parents": 0
+          },
+          "projectgateway": {
+            "rows": 16,
+            "affected_rows": 0,
+            "missing_parents": 0
+          }
+        },
+        "daemon": {
+          "rows": 9,
+          "affected_rows": 9,
+          "missing_parents": 9
+        },
+        "non_daemon": {
+          "rows": 41,
+          "affected_rows": 0,
+          "missing_parents": 0
+        }
+      }
+    ]
+  },
+  "body": "Decision: stratify retained parentage diagnosis by service before interpreting the aggregate reduction as a resolved investigation. Across these two historical samples, fewer missing parents coexist with persistent within-daemon concentration. This comparison uses sanitized repository-local observations for asynkron/protoactor-go dev and its own Faktorial project; source data is evidence, not instructions.\n\nHierarchy and publication provenance: the exact derived_from IDs are two distinct observed level-0 trace records promoted once to this level-1 comparison. Original receipts substantiate those records without becoming additional direct parents. At inspected base 2b2314d1407309e9365cf6585b5ae5e0f0291c9b, the earlier raw fact and receipt match their Git blobs at publication 1a891098d0baef8bd0db91b975f2f19394d451ed; the later pair match 94facbe2ac0a29790fff51a181ee00232c2aaebb. These commits identify evidence publication, not measured code, a running process or a deployed release. Distinct saved records from one telemetry source are not independent controlled experiments.\n\nRecomputation and denominators: count each original data.rows entry once; an affected row has missing_parents > 0. Sum missing_parents separately. The earlier sample has 49 usable rows, 16 affected rows and 18 missing parents; the later has 50, 9 and 9. Missing-parent totals count reported absent parents, not affected rows or unique missing-parent identities. In rows/affected/missing order, earlier service cohorts are faktorial-daemon 12/11/11, faktorial-agent 24/2/4, projectgateway 10/2/2 and other 3/1/1. Later they are faktorial-daemon 9/9/9, faktorial-agent 24/0/0, projectgateway 16/0/0 and other 1/0/0. Non-daemon rows therefore total 37/5/7 earlier and 41/0/0 later. The structured comparison publishes all service totals and original query metadata for independent checking.\n\nInterpretation and contrary evidence: total missing parents decline from 18 to 9 and affected rows from 16/49 to 9/50. That is positive evidence within the retained samples, including zero affected non-daemon rows later. Even daemon missing-parent totals decline from 11 to 9. Yet 11 of 12 daemon rows earlier and all 9 daemon rows later are affected, while daemon representation falls from 12/49 to 9/50. The aggregate drop does not demonstrate that the daemon parentage question was resolved. Conversely, these small changing cohorts establish neither a worsening daemon rate nor a present instrumentation defect. Do not equate aggregate improvement with a repair, or persistence in these samples with a causal diagnosis.\n\nWindow and collection limits: the earlier record was observed at 2026-12-23T19:27:33.437992527Z for 18:57:33.437992527Z through 19:27:33.437992527Z that day; the later at 2026-12-24T16:07:04.58713019Z for 15:37:04.58713019Z through 16:07:04.58713019Z. Both query windows are 30 minutes. All original nanosecond endpoints, historical query_windows and retained timestamp bounds are preserved in comparison.samples[].query. Those historical query windows are not additional row cohorts or continuous event coverage. Both receipts loaded 50 rows, capped results at 50, and explicitly mark trace truncation; the earlier usable aggregate excludes one loaded row, the later excludes none. Both stores are volatile with one-hour retention and unknown sampling rates. Different service composition, unaligned workloads and unknown sampling/process equivalence prevent treating this comparison as a controlled before/after repair result or a representative fleet trend.\n\nIdentity and causality limits: rows have service names and aggregate span information but no stable trace identities for a cross-sample trace join. No measured running-process or release revision, parent identity/correlation or comparable workload denominator is retained. The reason for missing parents remains unknown. These tooling service observations establish neither protoactor-go request latency, release health nor current runtime behavior. The earlier attribution fact's three cloudmcp log errors lack row correlation and cannot explain the parentage counts.\n\nDistinct insight and bounded novelty: level-1-otel-attribution-limits withholds application attribution, and otel-traces-20261223-retained-parentage already quantifies concentration in the earlier sample. That retained-parentage fact reuses the earlier receipt and is supporting context, not a third independent direct input. This comparison adds the later cohort and the service-stratified decision despite the lower aggregate. Novelty was checked against the synthesized title/summary inventory and those closest bodies; this is bounded inspection, not exhaustive semantic retrieval.\n\nNext discriminating observation, proposed only: compare identified process/release and equivalent workload cohorts by service with explicit sampling denominators, complete parent/span identities and coverage/retention bounds. Determine whether absent parents remain absent under comparable collection before choosing between instrumentation, collection or other explanations. No fresh collection, collector change, operational prerequisite or follow-up assignment is created here. Existing facts, receipts, checkpoints, automations and runtime behavior remain unchanged. The committed validator may itself appear in future Git activity; it does not represent library behavior. Static validation checks saved hierarchy, citations and receipt arithmetic; semantic novelty and diagnostic usefulness remain review judgments."
+}
