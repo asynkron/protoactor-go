@@ -1,29 +1,42 @@
 # Proposal: separate remote envelope decoding from delivery policy
 
-Status: proposed for evaluation; no runtime change or accepted ADR.
+Status: extraction proposed for evaluation; codec-error isolation already accepted in ADR 0008.
 Owner: `remote`, specifically `endpointReader.handleMessageBatch`.
 Task: fk180, Architecture Proposals, 2026-12-24.
+Refresh: fk516, Architecture Proposals, 2026-12-28; documentation only.
 
 ## Evidence and scope
 
-Build rechecked source at `2fe82c34692d4054361f737c3df968e748e394c7`, the
-same HEAD used by Investigation. No later checkout change superseded its
-finding. [The batch reader](../../../../remote/endpoint_reader.go#L179)
+The original proposal inspected `2fe82c34692d4054361f737c3df968e748e394c7`.
+The fk516 refresh rechecked source at
+`1876e903330b8fd49ac00cea5f7463485cc2410f`; the proposal had not changed since
+fk180, but its codec-error-stop guidance had been superseded by accepted
+[ADR 0008: isolate remote envelope codec errors](../../../adrs/0008-remote-envelope-codec-errors.md).
+[The batch reader at the refresh revision](https://github.com/asynkron/protoactor-go/blob/1876e903330b8fd49ac00cea5f7463485cc2410f/remote/endpoint_reader.go#L183-L302)
 combines per-envelope reference validation, sender/target reconstruction,
 deserialization metrics, payload decoding, root conversion and delivery/security
 policy in one method. The concern is the review burden of changing decoding
 while keeping delivery policy intact; this is not evidence of a current defect.
 
-Investigation's Project Health remote/files observation at that revision,
+The original Investigation's Project Health remote/files observation,
 generated `2026-12-24T05:16:24.967447297Z`, reports file maximum complexity 44,
 cyclomatic complexity 41 and nesting 5 for `endpoint_reader.go`. Results are
 partial, with Go 1.25/1.26 and `examples/Makefile` parser warnings. These are
 file-level prioritization signals, not independently measured method scores or
 proof of a performance benefit. Investigation's live gopls overview confirmed
 the method range; Build's overview refresh timed out and supplies no new
-semantic confirmation. The source observations here come from direct file reads.
+semantic confirmation. Those are historical observations. The fk516 selection
+signal is Project Health remote/files generated `2026-12-28T01:00:49.889518196Z`
+at `af0fc722c1d3e10aa1d3879d9a77142ebbd3ede8`: complexity 44, cyclomatic 41,
+nesting 5, explicitly stale and partial, with Go-version and `examples/Makefile`
+parser warnings. It is not a fresh measurement at the refresh revision.
+Investigation's live gopls lookup confirmed `handleMessageBatch` at lines
+183–302 there; Build's direct source reads confirm returned codec and
+root-conversion errors log and continue, while malformed references return an
+error. This correction preserves that accepted behavior; it does not accept
+the optional extraction or claim a performance improvement.
 
-The bounded proposal inventory contains the
+The original bounded proposal inventory contained the
 [Kubernetes mapping proposal](kubernetes-pod-member-mapping.md) and
 [OpenTracing span-ownership proposal](opentracing-receive-span-ownership.md).
 Neither owns this boundary. ADRs 0001 (persistence/passivation) and 0002
@@ -32,22 +45,33 @@ Neither owns this boundary. ADRs 0001 (persistence/passivation) and 0002
 fk162 records the malformed-reference repair already delivered by fk93.
 The [fk53 transport audit](../../../compliance/remote-performance-audit.md)
 supplies historical codec/transport and compliance context, not approval of a
-new extraction. Investigation's open-work review identified fk175-fk178 as
+new extraction. The original Investigation's open-work review identified fk175-fk178 as
 benchmark/telemetry work and gh1250/gh1144 as other concerns; this proposal does
 not repeat their work. That retained inventory is bounded context, not a claim
 that all current or future related tasks have been excluded.
+
+For fk516, Investigation's bounded inventory found this existing proposal owns
+the boundary and ADR 0008 supersedes its error semantics. fk180 and fk303 are
+closed/done; its remote open-task query found zero results on 2026-12-28. These
+bounded task observations do not make the older inventory current or authorize
+new runtime work.
 
 ## Proposed boundary and alternative
 
 Evaluate the smallest package-private separation of one envelope's validation,
 PID reconstruction, decoding and root conversion from delivery policy. Keep the
 batch loop and dispatch/security branches together in `handleMessageBatch`.
-Decode one envelope, dispatch it, then advance; do not prepare a decoded batch
+Validate/decode one envelope, dispatch it if decoding succeeds and policy allows,
+then advance; do not prepare a decoded batch
 or introduce whole-batch prevalidation. Keep batch-wide nil/size checks before
 the loop. Use existing types and ordinary Go functions; helper signature and
 any internal result shape remain undecided until a concrete diff demonstrates
 clearer ownership. Preserve the existing metric/log ordering explicitly rather
-than assuming decoding is side-effect-free.
+than assuming decoding is side-effect-free. Any helper/error boundary must let
+the batch loop distinguish fatal malformed references from returned codec or
+root-conversion failures that are logged and skipped. A skipped envelope must
+not be dispatched or conceal a later invalid reference. Keep logging with
+message type, serializer ID and target, omitting payload and header contents.
 
 Retaining the current implementation is a valid alternative. All ordering and
 policy are visible locally, and indirection could make this security-sensitive
@@ -62,15 +86,17 @@ ADR is authorized by this evaluation document.
 | Boundary | Current behavior to retain |
 | --- | --- |
 | Batch admission | Nil batches fail; configured envelope limits reject the batch before delivery. Stream handshake and blocklist checks remain owned by `Receive`. |
-| Sequential processing | Validate/decode/dispatch each envelope in order. A later invalid reference, decoding error or root-conversion error returns after any earlier deliveries; those deliveries are not rolled back. Policy rejection skips that message and continues. No atomic-batch guarantee exists. |
+| Sequential processing | Validate/decode/dispatch each envelope in order. Returned codec or root-conversion errors are logged and skip only that envelope; valid subsequent envelopes continue. Policy rejection also skips that message and continues. A malformed reference returns an error and stops the batch/stream, including after a skipped codec failure. Earlier deliveries are not rolled back. No atomic-batch guarantee exists. |
 | Wire references | Reject nil envelopes, negative/out-of-range target/type indexes and invalid/nil referenced senders before indexing or decoding that envelope. Targets/types are zero-based; sender zero means absent, positive sender indexes are one-based. |
 | Identity and metadata | Restore an omitted sender address from the peer, preserve explicit forwarding addresses and per-envelope sender/target request IDs, and never mutate shared sender entries. Preserve headers and ordered delivery to the same target. |
-| Decode and observability | Use the selected serializer/type and propagate its error. The deserialization count increments before `Deserialize`; root-level `RootSerialized.Deserialize` follows payload decoding and can fail independently. Preserve error logging and this ordering, without applying root conversion to nested messages. |
+| Decode and observability | Use the selected serializer/type. The deserialization count increments before `Deserialize`; root-level `RootSerialized.Deserialize` follows successful payload decoding and can fail independently. Log returned errors with type, serializer ID and target, then skip the failed envelope without returning its codec error from the batch reader. Omit payload/header contents from logs. Preserve this ordering, without applying root conversion to nested messages or recovering arbitrary serializer panics. The exported serializer error contract is unchanged. |
 | Remote control | Route valid `Terminated` through endpoint-manager termination handling with the same peer; ignore nil termination payload/Who. Allow Watch/Unwatch/Stop through the local process registry with current watcher validation and protected-infrastructure Stop filtering. Reject other system/mailbox messages as local-only. |
 | Ordinary delivery | Preserve protected-infrastructure PoisonPill filtering and ClusterTopology filtering for local eventstream targets. Keep direct forwarding when sender/header are absent; otherwise forward the same message, sender and header in a local envelope. |
 
 This is an untrusted wire boundary. A shorter method cannot justify weakening
 access control or changing which error or delivery is observed first.
+Skipping a failed envelope adds no retry, sender acknowledgement or reliable
+delivery protocol, as ADR 0008 records.
 
 ## Evaluation that can support or reject extraction
 
@@ -81,26 +107,32 @@ errors and absence of malformed-envelope delivery;
 `TestEndpointReaderDeliversBatchMetadata` checks literal ordered payloads,
 target/sender request IDs, headers, sender absence and sender-table immutability.
 `TestEndpointReaderRestoresDotNetSenderAddress` covers peer-address restoration
-and explicit forwarding addresses. Keep codec behavior owned by serializer
-tests and reuse [access-control coverage](../../../../remote/access_control_test.go)
+and explicit forwarding addresses.
+`TestEndpointReaderContinuesAfterCodecFailure` observes literal before/after
+deliveries and the preserved subsequent header for invalid protobuf, unknown
+type, invalid JSON, invalid serializer and failed root conversion. It owns
+batch continuation at the receiving-process boundary; serializer tests retain
+the separate codec contract. Reuse [access-control coverage](../../../../remote/access_control_test.go)
 for handshake/blocklist, protected actors and batch limits. These are existing
 coverage owners, not passing results from this delivery.
 
 For a future implementation, first inspect those cases for material gaps.
-In particular, the batch cases above do not establish valid-prefix delivery
-followed by a later error. Extend the same receiving-process recorder with
-literal valid-first, failing-second, valid-third inputs, separately for an
-invalid reference and an undecodable payload. Observe the first delivery, the
-returned error and absence of second/third delivery synchronously after the
-reader returns. Assess root-conversion failure and skipped-policy-message
-continuation at their actual owning boundaries before adding cases. Avoid
+The remaining malformed-reference gap is valid-prefix delivery followed by a
+later invalid reference. If still missing, extend the same receiving-process
+recorder with literal valid-first, invalid-reference-second, valid-third inputs.
+Observe the first delivery, the returned error and absence of second/third
+delivery synchronously after the reader returns. Also establish that a skipped
+codec failure cannot mask a later invalid reference. Reuse the existing codec
+and root-conversion continuation case; do not add duplicate coverage or expect
+those failures to stop later valid delivery. Avoid
 sleeps, private helper call counts, source-shape assertions or a second copy of
 codec/security tests. This is future evaluation guidance, not new test code.
 
 Support extraction only if independent boundary observations preserve the
 table above and a reviewer can locate decoding and delivery policy more
 directly in the concrete diff. Reject or revise it for changed prefix/error
-behavior, PID/header identity, metric timing, root conversion, security filtering
+behavior (including codec continuation and fatal malformed references),
+PID/header identity, metric timing, root conversion, security filtering
 or more fragmented ownership. Passing tests alone does not establish improved
 readability; a lower complexity score alone does not establish correctness or
 speed. No runtime or performance experiment has been executed for this proposal.
