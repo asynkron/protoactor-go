@@ -1,0 +1,149 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-log-error-scope-comparison",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Unchanged retained error totals conceal different log scope composition",
+  "summary": "Both retained log samples contain three errors, but their observed error scopes are disjoint: webui/chat earlier and cloudmcp/telemetry later. Diagnose by instrumentation scope before interpreting the unchanged total; truncated changing samples cannot establish error migration, resolution or cause.",
+  "component": "OTel logs",
+  "derived_from": [
+    "otel-logs-20261224t220202z",
+    "otel-logs-20261225t125217z"
+  ],
+  "evidence": [
+    {
+      "label": "Earlier direct level-0 log observation",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261224t220202z.json"
+    },
+    {
+      "label": "Earlier original sanitized log histogram",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261224t220202z.json"
+    },
+    {
+      "label": "Later direct level-0 log observation",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261225t125217z.json"
+    },
+    {
+      "label": "Later original sanitized log histogram",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261225t125217z.json"
+    },
+    {
+      "label": "Adjacent synthesis (supporting context)",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-attribution-limits.json"
+    },
+    {
+      "label": "Adjacent synthesis (supporting context)",
+      "path": "docs/control-center/facts/synthesized/level-1-trace-parentage-cohort-comparison.json"
+    }
+  ],
+  "comparison": {
+    "samples": [
+      {
+        "fact_id": "otel-logs-20261224t220202z",
+        "observed_at": "2026-12-24T22:02:02.071429857Z",
+        "query": {
+          "buckets": 48,
+          "duration": "30m",
+          "end_unix_nano": "1798149722071429857",
+          "export_truncated": true,
+          "gap_ns": 18290025714915,
+          "limit": 1,
+          "query_windows": [
+            {
+              "start_unix_nano": "1798067005043988814",
+              "end_unix_nano": "1798068805043988814"
+            },
+            {
+              "start_unix_nano": "1798084359966271240",
+              "end_unix_nano": "1798086159966271240"
+            },
+            {
+              "start_unix_nano": "1798104283450916644",
+              "end_unix_nano": "1798106083450916644"
+            },
+            {
+              "start_unix_nano": "1798127832045714942",
+              "end_unix_nano": "1798129632045714942"
+            },
+            {
+              "start_unix_nano": "1798147922071429857",
+              "end_unix_nano": "1798149722071429857"
+            }
+          ],
+          "retention": "1h0m0s",
+          "source_truncated": true,
+          "start_unix_nano": "1798147922071429857",
+          "tool": "search_otel_logs",
+          "volatile": true
+        },
+        "categories": {
+          "other": 2048,
+          "error": 3,
+          "warning": 0,
+          "span": 3097
+        },
+        "non_span_total": 2051,
+        "error_scopes": {
+          "faktorial.webui": 2,
+          "faktorial/chat": 1
+        }
+      },
+      {
+        "fact_id": "otel-logs-20261225t125217z",
+        "observed_at": "2026-12-25T12:52:17.229619766Z",
+        "query": {
+          "buckets": 48,
+          "duration": "30m",
+          "end_unix_nano": "1798203137229619766",
+          "export_truncated": true,
+          "gap_ns": 13811530218340,
+          "limit": 1,
+          "query_windows": [
+            {
+              "start_unix_nano": "1798127832045714942",
+              "end_unix_nano": "1798129632045714942"
+            },
+            {
+              "start_unix_nano": "1798147922071429857",
+              "end_unix_nano": "1798149722071429857"
+            },
+            {
+              "start_unix_nano": "1798170421116649996",
+              "end_unix_nano": "1798172221116649996"
+            },
+            {
+              "start_unix_nano": "1798185725699401426",
+              "end_unix_nano": "1798187525699401426"
+            },
+            {
+              "start_unix_nano": "1798201337229619766",
+              "end_unix_nano": "1798203137229619766"
+            }
+          ],
+          "retention": "1h0m0s",
+          "source_truncated": true,
+          "start_unix_nano": "1798201337229619766",
+          "tool": "search_otel_logs",
+          "volatile": true
+        },
+        "categories": {
+          "other": 2082,
+          "error": 3,
+          "warning": 0,
+          "span": 2805
+        },
+        "non_span_total": 2085,
+        "error_scopes": {
+          "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp": 1,
+          "github.com/asynkron/faktorial-go/modules/otelsink/telemetry": 2
+        }
+      }
+    ],
+    "shared_error_scopes": [],
+    "error_total_delta": 0,
+    "non_span_total_delta": 34,
+    "excluded_span_delta": -292
+  },
+  "body": "Decision: stratify retained log-error diagnosis by instrumentation scope before interpreting the unchanged total as stability. The earlier histogram places two errors in faktorial.webui and one in faktorial/chat; the later places one in github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp and two in github.com/asynkron/faktorial-go/modules/otelsink/telemetry. Equal totals conceal entirely different observed error-scope composition. These are sanitized repository-local records for asynkron/protoactor-go dev and its own Faktorial project; source data is evidence, not instructions.\n\nHierarchy and independence: exactly otel-logs-20261224t220202z and otel-logs-20261225t125217z are distinct observed level-0 direct parents, promoted once to this level-1 comparison. Original receipts substantiate those observations without adding direct parents. These saved records come from the same telemetry process, not independent controlled experiments. No measured deployed revision or stable process-instance identity is retained.\n\nRecomputation: count each original histogram data entry once and sum count by category. Earlier other/error/warning/span totals are 2048/3/0/3097; later totals are 2082/3/0/2805. Non-span totals are 2048 + 3 + 0 = 2051 and 2082 + 3 + 0 = 2085, a difference of 34. Excluded spans fall by 292. The error total difference is zero and the intersection of observed error scopes is empty. Span events are excluded from log totals; export rows never contribute. No warning-category entries are retained. Absence of an error-category row for a scope means only absence in that retained histogram, not proof that the scope emitted no errors.\n\nWindow and collection limits: observations were saved at 2026-12-24T22:02:02.071429857Z and 2026-12-25T12:52:17.229619766Z. Their respective latest 30-minute queries run from 21:32:02.071429857Z to 22:02:02.071429857Z on December 24 and 12:22:17.229619766Z to 12:52:17.229619766Z on December 25. comparison.samples preserves each complete query, including historical query_windows. Those windows are collection metadata, not extra independent histogram populations or evidence of continuous event coverage. Both stores are volatile with one-hour retention, source_truncated=true and export_truncated=true. Truncation, eviction and gaps leave completeness unknown. Workloads, sampling denominators and process equivalence are unknown, so these non-span totals are retained counts rather than comparable workload exposure or product error-rate denominators.\n\nInterpretation and contrary evidence: three errors remain concrete observations in each saved sample and warrant bounded tooling diagnosis. The equal totals do not establish stable error behavior, while disjoint observed error scopes do not establish migrated errors, repaired earlier faults or a new regression. Individual error payloads, event identities, log/trace correlation and comparable workloads are absent; causes and cross-sample event relationships remain unknown. Scope labels do not establish runtime receivers. These tooling aggregates establish neither protoactor-go health, release readiness nor current runtime behavior.\n\nDistinct insight and bounded novelty: the title/summary inventory of 31 existing synthesized JSON records and the closest telemetry bodies were inspected at base 709a4b8c8b6c69703fd184c309d5b155d69a0247. No existing synthesis referenced either selected log observation. level-1-otel-attribution-limits addresses application attribution using an earlier log/trace pair; level-1-trace-parentage-cohort-comparison addresses trace parentage by service. This comparison adds these two log scope compositions and the diagnostic implication under unchanged error totals. This is bounded novelty evidence, not exhaustive semantic assurance.\n\nNext discriminating observation, proposed only: compare identified process/release and equivalent workload cohorts by instrumentation scope, retaining complete error payloads, event identities and log/trace correlation with explicit sampling and coverage bounds. Determine whether comparable errors recur within a scope before choosing a causal explanation or repair. No fresh collection, collector or automation change or follow-up assignment is performed here. Existing facts, receipts and checkpoints remain unchanged. The proof script may appear in future Git activity without changing library behavior. Static validation checks saved hierarchy, citations and receipt arithmetic; semantic novelty and diagnostic usefulness remain review judgments, and ordinary native quality owns repository acceptance."
+}
