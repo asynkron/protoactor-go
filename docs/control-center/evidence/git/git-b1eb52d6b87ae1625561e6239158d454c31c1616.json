@@ -1,0 +1,366 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+  "through_inclusive": "b1eb52d6b87ae1625561e6239158d454c31c1616",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+      "committed_at": "2026-12-27T02:32:34Z",
+      "changes": [
+        {
+          "path": "actor/config.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "actor/config_opts.go",
+          "added": 3,
+          "deleted": 3
+        },
+        {
+          "path": "actor/mailbox.go",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "actor/mailbox_nil_test.go",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/custom-mailbox-envelopes.md",
+          "added": 11,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "a9f917d4bd1aba7e2331d0882834d30bf0ee5d36",
+      "committed_at": "2026-12-27T09:06:56Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 85,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 47,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/mailbox-nil-payloads.md",
+          "added": 74,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F10-US1.md",
+          "added": 46,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 109,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4975802de9d5f2d01bc47c1c3df984daf036c031",
+      "committed_at": "2026-12-27T12:10:07Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk460/validate_synthesis.py",
+          "added": 82,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "1a015aed368d7327006031313f6b5de4280080cc",
+      "committed_at": "2026-12-27T13:42:44Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk464/validate_synthesis.py",
+          "added": 82,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "e742fd1ec5d67ba476d4d76f5bc0c62b2f06218e",
+      "committed_at": "2026-12-27T15:19:59Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk470/validate_synthesis.py",
+          "added": 120,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "71e4fbc95df6e2e13c0fd80a4cb1f77fd46fd698",
+      "committed_at": "2026-12-27T16:55:59Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk477/validate_synthesis.py",
+          "added": 95,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "b7b0ba1654e08c45571fd93b5beca1ec9b3bcfca",
+      "committed_at": "2026-12-27T17:55:55Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/actor-incarnation-cleanup.md",
+          "added": 68,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 34,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 30,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F11-US1.md",
+          "added": 42,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 9,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 104,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "911fec44bc2fbcd9d0d047230d4eb1ca8db19eb1",
+      "committed_at": "2026-12-27T18:28:00Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk483/validate_synthesis.py",
+          "added": 95,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "77b0cf0d0b8fb3d450855c882164f88be62fdff0",
+      "committed_at": "2026-12-27T19:24:20Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 2,
+          "deleted": 1
+        },
+        {
+          "path": "actor/receive_timeout_test.go",
+          "added": 49,
+          "deleted": 1
+        },
+        {
+          "path": "docs/rules/README.md",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/message-envelope-classification.md",
+          "added": 13,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "111ad5b7706daa71e2b2430f3cc62d14509bd235",
+      "committed_at": "2026-12-27T20:13:36Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/actor-lifetime-context.md",
+          "added": 76,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 24,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F12-US1.md",
+          "added": 48,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 11,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 113,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "f6f43cc37f140ba9e44b0865ba0337f0d8b5f80c",
+      "committed_at": "2026-12-27T20:27:45Z",
+      "changes": [
+        {
+          "path": "examples/actor-inprocess-benchmark/go.mod",
+          "added": 5,
+          "deleted": 3
+        },
+        {
+          "path": "examples/actor-inprocess-benchmark/go.sum",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/actor-spawn-benchmark/go.sum",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "examples/remote-benchmark/go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "examples/remote-benchmark/go.sum",
+          "added": 2,
+          "deleted": 2
+        },
+        {
+          "path": "go.mod",
+          "added": 1,
+          "deleted": 1
+        },
+        {
+          "path": "go.sum",
+          "added": 2,
+          "deleted": 2
+        }
+      ]
+    },
+    {
+      "sha": "07491d1595aa5f8a10ab953593a59a8c5104f91f",
+      "committed_at": "2026-12-27T20:56:30Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk494/validate_synthesis.py",
+          "added": 108,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "79fb4ed88927025654f13988334afb8b54319bf1",
+      "committed_at": "2026-12-27T22:33:36Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk503/validate_synthesis.py",
+          "added": 128,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "c96fa9fab75440842f73a0ff450df51661cda9d3",
+      "committed_at": "2026-12-27T23:24:01Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 17,
+          "deleted": 36
+        }
+      ]
+    },
+    {
+      "sha": "61d869178eb106092a22c49a545ad8c5df1d68f5",
+      "committed_at": "2026-12-28T00:07:14Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk507/check_fact_synthesis.py",
+          "added": 126,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "af0fc722c1d3e10aa1d3879d9a77142ebbd3ede8",
+      "committed_at": "2026-12-28T00:56:22Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk511/validate_synthesis.py",
+          "added": 90,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4e840fd9cb4333f66445db9e7d3aa6e74c81b9c2",
+      "committed_at": "2026-12-28T01:54:12Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk513/validate_synthesis.py",
+          "added": 142,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "b1eb52d6b87ae1625561e6239158d454c31c1616",
+      "committed_at": "2026-12-28T02:22:27Z",
+      "changes": [
+        {
+          "path": "ROADMAP.md",
+          "added": 43,
+          "deleted": 11
+        }
+      ]
+    }
+  ]
+}
