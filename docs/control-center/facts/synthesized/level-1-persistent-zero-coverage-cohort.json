@@ -1,0 +1,179 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-persistent-zero-coverage-cohort",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Aggregate coverage gains leave the returned zero-coverage cohort unchanged",
+  "summary": "Covered lines rise from 11767/16301 to 11793/16308 and covered functions from 1194/1453 to 1197/1453, yet both snapshots return the same eight zero-covered paths, totaling 119 reported lines and 19 functions. Retain these observed gaps as candidates for contract-based review; aggregate gains do not demonstrate their closure, and the truncated rankings do not establish full membership or test adequacy.",
+  "component": "Test coverage",
+  "derived_from": [
+    "test-coverage-20261227t002233z",
+    "test-coverage-20261228t005609z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation published at ef85459a3e37fd84e93b005da6d30c94de0c38c4",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261227t002233z.json"
+    },
+    {
+      "label": "Original coverage receipt published at ef85459a3e37fd84e93b005da6d30c94de0c38c4",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261227t002233z.json"
+    },
+    {
+      "label": "Direct level-0 observation published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original coverage receipt published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    }
+  ],
+  "body": "Decision: retain the returned zero-coverage cohort as candidates for contract-based review despite positive aggregate gains. Before adding tests, identify each file's intended behavior and whether stronger deterministic coverage already protects that contract. Zero recorded coverage is a measured reporting gap, not proof of missing tests, defects or current runtime behavior. Raising a percentage alone is not a reason to prescribe tests.\n\nLineage and provenance: the distinct level-0 observations test-coverage-20261227t002233z and test-coverage-20261228t005609z are promoted exactly once to level 1. Both use the same get_project_health coverage collector, so these are distinct snapshots, not independent instrumentation or controlled experiments. At inspected task base 0d088d745b985d50bdafd4dc28c0513e1cd07c72, both raw facts and original receipts match their Git blobs at publication commits ef85459a3e37fd84e93b005da6d30c94de0c38c4 and 1876e903330b8fd49ac00cea5f7463485cc2410f respectively. Publication revisions preserve records. Measured source revisions f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c and e39bdf419976b007e0adfdba11b43fafaefc02f9 identify the coverage sources, not this task's acceptance, a running process or a deployed release. Coverage was generated at 2026-12-27T00:21:56Z and 2026-12-28T00:42:16Z; observations were collected at 2026-12-27T00:22:33.589713Z and 2026-12-28T00:56:09.1666774Z. Raw observation times, revisions, reported-file counts and rounded percentages agree with their receipts.\n\nContrary positive evidence: covered lines rise by 11793 - 11767 = 26 while reported lines rise by 16308 - 16301 = 7. Line coverage rises from 100 * 11767 / 16301 = 72.1857554751% to 100 * 11793 / 16308 = 72.3142016188%. Covered functions rise by 1197 - 1194 = 3 with 1453 reported functions in both receipts; function coverage rises from 82.1748107364% to 82.3812801101%. Percentages are rounded to ten decimal places. These are positive aggregate observations, not identified newly covered units or proof of improved testing of the same code.\n\nPersistent returned cohort: both data.ranked arrays contain the same eight paths in the same order with identical per-file counts: actor/middleware/logging.go (7 lines, 1 function), cluster/clusterproviders/zk/singleton.go (32, 4), cluster/grain_context.go (16, 4), cluster/member_status.go (3, 1), cluster/member_status_events.go (11, 2), cmd/benchmark-observation/main.go (28, 2), cmd/protoactor-analyzer/main.go (3, 1), and extensions/extensions.go (19, 4). Each reports zero covered lines and functions, state ok, partial=false and score 0. Their totals are 7 + 32 + 16 + 3 + 11 + 28 + 3 + 19 = 119 reported lines and 1 + 4 + 4 + 1 + 2 + 2 + 1 + 4 = 19 reported functions in each receipt. Aggregate gains therefore do not demonstrate closure of these observed gaps. Unchanged paths and counts across changing revisions do not establish unchanged source contents or explain why coverage is zero.\n\nCompleteness and comparability: both queries use lens coverage, view files, days=30, request UTC and limit=8. Both report truncated=true, root_partial=false, warning_count=0 and source/map state ok, with matching revision and current_revision within each receipt. The 210 reported-file count is unchanged, but data.total changes from 549 to 493; neither equality of reported-file counts nor the identical returned cohort establishes identical full membership. Only reported units contribute; missing denominators and full coverage membership remain unknown. The first eight ranked files cannot represent all files. The 30-day query horizon does not establish a common execution window, suite or environment. Execution identities, comparable conditions and causal explanations are unavailable in these retained receipts. The cohort can persist while other reported units improve; these records establish neither a defect nor correctness, full-suite gap closure, acceptance or release health.\n\nDistinct insight: level-1-coverage-population-comparison explains why rising numerators and changing denominators need not move coverage percentages together. Level-2-test-confidence-evidence explains the missing revision/execution/population linkage between coverage and quality outcomes. This comparison adds a localized decision: retain a repeatedly returned zero-coverage cohort for contract-based review even when both aggregate percentages rise. Neither closest conclusion makes that cohort decision. This novelty check covers the 22 existing synthesized JSON title/summary entries at the inspected base and the two closest coverage conclusions, not the full corpus.\n\nNext discriminating observation, proposed only: obtain revision-aligned per-file covered and total units with full reported membership, explicit quality execution identity, suite/configuration and environment, generation/finish times and retention limits, then inspect the intended contracts for these eight paths. This could distinguish persistence in comparable execution evidence from reporting, population or suite differences; review of real behavior and existing coverage is still needed before choosing tests. No fresh collection, collector/runtime repair, automation configuration or follow-up assignment is performed here. Existing observations, receipts, checkpoints and syntheses remain unchanged.",
+  "comparison": {
+    "snapshots": [
+      {
+        "fact_id": "test-coverage-20261227t002233z",
+        "publication_revision": "ef85459a3e37fd84e93b005da6d30c94de0c38c4",
+        "observed_at": "2026-12-27T00:22:33.589713Z",
+        "measurement_revision": "f99e1576eb8bc639f1de1eb14f1c25a8ebaa0f3c",
+        "coverage_generated_at": "2026-12-27T00:21:56Z",
+        "metrics": {
+          "functions_covered": 1194,
+          "functions_total": 1453,
+          "lines_covered": 11767,
+          "lines_total": 16301,
+          "reported_files": 210
+        },
+        "ranked_population_total": 549,
+        "days": 30,
+        "limit": 8,
+        "truncated": true
+      },
+      {
+        "fact_id": "test-coverage-20261228t005609z",
+        "publication_revision": "1876e903330b8fd49ac00cea5f7463485cc2410f",
+        "observed_at": "2026-12-28T00:56:09.1666774Z",
+        "measurement_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "coverage_generated_at": "2026-12-28T00:42:16Z",
+        "metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11793,
+          "lines_total": 16308,
+          "reported_files": 210
+        },
+        "ranked_population_total": 493,
+        "days": 30,
+        "limit": 8,
+        "truncated": true
+      }
+    ],
+    "aggregate_delta": {
+      "functions_covered": 3,
+      "functions_total": 0,
+      "lines_covered": 26,
+      "lines_total": 7,
+      "reported_files": 0
+    },
+    "aggregate_percentages": [
+      {
+        "lines": 72.1857554751,
+        "functions": 82.1748107364
+      },
+      {
+        "lines": 72.3142016188,
+        "functions": 82.3812801101
+      }
+    ],
+    "persistent_returned_cohort": [
+      {
+        "path": "actor/middleware/logging.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 7,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 32,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cluster/grain_context.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 16,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cluster/member_status.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cluster/member_status_events.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 11,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cmd/benchmark-observation/main.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 28,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "cmd/protoactor-analyzer/main.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        }
+      },
+      {
+        "path": "extensions/extensions.go",
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 19,
+          "reported_files": 1
+        }
+      }
+    ],
+    "persistent_cohort_totals_each": {
+      "lines_covered": 0,
+      "lines_total": 119,
+      "functions_covered": 0,
+      "functions_total": 19,
+      "reported_files": 8
+    }
+  }
+}
