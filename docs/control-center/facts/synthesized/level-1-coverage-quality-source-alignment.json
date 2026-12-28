@@ -1,0 +1,228 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-coverage-quality-source-alignment",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "title": "Same-revision quality success leaves reported coverage gaps open for contract review",
+  "summary": "Coverage at e39bdf419976b007e0adfdba11b43fafaefc02f9 aligns with passed main execution 13353, yet the eight returned paths retain zero covered units across 119 reported lines and 19 functions. Keep contract-based gap review open: source and timestamp alignment supplies positive evidence without proving shared execution, suite membership or test adequacy.",
+  "component": "Coverage and quality evidence",
+  "derived_from": [
+    "test-coverage-20261228t005609z",
+    "quality-20261228t034354z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original receipt published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Direct level-0 observation published at 432745964b4e720162e07e51400de89c15ab3c37",
+      "path": "docs/control-center/facts/raw/quality/quality-20261228t034354z.json"
+    },
+    {
+      "label": "Original receipt published at 432745964b4e720162e07e51400de89c15ab3c37",
+      "path": "docs/control-center/evidence/quality/quality-20261228t034354z.json"
+    },
+    {
+      "label": "Closest synthesis, novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    },
+    {
+      "label": "Closest synthesis, novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-1-persistent-zero-coverage-cohort.json"
+    },
+    {
+      "label": "Closest synthesis, novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-pass-architecture-review.json"
+    }
+  ],
+  "body": "Decision: keep contract-based review of the returned zero-coverage paths open alongside the positive evidence of a successful quality execution at the same measured source revision. Source alignment removes a revision mismatch; it does not demonstrate that the passed execution produced these coverage units or exercised their contracts. Before prescribing tests, inspect the intended behavior and existing deterministic coverage at the owning boundary. A zero reporting value establishes neither missing tests nor a product defect. This synthesis uses saved asynkron/protoactor-go dev observations from its own Faktorial project.\n\nHierarchy and immutable provenance: exactly test-coverage-20261228t005609z and quality-20261228t034354z are distinct direct level-0 inputs promoted once to level 1. Original receipts and nearby syntheses are supporting citations, not extra direct inputs. At inspected task base 3b8c9296c1915537c630a59c2d0a2a8c05014728, both raw facts and original receipts match the publication Git objects named in evidence: coverage 1876e903330b8fd49ac00cea5f7463485cc2410f and quality 432745964b4e720162e07e51400de89c15ab3c37. Publication commits preserve observations; measured revisions identify source, not a running process, release or current task acceptance. These different source types share collection infrastructure and repository history, not independent controlled experiments.\n\nExact source join: filtering the original quality data.runs by coverage source.revision e39bdf419976b007e0adfdba11b43fafaefc02f9 yields exactly record 13353: state pass, quality_outcome passed, population main, profile main-evidence, parser_status unknown. Coverage source and map revision/current_revision agree. Coverage generation is 2026-12-28T00:42:16Z and this execution finishes at 2026-12-28T00:42:16.146227Z. The timestamps share a UTC second, with different precision; this supports temporal alignment but supplies no shared execution identifier. Coverage was observed at 2026-12-28T00:56:09.1666774Z and quality at 2026-12-28T03:43:54.125592901Z. Collection times are separate from generation and finish times.\n\nCoverage arithmetic and contrary positive evidence: 100 * 11793 / 16308 = 72.3142016188% of reported lines and 100 * 1197 / 1453 = 82.3812801101% of reported functions, rounded to ten decimal places, across 210 reported files. These nonzero aggregates and the source-aligned pass are reassuring observations; a uniformly untested or failed-source characterization would ignore them. Yet the eight returned paths each report zero covered lines and functions: actor/middleware/logging.go (7 lines, 1 function), cluster/clusterproviders/zk/singleton.go (32, 4), cluster/grain_context.go (16, 4), cluster/member_status.go (3, 1), cluster/member_status_events.go (11, 2), cmd/benchmark-observation/main.go (28, 2), cmd/protoactor-analyzer/main.go (3, 1), extensions/extensions.go (19, 4). Totals are 7 + 32 + 16 + 3 + 11 + 28 + 3 + 19 = 119 reported lines and 1 + 4 + 4 + 1 + 2 + 2 + 1 + 4 = 19 reported functions. The pass cannot dismiss these candidates for behavioral contract review; the candidates cannot invalidate the reported pass.\n\nPopulation and attribution limits: coverage uses a 30-day query, view files and limit 8, with truncated true, root_partial false, warning_count 0 and source/map state ok. Its ranked population total 493 differs from the 210 files with reported coverage. Only reported units contribute; missing denominators and complete reported-file membership remain unknown. Eight ranked paths do not represent all files. Quality uses a three-day query with limit 50 across two pages, has_more false and deferred_runs 0. Its ten distinct new executions include nine passed outcomes and one quality_evidence_unavailable with state fail at another revision. Retain that contrary execution rather than erase it by selecting the match. The retained_main_boundary record 13291 is not another new execution; query total_count 51 is not 51 new runs. All ten parser statuses are unknown, parsed_runs is zero and failed_cases is null. Empty failure_signatures cannot establish zero failed cases, suite completeness or defect absence. Complete query pagination does not establish a complete historical or representative population. Timing samples are bounded to 65536 bytes and parent/child failure counts may overlap; durations establish no product latency contract. Matching revision and close timestamps leave shared execution, suite/configuration, environment and full coverage membership unavailable.\n\nDistinct insight: level-2-test-confidence-evidence correctly finds no shared measured revision in its older coverage and quality populations; this newer pair supplies an actual revision match without revising that historical conclusion. level-1-persistent-zero-coverage-cohort establishes repeated returned gaps despite aggregate gains; it does not join those gaps to a source-aligned quality pass. level-1-quality-pass-architecture-review joins quality to component structure, not coverage. Here the remaining evidence gap narrows from source mismatch to execution and unit-population linkage, while the review decision stays open. Novelty is bounded to the 27 synthesized JSON title/summary entries at the inspected base and these three closest bodies, not exhaustive semantic absence across the corpus. Existing facts remain unchanged.\n\nNext discriminating observation, proposed only: retain full per-file covered/total membership linked by an explicit native quality execution identity at this source revision, with parsed test results, attributed failures, suite/configuration, environment, generation/finish times and retention limits. Then inspect the intended contracts for the eight paths and existing owning-boundary coverage before selecting any repair. This would distinguish an execution-linked coverage population from same-source coincidence; even that linkage would not establish test adequacy, causation, runtime health or release readiness. No fresh collection, Go repair, collector/automation change, Canvas edit or follow-up assignment is performed.",
+  "comparison": {
+    "measured_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+    "publication_revisions": {
+      "test-coverage": "1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "quality": "432745964b4e720162e07e51400de89c15ab3c37"
+    },
+    "matching_quality_runs": [
+      {
+        "duration_ms": 216649,
+        "finished_at": "2026-12-28T00:42:16.146227Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13353,
+        "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "state": "pass"
+      }
+    ],
+    "coverage": {
+      "observed_at": "2026-12-28T00:56:09.1666774Z",
+      "query": {
+        "clock": "request UTC",
+        "days": 30,
+        "lens": "coverage",
+        "limit": 8,
+        "tool": "get_project_health",
+        "view": "files"
+      },
+      "source": {
+        "source": "Merged coverage",
+        "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "generated_at": "2026-12-28T00:42:16Z",
+        "state": "ok"
+      },
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "generated_at": "2026-12-28T00:37:55.885499078Z",
+        "state": "ok"
+      },
+      "metrics": {
+        "functions_covered": 1197,
+        "functions_total": 1453,
+        "lines_covered": 11793,
+        "lines_total": 16308,
+        "reported_files": 210
+      },
+      "percentages": {
+        "lines": 72.3142016188,
+        "functions": 82.3812801101
+      },
+      "ranked_population_total": 493,
+      "truncated": true,
+      "root_partial": false,
+      "warning_count": 0,
+      "returned_zero_cohort": [
+        {
+          "path": "actor/middleware/logging.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 7,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cluster/clusterproviders/zk/singleton.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 32,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cluster/grain_context.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 16,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cluster/member_status.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cluster/member_status_events.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 11,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cmd/benchmark-observation/main.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 28,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "cmd/protoactor-analyzer/main.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          }
+        },
+        {
+          "path": "extensions/extensions.go",
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 19,
+            "reported_files": 1
+          }
+        }
+      ],
+      "returned_zero_cohort_totals": {
+        "functions_covered": 0,
+        "functions_total": 19,
+        "lines_covered": 0,
+        "lines_total": 119,
+        "reported_files": 8
+      }
+    },
+    "quality_sample": {
+      "observed_at": "2026-12-28T03:43:54.125592901Z",
+      "query": {
+        "days": 3,
+        "deferred_runs": 0,
+        "has_more": false,
+        "limit": 50,
+        "pages": 2,
+        "timing_sample_bytes": 65536,
+        "tool": "faktorial_workspace_read_context",
+        "total_count": 51
+      },
+      "run_count": 10,
+      "outcomes": {
+        "passed": 9,
+        "quality_evidence_unavailable": 1
+      },
+      "parsed_runs": 0,
+      "failed_cases": null,
+      "failure_signatures": [],
+      "retained_main_boundary": {
+        "record_id": 13291,
+        "revision": "77b0cf0d0b8fb3d450855c882164f88be62fdff0",
+        "finished_at": "2026-12-27T19:51:41.538331Z",
+        "duration_ms": 560713
+      }
+    },
+    "linkage": {
+      "source_revision_match": true,
+      "shared_execution_identity": "unknown",
+      "suite_membership": "unknown",
+      "environment_identity": "unknown",
+      "full_reported_file_membership": "unknown"
+    }
+  }
+}
