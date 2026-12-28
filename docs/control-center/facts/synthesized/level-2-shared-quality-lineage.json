@@ -1,0 +1,127 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-shared-quality-lineage",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Architecture and coverage joins reuse one quality population",
+  "summary": "Two source-aligned domain joins descend from the same ten quality runs, not twenty executions or independent quality populations. Deduplicate shared ancestry and retain separate architecture relation review and coverage execution/unit linkage at their different measured revisions.",
+  "component": "Architecture, coverage and quality evidence",
+  "derived_from": [
+    "level-1-quality-pass-architecture-review",
+    "level-1-coverage-quality-source-alignment"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-pass-architecture-review.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-quality-source-alignment.json"
+    },
+    {
+      "label": "Original architecture receipt published at 1944e18617e40d7b3715c959e3937ca32d78ecad",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Original quality receipt published at 432745964b4e720162e07e51400de89c15ab3c37",
+      "path": "docs/control-center/evidence/quality/quality-20261228t034354z.json"
+    },
+    {
+      "label": "Original receipt published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original receipt published at 432745964b4e720162e07e51400de89c15ab3c37",
+      "path": "docs/control-center/evidence/quality/quality-20261228t034354z.json"
+    },
+    {
+      "label": "Novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    },
+    {
+      "label": "Novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-maintenance-triage-lenses.json"
+    }
+  ],
+  "body": "Decision: deduplicate quality ancestry before combining source-aligned evidence across the architecture and coverage review portfolio. Two level-1 facts reuse quality-20261228t034354z: their ten distinct quality records must not become twenty executions or two independent quality populations. Keep the two question-specific reviews open, without treating their separate source joins as independent corroboration or a single same-revision experiment.\n\nHierarchy: exactly level-1-quality-pass-architecture-review and level-1-coverage-quality-source-alignment are direct level-1 inputs, promoted once to level 2. Original receipts and novelty context are supporting citations, not additional direct lineage. Both parents resolve to the same level-0 quality observation. Their other parents are architecture-20261227t231717z and test-coverage-20261228t005609z. This uses saved asynkron/protoactor-go dev evidence only.\n\nThe original quality receipt yields ten unique record IDs: nine passed and one quality_evidence_unavailable with execution state fail. All parser statuses are unknown; zero parsed runs, failed_cases null and empty failure_signatures do not prove zero failed cases or complete suites. The retained boundary record 13291 is not another new execution. Query total_count 51 is not 51 new runs; the three-day query used limit 50 across two pages, has_more false, deferred_runs 0 and timing_sample_bytes 65536. Pagination completeness does not establish historical completeness or representativeness.\n\nFiltering those original runs by architecture snapshot.code_revision 79fb4ed88927025654f13988334afb8b54319bf1 yields passed records 13335 and 13336. Filtering by coverage source.revision e39bdf419976b007e0adfdba11b43fafaefc02f9 yields passed record 13353. These disjoint selected records are positive observations at different measured source revisions; they establish neither statistical independence nor one shared experimental population. Publication revisions in the receipt citations preserve observations: architecture 1944e18617e40d7b3715c959e3937ca32d78ecad, coverage 1876e903330b8fd49ac00cea5f7463485cc2410f and quality 432745964b4e720162e07e51400de89c15ab3c37. Publication identity must not replace measured source identity. Record 13342 at the architecture publication revision is not another match to its measured source.\n\nQuestion-specific consequence: architecture still needs complete dependency/relation identities, particularly examples, despite root score 93, actor 97 and the two passes. Its relation page is incomplete, examples scores 52, and returned edges have static support without observed support. Coverage still needs execution and reported-unit linkage despite nonzero aggregates and its source-aligned pass; the eight returned zero-covered paths contain 119 reported lines and 19 functions. Coverage is truncated with limit 8, not a census of reported files. Neither reuse of the quality receipt nor alignment repairs these distinct evidence gaps. Shared execution identity, suite membership, environment identity and full reported-file membership remain unknown.\n\nDistinct insight: level-2-test-confidence-evidence addresses older unaligned coverage and quality populations; its historical conclusion remains valid. level-2-maintenance-triage-lenses chooses between structural and file-maintenance rankings. The direct level-1 inputs each establish a source join within one domain. This synthesis adds the portfolio rule that counting domain conclusions cannot multiply their shared quality population, while their residual review questions must remain separate. Novelty is bounded to the Investigation inventory of 29 synthesized JSON summaries and the closest bodies rechecked in Build, not exhaustive semantic retrieval.\n\nNext discriminating review, proposed only: inspect complete architecture relation identities under retained source/spec/mapping provenance, and obtain coverage units tied to explicit quality execution, suite and environment identities for the coverage question. Combining conclusions would additionally require explicit population linkage; a second domain join alone supplies no independent quality sample. These records establish no defect, causation, runtime health, release readiness or current task acceptance. Existing historical facts, receipts, checkpoints and automation remain unchanged; no new collection, production repair, Canvas edit or follow-up assignment is performed.",
+  "comparison": {
+    "shared_ancestors": [
+      "quality-20261228t034354z"
+    ],
+    "distinct_quality_runs": 10,
+    "outcomes": {
+      "passed": 9,
+      "quality_evidence_unavailable": 1
+    },
+    "parser_status": "unknown",
+    "joins": {
+      "architecture": {
+        "measured_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+        "matching_quality_runs": [
+          {
+            "duration_ms": 204047,
+            "finished_at": "2026-12-27T22:54:58.415754Z",
+            "parser_status": "unknown",
+            "population": "main",
+            "profile": "main-evidence",
+            "quality_outcome": "passed",
+            "record_id": 13336,
+            "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "state": "pass"
+          },
+          {
+            "duration_ms": 221148,
+            "finished_at": "2026-12-27T22:42:12.866444Z",
+            "parser_status": "unknown",
+            "population": "main",
+            "profile": "main-evidence",
+            "quality_outcome": "passed",
+            "record_id": 13335,
+            "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "state": "pass"
+          }
+        ]
+      },
+      "test-coverage": {
+        "measured_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+        "matching_quality_runs": [
+          {
+            "duration_ms": 216649,
+            "finished_at": "2026-12-28T00:42:16.146227Z",
+            "parser_status": "unknown",
+            "population": "main",
+            "profile": "main-evidence",
+            "quality_outcome": "passed",
+            "record_id": 13353,
+            "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+            "state": "pass"
+          }
+        ]
+      }
+    },
+    "quality_query": {
+      "days": 3,
+      "deferred_runs": 0,
+      "has_more": false,
+      "limit": 50,
+      "pages": 2,
+      "timing_sample_bytes": 65536,
+      "tool": "faktorial_workspace_read_context",
+      "total_count": 51
+    },
+    "retained_main_boundary": {
+      "record_id": 13291,
+      "revision": "77b0cf0d0b8fb3d450855c882164f88be62fdff0",
+      "finished_at": "2026-12-27T19:51:41.538331Z",
+      "duration_ms": 560713
+    },
+    "linkage": {
+      "shared_execution_identity": "unknown",
+      "suite_membership": "unknown",
+      "environment_identity": "unknown",
+      "full_reported_file_membership": "unknown"
+    }
+  }
+}
