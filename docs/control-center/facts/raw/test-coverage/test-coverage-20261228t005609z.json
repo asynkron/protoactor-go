@@ -1,0 +1,24 @@
+{
+  "component": "Test coverage",
+  "evidence": [
+    {
+      "label": "Test coverage · 2026-12-28T00:56:09.1666774Z",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    }
+  ],
+  "id": "test-coverage-20261228t005609z",
+  "kind": "observation",
+  "level": 0,
+  "observation": {
+    "functions_percent": 82.38,
+    "lines_percent": 72.31,
+    "measurement_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+    "observed_at": "2026-12-28T00:56:09.1666774Z",
+    "reported_files": 210
+  },
+  "schema_version": "fact.v2",
+  "source_type": "test-coverage",
+  "state": "observed",
+  "summary": "210 files had merged coverage measurements. 72.31% of 16308 reported lines were covered. 82.38% of 1453 reported functions were covered.",
+  "title": "Test coverage · 2026-12-28 00:56 UTC"
+}
