@@ -1113,6 +1113,23 @@
         "path": "actor/root_context.go",
         "symbol": "RootContext.RequestFuture"
       }
+    },
+    {
+      "id": "actor-runtime:go:Context.ReenterAfter:Context.ReenterAfter",
+      "protocol": "go",
+      "method": "Context.ReenterAfter",
+      "path": "Context.ReenterAfter",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.ReenterAfter"
+      }
     }
   ]
 }

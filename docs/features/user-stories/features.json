@@ -1382,6 +1382,135 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F14",
+      "document": "docs/features/reenter-after.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Resume future work on the registering actor instance's mailbox with its original message context, without running retired-instance callbacks on a replacement.",
+        "current_limitations": "Call only from an actor turn with a future created by this package. Registration captures message/envelope references, not deep snapshots. Custom futures, callback errors/panics and remote transport are outside mapped behavior coverage. Inspected test source is not execution evidence.",
+        "entry_points": [
+          "actor-runtime:go:Context.ReenterAfter:Context.ReenterAfter"
+        ],
+        "failure_behavior": "Callbacks are discarded once their owner begins stopping or restarting, including queued completions and late replies; discarding does not cancel the future.",
+        "recovery": "Register new work on the replacement actor's own turns. Manage future timeouts and external work cancellation separately.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/context.go",
+          "actor/actor_context.go",
+          "actor/messages.go",
+          "actor/future.go"
+        ],
+        "principal_states": [
+          "registered on a live actor turn",
+          "future completion queues a mailbox continuation",
+          "live matching incarnation dispatches with registration context",
+          "stopping/restarting or mismatched incarnation discards callback",
+          "replacement registers its own work"
+        ],
+        "outcome_signals": [
+          "One live callback observes the original message, sender and headers on a later mailbox turn.",
+          "An occupied mailbox delays callback execution.",
+          "Old callbacks do not run after restart, stop, PID reuse or during teardown; fresh replacement registrations succeed."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F14-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F14-US1",
+          "title": "Resume future work only on its registering actor instance",
+          "role": "actor application developer",
+          "action": "Register a future continuation on an actor turn and resume processing through that instance's mailbox.",
+          "benefit": "Resume future work on the registering actor instance's mailbox with its original message context, without running retired-instance callbacks on a replacement.",
+          "status": "current",
+          "preconditions": [
+            "Call Context.ReenterAfter on an actor turn.",
+            "Use a future created by the actor package; keep mutable actor state confined to the mailbox."
+          ],
+          "flow": [
+            "Call Context.ReenterAfter with a pending or already-completed package future and a callback.",
+            "The runtime captures the registering message/envelope and incarnation.",
+            "Future completion queues a system continuation; even an already-completed future does not invoke the actor callback inline.",
+            "At mailbox dispatch, only a live matching incarnation runs the callback with the original message, sender and headers and the future result/error.",
+            "Stop/restart processing retires that owner. Any successful replacement registers its own continuations; old callbacks are discarded."
+          ],
+          "variants": [
+            "Pending and already-completed futures both use later mailbox dispatch.",
+            "A delayed reply, queued completion, child-blocked teardown or stopped-name reuse cannot transfer ownership to a replacement."
+          ],
+          "expected_outcome": "Resume future work on the registering actor instance's mailbox with its original message context, without running retired-instance callbacks on a replacement.",
+          "failure_behavior": "Callbacks are discarded once their owner begins stopping or restarting, including queued completions and late replies; discarding does not cancel the future.",
+          "recovery": "Register new work on the replacement actor's own turns. Manage future timeouts and external work cancellation separately.",
+          "entry_point_refs": [
+            "actor-runtime:go:Context.ReenterAfter:Context.ReenterAfter"
+          ],
+          "source_anchors": [
+            "actor/context.go",
+            "actor/actor_context.go",
+            "actor/messages.go",
+            "actor/future.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterLiveFuture",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Pending and already-completed futures each invoke exactly one later-mailbox callback with the original message, sender and header, result, and response routing. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterLiveCallbackWaitsForMailbox",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Completing a pending future cannot bypass an occupied Receive turn; the callback runs after release with registration context. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterLateReplyAfterRestart",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A delayed reply after same-PID replacement invokes no old callback; a fresh replacement registration succeeds. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterQueuedAcrossRestart",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A completion queued behind Restart cannot outlive its registering instance; fresh replacement work succeeds. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterQueuedAcrossStop",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A completion queued behind Stop invokes no callback after termination. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterLateReplyAfterPIDReuse",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Reusing a stopped actor's name does not transfer its late callback to the new process; fresh work succeeds. Source inspected; no execution claimed."
+            },
+            {
+              "path": "actor/reenter_after_lifetime_test.go",
+              "name": "TestReenterAfterCompletionDuringTeardown",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Completion during child-blocked stop or restart invokes no retired callback; fresh registration succeeds after replacement. Source inspected; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
