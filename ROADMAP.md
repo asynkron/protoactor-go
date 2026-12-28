@@ -1,15 +1,16 @@
 # Project roadmap
 
-Updated 2026-12-27. This is a dated view of existing Proto.Actor Go work,
+Updated 2026-12-28. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. Current task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
 obtained in that refresh. The Dec 25 correction below refreshes only cancellation
 priority intent and fk185's owning task state. The Dec 27 correction refreshes
-only clock/mailbox groundwork and gh1250's owning task state; other entries
-retain their dates.
+only clock/mailbox groundwork and gh1250's owning task state. The Dec 28 correction
+refreshes event assertions, reply metadata, actor-aware analysis, gh1250 and the
+listed unresolved local work; other entries retain their dates.
 
-## Now — 2026-12-27
+## Now — 2026-12-28
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -17,7 +18,31 @@ overview dated Dec 24 proposes controlling the clock and observing the mailbox,
 holding a reply until the replacement actor starts, and fixing stale callbacks.
 Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
-owners remain open. Progress on individual tasks does not establish phase completion.
+owners remain open in the saved proposal. The dated corrections below record
+completed individual owners without establishing phase completion.
+
+**Event assertions, reply metadata and actor-aware analysis completed —
+2026-12-28 status correction.** Owning Faktorial `get_task` reads on Dec 28
+report these individual capabilities as closed/done:
+
+- [Test-scoped event assertions with subscription cleanup (fk186)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk186),
+  recorded merge `e21061ec908c10431f2addf0376186ba52a00dc4`.
+- [Opt-in reply headers preserving Future.Result payloads (fk187)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk187),
+  recorded merge `047eed569748436ced0dd613c1639c5b042380d7`.
+- [Actor-aware analysis of self stop/poison future waits in Receive (fk188)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk188),
+  recorded merge `bb6993e50b48a4ef9669bbe13c7aef95f4fcd741`.
+
+These effective lifecycle records supersede wording that treats those three
+capabilities as remaining proposal work. Product Info still has the unchanged
+overview and Phase 1 proposal at revision 59, version
+`2b0f3d24-32ca-44be-8109-11f612f9c6ea`, confirmed on Dec 28. The proposed sequence
+and Dec 25 cancellation deferral remain in place. Individual completion does
+not declare Phase 1 acceptance, promote Phase 2 or establish release readiness.
+These reads do not load live provider PR status or claim fresh execution.
+Request-header propagation
+[gh1250](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/gh1250)
+still reports open in the Dec 28 owning API read and remains independent of the
+completed reply metadata API.
 
 **Clock and mailbox groundwork completed — 2026-12-27 status correction.**
 Fresh owning Faktorial `get_task` reads on Dec 27 report both
@@ -25,16 +50,16 @@ Fresh owning Faktorial `get_task` reads on Dec 27 report both
 and [TestKit mailbox barriers and assertions (fk183)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk183)
 as closed/done, with recorded merges `282e55fd81a77484556ae27cbf3f8c04e0b2e178`
 and `8162e13c87ec212b08db56238a86f1fd6e6d958e`, respectively.
-This corrects the saved proposal's untouched starting-work wording; remaining
-Phase 1 work stays a proposal, with cancellation deferred below. It does not
-declare Phase 1 complete, promote Phase 2, establish current release readiness
+This corrects the saved proposal's untouched starting-work wording; the Phase 1
+sequence stays a proposal, subject to the Dec 28 correction above and cancellation
+deferral below. It does not declare Phase 1 complete, promote Phase 2, establish current release readiness
 or claim newly executed acceptance. Live provider PR status was not loaded by
 these task reads. Product Info remains at canvas revision 59, version
 `2b0f3d24-32ca-44be-8109-11f612f9c6ea`, with the saved overview and Phase 1
 proposal unchanged. Related request-header propagation
 [gh1250](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/gh1250)
 still reports open in the Dec 27 owning API read and remains independent of
-the proposed reply metadata API.
+the reply metadata API, whose completion is recorded in the Dec 28 correction.
 
 **Actor-lifetime cancellation deferred.** The newer Dec 25
 [saved Product Info note](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -73,8 +98,9 @@ establish that the previously implemented API was removed.
   Recorded closure and authorization do not independently establish delivery,
   provider merge, or passing quality.
 
-The remaining published proposal, with the Dec 25 cancellation deferral above,
-supersedes the completed 2026-12-23 Now snapshot as the documented focus.
+The published proposal, with the dated completion corrections and Dec 25
+cancellation deferral above, supersedes the completed 2026-12-23 Now snapshot
+as the documented focus.
 Existing owners are linked rather than replaced or duplicated;
 this refresh creates no new commitment. The prior delivery history remains below.
 
@@ -149,6 +175,12 @@ concurrent actor runtime; this entry does not authorize production adoption.
   now reports closed/done, superseding the investigation's unresolved
   conflict-resolution snapshot. This status refresh does not promote profiling
   into a new Now/Next priority or independently claim provider merge or quality.
+- Unresolved local work — Dec 28 owning `get_task` reads still report
+  [fact synthesis (fk513)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk513),
+  [Main analysis failure notice (fk515)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk515)
+  and [architecture proposal correction (fk516)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk516)
+  as open. These existing owners remain visible as current-work context; their
+  activity does not select a new Now/Next commitment or prove completion.
 - Recent Build updates provide limited retrospective evidence:
   [gh755, 2026-12-23 08:07 UTC](https://github.com/asynkron/protoactor-go/issues/755#issuecomment-7984903345)
   reports a service-port conflict repair;
