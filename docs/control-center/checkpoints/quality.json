@@ -1,9 +1,9 @@
 {
   "cursor": {
-    "record_id": 13409
+    "record_id": 13470
   },
-  "fact_id": "quality-20261228t101835z",
-  "observed_at": "2026-12-28T10:18:35.831868202Z",
+  "fact_id": "quality-20261228t164635z",
+  "observed_at": "2026-12-28T16:46:35.397021603Z",
   "schema_version": "quality.v1",
   "source": "quality"
 }
