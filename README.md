@@ -298,92 +298,47 @@ func main() {
 
 ## Networking / Remoting
 
-Proto Actor's networking layer is built as a thin wrapper ontop of gRPC and message serialization is built on Protocol
-Buffers<br/>
+Proto Actor uses gRPC for remoting and Protocol Buffers for message serialization.
+The [remote-header example](examples/remote-header) demonstrates a two-node ping/pong
+exchange with a message header. Both nodes create an actor system and start its
+remoting extension with `remote.NewRemote(system, cfg)` and `r.Start()`. See
+[node1](examples/remote-header/node1/main.go),
+[node2](examples/remote-header/node2/main.go), and the
+[message contracts](examples/remote-header/messages/protos.proto) for the complete source.
 
-### Example
+Use Go 1.26.0 or later, as required by the
+[example module](examples/remote-header/go.mod), and keep loopback ports 8080 and
+8081 free. The example has its own Go module; its `replace` directive uses the
+Proto.Actor source in this checkout.
 
-#### Node 1
+In the first terminal, start node2 from the repository root:
 
-```go
-type MyActor struct {
-    count int
-}
-
-func (state *MyActor) Receive(context actor.Context) {
-    switch context.Message().(type) {
-    case *messages.Response:
-        state.count++
-        fmt.Println(state.count)
-    }
-}
-
-func main() {
-    remote.Start("localhost:8090")
-
-    context := actor.EmptyRootContext
-    props := actor.PropsFromProducer(func() actor.Actor { return &MyActor{} })
-    pid, _ := context.Spawn(props)
-    message := &messages.Echo{Message: "hej", Sender: pid}
-
-    // this is to spawn remote actor we want to communicate with
-    spawnResponse, _ := remote.SpawnNamed("localhost:8091", "myactor", "hello", time.Second)
-
-    // get spawned PID
-    spawnedPID := spawnResponse.Pid
-    for i := 0; i < 10; i++ {
-        context.Send(spawnedPID, message)
-    }
-
-    console.ReadLine()
-}
+```sh
+cd examples/remote-header
+go run ./node2
 ```
 
-#### Node 2
+Node2 listens on `127.0.0.1:8080` and spawns the actor named `remote`. Wait for
+its server startup log before starting node1. In a second terminal, also starting
+from the repository root:
 
-```go
-type MyActor struct{}
-
-func (*MyActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case *messages.Echo:
-        context.Send(msg.Sender, &messages.Response{
-            SomeValue: "result",
-        })
-    }
-}
-
-func main() {
-    remote.Start("localhost:8091")
-
-    // register a name for our local actor so that it can be spawned remotely
-    remote.Register("hello", actor.PropsFromProducer(func() actor.Actor { return &MyActor{} }))
-    console.ReadLine()
-}
+```sh
+cd examples/remote-header
+go run ./node1
 ```
 
-### Message Contracts
+Node1 listens on `127.0.0.1:8081`, sends its actor PID to node2 in a
+`StartRemote` request, then sends a `Ping`. Node2 replies with a `Pong` carrying
+`test_header=header_from_node2`. Node1 logs
+`Receive pong message with header:header_from_node2`. Wait for that message, then
+press Enter in each terminal to exit.
 
-```proto
-syntax = "proto3";
-package messages;
-import "actor.proto"; // we need to import actor.proto, so our messages can include PID's
+This is standalone remoting on trusted loopback, using the default plaintext
+transport without authentication. Cluster members and clients require remoting
+authentication; see the [cluster remoting security guide](docs/security/cluster-remoting.md)
+for authentication, transport security, and trust requirements.
 
-// this is the message the actor on node 1 will send to the remote actor on node 2
-message Echo {
-  actor.PID Sender = 1; // this is the PID the remote actor should reply to
-  string Message = 2;
-}
-
-// this is the message the remote actor should reply with
-message Response {
-  string SomeValue = 1;
-}
-```
-
-Notice: use `--go_out=. --go_opt=paths=source_relative` (`google.golang.org/protobuf`) when generating proto code.
-
-For more examples, see the example folder in this repository.
+For more examples, see the [examples directory](examples).
 
 ## Contributors
 
