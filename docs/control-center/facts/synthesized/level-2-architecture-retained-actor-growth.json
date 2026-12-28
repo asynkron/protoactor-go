@@ -1,0 +1,273 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-architecture-retained-actor-growth",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Root count reversal leaves reported actor growth at the three-observation endpoint",
+  "summary": "Across three saved architecture observations, root dependencies/relations finish +3/+18 while actor finishes +13/+28; files finish -57 at root and +1 in actor. The later root contraction does not unwind reported actor growth. Retain the actor inspection candidate until dependency identities and coverage are reconciled.",
+  "component": "Architecture",
+  "derived_from": [
+    "level-1-architecture-growth-concentration",
+    "level-1-architecture-count-comparability"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-growth-concentration.json"
+    },
+    {
+      "label": "Direct level-1 comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-count-comparability.json"
+    },
+    {
+      "label": "Underlying level-0 observation published at b90c5054808d6b6cd522e6a22611915d09cddd3d",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Original receipt published at b90c5054808d6b6cd522e6a22611915d09cddd3d",
+      "path": "docs/control-center/evidence/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Underlying level-0 observation published at 612143e1687ac077b11fc43f4156503827ca23e7",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t024733z.json"
+    },
+    {
+      "label": "Original receipt published at 612143e1687ac077b11fc43f4156503827ca23e7",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"
+    },
+    {
+      "label": "Underlying level-0 observation published at 1944e18617e40d7b3715c959e3937ca32d78ecad",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Original receipt published at 1944e18617e40d7b3715c959e3937ca32d78ecad",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Closest earlier synthesis, context only",
+      "path": "docs/control-center/facts/synthesized/level-2-change-activity-structural-review.json"
+    }
+  ],
+  "comparison": {
+    "observations": [
+      {
+        "fact_id": "architecture-20261226t061123z",
+        "publication_revision": "b90c5054808d6b6cd522e6a22611915d09cddd3d",
+        "observed_at": "2026-12-26T06:11:23.0202146Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "snapshot": {
+          "code_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "mapping_revision": "29dfa983ff08fc9da49c3b06e1b2ed8444c2e36e33f085665874dd45c65525f2:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-26T05:42:14.06841077Z",
+          "observed_state": "available",
+          "observed_span_count": 1714
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "current_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "generated_at": "2026-12-26T05:42:14.06841077Z",
+          "state": "ok"
+        },
+        "root": {
+          "internal_dependencies": 230,
+          "model_relations": 421,
+          "production_files": 549
+        },
+        "actor": {
+          "internal_dependencies": 64,
+          "model_relations": 160,
+          "production_files": 123
+        },
+        "root_score": 93,
+        "actor_score": 97,
+        "coverage": {
+          "state": "ok",
+          "total": 23,
+          "traversal_complete": true,
+          "page_complete": false,
+          "root_partial": false,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      },
+      {
+        "fact_id": "architecture-20261227t024733z",
+        "publication_revision": "612143e1687ac077b11fc43f4156503827ca23e7",
+        "observed_at": "2026-12-27T02:47:33.464597Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "snapshot": {
+          "code_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "mapping_revision": "53127c55510d642efcd439d93b579b08b93d14aae81164d5e2194bf832cfc341:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-27T02:37:40.417808811Z",
+          "observed_state": "available",
+          "observed_span_count": 1617
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "current_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "generated_at": "2026-12-27T02:37:40.417808811Z",
+          "state": "ok"
+        },
+        "root": {
+          "internal_dependencies": 243,
+          "model_relations": 448,
+          "production_files": 550
+        },
+        "actor": {
+          "internal_dependencies": 77,
+          "model_relations": 187,
+          "production_files": 124
+        },
+        "root_score": 93,
+        "actor_score": 97,
+        "coverage": {
+          "state": "incomplete",
+          "total": 23,
+          "traversal_complete": false,
+          "page_complete": false,
+          "root_partial": false,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      },
+      {
+        "fact_id": "architecture-20261227t231717z",
+        "publication_revision": "1944e18617e40d7b3715c959e3937ca32d78ecad",
+        "observed_at": "2026-12-27T23:17:17.9091218Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "snapshot": {
+          "code_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "mapping_revision": "ee907874f75c96d2ad442094601137aae96dff46b65377dcfc4670c212b7c252:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "observed_state": "available",
+          "observed_span_count": 0
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "state": "ok"
+        },
+        "root": {
+          "internal_dependencies": 233,
+          "model_relations": 439,
+          "production_files": 492
+        },
+        "actor": {
+          "internal_dependencies": 77,
+          "model_relations": 188,
+          "production_files": 124
+        },
+        "root_score": 93,
+        "actor_score": 97,
+        "coverage": {
+          "state": "ok",
+          "total": 24,
+          "traversal_complete": true,
+          "page_complete": false,
+          "root_partial": false,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      }
+    ],
+    "interval_deltas": [
+      {
+        "root": {
+          "internal_dependencies": 13,
+          "model_relations": 27,
+          "production_files": 1
+        },
+        "actor": {
+          "internal_dependencies": 13,
+          "model_relations": 27,
+          "production_files": 1
+        }
+      },
+      {
+        "root": {
+          "internal_dependencies": -10,
+          "model_relations": -9,
+          "production_files": -58
+        },
+        "actor": {
+          "internal_dependencies": 0,
+          "model_relations": 1,
+          "production_files": 0
+        }
+      }
+    ],
+    "endpoint_delta": {
+      "root": {
+        "internal_dependencies": 3,
+        "model_relations": 18,
+        "production_files": -57
+      },
+      "actor": {
+        "internal_dependencies": 13,
+        "model_relations": 28,
+        "production_files": 1
+      }
+    },
+    "shared_observation": "architecture-20261227t024733z"
+  },
+  "body": "Decision: keep actor's earlier dependency-growth inspection candidate open when reporting the later reversal in root counts. Ask whether the actor differences from the earliest to the latest observation survive reconciliation of dependency identities, source and mapping changes, and coverage. A root contraction alone cannot answer that endpoint question. This is a maintenance inspection priority, not an instruction to repair a presumed defect. The synthesis uses only sanitized asynkron/protoactor-go dev records from its own Faktorial project.\n\nHierarchy and novelty: exactly level-1-architecture-growth-concentration and level-1-architecture-count-comparability are direct inputs, raised once from level 1 to level 2. They share architecture-20261227t024733z, which appears once in comparison.observations. These are overlapping comparisons from the same collection process, not independent experiments or four independent observations. The first input covers growth in the first interval; the second already covers later root contraction and component inspection. This synthesis adds the deduplicated three-observation endpoint: the later contraction leaves all 13 reported actor dependency gains, all 27 earlier relation gains and one further relation at the endpoint, even though root net growth is much smaller. level-2-change-activity-structural-review separates earlier Git activity from architecture inspection; it does not calculate this architecture endpoint. The additional decision is to assess the retained actor differences against the earliest baseline before using a root reversal to retire the earlier growth question.\n\nArithmetic from original receipts, in dependency/relation/file order: root observations are 230/421/549, 243/448/550 and 233/439/492; actor observations are 64/160/123, 77/187/124 and 77/188/124. First-interval root and actor deltas are each +13/+27/+1. Second-interval root deltas are -10/-9/-58 and actor deltas are 0/+1/0. Endpoint root deltas are 233 - 230 = +3 dependencies, 439 - 421 = +18 relations and 492 - 549 = -57 files; actor deltas are 77 - 64 = +13, 188 - 160 = +28 and 124 - 123 = +1. Adjacent differences telescope through the shared middle observation; they do not represent independent corroboration. Root and ranked component aggregates are not assumed additive. These are reported metrics, not identified source dependency additions, retention of particular edges, or a continuous trend.\n\nProvenance: comparison.observations retains the original observation times, immutable receipt publication revisions, measured snapshot code/spec/mapping identities, generation times, map identities and query. The observations were collected on December 26 at 06:11:23.0202146Z, December 27 at 02:47:33.464597Z and December 27 at 23:17:17.9091218Z. Measured code revisions are respectively 9f6f978a6281b34a659f9a79f1feea89b543a3b6, 5d532026dcedb45876f33fc51cd9726db1ee4dee and 79fb4ed88927025654f13988334afb8b54319bf1. Mapping revisions differ each time; spec revision remains equal. Map revision/current_revision matches each measured code revision with map.state=ok. Publication commits identify saved records, not measured source or running processes. Existing facts, receipts, checkpoints and proofs remain unchanged.\n\nComparability and contrary evidence: traversal_complete changes true/false/true and data.state changes ok/incomplete/ok; the middle partial traversal is a lower bound. Ranked totals change 23/23/24, with scripts added in the last receipt. Root scores stay 93/93/93 and actor scores stay 97/97/97, opposing uniform deterioration. The later root count reduction and completed traversal are positive recorded signals, but neither proves structural improvement. Per-entry partial states, root_partial=false, truncated=false, zero warnings, fresh map state, traversal completeness and relation pagination describe different boundaries. All three relation pages have page_complete=false. Source, mapping and population changes are not causally isolated; the endpoint does not identify which dependencies changed or why.\n\nSampling, runtime and acceptance limits: all queries use architecture lens, children view, request UTC clock, days=30 and limit 50; depth-1 diagrams exclude tests with limit 50. Each returned relation page has 50 static-supported edges and zero observed-supported edges. Snapshot observed_state is available throughout, while observed_span_count is 1714/1617/0. Static and observed evidence can overlap. Zero observations on incomplete pages cannot prove unused dependencies or absence of runtime calls. Neither available status, span counts nor the 30-day horizon provides a representative workload or sampling denominator. These saved aggregates establish no runtime receiver, process revision, deployment/release identity, runtime health, release readiness, regression, defect absence or current task acceptance.\n\nNext discriminating observation, proposed only: align source/spec/mapping provenance and ranked population, obtain complete actor/root dependency and relation identities across the endpoint, and determine whether actor's reported gains persist after coverage reconciliation before selecting a maintenance repair. Runtime conclusions would additionally need identified process/release and representative workload evidence. No fresh collection, collector or automation change, Canvas edit, Go runtime/API change or follow-up assignment is performed here. Static validation checks hierarchy, citations and saved arithmetic; semantic novelty and the inspection implication remain review judgments."
+}
