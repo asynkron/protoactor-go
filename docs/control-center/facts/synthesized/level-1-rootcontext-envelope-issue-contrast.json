@@ -1,0 +1,22 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-rootcontext-envelope-issue-contrast",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "RootContext envelope reports have distinct outcomes",
+  "summary": "At the 2026-12-24 snapshot, a RootContext request-header question remained open while a separate middleware envelope report was closed with an associated PR merged into dev.",
+  "component": "GitHub issues",
+  "derived_from": ["github-issue-1250", "github-issue-1327"],
+  "evidence": [
+    {"label": "Issue #1250 fact", "path": "docs/control-center/facts/raw/github-issues/github-issue-1250.json"},
+    {"label": "2025 issue record #1250", "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"},
+    {"label": "Issue #1327 fact", "path": "docs/control-center/facts/raw/github-issues/github-issue-1327.json"},
+    {"label": "2026 issue record #1327", "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"},
+    {"label": "PR #1356 fact", "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json"},
+    {"label": "2026 PR record #1356", "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"},
+    {"label": "Backlog comparison", "path": "docs/control-center/facts/synthesized/level-2-request-header-backlog-cohort.json"},
+    {"label": "Collection scope and limits", "path": "docs/control-center/github-history.md"}
+  ],
+  "body": "At the 2026-12-24T13:58:42Z collection horizon, issue #1250 was open and asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes; its record listed no related PRs. Issue #1327 described an EndpointWriter panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. It was closed as completed and associated with PR #1356, which the retained PR record says merged into dev on 2026-12-23 with merge commit d965557ede89e2ca2a5cb2453335406b95bf086f.\n\nThese reports concern different questions at a common RootContext envelope boundary. Their overlap does not establish a shared cause, and the separate merge does not answer #1250. Both records come from the same collection process, not independent experimental corroboration. The snapshot omitted issue bodies, comment text and patches; current runtime behavior, release status and the answer to #1250 remain unknown. GitHub closure and a merge into dev do not establish a released capability or runtime success."
+}
