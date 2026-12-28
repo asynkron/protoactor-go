@@ -395,14 +395,10 @@ func (ctx *actorContext) sendUserMessage(pid *PID, message interface{}) {
 	}
 }
 
+// Request preserves an enveloped payload and copies its headers, replacing its
+// sender with this actor so replies return here without mutating the input.
 func (ctx *actorContext) Request(pid *PID, message interface{}) {
-	env := &MessageEnvelope{
-		Header:  nil,
-		Message: message,
-		Sender:  ctx.Self(),
-	}
-
-	ctx.sendUserMessage(pid, env)
+	ctx.sendUserMessage(pid, requestEnvelope(message, ctx.Self()))
 }
 
 // RequestWithCustomSender preserves an enveloped payload and copies its headers,

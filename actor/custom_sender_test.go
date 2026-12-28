@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestRequestWithCustomSender_Delivery(t *testing.T) {
-	for _, dispatch := range []string{"root", "actor"} {
+func TestRequest_Delivery(t *testing.T) {
+	for _, dispatch := range []string{"root custom sender", "actor custom sender", "actor self"} {
 		for _, test := range []struct {
 			name       string
 			wrapped    bool
@@ -21,6 +21,9 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 			{name: "middleware", wrapped: true, middleware: true},
 			{name: "nil sender", wrapped: true, nilSender: true},
 		} {
+			if dispatch == "actor self" && test.nilSender {
+				continue // Request always uses the requesting actor as sender.
+			}
 			t.Run(dispatch+"/"+test.name, func(t *testing.T) {
 				sys := NewActorSystem()
 				defer sys.Shutdown()
@@ -56,6 +59,7 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 					reply = NewFuture(sys, testTimeout)
 					sender = reply.PID()
 				}
+				expectedSender := sender
 
 				intercepted := make(chan observation, 1)
 				middleware := func(next SenderFunc) SenderFunc {
@@ -65,7 +69,7 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 						next(ctx, target, envelope)
 					}
 				}
-				if dispatch == "root" {
+				if dispatch == "root custom sender" {
 					root := sys.Root.Copy()
 					if test.middleware {
 						root.WithSenderMiddleware(middleware)
@@ -74,7 +78,14 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 				} else {
 					props := PropsFromFunc(func(ctx Context) {
 						if ctx.Message() == "dispatch" {
+							if dispatch == "actor self" {
+								ctx.Request(receiver, message)
+								return
+							}
 							ctx.RequestWithCustomSender(receiver, message, sender)
+						} else if dispatch == "actor self" && ctx.Message() == payload {
+							// Complete only after Respond reaches the requesting actor.
+							sys.Root.Send(reply.PID(), ctx.Message())
 						}
 					})
 					if test.middleware {
@@ -82,6 +93,9 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 					}
 					requester := sys.Root.Spawn(props)
 					defer func() { _ = sys.Root.StopFuture(requester).Wait() }()
+					if dispatch == "actor self" {
+						expectedSender = requester
+					}
 					sys.Root.Send(requester, "dispatch")
 				}
 
@@ -90,10 +104,10 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 				select {
 				case received = <-delivered:
 				case <-time.After(testTimeout):
-					t.Fatal("custom-sender request was not delivered")
+					t.Fatal("request was not delivered")
 				}
 				assert.Same(t, payload, received.message)
-				assert.Same(t, sender, received.sender)
+				assert.Same(t, expectedSender, received.sender)
 				expectedHeaders := map[string]string{}
 				if test.wrapped {
 					expectedHeaders["request-id"] = "42"
@@ -106,7 +120,7 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 						t.Fatal("sender middleware did not observe the request")
 					}
 					assert.Same(t, payload, observed.message)
-					assert.Same(t, sender, observed.sender)
+					assert.Same(t, expectedSender, observed.sender)
 					assert.Equal(t, expectedHeaders, observed.headers)
 					expectedHeaders["request-id"] = "middleware"
 				}
@@ -114,7 +128,7 @@ func TestRequestWithCustomSender_Delivery(t *testing.T) {
 				if reply != nil {
 					result, err := reply.Result()
 					require.NoError(t, err)
-					assert.Same(t, payload, result, "Respond must reach the chosen sender")
+					assert.Same(t, payload, result, "Respond must reach the request sender")
 				}
 				assert.Same(t, payload, original.Message)
 				assert.Same(t, originalSender, original.Sender)
