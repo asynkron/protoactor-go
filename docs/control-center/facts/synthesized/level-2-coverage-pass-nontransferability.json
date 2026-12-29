@@ -1,0 +1,328 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-coverage-pass-nontransferability",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "A source-aligned quality pass cannot carry forward through a coverage-ratio comparison",
+  "summary": "Execution 13353 passes at the December 28 coverage source, but December 29 coverage measures another revision. Its higher ratio, despite fewer covered lines, cannot inherit that earlier pass. Deduplicate the shared December 28 ancestor and require a separate later-source quality join; missing matches are limited to the named saved quality receipt.",
+  "component": "Coverage and quality evidence",
+  "derived_from": [
+    "level-1-coverage-denominator-contraction",
+    "level-1-coverage-quality-source-alignment"
+  ],
+  "evidence": [
+    {
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-denominator-contraction.json",
+      "label": "Direct level-1 input"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-quality-source-alignment.json",
+      "label": "Direct level-1 input"
+    },
+    {
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json",
+      "label": "Supporting raw ancestor, published at 1876e903330b8fd49ac00cea5f7463485cc2410f"
+    },
+    {
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+      "label": "Original coverage receipt, published at 1876e903330b8fd49ac00cea5f7463485cc2410f"
+    },
+    {
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json",
+      "label": "Supporting raw ancestor, published at 20c96577549dbca5e94983273ff40dcb3843f890"
+    },
+    {
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json",
+      "label": "Original coverage receipt, published at 20c96577549dbca5e94983273ff40dcb3843f890"
+    },
+    {
+      "path": "docs/control-center/facts/raw/quality/quality-20261228t034354z.json",
+      "label": "Supporting raw ancestor, published at 432745964b4e720162e07e51400de89c15ab3c37"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261228t034354z.json",
+      "label": "Original quality receipt, published at 432745964b4e720162e07e51400de89c15ab3c37"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json",
+      "label": "Novelty context only"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-2-shared-quality-lineage.json",
+      "label": "Novelty context only"
+    }
+  ],
+  "body": "Decision: retain the December 28 source-aligned pass as evidence for that source, and require a separate source join before associating quality success with December 29's higher coverage ratio. Execution 13353 cannot be carried forward through the coverage comparison. A temporal comparison between two coverage revisions supplies no quality execution at the later revision. This uses saved asynkron/protoactor-go dev observations in its own Faktorial project.\n\nHierarchy: exactly level-1-coverage-denominator-contraction and level-1-coverage-quality-source-alignment are distinct direct level-1 parents promoted once to level 2. They share test-coverage-20261228t005609z. Their union has three distinct level-0 ancestors: that shared December 28 observation, test-coverage-20261229t011601z and quality-20261228t034354z. Count the shared observation once; two parent conclusions do not create an independent repeat measurement. Raw ancestors, original receipts and nearby syntheses are supporting provenance, not extra direct inputs. Original records remain unchanged.\n\nExact source join: filtering the named quality receipt's data.runs by December 28 coverage source.revision e39bdf419976b007e0adfdba11b43fafaefc02f9 yields exactly record 13353, state pass, quality_outcome passed, population main and profile main-evidence. Coverage generation 2026-12-28T00:42:16Z and execution finish 2026-12-28T00:42:16.146227Z share a UTC second with different precision. This is positive source and temporal alignment without a shared execution identifier. December 29 coverage measures 2d436f491cc938b6a815a704ab8c61ca4271a288, generated at 2026-12-29T00:56:31Z. Filtering the same ten retained quality runs by this later revision yields no match. This bounded absence concerns only quality-20261228t034354z; other or newer quality receipts have not been investigated here. It does not establish that later-source quality failed, was never run or has no pass elsewhere.\n\nCoverage arithmetic: 11793/16308 = 72.3142016188% becomes 11790/16302 = 72.3224144277%, an increase of 0.0082128088 percentage points despite three fewer covered lines and six fewer reported lines. Functions stay 1197/1453 = 82.3812801101% and reported files stay 210. Percentages and the percentage-point delta are independently calculated and rounded to ten decimal places. Both coverage receipts return the same eight zero-covered paths, in the same order with unchanged metrics, states and partial flags, totaling 119 reported lines and 19 functions. The complete returned cohort is retained below. Neither the rising ratio nor the earlier pass establishes closure of those gaps or identifies which units account for the aggregate changes.\n\nContrary positive evidence and limits: both snapshots retain substantial nonzero coverage and stable function coverage; the earlier source has a passed quality execution. The named quality receipt contains nine passed outcomes and one quality_evidence_unavailable among ten distinct runs; all parser statuses are unknown. The retained boundary record is not an additional run, and query total_count 51 is not ten plus 51 executions. Empty failure signatures and zero parsed runs do not establish zero failed tests or complete suites. Coverage queries use days=30 and limit=8, truncated=true, root_partial=false and warning_count=0; ranked populations are 493 and 508, distinct from the 210 reported files. Only reported units contribute; missing denominators and full per-file membership remain unknown. Equal file counts and unchanged returned paths do not prove equal full membership or unchanged source contents. A 30-day coverage query and three-day quality query do not establish one execution window, suite or environment. Shared execution identity, suite membership and environment identity remain unknown even at the earlier source match.\n\nProvenance: coverage observation times are 2026-12-28T00:56:09.1666774Z and 2026-12-29T01:16:01.4655912Z; quality was observed at 2026-12-28T03:43:54.125592901Z. Collection times are separate from generation and execution finish times. Coverage source and map revision/current_revision agree within each receipt and both states are ok. Publication commits in citations preserve saved records: December 28 coverage 1876e903330b8fd49ac00cea5f7463485cc2410f, December 29 coverage 20c96577549dbca5e94983273ff40dcb3843f890, quality 432745964b4e720162e07e51400de89c15ab3c37. Publication identity is separate from measured source and supplies no deployed process or current-task acceptance evidence.\n\nDistinct insight: the denominator parent explains the rising ratio; the source-alignment parent explains a positive earlier quality join that leaves contract review open. Their combination adds a boundary on carrying that established join forward: the later ratio does not inherit execution 13353's pass. level-2-test-confidence-evidence addresses older populations with no source match at either coverage revision; here one source match exists and its scope must be preserved through a temporal comparison. level-2-shared-quality-lineage deduplicates a quality population reused across architecture and coverage; here the shared ancestor is one coverage observation and the new consequence concerns transferring quality evidence across coverage revisions. The newer level-2-quality-evidence-continuity retains executions before per-source latest/last-pass selection; it does not join this coverage interval. Novelty review covers 46 existing synthesized JSON summaries and the two parents plus these two closest coverage bodies at task base 7e01dbbf7c551ee08d1a9dffcb9b75ee00bbe38d, not exhaustive semantic absence across the corpus.\n\nNext discriminating review, proposed only: look for a retained quality execution at the later measured source, then establish explicit execution-to-coverage linkage, suite/configuration, environment and full reported-unit membership at both sources before combining evidence or attributing a change. Inspect intended contracts and existing deterministic owning-boundary coverage before selecting any tests for the returned paths. Even a later same-source pass would not alone prove shared execution, causation or test adequacy. These saved inputs establish no current defect, missing tests, regression or improvement cause, runtime health, defect absence or release readiness. No fresh collection, Go maintenance, collector/runtime repair, automation configuration, Canvas edit or follow-up assignment is performed.",
+  "comparison": {
+    "ancestry": {
+      "unique_level_0": [
+        "quality-20261228t034354z",
+        "test-coverage-20261228t005609z",
+        "test-coverage-20261229t011601z"
+      ],
+      "distinct_raw_count": 3,
+      "shared_level_0": [
+        "test-coverage-20261228t005609z"
+      ]
+    },
+    "coverage": [
+      {
+        "fact_id": "test-coverage-20261228t005609z",
+        "observed_at": "2026-12-28T00:56:09.1666774Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "source": {
+          "source": "Merged coverage",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:42:16Z",
+          "state": "ok"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:37:55.885499078Z",
+          "state": "ok"
+        },
+        "metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11793,
+          "lines_total": 16308,
+          "reported_files": 210
+        },
+        "percentages": {
+          "lines": 72.3142016188,
+          "functions": 82.3812801101
+        },
+        "ranked_population_total": 493,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0
+      },
+      {
+        "fact_id": "test-coverage-20261229t011601z",
+        "observed_at": "2026-12-29T01:16:01.4655912Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "source": {
+          "source": "Merged coverage",
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "generated_at": "2026-12-29T00:56:31Z",
+          "state": "ok"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "generated_at": "2026-12-29T00:51:12.298850752Z",
+          "state": "ok"
+        },
+        "metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11790,
+          "lines_total": 16302,
+          "reported_files": 210
+        },
+        "percentages": {
+          "lines": 72.3224144277,
+          "functions": 82.3812801101
+        },
+        "ranked_population_total": 508,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0
+      }
+    ],
+    "aggregate_delta": {
+      "functions_covered": 0,
+      "functions_total": 0,
+      "lines_covered": -3,
+      "lines_total": -6,
+      "reported_files": 0
+    },
+    "line_percentage_point_delta": 0.0082128088,
+    "persistent_returned_cohort": [
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 7,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "actor/middleware/logging.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 32,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 16,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/grain_context.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 11,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status_events.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 28,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/benchmark-observation/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/protoactor-analyzer/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 19,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "extensions/extensions.go",
+        "score": 0,
+        "state": "ok"
+      }
+    ],
+    "persistent_cohort_totals_each": {
+      "functions_covered": 0,
+      "functions_total": 19,
+      "lines_covered": 0,
+      "lines_total": 119,
+      "reported_files": 8
+    },
+    "quality": {
+      "fact_id": "quality-20261228t034354z",
+      "observed_at": "2026-12-28T03:43:54.125592901Z",
+      "query": {
+        "days": 3,
+        "deferred_runs": 0,
+        "has_more": false,
+        "limit": 50,
+        "pages": 2,
+        "timing_sample_bytes": 65536,
+        "tool": "faktorial_workspace_read_context",
+        "total_count": 51
+      },
+      "matching_earlier_runs": [
+        {
+          "duration_ms": 216649,
+          "finished_at": "2026-12-28T00:42:16.146227Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13353,
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "state": "pass"
+        }
+      ],
+      "matching_later_runs": [],
+      "run_count": 10,
+      "outcomes": {
+        "passed": 9,
+        "quality_evidence_unavailable": 1
+      },
+      "parsed_runs": 0,
+      "retained_main_boundary": {
+        "record_id": 13291,
+        "revision": "77b0cf0d0b8fb3d450855c882164f88be62fdff0",
+        "finished_at": "2026-12-27T19:51:41.538331Z",
+        "duration_ms": 560713
+      }
+    },
+    "linkage": {
+      "earlier_revision_match": true,
+      "later_revision_match": false,
+      "earlier_finish_same_utc_second": true,
+      "pass_transfer_to_later_source": false,
+      "named_quality_receipt_only": true,
+      "shared_execution_identity": "unknown",
+      "suite_membership": "unknown",
+      "environment_identity": "unknown",
+      "full_reported_file_membership": "unknown"
+    }
+  }
+}
