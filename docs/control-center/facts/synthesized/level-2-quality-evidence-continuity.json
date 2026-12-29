@@ -1,0 +1,361 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-quality-evidence-continuity",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Preserve query history and source chronology together for quality evidence continuity",
+  "summary": "Missing-query pass 13518 and retained unavailable-quality execution 13586 are different continuity gaps. Carry saved executions forward before selecting latest/last-pass evidence per source, and retain later unknowns alongside historical passes. The two parents share nine executions; their original receipts union to 27, not 36.",
+  "component": "Quality evidence",
+  "derived_from": [
+    "level-1-quality-checkpoint-composition",
+    "level-1-quality-evidence-selection"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-checkpoint-composition.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-evidence-selection.json"
+    },
+    {
+      "label": "Original level-0 observation published at 5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+      "path": "docs/control-center/facts/raw/quality/quality-20261228t231142z.json"
+    },
+    {
+      "label": "Original saved receipt published at 5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+      "path": "docs/control-center/evidence/quality/quality-20261228t231142z.json"
+    },
+    {
+      "label": "Original level-0 observation published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original saved receipt published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original level-0 observation published at f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Original saved receipt published at f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+      "path": "docs/control-center/evidence/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Bounded novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-duration-comparability.json"
+    },
+    {
+      "label": "Bounded novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-shared-quality-lineage.json"
+    },
+    {
+      "label": "Bounded novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    }
+  ],
+  "body": "Decision: reconcile historical execution retention and source-specific quality chronology together when carrying evidence forward. Keep query presence/recovery separate from execution outcome availability. An absent query row must not erase a saved pass, and a retained last pass must not hide a newer unavailable outcome at the same source. Preserving rows without chronology and preserving chronology only over the newest query each lose different evidence. The joint result is continuity of both positive observations and unresolved gaps, rather than a single latest/pass status.\n\nHistorical absence and retained unavailability require different next evidence. Saved task/run-quality pass 13518 at measured source 20494a75d4affcae0ed71c5ee2514be9d69b5f5c finished at 2026-12-28T23:06:42.642927Z and remains in the first receipt. The next receipt explicitly records checkpoint_recovery.missing_record_id 13518 and overlap_record_id 13512. Its query did not retain the checkpoint row; the overlap links retained rows without replacing that historical task pass. Why 13518 disappeared is unrecorded. This is query-presence evidence, not an unavailable quality outcome or a retraction of the saved pass.\n\nIn contrast, retained main/main-evidence execution 13586 at source 558f4fa8e73a3e7fe34c06e82f283a960e7b60f6 has state fail and quality_outcome quality_evidence_unavailable, finishing at 2026-12-29T10:15:59.17567Z after same-source pass 13578 at 2026-12-29T08:50:37.676976Z. Keeping only the last pass hides this newer gap even if every saved row is available. Global latest pass 13587 at 2026-12-29T10:33:08.422989Z measures another source, 423ffe9ce40637b12c456199b87919e91bc49bb7. It cannot answer the source-specific question. Conversely, 13586 neither invalidates 13578 nor proves a test failure. Earlier unavailable execution 13490 has a later same-source pass 13491, so an unavailable result is not necessarily the latest evidence at its source. Both chronological directions and all contrary passes remain preserved.\n\nHierarchy and accounting: exactly level-1-quality-checkpoint-composition and level-1-quality-evidence-selection are direct level-1 parents promoted once to level 2. They share level-0 observation quality-20261229t054136z. The three original data.runs cohorts contain 11, nine and seven executions, totaling 27 distinct executions: 25 passed quality outcomes and two unavailable outcomes; execution states separately total 25 pass and two fail. The parents' 20 and 16 execution sets overlap by nine, so adding their counts would duplicate the shared cohort. Retained boundaries 13512 and 13557 repeat existing executions; boundary 13470 is outside the union. All boundaries contribute zero additional executions. The union contains 26 main/main-evidence executions and one task/run-quality execution, not a homogeneous acceptance population. comparison preserves the original rows for the missing execution and chronological examples, with receipt membership, queries and limits for independent recomputation.\n\nProvenance: original raw facts and receipts are supporting citations, not additional direct parents. Publication commits in comparison.cohorts identify saved documents; row revision identifies measured source, record_id identifies execution, finished_at execution finish, and observed_at collection. These identities are not interchangeable. Distinct receipts share a collection process and are not independent controlled experiments. Existing facts, receipts and checkpoints remain unchanged; this synthesis interprets their saved evidence only.\n\nBounded novelty: the 44 synthesized JSON summaries at Build base 279ab4be8c9ea847a6976febb2706af05193ea68 and the two parent bodies plus three nearby bodies were reviewed. checkpoint-composition preserves missing-run recovery to control duration populations; evidence-selection preserves latest/last-pass source chronology. This synthesis adds their joint continuity consequence: historical query reconciliation is needed before a source chronology can be treated as evidence carried forward, while historical preservation alone leaves later gaps vulnerable to last-pass selection. level-2-quality-duration-comparability addresses duration controls, level-2-shared-quality-lineage addresses shared quality ancestry across domain joins, and level-1-main-quality-stability addresses repeatability. They supply context, not this two-dimensional evidence-recovery distinction. Novelty remains a bounded editorial judgment, not exhaustive semantic retrieval.\n\nLimits: all 27 parser statuses are unknown, all raw parsed_runs are zero, failed_cases is null and receipt failure_signatures are empty. These values establish neither zero failing tests nor complete suites. Each query uses a three-day retained window, limit 50, two pages, has_more false, zero deferred runs and timing_sample_bytes 65536. Totals 76, 67 and 74 are query populations, not incremental execution counts or missing-run counts. Complete pages do not establish complete history, representative sampling or absence of other executions. Timing samples cover complete Go test events in a bounded task log with possible parent/child overlap; the first receipt's timing sample is truncated. Suite/configuration and environment equivalence, the cause of the missing row, and why 13586 lacks quality evidence remain unknown. No causal, performance, test-failure, current-acceptance, runtime-health or release claim follows.\n\nNext discriminating evidence, proposed only: for historical query absence, reconcile saved execution identity with explicit retention/recovery evidence while retaining its original outcome. For retained unavailable quality, obtain attributed execution/parser evidence or a separately identified later execution at the same source under known suite and environment conditions, retaining the unknown alongside any new pass. A newer pass at another source resolves neither question. No fresh collection, collector/runtime/automation/Canvas change or follow-up assignment is performed or queued. The standalone static validator checks saved lineage and accounting; it is tooling that future activity inventories may count, not a quality execution. Ordinary native quality owns repository lint, full tests and required service setup.",
+  "comparison": {
+    "shared_ancestors": [
+      "quality-20261229t054136z"
+    ],
+    "parent_run_counts": {
+      "level-1-quality-checkpoint-composition": 20,
+      "level-1-quality-evidence-selection": 16
+    },
+    "shared_parent_execution_count": 9,
+    "cohorts": [
+      {
+        "fact_id": "quality-20261228t231142z",
+        "publication_commit": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+        "observed_at": "2026-12-28T23:11:42.571523591Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 76
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids_by_finish": [
+          13473,
+          13478,
+          13483,
+          13486,
+          13490,
+          13491,
+          13494,
+          13497,
+          13502,
+          13512,
+          13518
+        ],
+        "quality_outcomes": {
+          "passed": 10,
+          "quality_evidence_unavailable": 1
+        },
+        "retained_main_boundary": {
+          "record_id": 13470,
+          "revision": "821a355d4cc23dcf2c65c16c004625cc5e634026",
+          "finished_at": "2026-12-28T16:43:01.971469Z",
+          "duration_ms": 383439
+        }
+      },
+      {
+        "fact_id": "quality-20261229t054136z",
+        "publication_commit": "f0410aadb5688086f4ee59ff92357618060cf697",
+        "observed_at": "2026-12-29T05:41:36.141821823Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13518,
+            "overlap_record_id": 13512
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 67
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "record_ids_by_finish": [
+          13524,
+          13529,
+          13535,
+          13537,
+          13540,
+          13542,
+          13546,
+          13549,
+          13557
+        ],
+        "quality_outcomes": {
+          "passed": 9
+        },
+        "retained_main_boundary": {
+          "record_id": 13512,
+          "revision": "be51bdc2e9472dec5f3c8d625c939fc4a5909bad",
+          "finished_at": "2026-12-28T22:36:14.038762Z",
+          "duration_ms": 346286
+        }
+      },
+      {
+        "fact_id": "quality-20261229t120606z",
+        "publication_commit": "f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+        "observed_at": "2026-12-29T12:06:06.892856071Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 74
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids_by_finish": [
+          13560,
+          13562,
+          13566,
+          13568,
+          13578,
+          13586,
+          13587
+        ],
+        "quality_outcomes": {
+          "passed": 6,
+          "quality_evidence_unavailable": 1
+        },
+        "retained_main_boundary": {
+          "record_id": 13557,
+          "revision": "945d09064ab9df3c025019a9092c1fd99b679344",
+          "finished_at": "2026-12-29T05:28:09.558364Z",
+          "duration_ms": 270343
+        }
+      }
+    ],
+    "union": {
+      "record_ids_by_finish": [
+        13473,
+        13478,
+        13483,
+        13486,
+        13490,
+        13491,
+        13494,
+        13497,
+        13502,
+        13512,
+        13518,
+        13524,
+        13529,
+        13535,
+        13537,
+        13540,
+        13542,
+        13546,
+        13549,
+        13557,
+        13560,
+        13562,
+        13566,
+        13568,
+        13578,
+        13586,
+        13587
+      ],
+      "run_count": 27,
+      "quality_outcomes": {
+        "passed": 25,
+        "quality_evidence_unavailable": 2
+      },
+      "execution_states": {
+        "fail": 2,
+        "pass": 25
+      },
+      "parser_statuses": {
+        "unknown": 27
+      },
+      "strata": [
+        {
+          "population": "main",
+          "profile": "main-evidence",
+          "record_ids_by_finish": [
+            13473,
+            13478,
+            13483,
+            13486,
+            13490,
+            13491,
+            13494,
+            13497,
+            13502,
+            13512,
+            13524,
+            13529,
+            13535,
+            13537,
+            13540,
+            13542,
+            13546,
+            13549,
+            13557,
+            13560,
+            13562,
+            13566,
+            13568,
+            13578,
+            13586,
+            13587
+          ],
+          "quality_outcomes": {
+            "passed": 24,
+            "quality_evidence_unavailable": 2
+          }
+        },
+        {
+          "population": "task",
+          "profile": "run-quality",
+          "record_ids_by_finish": [
+            13518
+          ],
+          "quality_outcomes": {
+            "passed": 1
+          }
+        }
+      ]
+    },
+    "boundary_additional_executions": 0,
+    "historical_missing_execution": {
+      "duration_ms": 926239,
+      "finished_at": "2026-12-28T23:06:42.642927Z",
+      "parser_status": "unknown",
+      "population": "task",
+      "profile": "run-quality",
+      "quality_outcome": "passed",
+      "record_id": 13518,
+      "revision": "20494a75d4affcae0ed71c5ee2514be9d69b5f5c",
+      "state": "pass"
+    },
+    "source_chronology_examples": [
+      {
+        "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+        "record_ids_by_finish": [
+          13490,
+          13491
+        ],
+        "latest_execution": {
+          "duration_ms": 196718,
+          "finished_at": "2026-12-28T19:57:00.185181Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13491,
+          "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 196718,
+          "finished_at": "2026-12-28T19:57:00.185181Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13491,
+          "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+        "record_ids_by_finish": [
+          13578,
+          13586
+        ],
+        "latest_execution": {
+          "duration_ms": 45755,
+          "finished_at": "2026-12-29T10:15:59.17567Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 13586,
+          "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+          "state": "fail"
+        },
+        "last_pass": {
+          "duration_ms": 168841,
+          "finished_at": "2026-12-29T08:50:37.676976Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13578,
+          "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+          "state": "pass"
+        }
+      }
+    ],
+    "global_latest_execution": {
+      "duration_ms": 341064,
+      "finished_at": "2026-12-29T10:33:08.422989Z",
+      "parser_status": "unknown",
+      "population": "main",
+      "profile": "main-evidence",
+      "quality_outcome": "passed",
+      "record_id": 13587,
+      "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+      "state": "pass"
+    }
+  }
+}
