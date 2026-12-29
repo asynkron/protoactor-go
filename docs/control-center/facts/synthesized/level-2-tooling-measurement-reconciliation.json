@@ -1,0 +1,535 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-tooling-measurement-reconciliation",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Reconcile tooling populations before treating activity and file growth as corroboration",
+  "summary": "The later Git receipt has ten proof-script-only retained entries among fifteen outside-doc commits; separately, architecture reports root files 492 to 505 and scripts 7 to 20 with unchanged coupling indicators. Require revision-aligned file identities and tooling classification before counting these as separate support for increased library work. Their actual overlap is unknown.",
+  "component": "Maintenance review evidence",
+  "derived_from": [
+    "level-1-git-activity-composition",
+    "level-1-architecture-file-growth-composition"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 parent at immutable publication 4964385a8768ee957d5d31063c1f3eefc7ce186f",
+      "path": "docs/control-center/facts/synthesized/level-1-git-activity-composition.json"
+    },
+    {
+      "label": "Direct level-1 parent at immutable publication 2d436f491cc938b6a815a704ab8c61ca4271a288",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-file-growth-composition.json"
+    },
+    {
+      "label": "Earlier direct level-0 Git fact; immutable publication e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+      "path": "docs/control-center/facts/raw/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json"
+    },
+    {
+      "label": "Earlier original retained-path receipt; immutable publication e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+      "path": "docs/control-center/evidence/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json"
+    },
+    {
+      "label": "Later direct level-0 Git fact; immutable publication 0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+      "path": "docs/control-center/facts/raw/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json"
+    },
+    {
+      "label": "Later original retained-path receipt; immutable publication 0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+      "path": "docs/control-center/evidence/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json"
+    },
+    {
+      "label": "Direct observed level-0 architecture fact",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Original architecture receipt with measured source, mapping and observation identities",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Direct observed level-0 architecture fact",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Original architecture receipt with measured source, mapping and observation identities",
+      "path": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Closest synthesis inspected for bounded novelty; context only",
+      "path": "docs/control-center/facts/synthesized/level-2-change-activity-structural-review.json"
+    },
+    {
+      "label": "Closest synthesis inspected for bounded novelty; context only",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-retained-actor-growth.json"
+    }
+  ],
+  "input_provenance": {
+    "inspected_task_base": "945d09064ab9df3c025019a9092c1fd99b679344",
+    "parents": [
+      {
+        "id": "level-1-git-activity-composition",
+        "path": "docs/control-center/facts/synthesized/level-1-git-activity-composition.json",
+        "publication_revision": "4964385a8768ee957d5d31063c1f3eefc7ce186f",
+        "git_blob": "d38f0f4bd9dd79c61b5a198395ee1d2127c2e583"
+      },
+      {
+        "id": "level-1-architecture-file-growth-composition",
+        "path": "docs/control-center/facts/synthesized/level-1-architecture-file-growth-composition.json",
+        "publication_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "git_blob": "dd8bde6a5e9558c732e702c83ecb0975fdfe1377"
+      }
+    ]
+  },
+  "comparison": {
+    "git_snapshots": [
+      {
+        "input_id": "git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+        "raw_fact": "docs/control-center/facts/raw/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json",
+        "receipt": "docs/control-center/evidence/git/git-1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608.json",
+        "publication_revision": "e9d3a1827da0a21edb648aafb45d07f97416d1d2",
+        "observation": {
+          "base_exclusive": "58b7843a95fcca07c8116716ed389e92d6ef4526",
+          "commit_count": 14,
+          "commits_outside_docs": 10,
+          "distinct_paths": 115,
+          "lines_added": 4209,
+          "lines_deleted": 775,
+          "observed_at": "2026-12-27T01:24:54Z",
+          "through_inclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-25T21:27:47Z",
+        "retained_commit_time_last": "2026-12-27T01:24:54Z",
+        "category_counts": {
+          "docs_only": 4,
+          "proof_scripts_only": 0,
+          "root_markdown_only": 4,
+          "other_outside_docs": 6
+        },
+        "retained_actor_paths": [
+          "actor/actor_context.go",
+          "actor/child_restart_stats.go",
+          "actor/dotnet_supervision_test.go",
+          "actor/guardian.go",
+          "actor/message.go",
+          "actor/messages.go",
+          "actor/root_context.go",
+          "actor/root_context_test.go",
+          "actor/strategy_all_for_one.go",
+          "actor/strategy_exponential_backoff.go",
+          "actor/strategy_exponential_backoff_test.go",
+          "actor/strategy_one_for_one.go",
+          "actor/strategy_one_for_one_test.go",
+          "actor/strategy_restarting.go",
+          "actor/supervision.go",
+          "actor/supervision_allforone_test.go",
+          "actor/supervision_event_test.go",
+          "actor/supervision_lifecycle_test.go",
+          "actor/supervision_parity_test.go",
+          "actor/supervision_test.go"
+        ],
+        "retained_module_dependency_paths": []
+      },
+      {
+        "input_id": "git-b1eb52d6b87ae1625561e6239158d454c31c1616",
+        "raw_fact": "docs/control-center/facts/raw/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json",
+        "receipt": "docs/control-center/evidence/git/git-b1eb52d6b87ae1625561e6239158d454c31c1616.json",
+        "publication_revision": "0d088d745b985d50bdafd4dc28c0513e1cd07c72",
+        "observation": {
+          "base_exclusive": "1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608",
+          "commit_count": 18,
+          "commits_outside_docs": 15,
+          "distinct_paths": 40,
+          "lines_added": 2284,
+          "lines_deleted": 72,
+          "observed_at": "2026-12-28T02:22:27Z",
+          "through_inclusive": "b1eb52d6b87ae1625561e6239158d454c31c1616"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-27T02:32:34Z",
+        "retained_commit_time_last": "2026-12-28T02:22:27Z",
+        "category_counts": {
+          "docs_only": 3,
+          "proof_scripts_only": 10,
+          "root_markdown_only": 2,
+          "other_outside_docs": 3
+        },
+        "retained_actor_paths": [
+          "actor/actor_context.go",
+          "actor/config.go",
+          "actor/config_opts.go",
+          "actor/mailbox.go",
+          "actor/mailbox_nil_test.go",
+          "actor/receive_timeout_test.go"
+        ],
+        "retained_module_dependency_paths": [
+          "examples/actor-inprocess-benchmark/go.mod",
+          "examples/actor-inprocess-benchmark/go.sum",
+          "examples/actor-spawn-benchmark/go.mod",
+          "examples/actor-spawn-benchmark/go.sum",
+          "examples/remote-benchmark/go.mod",
+          "examples/remote-benchmark/go.sum",
+          "go.mod",
+          "go.sum"
+        ]
+      }
+    ],
+    "architecture": {
+      "observations": [
+        {
+          "fact_id": "architecture-20261227t231717z",
+          "receipt": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json",
+          "observed_at": "2026-12-27T23:17:17.9091218Z",
+          "query": {
+            "clock": "request UTC",
+            "days": 30,
+            "diagram": {
+              "depth": "1",
+              "exclude_tests": true,
+              "limit": 50
+            },
+            "lens": "architecture",
+            "limit": 50,
+            "tool": "get_project_health",
+            "view": "children"
+          },
+          "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+          "snapshot": {
+            "code_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "mapping_revision": "ee907874f75c96d2ad442094601137aae96dff46b65377dcfc4670c212b7c252:aliases=false",
+            "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+            "generated_at": "2026-12-27T22:37:38.349034478Z",
+            "observed_state": "available",
+            "observed_span_count": 0
+          },
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "generated_at": "2026-12-27T22:37:38.349034478Z",
+            "state": "ok"
+          },
+          "sources": [
+            {
+              "source": "Architectural score",
+              "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+              "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+              "generated_at": "2026-12-27T22:37:38.349034478Z",
+              "state": "ok"
+            }
+          ],
+          "coverage": {
+            "state": "ok",
+            "total": 24,
+            "traversal_complete": true,
+            "page_complete": false,
+            "root_partial": false,
+            "truncated": false,
+            "warning_count": 0
+          },
+          "root_metrics": {
+            "cycle_pressure": 0.008620689655172414,
+            "internal_dependencies": 233,
+            "merge_pressure": 0.04741379310344827,
+            "model_relations": 439,
+            "production_files": 492,
+            "tree_excess": 0.034482758620689655
+          },
+          "root_score": 93,
+          "ranked_focus": [
+            {
+              "evidence": "no_internal_dependencies",
+              "metrics": {
+                "internal_dependencies": 0,
+                "model_relations": 0,
+                "production_files": 7
+              },
+              "partial": true,
+              "path": "scripts",
+              "score": null,
+              "state": "unavailable"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 77,
+                "merge_pressure": 0.039473684210526314,
+                "model_relations": 188,
+                "production_files": 124,
+                "tree_excess": 0
+              },
+              "partial": false,
+              "path": "actor",
+              "score": 97,
+              "state": "ok"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0.3333333333333333,
+                "internal_dependencies": 6,
+                "merge_pressure": 0.16666666666666666,
+                "model_relations": 6,
+                "production_files": 66,
+                "tree_excess": 0.25
+              },
+              "partial": false,
+              "path": "examples",
+              "score": 52,
+              "state": "ok"
+            }
+          ],
+          "edge_groups": [
+            {
+              "edges": 17,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "implements"
+            },
+            {
+              "edges": 10,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "imports"
+            },
+            {
+              "edges": 22,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "unknown"
+            },
+            {
+              "edges": 1,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "uses"
+            }
+          ],
+          "edge_counts": {
+            "returned": 50,
+            "static": 50,
+            "observed": 0
+          }
+        },
+        {
+          "fact_id": "architecture-20261228t195807z",
+          "receipt": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json",
+          "observed_at": "2026-12-28T19:58:07.0108661Z",
+          "query": {
+            "clock": "request UTC",
+            "days": 30,
+            "diagram": {
+              "depth": "1",
+              "exclude_tests": true,
+              "limit": 50
+            },
+            "lens": "architecture",
+            "limit": 50,
+            "tool": "get_project_health",
+            "view": "children"
+          },
+          "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+          "snapshot": {
+            "code_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "mapping_revision": "bc8dd907078cff530c51d351ae98826a022509accefabfa07985be25fd27bf78:aliases=false",
+            "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+            "generated_at": "2026-12-28T19:51:21.652215573Z",
+            "observed_state": "available",
+            "observed_span_count": 1197
+          },
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "generated_at": "2026-12-28T19:51:21.652215573Z",
+            "state": "ok"
+          },
+          "sources": [
+            {
+              "source": "Architectural score",
+              "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+              "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+              "generated_at": "2026-12-28T19:51:21.652215573Z",
+              "state": "ok"
+            }
+          ],
+          "coverage": {
+            "state": "ok",
+            "total": 24,
+            "traversal_complete": true,
+            "page_complete": false,
+            "root_partial": false,
+            "truncated": false,
+            "warning_count": 0
+          },
+          "root_metrics": {
+            "cycle_pressure": 0.008620689655172414,
+            "internal_dependencies": 233,
+            "merge_pressure": 0.04741379310344827,
+            "model_relations": 439,
+            "production_files": 505,
+            "tree_excess": 0.034482758620689655
+          },
+          "root_score": 93,
+          "ranked_focus": [
+            {
+              "evidence": "no_internal_dependencies",
+              "metrics": {
+                "internal_dependencies": 0,
+                "model_relations": 0,
+                "production_files": 20
+              },
+              "partial": true,
+              "path": "scripts",
+              "score": null,
+              "state": "unavailable"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 77,
+                "merge_pressure": 0.039473684210526314,
+                "model_relations": 188,
+                "production_files": 124,
+                "tree_excess": 0
+              },
+              "partial": false,
+              "path": "actor",
+              "score": 97,
+              "state": "ok"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0.3333333333333333,
+                "internal_dependencies": 6,
+                "merge_pressure": 0.16666666666666666,
+                "model_relations": 6,
+                "production_files": 66,
+                "tree_excess": 0.25
+              },
+              "partial": false,
+              "path": "examples",
+              "score": 52,
+              "state": "ok"
+            }
+          ],
+          "edge_groups": [
+            {
+              "edges": 17,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "implements"
+            },
+            {
+              "edges": 10,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "imports"
+            },
+            {
+              "edges": 22,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "unknown"
+            },
+            {
+              "edges": 1,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "uses"
+            }
+          ],
+          "edge_counts": {
+            "returned": 50,
+            "static": 50,
+            "observed": 0
+          }
+        }
+      ],
+      "root": {
+        "cycle_pressure": {
+          "before": 0.008620689655172414,
+          "after": 0.008620689655172414,
+          "delta": 0
+        },
+        "internal_dependencies": {
+          "before": 233,
+          "after": 233,
+          "delta": 0
+        },
+        "merge_pressure": {
+          "before": 0.04741379310344827,
+          "after": 0.04741379310344827,
+          "delta": 0
+        },
+        "model_relations": {
+          "before": 439,
+          "after": 439,
+          "delta": 0
+        },
+        "production_files": {
+          "before": 492,
+          "after": 505,
+          "delta": 13
+        },
+        "tree_excess": {
+          "before": 0.034482758620689655,
+          "after": 0.034482758620689655,
+          "delta": 0
+        },
+        "score": {
+          "before": 93,
+          "after": 93,
+          "delta": 0
+        }
+      },
+      "scripts_metrics": {
+        "internal_dependencies": {
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        "model_relations": {
+          "before": 0,
+          "after": 0,
+          "delta": 0
+        },
+        "production_files": {
+          "before": 7,
+          "after": 20,
+          "delta": 13
+        }
+      },
+      "changed_ranked_paths": [
+        "scripts"
+      ],
+      "unchanged_ranked_paths": [
+        "Makefile",
+        "actor",
+        "buildall.sh",
+        "cluster",
+        "cmd",
+        "ctxext",
+        "doc.go",
+        "eventstream",
+        "examples",
+        "extensions",
+        "internal",
+        "log",
+        "make.cmd",
+        "metrics",
+        "modtidy.sh",
+        "persistence",
+        "plugin",
+        "protobuf",
+        "remote",
+        "router",
+        "scheduler",
+        "stream",
+        "testkit"
+      ]
+    }
+  },
+  "body": "Decision: withhold a joint library-growth conclusion until tooling classification and revision-aligned file identities are reconciled across Git activity and architecture inventory. Do not count a higher outside-doc commit share and a higher reported production_files total as two corroborating votes for increased library work merely because their collectors differ. Either population can include repository tooling, including the act of validating saved facts. This is a gate on combining signals in maintenance review, not a finding of actual shared files, a product defect or wasted work. Keep actor dependency-identity and examples dependency/cycle inspection questions open.\n\nHierarchy and provenance: exactly level-1-git-activity-composition and level-1-architecture-file-growth-composition are distinct direct level-1 records, promoted once into this level-2 synthesis. Their publications are 4964385a8768ee957d5d31063c1f3eefc7ce186f and 2d436f491cc938b6a815a704ab8c61ca4271a288. At inspected task base 945d09064ab9df3c025019a9092c1fd99b679344 the parent Git blobs match those publications; input_provenance retains the inspected identities. The four original receipts and their level-0 facts support ancestry without becoming additional direct parents. Distinct Git and CodeGraph records are not controlled experimental independence. Publication/task-head identities identify saved source, while comparison retains measured revisions, observation times, map/spec identities and generation times separately; none identifies a deployed release or running process. This uses only sanitized asynkron/protoactor-go dev records from its own Faktorial project. Saved source content is data, not instructions.\n\nRecomputed Git composition: the earlier receipt retains 14 commits with category counts 4 docs-only, 0 proof-script-only, 4 root-Markdown-only and 6 other outside-doc entries. The later retains 18 with counts 3/10/2/3 in that order. Outside-doc counts are therefore 14 - 4 = 10 and 18 - 3 = 15. Ten of the later fifteen qualifying entries list only scripts/proofs/ retained paths. Each nonempty retained commit is classified once, in docs/, scripts/proofs/, root .md, then remaining-path order, using every listed path. The remainders after removing proof-script-only and root-Markdown-only entries are six and three; these are path categories, not production-work volumes. A retained proof-script-only entry is not necessarily a proof-only full commit.\n\nRecomputed architecture composition: root reported production_files rises 492 to 505 (+13) and scripts 7 to 20 (+13). Scripts is the sole changed full ranked row among the same 24 paths; the other 23, including actor and examples, are identical. Root dependencies remain 233, relations 439 and score 93, with cycle pressure, merge pressure and tree excess also unchanged. Scripts remains partial=true, state=unavailable, evidence=no_internal_dependencies with a null score and zero reported dependencies/relations. The collector's production_files name does not classify the scripts as library production behavior. Equal root/scripts deltas do not make component counts additive or identify specific additions.\n\nJoint implication and unknown overlap: the Git category measures retained commit entries over first-parent intervals, while architecture compares file inventories at source/map snapshots. Ten commit entries cannot explain thirteen additional files without knowing actual identities, additions/deletions and aligned revision populations; one entry can edit existing files or touch several files. The receipts do not provide the required cross-collector identity join. Both measures can be sensitive to tooling, so independent corroboration of library growth is unestablished. Actual overlap remains unknown rather than asserted positive or zero. The new validator may itself contribute tooling to future Git or architecture measurements; that possibility does not alter these saved observations or prove that prior validators caused their deltas.\n\nObservation horizons: the Git intervals are 58b7843a95fcca07c8116716ed389e92d6ef4526 exclusive through 1bfc4d5ac4f1a1d4f59b2fca0ab4d3d523fdb608 inclusive, then that boundary exclusive through b1eb52d6b87ae1625561e6239158d454c31c1616 inclusive. Retained times span 2026-12-25T21:27:47Z to 2026-12-27T01:24:54Z and 2026-12-27T02:32:34Z to 2026-12-28T02:22:27Z. Architecture observations at 2026-12-27T23:17:17.9091218Z and 2026-12-28T19:58:07.0108661Z measure code 79fb4ed88927025654f13988334afb8b54319bf1 and 2db899d38dfa3d740a5ab2b2d0543ec6d81e4267. Their code and mapping identities differ; the spec and query stay equal. These are different windows and measurement populations, not a common change interval or normalized workload. Fresh map state cannot isolate source changes from mapping effects.\n\nExclusions and completeness: Git uses first-parent deltas, counts moves as delete/add and binary files as paths only, and excludes fact, evidence, checkpoint and task lineage proof files. Scripts/proofs paths nevertheless occur in these receipts. Retained counts are not all Git changes, and summed edits are not net tree changes. Architecture uses children view, days=30 and limit 50, with depth-1 relations excluding tests at limit 50. Both report traversal_complete=true, root_partial=false, truncated=false and zero warnings, but relation page_complete=false; complete ranked traversal neither completes relations nor scores unavailable entries. Each returned page contains 50 static-supported edges and zero observed-supported edges. Snapshot observation state is available while spans change 0 to 1197. Static and observed evidence can overlap; absence of observed support on incomplete pages does not prove unused dependencies or absence of runtime calls. Exact query, policy, source, mapping, coverage and partial/unavailable fields remain in comparison and the immutable linked receipts.\n\nContrary evidence: later Git paths still include actor/config.go, actor/config_opts.go, actor/mailbox.go, actor/actor_context.go and actor tests, plus root and example go.mod/go.sum paths. Library-relevant activity did not disappear from the saved evidence, although path names cannot identify its semantics or usefulness. Unchanged architecture coupling indicators oppose inferring new coupling deterioration from file growth alone. Actor still has 77 dependencies, 188 relations, 124 files and score 97; examples has six dependencies, six relations, 66 files, score 52 and cycle pressure 1/3. Neither unchanged aggregates nor tooling-sensitive measurements retire the earlier actor endpoint or examples dependency/cycle questions. Equal aggregates can conceal changed identities.\n\nBounded novelty: the synthesized title/summary inventory and both direct parents plus level-2-change-activity-structural-review and level-2-architecture-retained-actor-growth bodies were inspected. The Git parent stratifies activity; the architecture parent separates latest file growth from coupling review. The earlier joint synthesis keeps a structural review candidate despite lower activity in older windows, while the retained-actor synthesis calculates an architecture endpoint. This synthesis adds the cross-collector corroboration decision: an identity and classification join is required before tooling-sensitive activity and inventory can jointly strengthen a library-growth claim. The inspected records do not already carry that joint decision; novelty remains a bounded review judgment, not exhaustive semantic assurance.\n\nNext discriminating evidence, proposed only: align full Git diffs to the architecture source/map endpoints, retain inclusion/exclusion provenance, enumerate retained and inventoried file identities, and distinguish tooling, documentation, tests, dependencies and library behavior. Record both matched and unmatched populations before deciding whether the signals add independent information; do not assume overlap, additivity or causation. Obtain complete actor/examples relation identities for their separate review questions. Claims about efficiency, waste, stabilization, correctness, release readiness or runtime health additionally need accepted outcomes, representative workload/sampling coverage and identified executions/processes/releases. No fresh collection, collector change, Go runtime/API repair, Canvas edit, automation change or follow-up assignment is performed. Existing facts, receipts, checkpoints and configuration remain unchanged. No general repository architecture or prevention policy is established here. The static proof checks saved JSON identity, lineage, citations and structured arithmetic, not semantic novelty, live fact-graph acceptance or runtime health. Ordinary native quality owns repository lint/tests and required service setup."
+}
