@@ -1,0 +1,261 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-coverage-denominator-contraction",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Higher coverage percentage can accompany fewer covered lines when the denominator contracts",
+  "summary": "December 28-29 covered lines fall from 11793 to 11790 while reported lines fall from 16308 to 16302, raising line coverage from 72.3142016188% to 72.3224144277%. Functions stay 1197/1453 and the returned eight zero-covered paths stay unchanged. Align full unit membership before crediting improved tests or gap closure; this percentage increase alone establishes neither.",
+  "component": "Test coverage",
+  "derived_from": [
+    "test-coverage-20261228t005609z",
+    "test-coverage-20261229t011601z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original coverage receipt published at 1876e903330b8fd49ac00cea5f7463485cc2410f",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Direct level-0 observation published at 20c96577549dbca5e94983273ff40dcb3843f890",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Original coverage receipt published at 20c96577549dbca5e94983273ff40dcb3843f890",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Novelty context only: level-1-coverage-population-comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-population-comparison.json"
+    },
+    {
+      "label": "Novelty context only: level-1-persistent-zero-coverage-cohort",
+      "path": "docs/control-center/facts/synthesized/level-1-persistent-zero-coverage-cohort.json"
+    },
+    {
+      "label": "Novelty context only: level-1-coverage-quality-source-alignment",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-quality-source-alignment.json"
+    },
+    {
+      "label": "Novelty context only: level-2-test-confidence-evidence",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    }
+  ],
+  "body": "Decision: require aligned reported-unit membership before crediting this higher coverage percentage as newly covered code or closure of coverage gaps. In the December 28-29 interval, the reported denominator contracts while the covered-line numerator also falls. This is a new bounded coverage interpretation from retained asynkron/protoactor-go dev evidence in its own Faktorial project.\n\nHierarchy and provenance: test-coverage-20261228t005609z and test-coverage-20261229t011601z are distinct level-0 observations promoted exactly once to level 1. Supporting syntheses are novelty context, not direct lineage. At inspected base f700cfaa1e4451c3d310e7f22ff0e46f8d679d06, both raw facts and original receipts match Git blobs at publication commits 1876e903330b8fd49ac00cea5f7463485cc2410f and 20c96577549dbca5e94983273ff40dcb3843f890 respectively. Measured source revisions are e39bdf419976b007e0adfdba11b43fafaefc02f9 and 2d436f491cc938b6a815a704ab8c61ca4271a288. Publication preserves records; measured source identifies coverage, not this task's acceptance, a running process or release. The common get_project_health collector supplies distinct observations, not independent controlled experiments.\n\nArithmetic from original receipts: 100 * 11793 / 16308 = 72.3142016188% becomes 100 * 11790 / 16302 = 72.3224144277%, an increase of 0.0082128088 percentage points. Covered lines decrease by three and reported lines by six. Reported uncovered counts fall from 4515 to 4512, but aggregate differences do not identify deleted, newly covered or newly uncovered units. Functions remain 1197/1453 = 82.3812801101%; reported files remain 210. Percentages and the percentage-point delta are independently calculated and rounded to ten decimal places.\n\nContrary positive evidence: both receipts report substantial nonzero coverage and a slightly higher line ratio; function coverage is stable. These observations prevent a uniformly untested or deteriorating characterization. They do not prove improved tests, regression or test adequacy. The same eight ranked entries retain identical metrics, order, state ok, partial false and score zero: actor/middleware/logging.go (7 lines, 1 function), cluster/clusterproviders/zk/singleton.go (32, 4), cluster/grain_context.go (16, 4), cluster/member_status.go (3, 1), cluster/member_status_events.go (11, 2), cmd/benchmark-observation/main.go (28, 2), cmd/protoactor-analyzer/main.go (3, 1), extensions/extensions.go (19, 4). Each reports zero covered lines and functions, totaling 119 reported lines and 19 functions. The higher aggregate ratio does not demonstrate closure of these gaps; unchanged paths and counts do not prove unchanged source contents or explain zero coverage.\n\nSampling and temporal limits: observations are 2026-12-28T00:56:09.1666774Z and 2026-12-29T01:16:01.4655912Z. Merged coverage generation is 2026-12-28T00:42:16Z and 2026-12-29T00:56:31Z; CodeGraph map generation is 2026-12-28T00:37:55.885499078Z and 2026-12-29T00:51:12.298850752Z. Source and map revision/current_revision agree within each receipt and both states are ok. Both queries use coverage lens, files view, request UTC, days=30 and limit=8; truncated=true, root_partial=false and warning_count=0. Ranked population totals change from 493 to 508, distinct from 210 reported files. Equal file counts and identical returned rankings cannot establish identical complete membership. Only reported units contribute; missing denominators remain unknown. Eight ranked entries cannot represent all files, and a 30-day query does not establish a shared execution window, suite or environment.\n\nDistinct insight: level-1-coverage-population-comparison covers December 25-27 denominator expansion with increasing covered lines and a falling ratio. This interval instead has a contracting denominator, fewer covered lines and a rising ratio. level-1-persistent-zero-coverage-cohort covers December 27-28 aggregate gains and localized persistent gaps; persistent gaps here support the new denominator decision rather than supply novelty alone. level-1-coverage-quality-source-alignment joins the December 28 source to a historical quality pass; level-2-test-confidence-evidence addresses missing cross-signal linkage in older populations. Neither compares this December 28-29 contraction. Novelty review covers 42 existing synthesized JSON summaries and these four closest bodies at the inspected base, not exhaustive semantic absence across the corpus. Existing conclusions remain unchanged.\n\nNext discriminating review, proposed only: align full per-file covered/total unit membership at both measured revisions, with explicit execution identity, suite/configuration, environment and generation/finish times. Determine which units account for the six-line denominator and three-line covered-count reductions before attributing deletion, regression or improvement. Inspect intended contracts and existing deterministic owner-boundary coverage before selecting any tests for the eight paths. The current receipts leave full membership and causal attribution unknown and establish no correctness, defect absence, runtime health or release readiness. No fresh collection, production maintenance, collector/runtime repair, automation or Canvas change, or follow-up assignment is performed.",
+  "comparison": {
+    "snapshots": [
+      {
+        "fact_id": "test-coverage-20261228t005609z",
+        "publication_commit": "1876e903330b8fd49ac00cea5f7463485cc2410f",
+        "observed_at": "2026-12-28T00:56:09.1666774Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "source": {
+          "source": "Merged coverage",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:42:16Z",
+          "state": "ok"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:37:55.885499078Z",
+          "state": "ok"
+        },
+        "metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11793,
+          "lines_total": 16308,
+          "reported_files": 210
+        },
+        "percentages": {
+          "lines": 72.3142016188,
+          "functions": 82.3812801101
+        },
+        "ranked_population_total": 493,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0
+      },
+      {
+        "fact_id": "test-coverage-20261229t011601z",
+        "publication_commit": "20c96577549dbca5e94983273ff40dcb3843f890",
+        "observed_at": "2026-12-29T01:16:01.4655912Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "source": {
+          "source": "Merged coverage",
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "generated_at": "2026-12-29T00:56:31Z",
+          "state": "ok"
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "generated_at": "2026-12-29T00:51:12.298850752Z",
+          "state": "ok"
+        },
+        "metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11790,
+          "lines_total": 16302,
+          "reported_files": 210
+        },
+        "percentages": {
+          "lines": 72.3224144277,
+          "functions": 82.3812801101
+        },
+        "ranked_population_total": 508,
+        "truncated": true,
+        "root_partial": false,
+        "warning_count": 0
+      }
+    ],
+    "aggregate_delta": {
+      "functions_covered": 0,
+      "functions_total": 0,
+      "lines_covered": -3,
+      "lines_total": -6,
+      "reported_files": 0
+    },
+    "line_percentage_point_delta": 0.0082128088,
+    "persistent_returned_cohort": [
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 7,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "actor/middleware/logging.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 32,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 16,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/grain_context.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 11,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status_events.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 28,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/benchmark-observation/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/protoactor-analyzer/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 19,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "extensions/extensions.go",
+        "score": 0,
+        "state": "ok"
+      }
+    ],
+    "persistent_cohort_totals_each": {
+      "functions_covered": 0,
+      "functions_total": 19,
+      "lines_covered": 0,
+      "lines_total": 119,
+      "reported_files": 8
+    },
+    "full_reported_file_membership": "unknown"
+  }
+}
