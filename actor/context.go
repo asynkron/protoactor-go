@@ -76,7 +76,8 @@ type basePart interface {
 	// If the Sender is nil, the actor will panic
 	Respond(response interface{})
 
-	// Stash stashes the current message on a stack for reprocessing when the actor restarts
+	// Stash retains the current message, sender and headers for reprocessing after
+	// the actor restarts. Messages are replayed last-in, first-out after Started.
 	Stash()
 
 	// Watch registers the actor as a monitor for the specified PID

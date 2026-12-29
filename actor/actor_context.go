@@ -267,13 +267,14 @@ func (ctx *actorContext) Respond(response interface{}) {
 	ctx.Send(ctx.Sender(), response)
 }
 
+// Stash retains the current message, including its sender and headers, for restart replay.
 func (ctx *actorContext) Stash() {
 	extra := ctx.ensureExtras()
 	if extra.stash == nil {
 		extra.stash = linkedliststack.New()
 	}
 
-	extra.stash.Push(ctx.Message())
+	extra.stash.Push(ctx.messageOrEnvelope)
 }
 
 func (ctx *actorContext) Watch(who *PID) {
