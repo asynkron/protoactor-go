@@ -2,12 +2,12 @@ package actor
 
 import (
 	"fmt"
-	"github.com/lmittmann/tint"
 	"log/slog"
 	"net/http"
 	"os"
 	"time"
 
+	"github.com/lmittmann/tint"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/prometheus"
 	"go.opentelemetry.io/otel/metric"
@@ -54,27 +54,35 @@ func defaultConfig() *Config {
 }
 
 func defaultPrometheusProvider(port int) metric.MeterProvider {
+	provider, server := newDefaultPrometheusProvider(port)
+	if server != nil {
+		go func() {
+			_ = server.ListenAndServe()
+		}()
+	}
+	return provider
+}
+
+// newDefaultPrometheusProvider constructs the provider and its HTTP server
+// without starting a listener.
+func newDefaultPrometheusProvider(port int) (metric.MeterProvider, *http.Server) {
 	exporter, err := prometheus.New()
 	if err != nil {
 		// TODO: handle initialization error appropriately
 		// plog.Error("failed to initialize prometheus exporter", slog.Any("error", err))
-		return nil
+		return nil, nil
 	}
 
 	provider := sdkmetric.NewMeterProvider(sdkmetric.WithReader(exporter.Reader))
 	otel.SetMeterProvider(provider)
 
-	http.Handle("/", promhttp.Handler())
-	address := fmt.Sprintf(":%d", port)
-
-	go func() {
-		_ = http.ListenAndServe(address, nil)
-	}()
-
-	//TODO: fix
-	//plog.Debug(fmt.Sprintf("Prometheus server running on %s", address))
-
-	return provider
+	// An explicit handler keeps the metrics listener independent of application
+	// routes registered on http.DefaultServeMux.
+	server := &http.Server{
+		Addr:    fmt.Sprintf(":%d", port),
+		Handler: promhttp.Handler(),
+	}
+	return provider, server
 }
 
 // NewConfig returns a configuration with default values.
