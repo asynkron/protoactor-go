@@ -1,0 +1,27 @@
+{
+  "schema_version": "fact.v2",
+  "id": "git-cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+  "kind": "observation",
+  "state": "observed",
+  "level": 0,
+  "source_type": "git",
+  "component": "Repository",
+  "title": "Git changes through cd8ea39302 · 2026-12-29",
+  "summary": "Across 30 distinct paths, 20 commits added 2612 lines and deleted 170. Changes outside docs/ appeared in 17 commits. \"docs/features/README.md\" changed in 3 commits.",
+  "evidence": [
+    {
+      "path": "docs/control-center/evidence/git/git-cd8ea39302509dfe6e3bb3ffc960aaa485c7c081.json",
+      "label": "Commit paths and line counts · a093cd8412 to cd8ea39302"
+    }
+  ],
+  "observation": {
+    "base_exclusive": "b1eb52d6b87ae1625561e6239158d454c31c1616",
+    "commit_count": 20,
+    "commits_outside_docs": 17,
+    "distinct_paths": 30,
+    "lines_added": 2612,
+    "lines_deleted": 170,
+    "observed_at": "2026-12-29T02:50:26Z",
+    "through_inclusive": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081"
+  }
+}
