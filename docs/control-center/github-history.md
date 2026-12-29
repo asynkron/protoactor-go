@@ -19,7 +19,7 @@ GitHub issue closure alone does not establish a fix. The issue table marks a **c
 
 Both the REST collections and separate issue and PR searches returned 1,084 records. Numbers 705 and 1329 were absent from the collections and returned HTTP 404. No facts were inferred for those numbers. This snapshot omits comment text, issue bodies, patches and author identities.
 
-The synthesized facts cover [snapshot status](facts/synthesized/github-history-snapshot-status.md) and [issue closure evidence](facts/synthesized/github-history-issue-closure-lineage.md).
+The synthesized facts cover [snapshot status](facts/synthesized/github-history-snapshot-status.md), [issue closure evidence](facts/synthesized/github-history-issue-closure-lineage.md), and [message metadata boundaries](facts/synthesized/github-history-message-metadata-boundaries.md).
 
 ## Issues
 
