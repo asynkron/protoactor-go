@@ -1,0 +1,469 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-quality-duration-comparability",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Quality duration attribution needs composition control and a within-source reference",
+  "summary": "The recent 20-execution sample changes from mixed task/main to main-only, while an earlier 16-execution sample contains passes at identical source and profile taking 411248 and 282109 ms. Use two comparability checks together: reconcile retained membership and population/profile first, then assess within-source variation under comparable conditions before attributing cross-revision speed changes. Stratification removes a composition confounder but cannot supply the missing execution controls.",
+  "component": "Quality duration evidence",
+  "derived_from": [
+    "level-1-quality-duration-attribution",
+    "level-1-quality-checkpoint-composition"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input: same-source duration and availability comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-duration-attribution.json"
+    },
+    {
+      "label": "Direct level-1 input: checkpoint recovery and population/profile composition",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-checkpoint-composition.json"
+    },
+    {
+      "label": "Original receipt published at c16727469ae4ff908e89eed9b42863ccdfb1d427",
+      "path": "docs/control-center/evidence/quality/quality-20261227t141431z.json"
+    },
+    {
+      "label": "Original receipt published at 47d5771a9d0686491a3da57f90168211af5347d2",
+      "path": "docs/control-center/evidence/quality/quality-20261227t204120z.json"
+    },
+    {
+      "label": "Original receipt published at 5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+      "path": "docs/control-center/evidence/quality/quality-20261228t231142z.json"
+    },
+    {
+      "label": "Original receipt published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Novelty context only: reported outcome repeatability",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Novelty context only: coverage and execution population linkage",
+      "path": "docs/control-center/facts/synthesized/level-2-test-confidence-evidence.json"
+    },
+    {
+      "label": "Novelty context only: shared quality ancestry accounting",
+      "path": "docs/control-center/facts/synthesized/level-2-shared-quality-lineage.json"
+    }
+  ],
+  "input_provenance": [
+    {
+      "fact_id": "quality-20261227t141431z",
+      "publication_commit": "c16727469ae4ff908e89eed9b42863ccdfb1d427"
+    },
+    {
+      "fact_id": "quality-20261227t204120z",
+      "publication_commit": "47d5771a9d0686491a3da57f90168211af5347d2"
+    },
+    {
+      "fact_id": "quality-20261228t231142z",
+      "publication_commit": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff"
+    },
+    {
+      "fact_id": "quality-20261229t054136z",
+      "publication_commit": "f0410aadb5688086f4ee59ff92357618060cf697"
+    }
+  ],
+  "body": "Decision: use retention-aware composition control and a within-source reference together before interpreting a change in aggregate quality duration. First reconcile execution identities, checkpoint recovery and population/profile membership. Then ask whether comparable repeated executions at the same source characterize variation within that stratum; only comparable cross-revision observations could support change attribution. Passing the first check cannot discharge the second. The joint implication is that even a corrected main-only maximum remains descriptive until within-stratum conditions and variation are understood. This synthesis concerns saved asynkron/protoactor-go dev evidence only.\n\nHierarchy and provenance: exactly level-1-quality-duration-attribution and level-1-quality-checkpoint-composition are direct level-1 parents promoted once to level 2. The four original quality receipts support recomputation without becoming direct parents. The earlier parent descends from the two December 27 observations; the later parent descends from the December 28/29 observations. Distinct input records share a collection process and are not independent controlled experiments. Publication commits in input_provenance preserve the observations, run revision fields identify measured source, record_id identifies execution, finished_at identifies execution finish, and observed_at identifies collection. These identities must remain separate; none identifies a running application or current task acceptance.\n\nComposition check from original data.runs: the recent pair contributes 11 then nine distinct executions, totaling 20 across 17 measured revisions: 19 main/main-evidence and one task/run-quality. The earlier mixed maximum 926239 ms is passed task execution 13518 at measured revision 20494a75d4affcae0ed71c5ee2514be9d69b5f5c. The later cohort has no task execution and a main-only maximum of 339719 ms. Restricting the earlier cohort to main/main-evidence changes its maximum to 346286 ms, giving a descriptive main-maximum drop of 6567 ms. The two maxima are from different source revisions and different sample membership and size; that subtraction is not an estimated optimization or a significance test. Later checkpoint recovery names missing record 13518 and overlap 13512; the latter repeats the earlier main execution, adds zero new executions, and cannot replace the preserved task run. Why 13518 disappeared remains unrecorded.\n\nWithin-source reference from the earlier pair: the two December 27 receipts contain 16 distinct executions across 13 measured revisions, all main/main-evidence. At revision 48898ff4f11a7db476472d4069beceda9c0c54bd, pass 13224 finished at 2026-12-27T10:58:40.404109Z in 411248 ms, unavailable-quality execution 13228 finished at 2026-12-27T11:15:05.648956Z in 114406 ms, and pass 13229 finished at 2026-12-27T11:20:53.083373Z in 282109 ms. The successful executions differ by 129139 ms despite matching source, population and profile. Thus source and profile alignment alone cannot isolate elapsed-time variation. This historical difference is not a noise threshold to apply to the later 6567 ms difference: the cohorts are different observations without comparable execution conditions. The unavailable execution is neither a fast pass nor evidence of an optimization or demonstrated test failure.\n\nPositive and contrary evidence: the earlier pair has 15 passed quality outcomes and one quality_evidence_unavailable; the recent pair has 19 passed and one quality_evidence_unavailable. Execution states separately are 15 pass/one fail and 19 pass/one fail. Successful observations include both same-source passes and the longest task execution, so elapsed time alone cannot classify success. Recent unavailable execution 13490 has a later pass at the same revision, preserved by the composition parent. These passes support successful execution observations without explaining the unavailable results, proving repeatability or establishing stable performance. All 16 earlier and 20 recent parser statuses are unknown. Empty failure_signatures, zero parsed runs and null failed-case counts cannot establish zero failing tests or complete suites.\n\nBoundaries and collection limits: only data.runs counts toward the structured cohorts. Later boundaries 13246 and 13512 repeat earlier executions within their respective pairs; earlier boundaries 13192 and 13470 lie outside those pairs. Boundary and checkpoint references are not additional executions. Each structured cohort preserves its observation time and full query, including total_count, paging and recovery fields. Three-day queries use limit 50 and has_more false, but complete retained pages do not establish complete history, representative sampling or missing-run counts. The query totals are not incremental execution counts. The saved timing sample for 13518 is available but truncated, with zero timed events and an empty longest list; it supplies no per-test timings. Timing evidence is bounded to 65536 bytes and complete Go test events in one task log, with possible parent/child failure overlap. Suite/configuration equivalence, environment identity, load, cache state, phase timings and per-test evidence remain absent. Aggregate execution durations do not measure application latency or an established latency contract.\n\nDistinct insight and bounded novelty: at Build base 558f4fa8e73a3e7fe34c06e82f283a960e7b60f6, the 40 synthesized JSON summaries and the five closest bodies were rechecked. The two direct parents separately warn about same-source duration attribution and checkpoint/population composition, and the composition parent already cautions against reading its main-only maximum as speedup. This synthesis adds the joint decision procedure: completing composition correction still leaves an independently demonstrated within-source comparability requirement, and the older same-source difference cannot serve as a numerical threshold for the newer cohort. level-1-main-quality-stability concerns reported outcomes; level-2-test-confidence-evidence concerns coverage/execution joins; level-2-shared-quality-lineage concerns shared ancestry across domain conclusions. None supplies this combined duration comparison. Novelty is an editorial judgment bounded to these summaries and bodies, not exhaustive semantic retrieval.\n\nNext discriminating comparison, proposed only: within each retained population/profile stratum, compare repeated executions at a known source under comparable suite/configuration and environment, load and cache conditions, retaining phase/per-test evidence, outcome availability, execution identity, observation/finish times and checkpoint/retention bounds. Compare across revisions only under the same known controls. Such a comparison could separate changing retained membership from within-source variability before assessing a source-related duration change; even then attribution needs review rather than an automatic maximum threshold. No new collection is required for delivery or queued here. No performance improvement, defect, causal, historical completeness, release/runtime-health or current-acceptance claim follows. Historical facts, receipts and checkpoints remain intact; no collector, automation, Canvas or runtime change or follow-up task is made. The static proof script is tooling that may appear in future activity inventories, not a new quality execution observation.",
+  "comparison": {
+    "cohorts": [
+      {
+        "fact_id": "quality-20261227t141431z",
+        "observed_at": "2026-12-27T14:14:31.004157688Z",
+        "query": {
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 48
+        },
+        "statistics": {
+          "run_count": 8,
+          "record_ids": [
+            13210,
+            13216,
+            13218,
+            13224,
+            13228,
+            13229,
+            13238,
+            13246
+          ],
+          "distinct_revisions": 5,
+          "max_duration_ms": 411248,
+          "execution_states": {
+            "fail": 1,
+            "pass": 7
+          },
+          "quality_outcomes": {
+            "passed": 7,
+            "quality_evidence_unavailable": 1
+          },
+          "parser_statuses": {
+            "unknown": 8
+          },
+          "strata": [
+            {
+              "population": "main",
+              "profile": "main-evidence",
+              "run_count": 8,
+              "max_duration_ms": 411248
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "quality-20261227t204120z",
+        "observed_at": "2026-12-27T20:41:20.383881057Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 56
+        },
+        "statistics": {
+          "run_count": 8,
+          "record_ids": [
+            13252,
+            13261,
+            13270,
+            13273,
+            13278,
+            13283,
+            13286,
+            13291
+          ],
+          "distinct_revisions": 8,
+          "max_duration_ms": 560713,
+          "execution_states": {
+            "pass": 8
+          },
+          "quality_outcomes": {
+            "passed": 8
+          },
+          "parser_statuses": {
+            "unknown": 8
+          },
+          "strata": [
+            {
+              "population": "main",
+              "profile": "main-evidence",
+              "run_count": 8,
+              "max_duration_ms": 560713
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "quality-20261228t231142z",
+        "observed_at": "2026-12-28T23:11:42.571523591Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 76
+        },
+        "statistics": {
+          "run_count": 11,
+          "record_ids": [
+            13473,
+            13478,
+            13483,
+            13486,
+            13490,
+            13491,
+            13494,
+            13497,
+            13502,
+            13512,
+            13518
+          ],
+          "distinct_revisions": 8,
+          "max_duration_ms": 926239,
+          "execution_states": {
+            "fail": 1,
+            "pass": 10
+          },
+          "quality_outcomes": {
+            "passed": 10,
+            "quality_evidence_unavailable": 1
+          },
+          "parser_statuses": {
+            "unknown": 11
+          },
+          "strata": [
+            {
+              "population": "main",
+              "profile": "main-evidence",
+              "run_count": 10,
+              "max_duration_ms": 346286
+            },
+            {
+              "population": "task",
+              "profile": "run-quality",
+              "run_count": 1,
+              "max_duration_ms": 926239
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "quality-20261229t054136z",
+        "observed_at": "2026-12-29T05:41:36.141821823Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13518,
+            "overlap_record_id": 13512
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 67
+        },
+        "statistics": {
+          "run_count": 9,
+          "record_ids": [
+            13524,
+            13529,
+            13535,
+            13537,
+            13540,
+            13542,
+            13546,
+            13549,
+            13557
+          ],
+          "distinct_revisions": 9,
+          "max_duration_ms": 339719,
+          "execution_states": {
+            "pass": 9
+          },
+          "quality_outcomes": {
+            "passed": 9
+          },
+          "parser_statuses": {
+            "unknown": 9
+          },
+          "strata": [
+            {
+              "population": "main",
+              "profile": "main-evidence",
+              "run_count": 9,
+              "max_duration_ms": 339719
+            }
+          ]
+        }
+      }
+    ],
+    "earlier_pair": {
+      "run_count": 16,
+      "record_ids": [
+        13210,
+        13216,
+        13218,
+        13224,
+        13228,
+        13229,
+        13238,
+        13246,
+        13252,
+        13261,
+        13270,
+        13273,
+        13278,
+        13283,
+        13286,
+        13291
+      ],
+      "distinct_revisions": 13,
+      "max_duration_ms": 560713,
+      "execution_states": {
+        "fail": 1,
+        "pass": 15
+      },
+      "quality_outcomes": {
+        "passed": 15,
+        "quality_evidence_unavailable": 1
+      },
+      "parser_statuses": {
+        "unknown": 16
+      },
+      "strata": [
+        {
+          "population": "main",
+          "profile": "main-evidence",
+          "run_count": 16,
+          "max_duration_ms": 560713
+        }
+      ]
+    },
+    "recent_pair": {
+      "run_count": 20,
+      "record_ids": [
+        13473,
+        13478,
+        13483,
+        13486,
+        13490,
+        13491,
+        13494,
+        13497,
+        13502,
+        13512,
+        13518,
+        13524,
+        13529,
+        13535,
+        13537,
+        13540,
+        13542,
+        13546,
+        13549,
+        13557
+      ],
+      "distinct_revisions": 17,
+      "max_duration_ms": 926239,
+      "execution_states": {
+        "fail": 1,
+        "pass": 19
+      },
+      "quality_outcomes": {
+        "passed": 19,
+        "quality_evidence_unavailable": 1
+      },
+      "parser_statuses": {
+        "unknown": 20
+      },
+      "strata": [
+        {
+          "population": "main",
+          "profile": "main-evidence",
+          "run_count": 19,
+          "max_duration_ms": 346286
+        },
+        {
+          "population": "task",
+          "profile": "run-quality",
+          "run_count": 1,
+          "max_duration_ms": 926239
+        }
+      ]
+    },
+    "same_revision": {
+      "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+      "runs_by_finish": [
+        {
+          "duration_ms": 411248,
+          "finished_at": "2026-12-27T10:58:40.404109Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13224,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "pass"
+        },
+        {
+          "duration_ms": 114406,
+          "finished_at": "2026-12-27T11:15:05.648956Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 13228,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "fail"
+        },
+        {
+          "duration_ms": 282109,
+          "finished_at": "2026-12-27T11:20:53.083373Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13229,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "pass"
+        }
+      ],
+      "passing_duration_difference_ms": 129139
+    },
+    "recent_maxima": {
+      "mixed_earlier_ms": 926239,
+      "main_only_ms": [
+        346286,
+        339719
+      ],
+      "main_maximum_drop_ms": 6567
+    },
+    "checkpoint_recovery": {
+      "missing_record_id": 13518,
+      "overlap_record_id": 13512
+    },
+    "missing_checkpoint_execution": {
+      "duration_ms": 926239,
+      "finished_at": "2026-12-28T23:06:42.642927Z",
+      "parser_status": "unknown",
+      "population": "task",
+      "profile": "run-quality",
+      "quality_outcome": "passed",
+      "record_id": 13518,
+      "revision": "20494a75d4affcae0ed71c5ee2514be9d69b5f5c",
+      "state": "pass"
+    },
+    "repeated_boundaries": [
+      {
+        "record_id": 13246,
+        "revision": "1a015aed368d7327006031313f6b5de4280080cc",
+        "finished_at": "2026-12-27T13:52:52.714423Z",
+        "duration_ms": 200088
+      },
+      {
+        "record_id": 13512,
+        "revision": "be51bdc2e9472dec5f3c8d625c939fc4a5909bad",
+        "finished_at": "2026-12-28T22:36:14.038762Z",
+        "duration_ms": 346286
+      }
+    ],
+    "boundary_additional_executions": 0,
+    "recent_unavailable_executions": [
+      {
+        "duration_ms": 31546,
+        "finished_at": "2026-12-28T19:52:55.426129Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "quality_evidence_unavailable",
+        "record_id": 13490,
+        "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+        "state": "fail"
+      }
+    ],
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 13518,
+      "source_origin": "retained_native_task_log",
+      "timed_events": 0,
+      "truncated": true
+    }
+  }
+}
