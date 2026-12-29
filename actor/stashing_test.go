@@ -5,7 +5,100 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
+
+func TestStash_RestartPreservesMessageContext(t *testing.T) {
+	for _, middleware := range []bool{false, true} {
+		name := "direct"
+		if middleware {
+			name = "receiver middleware"
+		}
+		t.Run(name, func(t *testing.T) {
+			system := NewActorSystem()
+			t.Cleanup(system.Shutdown)
+			dispatcher := &parityDispatcher{}
+			type replay struct {
+				payload interface{}
+				sender  *PID
+				header  string
+				started bool
+			}
+			var replays []replay
+			var replies []interface{}
+			var lifecycle []string
+			incarnations := 0
+			requester := system.Root.Spawn(PropsFromFunc(func(ctx Context) {
+				if reply, ok := ctx.Message().(string); ok {
+					replies = append(replies, reply)
+				}
+			}, WithDispatcher(dispatcher)))
+			props := PropsFromProducer(func() Actor {
+				incarnations++
+				incarnation := incarnations
+				started := false
+				return ReceiveFunc(func(ctx Context) {
+					switch ctx.Message().(type) {
+					case *Started:
+						started = true
+						lifecycle = append(lifecycle, "started")
+					case *Restarting:
+						lifecycle = append(lifecycle, "restarting")
+					case *Stopping, *Stopped:
+					default:
+						if incarnation == 1 {
+							ctx.Stash()
+							return
+						}
+						header := ""
+						if ctx.MessageHeader() != nil {
+							header = ctx.MessageHeader().Get("request-id")
+						}
+						replays = append(replays, replay{ctx.Message(), ctx.Sender(), header, started})
+						if ctx.Sender() != nil {
+							ctx.Respond("replayed request")
+						}
+					}
+				})
+			}, WithDispatcher(dispatcher))
+			if middleware {
+				props.Configure(WithReceiverMiddleware(func(next ReceiverFunc) ReceiverFunc {
+					return func(ctx ReceiverContext, envelope *MessageEnvelope) {
+						next(ctx, envelope)
+					}
+				}))
+			}
+			pid := system.Root.Spawn(props)
+			t.Cleanup(func() {
+				system.Root.Stop(pid)
+				system.Root.Stop(requester)
+				dispatcher.drain(t)
+			})
+			dispatcher.drain(t)
+
+			envelope := &MessageEnvelope{Message: "request"}
+			envelope.SetHeader("request-id", "original-request")
+			system.Root.RequestWithCustomSender(pid, envelope, requester)
+			system.Root.Send(pid, "raw")
+			system.Root.Send(pid, nil)
+			dispatcher.drain(t)
+			require.Empty(t, replays)
+			require.Empty(t, replies)
+
+			// Drain stashing before posting a higher-priority system restart.
+			pid.sendSystemMessage(system, &Restart{})
+			dispatcher.drain(t)
+			require.Equal(t, 2, incarnations)
+			assert.Equal(t, []string{"started", "restarting", "started"}, lifecycle)
+			assert.Equal(t, []replay{
+				{payload: nil, started: true},
+				{payload: "raw", started: true},
+				{payload: "request", sender: requester, header: "original-request", started: true},
+			}, replays)
+			assert.Equal(t, []interface{}{"replayed request"}, replies)
+		})
+	}
+}
 
 type stashingActor struct {
 	captured        *CapturedContext
