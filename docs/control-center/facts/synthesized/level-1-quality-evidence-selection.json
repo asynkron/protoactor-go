@@ -1,0 +1,591 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-quality-evidence-selection",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Select quality evidence by source and execution, retaining later gaps",
+  "summary": "At one source, pass 13578 precedes unavailable-quality execution 13586; global latest pass 13587 measures another source. Retain latest execution and last pass per revision: neither source-only last-pass nor global-latest selection can represent this unresolved source-specific evidence gap.",
+  "component": "Quality runs",
+  "derived_from": [
+    "quality-20261229t054136z",
+    "quality-20261229t120606z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 input published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original saved receipt published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Direct level-0 input published at f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Original saved receipt published at f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+      "path": "docs/control-center/evidence/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-checkpoint-composition.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-duration-attribution.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-duration-comparability.json"
+    }
+  ],
+  "comparison": {
+    "snapshots": [
+      {
+        "fact_id": "quality-20261229t054136z",
+        "publication_commit": "f0410aadb5688086f4ee59ff92357618060cf697",
+        "observed_at": "2026-12-29T05:41:36.141821823Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13518,
+            "overlap_record_id": 13512
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 67
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "record_ids": [
+          13524,
+          13529,
+          13535,
+          13537,
+          13540,
+          13542,
+          13546,
+          13549,
+          13557
+        ],
+        "quality_outcomes": {
+          "passed": 9
+        }
+      },
+      {
+        "fact_id": "quality-20261229t120606z",
+        "publication_commit": "f700cfaa1e4451c3d310e7f22ff0e46f8d679d06",
+        "observed_at": "2026-12-29T12:06:06.892856071Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 74
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids": [
+          13560,
+          13562,
+          13566,
+          13568,
+          13578,
+          13586,
+          13587
+        ],
+        "quality_outcomes": {
+          "passed": 6,
+          "quality_evidence_unavailable": 1
+        }
+      }
+    ],
+    "record_ids_by_finish": [
+      13524,
+      13529,
+      13535,
+      13537,
+      13540,
+      13542,
+      13546,
+      13549,
+      13557,
+      13560,
+      13562,
+      13566,
+      13568,
+      13578,
+      13586,
+      13587
+    ],
+    "run_count": 16,
+    "distinct_revisions": 15,
+    "execution_states": {
+      "pass": 15,
+      "fail": 1
+    },
+    "quality_outcomes": {
+      "passed": 15,
+      "quality_evidence_unavailable": 1
+    },
+    "parser_statuses": {
+      "unknown": 16
+    },
+    "repeated_boundary": {
+      "record_id": 13557,
+      "revision": "945d09064ab9df3c025019a9092c1fd99b679344",
+      "finished_at": "2026-12-29T05:28:09.558364Z",
+      "duration_ms": 270343
+    },
+    "boundary_additional_executions": 0,
+    "by_revision": [
+      {
+        "revision": "20c96577549dbca5e94983273ff40dcb3843f890",
+        "record_ids_by_finish": [
+          13537
+        ],
+        "latest_execution": {
+          "duration_ms": 206553,
+          "finished_at": "2026-12-29T01:43:38.238303Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13537,
+          "revision": "20c96577549dbca5e94983273ff40dcb3843f890",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 206553,
+          "finished_at": "2026-12-29T01:43:38.238303Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13537,
+          "revision": "20c96577549dbca5e94983273ff40dcb3843f890",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "record_ids_by_finish": [
+          13535
+        ],
+        "latest_execution": {
+          "duration_ms": 281024,
+          "finished_at": "2026-12-29T00:56:30.699133Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13535,
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 281024,
+          "finished_at": "2026-12-29T00:56:30.699133Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13535,
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "304cc307c6e6bc944ca2bf3e3bbe820faadecaec",
+        "record_ids_by_finish": [
+          13549
+        ],
+        "latest_execution": {
+          "duration_ms": 239505,
+          "finished_at": "2026-12-29T04:17:57.575046Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13549,
+          "revision": "304cc307c6e6bc944ca2bf3e3bbe820faadecaec",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 239505,
+          "finished_at": "2026-12-29T04:17:57.575046Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13549,
+          "revision": "304cc307c6e6bc944ca2bf3e3bbe820faadecaec",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+        "record_ids_by_finish": [
+          13587
+        ],
+        "latest_execution": {
+          "duration_ms": 341064,
+          "finished_at": "2026-12-29T10:33:08.422989Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13587,
+          "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 341064,
+          "finished_at": "2026-12-29T10:33:08.422989Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13587,
+          "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+        "record_ids_by_finish": [
+          13524
+        ],
+        "latest_execution": {
+          "duration_ms": 262483,
+          "finished_at": "2026-12-28T23:47:40.588061Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13524,
+          "revision": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 262483,
+          "finished_at": "2026-12-28T23:47:40.588061Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13524,
+          "revision": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+        "record_ids_by_finish": [
+          13578,
+          13586
+        ],
+        "latest_execution": {
+          "duration_ms": 45755,
+          "finished_at": "2026-12-29T10:15:59.17567Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 13586,
+          "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+          "state": "fail"
+        },
+        "last_pass": {
+          "duration_ms": 168841,
+          "finished_at": "2026-12-29T08:50:37.676976Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13578,
+          "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "6d5440a06e80769a21825d19e2512ca2c8275b0b",
+        "record_ids_by_finish": [
+          13540
+        ],
+        "latest_execution": {
+          "duration_ms": 268608,
+          "finished_at": "2026-12-29T02:32:46.733428Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13540,
+          "revision": "6d5440a06e80769a21825d19e2512ca2c8275b0b",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 268608,
+          "finished_at": "2026-12-29T02:32:46.733428Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13540,
+          "revision": "6d5440a06e80769a21825d19e2512ca2c8275b0b",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "945d09064ab9df3c025019a9092c1fd99b679344",
+        "record_ids_by_finish": [
+          13557
+        ],
+        "latest_execution": {
+          "duration_ms": 270343,
+          "finished_at": "2026-12-29T05:28:09.558364Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13557,
+          "revision": "945d09064ab9df3c025019a9092c1fd99b679344",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 270343,
+          "finished_at": "2026-12-29T05:28:09.558364Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13557,
+          "revision": "945d09064ab9df3c025019a9092c1fd99b679344",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "a9caf96e432fbfaaf6a84d938ac18d70022186ff",
+        "record_ids_by_finish": [
+          13568
+        ],
+        "latest_execution": {
+          "duration_ms": 186637,
+          "finished_at": "2026-12-29T07:18:51.129268Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13568,
+          "revision": "a9caf96e432fbfaaf6a84d938ac18d70022186ff",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 186637,
+          "finished_at": "2026-12-29T07:18:51.129268Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13568,
+          "revision": "a9caf96e432fbfaaf6a84d938ac18d70022186ff",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+        "record_ids_by_finish": [
+          13542
+        ],
+        "latest_execution": {
+          "duration_ms": 221279,
+          "finished_at": "2026-12-29T02:58:26.658617Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13542,
+          "revision": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 221279,
+          "finished_at": "2026-12-29T02:58:26.658617Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13542,
+          "revision": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "d11facc904fc1b7727aa704e42d048b2259ad11e",
+        "record_ids_by_finish": [
+          13566
+        ],
+        "latest_execution": {
+          "duration_ms": 172874,
+          "finished_at": "2026-12-29T06:57:31.301204Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13566,
+          "revision": "d11facc904fc1b7727aa704e42d048b2259ad11e",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 172874,
+          "finished_at": "2026-12-29T06:57:31.301204Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13566,
+          "revision": "d11facc904fc1b7727aa704e42d048b2259ad11e",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "d59ab0f943c49be2011a2dbf77cf4b6b57efb524",
+        "record_ids_by_finish": [
+          13529
+        ],
+        "latest_execution": {
+          "duration_ms": 222205,
+          "finished_at": "2026-12-29T00:21:41.96752Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13529,
+          "revision": "d59ab0f943c49be2011a2dbf77cf4b6b57efb524",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 222205,
+          "finished_at": "2026-12-29T00:21:41.96752Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13529,
+          "revision": "d59ab0f943c49be2011a2dbf77cf4b6b57efb524",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "eb752fdee4891b5ac721991e7d5dd67f11a80f04",
+        "record_ids_by_finish": [
+          13560
+        ],
+        "latest_execution": {
+          "duration_ms": 182132,
+          "finished_at": "2026-12-29T05:47:39.149839Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13560,
+          "revision": "eb752fdee4891b5ac721991e7d5dd67f11a80f04",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 182132,
+          "finished_at": "2026-12-29T05:47:39.149839Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13560,
+          "revision": "eb752fdee4891b5ac721991e7d5dd67f11a80f04",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "f0410aadb5688086f4ee59ff92357618060cf697",
+        "record_ids_by_finish": [
+          13562
+        ],
+        "latest_execution": {
+          "duration_ms": 174173,
+          "finished_at": "2026-12-29T06:07:10.861251Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13562,
+          "revision": "f0410aadb5688086f4ee59ff92357618060cf697",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 174173,
+          "finished_at": "2026-12-29T06:07:10.861251Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13562,
+          "revision": "f0410aadb5688086f4ee59ff92357618060cf697",
+          "state": "pass"
+        }
+      },
+      {
+        "revision": "f2754b0983935b1652d988d70bd1178831918a8d",
+        "record_ids_by_finish": [
+          13546
+        ],
+        "latest_execution": {
+          "duration_ms": 339719,
+          "finished_at": "2026-12-29T03:54:04.681534Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13546,
+          "revision": "f2754b0983935b1652d988d70bd1178831918a8d",
+          "state": "pass"
+        },
+        "last_pass": {
+          "duration_ms": 339719,
+          "finished_at": "2026-12-29T03:54:04.681534Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13546,
+          "revision": "f2754b0983935b1652d988d70bd1178831918a8d",
+          "state": "pass"
+        }
+      }
+    ],
+    "global_latest_execution": {
+      "duration_ms": 341064,
+      "finished_at": "2026-12-29T10:33:08.422989Z",
+      "parser_status": "unknown",
+      "population": "main",
+      "profile": "main-evidence",
+      "quality_outcome": "passed",
+      "record_id": 13587,
+      "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+      "state": "pass"
+    },
+    "unavailable_after_pass_revisions": [
+      "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6"
+    ]
+  },
+  "body": "Decision: when selecting retained quality evidence for a particular source, retain both its latest observed execution and its last positive execution. A last-pass lookup can conceal a newer evidence gap at that same source; a global-latest lookup can instead answer for another source. Neither lookup alone answers what the latest retained execution at the requested revision established. This is a proposed interpretation of saved evidence, not a change to acceptance policy or the collector.\n\nThe counterexample is source 558f4fa8e73a3e7fe34c06e82f283a960e7b60f6. Main/main-evidence execution 13578 finished at 2026-12-29T08:50:37.676976Z with state pass and quality_outcome passed. Its later execution 13586 finished at 2026-12-29T10:15:59.17567Z with state fail and quality_outcome quality_evidence_unavailable. Selecting the last pass returns 13578 while omitting that newer unknown. The global latest retained execution, 13587, finished at 2026-12-29T10:33:08.422989Z and passed at 423ffe9ce40637b12c456199b87919e91bc49bb7. That positive observation does not fill the evidence gap for the earlier source. Conversely, 13586 does not invalidate the historical pass or prove a test failure. No later same-source execution is retained in these two incremental cohorts; whether one occurred outside them is unknown.\n\nRecomputed population: the earlier receipt contributes nine executions, all with passed outcomes; the later contributes seven, with six passed and one unavailable. Their disjoint data.runs sets total 16 executions at 15 measured revisions. Execution states total 15 pass and one fail, separately from quality availability; all 16 parser statuses are unknown. Later retained_main_boundary 13557 repeats an earlier cohort execution and adds zero executions. Earlier boundary 13512 is outside both incremental cohorts. comparison retains each source's chronological IDs, latest execution and last pass, plus the global latest, so the selection distinction can be checked without reducing these records to a single status or percentage.\n\nHierarchy and provenance: exactly quality-20261229t054136z and quality-20261229t120606z are distinct observed level-0 inputs promoted once to level 1. Original receipts and nearby conclusions are supporting citations, not extra direct inputs. Both raw/receipt pairs were checked unchanged against the publication commits in comparison.snapshots at Build base 6dbaeeffa378790ff2b3e777e5557b2456c321e8. Publication commits identify saved documents; row revision identifies measured source, record_id identifies execution, finished_at execution finish, and observed_at collection. These identities are not interchangeable. The inputs share one collection process and are not independent controlled experiments.\n\nDistinct contribution: the 42 existing synthesized JSON summaries and four cited closest bodies were inspected. main-quality-stability concerns repeatability after an unknown result; quality-duration-attribution already preserves passes on both sides of an unavailable result, so the mere pass-to-unavailable ordering is not claimed as new. checkpoint-composition concerns retention recovery and task/main duration populations, and quality-duration-comparability combines duration controls. This fact adds the evidence-selection consequence: source-only last-pass and global-latest shortcuts lose different information, demonstrated by an unresolved source-specific gap alongside a newer global pass. The output is a source-indexed chronology, not another success-rate or duration trend. Novelty and decision usefulness remain bounded editorial judgments against this inventory and those bodies.\n\nLimits and contrary evidence: the 15 reported passes are positive execution observations, including the earlier same-source pass and the later other-source pass. They oppose a blanket failure claim but neither explain the unavailable result nor establish current acceptance, repeatability, runtime health or release readiness. Empty failure_signatures, zero parsed runs and null failed_cases do not establish zero failing tests or complete suites. Both queries use three-day retained windows with limit 50, two pages, has_more false and zero deferred runs. Query totals 67 and 74 are not incremental execution counts or a historical census. Complete retained pages do not establish full history or absence of other executions. Earlier checkpoint recovery and possible expiration remain explicit in the saved query and limitations. Timing samples are bounded to 65536 bytes and complete Go test events in one task log with possible parent/child overlap; no performance conclusion is drawn. Why 13586 lacks quality evidence, and whether suite/configuration or environment conditions match 13578, remain unknown.\n\nNext discriminating evidence, proposed only: obtain attributed execution/parser evidence for 13586, or a separately identified later execution at that exact source under known suite and environment conditions, retaining both observations rather than rewriting the unknown. Evidence at a newer source cannot substitute for that question. A later same-source pass would add positive evidence without retroactively classifying 13586; a reproducible attributed test failure would support a different diagnosis. No fresh collection, follow-up assignment, runtime, collector, Canvas or automation change is performed or queued. Existing facts, receipts and checkpoints remain immutable. The new static validator is tooling, not a quality execution; it checks saved data and lineage, while ordinary native quality owns repository lint/tests and required service setup."
+}
