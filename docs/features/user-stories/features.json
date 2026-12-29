@@ -1593,6 +1593,138 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F16",
+      "document": "docs/features/testkit-message-probe.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Test authors can assert captured message contents and sender, distinguishing one-entry checks from fishing that consumes mismatches.",
+        "current_limitations": "Blocking functions; zero timeout defaults to one second. A 100-entry buffer can block Receive. Context panics before startup; predicates cannot be interrupted. Capacity, default duration, pre-start panic, timeout sender preservation, silence-failure consumption and FishForMessageOf are source-reviewed without dedicated mapped tests. Send/Request/Respond/RequestFuture, EventProbe and concurrency are outside mapped coverage. References are inspected source, not execution receipts.",
+        "entry_points": [
+          "testkit:go:NewTestProbe:NewTestProbe",
+          "testkit:go:TestProbe.Props:TestProbe.Props",
+          "testkit:go:TestProbe.Receive:TestProbe.Receive",
+          "testkit:go:TestProbe.Context:TestProbe.Context",
+          "testkit:go:TestProbe.Sender:TestProbe.Sender",
+          "testkit:go:TestProbe.GetNextMessage:TestProbe.GetNextMessage",
+          "testkit:go:TestProbe.ExpectNoMessage:TestProbe.ExpectNoMessage",
+          "testkit:go:GetNextMessageOf:GetNextMessageOf",
+          "testkit:go:GetNextMessageWhere:GetNextMessageWhere",
+          "testkit:go:FishForMessage:FishForMessage",
+          "testkit:go:FishForMessageOf:FishForMessageOf"
+        ],
+        "failure_behavior": "Type/predicate rejection consumes one entry and retains its sender. Fishing discards mismatches and updates Sender only on a match. Timeout leaves Sender unchanged. ExpectNoMessage consumes unexpected entries without updating Sender. Context panics before startup; full buffer or blocked predicates can block progress.",
+        "recovery": "Diagnose the error, explicitly read remaining entries or trigger new traffic. Consumed entries are not restored. Use ExpectNoMessage for silence; mailbox ExpectEmpty does not inspect the unread probe buffer.",
+        "roles": [
+          "test author"
+        ],
+        "runtime_owners": [
+          "testkit/testprobe.go"
+        ],
+        "principal_states": [
+          "initial Started initializes context without capture",
+          "later message and sender buffered",
+          "next entry consumed and sender updated",
+          "fishing mismatches discarded until match or timeout",
+          "silence succeeds or consumes an unexpected entry"
+        ],
+        "outcome_signals": [
+          "Later Started payloads and their sender are retrieved after hidden initial startup.",
+          "Wrong type or predicate consumes exactly one entry and retains its sender.",
+          "Fishing returns the matching payload and sender and leaves the following entry available.",
+          "A nil sender clears previous sender state.",
+          "Unexpected traffic during a silence window returns a type diagnostic."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F16-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F16-US1",
+          "title": "Read captured messages and identify their sender",
+          "role": "test author",
+          "action": "Capture actor traffic with a TestProbe and check the next entry or fish for a matching message.",
+          "benefit": "Assert contents and sender while understanding which buffered entries have been consumed.",
+          "status": "current",
+          "preconditions": [
+            "Create and spawn a probe once; use TestProbe.Props to enable mailbox barriers.",
+            "Wait for initial startup before using Context; provide predicates that return."
+          ],
+          "flow": [
+            "Hide initial Started while initializing Context; capture later messages with their sender.",
+            "Trigger actor traffic and retrieve one entry with GetNextMessage, GetNextMessageOf or GetNextMessageWhere.",
+            "Update Sender for that entry even when its type or predicate is rejected.",
+            "Alternatively fish through mismatches, updating Sender only on a match and preserving subsequent entries.",
+            "Inspect payload and sender; use ExpectNoMessage for an explicit silence window."
+          ],
+          "variants": [
+            "Zero read, fishing or silence timeout defaults to one second.",
+            "FishForMessageOf selects by type alone.",
+            "Manual actor Props support ordinary reads; probe Props additionally enable mailbox barriers."
+          ],
+          "expected_outcome": "The next captured entry or a later matching entry is returned with the appropriate sender; rejection, silence failures and timeouts are explicit.",
+          "failure_behavior": "Type/predicate rejection consumes one entry and retains its sender. Fishing discards mismatches and updates Sender only on a match. Timeout leaves Sender unchanged. ExpectNoMessage consumes unexpected entries without updating Sender. Context panics before startup; full buffer or blocked predicates can block progress.",
+          "recovery": "Diagnose the error, explicitly read remaining entries or trigger new traffic. Consumed entries are not restored. Use ExpectNoMessage for silence; mailbox ExpectEmpty does not inspect the unread probe buffer.",
+          "entry_point_refs": [
+            "testkit:go:NewTestProbe:NewTestProbe",
+            "testkit:go:TestProbe.Props:TestProbe.Props",
+            "testkit:go:TestProbe.Receive:TestProbe.Receive",
+            "testkit:go:TestProbe.Context:TestProbe.Context",
+            "testkit:go:TestProbe.Sender:TestProbe.Sender",
+            "testkit:go:TestProbe.GetNextMessage:TestProbe.GetNextMessage",
+            "testkit:go:TestProbe.ExpectNoMessage:TestProbe.ExpectNoMessage",
+            "testkit:go:GetNextMessageOf:GetNextMessageOf",
+            "testkit:go:GetNextMessageWhere:GetNextMessageWhere",
+            "testkit:go:FishForMessage:FishForMessage",
+            "testkit:go:FishForMessageOf:FishForMessageOf"
+          ],
+          "source_anchors": [
+            "testkit/testprobe.go"
+          ],
+          "test_references": [
+            {
+              "path": "testkit/testprobe_test.go",
+              "name": "TestProbeSubsequentStartedMessages",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Initial startup is hidden; subsequent Started payloads and senders are retrieved and Context identifies the actor."
+            },
+            {
+              "path": "testkit/testprobe_test.go",
+              "name": "TestProbeNextMessageMatching",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Successful content, type/predicate rejection and sender tracking consume one entry; the next entry remains readable and a nil sender clears Sender."
+            },
+            {
+              "path": "testkit/testprobe_test.go",
+              "name": "TestProbeFishForMessage",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Fishing discards wrong types and rejected values, returns the matching sender and leaves the entry after the match readable."
+            },
+            {
+              "path": "testkit/testprobe_test.go",
+              "name": "TestProbeExpectNoMessage",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "A silence window succeeds; an unexpected message returns a type diagnostic."
+            },
+            {
+              "path": "testkit/testprobe_test.go",
+              "name": "TestProbeMailboxBarrierPreservesMessagesAndSenders",
+              "framework": "go",
+              "evidence_type": "technical",
+              "supports": "Mailbox counts and emptiness preserve unread probe entries and sender state; barriers are independent of probe reads."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
