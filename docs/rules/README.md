@@ -9,3 +9,4 @@ Rules record source-level prevention guidance discovered during maintenance.
 - [Singleton actor ownership](singleton-ownership.md)
 - [Forward spawn parent contexts](spawn-parent-context.md)
 - [Close actor resources at the incarnation boundary](actor-incarnation-cleanup.md)
+- [Give auxiliary HTTP listeners an explicit handler](auxiliary-http-handlers.md)

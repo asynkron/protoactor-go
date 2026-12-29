@@ -63,7 +63,9 @@ func WithMetricProviders(provider metric.MeterProvider) ConfigOption {
 	}
 }
 
-// WithDefaultPrometheusProvider sets the default prometheus provider
+// WithDefaultPrometheusProvider sets the default Prometheus provider and starts
+// an isolated HTTP scrape endpoint at / on port 2222, or the first supplied port.
+// Emitting actor metrics still requires MetricsEnabled to be set explicitly.
 func WithDefaultPrometheusProvider(port ...int) ConfigOption {
 	selectedPort := 2222
 	if len(port) > 0 {
