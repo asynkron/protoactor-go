@@ -17,6 +17,7 @@ and custom-sender requests.
 `F12` owns [F12-US1](F12-US1.md), actor instance lifetime context.
 `F13` owns [F13-US1](F13-US1.md), envelope-aware receive-timeout exemption.
 `F14` owns [F14-US1](F14-US1.md), actor-instance-owned ReenterAfter continuations.
+`F15` owns [F15-US1](F15-US1.md), restart stash envelope preservation.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -74,6 +75,16 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F15/F15-US1 were allocated on 2026-12-29 after rechecking the current inventory
+and available all-ref documentation history; no F15/F16 allocation or removed
+identity was found in that bounded review. The feature is `background` and the
+story is `current`. `TestStash_RestartPreservesMessageContext` directly observes
+nil/raw/request LIFO replay after replacement Started, retained sender/header
+and Respond routing through manually driven real mailboxes, both directly and
+with pass-through receiver middleware. This is inspected source, not an execution
+receipt. Reference mutation isolation, arbitrary middleware changes, replay-time
+failures, remote delivery and persistence remain outside mapped coverage.
 
 F14/F14-US1 were allocated on 2026-12-28 after rechecking the current inventory
 and available all-ref documentation history; no F14 or later allocation or

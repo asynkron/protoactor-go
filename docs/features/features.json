@@ -489,6 +489,30 @@
       "entry_point_refs": [
         "actor-runtime:go:Context.ReenterAfter:Context.ReenterAfter"
       ]
+    },
+    {
+      "name": "Restart stash envelope preservation",
+      "description": "Process deferred messages after a successful actor restart with their original payload, sender and headers, so replies reach the original requester.",
+      "document": "docs/features/stash-restart.md",
+      "reviewed_against_source": "2026-12-29",
+      "route_scope": "Go library API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/context.go",
+          "description": "Public Context.Stash contract through embedded basePart."
+        },
+        {
+          "path": "actor/actor_context.go",
+          "description": "Stash retains message/envelope references; successful restart invokes Started then LIFO replay; Respond uses the restored sender."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:Context.Stash:Context.Stash"
+      ]
     }
   ]
 }

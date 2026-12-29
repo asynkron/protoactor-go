@@ -1130,6 +1130,23 @@
         "path": "actor/context.go",
         "symbol": "Context.ReenterAfter"
       }
+    },
+    {
+      "id": "actor-runtime:go:Context.Stash:Context.Stash",
+      "protocol": "go",
+      "method": "Context.Stash",
+      "path": "Context.Stash",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/context.go",
+        "symbol": "Context.Stash"
+      }
     }
   ]
 }
