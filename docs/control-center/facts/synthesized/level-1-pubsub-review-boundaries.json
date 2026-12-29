@@ -1,0 +1,118 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-pubsub-review-boundaries",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Review PubSub persistence setup and subscriber delivery separately",
+  "summary": "The retained topic-registration proposal and slow-subscriber report ask different PubSub questions. Review persistence configuration separately from delivery progress; their closed-as-completed statuses and three-second closure proximity establish neither a common fix nor current behavior.",
+  "component": "Cluster PubSub",
+  "derived_from": [
+    "github-issue-1007",
+    "github-issue-1011"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 topic persistence proposal #1007",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1007.json"
+    },
+    {
+      "label": "Direct level-0 slow-subscriber report #1011",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1011.json"
+    },
+    {
+      "label": "Original 2023 issue receipt: records 1007 and 1011",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and omitted material",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "Novelty context: snapshot population and status",
+      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+    },
+    {
+      "label": "Novelty context: references and closing commits",
+      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+    }
+  ],
+  "input_provenance": {
+    "publication_commit": "1043cc246474d406e35fc1075ffc1c956abe373c",
+    "git_blobs": {
+      "docs/control-center/facts/raw/github-issues/github-issue-1007.json": "b3153b2f5031a5816958a06f66d3cf7d3dbe26c1",
+      "docs/control-center/facts/raw/github-issues/github-issue-1011.json": "6fd2c8c89d319345e4cc08c0cddb867a8b5051f8",
+      "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json": "aae2d74b101493e7ed181723b8bf0993beeb0eb0"
+    }
+  },
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "query": {
+      "created_from": "2023-01-01T00:00:00Z",
+      "created_through": "2023-12-31T23:59:59Z",
+      "github_rest": [
+        "issues?state=all&sort=created&direction=desc",
+        "search/issues",
+        "issues/{number}/timeline",
+        "commits/{closing_sha}/pulls",
+        "pulls?state=all"
+      ],
+      "record_type": "issue",
+      "repository": "asynkron/protoactor-go",
+      "state": "all"
+    },
+    "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+    "observations": [
+      {
+        "fact_id": "github-issue-1007",
+        "observation": {
+          "closed_at": "2026-01-16T18:42:48Z",
+          "closure": {
+            "at": "2026-01-16T18:42:48Z",
+            "commit_sha": null,
+            "event_id": 22102769955
+          },
+          "created_at": "2023-12-28T07:07:32Z",
+          "number": 1007,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The proposal called for explicit topic actor registration to prevent nodes without a configured persistence store from silently spawning nonpersistent topic actors.",
+          "updated_at": "2026-01-16T18:42:48Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1007"
+        }
+      },
+      {
+        "fact_id": "github-issue-1011",
+        "observation": {
+          "closed_at": "2026-01-16T18:42:45Z",
+          "closure": {
+            "at": "2026-01-16T18:42:46Z",
+            "commit_sha": null,
+            "event_id": 22102769470
+          },
+          "created_at": "2023-12-31T07:59:20Z",
+          "number": 1011,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor.",
+          "updated_at": "2026-01-16T18:42:45Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1011"
+        }
+      }
+    ],
+    "closed_at_gap_seconds": 3,
+    "timeline_offset_seconds": {
+      "github-issue-1007": 0,
+      "github-issue-1011": 1
+    }
+  },
+  "body": "Decision: review PubSub topic persistence configuration and subscriber delivery progress as separate questions. The retained #1007 topic proposes explicit topic actor registration to avoid nodes without a configured persistence store silently spawning nonpersistent topic actors. The retained #1011 topic reports a slow subscriber delaying the next batch in PubSubMemberDeliveryActor. A closed PubSub issue cannot substitute for evidence answering the other question. These two level-0 topics motivate a level-1 review distinction; they do not establish a shared implementation cause.\n\nContrary evidence and chronology: at the 2026-12-24T13:58:42Z observation horizon, both issues were closed as completed. #1007 closed_at is 2026-01-16T18:42:48Z; #1011 closed_at is 2026-01-16T18:42:45Z. Those timestamps are three seconds apart, establishing temporal proximity only. #1011's separate timeline closure event is 2026-01-16T18:42:46Z, one second after closed_at; #1007's timeline event equals closed_at. Use closed_at for the comparison and retain both fields. Both closure commit_sha values are null and both related_prs lists are empty. Closure weighs against presenting either historical report as a current unresolved defect, but identifies no actual resolution or common fix. Missing retained links do not establish that no repair exists.\n\nProvenance and inference limits: the two direct JSON facts and their shared 2023 receipt were published at repository commit 1043cc246474d406e35fc1075ffc1c956abe373c; input_provenance records their immutable Git blob identities. Publication identity is distinct from the collection horizon, task-source revision and any runtime or release revision. No measured runtime or release identity is supplied. Both inputs come from the same GitHub collection process; distinct issue numbers are not independent experimental corroboration. The receipt contains status and relationship metadata, while the direct fact topics retain the historical descriptions. The snapshot omits issue bodies, comment text and patches, so it cannot reproduce either report or establish implementation mechanics. Current defect status, current behavior, released fixes and runtime success remain unknown.\n\nBounded novelty: the synthesized inventory summaries and the two cited legacy GitHub summaries cover snapshot status and closure lineage without this PubSub review consequence. This is a bounded review judgment, not an exhaustive semantic novelty claim. Only github-issue-1007 and github-issue-1011 are direct parents; the shared receipt and contextual summaries are supporting evidence, not extra parents.\n\nNext discriminating review: at a known revision with explicit node and store configuration, establish what topic registration does when persistence is absent, and separately examine delivery progress with an intentionally delayed subscriber and a subsequent batch. Record the revision, configuration and observed outcomes for each question. Evidence about persistence setup would not answer delivery progress, and evidence about delivery progress would not establish persistence configuration. These are proposed evaluation criteria, not fresh measurements, assigned follow-up work or a release-readiness claim."
+}
