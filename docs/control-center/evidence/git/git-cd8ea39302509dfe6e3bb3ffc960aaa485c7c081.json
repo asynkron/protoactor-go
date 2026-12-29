@@ -1,0 +1,328 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "b1eb52d6b87ae1625561e6239158d454c31c1616",
+  "through_inclusive": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "a093cd8412e8320eb52e9e8b02acce39d38ba1b3",
+      "committed_at": "2026-12-28T03:41:10Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk523/check_fact_synthesis.py",
+          "added": 115,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "3eba3cfa7c5706e1ed0cdcdf5b4231427369fe84",
+      "committed_at": "2026-12-28T04:22:18Z",
+      "changes": [
+        {
+          "path": "actor/actor_context.go",
+          "added": 3,
+          "deleted": 7
+        },
+        {
+          "path": "actor/custom_sender_test.go",
+          "added": 21,
+          "deleted": 7
+        },
+        {
+          "path": "docs/rules/message-envelope-ownership.md",
+          "added": 2,
+          "deleted": 1
+        }
+      ]
+    },
+    {
+      "sha": "a0c6e0658536c0d56ddac90476b4a59ad7783f4e",
+      "committed_at": "2026-12-28T04:54:48Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 8,
+          "deleted": 2
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 85,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 40,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/receive-timeout-exemption.md",
+          "added": 75,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F13-US1.md",
+          "added": 52,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 96,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "acf1f0006b7c754214b6b1ebda8d955d6dfc1126",
+      "committed_at": "2026-12-28T05:21:32Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk529/validate_synthesis.py",
+          "added": 119,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4964385a8768ee957d5d31063c1f3eefc7ce186f",
+      "committed_at": "2026-12-28T06:57:56Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk534/validate_synthesis.py",
+          "added": 138,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "b10d4fa1e57abba7275b6ccbd9e487c5d91676b9",
+      "committed_at": "2026-12-28T08:38:08Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk539/validate_synthesis.py",
+          "added": 147,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "0723e2be3f861e1e626b4f79f26653c097d2dbd1",
+      "committed_at": "2026-12-28T10:16:45Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk544/validate_synthesis.py",
+          "added": 127,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "b26f14f61421735574893a07ba50e10b435780c4",
+      "committed_at": "2026-12-28T12:10:59Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk547/check_fact_synthesis.py",
+          "added": 131,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "94c168fe880ec8128890359aaa7c9b472036696d",
+      "committed_at": "2026-12-28T13:30:47Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 6,
+          "deleted": 3
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/custom-sender-requests.md",
+          "added": 31,
+          "deleted": 20
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 7,
+          "deleted": 6
+        },
+        {
+          "path": "docs/features/user-stories/F6-US1.md",
+          "added": 26,
+          "deleted": 16
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 12,
+          "deleted": 7
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 21,
+          "deleted": 18
+        }
+      ]
+    },
+    {
+      "sha": "bae2ff273b858b5701f5067cfe5aaf0da88a494e",
+      "committed_at": "2026-12-28T14:04:41Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk555/check_architecture_synthesis.py",
+          "added": 152,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "821a355d4cc23dcf2c65c16c004625cc5e634026",
+      "committed_at": "2026-12-28T16:30:39Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk564/check_fact_synthesis.py",
+          "added": 87,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "865cb392985f69d6c0e3575034f339fa8f5fbe6d",
+      "committed_at": "2026-12-28T18:02:15Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk571/check_trace_parentage_synthesis.py",
+          "added": 100,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+      "committed_at": "2026-12-28T19:48:10Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk576/check_fact_synthesis.py",
+          "added": 85,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "763d399d3086ee3fc76ccad7f5e32aa47fcbe50a",
+      "committed_at": "2026-12-28T21:26:23Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk582/check_fact_synthesis.py",
+          "added": 131,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "be51bdc2e9472dec5f3c8d625c939fc4a5909bad",
+      "committed_at": "2026-12-28T22:23:17Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 17,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 32,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/reenter-after.md",
+          "added": 69,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F14-US1.md",
+          "added": 41,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 13,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 129,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "428e14d9a5de30c32c264a7da3473271f7784d04",
+      "committed_at": "2026-12-28T23:11:44Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk588/check_fact_synthesis.py",
+          "added": 122,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "d59ab0f943c49be2011a2dbf77cf4b6b57efb524",
+      "committed_at": "2026-12-29T00:12:31Z",
+      "changes": [
+        {
+          "path": "README.md",
+          "added": 31,
+          "deleted": 76
+        }
+      ]
+    },
+    {
+      "sha": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+      "committed_at": "2026-12-29T00:48:23Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk592/check_fact_synthesis.py",
+          "added": 151,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "6d5440a06e80769a21825d19e2512ca2c8275b0b",
+      "committed_at": "2026-12-29T02:22:49Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk598/check_fact_synthesis.py",
+          "added": 122,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+      "committed_at": "2026-12-29T02:50:26Z",
+      "changes": [
+        {
+          "path": "ROADMAP.md",
+          "added": 31,
+          "deleted": 6
+        }
+      ]
+    }
+  ]
+}
