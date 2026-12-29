@@ -1,0 +1,423 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-3-automation-resource-accounting",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 3,
+  "title": "Comparable quality duration still leaves whole-task resource accounting unresolved",
+  "summary": "Quality-duration controls can support a bounded gate-latency comparison without supplying total task effort. Before using gate milliseconds for automation budgets, also link attempts, non-gate and shared work, measured resource units and useful outcomes to tasks. Task attribution and comparable elapsed times alone cannot establish resource savings.",
+  "component": "Automation resource accounting",
+  "derived_from": [
+    "level-2-quality-duration-comparability",
+    "level-2-automation-efficiency-evidence"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-2 input published at 423ffe9ce40637b12c456199b87919e91bc49bb7",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-duration-comparability.json"
+    },
+    {
+      "label": "Direct level-2 input published at 4975802de9d5f2d01bc47c1c3df984daf036c031",
+      "path": "docs/control-center/facts/synthesized/level-2-automation-efficiency-evidence.json"
+    },
+    {
+      "label": "Original saved receipt published at c16727469ae4ff908e89eed9b42863ccdfb1d427",
+      "path": "docs/control-center/evidence/quality/quality-20261227t141431z.json"
+    },
+    {
+      "label": "Original saved receipt published at 47d5771a9d0686491a3da57f90168211af5347d2",
+      "path": "docs/control-center/evidence/quality/quality-20261227t204120z.json"
+    },
+    {
+      "label": "Original saved receipt published at 5394dcf4bb1ecbd81764e3f732114ace3c1a9aff",
+      "path": "docs/control-center/evidence/quality/quality-20261228t231142z.json"
+    },
+    {
+      "label": "Original saved receipt published at f0410aadb5688086f4ee59ff92357618060cf697",
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original saved receipt published at 9acd72e22bd929534ceee9e04a1222bf9a4cb984",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t033204z.json"
+    },
+    {
+      "label": "Original saved receipt published at d6a1a31263fddd33b684502c9cace2974b8f7056",
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json"
+    },
+    {
+      "label": "Original saved receipt published at 98bbc722aa67db094bbab365dc6129c827323304",
+      "path": "docs/control-center/evidence/usage/usage-20261225t092702z.json"
+    },
+    {
+      "label": "Original saved receipt published at 84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+      "path": "docs/control-center/evidence/usage/usage-20261226t063154z.json"
+    },
+    {
+      "label": "Novelty context only: level-2-delivery-and-verification-populations",
+      "path": "docs/control-center/facts/synthesized/level-2-delivery-and-verification-populations.json"
+    },
+    {
+      "label": "Novelty context only: level-3-open-cohort-delivery-evidence",
+      "path": "docs/control-center/facts/synthesized/level-3-open-cohort-delivery-evidence.json"
+    },
+    {
+      "label": "Novelty context only: level-2-tooling-measurement-reconciliation",
+      "path": "docs/control-center/facts/synthesized/level-2-tooling-measurement-reconciliation.json"
+    }
+  ],
+  "input_provenance": [
+    {
+      "path": "docs/control-center/facts/synthesized/level-2-quality-duration-comparability.json",
+      "publication_commit": "423ffe9ce40637b12c456199b87919e91bc49bb7"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-2-automation-efficiency-evidence.json",
+      "publication_commit": "4975802de9d5f2d01bc47c1c3df984daf036c031"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261227t141431z.json",
+      "publication_commit": "c16727469ae4ff908e89eed9b42863ccdfb1d427"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261227t204120z.json",
+      "publication_commit": "47d5771a9d0686491a3da57f90168211af5347d2"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261228t231142z.json",
+      "publication_commit": "5394dcf4bb1ecbd81764e3f732114ace3c1a9aff"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json",
+      "publication_commit": "f0410aadb5688086f4ee59ff92357618060cf697"
+    },
+    {
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t033204z.json",
+      "publication_commit": "9acd72e22bd929534ceee9e04a1222bf9a4cb984"
+    },
+    {
+      "path": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json",
+      "publication_commit": "d6a1a31263fddd33b684502c9cace2974b8f7056"
+    },
+    {
+      "path": "docs/control-center/evidence/usage/usage-20261225t092702z.json",
+      "publication_commit": "98bbc722aa67db094bbab365dc6129c827323304"
+    },
+    {
+      "path": "docs/control-center/evidence/usage/usage-20261226t063154z.json",
+      "publication_commit": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e"
+    }
+  ],
+  "body": "Decision: treat quality-gate elapsed duration as a verification-latency observation until both comparability and task resource accounting are established. Composition control and comparable repeated executions are necessary for a duration-change claim; they do not convert gate milliseconds into total task effort or monetary cost. For an automation budget decision, require a task-to-execution-to-resource-to-useful-outcome linkage in addition to the duration parent's controls. A shorter comparable gate could reduce that gate's elapsed wait while total task effort stays equal or rises through other work or repeated attempts. This is a conditional accounting possibility, not an observed trend or a recommendation to change a budget.\n\nHierarchy and provenance: exactly level-2-quality-duration-comparability and level-2-automation-efficiency-evidence are distinct level-2 direct parents, promoted once to level 3. Original receipts and novelty context are supporting citations, not extra direct parents. input_provenance retains the publication commits checked against this checkout. Publication identifies saved content; quality rows' revision identifies measured source, record_id identifies an execution, finished_at its finish, and observed_at the collection. Task timestamps and usage reliability revisions identify their own observations, not a common task execution, running process or accepted candidate. Distinct records share the same project's collection infrastructure and are not independent controlled experiments. Scope is saved asynkron/protoactor-go dev evidence in its own Faktorial project.\n\nObserved duration evidence: comparison retains four original receipts' full queries, observation times, limitations and separately counted outcomes. Their first pair contains 16 distinct executions and their recent pair 20, counting only data.runs. The recent earlier maximum is 926239 ms from task/run-quality, whereas the recent later maximum is 339719 ms from main/main-evidence. This change in composition does not measure a task budget reduction. At measured revision 48898ff4f11a7db476472d4069beceda9c0c54bd, passes 13224 and 13229 took 411248 and 282109 ms, a difference of 129139 ms, with unavailable-quality execution 13228 between them. Same source/profile alone therefore does not isolate a duration cause. The older difference is not a threshold for another cohort. Unknown parser status and unavailable quality outcomes remain distinct from execution pass/fail; empty failure signatures cannot prove complete passing suites.\n\nObserved activity and task evidence: the original task windows contain two then fourteen changed-task latest versions; the later sample has eleven automation children, four closed and seven open at that observation horizon. The two usage receipts sum to 15030 and 10183 requests, of which 14872 and 10105 are task/execution API requests. These are counts, not worker seconds or cost. The December 23 task update windows, December 25/26 partial usage days and December 27-29 quality observations are different populations and horizons. They have no retained common task/execution/resource identity. No requests-per-gate-second, gate-seconds-per-closed-child or budget ratio is meaningful from these samples. Closure calendar age, which includes workflow delay, remains a separate unit; no closure-age arithmetic is needed by this synthesis.\n\nNew joint inference: the duration parent supplies a test for interpreting elapsed-time differences, while the efficiency parent asks for effort-to-outcome attribution. Adding the first parent's measurements does not fill the second parent's missing resource accounting. Even a future task-ID join and fully controlled gate-duration comparison would still need the resource unit and accounting boundary defined: CPU time, memory over time, provider usage/cost and elapsed wait answer different questions. Repeated attempts and non-gate work must be represented, with shared work allocated or explicitly left unattributed. Concurrent or overlapping elapsed intervals cannot simply be summed as task wall time, and neither summed nor maximum gate duration alone measures consumed resources. No retained receipt here quantifies those missing components, their overlap or their cost. These are requirements for a proposed comparison, not claims about the present executor's behavior.\n\nPositive and contrary evidence: passed gate executions are real positive verification observations; substantial task-related requests and recorded closures are compatible with useful automation. level-3-open-cohort-delivery-evidence additionally joins the seven historically open children to later exact delivery receipts, including a no-change outcome. This resolves that narrow later-delivery gap and prevents treating historical openness as permanent failure. It still supplies no closure times, useful acceptance criterion or task-linked effort. Conversely, repeated verification, differing workloads or coordination activity could explain observations without waste or improved efficiency. The records do not choose among those explanations. No-change work needs a mode-appropriate usefulness criterion rather than being classified automatically as failure or assigned zero effort.\n\nLimits and bounded novelty: at Build base 423ffe9ce40637b12c456199b87919e91bc49bb7, all 41 synthesized JSON summaries and the two parents plus the three named context bodies were inspected. The efficiency parent requires shared resource/outcome populations but does not decide whether quality duration can supply the resource measure. The duration parent controls elapsed comparison without addressing whole-task accounting. The delivery/population context separates tasks and repeated executions, the open-cohort context resolves later delivery by task ID, and the tooling context reconciles commit/file units. This synthesis adds the distinction between duration comparability and accounting completeness: satisfying one cannot discharge the other, even after task attribution. Novelty is an editorial judgment bounded to those reads, not exhaustive semantic assurance.\n\nRetention and next discriminating evidence, proposed only: quality queries cover retained three-day pages with limit 50 and has_more=false, not complete history; checkpoint recovery preserves missing 13518 and overlapping boundary 13512 without counting that boundary twice or explaining disappearance. Task windows select latest changed versions with exclusions, not creation cohorts; usage includes automation/diagnostics and has partial, truncated, non_comparable reliability with unknown sampling. Retain the original query and reliability bounds in comparison. A useful next comparison would define one comparable task cohort and observation horizon, enumerate attempts and shared work, link executed revisions and gate phases to resource observations with known units and allocation, separate workflow timing, and retain mode-appropriate useful accepted outcomes including unfinished and unavailable cases. Then compare gate latency and total attributed resource per useful outcome separately under aligned workload and execution controls. No collection is performed, required or queued here; no budget setting or follow-up assignment is made.\n\nDelivery boundaries: historical facts, receipts, checkpoints, automation settings and runtime code remain intact. This is a saved-evidence inference, not an architecture or prevention policy, outcome evaluation, efficiency/waste verdict, runtime-health claim or current acceptance result. No Canvas, collector or production Go change is needed. The static proof checks data identity, adjacent acyclic ancestry, citations and recomputed structured figures; it cannot judge semantic novelty or live graph ingestion. Its own tooling activity may appear in later inventories and is not new execution/resource evidence. Canonical native quality owns repository lint/tests and required service setup.",
+  "comparison": {
+    "quality_cohorts": [
+      {
+        "receipt": "docs/control-center/evidence/quality/quality-20261227t141431z.json",
+        "observed_at": "2026-12-27T14:14:31.004157688Z",
+        "query": {
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 48
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "run_count": 8,
+        "populations": [
+          "main"
+        ],
+        "max_duration_ms": 411248,
+        "quality_outcomes": {
+          "passed": 7,
+          "quality_evidence_unavailable": 1
+        },
+        "parser_statuses": [
+          "unknown"
+        ],
+        "execution_states": {
+          "fail": 1,
+          "pass": 7
+        },
+        "strata": [
+          {
+            "population": "main",
+            "profile": "main-evidence",
+            "run_count": 8,
+            "max_duration_ms": 411248
+          }
+        ]
+      },
+      {
+        "receipt": "docs/control-center/evidence/quality/quality-20261227t204120z.json",
+        "observed_at": "2026-12-27T20:41:20.383881057Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 56
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "run_count": 8,
+        "populations": [
+          "main"
+        ],
+        "max_duration_ms": 560713,
+        "quality_outcomes": {
+          "passed": 8
+        },
+        "parser_statuses": [
+          "unknown"
+        ],
+        "execution_states": {
+          "pass": 8
+        },
+        "strata": [
+          {
+            "population": "main",
+            "profile": "main-evidence",
+            "run_count": 8,
+            "max_duration_ms": 560713
+          }
+        ]
+      },
+      {
+        "receipt": "docs/control-center/evidence/quality/quality-20261228t231142z.json",
+        "observed_at": "2026-12-28T23:11:42.571523591Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 76
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "run_count": 11,
+        "populations": [
+          "main",
+          "task"
+        ],
+        "max_duration_ms": 926239,
+        "quality_outcomes": {
+          "passed": 10,
+          "quality_evidence_unavailable": 1
+        },
+        "parser_statuses": [
+          "unknown"
+        ],
+        "execution_states": {
+          "fail": 1,
+          "pass": 10
+        },
+        "strata": [
+          {
+            "population": "main",
+            "profile": "main-evidence",
+            "run_count": 10,
+            "max_duration_ms": 346286
+          },
+          {
+            "population": "task",
+            "profile": "run-quality",
+            "run_count": 1,
+            "max_duration_ms": 926239
+          }
+        ]
+      },
+      {
+        "receipt": "docs/control-center/evidence/quality/quality-20261229t054136z.json",
+        "observed_at": "2026-12-29T05:41:36.141821823Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13518,
+            "overlap_record_id": 13512
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 67
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "run_count": 9,
+        "populations": [
+          "main"
+        ],
+        "max_duration_ms": 339719,
+        "quality_outcomes": {
+          "passed": 9
+        },
+        "parser_statuses": [
+          "unknown"
+        ],
+        "execution_states": {
+          "pass": 9
+        },
+        "strata": [
+          {
+            "population": "main",
+            "profile": "main-evidence",
+            "run_count": 9,
+            "max_duration_ms": 339719
+          }
+        ]
+      }
+    ],
+    "same_source": {
+      "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+      "runs_by_finish": [
+        {
+          "duration_ms": 411248,
+          "finished_at": "2026-12-27T10:58:40.404109Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13224,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "pass"
+        },
+        {
+          "duration_ms": 114406,
+          "finished_at": "2026-12-27T11:15:05.648956Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 13228,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "fail"
+        },
+        {
+          "duration_ms": 282109,
+          "finished_at": "2026-12-27T11:20:53.083373Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13229,
+          "revision": "48898ff4f11a7db476472d4069beceda9c0c54bd",
+          "state": "pass"
+        }
+      ],
+      "passing_duration_difference_ms": 129139
+    },
+    "task_snapshots": [
+      {
+        "receipt": "docs/control-center/evidence/task-history/task-history-20261223t033204z.json",
+        "observed_at": "2026-12-23T03:32:04.6567842Z",
+        "query": {
+          "after_utc": "2026-12-23T02:32:04.6567842Z",
+          "clock": "request UTC",
+          "excluded": [
+            "fact producers",
+            "delivery notices"
+          ],
+          "through_utc": "2026-12-23T03:32:04.6567842Z",
+          "tool": "list_tasks and get_task"
+        },
+        "limitations": "Latest task versions only. A task may have closed before this interval. A PR reference does not establish a merge.",
+        "task_count": 2,
+        "automation_children": 0,
+        "closed_children": 0,
+        "open_children": 0
+      },
+      {
+        "receipt": "docs/control-center/evidence/task-history/task-history-20261223t094146z.json",
+        "observed_at": "2026-12-23T09:41:46.162657499Z",
+        "query": {
+          "after_utc": "2026-12-23T03:32:04.6567842Z",
+          "clock": "request UTC",
+          "excluded": [
+            "fact producers",
+            "delivery notices",
+            "question notices",
+            "build clarifications"
+          ],
+          "through_utc": "2026-12-23T09:41:46.162657499Z",
+          "tool": "list_tasks and get_task"
+        },
+        "limitations": "Latest task versions only. A task may have closed before this interval. A PR reference does not establish a merge.",
+        "task_count": 14,
+        "automation_children": 11,
+        "closed_children": 4,
+        "open_children": 7
+      }
+    ],
+    "usage_snapshots": [
+      {
+        "receipt": "docs/control-center/evidence/usage/usage-20261225t092702z.json",
+        "observed_at": "2026-12-25T09:27:02.377306458Z",
+        "query": {
+          "days": 1,
+          "limit": 50,
+          "requested_from": "2026-12-25T00:00:00Z",
+          "requested_to": "2026-12-25T09:27:02.377306458Z",
+          "tool": "get_api_usage"
+        },
+        "limitations": "Requests include automation and diagnostics. Counts do not measure unique users. Retained reliability has independent coverage.",
+        "total_requests": 15030,
+        "task_execution_requests": 14872,
+        "omitted": 0,
+        "reliability": {
+          "conflicting_span_count": 0,
+          "coverage": "partial",
+          "error_count": 1,
+          "identified_span_count": 155,
+          "measured_count": 154,
+          "missing_span_count": 0,
+          "observed_from": "2026-12-25T09:22:28.115694309Z",
+          "observed_revisions": [
+            "c52468bdc45ff4d34640411750fe75d97609562a"
+          ],
+          "observed_to": "2026-12-25T09:27:01.371636244Z",
+          "sampling_state": "unknown",
+          "selected_span_count": 155,
+          "state": "non_comparable",
+          "truncated": true
+        }
+      },
+      {
+        "receipt": "docs/control-center/evidence/usage/usage-20261226t063154z.json",
+        "observed_at": "2026-12-26T06:31:54.366126773Z",
+        "query": {
+          "days": 1,
+          "limit": 50,
+          "requested_from": "2026-12-26T00:00:00Z",
+          "requested_to": "2026-12-26T06:31:54.366126773Z",
+          "tool": "get_api_usage"
+        },
+        "limitations": "Requests include automation and diagnostics. Counts do not measure unique users. Retained reliability has independent coverage.",
+        "total_requests": 10183,
+        "task_execution_requests": 10105,
+        "omitted": 0,
+        "reliability": {
+          "conflicting_span_count": 0,
+          "coverage": "partial",
+          "error_count": 0,
+          "identified_span_count": 183,
+          "measured_count": 183,
+          "missing_span_count": 0,
+          "observed_from": "2026-12-26T06:25:43.487340996Z",
+          "observed_revisions": [
+            "68384ce46f3a33ebf2f63521e07b132fbb019e06"
+          ],
+          "observed_to": "2026-12-26T06:31:53.632958976Z",
+          "sampling_state": "unknown",
+          "selected_span_count": 183,
+          "state": "non_comparable",
+          "truncated": true
+        }
+      }
+    ]
+  }
+}
