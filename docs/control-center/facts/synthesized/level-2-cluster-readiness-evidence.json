@@ -1,0 +1,124 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-cluster-readiness-evidence",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Keep membership, persistence and delivery evidence separate in cluster readiness review",
+  "summary": "Evidence of restored cluster membership leaves PubSub persistence configuration and subscriber delivery progress as separate review questions. Require an answer or explicit unknown for each before a broad recovery or readiness conclusion; the retained closed issues and merged etcd PR establish historical status, not present runtime or release outcomes.",
+  "component": "Cluster recovery and PubSub",
+  "derived_from": [
+    "level-1-etcd-recovery-membership",
+    "level-1-pubsub-review-boundaries"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 membership recovery decision",
+      "path": "docs/control-center/facts/synthesized/level-1-etcd-recovery-membership.json"
+    },
+    {
+      "label": "Direct level-1 persistence and delivery review decision",
+      "path": "docs/control-center/facts/synthesized/level-1-pubsub-review-boundaries.json"
+    },
+    {
+      "label": "Supporting level-0 restart and blocklisting topic",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1083.json"
+    },
+    {
+      "label": "Supporting level-0 reconnect and lease-renewal topic",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1133.json"
+    },
+    {
+      "label": "Supporting level-0 topic persistence proposal",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1007.json"
+    },
+    {
+      "label": "Supporting level-0 slow-subscriber report",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1011.json"
+    },
+    {
+      "label": "Supporting level-0 merged PR related to issue 1133",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1405.json"
+    },
+    {
+      "label": "Original receipt for issues 1083 and 1133",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Original receipt for issues 1007 and 1011",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original receipt for PR 1405",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and omitted source material",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "retained_history": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "repository": "asynkron/protoactor-go",
+    "issues": [
+      {
+        "fact_id": "github-issue-1083",
+        "number": 1083,
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2024-04-19T16:00:15Z",
+        "related_prs": [],
+        "closure_commit_sha": null
+      },
+      {
+        "fact_id": "github-issue-1133",
+        "number": 1133,
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-12-23T20:18:33Z",
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference",
+              "pr_title"
+            ],
+            "merged_at": "2026-12-23T20:18:26Z",
+            "number": 1405,
+            "state": "closed"
+          }
+        ],
+        "closure_commit_sha": null
+      },
+      {
+        "fact_id": "github-issue-1007",
+        "number": 1007,
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-01-16T18:42:48Z",
+        "related_prs": [],
+        "closure_commit_sha": null
+      },
+      {
+        "fact_id": "github-issue-1011",
+        "number": 1011,
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-01-16T18:42:45Z",
+        "related_prs": [],
+        "closure_commit_sha": null
+      }
+    ],
+    "pull_request": {
+      "fact_id": "github-pr-1405",
+      "number": 1405,
+      "state": "closed",
+      "base_branch": "dev",
+      "merged_at": "2026-12-23T20:18:26Z",
+      "merge_commit_sha": "0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88",
+      "related_issues": [
+        1133
+      ]
+    }
+  },
+  "body": "Joint decision: before drawing a broad cluster recovery or readiness conclusion, retain separate answers or explicit unknowns for membership acceptance, topic persistence configuration and subscriber delivery progress. The membership parent requires evidence that a returning node is accepted by the cluster, beyond connectivity or lease renewal. The PubSub parent distinguishes a configured persistence store and topic registration from progress delivering subsequent batches when a subscriber is slow. Even evidence of accepted membership would leave those two PubSub questions unanswered. This is a rule for interpreting evidence, not a claim that membership recovery causes a persistence or delivery failure, or that these reports share a root cause.\n\nBounded novelty: the membership parent selects a recovery acceptance observation; the PubSub parent separates two PubSub review questions. Combining them adds the cross-capability decision that a membership recovery result cannot retire the persistence and delivery questions in a broader readiness review. Existing synthesized JSON summaries and both selected parent bodies were reviewed; no closer synthesis expressing this combined decision was found within that scope. This is a bounded novelty judgment, not an exhaustive semantic search. Exactly the two level-1 IDs are direct parents. Their five level-0 ancestors and the original receipts support the inference without becoming extra direct parents.\n\nHistorical motivation: the retained #1083 topic asks about restoring a restarted node while another member still blocklists it; #1133 describes a node renewing its etcd lease yet remaining outside the cluster. The #1007 topic proposes explicit topic actor registration to avoid silently spawning nonpersistent topic actors on nodes without a configured persistence store. The #1011 topic describes a slow subscriber delaying the next batch in PubSubMemberDeliveryActor. These topics motivate distinct observations at the node, topic configuration and delivery boundaries. They do not supply a single workload or revision linking the cases, nor independent experimental confirmation.\n\nContrary evidence: all four issues were closed as completed at the collection horizon. PR #1405 merged into dev at 2026-12-23T20:18:26Z and relates to #1133. The #1133 reference is based on a timeline cross-reference and PR title; its closure commit_sha is null, as are those of the other three issues. The retained #1083, #1007 and #1011 related_prs lists are empty. These statuses weigh against presenting the historical topics as current unresolved defects. They do not establish a common repair, that #1405 resolves #1083 or either PubSub question, or that a merge into dev is included in a release. Missing associations do not prove that no repair exists. The structured retained_history preserves status and relationship claims for comparison with the saved records; the PubSub parent's existing proof owns its closure-time arithmetic.\n\nShared provenance and limits: all five ancestors descend from the same GitHub collection at 2026-12-24T13:58:42Z. More fact levels, different issue numbers and the related #1405/#1133 records do not create independent runtime corroboration. The original receipts retain status and relationship metadata; historical topic descriptions are retained in the raw facts. The snapshot omits issue bodies, comment text, patches and author identities. It cannot reproduce the reports or establish implementation mechanics. The observation horizon is distinct from the PR merge revision and any evaluated or released runtime revision. Current reproducibility, current defect status, repair success, runtime execution and release readiness remain unestablished.\n\nNext discriminating evaluation: at a known revision with explicit member identities, topic registration, store configuration and workload, record whether surviving members accept a returning node. Separately record the topic's persistence configuration and subsequent-batch delivery progress with an intentionally delayed subscriber. Retain the scenario, evidence and any unknown for each question before combining the results into a bounded readiness assessment. An accepted member with an unanswered persistence or delivery question would distinguish membership recovery evidence from a broader conclusion. These are proposed evaluation criteria, not executed measurements, assigned follow-up implementation work or a roadmap commitment."
+}
