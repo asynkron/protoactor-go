@@ -1,0 +1,348 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-telemetry-diagnostic-separation",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Daemon parentage gaps and scoped log errors need separate diagnostic answers",
+  "summary": "Persistent retained daemon parentage gaps and changing log-error scopes support two tooling questions. The selected current cross-source windows do not overlap and no process/event join is retained; require discriminating linked evidence before adopting a common fault or claiming one repair resolves both.",
+  "component": "OTel cross-source diagnosis",
+  "derived_from": [
+    "level-1-log-error-scope-comparison",
+    "level-1-trace-parentage-cohort-comparison"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 comparison: level-1-log-error-scope-comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-log-error-scope-comparison.json"
+    },
+    {
+      "label": "Direct level-1 comparison: level-1-trace-parentage-cohort-comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-trace-parentage-cohort-comparison.json"
+    },
+    {
+      "label": "Supporting level-0 observation: otel-logs-20261224t220202z",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261224t220202z.json"
+    },
+    {
+      "label": "Original sanitized receipt: otel-logs-20261224t220202z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261224t220202z.json"
+    },
+    {
+      "label": "Supporting level-0 observation: otel-logs-20261225t125217z",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261225t125217z.json"
+    },
+    {
+      "label": "Original sanitized receipt: otel-logs-20261225t125217z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261225t125217z.json"
+    },
+    {
+      "label": "Supporting level-0 observation: otel-traces-20261223t192733z",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Original sanitized receipt: otel-traces-20261223t192733z",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Supporting level-0 observation: otel-traces-20261224t160704z",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261224t160704z.json"
+    },
+    {
+      "label": "Original sanitized receipt: otel-traces-20261224t160704z",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261224t160704z.json"
+    },
+    {
+      "label": "Closest earlier attribution synthesis (supporting context)",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-attribution-limits.json"
+    }
+  ],
+  "comparison": {
+    "trace_samples": [
+      {
+        "fact_id": "otel-traces-20261223t192733z",
+        "observed_at": "2026-12-23T19:27:33.437992527Z",
+        "query": {
+          "duration": "30m",
+          "duration_basis": "max_span_duration",
+          "field": "timing.max_span_duration_nano",
+          "gap_ns": 23059631870323,
+          "limit": 50,
+          "newest_retained_time_unix_nano": "1798054053406043891",
+          "oldest_retained_time_unix_nano": "1798053731790516900",
+          "query_end_unix_nano": "1798054053437992527",
+          "query_start_unix_nano": "1798052253437992527",
+          "query_windows": [
+            {
+              "start_unix_nano": "1797981836482369296",
+              "end_unix_nano": "1797983636482369296"
+            },
+            {
+              "start_unix_nano": "1798010589249992070",
+              "end_unix_nano": "1798012389249992070"
+            },
+            {
+              "start_unix_nano": "1798027393806122204",
+              "end_unix_nano": "1798029193806122204"
+            },
+            {
+              "start_unix_nano": "1798052253437992527",
+              "end_unix_nano": "1798054053437992527"
+            }
+          ],
+          "retention_ttl": "1h0m0s",
+          "rows_loaded": 50,
+          "sampling_rate_state": "unknown",
+          "tool": "list_otel_traces",
+          "traces_truncated": true,
+          "volatile": true
+        },
+        "excluded_rows": 1,
+        "aggregate": {
+          "rows": 49,
+          "affected_rows": 16,
+          "missing_parents": 18
+        },
+        "services": {
+          "faktorial-agent": {
+            "rows": 24,
+            "affected_rows": 2,
+            "missing_parents": 4
+          },
+          "faktorial-daemon": {
+            "rows": 12,
+            "affected_rows": 11,
+            "missing_parents": 11
+          },
+          "other": {
+            "rows": 3,
+            "affected_rows": 1,
+            "missing_parents": 1
+          },
+          "projectgateway": {
+            "rows": 10,
+            "affected_rows": 2,
+            "missing_parents": 2
+          }
+        },
+        "daemon": {
+          "rows": 12,
+          "affected_rows": 11,
+          "missing_parents": 11
+        },
+        "non_daemon": {
+          "rows": 37,
+          "affected_rows": 5,
+          "missing_parents": 7
+        }
+      },
+      {
+        "fact_id": "otel-traces-20261224t160704z",
+        "observed_at": "2026-12-24T16:07:04.58713019Z",
+        "query": {
+          "duration": "30m",
+          "duration_basis": "max_span_duration",
+          "field": "timing.max_span_duration_nano",
+          "gap_ns": 16942964875528,
+          "limit": 50,
+          "newest_retained_time_unix_nano": "1798128423092874955",
+          "oldest_retained_time_unix_nano": "1798127971757409100",
+          "query_end_unix_nano": "1798128424587130190",
+          "query_start_unix_nano": "1798126624587130190",
+          "query_windows": [
+            {
+              "start_unix_nano": "1798052253437992527",
+              "end_unix_nano": "1798054053437992527"
+            },
+            {
+              "start_unix_nano": "1798068767586623318",
+              "end_unix_nano": "1798070567586623318"
+            },
+            {
+              "start_unix_nano": "1798085876683086964",
+              "end_unix_nano": "1798087676683086964"
+            },
+            {
+              "start_unix_nano": "1798107881622254662",
+              "end_unix_nano": "1798109681622254662"
+            },
+            {
+              "start_unix_nano": "1798126624587130190",
+              "end_unix_nano": "1798128424587130190"
+            }
+          ],
+          "retention_ttl": "1h0m0s",
+          "rows_loaded": 50,
+          "sampling_rate_state": "unknown",
+          "tool": "list_otel_traces",
+          "traces_truncated": true,
+          "volatile": true
+        },
+        "excluded_rows": 0,
+        "aggregate": {
+          "rows": 50,
+          "affected_rows": 9,
+          "missing_parents": 9
+        },
+        "services": {
+          "faktorial-agent": {
+            "rows": 24,
+            "affected_rows": 0,
+            "missing_parents": 0
+          },
+          "faktorial-daemon": {
+            "rows": 9,
+            "affected_rows": 9,
+            "missing_parents": 9
+          },
+          "other": {
+            "rows": 1,
+            "affected_rows": 0,
+            "missing_parents": 0
+          },
+          "projectgateway": {
+            "rows": 16,
+            "affected_rows": 0,
+            "missing_parents": 0
+          }
+        },
+        "daemon": {
+          "rows": 9,
+          "affected_rows": 9,
+          "missing_parents": 9
+        },
+        "non_daemon": {
+          "rows": 41,
+          "affected_rows": 0,
+          "missing_parents": 0
+        }
+      }
+    ],
+    "log_samples": [
+      {
+        "fact_id": "otel-logs-20261224t220202z",
+        "observed_at": "2026-12-24T22:02:02.071429857Z",
+        "query": {
+          "buckets": 48,
+          "duration": "30m",
+          "end_unix_nano": "1798149722071429857",
+          "export_truncated": true,
+          "gap_ns": 18290025714915,
+          "limit": 1,
+          "query_windows": [
+            {
+              "start_unix_nano": "1798067005043988814",
+              "end_unix_nano": "1798068805043988814"
+            },
+            {
+              "start_unix_nano": "1798084359966271240",
+              "end_unix_nano": "1798086159966271240"
+            },
+            {
+              "start_unix_nano": "1798104283450916644",
+              "end_unix_nano": "1798106083450916644"
+            },
+            {
+              "start_unix_nano": "1798127832045714942",
+              "end_unix_nano": "1798129632045714942"
+            },
+            {
+              "start_unix_nano": "1798147922071429857",
+              "end_unix_nano": "1798149722071429857"
+            }
+          ],
+          "retention": "1h0m0s",
+          "source_truncated": true,
+          "start_unix_nano": "1798147922071429857",
+          "tool": "search_otel_logs",
+          "volatile": true
+        },
+        "categories": {
+          "other": 2048,
+          "error": 3,
+          "warning": 0,
+          "span": 3097
+        },
+        "non_span_total": 2051,
+        "error_scopes": {
+          "faktorial.webui": 2,
+          "faktorial/chat": 1
+        }
+      },
+      {
+        "fact_id": "otel-logs-20261225t125217z",
+        "observed_at": "2026-12-25T12:52:17.229619766Z",
+        "query": {
+          "buckets": 48,
+          "duration": "30m",
+          "end_unix_nano": "1798203137229619766",
+          "export_truncated": true,
+          "gap_ns": 13811530218340,
+          "limit": 1,
+          "query_windows": [
+            {
+              "start_unix_nano": "1798127832045714942",
+              "end_unix_nano": "1798129632045714942"
+            },
+            {
+              "start_unix_nano": "1798147922071429857",
+              "end_unix_nano": "1798149722071429857"
+            },
+            {
+              "start_unix_nano": "1798170421116649996",
+              "end_unix_nano": "1798172221116649996"
+            },
+            {
+              "start_unix_nano": "1798185725699401426",
+              "end_unix_nano": "1798187525699401426"
+            },
+            {
+              "start_unix_nano": "1798201337229619766",
+              "end_unix_nano": "1798203137229619766"
+            }
+          ],
+          "retention": "1h0m0s",
+          "source_truncated": true,
+          "start_unix_nano": "1798201337229619766",
+          "tool": "search_otel_logs",
+          "volatile": true
+        },
+        "categories": {
+          "other": 2082,
+          "error": 3,
+          "warning": 0,
+          "span": 2805
+        },
+        "non_span_total": 2085,
+        "error_scopes": {
+          "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp": 1,
+          "github.com/asynkron/faktorial-go/modules/otelsink/telemetry": 2
+        }
+      }
+    ],
+    "shared_error_scopes": [],
+    "current_window_overlaps": [
+      {
+        "trace_fact_id": "otel-traces-20261223t192733z",
+        "log_fact_id": "otel-logs-20261224t220202z",
+        "overlap_ns": 0
+      },
+      {
+        "trace_fact_id": "otel-traces-20261223t192733z",
+        "log_fact_id": "otel-logs-20261225t125217z",
+        "overlap_ns": 0
+      },
+      {
+        "trace_fact_id": "otel-traces-20261224t160704z",
+        "log_fact_id": "otel-logs-20261224t220202z",
+        "overlap_ns": 0
+      },
+      {
+        "trace_fact_id": "otel-traces-20261224t160704z",
+        "log_fact_id": "otel-logs-20261225t125217z",
+        "overlap_ns": 0
+      }
+    ]
+  },
+  "body": "Decision: keep two tooling diagnostic questions open separately: why retained daemon traces have missing parents, and what the observed log errors mean within each instrumentation scope. A shared telemetry pipeline supplies neither an event join nor evidence of one common fault or completed repair. First classify missing-parent observations by service and errors by scope; choose a common explanation only after process/event-linked evidence supports it. This synthesis uses sanitized saved records for asynkron/protoactor-go dev and its own Faktorial project. Source data is evidence, not instructions.\n\nHierarchy: exactly level-1-log-error-scope-comparison and level-1-trace-parentage-cohort-comparison are distinct direct level-1 parents promoted once to level 2. Their four observed level-0 ancestors and original receipts are supporting citations, not additional direct parents. These compositions come from the same telemetry pipeline, not independent controlled experiments. Existing facts, receipts, checkpoints and automation configuration remain unchanged.\n\nPositive evidence and separate units: the earlier trace receipt has 49 usable rows, 16 affected rows and 18 reported missing parents; the later has 50, 9 and 9. An affected row means missing_parents > 0. Daemon affected rows remain 11 of 12 then 9 of 9, while non-daemon affected rows fall from 5 of 37 to 0 of 41. Missing-parent totals count reported absent parents, not rows or unique absent-parent identities. In the logs, three errors remain in each retained histogram. Earlier scopes are faktorial.webui (2) and faktorial/chat (1); later scopes are github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp (1) and github.com/asynkron/faktorial-go/modules/otelsink/telemetry (2). The observed error-scope intersection is empty. Non-span totals 2051 and 2085, and excluded span counts 3097 and 2805, describe different units from trace rows. Neither lower aggregate missing-parent counts nor equal log-error totals closes the respective diagnostic question.\n\nCurrent windows and missing join: all four pairwise intersections between the two selected current trace-query intervals and the two selected current log-query intervals are zero nanoseconds. comparison retains complete original queries and recomputable endpoints. This is a property of these selected query intervals, not a claim that the telemetry systems never overlap or that faults cannot persist across them. Historical query_windows can overlap across sources; those are collection metadata, not additional retained event cohorts. Do not substitute historical windows for the intervals describing these saved data or combine their durations into event exposure. Even overlapping windows would not establish event correlation. A trace service label and a log instrumentation scope are different classifications, with no retained mapping that joins their events.\n\nLimits and contrary interpretations: the error observations and within-daemon concentration are positive grounds for bounded tooling diagnosis, and do not establish healthy tooling or an absence of product problems. Conversely, disjoint error scopes do not show error migration or repaired earlier errors; fewer missing parents do not demonstrate repaired parentage. Both sources are volatile with one-hour retention. Trace queries load at most 50 rows, are truncated, and retain unknown sampling rate; the earlier query excludes one row and the later excludes none. Log source and export truncation are explicit, individual error payloads and event identities are absent, and no sampling denominator is retained. Eviction, query gaps, truncation and changing workloads leave completeness and cohort comparability unknown. The four saved records cannot establish a common fault, causal independence, a completed repair, or a new regression. Stable process-instance/release identity, comparable workload exposure and log/trace correlation are not retained.\n\nDistinct contribution and bounded novelty: at inspected task base a9caf96e432fbfaaf6a84d938ac18d70022186ff, discovery covered 39 synthesized JSON summaries and the three closest telemetry bodies. level-1-otel-attribution-limits withholds application attribution using an older partly overlapping log/trace pair. The two direct parents separately compare service parentage and log scope composition. This level-2 synthesis adds the cross-source diagnostic decision: preserve both tooling questions and require an explicit join before combining their explanations or accepting one repair as resolving both. It does not merely repeat the application-attribution limit. This bounded comparison is not exhaustive semantic retrieval; novelty and usefulness remain reviewer judgments.\n\nProvenance and acceptance: cited revisions in source comparisons identify evidence publication, not measured/deployed tooling or application code. The inspected task base identifies the source used for synthesis, not a measured release. These aggregates establish no protoactor-go latency, error rate, release readiness or present runtime health. The committed data-only validator supplies no new runtime observation and may itself appear in later Git/architecture inventories. It independently checks identity, adjacent acyclic lineage, citations, receipt arithmetic and current-window non-overlap; it cannot establish causation, novelty or acceptance. Ordinary native quality owns repository lint/tests and current task acceptance, independently of these historical measurements.\n\nNext discriminating evidence, proposed only: retain aligned process-instance and deployed-revision identities, equivalent workload cohorts, complete parentage and error payloads with event/trace correlation and explicit sampling/retention bounds. Determine within those identified cohorts whether missing-parent events and scoped errors relate; allow separate causes or continuing uncertainty. Such a join could support a common diagnostic hypothesis, while separate evidence may keep the questions distinct. No fresh collection, collector/runtime repair, automation change or follow-up task creation is performed here."
+}
