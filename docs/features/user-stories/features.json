@@ -1511,6 +1511,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F15",
+      "document": "docs/features/stash-restart.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Process deferred messages after a successful actor restart with their original payload, sender and headers, so replies reach the original requester.",
+        "current_limitations": "References are retained rather than deep snapshots; mutation isolation is not guaranteed. Concurrent caller mutation, arbitrary receiver middleware changes, replay-time failures, remote delivery and persistence have no mapped behavior coverage. Test source inspection is not execution evidence.",
+        "entry_points": [
+          "actor-runtime:go:Context.Stash:Context.Stash"
+        ],
+        "failure_behavior": "Replay requires a successful restart. Cleanup failure stops the actor instead of replaying; replacement production must also succeed.",
+        "recovery": "Treat stash as in-memory deferred work, not durable recovery. Handle cleanup/production failures separately; keep referenced messages and headers stable until replay.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/context.go",
+          "actor/actor_context.go"
+        ],
+        "principal_states": [
+          "current actor turn stashes message/envelope",
+          "restart waits for children and successful cleanup/replacement",
+          "replacement receives Started",
+          "stash is popped last-in, first-out through user-message invocation"
+        ],
+        "outcome_signals": [
+          "Replay observes nil, raw and request payloads in reverse stash order after replacement Started.",
+          "The request retains its sender and request-id header.",
+          "Respond reaches the original requester."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F15-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F15-US1",
+          "title": "Replay deferred messages after restart with reply context",
+          "role": "actor application developer",
+          "action": "Call Context.Stash on actor turns and process the deferred messages on a successful replacement.",
+          "benefit": "Process deferred messages after a successful actor restart with their original payload, sender and headers, so replies reach the original requester.",
+          "status": "current",
+          "preconditions": [
+            "Call Context.Stash while handling the message to defer.",
+            "Keep referenced payloads, envelopes and headers stable; a successful restart creates the replacement."
+          ],
+          "flow": [
+            "Stash retains the current messageOrEnvelope, including any sender and headers.",
+            "After child shutdown, restart successfully closes the old actor and creates the replacement.",
+            "The replacement receives Started before replay.",
+            "The runtime pops deferred messages last-in, first-out and invokes user-message processing for each.",
+            "Process the restored payload and reply with Respond when a sender is present."
+          ],
+          "variants": [
+            "Nil and raw user payloads retain their values.",
+            "Request envelopes retain sender and headers in direct delivery and pass-through receiver middleware."
+          ],
+          "expected_outcome": "Process deferred messages after a successful actor restart with their original payload, sender and headers, so replies reach the original requester.",
+          "failure_behavior": "Replay requires a successful restart. Cleanup failure stops the actor instead of replaying; replacement production must also succeed.",
+          "recovery": "Treat stash as in-memory deferred work, not durable recovery. Handle cleanup/production failures separately; keep referenced messages and headers stable until replay.",
+          "entry_point_refs": [
+            "actor-runtime:go:Context.Stash:Context.Stash"
+          ],
+          "source_anchors": [
+            "actor/context.go",
+            "actor/actor_context.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/stashing_test.go",
+              "name": "TestStash_RestartPreservesMessageContext",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Manually driven real mailboxes observe nil/raw/request LIFO replay after replacement Started, original sender and request-id header, and Respond delivery to the requester, both directly and with pass-through receiver middleware. Source inspected; no execution claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

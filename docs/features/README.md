@@ -17,7 +17,8 @@ incarnation resource cleanup from merged change `f99e1576` (#1528), and actor
 instance lifetime context from merged change `6958f018`, and envelope-aware
 receive-timeout exemption from merged change `77b0cf0d` (#1550), and
 actor-instance-owned ReenterAfter continuations from merged change `d744806f`
-(#1450). It is not a
+(#1450), and restart stash envelope preservation from merged change `945d0906`
+(#1599). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -40,6 +41,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F12 | [Actor instance lifetime context](actor-lifetime-context.md) | [F12-US1](user-stories/F12-US1.md) |
 | F13 | [Envelope-aware receive-timeout exemption](receive-timeout-exemption.md) | [F13-US1](user-stories/F13-US1.md) |
 | F14 | [Actor-instance-owned ReenterAfter continuations](reenter-after.md) | [F14-US1](user-stories/F14-US1.md) |
+| F15 | [Restart stash envelope preservation](stash-restart.md) | [F15-US1](user-stories/F15-US1.md) |
 
 ## Manifest structure
 
@@ -115,6 +117,9 @@ in that bounded review.
 The ReenterAfter review allocated `F14` and `F14-US1` on 2026-12-28 after
 rechecking the current inventory and available all-ref documentation history;
 no F14 or later allocation or removed identity was found in that bounded review.
+The stash restart review allocated `F15` and `F15-US1` on 2026-12-29 after
+rechecking the current inventory and available all-ref documentation history;
+no F15/F16 allocation or removed identity was found in that bounded review.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
