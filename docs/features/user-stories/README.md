@@ -18,6 +18,7 @@ and custom-sender requests.
 `F13` owns [F13-US1](F13-US1.md), envelope-aware receive-timeout exemption.
 `F14` owns [F14-US1](F14-US1.md), actor-instance-owned ReenterAfter continuations.
 `F15` owns [F15-US1](F15-US1.md), restart stash envelope preservation.
+`F16` owns [F16-US1](F16-US1.md), TestKit message-probe reads and sender tracking.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -75,6 +76,17 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F16/F16-US1 were allocated on 2026-12-29 after checking the inventory and
+available all-ref documentation history; no prior allocation or removal was
+found in that bounded review. The feature is `background` and the story is
+`current`. Four direct TestProbe declarations cover startup capture, one-entry
+checks, fishing, sender tracking and silence diagnostics. One technical mailbox
+barrier declaration distinguishes processed traffic from unread probe entries.
+These are inspected sources, not execution receipts. Capacity, pre-start panic,
+default duration, timeout sender preservation, silence-failure consumption and
+the type-only fishing wrapper remain source-reviewed only; forwarding helpers,
+EventProbe and concurrency are outside mapped coverage.
 
 F15/F15-US1 were allocated on 2026-12-29 after rechecking the current inventory
 and available all-ref documentation history; no F15/F16 allocation or removed

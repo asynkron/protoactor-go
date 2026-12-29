@@ -513,6 +513,36 @@
       "entry_point_refs": [
         "actor-runtime:go:Context.Stash:Context.Stash"
       ]
+    },
+    {
+      "name": "TestKit message-probe reads and sender tracking",
+      "description": "Capture actor messages after initial startup, consume the next typed or predicate-checked entry or fish through mismatches, and inspect the retrieved sender with explicit consumption and timeout boundaries.",
+      "document": "docs/features/testkit-message-probe.md",
+      "reviewed_against_source": "2026-12-29",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "testkit/testprobe.go",
+          "description": "Owns initial startup suppression, bounded message/sender capture, blocking reads, type/predicate checks, fishing and silence expectations."
+        }
+      ],
+      "slice_refs": [
+        "testkit"
+      ],
+      "entry_point_refs": [
+        "testkit:go:NewTestProbe:NewTestProbe",
+        "testkit:go:TestProbe.Props:TestProbe.Props",
+        "testkit:go:TestProbe.Receive:TestProbe.Receive",
+        "testkit:go:TestProbe.Context:TestProbe.Context",
+        "testkit:go:TestProbe.Sender:TestProbe.Sender",
+        "testkit:go:TestProbe.GetNextMessage:TestProbe.GetNextMessage",
+        "testkit:go:TestProbe.ExpectNoMessage:TestProbe.ExpectNoMessage",
+        "testkit:go:GetNextMessageOf:GetNextMessageOf",
+        "testkit:go:GetNextMessageWhere:GetNextMessageWhere",
+        "testkit:go:FishForMessage:FishForMessage",
+        "testkit:go:FishForMessageOf:FishForMessageOf"
+      ]
     }
   ]
 }

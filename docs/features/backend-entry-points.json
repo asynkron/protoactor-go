@@ -1147,6 +1147,193 @@
         "path": "actor/context.go",
         "symbol": "Context.Stash"
       }
+    },
+    {
+      "id": "testkit:go:NewTestProbe:NewTestProbe",
+      "protocol": "go",
+      "method": "NewTestProbe",
+      "path": "NewTestProbe",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "NewTestProbe"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.Props:TestProbe.Props",
+      "protocol": "go",
+      "method": "TestProbe.Props",
+      "path": "TestProbe.Props",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.Props"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.Receive:TestProbe.Receive",
+      "protocol": "go",
+      "method": "TestProbe.Receive",
+      "path": "TestProbe.Receive",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.Receive"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.Context:TestProbe.Context",
+      "protocol": "go",
+      "method": "TestProbe.Context",
+      "path": "TestProbe.Context",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.Context"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.Sender:TestProbe.Sender",
+      "protocol": "go",
+      "method": "TestProbe.Sender",
+      "path": "TestProbe.Sender",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.Sender"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.GetNextMessage:TestProbe.GetNextMessage",
+      "protocol": "go",
+      "method": "TestProbe.GetNextMessage",
+      "path": "TestProbe.GetNextMessage",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.GetNextMessage"
+      }
+    },
+    {
+      "id": "testkit:go:TestProbe.ExpectNoMessage:TestProbe.ExpectNoMessage",
+      "protocol": "go",
+      "method": "TestProbe.ExpectNoMessage",
+      "path": "TestProbe.ExpectNoMessage",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "TestProbe.ExpectNoMessage"
+      }
+    },
+    {
+      "id": "testkit:go:GetNextMessageOf:GetNextMessageOf",
+      "protocol": "go",
+      "method": "GetNextMessageOf",
+      "path": "GetNextMessageOf",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "GetNextMessageOf"
+      }
+    },
+    {
+      "id": "testkit:go:GetNextMessageWhere:GetNextMessageWhere",
+      "protocol": "go",
+      "method": "GetNextMessageWhere",
+      "path": "GetNextMessageWhere",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "GetNextMessageWhere"
+      }
+    },
+    {
+      "id": "testkit:go:FishForMessage:FishForMessage",
+      "protocol": "go",
+      "method": "FishForMessage",
+      "path": "FishForMessage",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "FishForMessage"
+      }
+    },
+    {
+      "id": "testkit:go:FishForMessageOf:FishForMessageOf",
+      "protocol": "go",
+      "method": "FishForMessageOf",
+      "path": "FishForMessageOf",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "testkit"
+      },
+      "source": {
+        "path": "testkit/testprobe.go",
+        "symbol": "FishForMessageOf"
+      }
     }
   ]
 }
