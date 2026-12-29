@@ -37,7 +37,7 @@ func TestStash_RestartPreservesMessageContext(t *testing.T) {
 				incarnations++
 				incarnation := incarnations
 				started := false
-				return ActorFunc(func(ctx Context) {
+				return ReceiveFunc(func(ctx Context) {
 					switch ctx.Message().(type) {
 					case *Started:
 						started = true
