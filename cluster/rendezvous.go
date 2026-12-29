@@ -112,12 +112,17 @@ func (r *Rendezvous) dotNetOwner(identity *ClusterIdentity) *Member {
 }
 
 // GetByIdentity parses a combined kind/identity string and returns the member address.
+// It splits at the first slash, preserving any slashes in the identity suffix.
+// If the slash is missing or no member hosts the kind, it returns an empty string.
 func (r *Rendezvous) GetByIdentity(identity string) string {
-	parts := strings.SplitN(identity, "/", 2)
+	kind, key, found := strings.Cut(identity, "/")
+	if !found {
+		return ""
+	}
 
 	return r.GetByClusterIdentity(&ClusterIdentity{
-		Kind:     parts[0],
-		Identity: parts[1],
+		Kind:     kind,
+		Identity: key,
 	})
 }
 
@@ -126,12 +131,12 @@ func (r *Rendezvous) UpdateMembers(members Members) {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
 
-	tmp := members.ToSet()
+	memberSet := members.ToSet()
 	r.members = make([]*memberData, 0)
 
-	for _, m := range tmp.Members() {
-		addressBytes := []byte(m.Address())
-		node := &memberData{member: m, hashBytes: addressBytes}
+	for _, member := range memberSet.Members() {
+		addressBytes := []byte(member.Address())
+		node := &memberData{member: member, hashBytes: addressBytes}
 		if r.dotNetCompatible {
 			node.dotNetHash = dotNetMurmurHash2(addressBytes)
 		}
