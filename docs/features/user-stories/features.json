@@ -1725,6 +1725,92 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F17",
+      "document": "docs/features/prometheus-http-isolation.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers can scrape metrics without changing default-mux application responses or exposing application route content through the metrics handler.",
+        "current_limitations": "HTTP handler isolation only: OpenTelemetry meter-provider installation and Prometheus defaults remain process-wide. MetricsEnabled independently gates actor emission. No authentication or TLS is configured. Default/first-port selection and eager option timing are source-reviewed; live binding/readiness, actor metric emission, startup failures and shutdown have no mapped behavioral execution evidence. Test references are inspected source, not execution receipts.",
+        "entry_points": [
+          "actor-runtime:go:WithDefaultPrometheusProvider:WithDefaultPrometheusProvider",
+          "actor-runtime:http:GET:/"
+        ],
+        "failure_behavior": "Exporter initialization failure yields a nil provider and no server. Asynchronous listen errors are ignored; no readiness result or server shutdown handle is exposed.",
+        "recovery": "Check scrape availability operationally, correct port/access configuration and manage deployment lifecycle externally; this helper provides no automatic listener recovery.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/config_opts.go",
+          "actor/config.go",
+          "actor/metrics.go"
+        ],
+        "principal_states": [
+          "Option creation selects the default or first supplied port.",
+          "Provider is constructed and installed globally; listener startup is asynchronous.",
+          "Applying the option assigns Config.MetricsProvider; MetricsEnabled is separate.",
+          "Dedicated handler serves scrapes independently of application routes."
+        ],
+        "outcome_signals": [
+          "Application default-mux requests retain their response bodies at / and /application-only.",
+          "The dedicated handler returns Prometheus counter output without application content at both paths."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F17-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F17-US1",
+          "title": "Scrape metrics while preserving application HTTP routes",
+          "role": "actor application developer",
+          "action": "Configure the default Prometheus provider and scrape its dedicated HTTP listener while continuing to serve application default-mux routes.",
+          "benefit": "Observe metrics without changing application responses or dispatching application routes through the metrics listener.",
+          "status": "current",
+          "preconditions": [
+            "Register application default-mux routes and choose an available metrics port with suitable deployment access controls.",
+            "Set Config.MetricsEnabled explicitly when actor metric emission is required."
+          ],
+          "flow": [
+            "Create WithDefaultPrometheusProvider with no port for 2222 or a list whose first port is selected.",
+            "Construct and globally install the provider and start the listener asynchronously before applying the returned option.",
+            "Apply the option to assign Config.MetricsProvider; actor metric emission remains independently gated.",
+            "Scrape / on the metrics listener; other paths also reach its direct handler.",
+            "Continue receiving original application responses from the default mux."
+          ],
+          "variants": [
+            "No supplied port selects 2222; extra supplied ports after the first are ignored.",
+            "The direct metrics handler also serves /application-only without dispatching the application route.",
+            "MetricsEnabled defaults to false even when the scrape listener is started."
+          ],
+          "expected_outcome": "Application default-mux responses remain unchanged while the dedicated metrics handler returns Prometheus scrape output without application content.",
+          "failure_behavior": "Exporter initialization failure yields a nil provider and no server. Asynchronous listen errors are ignored; no readiness result or server shutdown handle is exposed.",
+          "recovery": "Check scrape availability operationally, correct port/access configuration and manage deployment lifecycle externally; this helper provides no automatic listener recovery.",
+          "entry_point_refs": [
+            "actor-runtime:go:WithDefaultPrometheusProvider:WithDefaultPrometheusProvider",
+            "actor-runtime:http:GET:/"
+          ],
+          "source_anchors": [
+            "actor/config_opts.go",
+            "actor/config.go",
+            "actor/metrics.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/config_test.go",
+              "name": "TestDefaultPrometheusHTTPIsolation",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "In-memory requests to the production handler construction observe unchanged default-mux application responses and Prometheus counter output without application content at / and /application-only; also checks :12345 and global provider installation. Source inspected; no live listener, actor metric emission or execution receipt claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

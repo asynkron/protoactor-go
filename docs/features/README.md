@@ -19,7 +19,8 @@ receive-timeout exemption from merged change `77b0cf0d` (#1550), and
 actor-instance-owned ReenterAfter continuations from merged change `d744806f`
 (#1450), and restart stash envelope preservation from merged change `945d0906`
 (#1599), and TestKit message-probe reads and sender tracking from merged change
-`f1d140ca` (#1498). It is not a
+`f1d140ca` (#1498), and default Prometheus HTTP handler isolation from merged
+change `b95f2326` (#1609). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -44,6 +45,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F14 | [Actor-instance-owned ReenterAfter continuations](reenter-after.md) | [F14-US1](user-stories/F14-US1.md) |
 | F15 | [Restart stash envelope preservation](stash-restart.md) | [F15-US1](user-stories/F15-US1.md) |
 | F16 | [TestKit message-probe reads and sender tracking](testkit-message-probe.md) | [F16-US1](user-stories/F16-US1.md) |
+| F17 | [Default Prometheus HTTP handler isolation](prometheus-http-isolation.md) | [F17-US1](user-stories/F17-US1.md) |
 
 ## Manifest structure
 
@@ -69,6 +71,9 @@ existing source file within that root. An entry point declares `id`,
 Library entry points use protocol `go`, a slice owner (`kind: slice` and
 the slice `id`), and a source `path` plus `symbol`. The reviewed remoting slice
 also registers a bidirectional `grpc` Receive port. Neither has HTTP routes.
+F17 registers the separate metrics listener's conventional `GET /` scrape
+surface. Its direct handler also accepts other paths, independently of the
+application's default mux; see the feature page for the exact boundary.
 
 All paths must stay within the repository and refer to existing files or
 directories as required by the native schema. Entry point and slice references
@@ -126,6 +131,10 @@ The message-probe review allocated `F16` and `F16-US1` on 2026-12-29 after
 rechecking the current inventory and available all-ref documentation history;
 no F16 identity allocation or removal was found in that bounded review. It reuses
 the existing testkit owner and preserves F9 condition/membership waits.
+The Prometheus isolation review allocated `F17` and `F17-US1` on 2026-12-30
+after rechecking the unchanged investigation checkout and available all-ref
+documentation history; no F17 allocation or removal was found in that bounded
+review. It reuses the actor-runtime owner and preserves all existing records.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
