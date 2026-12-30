@@ -10,3 +10,4 @@ Rules record source-level prevention guidance discovered during maintenance.
 - [Forward spawn parent contexts](spawn-parent-context.md)
 - [Close actor resources at the incarnation boundary](actor-incarnation-cleanup.md)
 - [Give auxiliary HTTP listeners an explicit handler](auxiliary-http-handlers.md)
+- [Preserve operational failures in optional evidence](optional-failure-evidence.md)
