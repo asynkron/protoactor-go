@@ -1,0 +1,268 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-later-coverage-quality-source-match",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "A separate saved pass supplies the later coverage-source match",
+  "summary": "Execution 13535 passed at the December 29 coverage source. This supplies the later-source evidence left open by the older quality receipt, without transferring the earlier pass. Reported coverage and the returned zero-covered cohort still require execution and contract linkage before a test-adequacy conclusion.",
+  "component": "Coverage and quality evidence",
+  "derived_from": [
+    "test-coverage-20261229t011601z",
+    "quality-20261229t054136z"
+  ],
+  "evidence": [
+    {
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json",
+      "label": "Direct level-0 observation published at 20c96577549dbca5e94983273ff40dcb3843f890"
+    },
+    {
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json",
+      "label": "Original receipt published at 20c96577549dbca5e94983273ff40dcb3843f890"
+    },
+    {
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t054136z.json",
+      "label": "Direct level-0 observation published at f0410aadb5688086f4ee59ff92357618060cf697"
+    },
+    {
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json",
+      "label": "Original receipt published at f0410aadb5688086f4ee59ff92357618060cf697"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-2-coverage-pass-nontransferability.json",
+      "label": "Prior conclusion, context only; not a direct parent"
+    },
+    {
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-quality-source-alignment.json",
+      "label": "Prior conclusion, context only; not a direct parent"
+    }
+  ],
+  "body": "Decision: record the separate historical pass at the later coverage source, and narrow the remaining question to execution and reported-unit linkage. The saved quality receipt supplies positive evidence that was outside the older receipt searched by level-2-coverage-pass-nontransferability. Its bounded absence remains correct; this comparison supplements it without transferring an earlier pass or rewriting existing facts.\n\nHierarchy and immutable provenance: test-coverage-20261229t011601z and quality-20261229t054136z are the only distinct direct inputs, each promoted from level 0 to level 1. The cited prior conclusions are context, not additional direct parents. At task base 12796c1fc3e103252f72b1870ac4b11d10b2bc8d, both raw facts and original receipts are unchanged from publication commits 20c96577549dbca5e94983273ff40dcb3843f890 and f0410aadb5688086f4ee59ff92357618060cf697 respectively. Immutable source links are retained in comparison.snapshots. Publication commits preserve documents; measured revisions identify source, record_id identifies a quality execution, and observed_at identifies collection. These identities are separate.\n\nExact join: filtering the nine saved quality data.runs by coverage source revision 2d436f491cc938b6a815a704ab8c61ca4271a288 yields exactly execution 13535: state pass, quality_outcome passed, population main, profile main-evidence, parser_status unknown. Coverage source/map revision and current_revision agree and both states are ok. Execution finish 2026-12-29T00:56:30.699133Z and coverage generation 2026-12-29T00:56:31Z are close but do not share the same UTC second. Neither timestamp proximity nor matching source proves that this execution produced the coverage. Collection times are separately retained in comparison.\n\nCoverage arithmetic: 11790/16302 reported lines gives 72.3224144277% and 1197/1453 reported functions gives 82.3812801101%, rounded to ten decimal places, across 210 reported files. The full returned cohort is retained in comparison.coverage.returned_cohort: actor/middleware/logging.go, cluster/clusterproviders/zk/singleton.go, cluster/grain_context.go, cluster/member_status.go, cluster/member_status_events.go, cmd/benchmark-observation/main.go, cmd/protoactor-analyzer/main.go and extensions/extensions.go. All eight report zero covered lines and functions, totaling 119 reported lines and 19 functions; each has state ok, partial false and score zero. The nonzero aggregate coverage and source-aligned pass oppose a blanket failure or uniformly untested characterization. They do not establish gap closure or adequate contract coverage.\n\nSampling and parsing limits: coverage uses days 30, limit 8 and files view, with truncated true, root_partial false and warning_count zero. Ranked population total 508 differs from 210 reported files. Only reported units contribute; missing denominators and full per-file membership remain unknown. The returned ranking cannot represent all files, and unchanged paths in older observations cannot prove unchanged source contents. Quality has nine distinct incremental executions, all with passed outcomes and unknown parser status; parsed_runs is zero and failed_cases is null. Empty failure_signatures do not prove zero failing tests or complete suite evidence. The retained boundary is not another incremental execution. The three-day query's limit 50, two pages, has_more false, total_count 67 and checkpoint recovery describe retained query scope, not a complete historical census or a common coverage execution window. Missing checkpoint recovery and possible expiration remain explicit in the original limitations. Bounded timings and possible parent/child failure overlap provide no per-test or product-latency conclusion.\n\nDistinct contribution: level-1-coverage-quality-source-alignment establishes the earlier source match. level-2-coverage-pass-nontransferability leaves this later source match open explicitly because its named older quality receipt has none. This newer receipt answers that narrow historical question with a separate pass; the coverage-ratio comparison itself still supplies no quality execution. The synthesized title/summary inventory and closest coverage bodies, plus quality-evidence-selection's source chronology, were reviewed at this task base. No existing direct join of these two raw inputs was found. Novelty is bounded to that review, not exhaustive semantic absence across the corpus. Shared collection infrastructure and repository history do not make these inputs independent controlled experiments.\n\nNext discriminating evidence, proposed only: link the coverage artifact to an explicit execution identifier with suite/configuration, environment identity, full reported-unit membership and generation/finish provenance. Then inspect intended contracts and existing deterministic owning-boundary coverage before selecting any tests for returned paths. Shared execution identity, suite membership, environment and full membership remain unknown. A source-aligned pass alone establishes no causation, repeatability, missing tests, defect absence, current runtime health, current task acceptance or release readiness. No fresh collection, Go maintenance, collector/runtime repair, automation configuration, Canvas change or follow-up assignment is performed.",
+  "comparison": {
+    "snapshots": [
+      {
+        "fact_id": "test-coverage-20261229t011601z",
+        "raw_path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json",
+        "receipt_path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json",
+        "publication_commit": "20c96577549dbca5e94983273ff40dcb3843f890",
+        "raw_url": "https://github.com/asynkron/protoactor-go/blob/20c96577549dbca5e94983273ff40dcb3843f890/docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json",
+        "receipt_url": "https://github.com/asynkron/protoactor-go/blob/20c96577549dbca5e94983273ff40dcb3843f890/docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json"
+      },
+      {
+        "fact_id": "quality-20261229t054136z",
+        "raw_path": "docs/control-center/facts/raw/quality/quality-20261229t054136z.json",
+        "receipt_path": "docs/control-center/evidence/quality/quality-20261229t054136z.json",
+        "publication_commit": "f0410aadb5688086f4ee59ff92357618060cf697",
+        "raw_url": "https://github.com/asynkron/protoactor-go/blob/f0410aadb5688086f4ee59ff92357618060cf697/docs/control-center/facts/raw/quality/quality-20261229t054136z.json",
+        "receipt_url": "https://github.com/asynkron/protoactor-go/blob/f0410aadb5688086f4ee59ff92357618060cf697/docs/control-center/evidence/quality/quality-20261229t054136z.json"
+      }
+    ],
+    "coverage": {
+      "observed_at": "2026-12-29T01:16:01.4655912Z",
+      "query": {
+        "clock": "request UTC",
+        "days": 30,
+        "lens": "coverage",
+        "limit": 8,
+        "tool": "get_project_health",
+        "view": "files"
+      },
+      "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+      "source": {
+        "source": "Merged coverage",
+        "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "generated_at": "2026-12-29T00:56:31Z",
+        "state": "ok"
+      },
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+        "generated_at": "2026-12-29T00:51:12.298850752Z",
+        "state": "ok"
+      },
+      "metrics": {
+        "functions_covered": 1197,
+        "functions_total": 1453,
+        "lines_covered": 11790,
+        "lines_total": 16302,
+        "reported_files": 210
+      },
+      "percentages": {
+        "lines": 72.3224144277,
+        "functions": 82.3812801101
+      },
+      "ranked_population_total": 508,
+      "truncated": true,
+      "root_partial": false,
+      "warning_count": 0,
+      "returned_cohort": [
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 7,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "actor/middleware/logging.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 32,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/clusterproviders/zk/singleton.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 16,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/grain_context.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/member_status.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 11,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/member_status_events.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 28,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cmd/benchmark-observation/main.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cmd/protoactor-analyzer/main.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 19,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "extensions/extensions.go",
+          "score": 0,
+          "state": "ok"
+        }
+      ],
+      "returned_cohort_totals": {
+        "functions_covered": 0,
+        "functions_total": 19,
+        "lines_covered": 0,
+        "lines_total": 119,
+        "reported_files": 8
+      }
+    },
+    "quality": {
+      "observed_at": "2026-12-29T05:41:36.141821823Z",
+      "query": {
+        "checkpoint_recovery": {
+          "missing_record_id": 13518,
+          "overlap_record_id": 13512
+        },
+        "days": 3,
+        "deferred_runs": 0,
+        "has_more": false,
+        "limit": 50,
+        "pages": 2,
+        "timing_sample_bytes": 65536,
+        "tool": "faktorial_workspace_read_context",
+        "total_count": 67
+      },
+      "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+      "run_count": 9,
+      "outcomes": {
+        "passed": 9
+      },
+      "parsed_runs": 0,
+      "failed_cases": null,
+      "failure_signatures": [],
+      "retained_main_boundary": {
+        "record_id": 13512,
+        "revision": "be51bdc2e9472dec5f3c8d625c939fc4a5909bad",
+        "finished_at": "2026-12-28T22:36:14.038762Z",
+        "duration_ms": 346286
+      },
+      "matching_runs": [
+        {
+          "duration_ms": 281024,
+          "finished_at": "2026-12-29T00:56:30.699133Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13535,
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "state": "pass"
+        }
+      ]
+    },
+    "linkage": {
+      "source_revision_match": true,
+      "finish_same_utc_second": false,
+      "shared_execution_identity": "unknown",
+      "suite_membership": "unknown",
+      "environment_identity": "unknown",
+      "full_reported_file_membership": "unknown",
+      "pass_transfer_from_earlier_source": false
+    }
+  }
+}
