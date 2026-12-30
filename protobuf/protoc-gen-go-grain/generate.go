@@ -1,3 +1,4 @@
+// Package main implements the protoc-gen-go-grain plugin.
 package main
 
 import (

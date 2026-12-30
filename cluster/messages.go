@@ -6,22 +6,23 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 )
 
-// Used to query the GossipActor about a given key status
+// GetGossipStateRequest queries the gossip actor for the state of a key.
 type GetGossipStateRequest struct {
 	GossipStateKey string
 }
 
-// Create a new GetGossipStateRequest value and return it back
+// NewGetGossipStateRequest creates a request for the given gossip state key.
 func NewGetGossipStateRequest(key string) GetGossipStateRequest {
 	request := GetGossipStateRequest{GossipStateKey: key}
 	return request
 }
 
-// Used by the GossipActor to send back the status value of a given key
+// GetGossipStateResponse contains the gossip state values for a key.
 type GetGossipStateResponse struct {
 	State map[string]*GossipKeyValue
 }
 
+// NewGetGossipStateResponse creates a response containing the given state.
 func NewGetGossipStateResponse(state map[string]*GossipKeyValue) GetGossipStateResponse {
 	value := GetGossipStateResponse{
 		State: state,
@@ -29,47 +30,47 @@ func NewGetGossipStateResponse(state map[string]*GossipKeyValue) GetGossipStateR
 	return value
 }
 
-// Used to setup Gossip State Keys in the GossipActor
+// SetGossipState sets a value for a gossip state key.
 type SetGossipState struct {
 	GossipStateKey string
 	Value          proto.Message
 }
 
-// Used to set Gossip State containing GossipMap data type in the GossipActor
+// SetGossipMapState sets an entry in a gossip map.
 type SetGossipMapState struct {
 	GossipStateKey string
 	MapKey         string
 	Value          proto.Message
 }
 
-// Used to query the Gossip State containing GossipMap data type in the GossipActor
+// GetGossipMapStateRequest queries an entry in a gossip map.
 type GetGossipMapStateRequest struct {
 	GossipStateKey string
 	MapKey         string
 }
 
-// Used by the GossipActor to send back the GossipMap value of a given key
+// GetGossipMapStateResponse contains the value of a gossip map entry.
 type GetGossipMapStateResponse struct {
 	Value *anypb.Any
 }
 
-// Used to remove Gossip State containing GossipMap data type in the GossipActor
+// RemoveGossipMapState removes an entry from a gossip map.
 type RemoveGossipMapState struct {
 	GossipStateKey string
 	MapKey         string
 }
 
-// Used to query the GossipActor about the keys in a GossipMap
+// GetGossipMapKeysRequest queries the keys in a gossip map.
 type GetGossipMapKeysRequest struct {
 	GossipStateKey string
 }
 
-// Used by the GossipActor to send back the keys in a GossipMap
+// GetGossipMapKeysResponse contains the keys in a gossip map.
 type GetGossipMapKeysResponse struct {
 	MapKeys []string
 }
 
-// Create a new SetGossipState value with the given data and return it back
+// NewGossipStateKey creates a SetGossipState message for the given key and value.
 func NewGossipStateKey(key string, value proto.Message) SetGossipState {
 	statusKey := SetGossipState{
 		GossipStateKey: key,
@@ -78,11 +79,13 @@ func NewGossipStateKey(key string, value proto.Message) SetGossipState {
 	return statusKey
 }
 
+// SendGossipStateRequest requests dissemination of the gossip state.
 type SendGossipStateRequest struct{}
 
+// SendGossipStateResponse acknowledges a request to disseminate gossip state.
 type SendGossipStateResponse struct{}
 
-// Used by the GossipActor to respond SetGossipStatus requests
+// SetGossipStateResponse acknowledges a request to set gossip state.
 type SetGossipStateResponse struct{}
 
 // AddConsensusCheck registers a consensus check with the gossip actor.
