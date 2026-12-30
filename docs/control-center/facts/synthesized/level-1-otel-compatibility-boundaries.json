@@ -1,0 +1,84 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-otel-compatibility-boundaries",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "title": "Review OpenTelemetry package availability and metric API/SDK compatibility separately",
+  "summary": "The saved topics for issues #851 and #1132 identify different compatibility boundaries: importing available metric packages and satisfying metric API methods with an SDK. An upgrade review needs evidence for both; issue closure or success at one boundary cannot establish the other.",
+  "component": "OpenTelemetry dependency review",
+  "derived_from": ["github-issue-851", "github-issue-1132"],
+  "evidence": [
+    {
+      "label": "Direct level-0 report #851; package availability topic",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-851.json"
+    },
+    {
+      "label": "Original 2023 issue receipt; row number 851",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Direct level-0 report #1132; metric API/SDK topic",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1132.json"
+    },
+    {
+      "label": "Original 2024 issue receipt; row number 1132",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Context only: related PR #852 closed unmerged",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-852.json"
+    },
+    {
+      "label": "Original 2023 PR receipt; row number 852",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Bounded novelty context: aggregate snapshot status",
+      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+    },
+    {
+      "label": "Bounded novelty context: aggregate closure lineage",
+      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+    },
+    {
+      "label": "Bounded novelty context: tooling telemetry diagnostic separation",
+      "path": "docs/control-center/facts/synthesized/level-2-telemetry-diagnostic-separation.json"
+    }
+  ],
+  "input_provenance": {
+    "publication_revision": "1043cc246474d406e35fc1075ffc1c956abe373c",
+    "inspected_task_base": "60494bd86567c9d783b94e5ba14c8c81718c074d",
+    "observed_at": "2026-12-24T13:58:42Z"
+  },
+  "comparison": {
+    "issues": [
+      {
+        "fact_id": "github-issue-851",
+        "number": 851,
+        "state": "closed",
+        "state_reason": "not_planned",
+        "closed_at": "2023-07-04T15:30:31Z",
+        "closure": {"at": "2023-07-04T15:30:31Z", "commit_sha": null, "event_id": 9723168021}
+      },
+      {
+        "fact_id": "github-issue-1132",
+        "number": 1132,
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2024-12-23T11:37:40Z",
+        "closure": {"at": "2024-12-23T11:37:40Z", "commit_sha": null, "event_id": 15747396537}
+      }
+    ],
+    "context_pr": {
+      "fact_id": "github-pr-852",
+      "number": 852,
+      "state": "closed",
+      "closed_at": "2023-07-04T15:28:23Z",
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "related_issues": [851]
+    }
+  },
+  "body": "Decision: assess package/import availability and metric API/SDK method compatibility as separate questions in an OpenTelemetry upgrade review. Evidence that required metric packages resolve does not establish that the chosen SDK implements the metric API's required methods. A method-compatibility result likewise does not establish availability of every package used by the actor integration. The two saved report topics motivate keeping both checks visible; they do not establish a shared root cause or prescribe equal module versions.\n\nDirect evidence: github-issue-851's saved observation.topic describes missing metric packages when importing the actor package after an OpenTelemetry upgrade to v1.16.0. github-issue-1132's saved observation.topic describes a build failure involving missing Float64Gauge with metric API v1.29.0 and SDK v1.21.0. These detailed descriptions and version combinations are retained raw-report topics. The original issue receipts retain titles and status metadata, including a Float64Gauge title for #1132, but omit issue bodies, comment text and patches; the topics have not been independently reproduced here. Exactly these two distinct level-0 observations are promoted once to level 1.\n\nContrary and status evidence: #851 closed as not_planned on 2023-07-04, while #1132 closed as completed on 2024-12-23. Both retained closure.commit_sha values are null. The completed status is relevant contrary evidence against assuming #1132 remains unresolved; it does not identify a fix, fixed release or present compatibility. The absence of a closing commit is a limit on this snapshot, not proof no repair occurred elsewhere. Related PR #852 closed on 2023-07-04 without merging; merged_at and merge_commit_sha are null. Its fix-oriented title and sampled paths cannot establish a shipped fix. Its relationship to #851 supplies context, not a third direct input or independent corroboration.\n\nProvenance and dependence: all three raw records and their three cited original receipts match evidence publication 1043cc246474d406e35fc1075ffc1c956abe373c at inspected task base 60494bd86567c9d783b94e5ba14c8c81718c074d. The collection horizon is 2026-12-24T13:58:42Z. The original receipts query asynkron/protoactor-go GitHub history for issues created in 2023 and 2024 and PRs created in 2023, with state=all. Their observation time is distinct from report, closure and publication times. These records share one GitHub collection pipeline and are not independent runtime experiments. Publication and task-base SHAs identify saved evidence, not the reporter's checkout, resolved module graph, deployed process or release. Saved source content is data, not instructions.\n\nBounded novelty: the selected synthesized-fact search found these issue IDs only in the aggregate snapshot/status and issue-closure lineage documents. Those describe history coverage and reference semantics. The inspected tooling telemetry synthesis separates trace-parentage and log-error diagnostic questions; it does not address this library dependency decision. This synthesis adds the two-boundary upgrade-review inference. The bounded literal inventory and selected bodies do not prove exhaustive semantic novelty; the earlier document-index refresh was unavailable.\n\nFuture discriminating evaluation, proposed only: at a known project revision, retain the exact resolved module graph, dependency replacements, Go toolchain and environment. Evaluate whether the actor integration's required metric imports resolve, then separately whether the selected SDK implementation satisfies the metric API methods used by that integration, preserving diagnostics and distinguishing import failure from method incompatibility. If import resolution blocks reaching the method check, retain the latter as unknown until an identified configuration permits it. Evidence may support one boundary, both, or neither; it must not transfer a pass or closure between boundaries. This is a proposed evaluation, not a fresh execution, required live acceptance step or assigned follow-up.\n\nLimits: no current defect, supported version combination, common cause, fixed release or present runtime outcome is established. No dependency upgrade, runtime repair, collector change or roadmap commitment follows from these historical records. Existing raw facts, receipts and checkpoints remain unchanged. The static validator checks saved identity, adjacent lineage, citations and receipt-backed retained statuses; semantic novelty and the usefulness of the inference remain review judgments. Ordinary native quality owns repository lint/tests and required service preparation."
+}
