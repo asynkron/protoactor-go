@@ -1907,6 +1907,106 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F19",
+      "document": "docs/features/extension-registry.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers retain and retrieve intended extension instances despite generated IDs exceeding the former fixed capacity.",
+        "current_limitations": "The process-wide allocator uses int32; removing the former 100-slot ceiling does not promise inexhaustible IDs or wraparound safety. Do not copy a collection after first use. Registry locks do not synchronize mutable extension contents. Actor-context extension cleanup is a separate contract. Test references are inspected source, not execution or race-detector receipts; actor-system integration, concurrent allocation and allocator wraparound remain unmapped.",
+        "entry_points": [
+          "extensions:go:NewExtensions:NewExtensions",
+          "extensions:go:NextExtensionID:NextExtensionID",
+          "extensions:go:Extensions.Get:Extensions.Get",
+          "extensions:go:Extensions.Register:Extensions.Register"
+        ],
+        "failure_behavior": "Get returns nil for an unregistered ID. Register replaces the existing value at the same ID; it does not report a collision.",
+        "recovery": "Keep the allocated ID, register the intended instance and look it up again. Use separate collections for independent registrations; no automatic retry or rollback is provided.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "extensions/extensions.go"
+        ],
+        "principal_states": [
+          "Allocate a process-wide ID and create an empty collection.",
+          "Resolve an extension-supplied ID before locking and store the instance in the collection.",
+          "Retrieve the instance or nil; replace by ID or register independently in another collection."
+        ],
+        "outcome_signals": [
+          "105 allocated IDs can be registered and retrieved as the original instances.",
+          "A missing ID yields nil; replacement returns the new instance without changing another registration.",
+          "Independent collections retain distinct instances for the same ID.",
+          "Synchronized concurrent registry callers retain their registered instances."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F19-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F19-US1",
+          "title": "Register and retrieve extensions beyond the former capacity",
+          "role": "actor application developer",
+          "action": "Allocate extension IDs and register and retrieve extension instances in an Extensions collection.",
+          "benefit": "Keep retrieving the intended instances as generated IDs pass the former fixed capacity.",
+          "status": "current",
+          "preconditions": [
+            "Create a collection with NewExtensions and do not copy it after first use.",
+            "Implement Extension.ExtensionID with the intended stable ID; use NextExtensionID for process-wide allocation."
+          ],
+          "flow": [
+            "Allocate IDs with NextExtensionID and construct extension instances.",
+            "Register each instance in the collection using its ExtensionID callback.",
+            "Get each ID and receive the original registered instance, including IDs beyond the former 100-slot capacity.",
+            "Observe nil for a missing ID, or register a replacement under the same ID and retrieve the replacement.",
+            "Use another collection for independent registrations; callers may concurrently register and look up values in one collection."
+          ],
+          "variants": [
+            "An ID callback may read the registry because it runs before the write lock is acquired.",
+            "The same ID can refer to different instances in different collections."
+          ],
+          "expected_outcome": "Original instances remain retrievable beyond the former capacity; missing IDs return nil, same-ID registration replaces the value and collections remain isolated.",
+          "failure_behavior": "Get returns nil for an unregistered ID. Register replaces the existing value at the same ID; it does not report a collision.",
+          "recovery": "Keep the allocated ID, register the intended instance and look it up again. Use separate collections for independent registrations; no automatic retry or rollback is provided.",
+          "entry_point_refs": [
+            "extensions:go:NewExtensions:NewExtensions",
+            "extensions:go:NextExtensionID:NextExtensionID",
+            "extensions:go:Extensions.Get:Extensions.Get",
+            "extensions:go:Extensions.Register:Extensions.Register"
+          ],
+          "source_anchors": [
+            "extensions/extensions.go"
+          ],
+          "test_references": [
+            {
+              "path": "extensions/extensions_test.go",
+              "framework": "go",
+              "name": "TestExtensionsGeneratedIDsBeyondFormerCapacity",
+              "evidence_type": "direct",
+              "supports": "Allocates 105 generated IDs without resetting allocator state; retrieves original instances beyond the former capacity, observes nil for a missing ID, replaces one registration and verifies independent collections."
+            },
+            {
+              "path": "extensions/extensions_test.go",
+              "framework": "go",
+              "name": "TestExtensionsConcurrentRegistrationAndLookup",
+              "evidence_type": "direct",
+              "supports": "Channel-synchronized start and joined workers repeatedly register and retrieve their own instances while reading a stable registration; final lookups retain identity. IDs are allocated before workers start; this does not test concurrent allocation or prove race-detector execution."
+            },
+            {
+              "path": "extensions/extensions_test.go",
+              "framework": "go",
+              "name": "TestExtensionsIDCallbackCanReadRegistry",
+              "evidence_type": "technical",
+              "supports": "An extension-supplied ID callback reads an existing registration before returning its ID, then its instance is retrieved; supports resolving the callback outside the write lock."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

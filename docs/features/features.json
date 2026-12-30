@@ -598,6 +598,29 @@
         "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
         "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
       ]
+    },
+    {
+      "name": "Generated-ID extension registry",
+      "description": "Register and retrieve original extension instances with generated IDs beyond the former fixed capacity, with nil misses, same-ID replacement, independent collections and concurrent registry access.",
+      "document": "docs/features/extension-registry.md",
+      "reviewed_against_source": "2026-12-30",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "extensions/extensions.go",
+          "description": "Owns process-wide int32 ID allocation, collection construction, synchronized registration and lookup; resolves the ID callback before taking the write lock."
+        }
+      ],
+      "slice_refs": [
+        "extensions"
+      ],
+      "entry_point_refs": [
+        "extensions:go:NewExtensions:NewExtensions",
+        "extensions:go:NextExtensionID:NextExtensionID",
+        "extensions:go:Extensions.Get:Extensions.Get",
+        "extensions:go:Extensions.Register:Extensions.Register"
+      ]
     }
   ]
 }

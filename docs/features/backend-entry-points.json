@@ -40,6 +40,11 @@
       "id": "testkit",
       "root": "testkit",
       "module": "testkit/await.go"
+    },
+    {
+      "id": "extensions",
+      "root": "extensions",
+      "module": "extensions/extensions.go"
     }
   ],
   "entry_points": [
@@ -1452,6 +1457,74 @@
       "source": {
         "path": "cluster/rendezvous.go",
         "symbol": "Rendezvous.GetByClusterIdentity"
+      }
+    },
+    {
+      "id": "extensions:go:NewExtensions:NewExtensions",
+      "protocol": "go",
+      "method": "NewExtensions",
+      "path": "NewExtensions",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "extensions"
+      },
+      "source": {
+        "path": "extensions/extensions.go",
+        "symbol": "NewExtensions"
+      }
+    },
+    {
+      "id": "extensions:go:NextExtensionID:NextExtensionID",
+      "protocol": "go",
+      "method": "NextExtensionID",
+      "path": "NextExtensionID",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "extensions"
+      },
+      "source": {
+        "path": "extensions/extensions.go",
+        "symbol": "NextExtensionID"
+      }
+    },
+    {
+      "id": "extensions:go:Extensions.Get:Extensions.Get",
+      "protocol": "go",
+      "method": "Extensions.Get",
+      "path": "Extensions.Get",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "extensions"
+      },
+      "source": {
+        "path": "extensions/extensions.go",
+        "symbol": "Extensions.Get"
+      }
+    },
+    {
+      "id": "extensions:go:Extensions.Register:Extensions.Register",
+      "protocol": "go",
+      "method": "Extensions.Register",
+      "path": "Extensions.Register",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "extensions"
+      },
+      "source": {
+        "path": "extensions/extensions.go",
+        "symbol": "Extensions.Register"
       }
     }
   ]
