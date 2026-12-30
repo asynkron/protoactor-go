@@ -126,10 +126,16 @@ dependency files as well as generated code.
 ## Testing
 
 Run `make quality` from the repository root, or `.\make.cmd quality` on Windows.
-Go and ready local integration services, or a running Docker engine with Compose v2,
-are required. The canonical runner:
+Install Go as required by [go.mod](go.mod), Git, a net8.0-capable .NET SDK, and
+the .NET 8 and ASP.NET Core runtimes. Allow source, Go module, tool, and NuGet
+downloads, including access to GitHub. The verifier host must support Go race
+execution and executing 386 binaries; cross-compilation alone is insufficient.
+Ready dedicated local integration services, or a running Linux Docker engine
+with Compose v2 supporting `up --wait`, are also required. The canonical runner:
 
 - Runs the same revive v1.15.0 lint check as `make lint`, with its existing default warning policy.
+- Checks grain artifact regeneration in an isolated temporary directory using
+  pinned generator tooling.
 - Borrows ready dedicated local Consul, etcd, and ZooKeeper test services at their
   default endpoints and leaves them running.
 - Starts missing services in an isolated Compose project using dynamically
@@ -139,17 +145,24 @@ are required. The canonical runner:
   `/v1/status/leader` on the selected Consul endpoint.
 - Runs uncached full tests and vet for every package in the root Go module, including
   provider integration tests, with no `-short` filter.
+- Runs race checks, executes actor supervision regressions as 386 binaries, and
+  runs short tests with vet in the three selected nested benchmark modules.
+- Runs Go/.NET direct remoting and cluster acceptance, followed by actor workload
+  smoke, profile, and telemetry acceptance.
 
 The Compose file supplies Consul 1.21.4 in dev mode and service health checks.
 Borrowed services must be dedicated to testing and contain no production data.
 The documented standalone Consul prerequisite is `consul agent -dev`; its leader
 endpoint must return a nonempty JSON string. Canonical quality checks readiness
 for both borrowed and runner-owned services. See the
-[canonical quality guide](internal/quality/README.md) for default endpoints,
-Docker prerequisites, service ownership, and startup diagnostics.
+[canonical quality guide](internal/quality/README.md) for tool and host prerequisites,
+all gate phases, default endpoints, service ownership, and startup diagnostics.
 
-Example modules with their own `go.mod` remain separate. Kubernetes integration
-tests retain their existing environment-based skips when no cluster is configured.
+Example modules with their own `go.mod` remain outside the root module's `./...`
+scope; quality explicitly includes the actor-inprocess-benchmark,
+actor-spawn-benchmark, and remote-benchmark modules. Other example modules remain
+separate. Kubernetes integration tests retain their existing environment-based
+skips when no cluster is configured.
 
 Faktorial uses `make worktree` to download dependencies in the assigned checkout.
 It runs the same Go quality command from [the verification manifest](.faktorial/main-verify.json).
