@@ -1,8 +1,6 @@
 package benchmark
 
 import (
-	"bytes"
-	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -318,18 +316,13 @@ func TestProfileSummaryBoundsEncodedAndDecodedInput(t *testing.T) {
 	if s := SummarizeProfile(path, manifest); s.Status != "unavailable" || s.Metrics != nil {
 		t.Fatalf("oversized raw artifact accepted: %+v", s)
 	}
-	var compressed bytes.Buffer
-	writer := gzip.NewWriter(&compressed)
-	chunk := make([]byte, 1<<20)
-	for range 65 {
-		if _, err := writer.Write(chunk); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if err := writer.Close(); err != nil {
+	// This fixture expands to 65 MiB of zeros. Keep compression out of the
+	// race-instrumented test; the contract here is the decoded input bound.
+	compressed, err := os.ReadFile(filepath.Join("testdata", "oversized-decoded.gz"))
+	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(path, compressed.Bytes(), 0o600); err != nil {
+	if err := os.WriteFile(path, compressed, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	manifest = linkedProfileManifest(t, path, "cpu")
