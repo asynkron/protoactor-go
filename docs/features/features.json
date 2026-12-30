@@ -551,10 +551,7 @@
       "reviewed_against_source": "2026-12-30",
       "route_scope": "Go configuration API and separate metrics HTTP listener; GET / is conventional, but the direct scrape handler accepts other paths too",
       "routes": [
-        {
-          "method": "GET",
-          "path": "/"
-        }
+        "/"
       ],
       "code_paths": [
         {
