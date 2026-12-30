@@ -7,6 +7,14 @@ Do not use the public slash-formatted `ClusterIdentity.AsKey()` or diagnostic
 text as an equality key. Keep public display and wire formats stable when
 repairing a private index.
 
+When consuming the public combined `kind/identity` form, split at the first
+slash and check that it exists before using the components. Preserve the entire
+identity suffix, including further slashes, and retain delimiter-present empty
+components. `Rendezvous.GetByIdentity` returns the empty-address sentinel when
+the delimiter is missing. `TestRendezvousGetByIdentity` protects this boundary
+for native and .NET-compatible routing; `TestDotNetRendezvousPlacement` checks
+that combined lookups preserve the suffix passed to placement.
+
 Protect the behavior through actor replies for colliding display strings,
 repeated lookup and independent reactivation after termination. A key-format
 assertion alone cannot establish that placement routes to the requested kind.
