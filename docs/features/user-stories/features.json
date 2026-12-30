@@ -1811,6 +1811,102 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F18",
+      "document": "docs/features/rendezvous-identity.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers obtain a selected member address or an explicit empty-address result from combined kind/identity input without a panic for delimiter-free input.",
+        "current_limitations": "Combined strings cannot independently encode slashes in kinds. Test references are inspected source, not execution receipts. One-host address cases do not independently establish suffix preservation; multi-host API equivalence supports forwarding, not the complete hash algorithm. Live activation, transport, concurrency and cross-language execution remain unmapped.",
+        "entry_points": [
+          "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
+          "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
+          "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+          "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+          "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+        ],
+        "failure_behavior": "Missing delimiter or no member hosting the kind returns an empty address. Delimiter-present empty components remain valid; native and compatible placement behavior is preserved.",
+        "recovery": "Correct delimiter-free input or update the routing snapshot with a hosting member, then call again; no automatic retry is provided.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "cluster/rendezvous.go"
+        ],
+        "principal_states": [
+          "Construct native or compatible router with empty membership.",
+          "Replace the routing snapshot with UpdateMembers.",
+          "Return empty address for delimiter-free input or split at the first slash.",
+          "Forward full identity suffix to structured lookup and return selected address or empty sentinel."
+        ],
+        "outcome_signals": [
+          "Delimiter-free input returns an empty string in both modes.",
+          "A hosting member returns its address for normal inputs and delimiter-present empty components.",
+          "Combined lookup matches structured lookup for full multi-slash suffixes under each placement mode."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F18-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F18-US1",
+          "title": "Look up a member from a combined kind and identity",
+          "role": "actor application developer",
+          "action": "Call Rendezvous.GetByIdentity on a native or compatible router using a combined kind/identity string.",
+          "benefit": "Obtain a member address or handle an empty result without a panic for delimiter-free input.",
+          "status": "current",
+          "preconditions": [
+            "Choose NewRendezvous or NewDotNetRendezvous for the desired placement mode.",
+            "Supply a valid member snapshot through UpdateMembers; a new router starts empty."
+          ],
+          "flow": [
+            "Construct the router and replace its membership snapshot.",
+            "Call GetByIdentity with the combined string.",
+            "Return an empty address if no slash exists; otherwise split at the first slash.",
+            "Pass the entire suffix to GetByClusterIdentity with the parsed kind.",
+            "Handle the selected address or empty-address sentinel."
+          ],
+          "variants": [
+            "echo/alpha/beta retains alpha/beta as the identity.",
+            "echo/, /alpha and / retain empty identity, kind or both; empty-kind selection requires a member advertising that kind.",
+            "Both constructors share parsing while preserving their own placement modes."
+          ],
+          "expected_outcome": "Return an owning member address or empty sentinel while preserving full suffixes and delimiter-present empty components.",
+          "failure_behavior": "Missing delimiter or no member hosting the kind returns an empty address. Delimiter-present empty components remain valid; native and compatible placement behavior is preserved.",
+          "recovery": "Correct delimiter-free input or update the routing snapshot with a hosting member, then call again; no automatic retry is provided.",
+          "entry_point_refs": [
+            "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
+            "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
+            "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+            "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+            "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+          ],
+          "source_anchors": [
+            "cluster/rendezvous.go"
+          ],
+          "test_references": [
+            {
+              "path": "cluster/rendezvous_test.go",
+              "name": "TestRendezvousGetByIdentity",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Literal address/sentinel expectations in empty and one-host populated routers cover missing delimiters, unknown kinds, normal and slash-containing identities and delimiter-present empty components in both modes. One-host cases alone do not prove full suffix forwarding. Source inspected; no execution receipt claimed."
+            },
+            {
+              "path": "cluster/rendezvous_test.go",
+              "name": "TestDotNetRendezvousPlacement",
+              "framework": "go",
+              "evidence_type": "technical",
+              "supports": "Fixed native/compatible address expectations for alpha, multi-host combined-versus-structured lookup equivalence for full slash-containing suffixes in both modes, and compatible placement after host removal. Equivalence supports forwarding, not independent full hashing or cross-language execution proof. Source inspected; no execution receipt claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

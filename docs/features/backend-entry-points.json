@@ -40,6 +40,11 @@
       "id": "testkit",
       "root": "testkit",
       "module": "testkit/await.go"
+    },
+    {
+      "id": "cluster-rendezvous",
+      "root": "cluster",
+      "module": "cluster/rendezvous.go"
     }
   ],
   "entry_points": [
@@ -1367,6 +1372,91 @@
       "source": {
         "path": "actor/config.go",
         "symbol": "newDefaultPrometheusProvider"
+      }
+    },
+    {
+      "id": "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
+      "protocol": "go",
+      "method": "NewRendezvous",
+      "path": "NewRendezvous",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-rendezvous"
+      },
+      "source": {
+        "path": "cluster/rendezvous.go",
+        "symbol": "NewRendezvous"
+      }
+    },
+    {
+      "id": "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
+      "protocol": "go",
+      "method": "NewDotNetRendezvous",
+      "path": "NewDotNetRendezvous",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-rendezvous"
+      },
+      "source": {
+        "path": "cluster/rendezvous.go",
+        "symbol": "NewDotNetRendezvous"
+      }
+    },
+    {
+      "id": "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+      "protocol": "go",
+      "method": "Rendezvous.UpdateMembers",
+      "path": "Rendezvous.UpdateMembers",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-rendezvous"
+      },
+      "source": {
+        "path": "cluster/rendezvous.go",
+        "symbol": "Rendezvous.UpdateMembers"
+      }
+    },
+    {
+      "id": "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+      "protocol": "go",
+      "method": "Rendezvous.GetByIdentity",
+      "path": "Rendezvous.GetByIdentity",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-rendezvous"
+      },
+      "source": {
+        "path": "cluster/rendezvous.go",
+        "symbol": "Rendezvous.GetByIdentity"
+      }
+    },
+    {
+      "id": "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity",
+      "protocol": "go",
+      "method": "Rendezvous.GetByClusterIdentity",
+      "path": "Rendezvous.GetByClusterIdentity",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-rendezvous"
+      },
+      "source": {
+        "path": "cluster/rendezvous.go",
+        "symbol": "Rendezvous.GetByClusterIdentity"
       }
     }
   ]
