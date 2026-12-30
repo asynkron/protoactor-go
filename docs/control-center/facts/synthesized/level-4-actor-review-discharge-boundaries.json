@@ -1,0 +1,841 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-4-actor-review-discharge-boundaries",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 4,
+  "title": "Retiring an actor review question needs matching question scope and revision horizon",
+  "summary": "A file review and a latest-interval dependency review still cannot justify an unqualified actor-reviewed conclusion. State the question, grain and applicable source interval each finding answers, and retain other questions or unknowns explicitly; the architecture horizons do not mandate a six-cell file-review matrix.",
+  "component": "Actor review evidence boundaries",
+  "derived_from": [
+    "level-3-actor-review-selection",
+    "level-3-architecture-review-horizons"
+  ],
+  "evidence": [
+    {
+      "label": "Supporting ancestry; counted once: architecture-20261226t061123z",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: architecture-20261227t024733z",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t024733z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: architecture-20261227t231717z",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: architecture-20261228t195807z",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: architecture-20261229t164345z",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-architecture-count-comparability",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-count-comparability.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-architecture-file-growth-composition",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-file-growth-composition.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-architecture-growth-concentration",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-growth-concentration.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-architecture-growth-freshness-comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-growth-freshness-comparison.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-cleanup-review-priority",
+      "path": "docs/control-center/facts/synthesized/level-1-cleanup-review-priority.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-1-persistent-zero-coverage-cohort",
+      "path": "docs/control-center/facts/synthesized/level-1-persistent-zero-coverage-cohort.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-2-architecture-endpoint-phase-review",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-endpoint-phase-review.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-2-architecture-retained-actor-growth",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-retained-actor-growth.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-2-coverage-cleanup-selection",
+      "path": "docs/control-center/facts/synthesized/level-2-coverage-cleanup-selection.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: level-2-maintenance-triage-lenses",
+      "path": "docs/control-center/facts/synthesized/level-2-maintenance-triage-lenses.json"
+    },
+    {
+      "label": "Direct level-3 input: level-3-actor-review-selection",
+      "path": "docs/control-center/facts/synthesized/level-3-actor-review-selection.json"
+    },
+    {
+      "label": "Direct level-3 input: level-3-architecture-review-horizons",
+      "path": "docs/control-center/facts/synthesized/level-3-architecture-review-horizons.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: project-health-31c652ba96ec451cba9568339abe642f9bd529d9",
+      "path": "docs/control-center/facts/raw/project-health/project-health-31c652ba96ec451cba9568339abe642f9bd529d9.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+      "path": "docs/control-center/facts/raw/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: test-coverage-20261227t002233z",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261227t002233z.json"
+    },
+    {
+      "label": "Supporting ancestry; counted once: test-coverage-20261228t005609z",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261228t005609z.json"
+    },
+    {
+      "label": "Original saved receipt: architecture-20261226t061123z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261226t061123z.json"
+    },
+    {
+      "label": "Original saved receipt: architecture-20261227t024733z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json"
+    },
+    {
+      "label": "Original saved receipt: architecture-20261227t231717z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Original saved receipt: architecture-20261228t195807z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Original saved receipt: architecture-20261229t164345z",
+      "path": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Original saved receipt: project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+      "path": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json"
+    },
+    {
+      "label": "Original saved receipt: test-coverage-20261228t005609z",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json"
+    }
+  ],
+  "body": "Proposed decision: retire an actor review question only to the extent that the finding answers its named question, at its grain, over its applicable source interval. A useful review result should record the question and component or file, the measured source interval and mapping/specification provenance where relevant, the answer or explicit unknown, and which questions remain open. This is a bounded proposal for interpreting the saved nominations, not an adopted general policy or a finding that repairs are required.\n\nAdded consequence: actor-review-selection prevents substituting one review question or file for another; architecture-review-horizons prevents substituting a later dependency interval for the earlier baseline. Together they show why an unqualified 'actor reviewed' conclusion is insufficient even when both a file review and a recent dependency review were performed. Reviewing actor/actor_context.go cannot answer actor/middleware/logging.go's intended-contract coverage question or identify dependency changes. Answering the December 28-29 dependency increment cannot discharge the dependency question starting at the December 26 baseline. A finding that answers one question in one applicable interval leaves other questions explicit. The architecture horizons concern dependency identities; this does not require reviewing both files at both horizons, nor a Cartesian six-review matrix. Evidence that actually reconciles more than one question can support more than one answer, with its scope stated.\n\nHierarchy: exactly level-3-actor-review-selection and level-3-architecture-review-horizons are direct same-level inputs, promoted once to level 4. comparison.direct_publications records their verified last-change commits separately from the inspection revision. Their shared lower-level ancestry comprises level-1-architecture-growth-concentration and its two architecture observations; comparison.lineage deduplicates all referenced ancestors and raw leaves. Complementary interpretations of shared receipts are not independent experiments or corroborating runtime observations. Lower-level citations remain supporting provenance, not additional direct parents.\n\nSaved numerical example, in dependency/relation/production-file order: actor observations across December 26-29 are 64/160/123, 77/187/124, 77/188/124, 77/188/124 and 78/189/125. Full endpoint differences are +14/+29/+2, while the latest interval is +1/+1/+1 and the preceding interval is 0/0/0. Those aggregates cannot identify retained, replaced, added or removed dependencies. The cited December 26 cleanup receipt nominates actor_context.go with score 64.13646765105048, while the December 28 coverage receipt reports logging.go at 0/7 covered lines and 0/1 functions at another measured source. logging.go is absent from that returned cleanup top ten; this is a bounded omission from one ranking, not proof of low priority or disjoint full populations. These nominations illustrate distinct questions rather than a calibrated combined defect ranking.\n\nProvenance and populations: comparison.observations copies original observation times, queries, limitations, map/source revisions and generation times, returned populations and focus entries. Architecture snapshots retain separate code, mapping and specification identities; the five code and mapping identities vary. Publication commits and inspection revision identify saved artifacts, not measured code, a running process or release. The latest measured code is fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb while map.current_revision is deba7460a71550de204962c3a5e1c70cf4a98388. The latest map/source is stale and actor evidence partial. Every architecture relation page is incomplete, and traversal is incomplete in two of the five observations despite untruncated rankings. File cleanup is partial_lower_bound evidence, truncated to ten with four unspecified warnings; coverage is truncated to eight with unknown full reported-file membership, suite and execution linkage. Shared 30-day query settings do not align these sources, populations or executions. Mapping changes are not causally isolated.\n\nContrary evidence and limits: actor architecture scores remain 97 across the five observations, and actor counts are unchanged in the penultimate interval. The cleanup nomination may still be useful, and logging.go may already have sufficient deterministic owner-boundary coverage. Zero reported coverage establishes neither absent tests nor a requirement to add tests. Increasing actor endpoint totals do not establish persistent dependency identities or uniform deterioration. No current defect, runtime receiver, causation, live health, release readiness or runtime acceptance follows from this synthesis or its static validator.\n\nNext discriminating review, proposed only: choose an actual outstanding actor question and write down its grain and applicable source interval before interpreting a result. For a dependency question, align source/specification/mapping provenance and reconcile complete identities across the original baseline and latest increment, keeping additions, removals, replacements and unknowns distinct. A latest-interval answer can be retained while the older identity question remains unknown. For actor_context.go, identify a concrete maintainability burden with complete file evidence; for logging.go, identify the intended behavior and strongest existing deterministic coverage before proposing any test. These are alternative question-specific investigations, not assignments or a mandate to execute every combination. Sufficient existing coverage or no independent meaningful contract may remove the need for a new test.\n\nBounded novelty and scope: the synthesized title/summary/lineage inventory and the two selected parent bodies were inspected at db93ae3f0448e3f0226fa453ea19d28e423eb0d6. The added decision connects the parents' separate substitution boundaries into a scope statement for retiring a review question; its usefulness and semantic novelty remain editorial judgments, not proof-script assertions or an exhaustive semantic search. Only sanitized saved asynkron/protoactor-go project records are used. Existing facts, receipts, checkpoints, automation and Go runtime/API behavior remain intact. No collector refresh, Canvas edit, follow-up task or new general prevention rule is introduced. The new static validator may enter future tooling/file measurements and cannot explain historical counts. It validates adjacent lineage, local citations, deduplication and structured receipt fidelity/arithmetic; native quality owns lint, all tests and any required Consul preparation.",
+  "comparison": {
+    "inspected_at_revision": "db93ae3f0448e3f0226fa453ea19d28e423eb0d6",
+    "direct_publications": [
+      {
+        "fact_id": "level-3-actor-review-selection",
+        "path": "docs/control-center/facts/synthesized/level-3-actor-review-selection.json",
+        "last_change_commit": "763d399d3086ee3fc76ccad7f5e32aa47fcbe50a",
+        "url": "https://github.com/asynkron/protoactor-go/blob/763d399d3086ee3fc76ccad7f5e32aa47fcbe50a/docs/control-center/facts/synthesized/level-3-actor-review-selection.json"
+      },
+      {
+        "fact_id": "level-3-architecture-review-horizons",
+        "path": "docs/control-center/facts/synthesized/level-3-architecture-review-horizons.json",
+        "last_change_commit": "a28ad46751095ab3d3b34ca65e338090faaa0c90",
+        "url": "https://github.com/asynkron/protoactor-go/blob/a28ad46751095ab3d3b34ca65e338090faaa0c90/docs/control-center/facts/synthesized/level-3-architecture-review-horizons.json"
+      }
+    ],
+    "lineage": {
+      "ancestor_ids": [
+        "architecture-20261226t061123z",
+        "architecture-20261227t024733z",
+        "architecture-20261227t231717z",
+        "architecture-20261228t195807z",
+        "architecture-20261229t164345z",
+        "level-1-architecture-count-comparability",
+        "level-1-architecture-file-growth-composition",
+        "level-1-architecture-growth-concentration",
+        "level-1-architecture-growth-freshness-comparison",
+        "level-1-cleanup-review-priority",
+        "level-1-persistent-zero-coverage-cohort",
+        "level-2-architecture-endpoint-phase-review",
+        "level-2-architecture-retained-actor-growth",
+        "level-2-coverage-cleanup-selection",
+        "level-2-maintenance-triage-lenses",
+        "level-3-actor-review-selection",
+        "level-3-architecture-review-horizons",
+        "project-health-31c652ba96ec451cba9568339abe642f9bd529d9",
+        "project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+        "test-coverage-20261227t002233z",
+        "test-coverage-20261228t005609z"
+      ],
+      "shared_ancestor_ids": [
+        "architecture-20261226t061123z",
+        "architecture-20261227t024733z",
+        "level-1-architecture-growth-concentration"
+      ],
+      "raw_ancestor_ids": [
+        "architecture-20261226t061123z",
+        "architecture-20261227t024733z",
+        "architecture-20261227t231717z",
+        "architecture-20261228t195807z",
+        "architecture-20261229t164345z",
+        "project-health-31c652ba96ec451cba9568339abe642f9bd529d9",
+        "project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+        "test-coverage-20261227t002233z",
+        "test-coverage-20261228t005609z"
+      ]
+    },
+    "observations": [
+      {
+        "fact_id": "architecture-20261226t061123z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261226t061123z.json",
+        "observed_at": "2026-12-26T06:11:23.0202146Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "current_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "generated_at": "2026-12-26T05:42:14.06841077Z",
+          "state": "ok"
+        },
+        "focus": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 64,
+            "merge_pressure": 0.03125,
+            "model_relations": 160,
+            "production_files": 123,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "actor",
+          "score": 97,
+          "state": "ok"
+        },
+        "population": {
+          "total": 23,
+          "returned_paths": [
+            "actor",
+            "cluster",
+            "cmd",
+            "ctxext",
+            "eventstream",
+            "examples",
+            "extensions",
+            "internal",
+            "log",
+            "metrics",
+            "persistence",
+            "plugin",
+            "protobuf",
+            "remote",
+            "router",
+            "scheduler",
+            "stream",
+            "testkit",
+            "Makefile",
+            "buildall.sh",
+            "doc.go",
+            "make.cmd",
+            "modtidy.sh"
+          ],
+          "truncated": false,
+          "root_partial": false,
+          "warning_count": 0
+        },
+        "snapshot": {
+          "code_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+          "mapping_revision": "29dfa983ff08fc9da49c3b06e1b2ed8444c2e36e33f085665874dd45c65525f2:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-26T05:42:14.06841077Z",
+          "observed_state": "available",
+          "observed_span_count": 1714
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+            "current_revision": "9f6f978a6281b34a659f9a79f1feea89b543a3b6",
+            "generated_at": "2026-12-26T05:42:14.06841077Z",
+            "state": "ok"
+          }
+        ],
+        "state": "ok",
+        "traversal_complete": true,
+        "page_complete": false
+      },
+      {
+        "fact_id": "architecture-20261227t024733z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261227t024733z.json",
+        "observed_at": "2026-12-27T02:47:33.464597Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "current_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "generated_at": "2026-12-27T02:37:40.417808811Z",
+          "state": "ok"
+        },
+        "focus": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 77,
+            "merge_pressure": 0.039473684210526314,
+            "model_relations": 187,
+            "production_files": 124,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "actor",
+          "score": 97,
+          "state": "ok"
+        },
+        "population": {
+          "total": 23,
+          "returned_paths": [
+            "actor",
+            "cluster",
+            "cmd",
+            "ctxext",
+            "eventstream",
+            "examples",
+            "extensions",
+            "internal",
+            "log",
+            "metrics",
+            "persistence",
+            "plugin",
+            "protobuf",
+            "remote",
+            "router",
+            "scheduler",
+            "stream",
+            "testkit",
+            "Makefile",
+            "buildall.sh",
+            "doc.go",
+            "make.cmd",
+            "modtidy.sh"
+          ],
+          "truncated": false,
+          "root_partial": false,
+          "warning_count": 0
+        },
+        "snapshot": {
+          "code_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+          "mapping_revision": "53127c55510d642efcd439d93b579b08b93d14aae81164d5e2194bf832cfc341:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-27T02:37:40.417808811Z",
+          "observed_state": "available",
+          "observed_span_count": 1617
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+            "current_revision": "5d532026dcedb45876f33fc51cd9726db1ee4dee",
+            "generated_at": "2026-12-27T02:37:40.417808811Z",
+            "state": "ok"
+          }
+        ],
+        "state": "incomplete",
+        "traversal_complete": false,
+        "page_complete": false
+      },
+      {
+        "fact_id": "architecture-20261227t231717z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json",
+        "observed_at": "2026-12-27T23:17:17.9091218Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "state": "ok"
+        },
+        "focus": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 77,
+            "merge_pressure": 0.039473684210526314,
+            "model_relations": 188,
+            "production_files": 124,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "actor",
+          "score": 97,
+          "state": "ok"
+        },
+        "population": {
+          "total": 24,
+          "returned_paths": [
+            "actor",
+            "cluster",
+            "cmd",
+            "ctxext",
+            "eventstream",
+            "examples",
+            "extensions",
+            "internal",
+            "log",
+            "metrics",
+            "persistence",
+            "plugin",
+            "protobuf",
+            "remote",
+            "router",
+            "scheduler",
+            "scripts",
+            "stream",
+            "testkit",
+            "Makefile",
+            "buildall.sh",
+            "doc.go",
+            "make.cmd",
+            "modtidy.sh"
+          ],
+          "truncated": false,
+          "root_partial": false,
+          "warning_count": 0
+        },
+        "snapshot": {
+          "code_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "mapping_revision": "ee907874f75c96d2ad442094601137aae96dff46b65377dcfc4670c212b7c252:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "observed_state": "available",
+          "observed_span_count": 0
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "generated_at": "2026-12-27T22:37:38.349034478Z",
+            "state": "ok"
+          }
+        ],
+        "state": "ok",
+        "traversal_complete": true,
+        "page_complete": false
+      },
+      {
+        "fact_id": "architecture-20261228t195807z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json",
+        "observed_at": "2026-12-28T19:58:07.0108661Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "generated_at": "2026-12-28T19:51:21.652215573Z",
+          "state": "ok"
+        },
+        "focus": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 77,
+            "merge_pressure": 0.039473684210526314,
+            "model_relations": 188,
+            "production_files": 124,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "actor",
+          "score": 97,
+          "state": "ok"
+        },
+        "population": {
+          "total": 24,
+          "returned_paths": [
+            "actor",
+            "cluster",
+            "cmd",
+            "ctxext",
+            "eventstream",
+            "examples",
+            "extensions",
+            "internal",
+            "log",
+            "metrics",
+            "persistence",
+            "plugin",
+            "protobuf",
+            "remote",
+            "router",
+            "scheduler",
+            "scripts",
+            "stream",
+            "testkit",
+            "Makefile",
+            "buildall.sh",
+            "doc.go",
+            "make.cmd",
+            "modtidy.sh"
+          ],
+          "truncated": false,
+          "root_partial": false,
+          "warning_count": 0
+        },
+        "snapshot": {
+          "code_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "mapping_revision": "bc8dd907078cff530c51d351ae98826a022509accefabfa07985be25fd27bf78:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-28T19:51:21.652215573Z",
+          "observed_state": "available",
+          "observed_span_count": 1197
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "generated_at": "2026-12-28T19:51:21.652215573Z",
+            "state": "ok"
+          }
+        ],
+        "state": "ok",
+        "traversal_complete": true,
+        "page_complete": false
+      },
+      {
+        "fact_id": "architecture-20261229t164345z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json",
+        "observed_at": "2026-12-29T16:43:45.512423Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "state": "stale"
+        },
+        "focus": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 78,
+            "merge_pressure": 0.03896103896103896,
+            "model_relations": 189,
+            "production_files": 125,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "actor",
+          "score": 97,
+          "state": "stale"
+        },
+        "population": {
+          "total": 24,
+          "returned_paths": [
+            "actor",
+            "cluster",
+            "cmd",
+            "ctxext",
+            "eventstream",
+            "examples",
+            "extensions",
+            "internal",
+            "log",
+            "metrics",
+            "persistence",
+            "plugin",
+            "protobuf",
+            "remote",
+            "router",
+            "scheduler",
+            "scripts",
+            "stream",
+            "testkit",
+            "Makefile",
+            "buildall.sh",
+            "doc.go",
+            "make.cmd",
+            "modtidy.sh"
+          ],
+          "truncated": false,
+          "root_partial": true,
+          "warning_count": 0
+        },
+        "snapshot": {
+          "code_revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "mapping_revision": "26a2661d500434b6e332beee3a65ce214d385d86abdbf8be8bf1b6ffead073a3:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "observed_state": "available",
+          "observed_span_count": 1686
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+            "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+            "generated_at": "2026-12-29T16:23:08.402914304Z",
+            "state": "stale"
+          }
+        ],
+        "state": "incomplete",
+        "traversal_complete": false,
+        "page_complete": false
+      },
+      {
+        "fact_id": "project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+        "receipt": "docs/control-center/evidence/project-health/project-health-84d982f7903e7c9bbb7d0560db3c2112d4580f7e.json",
+        "observed_at": "2026-12-26T06:51:24.4136869Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "cleanup-priority",
+          "limit": 10,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only ten ranked files. Measurements may lag main. A score measures relative cleanup priority and cannot establish a defect.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+          "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+          "generated_at": "2026-12-26T06:51:16.059034735Z",
+          "state": "ok"
+        },
+        "focus": {
+          "evidence": "partial_lower_bound",
+          "formula_version": "cleanup-priority.v1",
+          "metrics": {
+            "activity_pressure": 0.7216976134290604,
+            "commits": 8,
+            "complexity_pressure": 0.7351220597983265,
+            "high_priority_files": 0,
+            "max_complexity": 17,
+            "scored_files": 1,
+            "size_pressure": 0.8937122169776628,
+            "source_lines": 891,
+            "window_days": 30
+          },
+          "partial": true,
+          "path": "actor/actor_context.go",
+          "score": 64.13646765105048,
+          "state": "partial"
+        },
+        "population": {
+          "total": 549,
+          "returned_paths": [
+            "internal/quality/main.go",
+            "internal/quality/baselines.go",
+            "actor/actor_context.go",
+            "internal/quality/profiles.go",
+            "remote/endpoint_reader.go",
+            "remote/endpoint_writer.go",
+            "examples/benchmark/run.go",
+            "remote/access_control_test.go",
+            "internal/quality/profiles_test.go",
+            "actor/safety_test.go"
+          ],
+          "truncated": true,
+          "root_partial": true,
+          "warning_count": 4
+        },
+        "sources": [
+          {
+            "source": "CodeGraph file measurements",
+            "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "generated_at": "2026-12-26T06:51:16.059034735Z",
+            "state": "partial"
+          },
+          {
+            "source": "Git activity",
+            "revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "current_revision": "84d982f7903e7c9bbb7d0560db3c2112d4580f7e",
+            "generated_at": "2026-12-26T06:48:14.635416Z",
+            "state": "ok",
+            "window_days": 30
+          }
+        ]
+      },
+      {
+        "fact_id": "test-coverage-20261228t005609z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261228t005609z.json",
+        "observed_at": "2026-12-28T00:56:09.1666774Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:37:55.885499078Z",
+          "state": "ok"
+        },
+        "focus": {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 7,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "actor/middleware/logging.go",
+          "score": 0,
+          "state": "ok"
+        },
+        "population": {
+          "total": 493,
+          "returned_paths": [
+            "actor/middleware/logging.go",
+            "cluster/clusterproviders/zk/singleton.go",
+            "cluster/grain_context.go",
+            "cluster/member_status.go",
+            "cluster/member_status_events.go",
+            "cmd/benchmark-observation/main.go",
+            "cmd/protoactor-analyzer/main.go",
+            "extensions/extensions.go"
+          ],
+          "truncated": true,
+          "root_partial": false,
+          "warning_count": 0
+        },
+        "source": {
+          "source": "Merged coverage",
+          "revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "current_revision": "e39bdf419976b007e0adfdba11b43fafaefc02f9",
+          "generated_at": "2026-12-28T00:42:16Z",
+          "state": "ok"
+        },
+        "aggregate_metrics": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11793,
+          "lines_total": 16308,
+          "reported_files": 210
+        }
+      }
+    ],
+    "actor_arithmetic": {
+      "internal_dependencies": {
+        "observations": [
+          64,
+          77,
+          77,
+          77,
+          78
+        ],
+        "interval_deltas": [
+          13,
+          0,
+          0,
+          1
+        ],
+        "endpoint_delta": 14
+      },
+      "model_relations": {
+        "observations": [
+          160,
+          187,
+          188,
+          188,
+          189
+        ],
+        "interval_deltas": [
+          27,
+          1,
+          0,
+          1
+        ],
+        "endpoint_delta": 29
+      },
+      "production_files": {
+        "observations": [
+          123,
+          124,
+          124,
+          124,
+          125
+        ],
+        "interval_deltas": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "endpoint_delta": 2
+      }
+    }
+  }
+}
