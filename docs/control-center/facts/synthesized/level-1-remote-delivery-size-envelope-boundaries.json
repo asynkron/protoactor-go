@@ -1,0 +1,136 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-remote-delivery-size-envelope-boundaries",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Remote delivery size and envelope reports require separate evidence",
+  "summary": "The saved remote-delivery reports distinguish a reported receive-size limit from middleware envelope handling. Both issues were completed, but only the envelope report links a dev merge; that history does not establish a common fix, release inclusion or current runtime correctness.",
+  "component": "Remote delivery history",
+  "derived_from": [
+    "github-issue-1114",
+    "github-issue-1327"
+  ],
+  "evidence": [
+    {
+      "label": "Issue #1114: saved size-limit report",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1114.json"
+    },
+    {
+      "label": "Original 2024 issue receipt: record 1114",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Issue #1327: saved middleware-envelope report",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1327.json"
+    },
+    {
+      "label": "Original 2026 issue receipt: record 1327",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting PR #1356: recorded dev merge",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json"
+    },
+    {
+      "label": "Original 2026 PR receipt: record 1356",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Nearby synthesis: metadata boundaries",
+      "path": "docs/control-center/facts/synthesized/github-history-message-metadata-boundaries.md"
+    },
+    {
+      "label": "Nearby synthesis: request headers versus envelopes",
+      "path": "docs/control-center/facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json"
+    },
+    {
+      "label": "Saved collection scope and limits",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issues": [
+      {
+        "number": 1114,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1114",
+        "created_at": "2024-05-20T03:22:46Z",
+        "updated_at": "2026-01-16T18:42:37Z",
+        "closed_at": "2026-01-16T18:42:37Z",
+        "state": "closed",
+        "state_reason": "completed",
+        "closure": {
+          "at": "2026-01-16T18:42:37Z",
+          "commit_sha": null,
+          "event_id": 22102767432
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-1114",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB."
+      },
+      {
+        "number": 1327,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1327",
+        "created_at": "2026-05-12T03:41:53Z",
+        "updated_at": "2026-12-23T00:37:52Z",
+        "closed_at": "2026-12-23T00:37:52Z",
+        "state": "closed",
+        "state_reason": "completed",
+        "closure": {
+          "at": "2026-12-23T00:37:52Z",
+          "commit_sha": null,
+          "event_id": 40352946242
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference",
+              "pr_title"
+            ],
+            "merged_at": "2026-12-23T00:37:46Z",
+            "number": 1356,
+            "state": "closed"
+          }
+        ],
+        "fact_id": "github-issue-1327",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json",
+        "saved_topic": "The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes."
+      }
+    ],
+    "supporting_pr": {
+      "number": 1356,
+      "url": "https://github.com/asynkron/protoactor-go/pull/1356",
+      "created_at": "2026-12-22T23:02:21Z",
+      "updated_at": "2026-12-23T00:37:46Z",
+      "closed_at": "2026-12-23T00:37:46Z",
+      "state": "closed",
+      "base_branch": "dev",
+      "head_sha": "d3ab988684afb92c7cd4cc81302f7155e5b4b234",
+      "merge_commit_sha": "d965557ede89e2ca2a5cb2453335406b95bf086f",
+      "merged_at": "2026-12-23T00:37:46Z",
+      "changed_files": 4,
+      "related_issues": [
+        1327
+      ],
+      "fact_id": "github-pr-1356",
+      "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  },
+  "source_provenance": {
+    "verified_at_revision": "1abe3223ebd3065024939e54ef5f6f89ca2b0265",
+    "paths": [
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+      "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json",
+      "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1114.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1327.json",
+      "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json",
+      "docs/control-center/facts/synthesized/github-history-message-metadata-boundaries.md",
+      "docs/control-center/facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json",
+      "docs/control-center/github-history.md"
+    ]
+  },
+  "body": "At the saved 2026-12-24T13:58:42Z observation horizon, issue #1114's raw fact reports failed remote-actor deliveries above a gRPC receive limit of 4 MiB. Issue #1327's raw fact reports an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. The 4 MiB detail and the mechanism description are saved topic interpretations; the original receipts retain title and status metadata, not the issue bodies or patches needed to independently reconstruct those reports.\n\nThe decision-relevant distinction is to keep transport-size handling and internal envelope handling as separate historical review questions. A report that a remote message did not arrive is insufficient to select one boundary or infer a shared cause. A recorded envelope-handling change supplies no evidence that larger payload delivery was addressed. Conversely, the absence of a linked PR for the size report does not prove no change occurred. These records establish neither a current defect nor a universal fix and authorize no runtime change.\n\nThere is positive completion evidence: both issue receipt rows are closed with state_reason completed. #1114 closed on 2026-01-16 and #1327 on 2026-12-23. Both closure.commit_sha values are null. #1114 lists no related PR; #1327 links PR #1356 on the basis of timeline_cross_reference and pr_title. The supporting PR receipt records a merge into dev at 2026-12-23T00:37:46Z, with merge commit d965557ede89e2ca2a5cb2453335406b95bf086f and related issue 1327. That is branch-merge evidence, not an issue closing commit, release inclusion or present runtime success.\n\nThis level-1 comparison promotes exactly the two named level-0 issue facts once. PR #1356 and the nearby syntheses are supporting citations, not extra direct inputs. Both issues were gathered by the same GitHub collection process; distinct records do not supply independent runtime corroboration. Evidence publication, GitHub completion, a dev merge, a released fix and code actually running are separate events. Current code behavior, release status and running-version correctness remain unknown; no fresh collection or runtime check was performed.\n\nThe bounded novelty is the transport-size question alongside the middleware-envelope question. github-history-message-metadata-boundaries.md already distinguishes header propagation, sender reply routing and envelope handling. level-1-rootcontext-envelope-issue-contrast.json contrasts a request-header question with the envelope report. Neither of those nearby syntheses brings in #1114's size report. This comparison adds that review distinction without claiming exhaustive novelty across the corpus.\n\nProposed next discriminating evidence, not an assigned evaluation: obtain the original issue bodies and relevant patches, identify the code revision and transport configuration under review, and separately examine delivery around the configured receive-size boundary and middleware-wrapped internal deliveries. Tie any later release or runtime conclusion to its own revision and observations. The saved records alone cannot settle either current behavior question.\n\nSource provenance: the cited files and selected original receipt rows were checked against immutable Git objects at task base 1abe3223ebd3065024939e54ef5f6f89ca2b0265. That revision identifies the inspected repository evidence, not a measured runtime or a release. The structured comparison preserves receipt fields and labels saved topics separately so the topic text is not mistaken for original issue-body evidence."
+}
