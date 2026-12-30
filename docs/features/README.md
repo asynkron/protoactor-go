@@ -139,8 +139,9 @@ documentation history; no F17 allocation or removal was found in that bounded
 review. It reuses the actor-runtime owner and preserves all existing records.
 The rendezvous lookup review allocated `F18` and `F18-US1` on 2026-12-30 after
 rechecking the current inventory and available all-ref documentation history;
-no F18/F19 allocation or removal was found in that bounded review. It adds the
-cluster-rendezvous owner and preserves all existing records.
+no F18/F19 allocation or removal was found in that bounded review. It reuses
+the existing cluster-root owner, whose published ID is cluster-round-robin,
+and preserves all existing records.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive

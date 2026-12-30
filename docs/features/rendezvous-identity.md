@@ -36,8 +36,9 @@ they need not choose the same host.
 
 [cluster/rendezvous.go](../../cluster/rendezvous.go) owns both constructors,
 membership replacement, combined lookup and structured address lookup. These
-public Go entry points belong to `cluster-rendezvous` in the
-[backend manifest](backend-entry-points.json).
+public Go entry points belong to `cluster-round-robin` in the
+[backend manifest](backend-entry-points.json). That published slice ID owns the
+`cluster` root; it is reused because canonical slice roots must be unique.
 
 The combined format cannot independently represent a slash inside the kind:
 use the structured API when kind and identity must be supplied separately.

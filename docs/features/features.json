@@ -589,14 +589,14 @@
         }
       ],
       "slice_refs": [
-        "cluster-rendezvous"
+        "cluster-round-robin"
       ],
       "entry_point_refs": [
-        "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
-        "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
-        "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
-        "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
-        "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+        "cluster-round-robin:go:NewRendezvous:NewRendezvous",
+        "cluster-round-robin:go:NewDotNetRendezvous:NewDotNetRendezvous",
+        "cluster-round-robin:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+        "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+        "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
       ]
     }
   ]

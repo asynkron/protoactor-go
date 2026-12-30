@@ -1821,11 +1821,11 @@
         "customer_outcome": "Actor application developers obtain a selected member address or an explicit empty-address result from combined kind/identity input without a panic for delimiter-free input.",
         "current_limitations": "Combined strings cannot independently encode slashes in kinds. Test references are inspected source, not execution receipts. One-host address cases do not independently establish suffix preservation; multi-host API equivalence supports forwarding, not the complete hash algorithm. Live activation, transport, concurrency and cross-language execution remain unmapped.",
         "entry_points": [
-          "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
-          "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
-          "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
-          "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
-          "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+          "cluster-round-robin:go:NewRendezvous:NewRendezvous",
+          "cluster-round-robin:go:NewDotNetRendezvous:NewDotNetRendezvous",
+          "cluster-round-robin:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+          "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+          "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
         ],
         "failure_behavior": "Missing delimiter or no member hosting the kind returns an empty address. Delimiter-present empty components remain valid; native and compatible placement behavior is preserved.",
         "recovery": "Correct delimiter-free input or update the routing snapshot with a hosting member, then call again; no automatic retry is provided.",
@@ -1880,11 +1880,11 @@
           "failure_behavior": "Missing delimiter or no member hosting the kind returns an empty address. Delimiter-present empty components remain valid; native and compatible placement behavior is preserved.",
           "recovery": "Correct delimiter-free input or update the routing snapshot with a hosting member, then call again; no automatic retry is provided.",
           "entry_point_refs": [
-            "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
-            "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
-            "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
-            "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
-            "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+            "cluster-round-robin:go:NewRendezvous:NewRendezvous",
+            "cluster-round-robin:go:NewDotNetRendezvous:NewDotNetRendezvous",
+            "cluster-round-robin:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+            "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+            "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
           ],
           "source_anchors": [
             "cluster/rendezvous.go"

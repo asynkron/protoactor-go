@@ -40,11 +40,6 @@
       "id": "testkit",
       "root": "testkit",
       "module": "testkit/await.go"
-    },
-    {
-      "id": "cluster-rendezvous",
-      "root": "cluster",
-      "module": "cluster/rendezvous.go"
     }
   ],
   "entry_points": [
@@ -1375,7 +1370,7 @@
       }
     },
     {
-      "id": "cluster-rendezvous:go:NewRendezvous:NewRendezvous",
+      "id": "cluster-round-robin:go:NewRendezvous:NewRendezvous",
       "protocol": "go",
       "method": "NewRendezvous",
       "path": "NewRendezvous",
@@ -1384,7 +1379,7 @@
       ],
       "owner": {
         "kind": "slice",
-        "id": "cluster-rendezvous"
+        "id": "cluster-round-robin"
       },
       "source": {
         "path": "cluster/rendezvous.go",
@@ -1392,7 +1387,7 @@
       }
     },
     {
-      "id": "cluster-rendezvous:go:NewDotNetRendezvous:NewDotNetRendezvous",
+      "id": "cluster-round-robin:go:NewDotNetRendezvous:NewDotNetRendezvous",
       "protocol": "go",
       "method": "NewDotNetRendezvous",
       "path": "NewDotNetRendezvous",
@@ -1401,7 +1396,7 @@
       ],
       "owner": {
         "kind": "slice",
-        "id": "cluster-rendezvous"
+        "id": "cluster-round-robin"
       },
       "source": {
         "path": "cluster/rendezvous.go",
@@ -1409,7 +1404,7 @@
       }
     },
     {
-      "id": "cluster-rendezvous:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+      "id": "cluster-round-robin:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
       "protocol": "go",
       "method": "Rendezvous.UpdateMembers",
       "path": "Rendezvous.UpdateMembers",
@@ -1418,7 +1413,7 @@
       ],
       "owner": {
         "kind": "slice",
-        "id": "cluster-rendezvous"
+        "id": "cluster-round-robin"
       },
       "source": {
         "path": "cluster/rendezvous.go",
@@ -1426,7 +1421,7 @@
       }
     },
     {
-      "id": "cluster-rendezvous:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+      "id": "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
       "protocol": "go",
       "method": "Rendezvous.GetByIdentity",
       "path": "Rendezvous.GetByIdentity",
@@ -1435,7 +1430,7 @@
       ],
       "owner": {
         "kind": "slice",
-        "id": "cluster-rendezvous"
+        "id": "cluster-round-robin"
       },
       "source": {
         "path": "cluster/rendezvous.go",
@@ -1443,7 +1438,7 @@
       }
     },
     {
-      "id": "cluster-rendezvous:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity",
+      "id": "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity",
       "protocol": "go",
       "method": "Rendezvous.GetByClusterIdentity",
       "path": "Rendezvous.GetByClusterIdentity",
@@ -1452,7 +1447,7 @@
       ],
       "owner": {
         "kind": "slice",
-        "id": "cluster-rendezvous"
+        "id": "cluster-round-robin"
       },
       "source": {
         "path": "cluster/rendezvous.go",
