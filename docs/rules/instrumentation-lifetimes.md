@@ -2,8 +2,17 @@
 
 Protect registry reads and writes with the same synchronization. Release registry
 locks before invoking a logger or another user-supplied callback: handlers may
-block or reenter the registry. Preserve first-registration-wins identity,
-including a registered nil value.
+block or reenter the registry. Preserve each registry's duplicate contract:
+metrics keeps the first registration, including nil; system extensions replace
+the entry for an existing ID.
+
+System-extension IDs are allocated process-wide while registries belong to
+individual actor systems. Storage must accept generated IDs independently of
+the number of local registrations, without a fixed capacity ceiling. Protect
+lookup and registration together, and resolve extension-supplied IDs before
+taking a registry lock. Cover high generated IDs, instance identity, replacement,
+isolation and concurrent access at the registry boundary without resetting the
+global allocator or relying on scheduling delays.
 
 Keep live tracing spans in actor context extensions, without PID registries.
 Access extension collections only on their owning actor. Share a synchronized
