@@ -21,31 +21,27 @@ func coveragePath(capture string) string {
 func runCoverage(capture string) error {
 	target, err := filepath.Abs(coveragePath(capture))
 	if err != nil {
-		return err
+		return coverageFailure(capture, err, os.Stderr)
 	}
 	dir := filepath.Dir(target)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return err
+		return coverageFailure(capture, err, os.Stderr)
 	}
 	// Go writes a partial profile even when tests fail. Keep it private until
 	// the entire root suite and service cleanup have both succeeded.
 	stage, err := os.MkdirTemp(dir, ".profile-")
 	if err != nil {
-		return err
+		return coverageFailure(capture, err, os.Stderr)
 	}
 	defer os.RemoveAll(stage)
 	profile := filepath.Join(stage, filepath.Base(target))
 	environment, cleanup, err := startServices()
 	if err != nil {
-		return err
+		return coverageFailure(capture, err, os.Stderr)
 	}
 	var report results
 	testErr := report.runModule(".", environment, profile)
-	var publish func(results) error
-	if capture != "" {
-		publish = func(r results) error { return writeEvidence(capture, r, nil) }
-	}
-	if err := finishCoverageTests(report, testErr, cleanup(), publish, os.Stderr); err != nil {
+	if err := finishCoverageTests(report, testErr, cleanup(), capture, os.Stderr); err != nil {
 		return err
 	}
 	if err := os.Rename(profile, target); err != nil {
@@ -58,16 +54,32 @@ func runCoverage(capture string) error {
 
 // A complete test stream can identify failing cases even when the profile
 // must be discarded. Optional statistics never determine the command verdict.
-func finishCoverageTests(report results, testErr, cleanupErr error, publish func(results) error, diagnostics io.Writer) error {
-	if publish != nil && report.Counts.Total > 0 && testErr == nil && cleanupErr == nil {
-		if err := publish(report); err != nil {
-			fmt.Fprintln(diagnostics, "coverage: optional test evidence unavailable")
-		}
-	}
+func finishCoverageTests(report results, testErr, cleanupErr error, capture string, diagnostics io.Writer) error {
 	if testErr != nil || report.Counts.Failed > 0 || report.Counts.Passed == 0 {
 		fmt.Fprintln(diagnostics, "coverage: failure-phase=root_go_tests")
 	}
-	return coverageResult(report.Counts, testErr, cleanupErr)
+	problem := coverageResult(report.Counts, testErr, cleanupErr)
+	if testErr != nil || cleanupErr != nil || report.Counts.Total == 0 {
+		return coverageFailure(capture, problem, diagnostics)
+	}
+	if capture != "" {
+		if err := writeEvidence(capture, report, nil); err != nil {
+			fmt.Fprintf(diagnostics, "coverage: optional test evidence unavailable: %v\n", err)
+		}
+	}
+	return problem
+}
+
+// Failure evidence is best effort and must never replace the operational error.
+// Complete failing-test statistics take the separate publication path above.
+func coverageFailure(capture string, problem error, diagnostics io.Writer) error {
+	fmt.Fprintf(diagnostics, "coverage: %v\n", problem)
+	if capture != "" {
+		if err := writeEvidence(capture, results{}, problem); err != nil {
+			fmt.Fprintf(diagnostics, "coverage: failure evidence unavailable: %v\n", err)
+		}
+	}
+	return problem
 }
 
 func coverageResult(c counts, testErr, cleanupErr error) error {

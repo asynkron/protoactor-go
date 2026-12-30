@@ -275,6 +275,13 @@ reads `coverage-native/go-coverprofile.out` inside that directory and binds
 the measurement to the checked-out revision. The same instrumented run
 supplies optional test statistics for coverage. A complete stream with
 failing tests records their package and test names, then rejects the
-profile. An incomplete stream or failed service cleanup supplies no
-test statistics. The coverage pass neither runs ordinary quality nor
-changes tracked source files.
+profile. Returned prerequisite, incomplete-stream and service cleanup errors
+best-effort write their concrete reason to
+`go-tests.quality-evidence.json` in the capture directory, using the existing
+`quality-evidence.v1` `translation_failed` envelope without a test payload.
+They still reject the profile. Failure to write evidence retains the original
+coverage error and prints an additional diagnostic; optional statistics never
+invalidate otherwise valid coverage. With no capture directory, failure reasons
+remain on stderr. External termination may prevent final evidence from being
+written. The coverage pass neither runs ordinary quality nor changes tracked
+source files.
