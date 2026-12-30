@@ -543,6 +543,40 @@
         "testkit:go:FishForMessage:FishForMessage",
         "testkit:go:FishForMessageOf:FishForMessageOf"
       ]
+    },
+    {
+      "name": "Default Prometheus HTTP handler isolation",
+      "description": "Serve Prometheus scrapes with an explicit handler while preserving application default-mux responses; provider construction starts the listener eagerly and actor metric emission remains separately enabled.",
+      "document": "docs/features/prometheus-http-isolation.md",
+      "reviewed_against_source": "2026-12-30",
+      "route_scope": "Go configuration API and separate metrics HTTP listener; GET / is conventional, but the direct scrape handler accepts other paths too",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/"
+        }
+      ],
+      "code_paths": [
+        {
+          "path": "actor/config_opts.go",
+          "description": "Selects port 2222 or the first supplied port and constructs the provider before returning a ConfigOption."
+        },
+        {
+          "path": "actor/config.go",
+          "description": "Constructs and globally installs the provider, gives the server an explicit scrape handler, starts listening asynchronously and defaults MetricsEnabled to false."
+        },
+        {
+          "path": "actor/metrics.go",
+          "description": "NewMetrics requires a nonnil provider and MetricsEnabled before enabling actor instrumentation."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:WithDefaultPrometheusProvider:WithDefaultPrometheusProvider",
+        "actor-runtime:http:GET:/"
+      ]
     }
   ]
 }

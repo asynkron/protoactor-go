@@ -1334,6 +1334,40 @@
         "path": "testkit/testprobe.go",
         "symbol": "FishForMessageOf"
       }
+    },
+    {
+      "id": "actor-runtime:go:WithDefaultPrometheusProvider:WithDefaultPrometheusProvider",
+      "protocol": "go",
+      "method": "WithDefaultPrometheusProvider",
+      "path": "WithDefaultPrometheusProvider",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/config_opts.go",
+        "symbol": "WithDefaultPrometheusProvider"
+      }
+    },
+    {
+      "id": "actor-runtime:http:GET:/",
+      "protocol": "http",
+      "method": "GET",
+      "path": "/",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/config.go",
+        "symbol": "newDefaultPrometheusProvider"
+      }
     }
   ]
 }
