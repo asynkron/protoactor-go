@@ -131,6 +131,26 @@ duplicate registration. There were no retained lint failures to diagnose.
 
 ## Architecture, verification and remaining boundaries
 
+### System-extension follow-up (fk688)
+
+The system-extension ceiling recorded above is repaired by fk688. The registry
+now uses an RWMutex-protected map keyed by the unchanged process-wide ID.
+Storage follows registered entries rather than the largest allocated ID; Get
+returns nil for absent IDs and Register replaces the instance at an existing ID.
+ExtensionID callbacks run before locking. Registry lifetime still owns retention;
+no cache, lifecycle hook, or new dependency is introduced. Map operations and
+read locking replace direct slice indexing, so CPU, allocation and contention
+costs remain unmeasured; no speedup or global performance guarantee is claimed.
+
+The new extensions package tests protect generated IDs beyond 99, identity,
+replacement, absent IDs, isolation, concurrent access and callback reentry.
+The package is also included in the native quality runner's race pass. These
+checks have not run in the Build agent session; ordinary native run-quality
+owns lint, service setup and test execution. No new ADR is needed for this
+internal storage and synchronization repair with unchanged public signatures.
+
+### Original audit boundaries
+
 No C4 update or ADR is needed: the repair changes internal synchronization and
 test observations, retaining the existing actor/middleware/SDK boundaries,
 public signatures, telemetry schema and global-provider behavior. The durable
