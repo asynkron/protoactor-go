@@ -574,6 +574,30 @@
         "actor-runtime:go:WithDefaultPrometheusProvider:WithDefaultPrometheusProvider",
         "actor-runtime:http:GET:/"
       ]
+    },
+    {
+      "name": "Rendezvous combined identity lookup",
+      "description": "Look up a member address from a combined kind/identity string, preserving the full suffix and delimiter-present empty components while returning an empty address for a missing delimiter or absent kind host.",
+      "document": "docs/features/rendezvous-identity.md",
+      "reviewed_against_source": "2026-12-30",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "cluster/rendezvous.go",
+          "description": "Owns native and compatible constructors, membership replacement, first-slash combined parsing and structured member address lookup."
+        }
+      ],
+      "slice_refs": [
+        "cluster-round-robin"
+      ],
+      "entry_point_refs": [
+        "cluster-round-robin:go:NewRendezvous:NewRendezvous",
+        "cluster-round-robin:go:NewDotNetRendezvous:NewDotNetRendezvous",
+        "cluster-round-robin:go:Rendezvous.UpdateMembers:Rendezvous.UpdateMembers",
+        "cluster-round-robin:go:Rendezvous.GetByIdentity:Rendezvous.GetByIdentity",
+        "cluster-round-robin:go:Rendezvous.GetByClusterIdentity:Rendezvous.GetByClusterIdentity"
+      ]
     }
   ]
 }

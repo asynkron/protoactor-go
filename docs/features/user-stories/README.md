@@ -20,6 +20,7 @@ and custom-sender requests.
 `F15` owns [F15-US1](F15-US1.md), restart stash envelope preservation.
 `F16` owns [F16-US1](F16-US1.md), TestKit message-probe reads and sender tracking.
 `F17` owns [F17-US1](F17-US1.md), default Prometheus HTTP handler isolation.
+`F18` owns [F18-US1](F18-US1.md), rendezvous combined identity lookup.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -77,6 +78,18 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F18/F18-US1 were allocated on 2026-12-30 after checking the inventory and
+available all-ref documentation history; no F18/F19 allocation or removal was
+found in that bounded review. The feature is `background` and the story is
+`current`. `TestRendezvousGetByIdentity` is direct evidence for literal
+address/sentinel outcomes in both modes with empty and one-host membership,
+including delimiter-free inputs and delimiter-present empty components.
+`TestDotNetRendezvousPlacement` is technical evidence for fixed placement and
+multi-host combined-versus-structured suffix forwarding; that equivalence is
+not independent proof of the complete hash algorithm. These are inspected Go
+sources, not execution receipts. Live activation, transport, concurrency and
+cross-language execution remain outside mapped evidence.
 
 F17/F17-US1 were allocated on 2026-12-30 after rechecking the unchanged
 investigation checkout and available all-ref documentation history; no F17
