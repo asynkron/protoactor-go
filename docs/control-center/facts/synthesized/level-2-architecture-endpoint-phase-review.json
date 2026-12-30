@@ -1,0 +1,591 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-architecture-endpoint-phase-review",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "File-growth endpoints and later actor coupling need different review baselines",
+  "summary": "Reconcile the full endpoint file population while localizing actor dependency/relation inspection to the later interval. Overlapping comparisons support distinct review horizons, under stale and incomplete latest measurement; they do not prove file identities, causation or library growth.",
+  "component": "Architecture",
+  "derived_from": [
+    "level-1-architecture-file-growth-composition",
+    "level-1-architecture-growth-freshness-comparison"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-file-growth-composition.json"
+    },
+    {
+      "label": "Direct level-1 comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-growth-freshness-comparison.json"
+    },
+    {
+      "label": "Underlying observed raw architecture fact",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Original architecture receipt; measured identities and completeness",
+      "path": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json"
+    },
+    {
+      "label": "Underlying observed raw architecture fact",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Original architecture receipt; measured identities and completeness",
+      "path": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json"
+    },
+    {
+      "label": "Underlying observed raw architecture fact",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Original architecture receipt; measured identities and completeness",
+      "path": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Closest level-2 synthesis for bounded novelty review; context only",
+      "path": "docs/control-center/facts/synthesized/level-2-tooling-measurement-reconciliation.json"
+    },
+    {
+      "label": "Closest level-2 synthesis for bounded novelty review; context only",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-retained-actor-growth.json"
+    }
+  ],
+  "comparison": {
+    "raw_ancestors": [
+      "architecture-20261227t231717z",
+      "architecture-20261228t195807z",
+      "architecture-20261229t164345z"
+    ],
+    "shared_raw_ancestor": "architecture-20261228t195807z",
+    "observations": [
+      {
+        "fact_id": "architecture-20261227t231717z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261227t231717z.json",
+        "observed_at": "2026-12-27T23:17:17.9091218Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "snapshot": {
+          "code_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "mapping_revision": "ee907874f75c96d2ad442094601137aae96dff46b65377dcfc4670c212b7c252:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "observed_state": "available",
+          "observed_span_count": 0
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+          "generated_at": "2026-12-27T22:37:38.349034478Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "current_revision": "79fb4ed88927025654f13988334afb8b54319bf1",
+            "generated_at": "2026-12-27T22:37:38.349034478Z",
+            "state": "ok"
+          }
+        ],
+        "coverage": {
+          "state": "ok",
+          "total": 24,
+          "traversal_complete": true,
+          "page_complete": false,
+          "root_partial": false,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "root_metrics": {
+          "cycle_pressure": 0.008620689655172414,
+          "internal_dependencies": 233,
+          "merge_pressure": 0.04741379310344827,
+          "model_relations": 439,
+          "production_files": 492,
+          "tree_excess": 0.034482758620689655
+        },
+        "root_score": 93,
+        "ranked_focus": [
+          {
+            "evidence": "no_internal_dependencies",
+            "metrics": {
+              "internal_dependencies": 0,
+              "model_relations": 0,
+              "production_files": 7
+            },
+            "partial": true,
+            "path": "scripts",
+            "score": null,
+            "state": "unavailable"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0,
+              "internal_dependencies": 77,
+              "merge_pressure": 0.039473684210526314,
+              "model_relations": 188,
+              "production_files": 124,
+              "tree_excess": 0
+            },
+            "partial": false,
+            "path": "actor",
+            "score": 97,
+            "state": "ok"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0.3333333333333333,
+              "internal_dependencies": 6,
+              "merge_pressure": 0.16666666666666666,
+              "model_relations": 6,
+              "production_files": 66,
+              "tree_excess": 0.25
+            },
+            "partial": false,
+            "path": "examples",
+            "score": 52,
+            "state": "ok"
+          }
+        ],
+        "edge_groups": [
+          {
+            "edges": 17,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "implements"
+          },
+          {
+            "edges": 10,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "imports"
+          },
+          {
+            "edges": 22,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "unknown"
+          },
+          {
+            "edges": 1,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "uses"
+          }
+        ],
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      },
+      {
+        "fact_id": "architecture-20261228t195807z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261228t195807z.json",
+        "observed_at": "2026-12-28T19:58:07.0108661Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "snapshot": {
+          "code_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "mapping_revision": "bc8dd907078cff530c51d351ae98826a022509accefabfa07985be25fd27bf78:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-28T19:51:21.652215573Z",
+          "observed_state": "available",
+          "observed_span_count": 1197
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+          "generated_at": "2026-12-28T19:51:21.652215573Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "current_revision": "2db899d38dfa3d740a5ab2b2d0543ec6d81e4267",
+            "generated_at": "2026-12-28T19:51:21.652215573Z",
+            "state": "ok"
+          }
+        ],
+        "coverage": {
+          "state": "ok",
+          "total": 24,
+          "traversal_complete": true,
+          "page_complete": false,
+          "root_partial": false,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "root_metrics": {
+          "cycle_pressure": 0.008620689655172414,
+          "internal_dependencies": 233,
+          "merge_pressure": 0.04741379310344827,
+          "model_relations": 439,
+          "production_files": 505,
+          "tree_excess": 0.034482758620689655
+        },
+        "root_score": 93,
+        "ranked_focus": [
+          {
+            "evidence": "no_internal_dependencies",
+            "metrics": {
+              "internal_dependencies": 0,
+              "model_relations": 0,
+              "production_files": 20
+            },
+            "partial": true,
+            "path": "scripts",
+            "score": null,
+            "state": "unavailable"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0,
+              "internal_dependencies": 77,
+              "merge_pressure": 0.039473684210526314,
+              "model_relations": 188,
+              "production_files": 124,
+              "tree_excess": 0
+            },
+            "partial": false,
+            "path": "actor",
+            "score": 97,
+            "state": "ok"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0.3333333333333333,
+              "internal_dependencies": 6,
+              "merge_pressure": 0.16666666666666666,
+              "model_relations": 6,
+              "production_files": 66,
+              "tree_excess": 0.25
+            },
+            "partial": false,
+            "path": "examples",
+            "score": 52,
+            "state": "ok"
+          }
+        ],
+        "edge_groups": [
+          {
+            "edges": 17,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "implements"
+          },
+          {
+            "edges": 10,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "imports"
+          },
+          {
+            "edges": 22,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "unknown"
+          },
+          {
+            "edges": 1,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "uses"
+          }
+        ],
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      },
+      {
+        "fact_id": "architecture-20261229t164345z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json",
+        "observed_at": "2026-12-29T16:43:45.512423Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "snapshot": {
+          "code_revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "mapping_revision": "26a2661d500434b6e332beee3a65ce214d385d86abdbf8be8bf1b6ffead073a3:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "observed_state": "available",
+          "observed_span_count": 1686
+        },
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "state": "stale"
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+            "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+            "generated_at": "2026-12-29T16:23:08.402914304Z",
+            "state": "stale"
+          }
+        ],
+        "coverage": {
+          "state": "incomplete",
+          "total": 24,
+          "traversal_complete": false,
+          "page_complete": false,
+          "root_partial": true,
+          "truncated": false,
+          "warning_count": 0
+        },
+        "root_metrics": {
+          "cycle_pressure": 0.008583690987124463,
+          "internal_dependencies": 234,
+          "merge_pressure": 0.04721030042918455,
+          "model_relations": 440,
+          "production_files": 517,
+          "tree_excess": 0.034482758620689655
+        },
+        "root_score": 93,
+        "ranked_focus": [
+          {
+            "evidence": "no_internal_dependencies",
+            "metrics": {
+              "internal_dependencies": 0,
+              "model_relations": 0,
+              "production_files": 31
+            },
+            "partial": true,
+            "path": "scripts",
+            "score": null,
+            "state": "unavailable"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0,
+              "internal_dependencies": 78,
+              "merge_pressure": 0.03896103896103896,
+              "model_relations": 189,
+              "production_files": 125,
+              "tree_excess": 0
+            },
+            "partial": true,
+            "path": "actor",
+            "score": 97,
+            "state": "stale"
+          },
+          {
+            "evidence": "scored",
+            "metrics": {
+              "cycle_pressure": 0.3333333333333333,
+              "internal_dependencies": 6,
+              "merge_pressure": 0.16666666666666666,
+              "model_relations": 6,
+              "production_files": 66,
+              "tree_excess": 0.25
+            },
+            "partial": true,
+            "path": "examples",
+            "score": 52,
+            "state": "stale"
+          }
+        ],
+        "edge_groups": [
+          {
+            "edges": 17,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "implements"
+          },
+          {
+            "edges": 10,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "imports"
+          },
+          {
+            "edges": 22,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "unknown"
+          },
+          {
+            "edges": 1,
+            "has_observation": false,
+            "has_static": true,
+            "relation": "uses"
+          }
+        ],
+        "edge_counts": {
+          "returned": 50,
+          "static": 50,
+          "observed": 0
+        }
+      }
+    ],
+    "metrics": {
+      "root": {
+        "production_files": {
+          "observations": [
+            492,
+            505,
+            517
+          ],
+          "interval_deltas": [
+            13,
+            12
+          ],
+          "endpoint_delta": 25
+        },
+        "internal_dependencies": {
+          "observations": [
+            233,
+            233,
+            234
+          ],
+          "interval_deltas": [
+            0,
+            1
+          ],
+          "endpoint_delta": 1
+        },
+        "model_relations": {
+          "observations": [
+            439,
+            439,
+            440
+          ],
+          "interval_deltas": [
+            0,
+            1
+          ],
+          "endpoint_delta": 1
+        }
+      },
+      "scripts": {
+        "production_files": {
+          "observations": [
+            7,
+            20,
+            31
+          ],
+          "interval_deltas": [
+            13,
+            11
+          ],
+          "endpoint_delta": 24
+        },
+        "internal_dependencies": {
+          "observations": [
+            0,
+            0,
+            0
+          ],
+          "interval_deltas": [
+            0,
+            0
+          ],
+          "endpoint_delta": 0
+        },
+        "model_relations": {
+          "observations": [
+            0,
+            0,
+            0
+          ],
+          "interval_deltas": [
+            0,
+            0
+          ],
+          "endpoint_delta": 0
+        }
+      },
+      "actor": {
+        "production_files": {
+          "observations": [
+            124,
+            124,
+            125
+          ],
+          "interval_deltas": [
+            0,
+            1
+          ],
+          "endpoint_delta": 1
+        },
+        "internal_dependencies": {
+          "observations": [
+            77,
+            77,
+            78
+          ],
+          "interval_deltas": [
+            0,
+            1
+          ],
+          "endpoint_delta": 1
+        },
+        "model_relations": {
+          "observations": [
+            188,
+            188,
+            189
+          ],
+          "interval_deltas": [
+            0,
+            1
+          ],
+          "endpoint_delta": 1
+        }
+      }
+    }
+  },
+  "body": "Decision: keep an endpoint file-classification question and a later-interval actor identity question on separate review horizons. Start file-population reconciliation at the earliest saved endpoint, because reviewing only the latest interval omits the preceding file-only increase. Localize the reported actor coupling increment to the later interval before selecting identities for inspection. A single endpoint growth label would hide the phase change; the file-only label from the earlier interval would miss the later coupling signal. Neither the size of the file delta nor the small coupling delta establishes maintenance priority or a defect.\n\nHierarchy: exactly level-1-architecture-file-growth-composition and level-1-architecture-growth-freshness-comparison are direct level-1 parents promoted once into this level-2 synthesis. They share the middle raw observation, counted once in comparison.raw_ancestors and comparison.observations. These are overlapping comparisons from the same collector, not independent corroborating experiments. Labeled original receipts substantiate the raw facts; closest syntheses are context rather than additional parents.\n\nArithmetic from original receipts, in chronological order: root production_files: 492/505/517; intervals +13/+12; endpoint +25. scripts production_files: 7/20/31; intervals +13/+11; endpoint +24. actor production_files: 124/124/125; intervals +0/+1; endpoint +1. actor internal_dependencies: 77/77/78; intervals +0/+1; endpoint +1. actor model_relations: 188/188/189; intervals +0/+1; endpoint +1. Adjacent differences telescope through the shared observation; this does not establish a continuous trend. The near correspondence of root and scripts endpoint changes does not prove additivity, a fraction of library work, or particular file identities. The production_files field does not classify tooling as library production behavior.\n\nAdded review implication and bounded novelty: the file-growth parent separates file population from coupling for its own interval; the freshness parent warns against carrying that file-only interpretation forward. Combining them adds a baseline-selection decision: retain the earliest endpoint for file classification while using the later interval to nominate actor identity inspection. The closest level-2-tooling-measurement-reconciliation instead gates cross-collector corroboration with Git activity; it does not calculate this architecture endpoint or separate these review horizons. level-2-architecture-retained-actor-growth carries an older actor endpoint through root contraction in a different window. Preserve both older conclusions for their own windows. This proposal is a bounded editorial judgment against the named neighborhood at task base 9ac5baf46428f00e404ec66c2a390c2b6e586faa, not exhaustive semantic novelty assurance.\n\nContrary evidence: root and actor scores remain unchanged across the saved observations, while later root cycle and merge pressure and actor merge pressure decrease. Those signals oppose a simple deterioration claim. An unchanged aggregate can conceal different identities; a later increment does not prove that earlier dependencies were retained. Scripts remains partial and unavailable with no_internal_dependencies and a null score. Examples retains its reported metrics and separate dependency/cycle inspection question despite changed freshness. No repair is nominated from counts alone.\n\nProvenance and comparability: comparison.observations retains exact observation times, snapshot code/spec/mapping identities and generation times, map revision/current_revision and generation times, source states, query and original limitations. Observations progress from December 27 through December 29. The measured code identities change each time; specification identity and query remain equal. The first maps are ok and aligned to their measured revisions; the latest map is stale and its current_revision differs from its measured revision. Source changes and mapping effects are not causally isolated. Measurement and observation identities are separate from this fact's publication or task revision, and identify no running process or release.\n\nCompleteness: receipt coverage states are ok/ok/incomplete, traversal_complete is true/true/false and root_partial is false/false/true. Relation page_complete remains false throughout. Equal returned ranked paths cannot repair incomplete traversal, and available snapshot observation state does not make the returned static-supported relation pages representative runtime evidence. comparison preserves span populations and per-entry partial/unavailable states separately. Partial traversal is a lower bound; static and observed support can overlap. No observed support on incomplete pages proves neither unused dependencies nor absence of runtime calls. The saved query supplies no representative workload denominator, identified process or release. Runtime health, correctness and release readiness remain unestablished.\n\nNext discriminating observation, proposed only: reconcile revision-aligned root/scripts/actor file identities across the full endpoint, retaining additions, removals, classification and unmatched populations. Separately obtain complete actor dependency/relation identities for the later interval and compare with the earlier baseline to distinguish replacement from retained differences. Align fresh measured/current mapping and specification identities and complete traversal before changing priorities. If the endpoint file distinction or actor increment disappears after reconciliation, retire or revise the corresponding inspection question independently. No fresh collection, Canvas edit, automation change, follow-up assignment or Go runtime/API repair is performed.\n\nScope and proof: only sanitized saved project records are used as data. Existing facts, receipts, checkpoints, configuration and proof declarations remain intact. The new validator may enter future tooling/file inventories but cannot explain historical measurements. No architecture decision or general prevention policy is introduced. Static validation checks saved lineage, citations, deduplication, provenance and numerical comparisons; it does not prove semantic novelty, inference quality, live fact-graph acceptance or runtime health. Ordinary native quality owns lint, all repository tests and required Consul setup."
+}
