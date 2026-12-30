@@ -1,7 +1,7 @@
 # Project roadmap
 
-Updated 2026-12-29. This is a dated view of existing Proto.Actor Go work,
-not a delivery schedule. Current task states were refreshed through this project's
+Updated 2026-12-30. This is a dated view of existing Proto.Actor Go work,
+not a delivery schedule. The baseline task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
 obtained in that refresh. The Dec 25 correction below refreshes only cancellation
@@ -9,9 +9,10 @@ priority intent and fk185's owning task state. The Dec 27 correction refreshes
 only clock/mailbox groundwork and gh1250's owning task state. The Dec 28 correction
 refreshes event assertions, reply metadata, actor-aware analysis, gh1250 and the
 listed unresolved local work. The Dec 29 correction refreshes only fk513, fk515,
-fk516 and gh1250's owning task states; other entries retain their dates.
+fk516 and gh1250's owning task states. The Dec 30 correction refreshes only fk668,
+fk669, fk649, fk650, fk671 and fk655; other entries retain their dates.
 
-## Now — 2026-12-29
+## Now — 2026-12-30
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -21,6 +22,31 @@ Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
 owners remain open in the saved proposal. The dated corrections below record
 completed individual owners without establishing phase completion.
+
+**Local-work status correction — 2026-12-30.** Owning Faktorial `get_task`
+reads on Dec 30 at approximately 03:07 UTC report these existing owners as open:
+
+- [Fact synthesis (fk668)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk668)
+  remains in Build with native quality recorded as running. Its committed
+  insight and static-proof result do not establish delivery or passing quality;
+  live provider PR status is unknown in this read.
+- [Main analysis failure notice (fk669)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk669)
+  retains a saved CodeGraph/architecture analysis failure for revision
+  `9ac5baf46428f00e404ec66c2a390c2b6e586faa`. The notice does not establish
+  current runtime health, the failure's cause or recovery.
+- [Project-health collection (fk649)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk649),
+  [quality-runs collection (fk650)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk650)
+  and [coverage collection (fk671)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk671)
+  remain unresolved in Build; these lifecycle records do not establish fresh
+  collection results.
+- [Host storage (fk655)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk655)
+  awaits operator-approved C: cleanup. Its retained Dec 29 low-space finding
+  does not establish current free space or a disk-caused task failure.
+
+The newer fact-synthesis occurrence and analysis notice update the local-work
+picture without reopening fk513 or fk515 or reversing the Dec 29 closures below,
+including fk516. The saved Product Info proposal and Dec 25 cancellation
+deferral remain unchanged; these unresolved owners add no Now/Next commitment.
 
 **Local-work status correction — 2026-12-29.** Owning Faktorial `get_task`
 reads on Dec 29 supersede the Dec 28 snapshot that classified these owners as
