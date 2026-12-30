@@ -21,6 +21,7 @@ and custom-sender requests.
 `F16` owns [F16-US1](F16-US1.md), TestKit message-probe reads and sender tracking.
 `F17` owns [F17-US1](F17-US1.md), default Prometheus HTTP handler isolation.
 `F18` owns [F18-US1](F18-US1.md), rendezvous combined identity lookup.
+`F19` owns [F19-US1](F19-US1.md), generated-ID extension registration and lookup.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -78,6 +79,20 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F19/F19-US1 were allocated on 2026-12-30 after rechecking the inventory and
+available all-ref documentation history; only earlier unallocated F19 review
+mentions were found, with no allocation or removal in that bounded review.
+The feature is `background` and the story is `current`.
+`TestExtensionsGeneratedIDsBeyondFormerCapacity` directly covers 105 generated
+IDs, instance identity, nil miss, replacement and collection isolation.
+`TestExtensionsConcurrentRegistrationAndLookup` directly covers synchronized
+concurrent registry access with IDs allocated before workers start.
+`TestExtensionsIDCallbackCanReadRegistry` technically supports ID callback
+reentrant lookup outside the write lock. These are inspected sources, not
+execution or race-detector receipts. Actor-system integration, concurrent ID
+allocation and allocator wraparound remain unmapped; no-copy and mutable-content
+limits are source-reviewed constraints.
 
 F18/F18-US1 were allocated on 2026-12-30 after checking the inventory and
 available all-ref documentation history; no F18/F19 allocation or removal was

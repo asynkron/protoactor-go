@@ -21,7 +21,8 @@ actor-instance-owned ReenterAfter continuations from merged change `d744806f`
 (#1599), and TestKit message-probe reads and sender tracking from merged change
 `f1d140ca` (#1498), and default Prometheus HTTP handler isolation from merged
 change `b95f2326` (#1609), and rendezvous combined identity lookup from merged
-change `a9fe0104` (#1617). It is not a
+change `a9fe0104` (#1617), and generated-ID extension registration from merged
+change `86d499f3` (#1626). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -48,6 +49,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F16 | [TestKit message-probe reads and sender tracking](testkit-message-probe.md) | [F16-US1](user-stories/F16-US1.md) |
 | F17 | [Default Prometheus HTTP handler isolation](prometheus-http-isolation.md) | [F17-US1](user-stories/F17-US1.md) |
 | F18 | [Rendezvous combined identity lookup](rendezvous-identity.md) | [F18-US1](user-stories/F18-US1.md) |
+| F19 | [Generated-ID extension registry](extension-registry.md) | [F19-US1](user-stories/F19-US1.md) |
 
 ## Manifest structure
 
@@ -142,6 +144,11 @@ rechecking the current inventory and available all-ref documentation history;
 no F18/F19 allocation or removal was found in that bounded review. It reuses
 the existing cluster-root owner, whose published ID is cluster-round-robin,
 and preserves all existing records.
+The extension registry review allocated `F19` and `F19-US1` on 2026-12-30 after
+rechecking the current inventory and available all-ref documentation history.
+Only earlier unallocated F19 review mentions were found, with no F19 allocation
+or removal in that bounded review. It adds the dedicated extensions owner and
+preserves all existing records.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
