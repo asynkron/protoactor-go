@@ -1,0 +1,400 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-3-delivery-versus-actor-completion-evidence",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 3,
+  "title": "Remote delivery evidence leaves actor work completion unestablished",
+  "summary": "A broad remote-message work-completion conclusion needs the applicable delivery and actor-completion answers or explicit unknowns. Header, envelope and payload evidence cannot alone settle actor coordination, queue membership or completion before termination; the seven historical issue ancestors and three supporting dev merges supply no joint runtime experiment.",
+  "component": "Message delivery and actor completion evidence",
+  "derived_from": [
+    "level-2-delivery-boundary-evidence",
+    "level-2-actor-completion-evidence-boundaries"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-2 parent: level-2-delivery-boundary-evidence",
+      "path": "docs/control-center/facts/synthesized/level-2-delivery-boundary-evidence.json"
+    },
+    {
+      "label": "Direct level-2 parent: level-2-actor-completion-evidence-boundaries",
+      "path": "docs/control-center/facts/synthesized/level-2-actor-completion-evidence-boundaries.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-391",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-391.json"
+    },
+    {
+      "label": "Original collection receipt: selected rows identified by observation number",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1016",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1016.json"
+    },
+    {
+      "label": "Original collection receipt: selected rows identified by observation number",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1114",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1114.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1139",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1139.json"
+    },
+    {
+      "label": "Original collection receipt: selected rows identified by observation number",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1145",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1145.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1250",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1250.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1327",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1327.json"
+    },
+    {
+      "label": "Original collection receipt: selected rows identified by observation number",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-pr-1354",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1354.json"
+    },
+    {
+      "label": "Original collection receipt: selected rows identified by observation number",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-pr-1356",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json"
+    },
+    {
+      "label": "Supporting saved observation: github-pr-1389",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1389.json"
+    },
+    {
+      "label": "Collection scope and omitted source material",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "Bounded novelty context: actor-review-selection",
+      "path": "docs/control-center/facts/synthesized/level-3-actor-review-selection.json"
+    },
+    {
+      "label": "Bounded novelty context: architecture-review-horizons",
+      "path": "docs/control-center/facts/synthesized/level-3-architecture-review-horizons.json"
+    },
+    {
+      "label": "Bounded novelty context: automation-resource-accounting",
+      "path": "docs/control-center/facts/synthesized/level-3-automation-resource-accounting.json"
+    },
+    {
+      "label": "Bounded novelty context: open-cohort-delivery-evidence",
+      "path": "docs/control-center/facts/synthesized/level-3-open-cohort-delivery-evidence.json"
+    },
+    {
+      "label": "Bounded novelty context: quality-continuity-coverage-attribution",
+      "path": "docs/control-center/facts/synthesized/level-3-quality-continuity-coverage-attribution.json"
+    }
+  ],
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "ancestry": {
+      "raw_by_parent": {
+        "level-2-delivery-boundary-evidence": [
+          "github-issue-1114",
+          "github-issue-1250",
+          "github-issue-1327"
+        ],
+        "level-2-actor-completion-evidence-boundaries": [
+          "github-issue-1016",
+          "github-issue-1139",
+          "github-issue-1145",
+          "github-issue-391"
+        ]
+      },
+      "shared_raw": [],
+      "unique_raw": [
+        "github-issue-1016",
+        "github-issue-1114",
+        "github-issue-1139",
+        "github-issue-1145",
+        "github-issue-1250",
+        "github-issue-1327",
+        "github-issue-391"
+      ]
+    },
+    "issues": [
+      {
+        "fact_id": "github-issue-391",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2020-08-24T11:40:12Z",
+          "closure": {
+            "at": "2020-08-24T11:40:12Z",
+            "commit_sha": null,
+            "event_id": 3685024162
+          },
+          "created_at": "2020-08-12T17:54:20Z",
+          "number": 391,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report said PoisonPill stopped an actor before it finished processing queued user messages.",
+          "updated_at": "2022-11-07T12:24:31Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/391"
+        }
+      },
+      {
+        "fact_id": "github-issue-1016",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2024-01-16T16:12:27Z",
+          "closure": {
+            "at": "2024-01-16T16:12:27Z",
+            "commit_sha": null,
+            "event_id": 11501008462
+          },
+          "created_at": "2024-01-10T12:17:39Z",
+          "number": 1016,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked whether the mailbox should return after posting individual batch items to avoid also queuing the entire batch.",
+          "updated_at": "2024-01-16T16:12:27Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1016"
+        }
+      },
+      {
+        "fact_id": "github-issue-1114",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2026-01-16T18:42:37Z",
+          "closure": {
+            "at": "2026-01-16T18:42:37Z",
+            "commit_sha": null,
+            "event_id": 22102767432
+          },
+          "created_at": "2024-05-20T03:22:46Z",
+          "number": 1114,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB.",
+          "updated_at": "2026-01-16T18:42:37Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1114"
+        }
+      },
+      {
+        "fact_id": "github-issue-1139",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2026-12-23T09:09:48Z",
+          "closure": {
+            "at": "2026-12-23T09:09:48Z",
+            "commit_sha": null,
+            "event_id": 40401517557
+          },
+          "created_at": "2025-01-31T19:05:35Z",
+          "number": 1139,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T09:09:39Z",
+              "number": 1354,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop.",
+          "updated_at": "2026-12-23T09:09:48Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1139"
+        }
+      },
+      {
+        "fact_id": "github-issue-1145",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2026-12-23T14:41:43Z",
+          "closure": {
+            "at": "2026-12-23T14:41:43Z",
+            "commit_sha": null,
+            "event_id": 40440875017
+          },
+          "created_at": "2025-07-01T14:55:00Z",
+          "number": 1145,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T14:41:34Z",
+              "number": 1389,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race on an actor.Future when one actor waited for its result while another responded.",
+          "updated_at": "2026-12-23T14:41:43Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1145"
+        }
+      },
+      {
+        "fact_id": "github-issue-1250",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "observation": {
+          "closed_at": null,
+          "closure": null,
+          "created_at": "2025-09-19T07:01:02Z",
+          "number": 1250,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "open",
+          "state_reason": null,
+          "status": "open",
+          "topic": "The question asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes.",
+          "updated_at": "2025-09-19T07:16:02Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1250"
+        }
+      },
+      {
+        "fact_id": "github-issue-1327",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json",
+        "observation": {
+          "closed_at": "2026-12-23T00:37:52Z",
+          "closure": {
+            "at": "2026-12-23T00:37:52Z",
+            "commit_sha": null,
+            "event_id": 40352946242
+          },
+          "created_at": "2026-05-12T03:41:53Z",
+          "number": 1327,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T00:37:46Z",
+              "number": 1356,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes.",
+          "updated_at": "2026-12-23T00:37:52Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1327"
+        }
+      }
+    ],
+    "supporting_prs": [
+      {
+        "fact_id": "github-pr-1354",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 13,
+          "closed_at": "2026-12-23T09:09:39Z",
+          "created_at": "2026-12-22T22:49:24Z",
+          "head_sha": "c05babaa07a58d387d5624d62db88f1985d46ef2",
+          "merge_commit_sha": "5763a04eaa4bd84ceef848bdcb5523535fdf629d",
+          "merged": true,
+          "merged_at": "2026-12-23T09:09:39Z",
+          "number": 1354,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1139
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T09:09:39Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1354"
+        }
+      },
+      {
+        "fact_id": "github-pr-1356",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 4,
+          "closed_at": "2026-12-23T00:37:46Z",
+          "created_at": "2026-12-22T23:02:21Z",
+          "head_sha": "d3ab988684afb92c7cd4cc81302f7155e5b4b234",
+          "merge_commit_sha": "d965557ede89e2ca2a5cb2453335406b95bf086f",
+          "merged": true,
+          "merged_at": "2026-12-23T00:37:46Z",
+          "number": 1356,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1327
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T00:37:46Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1356"
+        }
+      },
+      {
+        "fact_id": "github-pr-1389",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 3,
+          "closed_at": "2026-12-23T14:41:34Z",
+          "created_at": "2026-12-23T13:01:25Z",
+          "head_sha": "4b7eb56901396c827c786d4ca1507d5bacabd7eb",
+          "merge_commit_sha": "ceb031753d5ccc0a1125ca9edc5339a5a0a7c997",
+          "merged": true,
+          "merged_at": "2026-12-23T14:41:34Z",
+          "number": 1389,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1145
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T14:41:34Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1389"
+        }
+      }
+    ]
+  },
+  "body": "Joint evidence decision: before concluding that a remotely submitted message's actor work completes, retain separate answers or explicit unknowns for the delivery boundary and the actor completion boundary. Evidence for configured header semantics, middleware envelope handling and payload-size delivery cannot alone discharge timer cancellation/stop coordination, Future wait/respond coordination, mailbox queue contents or queued work completion before termination. Actor-side coordination and queue evidence likewise cannot establish remote delivery. Combine only the boundary-specific answers relevant to the claimed outcome; an unknown at either boundary keeps the broad conclusion unestablished. This joins the two parents into a delivery-to-work-completion review decision rather than concatenating their lists of questions.\n\nWhy the distinction matters: a review could establish that a middleware-wrapped payload reaches the intended actor under a named configuration while leaving which batch entries are queued or finish before termination unspecified. Such delivery evidence would support the narrower delivery claim while leaving work completion unknown. Conversely, observing local queued work finish would leave remote header, envelope and size behavior unanswered. These are discriminating hypothetical evidence states, not recorded executions. A missing reply or unfinished operation by itself does not locate the failing boundary or establish a common defect; neither parent supplies a common workload or evaluated revision connecting the reports.\n\nHistorical motivation and contrary evidence: at the saved 2026-12-24T13:58:42Z collection horizon, #1114 and #1327 were completed while the #1250 header question was open. The actor-side #391, #1016, #1139 and #1145 were also completed: six completed issues in total, not six current defects. All six closing commit_sha values are null. #391, #1016, #1114 and #1250 have no recorded related PRs; absence of an association does not establish absence of a repair. #1327 references #1356, #1139 references #1354 and #1145 references #1389 on timeline_cross_reference and pr_title bases. The three PRs record positive dev merges with distinct historical head and merge identities in comparison.supporting_prs. Those merge identities are not issue closing SHAs. Preserve the completion and merge evidence when interpreting the reports; it does not establish a shared repair, release inclusion or correctness of a running version.\n\nInterpretations and limits: saved topics distinguish the reported size limit, RootContext header-copy question and internal remoteDeliver envelope panic from timer passivation, Future result coordination, batch queue contents and PoisonPill completion ordering. These topics are raw-fact interpretations. Original receipts retain title, status and relationship metadata and omit issue bodies, comment text and patches. In particular, the saved 4 MiB description is not a measured current transport setting. The structured observations below reproduce saved raw observations, with receipt metadata reconciled separately; they do not upgrade interpretations to original report text or runtime evidence.\n\nLineage and dependence: exactly level-2-delivery-boundary-evidence and level-2-actor-completion-evidence-boundaries are direct parents. Their deduplicated transitive level-0 issue sets contain three and four issues respectively, with no cross-parent overlap and seven unique issues overall. Within the delivery parent, #1327 appears through both level-1 branches and is counted once. The three PR facts and the original receipts are supporting evidence, not extra direct parents or issue ancestors. All records descend from the same 2026-12-24 GitHub collection. Disjoint issue IDs and higher synthesis levels do not create independent experimental corroboration.\n\nBounded novelty: both direct parent bodies and the five existing level-3 summaries cited as novelty context were checked. One parent separates delivery obligations; the other separates actor coordination from mailbox completion. Neither states when evidence from one side may support a broad remote-message work-completion conclusion. The nearby level-3 summaries address actor review selection, architecture horizons, automation accounting, open-cohort delivery and quality/coverage attribution. This fact adds the cross-parent decision to preserve an unknown actor completion boundary even when remote delivery evidence is available, and vice versa. The editorial judgment is limited to those inputs, not an exhaustive semantic novelty claim. Inspection used task base 104bfd197fd2def87444bce7b8665a9abd94c0cc. That repository revision, fact publication, historical PR heads/merges and the collection timestamp are separate identities; none identifies a runtime or release evaluated by this synthesis.\n\nNext discriminating observation: select a source revision, remote configuration, identified message or batch entries, intended work-completion criterion and termination sequence. Record whether the relevant header/envelope/payload evidence establishes delivery, then independently record actor coordination, queue membership and which intended work finishes before termination. A case with established delivery but unspecified queue membership or completion would distinguish delivery evidence from evidence sufficient for the broader conclusion. Retain the applicable assumptions and unknowns at each boundary; a reply counts as work completion only with evidence for that relationship. This proposes an evidence review, not a prescribed mechanism or universal test matrix. No live experiment, current runtime inspection, new collection, graph ingestion, runtime fix, release-readiness finding or implementation assignment is claimed."
+}
