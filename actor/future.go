@@ -24,9 +24,11 @@ type Future interface {
 	// PipeTo forwards the result or error of the future to the specified PIDs.
 	PipeTo(pids ...*PID)
 	// Result waits for the future to resolve and returns the payload or error.
+	// It does not wait for PipeTo recipients or completion callbacks to finish.
 	// Use ResultWithEnvelope to also retrieve reply headers and sender.
 	Result() (interface{}, error)
 	// Wait blocks until the future resolves and returns the error, if any.
+	// Like Result, it does not wait for recipient or callback processing.
 	Wait() error
 }
 
@@ -200,21 +202,21 @@ func (f *future) sendToPipes(pipes []*PID, res interface{}, err error) {
 		return
 	}
 
-	var m interface{}
+	var message interface{}
 	if err != nil {
-		m = err
+		message = err
 	} else {
-		m = res
+		message = res
 	}
 
 	for _, pid := range pipes {
 		if pid != nil {
-			pid.sendUserMessage(f.actorSystem, m)
+			pid.sendUserMessage(f.actorSystem, message)
 		}
 	}
 }
 
-// Result waits for the future to resolve.
+// Result waits for the future to resolve, independently of recipient processing.
 func (f *future) Result() (interface{}, error) {
 	f.cond.L.Lock()
 	for f.state != futureDone {
@@ -226,7 +228,8 @@ func (f *future) Result() (interface{}, error) {
 	return res, err
 }
 
-// Wait blocks until the future resolves and returns the error, if any.
+// Wait blocks until the future resolves, independently of recipient processing,
+// and returns the error, if any.
 func (f *future) Wait() error {
 	_, err := f.Result()
 	return err
@@ -290,13 +293,10 @@ func (ref *futureProcess) complete(pid *PID, res interface{}, reply *MessageEnve
 	ref.actorSystem.ProcessRegistry.Remove(pid)
 	ref.cond.L.Unlock()
 
-	// Record metrics and deliver to pipes before waking Result()/Wait() callers so
-	// waiters observe completed side effects while still avoiding holding cond.L
-	// during external sends.
+	// Keep completion metrics visible to Result()/Wait() callers.
 	if recordMetrics {
 		ref.instrument(err)
 	}
-	ref.sendToPipes(pipes, res, err)
 
 	ref.cond.L.Lock()
 	completions := ref.completions
@@ -305,6 +305,9 @@ func (ref *futureProcess) complete(pid *PID, res interface{}, reply *MessageEnve
 	ref.cond.Broadcast()
 	ref.cond.L.Unlock()
 
+	// Publish before external sends: a synchronous recipient can read this future.
+	// Recipient and callback code must run without holding cond.L.
+	ref.sendToPipes(pipes, res, err)
 	ref.runCompletions(completions, res, err)
 }
 
@@ -344,7 +347,7 @@ func (ref *futureProcess) Stop(pid *PID) {
 }
 
 func (f *future) runCompletions(completions []func(res interface{}, err error), res interface{}, err error) {
-	for _, c := range completions {
-		c(res, err)
+	for _, completion := range completions {
+		completion(res, err)
 	}
 }
