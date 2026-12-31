@@ -1,0 +1,151 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-otel-compatibility-attribution-boundaries",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Library compatibility and application telemetry attribution need separate evidence",
+  "summary": "Historical OpenTelemetry compatibility reports and saved Faktorial telemetry support two separate review decisions: whether the actor integration can use its selected dependencies, and whether observed telemetry measures an identified application workload. Neither issue closure nor available tooling telemetry answers both.",
+  "why": "An upgrade reviewer could accept tooling traces as evidence that the actor integration works, or treat a successful build as evidence that application requests are observable. Either shortcut leaves a different question unanswered.",
+  "how": "For one identified application revision and dependency configuration, record import resolution and API/SDK compatibility separately from workload attribution. Then trace known application requests on an identified process with correlation and sampling bounds. Keep an unperformed or blocked check unknown.",
+  "component": "OpenTelemetry compatibility and workload evidence",
+  "derived_from": [
+    "level-1-otel-compatibility-boundaries",
+    "level-1-otel-attribution-limits"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input: level-1-otel-compatibility-boundaries",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-compatibility-boundaries.json"
+    },
+    {
+      "label": "Direct level-1 input: level-1-otel-attribution-limits",
+      "path": "docs/control-center/facts/synthesized/level-1-otel-attribution-limits.json"
+    },
+    {
+      "label": "Supporting level-0 history: github-issue-851",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-851.json"
+    },
+    {
+      "label": "Original history receipt: record 851",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting level-0 history: github-issue-1132",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1132.json"
+    },
+    {
+      "label": "Original history receipt: record 1132",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting level-0 history: github-pr-852",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-852.json"
+    },
+    {
+      "label": "Original history receipt: record 852",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting level-0 tooling observation: otel-traces-20261223t192733z",
+      "path": "docs/control-center/facts/raw/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Original sanitized tooling receipt: otel-traces-20261223t192733z",
+      "path": "docs/control-center/evidence/otel-traces/otel-traces-20261223t192733z.json"
+    },
+    {
+      "label": "Supporting level-0 tooling observation: otel-logs-20261223t191724z",
+      "path": "docs/control-center/facts/raw/otel-logs/otel-logs-20261223t191724z.json"
+    },
+    {
+      "label": "Original sanitized tooling receipt: otel-logs-20261223t191724z",
+      "path": "docs/control-center/evidence/otel-logs/otel-logs-20261223t191724z.json"
+    },
+    {
+      "label": "Adjacent synthesis: tooling parentage and log-error diagnosis",
+      "path": "docs/control-center/facts/synthesized/level-2-telemetry-diagnostic-separation.json"
+    }
+  ],
+  "supporting_observations": {
+    "history": [
+      {
+        "fact_id": "github-issue-851",
+        "source": "github-issues",
+        "number": 851,
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "retained": {
+          "state": "closed",
+          "state_reason": "not_planned",
+          "closure": {
+            "at": "2023-07-04T15:30:31Z",
+            "commit_sha": null,
+            "event_id": 9723168021
+          }
+        }
+      },
+      {
+        "fact_id": "github-issue-1132",
+        "source": "github-issues",
+        "number": 1132,
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "retained": {
+          "state": "closed",
+          "state_reason": "completed",
+          "closure": {
+            "at": "2024-12-23T11:37:40Z",
+            "commit_sha": null,
+            "event_id": 15747396537
+          }
+        }
+      },
+      {
+        "fact_id": "github-pr-852",
+        "source": "github-pull-requests",
+        "number": 852,
+        "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json",
+        "retained": {
+          "state": "closed",
+          "merged_at": null,
+          "merge_commit_sha": null,
+          "related_issues": [
+            851
+          ]
+        }
+      }
+    ],
+    "telemetry": {
+      "otel-traces": {
+        "fact_id": "otel-traces-20261223t192733z",
+        "service_counts": {
+          "faktorial-agent": 24,
+          "faktorial-daemon": 12,
+          "projectgateway": 10,
+          "other": 3
+        },
+        "query": {
+          "duration": "30m",
+          "limit": 50,
+          "traces_truncated": true,
+          "sampling_rate_state": "unknown",
+          "retention_ttl": "1h0m0s",
+          "volatile": true
+        }
+      },
+      "otel-logs": {
+        "fact_id": "otel-logs-20261223t191724z",
+        "error_scopes": {
+          "github.com/asynkron/faktorial-go/backend/faktorialagent/cloudmcp": 3
+        },
+        "query": {
+          "duration": "30m",
+          "source_truncated": true,
+          "export_truncated": true,
+          "retention": "1h0m0s",
+          "volatile": true
+        }
+      }
+    }
+  },
+  "body": "Decision: record two answers when evaluating OpenTelemetry for a protoactor-go application. The compatibility answer covers required imports and API/SDK methods; the attribution answer covers whether telemetry belongs to the intended application workload. A compatibility failure can prevent exercising that configuration, leaving attribution unknown. Passing compatibility only permits an observation attempt; it does not identify what was measured. Conversely, tooling spans can exist while the application's dependency configuration remains unverified. These sources therefore justify separate evidence requirements, not a measured correlation between compatibility and observability.\n\nEvidence for the distinction: the compatibility parent's raw topics describe missing metric packages after an upgrade in #851 and a missing Float64Gauge method with differing metric API/SDK versions in #1132. Original receipts retain titles and status metadata, not report bodies, comments or patches; the detailed topics are saved reports, not independently reproduced failures. The attribution parent's original trace receipt classifies rows under faktorial-agent, faktorial-daemon, projectgateway and other; its log histogram places three errors in Faktorial's cloudmcp scope. The service and scope names do not identify a measured protoactor-go application workload. No process, application revision or request join connects these telemetry observations to either compatibility report.\n\nContrary evidence matters: #1132 closed as completed, so the snapshot does not justify treating that report as still unresolved. #851 closed as not_planned. Neither closure retains a closing commit. Related PR #852 closed unmerged despite its fix-oriented title; it is context for #851, not independent evidence of a shipped fix. The tooling errors and incomplete trace parentage warrant bounded tooling diagnosis, so withholding application attribution also does not establish healthy tooling or an absence of application problems.\n\nProvenance and limits: GitHub records were collected on 2026-12-24T13:58:42Z for historical 2023/2024 reports. Tooling logs and traces were observed on 2026-12-23 at 19:17:24.208171136Z and 19:27:33.437992527Z respectively. They are different populations from different collection sources, not joined application experiments. The partly overlapping telemetry query windows supply no event correlation. Trace sampling is unknown and results are capped and truncated; logs retain a truncated histogram without individual error payloads or request correlation. Both stores are volatile with one-hour retention. Publication revisions in the parents and this synthesis's inspected source revision 5fd01e3a5039d92b724607e44c311e68086c3aa6 identify saved evidence, not measured application releases. No supported dependency combination, current defect, fixed release, application latency or release health follows.\n\nAdded inference: the two level-1 parents separately establish compatibility boundaries and attribution limits. Their combination changes the upgrade review's stopping condition: keep a compatibility result and an attribution result rather than transfer closure or success between them. The nearby level-2-telemetry-diagnostic-separation instead separates tooling parentage and log-error explanations; this fact addresses accepting evidence for an application integration. Exactly the two named level-1 IDs are direct parents promoted once to level 2. Raw records, original receipts and the adjacent synthesis are supporting evidence. The bounded comparison of saved facts does not prove exhaustive semantic novelty.\n\nProposed discriminating evaluation: retain one application revision, Go toolchain, resolved module graph and replacements. Check required metric imports and the selected SDK's API methods, preserving each diagnostic. If either blocks execution, record workload attribution as unknown for that configuration. If compatibility permits execution, exercise known application requests and retain process/revision identity, request-to-trace/log correlation, parentage and sampling/retention bounds. A compatibility pass with absent or unjoinable application observations leaves attribution unknown; identified tooling observations cannot substitute. Joined observations would support attribution only for that workload and coverage, not fleet health or compatibility of other configurations. This is a proposed evaluation, not a fresh run, live acceptance prerequisite or assigned follow-up. Existing sources and collectors remain unchanged; the static validator checks saved lineage and projections, while reviewers assess the inference."
+}
