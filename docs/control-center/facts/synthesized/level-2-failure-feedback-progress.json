@@ -1,0 +1,81 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-failure-feedback-progress",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "component": "Actor failure feedback and callback progress",
+  "title": "Check the feedback dependency before crediting an error response",
+  "summary": "The failure-phase and callback-progress comparisons together distinguish describing a failure from making it observable to a waiting caller. Select the failure phase and caller-visible outcome, then identify whether delivering that outcome depends on a callback the caller must handle. Error-response content and state-safety evidence alone cannot settle that progress question. This is a review decision inferred from saved historical topics, not a finding about current runtime behavior.",
+  "why": "An application author deciding whether a caller can learn about failure before timeout needs evidence that the feedback can reach that caller. A useful error representation cannot by itself answer whether the interaction needed to deliver it can finish.",
+  "how": "At a selected revision and interaction, name the failure phase and observable caller outcome. Identify the caller's wait and any callback needed before that outcome can be delivered; retain an explicit unknown if no dependency evidence exists. If such a dependency exists, seek evidence that the callback can be handled and the caller observes the failure before its deadline. Record error content, state safety and callback progress separately. This proposes a check; none was executed here.",
+  "derived_from": [
+    "level-1-startup-request-failure-feedback",
+    "level-1-execution-safety-callback-progress"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 failure-phase and caller-outcome comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-startup-request-failure-feedback.json"
+    },
+    {
+      "label": "Direct level-1 execution/state-safety and callback-progress comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-execution-safety-callback-progress.json"
+    },
+    {
+      "label": "Supporting saved request-error proposal #772",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-772.json"
+    },
+    {
+      "label": "Supporting saved initialization-failure question #1105",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1105.json"
+    },
+    {
+      "label": "Supporting saved actor callback report #795",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-795.json"
+    },
+    {
+      "label": "Supporting saved grain callback question #980",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-980.json"
+    },
+    {
+      "label": "Supporting execution and map-safety context #1039",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1039.json"
+    },
+    {
+      "label": "Supporting dedicated-goroutine and Redis context #1049",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1049.json"
+    },
+    {
+      "label": "Original 2023 issue receipt: rows 772, 795 and 980",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original 2024 issue receipt: rows 1039, 1049 and 1105",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and closure interpretation limits",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "source_snapshot": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "repository": "asynkron/protoactor-go",
+    "issue_ids": [
+      "github-issue-1039",
+      "github-issue-1049",
+      "github-issue-1105",
+      "github-issue-772",
+      "github-issue-795",
+      "github-issue-980"
+    ],
+    "closed_completed_count": 6,
+    "closing_commit_shas": [],
+    "receipt_paths": [
+      "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    ]
+  },
+  "body": "The combined decision is to examine the delivery dependency of failure feedback after selecting its phase and caller-visible outcome. The first parent distinguishes initialization failure from request failure: the saved #1105 topic asks about stopping an actor and returning an error after failed initialization during Started, while #772 proposes a value/error response so a requesting caller need not wait for timeout. The second parent distinguishes execution identity and state safety from callback progress: #795 describes a historical callback deadlock report and #980 asks how a waiting grain can handle a callback. Its #1039 map-write and #1049 dedicated-goroutine/Redis questions supply execution context, not proof of progress. These are retained topic interpretations, not original issue quotations or established API semantics.\n\nCombining them yields a conditional review criterion: if producing or delivering the selected failure outcome requires a callback into its waiting caller, an error value alone cannot establish that the caller can observe failure. Evidence that state access is safe likewise leaves that callback dependency unanswered. First identify whether the dependency exists in the intended interaction; do not assume one in today's implementation or extend a request interaction to initialization without evidence. Then distinguish what failure feedback contains from whether the interaction can deliver it before the caller's deadline. This adds a delivery-dependency check to the failure-phase decision, rather than prescribing reentrancy, a new response type or any other mechanism.\n\nContrary evidence matters: all six distinct issue ancestors were closed as completed at the 2026-12-24T13:58:42Z collection horizon. These positive historical statuses weigh against calling the topics current unresolved defects. Each saved closing commit SHA is null; missing closing associations do not establish that no repair occurred. Neither closure metadata nor related references establish a common fix, current behavior or release inclusion. The source_snapshot summarizes only the six issue statuses and closing-commit metadata; original observations and receipts remain separate and intact.\n\nExactly the two named level-1 comparisons are direct inputs. The six raw issues, original 2023/2024 receipt rows and history index are supporting citations, not extra direct parents. Both comparisons descend from the same GitHub collection: six issue IDs and another abstraction level do not create independent runtime corroboration or evidence of a shared dependency. The collection omits issue bodies, comment text and patches. Its observation horizon is not a runtime execution time. No selected revision or joint workload was executed, and current startup, RequestFuture, execution/state-safety and callback behavior remain unexamined.\n\nThe bounded inventory review found feedback/callback content in the two selected parents and compared the existing level-2 actor-completion fact, which concerns timer/Future coordination, mailbox contents and completion before termination. The added decision here concerns whether failure feedback can traverse an identified callback dependency. Usefulness and novelty remain editorial judgments within that bounded review. The static proof checks adjacent levels, contained citations, six distinct ancestors and receipt-backed metadata; it cannot establish novelty, runtime progress or repair success."
+}
