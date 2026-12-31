@@ -1611,6 +1611,23 @@
         "path": "actor/future.go",
         "symbol": "Future.Wait"
       }
+    },
+    {
+      "id": "actor-runtime:go:RootContext.Self:RootContext.Self",
+      "protocol": "go",
+      "method": "RootContext.Self",
+      "path": "RootContext.Self",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/root_context.go",
+        "symbol": "RootContext.Self"
+      }
     }
   ]
 }
