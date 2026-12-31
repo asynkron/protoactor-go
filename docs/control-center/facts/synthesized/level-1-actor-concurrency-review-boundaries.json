@@ -1,0 +1,211 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-actor-concurrency-review-boundaries",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Review passivation timers and Future results separately",
+  "summary": "The saved passivation and Future race reports motivate separate review answers for timer cancellation/stop coordination and result waiting/responding. Their completed closures and separate dev merges are historical resolution evidence, without establishing shared causes or current runtime safety.",
+  "component": "Actor concurrency",
+  "derived_from": [
+    "github-issue-1139",
+    "github-issue-1145"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 passivation report #1139",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1139.json"
+    },
+    {
+      "label": "Direct level-0 Future report #1145",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1145.json"
+    },
+    {
+      "label": "Original 2025 issue receipt: records 1139 and 1145",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting dev merge #1354",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1354.json"
+    },
+    {
+      "label": "Supporting dev merge #1389",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1389.json"
+    },
+    {
+      "label": "Original 2026 PR receipt: records 1354 and 1389",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and omitted material",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "Novelty context: snapshot population and status",
+      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+    },
+    {
+      "label": "Novelty context: references and closing commits",
+      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+    }
+  ],
+  "input_provenance": {
+    "publication_commit": "1043cc246474d406e35fc1075ffc1c956abe373c",
+    "verified_at_revision": "07be202c12aa242a7df85e4d89183c4ae814323b",
+    "git_blobs": {
+      "docs/control-center/facts/raw/github-issues/github-issue-1139.json": "ce8d527aab66c731c5a9cd59e436b80ef5ad8892",
+      "docs/control-center/facts/raw/github-issues/github-issue-1145.json": "057855d1169ab7ae1d788f58f603ab4da8dc8f72",
+      "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json": "891454c024d796054a657730445f316dc08b621d",
+      "docs/control-center/facts/raw/github-pull-requests/github-pr-1354.json": "9d2143393aef42b415c0e6f5a6391699cb1927ce",
+      "docs/control-center/facts/raw/github-pull-requests/github-pr-1389.json": "86121ac59440c6f7522e915ec2e40711ad3d9868",
+      "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json": "8f49557a9273e4888fbec977f3cd434484548dc4"
+    }
+  },
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issue_query": {
+      "created_from": "2025-01-01T00:00:00Z",
+      "created_through": "2025-12-31T23:59:59Z",
+      "github_rest": [
+        "issues?state=all&sort=created&direction=desc",
+        "search/issues",
+        "issues/{number}/timeline",
+        "commits/{closing_sha}/pulls",
+        "pulls?state=all"
+      ],
+      "record_type": "issue",
+      "repository": "asynkron/protoactor-go",
+      "state": "all"
+    },
+    "issue_limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+    "pr_query": {
+      "created_from": "2026-01-01T00:00:00Z",
+      "created_through": "2026-12-24T13:58:42Z",
+      "github_rest": [
+        "issues?state=all&sort=created&direction=desc",
+        "search/issues",
+        "pulls?state=all&sort=created&direction=desc",
+        "pulls/{number}/files"
+      ],
+      "record_type": "pull_request",
+      "repository": "asynkron/protoactor-go",
+      "state": "all"
+    },
+    "pr_limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+    "issues": [
+      {
+        "fact_id": "github-issue-1139",
+        "observation": {
+          "closed_at": "2026-12-23T09:09:48Z",
+          "closure": {
+            "at": "2026-12-23T09:09:48Z",
+            "commit_sha": null,
+            "event_id": 40401517557
+          },
+          "created_at": "2025-01-31T19:05:35Z",
+          "number": 1139,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T09:09:39Z",
+              "number": 1354,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop.",
+          "updated_at": "2026-12-23T09:09:48Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1139"
+        }
+      },
+      {
+        "fact_id": "github-issue-1145",
+        "observation": {
+          "closed_at": "2026-12-23T14:41:43Z",
+          "closure": {
+            "at": "2026-12-23T14:41:43Z",
+            "commit_sha": null,
+            "event_id": 40440875017
+          },
+          "created_at": "2025-07-01T14:55:00Z",
+          "number": 1145,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T14:41:34Z",
+              "number": 1389,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race on an actor.Future when one actor waited for its result while another responded.",
+          "updated_at": "2026-12-23T14:41:43Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1145"
+        }
+      }
+    ],
+    "supporting_prs": [
+      {
+        "fact_id": "github-pr-1354",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 13,
+          "closed_at": "2026-12-23T09:09:39Z",
+          "created_at": "2026-12-22T22:49:24Z",
+          "head_sha": "c05babaa07a58d387d5624d62db88f1985d46ef2",
+          "merge_commit_sha": "5763a04eaa4bd84ceef848bdcb5523535fdf629d",
+          "merged": true,
+          "merged_at": "2026-12-23T09:09:39Z",
+          "number": 1354,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1139
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T09:09:39Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1354"
+        }
+      },
+      {
+        "fact_id": "github-pr-1389",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 3,
+          "closed_at": "2026-12-23T14:41:34Z",
+          "created_at": "2026-12-23T13:01:25Z",
+          "head_sha": "4b7eb56901396c827c786d4ca1507d5bacabd7eb",
+          "merge_commit_sha": "ceb031753d5ccc0a1125ca9edc5339a5a0a7c997",
+          "merged": true,
+          "merged_at": "2026-12-23T14:41:34Z",
+          "number": 1389,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1145
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T14:41:34Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1389"
+        }
+      }
+    ]
+  },
+  "body": "Decision: review passivation timer cancellation/stop coordination and Future result waiting/responding as separate concurrency questions before drawing a broad concurrency-safety conclusion. The saved #1139 topic describes a timeout handler canceling the same timer that message processing tried to stop. The saved #1145 topic describes one actor waiting for an actor.Future result while another responded. These identify different coordination obligations: an answer about the timer interaction does not answer how waiting and responding coordinate, and vice versa. This comparison does not infer a shared cause or prescribe a synchronization implementation.\n\nContrary evidence: at the 2026-12-24T13:58:42Z observation horizon, both reports were closed as completed. #1139 closed at 2026-12-23T09:09:48Z, and #1145 at 2026-12-23T14:41:43Z. Both issue closure commit_sha values are null. Their related PRs are separate: #1354 merged into dev at 2026-12-23T09:09:39Z, and #1389 at 2026-12-23T14:41:34Z. Each issue association records timeline_cross_reference and pr_title bases. The saved PR topics address passivation timers and Future results respectively. These completions and merges are positive historical resolution evidence and weigh against presenting the reports as current unresolved defects. A reference is not an issue closing commit, a shared repair, or proof of a released fix.\n\nSource lineage: only github-issue-1139 and github-issue-1145 are direct level-0 parents of this level-1 comparison. The PR facts and original receipts are supporting citations, not extra direct inputs. Both issues share the GitHub collection process; distinct issue IDs are not independent experimental corroboration. The saved raw topics supply the historical descriptions; the original receipts independently retain status and relationship metadata, not the omitted issue bodies, comment text or patches. No current source mechanism, current defect, runtime safety or release inclusion can be established from this snapshot.\n\nRevision limits: the six original JSON inputs were published at 1043cc246474d406e35fc1075ffc1c956abe373c and checked unchanged at task-source revision 07be202c12aa242a7df85e4d89183c4ae814323b. Their Git blob identities are recorded in input_provenance. Publication and task-source identities are distinct from PR head and merge identities retained in comparison.supporting_prs. None identifies an executed or released revision; those remain unknown. The collection horizon is a metadata observation time, not a race-safety measurement.\n\nBounded novelty: the synthesized summary inventory and literal 1139/1145/passivation/actor.Future scan returned the cited legacy snapshot-status and issue-closure-lineage summaries. Those cover population status and reference/closing-commit relationships. The added decision here is to require separate answers for timer coordination and Future result coordination before generalizing about actor concurrency. This is a bounded editorial judgment, not exhaustive semantic novelty or live graph ingestion evidence.\n\nNext discriminating review: use identified source revision 07be202c12aa242a7df85e4d89183c4ae814323b as a review target, record the actual revision inspected, and separately examine the timer cancellation/stop interaction described by #1139 and the result wait/respond interaction described by #1145. For each, determine what ordering and ownership guarantees its source and deterministic evidence establish, retaining unresolved cases. Evidence answering only one obligation cannot settle the other. This proposes review criteria only; no source inspection of those mechanisms or runtime measurement is claimed, and no follow-up task is assigned."
+}
