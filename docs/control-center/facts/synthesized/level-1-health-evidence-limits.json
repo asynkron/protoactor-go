@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Retained quality and cleanup scores do not establish healthy dev",
   "summary": "Five failed executions have unknown quality outcomes, while cleanup scores cover only 49 of 483 files (10.14%). Together these independent observations leave dev health unverified; neither zero classified verification failures nor zero high-priority scores establishes a pass or defect absence.",
+  "why": "A maintainer could mistake two zero counts for a clean branch. No test results were parsed from five failed runs, and the cleanup report left 434 files unscored.",
+  "how": "For one dev revision, capture which checks ran, which tests passed or failed and what stopped any incomplete run. Check how many files received cleanup scores on that revision and why others were omitted.",
   "component": "Repository health evidence",
   "derived_from": [
     "quality-20261222t152701z",

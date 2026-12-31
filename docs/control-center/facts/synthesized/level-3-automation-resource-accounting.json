@@ -6,6 +6,8 @@
   "level": 3,
   "title": "Comparable quality duration still leaves whole-task resource accounting unresolved",
   "summary": "Quality-duration controls can support a bounded gate-latency comparison without supplying total task effort. Before using gate milliseconds for automation budgets, also link attempts, non-gate and shared work, measured resource units and useful outcomes to tasks. Task attribution and comparable elapsed times alone cannot establish resource savings.",
+  "why": "A faster quality check can shorten one wait while retries or other steps consume more resources. Basing an automation budget on check duration alone could overstate savings.",
+  "how": "Link every attempt and shared step to the task it served. Compare both time spent waiting for checks and measured resource use per accepted result across similar tasks.",
   "component": "Automation resource accounting",
   "derived_from": [
     "level-2-quality-duration-comparability",

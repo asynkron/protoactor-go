@@ -19,8 +19,8 @@ BLOBS = {
 }
 CONTEXT = [
     BASE + "github-history.md",
-    BASE + "facts/synthesized/github-history-snapshot-status.md",
-    BASE + "facts/synthesized/github-history-issue-closure-lineage.md",
+    BASE + "facts/synthesized/level-1-github-history-snapshot-status.json",
+    BASE + "facts/synthesized/level-1-github-history-issue-closure-lineage.json",
 ]
 TOPICS = [
     "The proposal called for explicit topic actor registration to prevent nodes without a configured persistence store from silently spawning nonpersistent topic actors.",

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Review passivation timers and Future results separately",
   "summary": "The saved passivation and Future race reports motivate separate review answers for timer cancellation/stop coordination and result waiting/responding. Their completed closures and separate dev merges are historical resolution evidence, without establishing shared causes or current runtime safety.",
+  "why": "A test that protects an idle actor's timer can still miss a race between an actor waiting for a reply and one sending it. Closing both reports leaves their behavior in a particular release unverified.",
+  "how": "On the revision under review, test what happens when a timeout handler cancels a timer while message handling tries to stop it. Separately, vary when one actor waits for a Future result and another supplies it. Check who can change the shared state in each case.",
   "component": "Actor concurrency",
   "derived_from": [
     "github-issue-1139",
@@ -42,11 +44,11 @@
     },
     {
       "label": "Novelty context: snapshot population and status",
-      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-snapshot-status.json"
     },
     {
       "label": "Novelty context: references and closing commits",
-      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-issue-closure-lineage.json"
     }
   ],
   "input_provenance": {

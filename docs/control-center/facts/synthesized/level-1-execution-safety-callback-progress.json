@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Separate actor execution and state safety from callback progress while waiting",
   "summary": "The saved goroutine/map and dedicated-goroutine/Redis questions ask about execution identity and state safety; the saved actor/grain callback questions ask about progress while a caller waits. Select the needed question before drawing a broad actor-execution conclusion. Completed historical statuses and a timeline-only generator PR reference establish neither current behavior nor a reentrancy fix.",
+  "why": "Even if an actor updates its map safely, it could still wait indefinitely for a reply that depends on the actor handling a callback.",
+  "how": "Trace successive message handlers to see whether their writes to the same map overlap. In a separate test, make the reply depend on a callback and record whether the waiting actor handles it before the reply.",
   "component": "Actor execution and callback progress",
   "derived_from": [
     "github-issue-795",

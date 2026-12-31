@@ -6,6 +6,8 @@
   "level": 1,
   "title": "RootContext envelope reports have distinct outcomes",
   "summary": "At the 2026-12-24 snapshot, a RootContext request-header question remained open while a separate middleware envelope report was closed with an associated PR merged into dev.",
+  "why": "A developer could mistake a change to prevent a remote delivery crash for confirmation that requests carry configured headers. The recorded merge addressed how middleware wraps messages and left header propagation unverified.",
+  "how": "On the same revision, check what the remote writer does when middleware wraps an internal delivery. Separately inspect the headers received from Request and RequestFuture with a known header configured.",
   "component": "GitHub issues",
   "derived_from": ["github-issue-1250", "github-issue-1327"],
   "evidence": [

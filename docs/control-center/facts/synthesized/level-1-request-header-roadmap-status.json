@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Completed roadmap does not resolve the open request-header question",
   "summary": "At the 2026-12-24T13:58:42Z snapshot, the roadmap that listed request headers as planned was closed as completed while the specific RootContext request-header question remained open. The roadmap status alone does not establish an answer to that question.",
+  "why": "Developers reading the completed roadmap could assume their configured headers reach the recipient. The specific question about both RootContext request methods was still open in the snapshot.",
+  "how": "Check the documented behavior for the version in use. Set a distinctive header, send requests with RootContext.Request and RootContext.RequestFuture, and inspect the headers received through each method.",
   "component": "GitHub issues",
   "derived_from": [
     "github-issue-1250",
@@ -34,7 +36,7 @@
     },
     {
       "label": "Issue closure lineage limitations",
-      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-issue-closure-lineage.json"
     }
   ],
   "body": "At the 2026-12-24T13:58:42Z collection horizon, issue #1250 asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes and was open. Issue #1273 described request headers as a planned feature in a broader roadmap; its retained status was closed with reason completed at 2026-12-24T00:43:20Z. Both issue records list no related pull requests, and #1273's closure has no commit SHA. The two subjects overlap, but closing the broader roadmap does not establish that the specific open question was answered.\n\nThe two inputs are distinct level-0 issue facts from the same GitHub collection process, not independent experimental corroboration. The retained records establish no formal dependency or direct reference between these issues. The snapshot omitted issue bodies, comment text and patches; why the roadmap was closed, whether request headers were implemented or released, and the answer to #1250 remain unknown. GitHub status alone establishes neither a defect nor a fix or release."

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Review batch queue contents and termination ordering separately",
   "summary": "The saved batch-submission and PoisonPill reports motivate separate answers about what enters the mailbox queue and which queued user messages finish before termination. Both completed closures and absent recorded repair links limit historical inference; neither report establishes current mailbox behavior.",
+  "why": "Checking that batch items entered the mailbox could miss an extra copy of the whole batch. Counting queued messages also leaves open which ones finish before the actor stops.",
+  "how": "Submit a batch of identifiable messages and record every queue entry, including any entry for the batch itself. Separately, queue user messages followed by PoisonPill and record which handlers finish before termination.",
   "component": "Actor mailbox",
   "derived_from": [
     "github-issue-391",
@@ -34,11 +36,11 @@
     },
     {
       "label": "Supporting snapshot population and status",
-      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-snapshot-status.json"
     },
     {
       "label": "Supporting references and closing-commit limits",
-      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-issue-closure-lineage.json"
     }
   ],
   "input_provenance": {

@@ -6,6 +6,8 @@
   "level": 2,
   "title": "File-growth endpoints and later actor coupling need different review baselines",
   "summary": "Reconcile the full endpoint file population while localizing actor dependency/relation inspection to the later interval. Overlapping comparisons support distinct review horizons, under stale and incomplete latest measurement; they do not prove file identities, causation or library growth.",
+  "why": "Looking only at the last two snapshots would miss the earlier increase of 13 files. Looking only at total file growth would hide when the actor dependency count first rose.",
+  "how": "Refresh the incomplete architecture map and compare file names and classifications across all three revisions. Inspect which actor dependencies and relations changed between the last two revisions, then check those identities against the first.",
   "component": "Architecture",
   "derived_from": [
     "level-1-architecture-file-growth-composition",

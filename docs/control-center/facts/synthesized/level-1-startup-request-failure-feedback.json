@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Review initialization and request failure feedback separately",
   "summary": "The saved Started/Spawn question and RequestFuture response proposal ask about different failure phases and caller outcomes. Choose the phase and observable outcome before judging failure handling; an answer about initialization leaves request feedback explicit or unknown, and vice versa. Both completed closures are positive historical evidence, without establishing current behavior or a common fix.",
+  "why": "A caller starting an actor needs to know whether it survived failed initialization. A caller awaiting a reply needs to know whether a failed request produces an error before timeout. Each decision needs its own evidence.",
+  "how": "Trigger a failure while handling Started and record what Spawn returns and whether the actor remains alive. On the same version, fail a request and check what RequestFuture reports before its deadline.",
   "component": "Actor failure feedback",
   "derived_from": [
     "github-issue-772",

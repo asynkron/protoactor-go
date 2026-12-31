@@ -6,6 +6,8 @@
   "level": 1,
   "title": "An unchanged architecture root score does not justify deferring component review",
   "summary": "Both checkpoints score the root at 93, while examples changes from 100 to 74 and gains nonzero cycle pressure. Review component dependency and cycle evidence before deciding on a repair; differing code, mapping and freshness provenance prevents a causal product-regression claim.",
+  "why": "Reviewers relying on the unchanged project score of 93 could miss a potential dependency cycle in examples. The earlier score of 100 for examples came from an outdated, partial map, which makes the size of the drop hard to interpret.",
+  "how": "Trace the dependencies in examples that lead back to their starting point. Compare those paths on up-to-date maps of both revisions with the same grouping rules to see which cycles appeared with a source change.",
   "component": "Architecture",
   "derived_from": [
     "architecture-20261223t141206z",

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Tooling telemetry cannot establish protoactor-go runtime attribution",
   "summary": "The retained sample contains 49 usable tooling traces and three tooling log errors, with different query windows and incomplete parentage. Withhold attribution to protoactor-go request latency, error causality or release health until aligned workload evidence identifies the process, revision, correlation and sampling coverage.",
+  "why": "A developer could spend time tuning actor code for a delay measured in Faktorial’s own agent. The logs do not connect the three errors to any application request.",
+  "how": "Trace a known set of application requests from start to finish on an identified process and revision. Match logs to those traces by request, check for missing parent operations and record how many requests were sampled.",
   "component": "OTel evidence attribution",
   "derived_from": [
     "otel-traces-20261223t192733z",

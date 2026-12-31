@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Reported quality success does not retire cleanup review priority",
   "summary": "At revision 84d982f7903e7c9bbb7d0560db3c2112d4580f7e, one retained main quality execution reports a pass while internal/quality/main.go leads the cleanup ranking at 86.01223224149524. The pass is positive execution evidence but does not dismiss the review candidate; partial scoring of 453/549 files (82.5136612022%) neither proves a defect nor authorizes cleanup.",
+  "why": "The quality runner passed a check on the same revision where it topped the cleanup list. A pass says little about maintenance effort, and 96 files had no score to compare against it.",
+  "how": "Review the recent changes and most complex branches in internal/quality/main.go for a concrete maintenance problem. Check whether the ranking holds after accounting for the unscored files and measurement warnings.",
   "component": "Quality and cleanup review",
   "derived_from": [
     "quality-20261226t114412z",

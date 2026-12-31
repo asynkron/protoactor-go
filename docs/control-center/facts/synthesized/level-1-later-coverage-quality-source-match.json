@@ -6,6 +6,8 @@
   "level": 1,
   "title": "A separate saved pass supplies the later coverage-source match",
   "summary": "Execution 13535 passed at the December 29 coverage source. This supplies the later-source evidence left open by the older quality receipt, without transferring the earlier pass. Reported coverage and the returned zero-covered cohort still require execution and contract linkage before a test-adequacy conclusion.",
+  "why": "Run 13535 confirms a pass on the source used for the December 29 coverage report. The matching revision alone cannot tell a reviewer which tests produced that report or what they checked.",
+  "how": "Find the run ID that generated the coverage report. Check its test suite, settings and full file list, then inspect which behaviors the tests assert for the eight files reporting zero coverage.",
   "component": "Coverage and quality evidence",
   "derived_from": [
     "test-coverage-20261229t011601z",

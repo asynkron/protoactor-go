@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Review OpenTelemetry package availability and metric API/SDK compatibility separately",
   "summary": "The saved topics for issues #851 and #1132 identify different compatibility boundaries: importing available metric packages and satisfying metric API methods with an SDK. An upgrade review needs evidence for both; issue closure or success at one boundary cannot establish the other.",
+  "why": "An OpenTelemetry upgrade can leave every metric package available yet still break the build if the selected implementation lacks a required method such as Float64Gauge.",
+  "how": "Record the Go toolchain and resolved module versions. Check that the actor package can import each metrics package, then compile against the selected implementation to verify that it supplies the required methods.",
   "component": "OpenTelemetry dependency review",
   "derived_from": ["github-issue-851", "github-issue-1132"],
   "evidence": [
@@ -35,11 +37,11 @@
     },
     {
       "label": "Bounded novelty context: aggregate snapshot status",
-      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-snapshot-status.json"
     },
     {
       "label": "Bounded novelty context: aggregate closure lineage",
-      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-issue-closure-lineage.json"
     },
     {
       "label": "Bounded novelty context: tooling telemetry diagnostic separation",

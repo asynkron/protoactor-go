@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Mixed closure cohorts cannot establish automation delivery speed",
   "summary": "Two legacy issues contribute 99.992367% of the later sample's summed closure age, while seven of eleven automation children remain open. Stratify cohorts and include unfinished work before judging automation performance; neither the pooled mean nor completed-only automation ages establishes speedup or regression.",
+  "why": "Two long-standing issues account for almost all the time from creation to closure in the later sample. Looking only at completed automation tasks would make the opposite mistake by leaving out seven of eleven tasks still open.",
+  "how": "Compare similar automated tasks created in the same period. Record how long each stayed open through a common cutoff, including unfinished tasks. Measure worker execution and time to merge separately from time spent in the backlog.",
   "component": "Task history",
   "derived_from": [
     "task-history-20261223t033204z",

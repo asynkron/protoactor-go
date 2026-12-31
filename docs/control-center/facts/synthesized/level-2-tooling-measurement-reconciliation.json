@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Reconcile tooling populations before treating activity and file growth as corroboration",
   "summary": "The later Git receipt has ten proof-script-only retained entries among fifteen outside-doc commits; separately, architecture reports root files 492 to 505 and scripts 7 to 20 with unchanged coupling indicators. Require revision-aligned file identities and tooling classification before counting these as separate support for increased library work. Their actual overlap is unknown.",
+  "why": "A proof script can count both as a change outside documentation and as a new file in the architecture inventory. Counting both signals as library growth could send reviewers to the wrong code.",
+  "how": "Match changed paths in Git to the files added to the architecture inventory over the same revisions. Separate proof scripts from library files and count the overlap.",
   "component": "Maintenance review evidence",
   "derived_from": [
     "level-1-git-activity-composition",

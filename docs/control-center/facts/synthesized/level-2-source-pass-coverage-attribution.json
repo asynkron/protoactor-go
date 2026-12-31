@@ -6,6 +6,8 @@
   "level": 2,
   "title": "A later-source pass resolves alignment while coverage improvement remains unattributed",
   "summary": "The December 29 coverage source has its own saved pass, yet the higher line ratio accompanies fewer covered and reported lines. Resolve execution-to-coverage and full unit membership before crediting improved tests: source alignment answers one question without explaining denominator movement or closing observed gaps.",
+  "why": "The coverage percentage rose even though tests reached three fewer lines. A passing run on the same revision could lead maintainers to credit a test improvement without checking which lines left the report.",
+  "how": "Identify the run that produced each coverage report. Compare the sets of reported and covered lines by file to explain the drop of six reported lines and three covered lines.",
   "component": "Coverage and quality evidence",
   "derived_from": [
     "level-1-coverage-denominator-contraction",

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "More covered lines can coexist with lower coverage across changing reported populations",
   "summary": "Covered lines rise from 11553 to 11767, while reported lines rise from 15928 to 16301 and line coverage falls from 72.5326469111% to 72.1857554751%. Function coverage rises from 81.8245125348% to 82.1748107364%. Compare numerators, denominators and aligned per-file evidence before judging regression or improvement; these snapshots describe changing reported populations.",
+  "why": "The report counted 214 more covered lines but 373 more lines overall. A reviewer looking only at the lower line coverage percentage could miss both the increase in covered lines and the rise in function coverage.",
+  "how": "Compare coverage for lines and functions present at both revisions under the same test conditions. Count files, lines and functions entering or leaving the report separately to see how much they changed the percentages.",
   "component": "Test coverage",
   "derived_from": [
     "test-coverage-20261225t191432z",

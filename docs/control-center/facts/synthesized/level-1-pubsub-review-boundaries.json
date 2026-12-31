@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Review PubSub persistence setup and subscriber delivery separately",
   "summary": "The retained topic-registration proposal and slow-subscriber report ask different PubSub questions. Review persistence configuration separately from delivery progress; their closed-as-completed statuses and three-second closure proximity establish neither a common fix nor current behavior.",
+  "why": "A publisher needs to know whether a topic can start without persistent storage and whether one slow subscriber can delay the next batch. Closing both reports three seconds apart leaves both behaviors unverified.",
+  "how": "On a specified version, try registering a topic on a node without a store and record what starts. Then delay one subscriber and check when the next batch reaches the others.",
   "component": "Cluster PubSub",
   "derived_from": [
     "github-issue-1007",
@@ -30,11 +32,11 @@
     },
     {
       "label": "Novelty context: snapshot population and status",
-      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-snapshot-status.json"
     },
     {
       "label": "Novelty context: references and closing commits",
-      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+      "path": "docs/control-center/facts/synthesized/level-1-github-history-issue-closure-lineage.json"
     }
   ],
   "input_provenance": {

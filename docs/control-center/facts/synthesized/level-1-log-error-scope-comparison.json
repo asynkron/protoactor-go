@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Unchanged retained error totals conceal different log scope composition",
   "summary": "Both retained log samples contain three errors, but their observed error scopes are disjoint: webui/chat earlier and cloudmcp/telemetry later. Diagnose by instrumentation scope before interpreting the unchanged total; truncated changing samples cannot establish error migration, resolution or cause.",
+  "why": "An unchanged count of three errors could send investigators back to the web interface and chat. The later sample instead records errors in the agent’s cloud tools and telemetry.",
+  "how": "Group errors by the component that logged them. Compare equivalent workloads on known versions, check for missing log entries and match each error to its trace before deciding whether the same failure recurred.",
   "component": "OTel logs",
   "derived_from": [
     "otel-logs-20261224t220202z",

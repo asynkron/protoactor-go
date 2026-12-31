@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Select quality evidence by source and execution, retaining later gaps",
   "summary": "At one source, pass 13578 precedes unavailable-quality execution 13586; global latest pass 13587 measures another source. Retain latest execution and last pass per revision: neither source-only last-pass nor global-latest selection can represent this unresolved source-specific evidence gap.",
+  "why": "Someone checking a revision could see a passing result and miss a later run with no usable quality result. The newest pass across the project covered different code.",
+  "how": "Group runs by revision and order them by finish time. Show the latest attempt beside the last pass so reviewers can see that run 13586 lacked a quality result after run 13578 passed.",
   "component": "Quality runs",
   "derived_from": [
     "quality-20261229t054136z",

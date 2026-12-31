@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Aggregate coverage gains leave the returned zero-coverage cohort unchanged",
   "summary": "Covered lines rise from 11767/16301 to 11793/16308 and covered functions from 1194/1453 to 1197/1453, yet both snapshots return the same eight zero-covered paths, totaling 119 reported lines and 19 functions. Retain these observed gaps as candidates for contract-based review; aggregate gains do not demonstrate their closure, and the truncated rankings do not establish full membership or test adequacy.",
+  "why": "Higher project coverage could lead reviewers to overlook the same eight files that recorded no covered lines in either report. The reports alone cannot tell which behaviors lack tests.",
+  "how": "Compare full per-file coverage from equivalent test runs on both revisions. For each of the eight files, identify the behavior callers rely on and check existing assertions before adding a test.",
   "component": "Test coverage",
   "derived_from": [
     "test-coverage-20261227t002233z",
