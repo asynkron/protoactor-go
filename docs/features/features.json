@@ -621,6 +621,30 @@
         "extensions:go:Extensions.Get:Extensions.Get",
         "extensions:go:Extensions.Register:Extensions.Register"
       ]
+    },
+    {
+      "name": "Future completion publication",
+      "description": "Let synchronous PipeTo recipients read the source Future's winning payload or error without circular waiting, while Result and Wait establish result availability independently of recipient or callback completion.",
+      "document": "docs/features/future-completion.md",
+      "reviewed_against_source": "2026-12-31",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/future.go",
+          "description": "Owns Future APIs and single-winner completion; publishes result availability before pending pipe delivery and runs recipient/callback code outside the completion lock."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:NewFuture:NewFuture",
+        "actor-runtime:go:Future.PID:Future.PID",
+        "actor-runtime:go:Future.PipeTo:Future.PipeTo",
+        "actor-runtime:go:Future.Result:Future.Result",
+        "actor-runtime:go:Future.Wait:Future.Wait"
+      ]
     }
   ]
 }

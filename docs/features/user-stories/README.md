@@ -22,6 +22,7 @@ and custom-sender requests.
 `F17` owns [F17-US1](F17-US1.md), default Prometheus HTTP handler isolation.
 `F18` owns [F18-US1](F18-US1.md), rendezvous combined identity lookup.
 `F19` owns [F19-US1](F19-US1.md), generated-ID extension registration and lookup.
+`F20` owns [F20-US1](F20-US1.md), Future completion publication before synchronous pipe delivery.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -79,6 +80,18 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F20/F20-US1 were allocated on 2026-12-31 after rechecking the inventory and
+available all-ref documentation history; no F20 allocation or removal was found
+in that bounded review. The feature is `background` and the story is `current`.
+`TestFuture_PipeTo_SynchronousRecipientReadsSource` directly observes pending
+and late payload/dead-letter delivery through real synchronized actors whose
+recipients read the source with Result and Wait. Its deadline only bounds a hang.
+`TestFuture_PipeTo_TimeoutSendsError` directly observes timeout delivery through
+a recipient channel, independently of Wait. These are inspected sources, not
+execution receipts. Callback completion, competing replies, metadata, metrics,
+remote transport and global recipient ordering remain outside mapped evidence.
+Result and Wait establish result availability, not recipient/callback completion.
 
 F19/F19-US1 were allocated on 2026-12-30 after rechecking the inventory and
 available all-ref documentation history; only earlier unallocated F19 review

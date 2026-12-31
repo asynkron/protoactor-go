@@ -2007,6 +2007,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F20",
+      "document": "docs/features/future-completion.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers can read a source Future's winning result inside a synchronous pipe recipient without circular waiting.",
+        "current_limitations": "Result and Wait do not join recipient or callback processing. Package publication ordering is not imposed on arbitrary Future implementations. Callback completion, competing replies, metadata, metrics, remote transport and global recipient ordering are outside mapped test evidence. Test references are inspected source, not execution or race-detector receipts.",
+        "entry_points": [
+          "actor-runtime:go:NewFuture:NewFuture",
+          "actor-runtime:go:Future.PID:Future.PID",
+          "actor-runtime:go:Future.PipeTo:Future.PipeTo",
+          "actor-runtime:go:Future.Result:Future.Result",
+          "actor-runtime:go:Future.Wait:Future.Wait"
+        ],
+        "failure_behavior": "Dead-letter responses resolve ErrDeadLetter and elapsed timeouts resolve ErrTimeout; PipeTo forwards the error instead of a payload.",
+        "recovery": "Handle the error and decide whether to issue a new request with a new Future. Completion does not automatically retry, replay or cancel recipient work.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/future.go"
+        ],
+        "principal_states": [
+          "Create a package Future and register pending pipe recipients.",
+          "Select the winning payload/error, stop the timer, remove the registry entry and record metrics.",
+          "Publish completion and wake readers before sending to pending recipients and invoking captured callbacks outside the lock.",
+          "Read the stored result/error; late pipes forward the stored payload/error."
+        ],
+        "outcome_signals": [
+          "A real synchronized recipient observes the piped payload or ErrDeadLetter and reads matching Result and Wait outcomes for pending and late pipes.",
+          "The sending goroutine finishes after synchronous recipient reads.",
+          "A recipient channel explicitly observes ErrTimeout, and Wait returns ErrTimeout."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F20-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F20-US1",
+          "title": "Read a source Future from its synchronous pipe recipient",
+          "role": "actor application developer",
+          "action": "Register a synchronous pipe recipient and read the source Future with Result and Wait while handling the piped payload or error.",
+          "benefit": "Handle the winning reply without circular waiting on recipient return.",
+          "status": "current",
+          "preconditions": [
+            "Create a package Future with NewFuture on an ActorSystem and obtain its response PID.",
+            "Register a real actor recipient; NewSynchronizedDispatcher can run it inline on the completing goroutine."
+          ],
+          "flow": [
+            "Register the recipient with PipeTo while the Future is pending.",
+            "Send a payload or dead-letter response to the Future's PID.",
+            "Observe the piped payload or error in the synchronous recipient.",
+            "Read the matching winning result/error with Result and Wait and return from the recipient.",
+            "Observe recipient completion explicitly if later work depends on delivery."
+          ],
+          "variants": [
+            "Register PipeTo after completion to forward the stored payload/error.",
+            "A configured timeout forwards ErrTimeout and returns ErrTimeout from Wait; a negative duration disables the timer."
+          ],
+          "expected_outcome": "The synchronous recipient reads the source Future without circular waiting and observes the same winning payload/error. Result and Wait establish result availability without joining recipient/callback processing.",
+          "failure_behavior": "Dead-letter responses resolve ErrDeadLetter and elapsed timeouts resolve ErrTimeout; PipeTo forwards the error instead of a payload.",
+          "recovery": "Handle the error and decide whether to issue a new request with a new Future. Completion does not automatically retry, replay or cancel recipient work.",
+          "entry_point_refs": [
+            "actor-runtime:go:NewFuture:NewFuture",
+            "actor-runtime:go:Future.PID:Future.PID",
+            "actor-runtime:go:Future.PipeTo:Future.PipeTo",
+            "actor-runtime:go:Future.Result:Future.Result",
+            "actor-runtime:go:Future.Wait:Future.Wait"
+          ],
+          "source_anchors": [
+            "actor/future.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/future_test.go",
+              "framework": "go",
+              "name": "TestFuture_PipeTo_SynchronousRecipientReadsSource",
+              "evidence_type": "direct",
+              "supports": "Real synchronized actors observe pending and late payload/dead-letter pipes, matching source Result and Wait outcomes and completion of the sending goroutine. Deadlines only bound hangs; no execution receipt is claimed."
+            },
+            {
+              "path": "actor/future_test.go",
+              "framework": "go",
+              "name": "TestFuture_PipeTo_TimeoutSendsError",
+              "evidence_type": "direct",
+              "supports": "A recipient channel explicitly observes ErrTimeout independently of Wait, which also returns ErrTimeout. The harness deadline bounds a hang; this does not assert response speed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

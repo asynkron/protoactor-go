@@ -1526,6 +1526,91 @@
         "path": "extensions/extensions.go",
         "symbol": "Extensions.Register"
       }
+    },
+    {
+      "id": "actor-runtime:go:NewFuture:NewFuture",
+      "protocol": "go",
+      "method": "NewFuture",
+      "path": "NewFuture",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/future.go",
+        "symbol": "NewFuture"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Future.PID:Future.PID",
+      "protocol": "go",
+      "method": "Future.PID",
+      "path": "Future.PID",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/future.go",
+        "symbol": "Future.PID"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Future.PipeTo:Future.PipeTo",
+      "protocol": "go",
+      "method": "Future.PipeTo",
+      "path": "Future.PipeTo",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/future.go",
+        "symbol": "Future.PipeTo"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Future.Result:Future.Result",
+      "protocol": "go",
+      "method": "Future.Result",
+      "path": "Future.Result",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/future.go",
+        "symbol": "Future.Result"
+      }
+    },
+    {
+      "id": "actor-runtime:go:Future.Wait:Future.Wait",
+      "protocol": "go",
+      "method": "Future.Wait",
+      "path": "Future.Wait",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/future.go",
+        "symbol": "Future.Wait"
+      }
     }
   ]
 }
