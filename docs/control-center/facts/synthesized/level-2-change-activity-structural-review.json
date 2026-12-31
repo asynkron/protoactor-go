@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Lower recorded change activity does not retire a structural review candidate",
   "summary": "Earlier Git intervals show less recorded churn, while later architecture observations retain actor as an inspection priority. Keep activity and structural review decisions separate: these different windows and measurement populations cannot establish a shared trend, causal relationship or reason to dismiss the actor review candidate.",
+  "why": "A quieter period in Git could lead maintainers to skip reviewing the actor package. The dependency counts rose in later snapshots, outside the period covered by the edit counts.",
+  "how": "Compare edits between the exact revisions used for the architecture snapshots. Trace each added or removed actor dependency to the source and check whether changes in the analysis explain any difference.",
   "component": "Maintenance review evidence",
   "derived_from": [
     "level-1-git-change-stabilization-limits",

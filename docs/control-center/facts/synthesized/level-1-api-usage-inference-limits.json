@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Task-heavy API activity cannot establish human adoption or reliability improvement",
   "summary": "Two disjoint partial-day observations record 15030 and 10183 Faktorial API requests, with 98.948769% and 99.234017% in task and execution APIs. These counts establish observed activity, but unequal windows, unclassified callers and separate partial reliability samples leave human adoption and reliability trends unverified.",
+  "why": "Repeated reads of the same task can generate thousands of requests without showing how many people used Faktorial. The shorter reporting window can also reduce the count, and the separate error sample covers only minutes.",
+  "how": "Compare equal time windows and count distinct human users separately from automated and diagnostic callers. To compare reliability, count errors and requests from the same workload and sampling window, recording which version served them.",
   "component": "Product usage evidence",
   "derived_from": [
     "usage-20261225t092702z",

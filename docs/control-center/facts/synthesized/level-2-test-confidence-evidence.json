@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Coverage and quality passes need a shared execution population to corroborate test confidence",
   "summary": "Coverage gains and 13 passed outcomes among 14 retained quality executions are positive observations, but none of those executions matches either coverage revision and none has parsed test results. Require revision-linked execution and reported-unit membership before combining these signals as corroboration of test confidence; neither signal supplies the other's missing linkage.",
+  "why": "Thirteen passing checks can look like confirmation that the newly covered code works. None of the saved runs used either revision in the coverage comparison, and individual test results are missing.",
+  "how": "For each revision, link a coverage report to the exact run that produced it. Compare the files and lines exercised, the tests that passed or failed, and the settings used for both runs.",
   "component": "Test confidence evidence",
   "derived_from": [
     "level-1-coverage-population-comparison",

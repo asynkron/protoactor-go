@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Keep membership, persistence and delivery evidence separate in cluster readiness review",
   "summary": "Evidence of restored cluster membership leaves PubSub persistence configuration and subscriber delivery progress as separate review questions. Require an answer or explicit unknown for each before a broad recovery or readiness conclusion; the retained closed issues and merged etcd PR establish historical status, not present runtime or release outcomes.",
+  "why": "Operators could declare recovery as soon as a node rejoins the cluster. They still need to know whether the topic uses the intended store and whether delivery continues when a subscriber is slow.",
+  "how": "On one known version, verify that surviving members accept a returning node. Check the topic registration and persistence store, then delay one subscriber and observe whether the next batch reaches subscribers.",
   "component": "Cluster recovery and PubSub",
   "derived_from": [
     "level-1-etcd-recovery-membership",

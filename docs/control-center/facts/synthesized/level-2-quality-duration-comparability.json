@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Quality duration attribution needs composition control and a within-source reference",
   "summary": "The recent 20-execution sample changes from mixed task/main to main-only, while an earlier 16-execution sample contains passes at identical source and profile taking 411248 and 282109 ms. Use two comparability checks together: reconcile retained membership and population/profile first, then assess within-source variation under comparable conditions before attributing cross-revision speed changes. Stratification removes a composition confounder but cannot supply the missing execution controls.",
+  "why": "A drop in the longest quality run can look like a speedup when the later sample contains no task runs. Even two successful runs on identical code differed by about 129 seconds.",
+  "how": "Separate task and default-branch runs and account for missing records. Repeat the same suite on each revision under comparable load and cache conditions. Compare variation within each revision before attributing a speedup to code changes.",
   "component": "Quality duration evidence",
   "derived_from": [
     "level-1-quality-duration-attribution",

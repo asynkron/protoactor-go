@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Lower aggregate missing-parent counts leave the retained daemon question open",
   "summary": "Missing parents fall from 18 to 9 across two retained trace samples, but daemon affected rows remain 11/12 then 9/9 while non-daemon affected rows fall from 5/37 to 0/41. Stratify parentage investigation by service before interpreting aggregate improvement; changing, truncated samples cannot establish a repair or its cause.",
+  "why": "The number of missing parent operations halved, yet all nine later records from the daemon still lacked a parent. Looking only at the total could end the investigation while calls remain hard to trace through the daemon.",
+  "how": "Compare the daemon and other services separately under similar workloads with known sampling rates. Collect complete traces and match each recorded parent identifier to its operation to see which links remain missing.",
   "component": "OTel traces",
   "derived_from": [
     "otel-traces-20261223t192733z",

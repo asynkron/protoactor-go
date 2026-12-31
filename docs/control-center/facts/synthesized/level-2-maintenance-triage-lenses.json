@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Choose the maintenance review question before choosing its ranking",
   "summary": "Architecture growth nominates actor dependency inspection; persistent cleanup priority nominates internal/quality/main.go source review. These complementary lenses overlap in actor/actor_context.go but measure different populations and revisions. Choose the review question first; neither ranking displaces the other or supplies a universal defect-risk order.",
+  "why": "Picking the highest cleanup score could send a dependency review to the quality runner. A file's size and edit frequency cannot tell reviewers which connections changed in the actor package.",
+  "how": "For a dependency review, compare the actor package's connections across revisions. For a cleanup review, inspect internal/quality/main.go for a specific change that its size or complexity makes difficult.",
   "component": "Maintenance review evidence",
   "derived_from": [
     "level-1-cleanup-review-priority",

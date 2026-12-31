@@ -21,6 +21,8 @@ jobs:
     #       - 6379:6379
     steps:
       - uses: actions/checkout@v4
+      - name: Check synthesized facts
+        run: python3 -I -S scripts/proofs/check_synthesis_format.py
       - uses: actions/setup-go@v4
         with:
           go-version: ${{ matrix.go_version }}

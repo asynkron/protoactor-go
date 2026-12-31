@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Lower absolute Git churn does not establish stabilization",
   "summary": "Two consecutive Git observations fall from 30 commits, 212 distinct paths and 22126 changed lines to 16 commits, 128 paths and 7687 changed lines. However, commits touching paths outside docs/ remain 26/30 (86.6667%) and 14/16 (87.5%). The lower absolute totals are encouraging but do not establish stabilization, correctness or release readiness.",
+  "why": "A quieter period can reflect a different mix of work. Fourteen of the 16 later commits still touched files outside the documentation directory, and the change counts say nothing about whether tests passed.",
+  "how": "Compare several periods with similar workloads. For each revision, match the changed files to test results and coverage, then check whether failures recur under the same conditions.",
   "component": "Repository",
   "derived_from": [
     "git-5be4d34871c90fe38e71c7a04d6db921d417ae5b",

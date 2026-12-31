@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Daemon parentage gaps and scoped log errors need separate diagnostic answers",
   "summary": "Persistent retained daemon parentage gaps and changing log-error scopes support two tooling questions. The selected current cross-source windows do not overlap and no process/event join is retained; require discriminating linked evidence before adopting a common fault or claiming one repair resolves both.",
+  "why": "Treating gaps in trace parentage and errors in the logs as one fault could leave a second problem undiagnosed. The saved observations cover different times.",
+  "how": "Collect traces and logs from the same process and revision over the same period. Match errors to traces by event ID and check whether missing parents coincide with errors after accounting for sampling.",
   "component": "OTel cross-source diagnosis",
   "derived_from": [
     "level-1-log-error-scope-comparison",

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Recovered quality checkpoints change the duration comparison population",
   "summary": "The earlier 11-run cohort mixes ten main/main-evidence executions with one task/run-quality pass at 926239 ms; the later nine runs are main-only with maximum 339719 ms. Preserve missing-checkpoint recovery and stratify execution populations before interpreting the lower maximum: overlap 13512 is already counted, and absence of task run 13518 establishes no speedup or retention-loss cause.",
+  "why": "The slowest quality run took over 15 minutes and belonged to a task. The next sample contained only runs on the default branch, so its lower maximum could mislead anyone estimating how long task checks take.",
+  "how": "Keep task run 13518 in the history and count overlapping run 13512 once. Compare task runs separately from default branch runs, repeating each on the same revision with matching tests and machine conditions.",
   "component": "Quality runs",
   "derived_from": [
     "quality-20261228t231142z",

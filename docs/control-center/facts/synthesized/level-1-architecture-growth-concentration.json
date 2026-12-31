@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Reported architecture growth points to actor inspection, with traversal limits",
   "summary": "Root and actor each gain 13 internal dependencies, 27 model relations and one production file between the two receipts. Actor is the only changed returned ranked entry, making it a useful inspection priority; incomplete later traversal prevents exhaustive localization or a causal regression claim.",
+  "why": "The actor package kept its score of 97 while its reported internal dependencies rose from 64 to 77. Reviewers could overlook that change by watching scores alone, and the incomplete second scan may have missed changes elsewhere.",
+  "how": "Start with actor. Compare the names and endpoints of its dependencies across both revisions using the same mapping rules. Complete the repository scan to check whether other components also gained connections.",
   "component": "Architecture",
   "derived_from": [
     "architecture-20261226t061123z",

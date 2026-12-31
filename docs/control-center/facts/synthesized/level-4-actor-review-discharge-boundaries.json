@@ -6,6 +6,8 @@
   "level": 4,
   "title": "Retiring an actor review question needs matching question scope and revision horizon",
   "summary": "A file review and a latest-interval dependency review still cannot justify an unqualified actor-reviewed conclusion. State the question, grain and applicable source interval each finding answers, and retain other questions or unknowns explicitly; the architecture horizons do not mandate a six-cell file-review matrix.",
+  "why": "Closing the entire actor review after inspecting one file and the latest dependency change could leave earlier changes and logging behavior unchecked.",
+  "how": "For each finding, name the file or component, the question answered and the revisions examined. Keep earlier dependency changes and unverified behavior open until evidence covers them.",
   "component": "Actor review evidence boundaries",
   "derived_from": [
     "level-3-actor-review-selection",

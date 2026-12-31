@@ -11,8 +11,9 @@ PARENTS = ["level-1-rootcontext-envelope-issue-contrast", "level-1-remote-delive
 ISSUES = {1114: 2024, 1250: 2025, 1327: 2026}
 HORIZON = "2026-12-24T13:58:42Z"
 REVISION = "34b0c2408ff8016535043ae231d8a960e2181b71"
+METADATA_AT_REVISION = BASE + "facts/synthesized/github-history-message-metadata-boundaries.md"
+METADATA = BASE + "facts/synthesized/level-1-github-history-message-metadata-boundaries.json"
 CONTEXT = [
-    BASE + "facts/synthesized/github-history-message-metadata-boundaries.md",
     BASE + "facts/synthesized/level-1-request-header-roadmap-status.json",
     BASE + "facts/synthesized/level-2-request-header-backlog-cohort.json",
     BASE + "github-history.md",
@@ -137,8 +138,8 @@ def main():
         "supporting_pr": supporting_pr,
     }
     require(fact["comparison"] == expected, "receipt-faithful projections and deduplicated lineage")
-    require(set(citations(fact)) == set(paths), "parents, raw facts, original receipts and novelty context cited")
-    require(fact["source_provenance"] == {"verified_at_revision": REVISION, "paths": sorted(set(paths))}, "inspected task-base provenance")
+    require(set(citations(fact)) == set(paths) | {METADATA}, "parents, raw facts, original receipts and novelty context cited")
+    require(fact["source_provenance"] == {"verified_at_revision": REVISION, "paths": sorted(set(paths) | {METADATA_AT_REVISION})}, "inspected task-base provenance")
     print("PASS: fk716-synthesis-lineage-receipt-fidelity; unique fact; adjacent acyclic lineage; 3 raw issue ancestors (1 shared); contained citations; original receipt status/merge fidelity")
 
 

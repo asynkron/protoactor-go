@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Lower architecture counts do not discharge component inspection",
   "summary": "Reported root files, dependencies and relations fall while examples scores lower, actor gains a relation and the ranked population expands. Reconcile source, mapping and traversal differences before interpreting the reductions or retiring component inspection.",
+  "why": "A maintainer looking only at the drop of 58 reported files could miss a lower architecture score for examples and an extra relation in actor. Only the second scan listed scripts as a separate component.",
+  "how": "Scan both revisions completely with the same component mapping rules. Compare the files assigned to examples and scripts, then identify which dependencies form cycles in examples and which connections changed in actor.",
   "component": "Architecture",
   "derived_from": ["architecture-20261227t024733z", "architecture-20261227t231717z"],
   "evidence": [

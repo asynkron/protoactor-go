@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Root count reversal leaves reported actor growth at the three-observation endpoint",
   "summary": "Across three saved architecture observations, root dependencies/relations finish +3/+18 while actor finishes +13/+28; files finish -57 at root and +1 in actor. The later root contraction does not unwind reported actor growth. Retain the actor inspection candidate until dependency identities and coverage are reconciled.",
+  "why": "Reviewers looking only at the recent drop in project dependencies could overlook the actor package. Its reported count rose from 64 to 77 and stayed there, even as the project total fell.",
+  "how": "Compare the complete lists of actor dependencies at the first and last revisions using the same mapping rules. Check which differences remain after accounting for changes in the files included.",
   "component": "Architecture",
   "derived_from": [
     "level-1-architecture-growth-concentration",

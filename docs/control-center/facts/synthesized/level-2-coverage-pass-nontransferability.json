@@ -6,6 +6,8 @@
   "level": 2,
   "title": "A source-aligned quality pass cannot carry forward through a coverage-ratio comparison",
   "summary": "Execution 13353 passes at the December 28 coverage source, but December 29 coverage measures another revision. Its higher ratio, despite fewer covered lines, cannot inherit that earlier pass. Deduplicate the shared December 28 ancestor and require a separate later-source quality join; missing matches are limited to the named saved quality receipt.",
+  "why": "A reviewer could credit the December 29 revision with an earlier quality pass. Its coverage percentage rose because the total line count fell faster than the covered line count.",
+  "how": "Check that the passing run used the exact revision measured on December 29. Identify the run and test suite that produced each coverage report, then compare the individual lines included on both days.",
   "component": "Coverage and quality evidence",
   "derived_from": [
     "level-1-coverage-denominator-contraction",

@@ -97,7 +97,7 @@ def main():
             expected_pr = {"fact_id": identity, **{key: row[key] for key in ["number", "state", "closed_at", "merged_at", "merge_commit_sha", "related_issues"]}}
         expected_paths.extend([raw_path, receipt_path])
     require(fact["comparison"] == {"issues": expected_issues, "context_pr": expected_pr}, "published receipt-backed statuses")
-    expected_paths += [BASE + "facts/synthesized/" + name for name in ["github-history-snapshot-status.md", "github-history-issue-closure-lineage.md", "level-2-telemetry-diagnostic-separation.json"]]
+    expected_paths += [BASE + "facts/synthesized/" + name for name in ["level-1-github-history-snapshot-status.json", "level-1-github-history-issue-closure-lineage.json", "level-2-telemetry-diagnostic-separation.json"]]
     require(set(citations(fact)) == set(expected_paths), "direct inputs, original receipts and bounded context cited")
     require(fact["input_provenance"] == {"publication_revision": "1043cc246474d406e35fc1075ffc1c956abe373c", "inspected_task_base": "60494bd86567c9d783b94e5ba14c8c81718c074d", "observed_at": HORIZON}, "saved provenance identities")
     print("PASS: fk697-fact-synthesis-source-state; unique identity; two distinct level-0 parents promoted once; resolving local citations; receipt-backed issue closures and unmerged contextual PR")

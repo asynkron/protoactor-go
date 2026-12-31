@@ -6,6 +6,8 @@
   "level": 3,
   "title": "Preserving a coverage-source pass leaves coverage attribution as a separate evidence obligation",
   "summary": "Carry the historical coverage-source pass with its saved execution and source-specific chronology, then resolve coverage production and unit changes separately. Query absence and unavailable quality at another source cannot erase that match, while recovering a pass cannot explain a higher coverage ratio. The parents share nine executions; their union remains 27.",
+  "why": "A newer query can omit an earlier pass. Recovering that result preserves the history of the revision but still leaves the reason for the coverage increase open.",
+  "how": "Track each saved run by execution ID and revision across queries. Separately identify the run that produced each coverage report and compare which lines it counted and exercised.",
   "component": "Coverage and quality evidence",
   "derived_from": [
     "level-2-quality-evidence-continuity",

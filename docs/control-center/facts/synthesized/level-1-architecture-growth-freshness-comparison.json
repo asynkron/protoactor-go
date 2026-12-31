@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Reconcile reported actor growth and stale measurement before carrying forward file-only review",
   "summary": "Root files rise 505 to 517 and scripts 20 to 31, while actor files/dependencies/relations rise 124/77/188 to 125/78/189. Unlike the preceding file-only interval, reported coupling also changes. Stable scores and newly stale, incomplete measurement require identity/freshness reconciliation before changing maintenance priorities.",
+  "why": "Attributing all the December 28–29 growth to scripts would overlook an extra reported dependency in actor. The later scan was incomplete and used an outdated map, so the apparent change needs confirmation.",
+  "how": "Check that each code map matches the revision being compared. Repeat the full scan with consistent mapping rules, identify added or removed files in actor and scripts, and check whether the extra actor dependency still appears.",
   "component": "Architecture",
   "derived_from": [
     "architecture-20261228t195807z",

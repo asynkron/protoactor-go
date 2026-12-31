@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Cleanup-only review selection omits the retained zero-coverage cohort",
   "summary": "Both coverage receipts retain the same eight zero-covered paths (119 reported lines, 19 functions), with no path in either cleanup top-ten list. Retain these as separate contract-based review candidates: cleanup-only selection would omit all eight. Truncated rankings at different revisions cannot establish disjoint full populations, defects or a need for more tests.",
+  "why": "A maintainer reviewing only the top ten cleanup candidates would miss all eight files with repeated reports of zero coverage. Those files may already have tests outside the measured suite.",
+  "how": "Review the eight files against their expected behavior and existing tests. Compare the full cleanup and coverage lists at the same revision before deciding which behaviors need additional tests.",
   "component": "Coverage and maintenance review evidence",
   "derived_from": [
     "level-1-persistent-zero-coverage-cohort",

@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Same-revision quality success leaves reported coverage gaps open for contract review",
   "summary": "Coverage at e39bdf419976b007e0adfdba11b43fafaefc02f9 aligns with passed main execution 13353, yet the eight returned paths retain zero covered units across 119 reported lines and 19 functions. Keep contract-based gap review open: source and timestamp alignment supplies positive evidence without proving shared execution, suite membership or test adequacy.",
+  "why": "A passing check and a coverage report for the same commit can come from different test runs. Treating the pass as proof that all eight files were exercised could leave important behavior unchecked.",
+  "how": "Identify the run that produced the coverage report and compare its test suite and results with quality run 13353. For each file reporting zero coverage, check where its intended behavior is already tested before adding cases.",
   "component": "Coverage and quality evidence",
   "derived_from": [
     "test-coverage-20261228t005609z",

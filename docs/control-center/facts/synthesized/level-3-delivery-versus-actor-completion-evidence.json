@@ -6,6 +6,8 @@
   "level": 3,
   "title": "Remote delivery evidence leaves actor work completion unestablished",
   "summary": "A broad remote-message work-completion conclusion needs the applicable delivery and actor-completion answers or explicit unknowns. Header, envelope and payload evidence cannot alone settle actor coordination, queue membership or completion before termination; the seven historical issue ancestors and three supporting dev merges supply no joint runtime experiment.",
+  "why": "A remote message can reach its destination while the actor still has work queued. Counting delivery as completion could hide work left unfinished when the actor stops.",
+  "how": "Define what counts as finished for one message. Follow that message through remote delivery, the actor’s queue and processing, then check whether the intended effect occurred before termination.",
   "component": "Message delivery and actor completion evidence",
   "derived_from": [
     "level-2-delivery-boundary-evidence",

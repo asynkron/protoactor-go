@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Preserve query history and source chronology together for quality evidence continuity",
   "summary": "Missing-query pass 13518 and retained unavailable-quality execution 13586 are different continuity gaps. Carry saved executions forward before selecting latest/last-pass evidence per source, and retain later unknowns alongside historical passes. The two parents share nine executions; their original receipts union to 27, not 36.",
+  "why": "Reading only the newest report loses a recorded pass that disappeared from the query. Showing only successful runs can hide a later run on the same revision whose quality result was unavailable.",
+  "how": "Combine saved runs by execution ID. For each revision, show the latest run alongside its last pass. Check retention for missing records and inspect the execution log when a recorded run lacks a quality result.",
   "component": "Quality evidence",
   "derived_from": [
     "level-1-quality-checkpoint-composition",

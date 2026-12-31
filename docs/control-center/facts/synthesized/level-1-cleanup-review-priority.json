@@ -6,6 +6,8 @@
   "level": 1,
   "title": "Persistent cleanup priority supports reviewing the quality entry point",
   "summary": "internal/quality/main.go leads both retained cleanup rankings: its score rises from 79.19758008580534 to 86.01223224149524 while reported maximum complexity remains 39. This supports retaining it as a source-review candidate; partial measurements and overlapping activity windows cannot establish defect growth or release health.",
+  "why": "The quality runner ranked first for cleanup twice. Its size and recent commit count rose while maximum complexity stayed at 39. Treating the higher score as evidence of more bugs could prompt an unnecessary rewrite.",
+  "how": "Review the changed sections of internal/quality/main.go alongside failures and measurement warnings from the same revision. Find out why 96 files had no score before deciding whether the runner should take priority over other maintenance work.",
   "component": "Cleanup priority",
   "derived_from": [
     "project-health-31c652ba96ec451cba9568339abe642f9bd529d9",

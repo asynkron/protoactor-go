@@ -6,6 +6,8 @@
   "level": 3,
   "title": "Latest actor inspection cannot retire the earlier growth-baseline question",
   "summary": "Across five deduplicated architecture observations, actor ends +14 dependencies/+29 relations/+2 files while root ends +4/+19/-32. The latest actor interval is only +1/+1/+1. Keep the original growth-baseline identity question and latest increment on separate review horizons until each is reconciled, under stale and incomplete latest evidence.",
+  "why": "The actor package’s dependency count rose by just one in the last interval and by 14 over the full period. Checking only the last interval could miss earlier changes or replacements that left counts unchanged.",
+  "how": "Compare named dependencies from December 26 to 29 and again from December 28 to 29. Verify which revisions and mapping rules each snapshot used before attributing changes to the code.",
   "component": "Architecture",
   "derived_from": [
     "level-2-architecture-retained-actor-growth",

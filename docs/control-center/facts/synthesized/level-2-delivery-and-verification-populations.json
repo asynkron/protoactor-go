@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Task delivery receipts and main quality executions need linkage before they corroborate delivery success",
   "summary": "Thirteen distinct tasks retain seven exact merge/quality and six exact no-change receipts; separately, fourteen main executions across thirteen revisions retain thirteen passed quality outcomes and one unknown. Count task outcomes by delivery mode and join executions to tasks before judging corroborated delivery success. Missing linkage leaves actual overlap unknown, and repeated execution passes cannot supply a task usefulness criterion.",
+  "why": "Counting repeated quality runs as new deliveries could inflate the team's output. Judging every task by a merge would also overlook six recorded decisions to make no change.",
+  "how": "Match each task to its quality runs and tested revisions. Count each task once, keep retries visible, and check whether the merged change or the decision to leave code unchanged met the task's goal.",
   "component": "Delivery and verification evidence",
   "derived_from": [
     "level-1-agent-delivery-mode-comparison",

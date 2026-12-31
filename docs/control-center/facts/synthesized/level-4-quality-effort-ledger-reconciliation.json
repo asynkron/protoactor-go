@@ -6,6 +6,8 @@
   "level": 4,
   "title": "Execution reconciliation constrains both quality continuity and proposed effort accounting",
   "summary": "Reconcile execution identities before joining quality and resources: recovering saved pass 13518 does not add another execution or resource observation, while retained unavailable-quality execution 13586 cannot be dropped or assigned zero effort. The parents share 20 executions; their union is 43. Task attribution and measured resource quantities remain unknown.",
+  "why": "Counting a recovered result twice inflates estimated effort. Dropping a run because its quality result is unavailable can understate effort even when the run consumed resources.",
+  "how": "Count execution 13518 once across reports and keep execution 13586 with its outcome marked unavailable. Link each execution to measured resource use and its task before estimating effort.",
   "component": "Quality continuity and task resource accounting",
   "derived_from": [
     "level-3-quality-continuity-coverage-attribution",

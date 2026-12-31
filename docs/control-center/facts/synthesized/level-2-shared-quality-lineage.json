@@ -6,6 +6,8 @@
   "level": 2,
   "title": "Architecture and coverage joins reuse one quality population",
   "summary": "Two source-aligned domain joins descend from the same ten quality runs, not twenty executions or independent quality populations. Deduplicate shared ancestry and retain separate architecture relation review and coverage execution/unit linkage at their different measured revisions.",
+  "why": "Counting the same ten quality runs once for architecture and again for coverage would double the apparent evidence. The two reviews also matched passes at different revisions.",
+  "how": "Count each quality run once by execution ID and match it to the revision tested. Inspect the complete dependency list for the architecture review. For coverage, identify the run, suite and files behind the report.",
   "component": "Architecture, coverage and quality evidence",
   "derived_from": [
     "level-1-quality-pass-architecture-review",

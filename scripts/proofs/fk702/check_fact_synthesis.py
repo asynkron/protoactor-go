@@ -12,7 +12,9 @@ HORIZON = "2026-12-24T13:58:42Z"
 SOURCE_REVISION = "1abe3223ebd3065024939e54ef5f6f89ca2b0265"
 ISSUE_KEYS = ("number", "url", "created_at", "updated_at", "closed_at", "state", "state_reason", "closure", "related_prs")
 PR_KEYS = ("number", "url", "created_at", "updated_at", "closed_at", "state", "base_branch", "head_sha", "merge_commit_sha", "merged_at", "changed_files", "related_issues")
-CONTEXT = [BASE + "facts/synthesized/github-history-message-metadata-boundaries.md", BASE + "facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json", BASE + "github-history.md"]
+METADATA_AT_REVISION = BASE + "facts/synthesized/github-history-message-metadata-boundaries.md"
+METADATA = BASE + "facts/synthesized/level-1-github-history-message-metadata-boundaries.json"
+CONTEXT = [BASE + "facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json", BASE + "github-history.md"]
 
 
 def require(condition, message):
@@ -111,9 +113,9 @@ def main():
     require(supporting_pr["state"] == "closed" and supporting_pr["base_branch"] == "dev", "closed PR targeting dev")
     require(supporting_pr["merged_at"] == "2026-12-23T00:37:46Z" and supporting_pr["merge_commit_sha"] == "d965557ede89e2ca2a5cb2453335406b95bf086f", "retained merge identity")
     require(supporting_pr["related_issues"] == [1327], "supporting PR relates to envelope issue")
-    require(set(citations(fact)) == set(expected_paths), "direct parents and supporting citations")
+    require(set(citations(fact)) == set(expected_paths) | {METADATA}, "direct parents and supporting citations")
     require(fact["comparison"] == {"observed_at": HORIZON, "issues": issues, "supporting_pr": supporting_pr}, "published receipt-field fidelity")
-    require(fact["source_provenance"] == {"verified_at_revision": SOURCE_REVISION, "paths": sorted(expected_paths)}, "task-base source provenance")
+    require(fact["source_provenance"] == {"verified_at_revision": SOURCE_REVISION, "paths": sorted(expected_paths + [METADATA_AT_REVISION])}, "task-base source provenance")
     print("PASS: fk702-synthesis-lineage-receipt-fidelity; exact adjacent level-0 parents; contained citations; original issue completion, null closing commits, PR relationship basis and dev merge fields agree")
 
 
