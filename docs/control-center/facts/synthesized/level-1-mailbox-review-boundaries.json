@@ -1,0 +1,136 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-mailbox-review-boundaries",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Review batch queue contents and termination ordering separately",
+  "summary": "The saved batch-submission and PoisonPill reports motivate separate answers about what enters the mailbox queue and which queued user messages finish before termination. Both completed closures and absent recorded repair links limit historical inference; neither report establishes current mailbox behavior.",
+  "component": "Actor mailbox",
+  "derived_from": [
+    "github-issue-391",
+    "github-issue-1016"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 termination report #391",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-391.json"
+    },
+    {
+      "label": "Direct level-0 batch question #1016",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1016.json"
+    },
+    {
+      "label": "Original 2020 issue receipt: record 391",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    },
+    {
+      "label": "Original 2024 issue receipt: record 1016",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and omitted material",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "Supporting snapshot population and status",
+      "path": "docs/control-center/facts/synthesized/github-history-snapshot-status.md"
+    },
+    {
+      "label": "Supporting references and closing-commit limits",
+      "path": "docs/control-center/facts/synthesized/github-history-issue-closure-lineage.md"
+    }
+  ],
+  "input_provenance": {
+    "publication_commit": "1043cc246474d406e35fc1075ffc1c956abe373c",
+    "verified_at_revision": "2742aa958cfbb2c2182dc7b33bf04fb6f83aaa21",
+    "git_blobs": {
+      "docs/control-center/facts/raw/github-issues/github-issue-391.json": "476cb4d189614b449c626ffc0d26de84c295d004",
+      "docs/control-center/facts/raw/github-issues/github-issue-1016.json": "a05c4558362034a70f913c2cffbd3b3388e156f2",
+      "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json": "ea9ac8c02b7c8b7957a67f20a9bced5d7341773b",
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json": "02affb144ba73274b0c52f1b13a7c4b222178c87"
+    }
+  },
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issues": [
+      {
+        "fact_id": "github-issue-391",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json",
+        "query": {
+          "created_from": "2020-01-01T00:00:00Z",
+          "created_through": "2020-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2020-08-24T11:40:12Z",
+          "closure": {
+            "at": "2020-08-24T11:40:12Z",
+            "commit_sha": null,
+            "event_id": 3685024162
+          },
+          "created_at": "2020-08-12T17:54:20Z",
+          "number": 391,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report said PoisonPill stopped an actor before it finished processing queued user messages.",
+          "updated_at": "2022-11-07T12:24:31Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/391"
+        }
+      },
+      {
+        "fact_id": "github-issue-1016",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "query": {
+          "created_from": "2024-01-01T00:00:00Z",
+          "created_through": "2024-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2024-01-16T16:12:27Z",
+          "closure": {
+            "at": "2024-01-16T16:12:27Z",
+            "commit_sha": null,
+            "event_id": 11501008462
+          },
+          "created_at": "2024-01-10T12:17:39Z",
+          "number": 1016,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked whether the mailbox should return after posting individual batch items to avoid also queuing the entire batch.",
+          "updated_at": "2024-01-16T16:12:27Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1016"
+        }
+      }
+    ]
+  },
+  "body": "Decision: review what a batch puts into the mailbox queue separately from which queued user messages complete before termination. The saved #1016 topic asks whether posting individual batch items should return before also queuing the entire batch. The saved #391 topic reports PoisonPill stopping an actor before queued user messages finished processing. The first motivates a queue-content question; the second motivates a termination-order question. Establishing queue contents alone does not establish completion before termination, and establishing termination ordering alone does not establish what a batch queues. These are separate review obligations, without inferring a shared cause or prescribing an implementation.\n\nContrary evidence: at the shared 2026-12-24T13:58:42Z observation horizon, both issues were closed as completed. #391 closed at 2020-08-24T11:40:12Z; #1016 closed at 2024-01-16T16:12:27Z. Both original receipt rows retain null closure.commit_sha and empty related_prs. Completed closures weigh against presenting these historical reports as unresolved defects. Missing associations mean no closing commit or PR link was established by the saved collection; they do not prove that no repair occurred. Neither closure alone nor missing links establish a fix, current behavior or release inclusion.\n\nLineage and evidence limits: exactly github-issue-391 and github-issue-1016 are direct level-0 inputs, promoted once into this level-1 comparison. The original receipts and snapshot summaries are supporting citations, not additional parents. Both issue records share the GitHub collection process; distinct issue IDs are not independent experimental corroboration. The raw topics are saved descriptions, not reproductions of original reports. The receipts omit issue bodies, comment text and patches, so they cannot settle the original reasoning, mechanism or reproduction. Their query scopes and limitations are copied separately for the 2020 and 2024 opening-year collections in comparison. The shared horizon is metadata observation time, not an execution or runtime measurement.\n\nPublication provenance: the two raw JSON facts and two receipt files were published at 1043cc246474d406e35fc1075ffc1c956abe373c and have matching Git blob identities at inspected task-source revision 2742aa958cfbb2c2182dc7b33bf04fb6f83aaa21, as recorded in input_provenance. Publication and inspection identities are separate; neither identifies an executed or released revision. Current mailbox implementation, reproducibility, shared causes and repair success remain unknown. Existing inputs and checkpoints are preserved. The new proof script may appear in later tooling inventories; it supplies no historical runtime evidence.\n\nBounded added insight: the synthesized summary inventory and focused 391/1016/PoisonPill/batch scan were checked against the closest saved context. Snapshot-status mentions both IDs in its population; issue-closure-lineage describes recorded references and closing commits. Those do not answer the separate queue-content and termination-order questions. This comparison adds that review distinction as a bounded editorial judgment, not a claim of exhaustive semantic novelty or live graph ingestion.\n\nNext discriminating review: select and record an actual mailbox source revision, using 2742aa958cfbb2c2182dc7b33bf04fb6f83aaa21 as a named candidate review target. First determine which entries batch submission queues, including whether the batch itself and its individual items can both enter the queue. Separately determine which queued user messages are guaranteed to finish before termination when PoisonPill is submitted, retaining ordering assumptions and unresolved cases. Require source and deterministic evidence specific to each question before drawing a broad mailbox conclusion. This is a proposed review only: no current mechanism inspection, runtime execution, defect assertion, implementation assignment or follow-up task is claimed."
+}
