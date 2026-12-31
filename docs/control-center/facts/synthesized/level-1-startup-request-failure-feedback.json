@@ -1,0 +1,128 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-startup-request-failure-feedback",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Review initialization and request failure feedback separately",
+  "summary": "The saved Started/Spawn question and RequestFuture response proposal ask about different failure phases and caller outcomes. Choose the phase and observable outcome before judging failure handling; an answer about initialization leaves request feedback explicit or unknown, and vice versa. Both completed closures are positive historical evidence, without establishing current behavior or a common fix.",
+  "component": "Actor failure feedback",
+  "derived_from": [
+    "github-issue-772",
+    "github-issue-1105"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 request response proposal #772",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-772.json"
+    },
+    {
+      "label": "Direct level-0 initialization question #1105",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1105.json"
+    },
+    {
+      "label": "Original 2023 issue receipt: record 772",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original 2024 issue receipt: record 1105",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope, closure interpretation and omitted content",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "input_provenance": {
+    "publication_commit": "1043cc246474d406e35fc1075ffc1c956abe373c",
+    "verified_at_revision": "fa4d290f58ef3c22dfecb73fa0d84187f96bd35a",
+    "git_blobs": {
+      "docs/control-center/facts/raw/github-issues/github-issue-772.json": "ac9927f4897a09f47d921368961a74df2d18975a",
+      "docs/control-center/facts/raw/github-issues/github-issue-1105.json": "674562c5fe742199549f2a634cf7a9fd68e12190",
+      "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json": "aae2d74b101493e7ed181723b8bf0993beeb0eb0",
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json": "02affb144ba73274b0c52f1b13a7c4b222178c87"
+    }
+  },
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issues": [
+      {
+        "fact_id": "github-issue-772",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "query": {
+          "created_from": "2023-01-01T00:00:00Z",
+          "created_through": "2023-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2026-01-16T18:43:01Z",
+          "closure": {
+            "at": "2026-01-16T18:43:01Z",
+            "commit_sha": null,
+            "event_id": 22102773535
+          },
+          "created_at": "2023-01-03T07:51:56Z",
+          "number": 772,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The request proposed carrying a value and an error in RequestFuture responses so callers could learn about failures without waiting for a timeout.",
+          "updated_at": "2026-01-16T18:43:01Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/772"
+        }
+      },
+      {
+        "fact_id": "github-issue-1105",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "query": {
+          "created_from": "2024-01-01T00:00:00Z",
+          "created_through": "2024-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2026-01-16T18:42:41Z",
+          "closure": {
+            "at": "2026-01-16T18:42:41Z",
+            "commit_sha": null,
+            "event_id": 22102768391
+          },
+          "created_at": "2024-04-19T16:12:30Z",
+          "number": 1105,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started.",
+          "updated_at": "2026-01-16T18:42:41Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1105"
+        }
+      }
+    ]
+  },
+  "body": "Decision: distinguish failure feedback during actor initialization from failure feedback for a request. The saved raw topic for #1105 asks how to make Spawn stop an actor and return an error if initialization fails while handling Started. The saved raw topic for #772 proposes carrying a value and an error in RequestFuture responses so callers can learn about failures without waiting for a timeout. These are interpretations retained in the raw facts, not quotes from issue bodies or assertions of function semantics. They motivate different review questions: what does the spawning caller observe after initialization failure, and what does a requesting caller observe after request failure? Evidence answering one leaves the other separately answered or explicitly unknown. This comparison prescribes no failure mechanism or API redesign.\n\nNext discriminating observation: first choose the failure phase relevant to the intended use and name the caller-visible outcome being evaluated. For initialization, seek revision-specific evidence of what the spawning caller observes when initialization fails while handling Started, including the actor's resulting lifecycle state. For requests, seek evidence at that same selected revision of what the requesting caller observes on a failed request, including whether failure is distinguishable from waiting until timeout. Retain the other phase as an explicit unknown until it has its own evidence. This is a proposed review, not a performed experiment, an API guarantee or a follow-up assignment.\n\nContrary evidence: both issues were closed as completed at the 2026-12-24T13:58:42Z collection horizon. #772 closed at 2026-01-16T18:43:01Z and #1105 at 2026-01-16T18:42:41Z. These positive status observations weigh against presenting the historical topics as unresolved defects. Both original rows retain null closure.commit_sha and empty related_prs. Those missing associations mean the saved collection established no closing commit or related PR; they do not prove that no repair occurred. Neither the completed closures nor missing links establish a common fix, current behavior or release inclusion.\n\nLineage and limits: exactly github-issue-772 and github-issue-1105 are distinct direct level-0 parents of this level-1 comparison. The receipts and history index are supporting citations, not additional parents. Both records come from the same GitHub collection process, so distinct issue IDs are not independent runtime corroboration. Comparison preserves the full raw observations and each receipt's opening-year query and limitations. The snapshot omits issue bodies, comment text and patches; current startup/request behavior, original reasoning, reproduction, shared causes and release inclusion remain unknown. The collection horizon is metadata observation time, not an execution timestamp.\n\nPublication provenance: the two raw JSON inputs and two original receipts were last published at 1043cc246474d406e35fc1075ffc1c956abe373c; their individual Git blob identities were checked at task-source revision fa4d290f58ef3c22dfecb73fa0d84187f96bd35a and are retained in input_provenance. Publication and inspection identities are separate from collection and runtime identities. No source revision is claimed to have executed this comparison or implemented either requested behavior.\n\nBounded added insight: the existing synthesized JSON ID/summary/lineage inventory and Markdown syntheses were checked alongside these two raw records. Snapshot-status includes both issues in its population; issue-closure-lineage discusses links and closing commits, and message-metadata-boundaries distinguishes other message concerns. No specific startup/request failure-feedback comparison was found in that bounded review. The added decision is to select the failure phase and observable caller outcome before judging failure handling; novelty and the usefulness of this inference remain editorial judgments, not an exhaustive semantic claim."
+}
