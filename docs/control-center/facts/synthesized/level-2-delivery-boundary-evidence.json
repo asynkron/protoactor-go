@@ -1,0 +1,185 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-delivery-boundary-evidence",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "title": "One envelope merge cannot discharge three delivery review questions",
+  "summary": "The header/envelope and size/envelope comparisons share the same completed envelope report. Their combination calls for separate evidence of configured header semantics, internal middleware envelope handling and payload-size delivery; the shared dev merge cannot settle all three.",
+  "component": "Message delivery evidence",
+  "derived_from": [
+    "level-1-rootcontext-envelope-issue-contrast",
+    "level-1-remote-delivery-size-envelope-boundaries"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 parent: header and envelope comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json"
+    },
+    {
+      "label": "Direct level-1 parent: size and envelope comparison",
+      "path": "docs/control-center/facts/synthesized/level-1-remote-delivery-size-envelope-boundaries.json"
+    },
+    {
+      "label": "Raw issue #1114: saved size-limit interpretation",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1114.json"
+    },
+    {
+      "label": "Original 2024 issue receipt: row #1114",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Raw issue #1250: saved header question",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1250.json"
+    },
+    {
+      "label": "Original 2025 issue receipt: row #1250",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    },
+    {
+      "label": "Raw issue #1327: saved middleware-envelope interpretation",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1327.json"
+    },
+    {
+      "label": "Original 2026 issue receipt: row #1327",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting PR #1356 fact",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json"
+    },
+    {
+      "label": "Original 2026 PR receipt: row #1356",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Novelty context: metadata boundaries",
+      "path": "docs/control-center/facts/synthesized/github-history-message-metadata-boundaries.md"
+    },
+    {
+      "label": "Novelty context: roadmap and header status",
+      "path": "docs/control-center/facts/synthesized/level-1-request-header-roadmap-status.json"
+    },
+    {
+      "label": "Novelty context: backlog and header status",
+      "path": "docs/control-center/facts/synthesized/level-2-request-header-backlog-cohort.json"
+    },
+    {
+      "label": "Saved collection scope and limits",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "ancestry": {
+      "raw_by_parent": {
+        "level-1-rootcontext-envelope-issue-contrast": [
+          "github-issue-1250",
+          "github-issue-1327"
+        ],
+        "level-1-remote-delivery-size-envelope-boundaries": [
+          "github-issue-1114",
+          "github-issue-1327"
+        ]
+      },
+      "shared_raw": [
+        "github-issue-1327"
+      ],
+      "unique_raw": [
+        "github-issue-1114",
+        "github-issue-1250",
+        "github-issue-1327"
+      ]
+    },
+    "issues": [
+      {
+        "number": 1114,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1114",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-01-16T18:42:37Z",
+        "closure": {
+          "at": "2026-01-16T18:42:37Z",
+          "commit_sha": null,
+          "event_id": 22102767432
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-1114",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB."
+      },
+      {
+        "number": 1250,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1250",
+        "state": "open",
+        "state_reason": null,
+        "closed_at": null,
+        "closure": null,
+        "related_prs": [],
+        "fact_id": "github-issue-1250",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "saved_topic": "The question asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes."
+      },
+      {
+        "number": 1327,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1327",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-12-23T00:37:52Z",
+        "closure": {
+          "at": "2026-12-23T00:37:52Z",
+          "commit_sha": null,
+          "event_id": 40352946242
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference",
+              "pr_title"
+            ],
+            "merged_at": "2026-12-23T00:37:46Z",
+            "number": 1356,
+            "state": "closed"
+          }
+        ],
+        "fact_id": "github-issue-1327",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json",
+        "saved_topic": "The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes."
+      }
+    ],
+    "supporting_pr": {
+      "number": 1356,
+      "url": "https://github.com/asynkron/protoactor-go/pull/1356",
+      "state": "closed",
+      "base_branch": "dev",
+      "head_sha": "d3ab988684afb92c7cd4cc81302f7155e5b4b234",
+      "merge_commit_sha": "d965557ede89e2ca2a5cb2453335406b95bf086f",
+      "merged_at": "2026-12-23T00:37:46Z",
+      "related_issues": [
+        1327
+      ],
+      "fact_id": "github-pr-1356",
+      "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    }
+  },
+  "source_provenance": {
+    "verified_at_revision": "34b0c2408ff8016535043ae231d8a960e2181b71",
+    "paths": [
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+      "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+      "docs/control-center/evidence/github-issues/github-issues-2026-20261224t135842z.json",
+      "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1114.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1250.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1327.json",
+      "docs/control-center/facts/raw/github-pull-requests/github-pr-1356.json",
+      "docs/control-center/facts/synthesized/github-history-message-metadata-boundaries.md",
+      "docs/control-center/facts/synthesized/level-1-remote-delivery-size-envelope-boundaries.json",
+      "docs/control-center/facts/synthesized/level-1-request-header-roadmap-status.json",
+      "docs/control-center/facts/synthesized/level-1-rootcontext-envelope-issue-contrast.json",
+      "docs/control-center/facts/synthesized/level-2-request-header-backlog-cohort.json",
+      "docs/control-center/github-history.md"
+    ]
+  },
+  "body": "At the saved 2026-12-24T13:58:42Z horizon, the two level-1 parents overlap on issue #1327. Combining their header/envelope and size/envelope comparisons yields three unique level-0 issue ancestors (#1114, #1250, #1327), not four independent observations. PR #1356 is supporting evidence, not a direct parent or another issue ancestor. All records came from one GitHub collection process, not independent experiments.\n\nThe added review decision is to keep three evidence obligations separate: configured header semantics for RootContext.Request/RequestFuture, acceptance of middleware-wrapped internal remoteDeliver messages, and delivery at the configured payload-size boundary. Even if the recorded envelope change addressed its report, that observation cannot discharge either the header or size obligation. A failure to receive a message does not select a boundary or establish a shared cause. This is a way to interpret the saved history, not a present defect claim or an instruction to change runtime code.\n\nPositive completion evidence must also survive the comparison: #1114 and #1327 are closed as completed, while #1250 remains open. Both completed issue closure.commit_sha values are null; #1250 has no closure. #1114 and #1250 list no related PRs, which does not prove no changes occurred. Only #1327 references #1356, on the recorded timeline_cross_reference and pr_title bases. The PR receipt records a merge into dev at 2026-12-23T00:37:46Z with merge commit d965557ede89e2ca2a5cb2453335406b95bf086f. That merge identity is not an issue closing commit. GitHub completion, dev merge, release inclusion and running-version correctness are separate claims.\n\nThe structured saved_topic values preserve the raw facts' interpretations: the header-copy question, the middleware-envelope panic report, and the reported 4 MiB gRPC receive limit. Original receipts retain title/status/merge metadata; the snapshot omits issue bodies, comment text and patches. In particular, 4 MiB is not independently established transport configuration. Current header behavior, transport settings, released versions and runtime correctness remain unknown; no universal fix or live success follows from these records.\n\nBounded novelty: github-history-message-metadata-boundaries.md separates headers, sender reply routing and envelope handling; level-1-request-header-roadmap-status.json separates roadmap completion from the header question; level-2-request-header-backlog-cohort.json separates aggregate closure from that question. The two direct parents each compare two boundaries. This level-2 comparison adds the three-obligation review decision and explains why repeating their shared envelope completion is not additional corroboration. Novelty is limited to these named comparisons and the bounded size/header/#1114/#1327 reference scan, not the whole corpus.\n\nA next discriminating observation would identify the revision and transport configuration under review, recover the original issue bodies and relevant patches, then record header propagation, middleware-wrapped internal delivery and payload delivery around the configured size boundary separately. Any release or running-version conclusion would need its own evidence. This is a proposed evidence distinction, not assigned runtime work.\n\nThe parents, raw facts, cited context and selected original receipt rows were checked against immutable Git objects at task base 34b0c2408ff8016535043ae231d8a960e2181b71. This revision identifies inspected repository evidence, not a release or measured runtime. The comparison labels saved interpretations separately from receipt projections."
+}
