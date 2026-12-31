@@ -50,6 +50,21 @@ func TestPushPopMany2(t *testing.T) {
 	assert.True(t, q.Empty())
 }
 
+func TestPopManyNonPositiveCount(t *testing.T) {
+	q := New(10)
+	q.Push("hello")
+
+	res, ok := q.PopMany(0)
+	assert.False(t, ok)
+	assert.Nil(t, res)
+	assert.Equal(t, int64(1), q.Length())
+
+	res, ok = q.PopMany(-1)
+	assert.False(t, ok)
+	assert.Nil(t, res)
+	assert.Equal(t, int64(1), q.Length())
+}
+
 //func TestLfQueueConsistency(t *testing.T) {
 //	max := 1000000
 //	c := 100
