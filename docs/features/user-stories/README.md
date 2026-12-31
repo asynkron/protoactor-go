@@ -23,6 +23,7 @@ and custom-sender requests.
 `F18` owns [F18-US1](F18-US1.md), rendezvous combined identity lookup.
 `F19` owns [F19-US1](F19-US1.md), generated-ID extension registration and lookup.
 `F20` owns [F20-US1](F20-US1.md), Future completion publication before synchronous pipe delivery.
+`F21` owns [F21-US1](F21-US1.md), shared guardian initialization under competing cold lookups.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -80,6 +81,18 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F21/F21-US1 were allocated on 2026-12-31 after rechecking the inventory and
+available all-ref documentation history; no F21 allocation or removal was found
+in that bounded review. The feature is `background` and the story is `current`.
+`TestGuardianConcurrentColdLookup` directly observes shared cold/warm PIDs,
+completed registration and no orphan guardian processes after channel-controlled
+competing misses. `TestGuardianRegistryIsolation` directly observes independent
+strategy and ActorSystem process ownership; local PID strings can coincide
+across systems. These are inspected sources, not execution or race-detector
+receipts. F2 retains parent-selection coverage; later failure/restart routing,
+registration-error recovery and concurrent root mutation are outside mapped
+behavioral evidence.
 
 F20/F20-US1 were allocated on 2026-12-31 after rechecking the inventory and
 available all-ref documentation history; no F20 allocation or removal was found

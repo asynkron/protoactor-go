@@ -2102,6 +2102,102 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F21",
+      "document": "docs/features/guardian-initialization.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers obtain one fully initialized registered guardian for a shared strategy under competing first lookups, without orphan guardian registrations.",
+        "current_limitations": "Configure roots before concurrent lookup; concurrent root mutation is not covered. Strategy keys must be comparable. Registration failure is logged without a returned lookup error or retry. Later failure/restart routing, live execution and race-detector results are outside mapped evidence. Parent selection remains F2's separate contract.",
+        "entry_points": [
+          "actor-runtime:go:RootContext.WithGuardian:RootContext.WithGuardian",
+          "actor-runtime:go:WithGuardian:WithGuardian",
+          "actor-runtime:go:RootContext.Self:RootContext.Self",
+          "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed"
+        ],
+        "failure_behavior": "Without a configured root guardian, RootContext.Self returns nil. If process registration reports failure, the implementation logs an error and still caches and returns the constructed PID; the successful-registration outcome does not cover that exceptional path.",
+        "recovery": "Choose and configure the intended strategy before concurrent lookups. Lookup provides no registration-error result or automatic retry; diagnose a registration error rather than treating the returned PID as confirmation of successful registration.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/guardian.go"
+        ],
+        "principal_states": [
+          "Configure a root guardian strategy.",
+          "Observe a cold lookup, register and initialize the guardian, then publish it.",
+          "Reuse the published guardian on competing or warm lookups.",
+          "Keep distinct strategy and ActorSystem registrations independent."
+        ],
+        "outcome_signals": [
+          "Two forced cold lookups and a warm lookup return equal guardian PIDs.",
+          "The returned guardian is registered with its initialized PID and strategy; only one guardian is registered.",
+          "Distinct strategies retain distinct guardians, and separate ActorSystems own distinct processes even when local PID strings coincide."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F21-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F21-US1",
+          "title": "Share a registered guardian across competing cold lookups",
+          "role": "actor application developer",
+          "action": "Configure a guardian strategy and resolve it through RootContext.Self, including competing first lookups.",
+          "benefit": "Use one fully initialized registered guardian without leaving losing guardian processes registered.",
+          "status": "current",
+          "preconditions": [
+            "Use root contexts belonging to the same ActorSystem and sharing the same strategy value.",
+            "Configure the strategy before concurrent lookups; use a strategy value suitable as a map key.",
+            "Process registration succeeds."
+          ],
+          "flow": [
+            "Configure a root with RootContext.WithGuardian.",
+            "Resolve RootContext.Self concurrently while the strategy has no cached guardian.",
+            "Complete guardian process registration and PID initialization before publishing the guardian.",
+            "Receive the same guardian PID from both cold lookups and from a later warm lookup.",
+            "Use distinct strategies or ActorSystems for independent guardian ownership."
+          ],
+          "variants": [
+            "WithGuardian on Props selects a guardian strategy during RootContext.SpawnNamed; parent forwarding remains F2's independent contract.",
+            "RootContext.Self returns nil when no guardian strategy is configured."
+          ],
+          "expected_outcome": "Competing cold and later warm lookups share one fully registered guardian in one ActorSystem with no orphan registrations; distinct strategies and ActorSystems retain independent registered process ownership.",
+          "failure_behavior": "Without a configured root guardian, RootContext.Self returns nil. If process registration reports failure, the implementation logs an error and still caches and returns the constructed PID; the successful-registration outcome does not cover that exceptional path.",
+          "recovery": "Choose and configure the intended strategy before concurrent lookups. Lookup provides no registration-error result or automatic retry; diagnose a registration error rather than treating the returned PID as confirmation of successful registration.",
+          "entry_point_refs": [
+            "actor-runtime:go:RootContext.WithGuardian:RootContext.WithGuardian",
+            "actor-runtime:go:WithGuardian:WithGuardian",
+            "actor-runtime:go:RootContext.Self:RootContext.Self",
+            "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed"
+          ],
+          "source_anchors": [
+            "actor/guardian.go",
+            "actor/root_context.go",
+            "actor/props_opts.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/guardian_test.go",
+              "framework": "go",
+              "name": "TestGuardianConcurrentColdLookup",
+              "evidence_type": "direct",
+              "supports": "Forces two initial misses with channels, then observes equal cold and warm PIDs, completed real process registration with initialized PID and strategy, and exactly one registered guardian without orphan creations. Source inspected; no execution or race-detector receipt claimed."
+            },
+            {
+              "path": "actor/guardian_test.go",
+              "framework": "go",
+              "name": "TestGuardianRegistryIsolation",
+              "evidence_type": "direct",
+              "supports": "Distinct strategies in one ActorSystem retain distinct guardians and registry counts; the same strategy in another ActorSystem resolves to a distinct registered process. Local PID strings may coincide across systems. Source inspected; no execution receipt claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

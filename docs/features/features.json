@@ -645,6 +645,37 @@
         "actor-runtime:go:Future.Result:Future.Result",
         "actor-runtime:go:Future.Wait:Future.Wait"
       ]
+    },
+    {
+      "name": "Shared guardian initialization",
+      "description": "Resolve one fully initialized registered guardian for competing cold lookups of the same strategy in one ActorSystem, reuse it on warm lookup, and retain separate strategy and ActorSystem ownership.",
+      "document": "docs/features/guardian-initialization.md",
+      "reviewed_against_source": "2026-12-31",
+      "route_scope": "Go library APIs; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/guardian.go",
+          "description": "Owns lazy guardian creation, completed process registration and PID initialization before cache publication, and strategy-scoped reuse within an ActorSystem."
+        },
+        {
+          "path": "actor/root_context.go",
+          "description": "Configures root guardian strategy, exposes lookup through Self, and forwards the selected root context during SpawnNamed."
+        },
+        {
+          "path": "actor/props_opts.go",
+          "description": "WithGuardian configures the Props guardian strategy selected during root spawning."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:RootContext.WithGuardian:RootContext.WithGuardian",
+        "actor-runtime:go:WithGuardian:WithGuardian",
+        "actor-runtime:go:RootContext.Self:RootContext.Self",
+        "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed"
+      ]
     }
   ]
 }
