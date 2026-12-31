@@ -1,0 +1,333 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-extensions-review-evidence-boundaries",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "component": "Extensions review evidence",
+  "title": "Extensions score eligibility and ranking departure leave its file coverage question open",
+  "summary": "The saved December 29-31 records show extensions becoming architecturally scored at 100 while extensions/extensions.go leaves the truncated coverage top eight. Retain the file's coverage question: component score eligibility and ranking departure together supply no later file coverage, even at their shared later measured revision.",
+  "why": "A maintainer deciding whether to retire the earlier extensions/extensions.go coverage question needs file-level contract evidence. Treating the new component score and ranking departure as two confirmations of resolution would discard that question without an answer.",
+  "how": "Check complete per-file coverage and reported-unit membership at aligned source and execution/configuration identities, including extensions/extensions.go's missing later status. Then inspect intended behavior and existing deterministic contract coverage before deciding whether any new test is useful.",
+  "derived_from": [
+    "level-1-architecture-multicomponent-coupling",
+    "level-1-coverage-gains-freshness-and-ranking-turnover"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-multicomponent-coupling.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-gains-freshness-and-ranking-turnover.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261231t144214z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/architecture/architecture-20261231t144214z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Closest synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-coverage-cleanup-selection.json"
+    },
+    {
+      "label": "Closest synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-3-actor-review-selection.json"
+    },
+    {
+      "label": "Closest synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-4-actor-review-discharge-boundaries.json"
+    }
+  ],
+  "body": "Decision: retain extensions/extensions.go's earlier coverage question despite the extensions component becoming scoreable and the file leaving the returned coverage ranking. Answer the file-level question with file-level evidence; record its later coverage as unknown until then. This joint consequence connects the architecture parent's newly eligible component to the coverage parent's departing file. Neither parent alone answers whether these two positive-looking signals together justify retiring this particular file question.\n\nReceipt-backed distinction: extensions changes from unavailable/insufficient_components with null score, one reported production file, zero internal dependencies and zero model relations to stale/scored with score 100, two files, one dependency and two relations. Cycle pressure, merge pressure and tree excess are newly available as zero. Eligibility changed; there is no measured improvement from a zero score. Architecture counts do not identify the added file, changed dependency ownership or any tested behavior. Earlier file coverage reports 0/19 covered lines and 0/4 functions for extensions/extensions.go, with state ok and partial=false. Its later entry is absent from the returned eight, so no later coverage value or denominator follows. Removal, coverage improvement and ranking displacement cannot be distinguished from these records.\n\nPositive contrary evidence deserves to remain visible: the component now has a reported score of 100, and aggregate covered lines rise 11790/16302 to 11892/16330 while covered functions rise 1197/1453 to 1206/1455. These are useful saved observations, but their different component, file and aggregate grains cannot jointly establish file coverage or test adequacy. The file's ranking departure neither proves closure nor establishes a current uncovered defect; zero reported coverage alone establishes neither absent tests nor a need for more tests.\n\nThe later architecture and coverage maps are identical: measured revision 5fd01e3a5039d92b724607e44c311e68086c3aa6, recorded current_revision 97ce440723b8ae2ed27959cacbdab4b52eb4b0d1, generated_at 2026-12-31T13:53:42.962318343Z, state stale. Architecture snapshot/source generation uses that map time; merged coverage was generated at 2026-12-31T14:07:18Z. Collection followed at 2026-12-31T14:42:14.5898406Z and 2026-12-31T14:42:49.0034532Z respectively. Shared later source identity supports an endpoint interpretation, not interchangeable populations, a shared execution or a controlled change experiment. Earlier architecture measures fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb while earlier coverage measures 2d436f491cc938b6a815a704ab8c61ca4271a288. Their baselines and collection times differ. Structured snapshots retain both original observation times, queries, limitations, source/map generation times and code/mapping/specification identities. Receipt-time current revisions are not this task's HEAD, publication identity or a deployed release.\n\nCompleteness and freshness remain separate. Both architecture extensions entries are partial; both architecture maps and score sources are stale, roots partial and relation pages incomplete. Traversal changes from incomplete to complete, while the untruncated ranked population stays 24; this does not complete the relation pages or freshen the evidence. Both coverage rankings are truncated with limit eight, across ranked totals 508 and 540, distinct from 210 reported files in each aggregate. Coverage root_partial changes false to true and warning_count zero to one; the warning cause is absent. Earlier coverage map/source are ok and source-aligned, later ones stale with partial ranked entries. Full file membership, later extensions file coverage, source contents and execution/suite/environment linkage remain unknown. A shared days=30 query does not align execution windows. Shared collection infrastructure is not independent instrumentation.\n\nHierarchy: exactly level-1-architecture-multicomponent-coupling and level-1-coverage-gains-freshness-and-ranking-turnover are direct inputs, promoted once from level 1 to level 2. Their raw ancestry is four distinct level-0 observations, listed once in comparison.raw_ancestors; receipts and nearby syntheses are supporting evidence only. Distinct architecture/coverage observations do not become repeated or independent confirmations of gap closure. Original facts, receipts, checkpoints and existing syntheses remain intact.\n\nBounded novelty: at task base 14d919f845238d9978cd2f9bd951a8230d39d221, the synthesized summary inventory, both direct parent bodies and the closest coverage-cleanup-selection, actor-review-selection and actor-review-discharge-boundaries bodies were inspected. Those syntheses preserve omitted coverage candidates and the question/grain/interval needed to discharge actor review. This fact adds the concrete extensions eligibility-plus-departure case, including a common later endpoint with unequal earlier endpoints. This is bounded editorial novelty, not exhaustive semantic assurance or an adopted general review policy. No further abstraction is supported here.\n\nNext discriminating check, proposed only: obtain complete, revision-aligned file coverage and reported-unit membership, preserving the coverage-producing execution, suite/configuration and environment. Resolve the file's missing later status and inspect the intended behavior plus strongest existing deterministic owner-boundary coverage before proposing tests. Sufficient coverage or no independent meaningful contract may justify no new test. Fresh collection is not a prerequisite for publishing this saved-fact interpretation, and no check or follow-up assignment is queued.\n\nScope: only saved sanitized asynkron/protoactor-go project evidence is used. No current defect, causal improvement, runtime health, receiver, correctness, release readiness or task acceptance follows. There is no Go/API, collector, automation or Canvas change and no new architecture or general prevention decision. The static proof checks adjacent lineage, resolving citations, deduplicated ancestry and structured receipt fidelity; it cannot establish inference quality, semantic novelty or live graph publication. Its source file may affect future tooling inventories, never the historical counts. Native quality owns lint, all tests and required Consul setup.",
+  "comparison": {
+    "raw_ancestors": [
+      "architecture-20261229t164345z",
+      "architecture-20261231t144214z",
+      "test-coverage-20261229t011601z",
+      "test-coverage-20261231t144249z"
+    ],
+    "snapshots": [
+      {
+        "fact_id": "architecture-20261229t164345z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261229t164345z.json",
+        "observed_at": "2026-12-29T16:43:45.512423Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "state": "stale"
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+            "current_revision": "deba7460a71550de204962c3a5e1c70cf4a98388",
+            "generated_at": "2026-12-29T16:23:08.402914304Z",
+            "state": "stale"
+          }
+        ],
+        "root_partial": true,
+        "truncated": false,
+        "total": 24,
+        "warning_count": 0,
+        "snapshot": {
+          "code_revision": "fe87b81e3cf710c63c151dc52ff8bbf87da1ebdb",
+          "mapping_revision": "26a2661d500434b6e332beee3a65ce214d385d86abdbf8be8bf1b6ffead073a3:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-29T16:23:08.402914304Z",
+          "observed_state": "available",
+          "observed_span_count": 1686
+        },
+        "state": "incomplete",
+        "traversal_complete": false,
+        "page_complete": false,
+        "extensions": {
+          "evidence": "insufficient_components",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 1
+          },
+          "partial": true,
+          "path": "extensions",
+          "score": null,
+          "state": "unavailable"
+        }
+      },
+      {
+        "fact_id": "architecture-20261231t144214z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261231t144214z.json",
+        "observed_at": "2026-12-31T14:42:14.5898406Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+          "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+          "generated_at": "2026-12-31T13:53:42.962318343Z",
+          "state": "stale"
+        },
+        "sources": [
+          {
+            "source": "Architectural score",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T13:53:42.962318343Z",
+            "state": "stale"
+          }
+        ],
+        "root_partial": true,
+        "truncated": false,
+        "total": 24,
+        "warning_count": 0,
+        "snapshot": {
+          "code_revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+          "mapping_revision": "1755ab521914b3c2e9491f61ae782c2b063c86b3980c6bc2f85f90e6dde850aa:aliases=false",
+          "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+          "generated_at": "2026-12-31T13:53:42.962318343Z",
+          "observed_state": "available",
+          "observed_span_count": 1591
+        },
+        "state": "ok",
+        "traversal_complete": true,
+        "page_complete": false,
+        "extensions": {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 2,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "extensions",
+          "score": 100,
+          "state": "stale"
+        }
+      },
+      {
+        "fact_id": "test-coverage-20261229t011601z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json",
+        "observed_at": "2026-12-29T01:16:01.4655912Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+          "generated_at": "2026-12-29T00:51:12.298850752Z",
+          "state": "ok"
+        },
+        "sources": [
+          {
+            "source": "Merged coverage",
+            "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "generated_at": "2026-12-29T00:56:31Z",
+            "state": "ok"
+          }
+        ],
+        "root_partial": false,
+        "truncated": true,
+        "total": 508,
+        "warning_count": 0,
+        "aggregate": {
+          "functions_covered": 1197,
+          "functions_total": 1453,
+          "lines_covered": 11790,
+          "lines_total": 16302,
+          "reported_files": 210
+        },
+        "ranked_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "extensions/extensions.go"
+        ],
+        "extensions": {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 19,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "extensions/extensions.go",
+          "score": 0,
+          "state": "ok"
+        }
+      },
+      {
+        "fact_id": "test-coverage-20261231t144249z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json",
+        "observed_at": "2026-12-31T14:42:49.0034532Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "map": {
+          "source": "CodeGraph repository structure",
+          "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+          "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+          "generated_at": "2026-12-31T13:53:42.962318343Z",
+          "state": "stale"
+        },
+        "sources": [
+          {
+            "source": "Merged coverage",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T14:07:18Z",
+            "state": "stale"
+          }
+        ],
+        "root_partial": true,
+        "truncated": true,
+        "total": 540,
+        "warning_count": 1,
+        "aggregate": {
+          "functions_covered": 1206,
+          "functions_total": 1455,
+          "lines_covered": 11892,
+          "lines_total": 16330,
+          "reported_files": 210
+        },
+        "ranked_paths": [
+          "actor/middleware/logging.go",
+          "cluster/clusterproviders/zk/singleton.go",
+          "cluster/grain_context.go",
+          "cluster/member_status.go",
+          "cluster/member_status_events.go",
+          "cmd/benchmark-observation/main.go",
+          "cmd/protoactor-analyzer/main.go",
+          "internal/core/debug.go"
+        ],
+        "extensions": null
+      }
+    ],
+    "alignment": {
+      "later_measured_revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+      "later_current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+      "later_maps_equal": true,
+      "earlier_measured_revisions_equal": false,
+      "later_file_coverage": "unknown",
+      "full_reported_unit_membership": "unknown",
+      "execution_to_coverage_linkage": "unknown"
+    }
+  }
+}
