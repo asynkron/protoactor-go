@@ -106,26 +106,60 @@ func TestAwaitConditionCancellationWhileWaiting(t *testing.T) {
 	}
 }
 
-func TestAwaitConditionCancellationDuringMatch(t *testing.T) {
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	err := AwaitCondition(ctx, func() bool {
-		cancel()
-		return true
-	}, time.Second)
-	if !errors.Is(err, context.Canceled) {
-		t.Fatalf("cancellation during evaluation must take precedence over success: %v", err)
-	}
+// delayedPropagationContext exposes a controlled terminal cause while holding
+// cancellation callbacks for derived contexts until the test releases them.
+type delayedPropagationContext struct {
+	context.Context
+	cause   error
+	release <-chan struct{}
 }
 
-func TestAwaitConditionDeadlineDuringMatch(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
-	defer cancel()
-	err := AwaitCondition(ctx, func() bool {
-		<-ctx.Done()
-		return true
-	}, time.Second)
-	if !errors.Is(err, context.DeadlineExceeded) {
-		t.Fatalf("deadline during evaluation must take precedence over success: %v", err)
+// Err exposes the selected cause only after the backing context ends. This lets
+// the test signal deadline expiry without a wall-clock timer.
+func (ctx delayedPropagationContext) Err() error {
+	if ctx.Context.Err() != nil {
+		return ctx.cause
+	}
+	return nil
+}
+
+// Value hides the underlying context's internal cancellation registration so
+// derived contexts use AfterFunc rather than bypassing the propagation gate.
+func (ctx delayedPropagationContext) Value(any) any { return nil }
+
+// AfterFunc registers a callback with the real parent and delays its execution.
+func (ctx delayedPropagationContext) AfterFunc(callback func()) func() bool {
+	return context.AfterFunc(ctx.Context, func() {
+		<-ctx.release
+		callback()
+	})
+}
+
+func TestAwaitConditionTerminalDuringMatch(t *testing.T) {
+	for _, cause := range []error{context.Canceled, context.DeadlineExceeded} {
+		t.Run(cause.Error(), func(t *testing.T) {
+			for _, messages := range [][]string{nil, {"waiting for readiness"}} {
+				ctx, cancel := context.WithCancel(context.Background())
+				defer cancel()
+				diagnostic := "condition wait canceled"
+				if cause == context.DeadlineExceeded {
+					diagnostic = "condition was not met within"
+				}
+				release := make(chan struct{})
+				defer close(release)
+				delayedCtx := delayedPropagationContext{Context: ctx, cause: cause, release: release}
+				err := AwaitCondition(delayedCtx, func() bool {
+					cancel()
+					<-ctx.Done()
+					return true
+				}, time.Hour, messages...)
+				if len(messages) > 0 {
+					diagnostic = messages[0]
+				}
+				if !errors.Is(err, cause) || !strings.Contains(err.Error(), diagnostic) {
+					t.Fatalf("terminal caller must override a match before child cancellation, want %v with %q, got %v", cause, diagnostic, err)
+				}
+			}
+		})
 	}
 }
