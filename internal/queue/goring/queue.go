@@ -85,7 +85,7 @@ func (q *Queue) Pop() (interface{}, bool) {
 }
 
 func (q *Queue) PopMany(count int64) ([]interface{}, bool) {
-	if q.Empty() {
+	if count <= 0 || q.Empty() {
 		return nil, false
 	}
 
