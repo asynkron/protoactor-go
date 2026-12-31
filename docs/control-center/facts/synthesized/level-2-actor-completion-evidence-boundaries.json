@@ -1,0 +1,365 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-actor-completion-evidence-boundaries",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "title": "Race coordination evidence leaves actor completion questions open",
+  "summary": "Evidence resolving timer cancellation/stop and Future wait/respond coordination cannot alone establish mailbox queue contents or completion before termination. Retain separate answers or unknowns before a broad actor completion conclusion; the four completed historical issues and two dev merges establish saved status, not current runtime behavior.",
+  "component": "Actor completion evidence",
+  "derived_from": [
+    "level-1-mailbox-review-boundaries",
+    "level-1-actor-concurrency-review-boundaries"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 parent: level-1-mailbox-review-boundaries",
+      "path": "docs/control-center/facts/synthesized/level-1-mailbox-review-boundaries.json"
+    },
+    {
+      "label": "Direct level-1 parent: level-1-actor-concurrency-review-boundaries",
+      "path": "docs/control-center/facts/synthesized/level-1-actor-concurrency-review-boundaries.json"
+    },
+    {
+      "label": "Supporting raw observation: github-issue-391",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-391.json"
+    },
+    {
+      "label": "Original 2020 github-issues receipt: selected rows cited in comparison",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting raw observation: github-issue-1016",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1016.json"
+    },
+    {
+      "label": "Original 2024 github-issues receipt: selected rows cited in comparison",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting raw observation: github-issue-1139",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1139.json"
+    },
+    {
+      "label": "Original 2025 github-issues receipt: selected rows cited in comparison",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting raw observation: github-issue-1145",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1145.json"
+    },
+    {
+      "label": "Supporting raw observation: github-pr-1354",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1354.json"
+    },
+    {
+      "label": "Original 2026 github-pull-requests receipt: selected rows cited in comparison",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting raw observation: github-pr-1389",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1389.json"
+    },
+    {
+      "label": "Collection scope and omitted source material",
+      "path": "docs/control-center/github-history.md"
+    },
+    {
+      "label": "Closest comparison: delivery evidence",
+      "path": "docs/control-center/facts/synthesized/level-2-delivery-boundary-evidence.json"
+    },
+    {
+      "label": "Closest comparison: cluster readiness",
+      "path": "docs/control-center/facts/synthesized/level-2-cluster-readiness-evidence.json"
+    }
+  ],
+  "input_provenance": {
+    "verified_at_revision": "9fb431f65f13412e13a463aedd42433f82aa0fe2",
+    "parents": {
+      "level-1-mailbox-review-boundaries": {
+        "publication_commit": "9df38c7f57d5c98f91f22cba90a8b6efeb384d98",
+        "git_blob": "3b9954628c2ca86a58fa7ede9e7a3ff9501b2e06"
+      },
+      "level-1-actor-concurrency-review-boundaries": {
+        "publication_commit": "2742aa958cfbb2c2182dc7b33bf04fb6f83aaa21",
+        "git_blob": "7b4b91352924b7e7c02e3d4c6ba86d33cf7a9e5a"
+      }
+    }
+  },
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "ancestry": {
+      "raw_by_parent": {
+        "level-1-mailbox-review-boundaries": [
+          "github-issue-391",
+          "github-issue-1016"
+        ],
+        "level-1-actor-concurrency-review-boundaries": [
+          "github-issue-1139",
+          "github-issue-1145"
+        ]
+      },
+      "shared_raw": [],
+      "unique_raw": [
+        "github-issue-1016",
+        "github-issue-1139",
+        "github-issue-1145",
+        "github-issue-391"
+      ]
+    },
+    "issues": [
+      {
+        "fact_id": "github-issue-391",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2020-20261224t135842z.json",
+        "query": {
+          "created_from": "2020-01-01T00:00:00Z",
+          "created_through": "2020-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2020-08-24T11:40:12Z",
+          "closure": {
+            "at": "2020-08-24T11:40:12Z",
+            "commit_sha": null,
+            "event_id": 3685024162
+          },
+          "created_at": "2020-08-12T17:54:20Z",
+          "number": 391,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report said PoisonPill stopped an actor before it finished processing queued user messages.",
+          "updated_at": "2022-11-07T12:24:31Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/391"
+        }
+      },
+      {
+        "fact_id": "github-issue-1016",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "query": {
+          "created_from": "2024-01-01T00:00:00Z",
+          "created_through": "2024-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2024-01-16T16:12:27Z",
+          "closure": {
+            "at": "2024-01-16T16:12:27Z",
+            "commit_sha": null,
+            "event_id": 11501008462
+          },
+          "created_at": "2024-01-10T12:17:39Z",
+          "number": 1016,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked whether the mailbox should return after posting individual batch items to avoid also queuing the entire batch.",
+          "updated_at": "2024-01-16T16:12:27Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1016"
+        }
+      },
+      {
+        "fact_id": "github-issue-1139",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "query": {
+          "created_from": "2025-01-01T00:00:00Z",
+          "created_through": "2025-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2026-12-23T09:09:48Z",
+          "closure": {
+            "at": "2026-12-23T09:09:48Z",
+            "commit_sha": null,
+            "event_id": 40401517557
+          },
+          "created_at": "2025-01-31T19:05:35Z",
+          "number": 1139,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T09:09:39Z",
+              "number": 1354,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop.",
+          "updated_at": "2026-12-23T09:09:48Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1139"
+        }
+      },
+      {
+        "fact_id": "github-issue-1145",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2025-20261224t135842z.json",
+        "query": {
+          "created_from": "2025-01-01T00:00:00Z",
+          "created_through": "2025-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2026-12-23T14:41:43Z",
+          "closure": {
+            "at": "2026-12-23T14:41:43Z",
+            "commit_sha": null,
+            "event_id": 40440875017
+          },
+          "created_at": "2025-07-01T14:55:00Z",
+          "number": 1145,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference",
+                "pr_title"
+              ],
+              "merged_at": "2026-12-23T14:41:34Z",
+              "number": 1389,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a data race on an actor.Future when one actor waited for its result while another responded.",
+          "updated_at": "2026-12-23T14:41:43Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1145"
+        }
+      }
+    ],
+    "supporting_prs": [
+      {
+        "fact_id": "github-pr-1354",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+        "query": {
+          "created_from": "2026-01-01T00:00:00Z",
+          "created_through": "2026-12-24T13:58:42Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "pulls?state=all&sort=created&direction=desc",
+            "pulls/{number}/files"
+          ],
+          "record_type": "pull_request",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 13,
+          "closed_at": "2026-12-23T09:09:39Z",
+          "created_at": "2026-12-22T22:49:24Z",
+          "head_sha": "c05babaa07a58d387d5624d62db88f1985d46ef2",
+          "merge_commit_sha": "5763a04eaa4bd84ceef848bdcb5523535fdf629d",
+          "merged": true,
+          "merged_at": "2026-12-23T09:09:39Z",
+          "number": 1354,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1139
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T09:09:39Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1354"
+        }
+      },
+      {
+        "fact_id": "github-pr-1389",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+        "query": {
+          "created_from": "2026-01-01T00:00:00Z",
+          "created_through": "2026-12-24T13:58:42Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "pulls?state=all&sort=created&direction=desc",
+            "pulls/{number}/files"
+          ],
+          "record_type": "pull_request",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 3,
+          "closed_at": "2026-12-23T14:41:34Z",
+          "created_at": "2026-12-23T13:01:25Z",
+          "head_sha": "4b7eb56901396c827c786d4ca1507d5bacabd7eb",
+          "merge_commit_sha": "ceb031753d5ccc0a1125ca9edc5339a5a0a7c997",
+          "merged": true,
+          "merged_at": "2026-12-23T14:41:34Z",
+          "number": 1389,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            1145
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2026-12-23T14:41:34Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/1389"
+        }
+      }
+    ]
+  },
+  "body": "Joint decision: before drawing a broad actor completion conclusion, retain separate answers or explicit unknowns for timer cancellation/stop coordination, Future result waiting/responding, mailbox queue contents and queued user-message completion before termination. Even if evidence resolves both concurrency interactions, it does not determine which entries batch submission queues or which queued user messages finish before PoisonPill termination. Conversely, evidence about queue contents and termination ordering alone would not settle the two concurrency interactions. This combines the parents into a cross-boundary evidence rule: a coordination result cannot retire the mailbox completion questions. It neither prescribes a synchronization or mailbox mechanism nor asserts that these reports share a cause.\n\nHistorical motivation: the saved #1139 topic describes the timeout handler canceling the timer that message processing tried to stop; #1145 describes one actor waiting on an actor.Future result while another responded. The saved #1016 topic asks whether posting individual batch items should return before also queuing the batch itself; #391 reports PoisonPill stopping an actor before queued user messages finished. These interpretations motivate distinct questions. A race-focused finding could answer timer or result coordination while leaving both queue membership and completion-before-termination unspecified. The reports supply no common workload or evaluated revision establishing how these obligations interact.\n\nContrary evidence: all four issues were closed as completed at the 2026-12-24T13:58:42Z collection horizon. Their closing commit_sha values are null. The #391 and #1016 related_prs lists are empty; this means the collection established no association, not that no repair occurred. #1139 associates PR #1354 and #1145 associates PR #1389, each on timeline_cross_reference and pr_title bases. #1354 merged into dev at 2026-12-23T09:09:39Z with merge commit 5763a04eaa4bd84ceef848bdcb5523535fdf629d; #1389 merged into dev at 2026-12-23T14:41:34Z with merge commit ceb031753d5ccc0a1125ca9edc5339a5a0a7c997. These are positive historical resolution signals and weigh against presenting the reports as unresolved defects. Neither association is an issue closing SHA; neither dev merge establishes a shared repair, mailbox completion guarantees or release inclusion. The comparison projections preserve each original query, limitations and raw observation, including historical PR head and merge identities.\n\nLineage and dependence: exactly level-1-mailbox-review-boundaries and level-1-actor-concurrency-review-boundaries are the direct parents. Their disjoint level-0 issue ancestry is github-issue-391, github-issue-1016, github-issue-1139 and github-issue-1145, deduplicated to four. The PR facts and original 2020/2024/2025 issue and 2026 PR receipts are supporting evidence, not extra direct parents or additional issue ancestors. All descend from the same GitHub collection at 2026-12-24T13:58:42Z. Distinct issues and higher fact levels do not create independent experimental corroboration. Raw topic descriptions are saved interpretations; original receipts retain titles, status and relationship metadata and omit issue bodies, comment text and patches. They cannot reproduce the original reports or establish present mechanisms.\n\nRevision identities: input_provenance records the parents' separate last publication commits and Git blobs verified at inspected revision 9fb431f65f13412e13a463aedd42433f82aa0fe2. Those parent publications differ from the original history publication 1043cc246474d406e35fc1075ffc1c956abe373c retained in their provenance. Publication, inspection, historical PR head/merge and metadata observation time are distinct identities; none is an executed or released revision for this synthesis. Current mailbox, passivation and Future behavior, reproducibility, repair success and graceful completion remain unexamined. This fact and its static proof supply no new runtime evidence, live graph ingestion or release-safety conclusion; the new proof script may itself appear in future tooling inventories.\n\nBounded added insight: the 59 existing synthesized JSON summaries, both parent bodies and the closest level-2-delivery-boundary-evidence and level-2-cluster-readiness-evidence comparisons were checked. The delivery comparison separates header, envelope and payload-size obligations around an overlapping envelope ancestor; the cluster comparison separates membership acceptance from persistence and subscriber progress. Neither expresses this actor coordination-to-completion decision. Each selected level-1 parent separates two questions within its own subject; this synthesis adds why answering the concurrency parent cannot discharge the mailbox parent's obligations in a broad completion review. This is a bounded editorial novelty judgment, not exhaustive semantic retrieval.\n\nNext discriminating review: select and record an actual source revision, workload, batch entries and termination sequence. Independently establish the timer cancellation/stop and Future wait/respond ordering and ownership guarantees. Then record which entries batch submission queues and which queued user messages are guaranteed to complete before termination, retaining assumptions and unknowns for each. A result that establishes coordination but leaves queue contents or pre-termination completion unknown distinguishes the narrower evidence from a broad completion conclusion. Require evidence specific to each obligation before combining answers; no universal four-case test matrix or particular implementation follows. This proposes review criteria only: no runtime execution, new collection, mechanism inspection, implementation assignment or follow-up task is claimed."
+}
+
