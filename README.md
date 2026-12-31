@@ -244,70 +244,31 @@ the lifecycle logs, then press Enter to exit.
 
 ## Supervision
 
-Root actors are supervised by the `actor.DefaultSupervisionStrategy()`, which always issues a `actor.RestartDirective`
-for failing actors
-Child actors are supervised by their parents.
-Parents can customize their child supervisor strategy using `Proto Actor.Props`
+Root actors use `actor.DefaultSupervisorStrategy()`. Its `actor.DefaultDecider`
+selects `actor.RestartDirective`, but the strategy limits each failing actor to
+10 restarts within 10 seconds. It stops the actor when that retry budget is
+exhausted (on the eleventh failure within the window).
 
-### Example
+Child actors are supervised by their parents. Configure a parent's child
+supervisor strategy through its props using `actor.WithSupervisor`.
 
-```go
-type Hello struct{ Who string }
-type ParentActor struct{}
+The [supervision example](examples/actor-supervision/main.go) configures the parent
+with `actor.NewOneForOneStrategy` and a custom decider that returns
+`actor.StopDirective`. The parent spawns a child and forwards a greeting to it.
+The child prints `Hello Roger` and panics; the parent's decider prints
+`handling failure for child` and stops the child, which receives `Stopping` and
+`Stopped` lifecycle messages.
 
-func (state *ParentActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case Hello:
-        props := actor.PropsFromProducer(NewChildActor)
-        child := context.Spawn(props)
-        context.Send(child, msg)
-    }
-}
+With Go installed, run these commands from the repository root:
 
-func NewParentActor() actor.Actor {
-    return &ParentActor{}
-}
-
-type ChildActor struct{}
-
-func (state *ChildActor) Receive(context actor.Context) {
-    switch msg := context.Message().(type) {
-    case *actor.Started:
-        fmt.Println("Starting, initialize actor here")
-    case *actor.Stopping:
-        fmt.Println("Stopping, actor is about shut down")
-    case *actor.Stopped:
-        fmt.Println("Stopped, actor and its children are stopped")
-    case *actor.Restarting:
-        fmt.Println("Restarting, actor is about restart")
-    case Hello:
-        fmt.Printf("Hello %v\n", msg.Who)
-        panic("Ouch")
-    }
-}
-
-func NewChildActor() actor.Actor {
-    return &ChildActor{}
-}
-
-func main() {
-	decider := func(reason interface{}) actor.Directive {
-		log.Printf("handling failure for child. reason:%v", reason)
-
-		// return actor.StopDirective
-		return actor.RestartDirective
-	}
-	supervisor := actor.NewOneForOneStrategy(10, 1000, decider)
-
-	ctx := actor.NewActorSystem().Root
-	props := actor.PropsFromProducer(NewParentActor).WithSupervisor(supervisor)
-
-	pid := ctx.Spawn(props)
-	ctx.Send(pid, Hello{Who: "Roger"})
-
-	console.ReadLine()
-}
+```sh
+cd examples/actor-supervision
+go run .
 ```
+
+This example has its own [Go module](examples/actor-supervision/go.mod), which
+uses the Proto.Actor source in this checkout through a `replace` directive.
+Wait for the failure handling and lifecycle messages, then press Enter to exit.
 
 ## Networking / Remoting
 
