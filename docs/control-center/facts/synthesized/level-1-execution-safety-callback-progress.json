@@ -1,0 +1,263 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-execution-safety-callback-progress",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "title": "Separate actor execution and state safety from callback progress while waiting",
+  "summary": "The saved goroutine/map and dedicated-goroutine/Redis questions ask about execution identity and state safety; the saved actor/grain callback questions ask about progress while a caller waits. Select the needed question before drawing a broad actor-execution conclusion. Completed historical statuses and a timeline-only generator PR reference establish neither current behavior nor a reentrancy fix.",
+  "component": "Actor execution and callback progress",
+  "derived_from": [
+    "github-issue-795",
+    "github-issue-980",
+    "github-issue-1039",
+    "github-issue-1049"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 saved issue topic #795",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-795.json"
+    },
+    {
+      "label": "Direct level-0 saved issue topic #980",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-980.json"
+    },
+    {
+      "label": "Direct level-0 saved issue topic #1039",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1039.json"
+    },
+    {
+      "label": "Direct level-0 saved issue topic #1049",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1049.json"
+    },
+    {
+      "label": "Original 2023 opening-year issue receipt",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original 2024 opening-year issue receipt",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting PR #983 topic and merge metadata",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-983.json"
+    },
+    {
+      "label": "Original PR receipt: record 983",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Collection scope and evidence limits",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "comparison": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issues": [
+      {
+        "fact_id": "github-issue-795",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "query": {
+          "created_from": "2023-01-01T00:00:00Z",
+          "created_through": "2023-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2023-02-02T11:28:01Z",
+          "closure": {
+            "at": "2023-02-02T11:28:01Z",
+            "commit_sha": null,
+            "event_id": 8420075466
+          },
+          "created_at": "2023-01-31T07:00:22Z",
+          "number": 795,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy.",
+          "updated_at": "2023-02-02T11:28:01Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/795"
+        }
+      },
+      {
+        "fact_id": "github-issue-980",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "query": {
+          "created_from": "2023-01-01T00:00:00Z",
+          "created_through": "2023-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2023-12-24T07:44:50Z",
+          "closure": {
+            "at": "2023-12-24T07:44:50Z",
+            "commit_sha": null,
+            "event_id": 11332065357
+          },
+          "created_at": "2023-12-11T02:21:24Z",
+          "number": 980,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [
+            {
+              "basis": [
+                "timeline_cross_reference"
+              ],
+              "merged_at": "2023-12-16T15:45:40Z",
+              "number": 983,
+              "state": "closed"
+            }
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked how to let a grain handle a call back from a second grain while waiting for that grain to reply.",
+          "updated_at": "2023-12-24T07:44:50Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/980"
+        }
+      },
+      {
+        "fact_id": "github-issue-1039",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "query": {
+          "created_from": "2024-01-01T00:00:00Z",
+          "created_through": "2024-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2024-04-04T06:30:50Z",
+          "closure": {
+            "at": "2024-04-04T06:30:50Z",
+            "commit_sha": null,
+            "event_id": 12352372276
+          },
+          "created_at": "2024-03-14T09:38:37Z",
+          "number": 1039,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked how actors kept map writes safe when different goroutines handled successive calls to Receive.",
+          "updated_at": "2024-04-07T02:29:30Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1039"
+        }
+      },
+      {
+        "fact_id": "github-issue-1049",
+        "receipt_path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "query": {
+          "created_from": "2024-01-01T00:00:00Z",
+          "created_through": "2024-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "issues/{number}/timeline",
+            "commits/{closing_sha}/pulls",
+            "pulls?state=all"
+          ],
+          "record_type": "issue",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "An issue closure records GitHub state only. The issue close timestamp takes precedence over the timeline event time, which can differ by one second. A PR reference alone does not establish a fix. Associations cover same-repository timeline references, referenced merge commits, explicit PR titles and closing language in PR descriptions. Closing commit associations come from the GitHub commit to PR lookup. Other changes may exist without an explicit link.",
+        "observation": {
+          "closed_at": "2024-04-12T17:11:20Z",
+          "closure": {
+            "at": "2024-04-12T17:11:20Z",
+            "commit_sha": null,
+            "event_id": 12452147985
+          },
+          "created_at": "2024-04-11T19:16:17Z",
+          "number": 1049,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_prs": [],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "state_reason": "completed",
+          "status": "closed",
+          "topic": "The question asked whether each actor ran Receive in a dedicated goroutine and whether it could perform Redis operations there.",
+          "updated_at": "2024-04-12T17:11:20Z",
+          "url": "https://github.com/asynkron/protoactor-go/issues/1049"
+        }
+      }
+    ],
+    "supporting_prs": [
+      {
+        "fact_id": "github-pr-983",
+        "receipt_path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json",
+        "query": {
+          "created_from": "2023-01-01T00:00:00Z",
+          "created_through": "2023-12-31T23:59:59Z",
+          "github_rest": [
+            "issues?state=all&sort=created&direction=desc",
+            "search/issues",
+            "pulls?state=all&sort=created&direction=desc",
+            "pulls/{number}/files"
+          ],
+          "record_type": "pull_request",
+          "repository": "asynkron/protoactor-go",
+          "state": "all"
+        },
+        "limitations": "Only merged_at establishes a merge. The merge commit is withheld for open and unmerged pull requests. A merge to a branch does not establish inclusion in a release. Changed paths are examples where collected. Titles are normalized and contributor names are omitted.",
+        "observation": {
+          "base_branch": "dev",
+          "changed_files": 10,
+          "closed_at": "2023-12-16T15:45:40Z",
+          "created_at": "2023-12-13T06:14:22Z",
+          "head_sha": "170af6bac2ceacbdc1c09f0370327f370a14daf7",
+          "merge_commit_sha": "7b6b1f53ccac6c97789af93b6734585a5ea48667",
+          "merged": true,
+          "merged_at": "2023-12-16T15:45:40Z",
+          "number": 983,
+          "observed_at": "2026-12-24T13:58:42Z",
+          "related_issues": [
+            826,
+            977,
+            980
+          ],
+          "repository": "asynkron/protoactor-go",
+          "state": "closed",
+          "status": "merged",
+          "updated_at": "2023-12-16T15:45:40Z",
+          "url": "https://github.com/asynkron/protoactor-go/pull/983"
+        }
+      }
+    ]
+  },
+  "body": "Decision: choose separately the execution/state-safety question and the callback-progress question before drawing a broad conclusion about actor execution. The saved #1039 topic asks how map writes remain safe when different goroutines handle successive Receive calls. The saved #1049 topic asks whether Receive runs in a dedicated goroutine and whether Redis operations can be performed there. By contrast, #795 describes a reported deadlock when a second actor calls back into its caller, and #980 asks how a grain can handle a callback while waiting for the second grain's reply. These are historical topic interpretations, not verified function semantics. An answer about execution identity or safe state access leaves callback progress separately answered or unknown; an answer about callback progress likewise leaves execution identity and state safety explicit. Treating all four topics as one reentrancy question would obscure which answer an application actually needs.\n\nNext discriminating evidence: select an actual source revision and the intended interaction first. For execution identity, seek evidence identifying which execution contexts handle successive Receive calls; for state safety, separately seek evidence of whether accesses to the same actor-owned map overlap and what ordering or ownership contract applies. For callback progress, identify the caller's wait and the return callback dependency, then seek evidence of whether that callback can be handled before the awaited reply. For the Redis question, name the operation and its caller-visible completion rather than infer an answer from a dedicated-goroutine assumption. Record each result or unknown separately. This proposes review criteria without prescribing a runtime mechanism, promising progress, or claiming a performed experiment.\n\nContrary evidence: all four issues were closed as completed at the 2026-12-24T13:58:42Z collection horizon. #795 closed on 2023-02-02, #980 on 2023-12-24, #1039 on 2024-04-04 and #1049 on 2024-04-12. These positive historical statuses weigh against presenting the topics as current unresolved defects. All four closure.commit_sha values are null. #795, #1039 and #1049 have empty related_prs; missing links do not establish that no repair occurred. #980 alone references closed PR #983, merged at 2023-12-16T15:45:40Z, on the sole basis timeline_cross_reference. The saved PR topic concerns building the Go grain generator with protogen to handle imported message types, and the original title concerns the new protogen grain generator. The reference does not prove a reentrancy repair. Neither issue closure nor this merge into dev establishes repair success, present behavior or release inclusion.\n\nLineage and limits: exactly github-issue-795, github-issue-980, github-issue-1039 and github-issue-1049 are direct level-0 parents, promoted once into this level-1 comparison. PR #983, the original receipts and the history index are supporting provenance, not extra parents. All four observations share one GitHub collection process; distinct issue IDs are not independent runtime corroboration. Comparison retains the full raw observations with each original opening-year query and limitations. The snapshot omits issue bodies, comment text and patches, leaving original reasoning, reproduction, shared causes and current goroutine affinity, serialization and reentrancy behavior unknown.\n\nIdentity limits: the selected raw facts and original receipts were published at 1043cc246474d406e35fc1075ffc1c956abe373c and inspected in task-source revision d350194532d4d30fe5f0a972c7d80f07bb0650e8. Publication and inspection revisions differ from the metadata collection horizon and from PR #983's historical head and merge identities retained below. None identifies a runtime execution for these questions. Existing facts, receipts and checkpoints are preserved. The new data-only proof checks lineage and saved metadata fidelity; it creates no historical runtime evidence and may itself enter future tooling inventories.\n\nBounded added insight: the existing synthesized JSON summaries and the closest actor-concurrency, mailbox and actor-completion bodies were compared. They distinguish timer/Future coordination, queue contents and completion before termination. The Markdown snapshot-status and closure-lineage syntheses describe population status and reference limits, while message-metadata-boundaries addresses headers and envelopes. This comparison adds the decision to select execution identity/state safety separately from callback progress during a wait, rather than restating those conclusions. No focused comparison of these four topics was found in that bounded inventory; semantic novelty and usefulness remain editorial judgments, not proof results or exhaustive retrieval claims."
+}
