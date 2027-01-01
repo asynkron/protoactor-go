@@ -1,0 +1,101 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 13896,
+      "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b",
+      "finished_at": "2026-12-31T20:37:46.776421Z",
+      "duration_ms": 362956
+    },
+    "runs": [
+      {
+        "duration_ms": 1305334,
+        "finished_at": "2027-01-01T03:01:23.801178Z",
+        "parser_status": "unknown",
+        "population": "task",
+        "profile": "run-quality",
+        "quality_outcome": "passed",
+        "record_id": 13934,
+        "revision": "e3f307c5ef8efe263a9ab8899f10170a59837e42",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 361963,
+        "finished_at": "2027-01-01T01:42:26.624603Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13928,
+        "revision": "ec01cb0f72e42ae2ba6d4e4271e0969347992a7d",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 410103,
+        "finished_at": "2027-01-01T00:03:10.323333Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13919,
+        "revision": "b0a8bca97c6d53adb9efdd71e6bab34a96c111c6",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 340605,
+        "finished_at": "2026-12-31T22:37:54.622999Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13911,
+        "revision": "6d2d69eeaeaf083eaa96f9e6de4c749891762a57",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 334644,
+        "finished_at": "2026-12-31T21:10:34.452438Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13902,
+        "revision": "14d919f845238d9978cd2f9bd951a8230d39d221",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 393049,
+        "finished_at": "2026-12-31T20:44:46.566538Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13898,
+        "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b",
+        "state": "pass"
+      }
+    ],
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 13934,
+      "source_origin": "retained_native_task_log",
+      "timed_events": 0,
+      "truncated": true
+    }
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+  "observed_at": "2027-01-01T03:02:51.238676361Z",
+  "query": {
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 39
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
