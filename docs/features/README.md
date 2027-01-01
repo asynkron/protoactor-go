@@ -11,7 +11,8 @@ custom senders from `31adce4b` and ordinary actor requests from `3eba3cfa`
 (#1568), and remoting send-failure retirement
 and replacement delivery from merged change `30e362a5` (#1490), and singleton
 scheduler ownership from merged change `f4bb6eee` (#1510), and TestKit condition
-and membership waits from merged change `040f3d40` (#1499), and default mailbox
+and membership waits from merged changes `040f3d40` (#1499) and `6d2d69ee`
+(#1660), and default mailbox
 nil user-payload preservation from merged change `5d532026` (#1534), and actor
 incarnation resource cleanup from merged change `f99e1576` (#1528), and actor
 instance lifetime context from merged change `6958f018`, and envelope-aware
@@ -116,6 +117,8 @@ allocation or removed identity was found in that bounded review.
 The TestKit wait review allocated `F9` and `F9-US1` on 2026-12-26 after
 rechecking the current inventory and available all-ref history; no F9 or later
 allocation or removed identity was found in that bounded review.
+The 2027-01-01 review of merged change `6d2d69ee` refreshes F9/F9-US1 for
+caller termination before derived-context propagation, retaining IDs and ports.
 The nil user-payload review allocated `F10` and `F10-US1` on 2026-12-27 after
 rechecking the current inventory and available all-ref documentation history;
 no F10 or later allocation or removed identity was found in that bounded review.

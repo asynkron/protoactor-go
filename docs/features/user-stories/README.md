@@ -215,9 +215,12 @@ default mailbox producers with controlled dispatch. This is inspected source,
 not an execution receipt. Actor delivery, concurrency, remote transport,
 full-capacity dropping and nil system messages remain outside mapped coverage.
 
-The TestKit wait feature is `background` and F9-US1 is `current`. The seven
+The TestKit wait feature is `background` and F9-US1 is `current`. The six
 mapped `TestAwaitCondition*` declarations and `TestExpectMemberToExist` directly
 observe helper outcomes, context causes, diagnostics and requested-ID lookup.
+The 2027-01-01 review of `6d2d69ee` preserves F9/F9-US1 and maps
+`TestAwaitConditionTerminalDuringMatch`: both caller causes override a match
+while derived cancellation is gated, retaining default/custom diagnostics.
 Readiness/cancellation cases use explicit synchronization; timeouts have no
 elapsed-speed assertions. This is inspected source, not an execution receipt.
 The controlled membership map does not prove live cluster convergence. Blocking
