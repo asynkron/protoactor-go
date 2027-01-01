@@ -1,0 +1,81 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-recovery-direction-and-membership",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "component": "Remote delivery and cluster recovery",
+  "title": "Assess recovery with directional delivery and membership evidence",
+  "summary": "The retained #458 topic describes messages arriving from a restarted system while delivery back to it failed; #1133 describes etcd connectivity and lease renewal without restored membership. Recovery assessment needs separate observations for each delivery direction and membership acceptance. These historical reports establish neither a current defect nor a shared cause.",
+  "why": "An operator deciding whether recovery is complete could mistake incoming messages for restored outbound delivery, or lease renewal for acceptance by surviving cluster members.",
+  "how": "At a known revision with explicit node identities and a defined outage or restart, record delivery from A to B and from B to A separately. In a cluster scenario, also record whether surviving peers accept the returning member and compare that result with its etcd connection and lease state. Retain unanswered questions as unknowns.",
+  "derived_from": ["github-issue-458", "github-issue-1133"],
+  "evidence": [
+    {"label": "Direct level-0 directional delivery topic", "path": "docs/control-center/facts/raw/github-issues/github-issue-458.json"},
+    {"label": "Direct level-0 membership recovery topic", "path": "docs/control-center/facts/raw/github-issues/github-issue-1133.json"},
+    {"label": "Original 2021 issue receipt, row 458", "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"},
+    {"label": "Original 2024 issue receipt, row 1133", "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"},
+    {"label": "Supporting contrary repair evidence", "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1405.json"},
+    {"label": "Original 2026 PR receipt, row 1405", "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"},
+    {"label": "Nearest membership synthesis", "path": "docs/control-center/facts/synthesized/level-1-etcd-recovery-membership.json"},
+    {"label": "Nearest broader readiness synthesis", "path": "docs/control-center/facts/synthesized/level-2-cluster-readiness-evidence.json"},
+    {"label": "Collection scope and limits", "path": "docs/control-center/github-history.md"}
+  ],
+  "retained_history": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "repository": "asynkron/protoactor-go",
+    "issues": [
+      {
+        "fact_id": "github-issue-458",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json",
+        "saved_topic": "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system.",
+        "number": 458,
+        "url": "https://github.com/asynkron/protoactor-go/issues/458",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2021-02-26T11:05:52Z",
+        "closure": {"at": "2021-02-26T11:05:52Z", "commit_sha": null, "event_id": 4381299221},
+        "related_prs": []
+      },
+      {
+        "fact_id": "github-issue-1133",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease.",
+        "number": 1133,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1133",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-12-23T20:18:33Z",
+        "closure": {"at": "2026-12-23T20:18:33Z", "commit_sha": null, "event_id": 40481547322},
+        "related_prs": [{"basis": ["timeline_cross_reference", "pr_title"], "merged_at": "2026-12-23T20:18:26Z", "number": 1405, "state": "closed"}]
+      }
+    ],
+    "supporting_pr": {
+      "fact_id": "github-pr-1405",
+      "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+      "number": 1405,
+      "url": "https://github.com/asynkron/protoactor-go/pull/1405",
+      "state": "closed",
+      "base_branch": "dev",
+      "head_sha": "ecb9da40b99ecc1074ab83aada291f2480e64237",
+      "merge_commit_sha": "0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88",
+      "merged_at": "2026-12-23T20:18:26Z",
+      "related_issues": [1133]
+    }
+  },
+  "source_provenance": {
+    "verified_at_revision": "b3c58e1ccbab7edbf59bb59c42da8164549b1d05",
+    "paths": [
+      "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json",
+      "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+      "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-1133.json",
+      "docs/control-center/facts/raw/github-issues/github-issue-458.json",
+      "docs/control-center/facts/raw/github-pull-requests/github-pr-1405.json",
+      "docs/control-center/facts/synthesized/level-1-etcd-recovery-membership.json",
+      "docs/control-center/facts/synthesized/level-2-cluster-readiness-evidence.json",
+      "docs/control-center/github-history.md"
+    ]
+  },
+  "body": "Decision: distinguish successful remote delivery in each direction from cluster membership acceptance when assessing recovery. In #458's retained topic, a sender could no longer reach a restarted actor system after failed delivery during the outage, although messages still arrived from that system. Receiving traffic therefore did not settle delivery back to that system in this report. In #1133's retained topic, reconnecting to etcd and renewing a lease coexisted with remaining outside the cluster. Connectivity and lease state therefore did not settle membership acceptance in that report. Combining the two adds a recovery evidence question: an observation at one of these boundaries cannot retire the unanswered questions at the others. Membership was not measured in #458, and directional transport was not measured in #1133; neither implication is asserted here.\n\nBounded novelty: level-1-etcd-recovery-membership already distinguishes connectivity or lease renewal from membership, including restart/blocklisting context. Level-2-cluster-readiness-evidence leaves PubSub persistence and subscriber progress as separate readiness questions. This synthesis adds the directional remote delivery distinction from #458, preserving those decisions without equating PubSub progress with bidirectional transport. The comparison covers those nearest syntheses and a bounded prose/ID scan, not exhaustive semantic retrieval. Exactly github-issue-458 and github-issue-1133 are direct level-0 inputs; #1405 is supporting contrary evidence. No additional adjacent-level conclusion is supported for promotion here.\n\nHistorical status and contrary evidence: at the 2026-12-24T13:58:42Z collection horizon, #458 and #1133 were both closed as completed, on 2021-02-26T11:05:52Z and 2026-12-23T20:18:33Z respectively. Both closure commit_sha values are null. #458 has no retained related PR; this does not prove that no repair exists. #1133 links #1405 by timeline_cross_reference and pr_title. PR #1405 merged into dev at 2026-12-23T20:18:26Z with merge commit 0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88 and related issue 1133. This later repair work weighs against treating #1133 as an unresolved current defect. Neither closure nor that merge transfers a repair to #458, establishes successful runtime recovery, or proves a released outcome.\n\nProvenance and limits: the original 2021 and 2024 issue receipts and 2026 PR receipt retain structured status and relationship metadata. The behavioral descriptions above come from raw fact topics, not omitted receipt bodies. Retained_history separately projects receipt metadata and saved_topic text so the static proof can compare each to its actual source. All three raw facts share the GitHub collection horizon; different issue dates and a related PR are not independent experimental corroboration. Source_provenance identifies the task-base revision where these files were inspected, not a tested runtime or the implementation merge revision. The saved snapshot omits issue bodies, comment text and patches. Current reproducibility, transport and membership mechanisms, shared root cause, repair success and release outcomes remain unknown.\n\nNext discriminating check: for a known revision and explicit A/B identities after a defined disruption, retain separate observations of A-to-B and B-to-A delivery. Where cluster membership applies, also observe the returning identity from surviving members while recording its etcd connection and lease state. Incoming delivery with failed reverse delivery, or lease renewal without membership acceptance, would distinguish the respective incomplete recovery boundary. These are proposed evaluation criteria, not executed measurements, assigned follow-up tasks or a claim that both historical reports occurred in one scenario."
+}
