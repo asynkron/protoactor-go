@@ -6,10 +6,11 @@ component: "Remote message delivery"
 
 # Remote message decoding could be separated from delivery and security checks
 
-Status: extraction proposed for evaluation; codec-error isolation already accepted in ADR 0008.
-Owner: `remote`, specifically `endpointReader.handleMessageBatch`.
+Status: extraction proposed for evaluation; codec-error isolation and transport authentication already accepted in ADRs 0008 and 0012.
+Owner: `remote`, specifically `endpointReader.handleMessageBatch`, with stream admission in `endpointReader.Receive`.
 Task: fk180, Architecture Proposals, 2026-12-24.
 Refresh: fk516, Architecture Proposals, 2026-12-28; documentation only.
+Refresh: fk806, Architecture Proposals, 2027-01-01; documentation only.
 
 ## Evidence and scope
 
@@ -23,6 +24,18 @@ combines per-envelope reference validation, sender/target reconstruction,
 deserialization metrics, payload decoding, root conversion and delivery/security
 policy in one method. The concern is the review burden of changing decoding
 while keeping delivery policy intact; this is not evidence of a current defect.
+
+The fk806 refresh rechecked the owning source at
+`1403cc3be190255334eb9f52784b782ccd450471`.
+[Receive at that revision](https://github.com/asynkron/protoactor-go/blob/1403cc3be190255334eb9f52784b782ccd450471/remote/endpoint_reader.go#L71-L156)
+calls `authenticate(stream.Context())` before constructing/registering a reader
+stream or calling `Recv` for a caller-controlled handshake or payload.
+[ADR 0012: authenticate cluster remoting before dispatch](../../../adrs/0012-authenticated-cluster-remoting.md)
+accepts this admission boundary separately from logical sender PIDs and member
+declarations. The [batch reader at the same revision](https://github.com/asynkron/protoactor-go/blob/1403cc3be190255334eb9f52784b782ccd450471/remote/endpoint_reader.go#L183-L302)
+retains ADR 0008's codec/root-conversion continuation and fatal malformed-reference
+behavior. The missing constraint in this proposal is transport admission, not a
+runtime authentication defect.
 
 The original Investigation's Project Health remote/files observation,
 generated `2026-12-24T05:16:24.967447297Z`, reports file maximum complexity 44,
@@ -62,7 +75,28 @@ closed/done; its remote open-task query found zero results on 2026-12-28. These
 bounded task observations do not make the older inventory current or authorize
 new runtime work.
 
+For fk806, Investigation inventoried nine architecture proposal filenames and
+ADRs 0001–0013. This proposal still owns the extraction; the watcher proposal
+references ADR 0012 for a separate boundary. Owning fk516 is closed/done, and
+the bounded open remote-task query returned zero. Project Health remote/files
+generated `2027-01-01T14:11:51.975256137Z` at the fk806 revision reports maximum
+complexity 44, cyclomatic 41 and nesting 5, with partial-state, Go-version and
+`examples/Makefile` parser warnings. It selects a review concern, not proof of
+a defect or improvement. Published CodeGraph resolves `Receive` and
+`handleMessageBatch` there, but caller coverage is partial. Markdown discovery
+and live gopls overview timed out; neither supplies successful empty evidence.
+These are retained Investigation observations, not fresh execution in Build.
+
 ## Proposed boundary and alternative
+
+Keep transport authentication in `Receive`, before reading the handshake or any
+payload, outside any per-envelope decoding helper. Preserve the subsequent
+handshake and blocklist admission checks there. Cluster construction requires
+authentication, including clients; standalone remoting's trusted-network mode
+remains distinct, as ADR 0012 records. Sender-address restoration and explicit
+forwarding addresses are reply-routing data. Neither sender PIDs nor handshake
+member declarations establish authentication or bind an individual member
+identity; the shared credential grants full cluster messaging authority.
 
 Evaluate the smallest package-private separation of one envelope's validation,
 PID reconstruction, decoding and root conversion from delivery policy. Keep the
@@ -91,10 +125,11 @@ ADR is authorized by this evaluation document.
 
 | Boundary | Current behavior to retain |
 | --- | --- |
-| Batch admission | Nil batches fail; configured envelope limits reject the batch before delivery. Stream handshake and blocklist checks remain owned by `Receive`. |
+| Transport admission | `Receive` checks authentication before constructing/registering the reader stream or reading any handshake/payload. Authenticated mode requires exactly one valid credential value; missing, wrong or ambiguous credentials are rejected. Keep this outside per-envelope decoding. Mandatory cluster authentication and standalone trusted-network remoting remain distinct. |
+| Batch admission | Nil batches fail; configured envelope limits reject the batch before delivery. Stream handshake and blocklist checks remain owned by `Receive`, after transport admission. Member declarations remain membership data, not authenticated individual identities. |
 | Sequential processing | Validate/decode/dispatch each envelope in order. Returned codec or root-conversion errors are logged and skip only that envelope; valid subsequent envelopes continue. Policy rejection also skips that message and continues. A malformed reference returns an error and stops the batch/stream, including after a skipped codec failure. Earlier deliveries are not rolled back. No atomic-batch guarantee exists. |
 | Wire references | Reject nil envelopes, negative/out-of-range target/type indexes and invalid/nil referenced senders before indexing or decoding that envelope. Targets/types are zero-based; sender zero means absent, positive sender indexes are one-based. |
-| Identity and metadata | Restore an omitted sender address from the peer, preserve explicit forwarding addresses and per-envelope sender/target request IDs, and never mutate shared sender entries. Preserve headers and ordered delivery to the same target. |
+| Identity and metadata | Restore an omitted sender address from the peer, preserve explicit forwarding addresses and per-envelope sender/target request IDs, and never mutate shared sender entries. Preserve headers and ordered delivery to the same target. Sender PID/address restoration is logical routing, not authentication. |
 | Decode and observability | Use the selected serializer/type. The deserialization count increments before `Deserialize`; root-level `RootSerialized.Deserialize` follows successful payload decoding and can fail independently. Log returned errors with type, serializer ID and target, then skip the failed envelope without returning its codec error from the batch reader. Omit payload/header contents from logs. Preserve this ordering, without applying root conversion to nested messages or recovering arbitrary serializer panics. The exported serializer error contract is unchanged. |
 | Remote control | Route valid `Terminated` through endpoint-manager termination handling with the same peer; ignore nil termination payload/Who. Allow Watch/Unwatch/Stop through the local process registry with current watcher validation and protected-infrastructure Stop filtering. Reject other system/mailbox messages as local-only. |
 | Ordinary delivery | Preserve protected-infrastructure PoisonPill filtering and ClusterTopology filtering for local eventstream targets. Keep direct forwarding when sender/header are absent; otherwise forward the same message, sender and header in a local envelope. |
@@ -110,8 +145,12 @@ Reuse the synchronous receiving-process boundary in
 [endpoint_reader_batch_test.go](../../../../remote/endpoint_reader_batch_test.go).
 `TestEndpointReaderRejectsInvalidBatchReferences` independently checks controlled
 errors and absence of malformed-envelope delivery;
-`TestEndpointReaderDeliversBatchMetadata` checks literal ordered payloads,
-target/sender request IDs, headers, sender absence and sender-table immutability.
+`TestEndpointReaderDeliversBatchMetadata` uses the synchronous
+`receiveAuthenticatedBatches` harness in
+[authentication_test.go](../../../../remote/authentication_test.go) to exercise
+production `Receive`, including authentication and handshake before dispatch.
+It checks literal ordered payloads, target/sender request IDs, headers, sender
+absence and sender-table immutability through that admitted path.
 `TestEndpointReaderRestoresDotNetSenderAddress` covers peer-address restoration
 and explicit forwarding addresses.
 `TestEndpointReaderContinuesAfterCodecFailure` observes literal before/after
@@ -121,6 +160,17 @@ batch continuation at the receiving-process boundary; serializer tests retain
 the separate codec contract. Reuse [access-control coverage](../../../../remote/access_control_test.go)
 for handshake/blocklist, protected actors and batch limits. These are existing
 coverage owners, not passing results from this delivery.
+
+Reuse `TestClusterRemotingAdmissionProtectsStateAndDelivery` in
+[cluster/authentication_test.go](../../../../cluster/authentication_test.go) at
+real gRPC ingress. Missing/wrong credentials with senderless or forged
+member/local sender PIDs, and ambiguous credentials, must be rejected without
+gossip-state injection, blocklist changes, subscription changes or delivery.
+The authorized senderless case must retain gossip-state and subscription
+changes, the intended blocklist effect and topic/direct payload delivery.
+Together with authenticated metadata coverage, these observations distinguish
+transport authority from routing identity. Reuse these independent owners;
+do not add helper assertions or duplicate security tests for this correction.
 
 For a future implementation, first inspect those cases for material gaps.
 The remaining malformed-reference gap is valid-prefix delivery followed by a
@@ -138,6 +188,7 @@ Support extraction only if independent boundary observations preserve the
 table above and a reviewer can locate decoding and delivery policy more
 directly in the concrete diff. Reject or revise it for changed prefix/error
 behavior (including codec continuation and fatal malformed references),
+weakened or delayed transport admission, changed authorized state/delivery,
 PID/header identity, metric timing, root conversion, security filtering
 or more fragmented ownership. Passing tests alone does not establish improved
 readability; a lower complexity score alone does not establish correctness or
