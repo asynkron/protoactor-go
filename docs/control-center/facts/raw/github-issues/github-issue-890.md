@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-890"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #890 · WebSocket gateway for cluster requests and push messages"
-summary: "The question asked how to build a WebSocket gateway that let clients send requests to a cluster and receive messages pushed by the cluster. Closed on 2026-01-16."
+title: "Issue #890 · How could WebSocket clients send requests and receive cluster updates?"
+summary: "A user wanted a gateway that could forward client requests to a cluster and deliver messages the cluster pushed back to clients. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/890"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #890 · 2023 · record 890", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #890 · WebSocket gateway for cluster requests and push messages
+# Issue #890 · How could WebSocket clients send requests and receive cluster updates?
 
 ## Observation
 
-The question asked how to build a WebSocket gateway that let clients send requests to a cluster and receive messages pushed by the cluster. Closed on 2026-01-16.
+A user wanted a gateway that could forward client requests to a cluster and deliver messages the cluster pushed back to clients. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

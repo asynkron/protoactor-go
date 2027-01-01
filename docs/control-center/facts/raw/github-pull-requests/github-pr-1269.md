@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1269"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1269 · Update golang.org/x/crypto from 0.42.0 to 0.45.0"
-summary: "Update golang.org/x/crypto from 0.42.0 to 0.45.0. Merged into dev on 2026-01-16."
+title: "PR #1269 merged · golang.org/x/crypto 0.45.0"
+summary: "The update from 0.42.0 to 0.45.0 merged into dev on January 16, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1269"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1269 · 2025 · record 1269", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1269 · Update golang.org/x/crypto from 0.42.0 to 0.45.0
+# PR #1269 merged · golang.org/x/crypto 0.45.0
 
 ## Observation
 
-Update golang.org/x/crypto from 0.42.0 to 0.45.0. Merged into dev on 2026-01-16.
+The update from 0.42.0 to 0.45.0 merged into dev on January 16, 2026.
 
 - Status: merged
 - Created at: 2025-11-20T02:43:37Z

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked which API replaced the older PID.RequestFuture call in a Go gRPC service. Closed on 2023-11-26.",
-  "title": "Issue #913 · Replacement for PID.RequestFuture"
+  "summary": "A user asked which method to use in place of the older PID.RequestFuture call in a Go gRPC service. Closed on 2023-11-26.",
+  "title": "Issue #913 · What replaced PID.RequestFuture in Go?"
 }

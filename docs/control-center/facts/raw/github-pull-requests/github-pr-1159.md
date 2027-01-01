@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1159"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1159 · Add OpenTelemetry middleware for actors"
-summary: "Add OpenTelemetry middleware for actors. Merged into dev on 2025-08-11."
+title: "PR #1159 merged · OpenTelemetry middleware for actors"
+summary: "The PR to add OpenTelemetry middleware for actors merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1159"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1159 · 2025 · record 1159", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1159 · Add OpenTelemetry middleware for actors
+# PR #1159 merged · OpenTelemetry middleware for actors
 
 ## Observation
 
-Add OpenTelemetry middleware for actors. Merged into dev on 2025-08-11.
+The PR to add OpenTelemetry middleware for actors merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T17:24:53Z

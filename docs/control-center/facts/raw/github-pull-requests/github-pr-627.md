@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-627"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #627 · Add examples of automatic replies and message batching"
-summary: "Add examples of automatic replies and message batching. Merged into dev on 2022-04-14."
+title: "PR #627 merged · Examples of automatic replies and message batching"
+summary: "The PR to add examples of automatic replies and message batching merged into dev on April 14, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/627"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #627 · 2022 · record 627", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #627 · Add examples of automatic replies and message batching
+# PR #627 merged · Examples of automatic replies and message batching
 
 ## Observation
 
-Add examples of automatic replies and message batching. Merged into dev on 2022-04-14.
+The PR to add examples of automatic replies and message batching merged into dev on April 14, 2022.
 
 - Status: merged
 - Created at: 2022-04-14T09:25:46Z

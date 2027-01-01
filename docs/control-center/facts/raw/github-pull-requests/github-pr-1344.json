@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Project Health evidence for the project. Merged into dev on 2026-12-22.",
-  "title": "PR #1344 · Record Project Health evidence for the project"
+  "summary": "This PR saved a snapshot of project health. It merged into dev on December 22, 2026.",
+  "title": "PR #1344 merged · Project health at fd022e45e7"
 }

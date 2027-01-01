@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Include timestamps and prefixes in the log encoder. Merged into dev on 2020-11-01.",
-  "title": "PR #397 · Include timestamps and prefixes in the log encoder"
+  "summary": "The PR to include timestamps and prefixes in the log encoder merged into dev on November 1, 2020.",
+  "title": "PR #397 merged · Timestamps and prefixes in logs"
 }

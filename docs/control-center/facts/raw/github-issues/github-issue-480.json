@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said stopping the remote endpoint writer closed its stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged.",
-  "title": "Issue #480 · Remote EndpointWriter stopped not close *grpc.ClientConn"
+  "summary": "A user reported that stopping EndpointWriter closed its message stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged.",
+  "title": "Issue #480 · Stopping a remote writer left a gRPC connection open"
 }

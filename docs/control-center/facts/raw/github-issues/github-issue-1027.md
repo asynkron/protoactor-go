@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1027"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1027 · Logging is a breaking change"
-summary: "The request proposed disabling logging by default or raising the default threshold above INFO and documenting how to adjust it. Closed on 2024-04-04."
+title: "Issue #1027 · A user wanted less logging by default"
+summary: "The request called for turning off logs by default or showing only messages above INFO. It also asked for instructions on changing the setting. Closed on 2024-04-04."
 dedupe_key: "asynkron/protoactor-go/github-issues/1027"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1027 · 2024 · record 1027", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1027 · Logging is a breaking change
+# Issue #1027 · A user wanted less logging by default
 
 ## Observation
 
-The request proposed disabling logging by default or raising the default threshold above INFO and documenting how to adjust it. Closed on 2024-04-04.
+The request called for turning off logs by default or showing only messages above INFO. It also asked for instructions on changing the setting. Closed on 2024-04-04.
 
 - Status: closed
 - State reason: completed

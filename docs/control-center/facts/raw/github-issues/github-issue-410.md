@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-410"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #410 · Port RequestAsyncStrategy to Go"
-summary: "The proposal called for porting RequestAsyncStrategy to Go to look up a cluster actor's PID, send a request and retry if the actor did not respond. Closed on 2021-05-02."
+title: "Issue #410 · A proposal to retry requests when a cluster actor does not reply"
+summary: "The proposed Go version of RequestAsyncStrategy would find the actor’s process ID, send a request and retry if no reply arrived. Closed on 2021-05-02."
 dedupe_key: "asynkron/protoactor-go/github-issues/410"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #410 · 2020 · record 410", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #410 · Port RequestAsyncStrategy to Go
+# Issue #410 · A proposal to retry requests when a cluster actor does not reply
 
 ## Observation
 
-The proposal called for porting RequestAsyncStrategy to Go to look up a cluster actor's PID, send a request and retry if the actor did not respond. Closed on 2021-05-02.
+The proposed Go version of RequestAsyncStrategy would find the actor’s process ID, send a request and retry if no reply arrived. Closed on 2021-05-02.
 
 - Status: closed
 - State reason: completed

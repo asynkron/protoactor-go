@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Reduce lint warnings. Merged into dev on 2025-08-24.",
-  "title": "PR #1219 · Reduce lint warnings"
+  "summary": "The PR aimed to address warnings in the OpenTelemetry middleware, cluster gossip and tests. It merged into dev on August 24, 2025.",
+  "title": "PR #1219 merged · Lint warnings in Go code and tests"
 }

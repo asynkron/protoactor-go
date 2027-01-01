@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update examples and generated protobuf bindings. Merged into dev on 2024-02-04.",
-  "title": "PR #1029 · Update examples and generated protobuf bindings"
+  "summary": "The PR to update examples and generated protobuf bindings merged into dev on February 4, 2024.",
+  "title": "PR #1029 merged · Examples and generated protobuf bindings"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-632"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #632 · Update gofmpt checks and formatting in the actor package"
-summary: "Update gofmpt checks and formatting in the actor package. Merged into dev on 2022-04-15."
+title: "PR #632 merged · Formatting checks for the actor package"
+summary: "The PR to update gofmpt checks and formatting in the actor package merged into dev on April 15, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/632"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #632 · 2022 · record 632", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #632 · Update gofmpt checks and formatting in the actor package
+# PR #632 merged · Formatting checks for the actor package
 
 ## Observation
 
-Update gofmpt checks and formatting in the actor package. Merged into dev on 2022-04-15.
+The PR to update gofmpt checks and formatting in the actor package merged into dev on April 15, 2022.
 
 - Status: merged
 - Created at: 2022-04-14T19:02:10Z

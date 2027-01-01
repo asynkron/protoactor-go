@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Run GitHub Actions checks with Go 1.19. Merged into dev on 2023-01-21.",
-  "title": "PR #786 · Run GitHub Actions checks with Go 1.19"
+  "summary": "The PR to run GitHub Actions checks with Go 1.19 merged into dev on January 21, 2023.",
+  "title": "PR #786 merged · Go 1.19 in GitHub Actions"
 }

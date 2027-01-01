@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1250"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1250 · Is it necessary to append headers when using RootContext's Request/RequestFuture?"
-summary: "The question asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes. Open at the time of collection."
+title: "Issue #1250 · Should RootContext include configured headers on outgoing requests?"
+summary: "A user asked whether RootContext.Request and RequestFuture should copy the configured headers into each outgoing message envelope. The issue was still open on 2026-12-24."
 dedupe_key: "asynkron/protoactor-go/github-issues/1250"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1250 · 2025 · record 1250", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2025-20261224t135842z.json"}
 ---
 
-# Issue #1250 · Is it necessary to append headers when using RootContext's Request/RequestFuture?
+# Issue #1250 · Should RootContext include configured headers on outgoing requests?
 
 ## Observation
 
-The question asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes. Open at the time of collection.
+A user asked whether RootContext.Request and RequestFuture should copy the configured headers into each outgoing message envelope. The issue was still open on 2026-12-24.
 
 - Status: open
 - Created at: 2025-09-19T07:01:02Z

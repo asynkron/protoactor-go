@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "component": "Actor failure feedback and callback progress",
-  "title": "Check the feedback dependency before crediting an error response",
-  "summary": "The failure-phase and callback-progress comparisons together distinguish describing a failure from making it observable to a waiting caller. Select the failure phase and caller-visible outcome, then identify whether delivering that outcome depends on a callback the caller must handle. Error-response content and state-safety evidence alone cannot settle that progress question. This is a review decision inferred from saved historical topics, not a finding about current runtime behavior.",
-  "why": "An application author deciding whether a caller can learn about failure before timeout needs evidence that the feedback can reach that caller. A useful error representation cannot by itself answer whether the interaction needed to deliver it can finish.",
-  "how": "At a selected revision and interaction, name the failure phase and observable caller outcome. Identify the caller's wait and any callback needed before that outcome can be delivered; retain an explicit unknown if no dependency evidence exists. If such a dependency exists, seek evidence that the callback can be handled and the caller observes the failure before its deadline. Record error content, state safety and callback progress separately. This proposes a check; none was executed here.",
+  "component": "Actor callbacks",
+  "title": "A waiting actor may need to handle a callback to receive errors",
+  "summary": "If an error reply depends on a callback, the caller must be able to handle it while waiting. The historical reports leave open whether startup or request failures involve that dependency in the current version.",
+  "why": "Even if an actor updates its state safely, a caller could still time out waiting for an error that depends on a callback.",
+  "how": "For a failure during Started, record what Spawn returns and whether the actor stays alive. For a failed request, check what RequestFuture reports before its deadline and whether the caller handles any callback needed to deliver the error.",
   "derived_from": [
     "level-1-startup-request-failure-feedback",
     "level-1-execution-safety-callback-progress"

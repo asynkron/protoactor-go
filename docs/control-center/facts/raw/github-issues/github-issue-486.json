@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting KubernetesClusterProvider to Go as part of the cluster identity lookup work. Closed on 2022-04-03.",
-  "title": "Issue #486 · Port KubernetesClusterProvider"
+  "summary": "The proposal would bring KubernetesClusterProvider to Go as part of the work to find actors in a cluster. Closed on 2022-04-03.",
+  "title": "Issue #486 · A request for a Kubernetes cluster provider in Go"
 }

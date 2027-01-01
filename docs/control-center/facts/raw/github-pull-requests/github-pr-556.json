@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct the default dead letter log throttle configuration. Merged into dev on 2022-02-08.",
-  "title": "PR #556 · Correct the default dead letter log throttle configuration"
+  "summary": "The PR aimed to correct the default rate limit on logs for undeliverable messages. It merged into dev on February 8, 2022.",
+  "title": "PR #556 merged · Default rate limits for dead letter logs"
 }

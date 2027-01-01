@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-652"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #652 · K8s Provider uses a context deadline with 0 second timeout"
-summary: "The report described repeated Kubernetes member registration failures when the provider used a zero-second timeout to fetch pod information. Closed on 2023-11-18. Related PR #671 merged."
+title: "Issue #652 · A zero-second timeout blocked Kubernetes member registration"
+summary: "A user reported repeated registration failures because the Kubernetes provider allowed no time to fetch pod information. Closed on 2023-11-18. Related PR #671 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/652"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #652 · 2022 · record 652", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #652 · K8s Provider uses a context deadline with 0 second timeout
+# Issue #652 · A zero-second timeout blocked Kubernetes member registration
 
 ## Observation
 
-The report described repeated Kubernetes member registration failures when the provider used a zero-second timeout to fetch pod information. Closed on 2023-11-18. Related PR #671 merged.
+A user reported repeated registration failures because the Kubernetes provider allowed no time to fetch pod information. Closed on 2023-11-18. Related PR #671 merged.
 
 - Status: closed
 - State reason: completed

@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Library compatibility and application telemetry attribution need separate evidence",
-  "summary": "Historical OpenTelemetry compatibility reports and saved Faktorial telemetry support two separate review decisions: whether the actor integration can use its selected dependencies, and whether observed telemetry measures an identified application workload. Neither issue closure nor available tooling telemetry answers both.",
-  "why": "An upgrade reviewer could accept tooling traces as evidence that the actor integration works, or treat a successful build as evidence that application requests are observable. Either shortcut leaves a different question unanswered.",
-  "how": "For one identified application revision and dependency configuration, record import resolution and API/SDK compatibility separately from workload attribution. Then trace known application requests on an identified process with correlation and sampling bounds. Keep an unperformed or blocked check unknown.",
-  "component": "OpenTelemetry compatibility and workload evidence",
+  "title": "The recorded traces came from Faktorial, leaving Proto.Actor’s telemetry unverified",
+  "summary": "Two past reports described problems building Proto.Actor with OpenTelemetry, one with missing packages and another with a missing Float64Gauge method. The 49 usable traces and three logged errors came from Faktorial tooling. They cannot tell us whether Proto.Actor builds with those versions or whether its requests appear in traces.",
+  "why": "A successful build still leaves open whether application requests appear in traces. Mistaking tooling delays for application latency could send developers looking for a problem in actor code.",
+  "how": "Record the application revision, Go version and resolved modules, then check the metric imports and compile against the selected OpenTelemetry implementation. If it builds, trace known requests on the identified application process, match logs by request and record how many requests were sampled.",
+  "component": "OpenTelemetry",
   "derived_from": [
     "level-1-otel-compatibility-boundaries",
     "level-1-otel-attribution-limits"

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-491"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #491 · Update google.golang.org/grpc from 1.37.1 to 1.38.0"
-summary: "Update google.golang.org/grpc from 1.37.1 to 1.38.0. Merged into dev on 2021-05-20."
+title: "PR #491 merged · google.golang.org/grpc 1.38.0"
+summary: "The update from 1.37.1 to 1.38.0 merged into dev on May 20, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/491"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #491 · 2021 · record 491", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #491 · Update google.golang.org/grpc from 1.37.1 to 1.38.0
+# PR #491 merged · google.golang.org/grpc 1.38.0
 
 ## Observation
 
-Update google.golang.org/grpc from 1.37.1 to 1.38.0. Merged into dev on 2021-05-20.
+The update from 1.37.1 to 1.38.0 merged into dev on May 20, 2021.
 
 - Status: merged
 - Created at: 2021-05-20T04:13:51Z

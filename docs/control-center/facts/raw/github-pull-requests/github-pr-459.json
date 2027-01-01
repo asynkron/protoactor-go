@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/grpc from 1.34.0 to 1.36.0. Merged into dev on 2021-03-05.",
-  "title": "PR #459 · Update google.golang.org/grpc from 1.34.0 to 1.36.0"
+  "summary": "The update from 1.34.0 to 1.36.0 merged into dev on March 5, 2021.",
+  "title": "PR #459 merged · google.golang.org/grpc 1.36.0"
 }

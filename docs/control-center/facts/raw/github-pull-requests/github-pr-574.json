@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Pass Watch system message to inner.ReceiveDefault. Closed without merging on 2022-02-25. The target branch was dev.",
-  "title": "PR #574 · Pass Watch system message to inner.ReceiveDefault"
+  "summary": "The PR aimed to pass the Watch system message to inner.ReceiveDefault. It targeted dev and closed without merging on February 25, 2022.",
+  "title": "PR #574 closed without merging · Watch messages in generated grain code"
 }

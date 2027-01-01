@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-401"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #401 · scheduler 100% CPU usage"
-summary: "The report described intermittent, sustained 100% CPU usage when about 2,000 actors used SendRepeatedly at one-minute intervals. Closed on 2020-11-11."
+title: "Issue #401 · Scheduling messages for 2,000 actors sometimes kept CPU at 100%"
+summary: "A user scheduled messages once a minute with SendRepeatedly for about 2,000 actors. CPU usage sometimes reached 100% and stayed there. Closed on 2020-11-11."
 dedupe_key: "asynkron/protoactor-go/github-issues/401"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #401 · 2020 · record 401", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #401 · scheduler 100% CPU usage
+# Issue #401 · Scheduling messages for 2,000 actors sometimes kept CPU at 100%
 
 ## Observation
 
-The report described intermittent, sustained 100% CPU usage when about 2,000 actors used SendRepeatedly at one-minute intervals. Closed on 2020-11-11.
+A user scheduled messages once a minute with SendRepeatedly for about 2,000 actors. CPU usage sometimes reached 100% and stayed there. Closed on 2020-11-11.
 
 - Status: closed
 - State reason: completed

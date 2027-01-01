@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-996"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #996 · Update Go dependencies in example modules"
-summary: "Update Go dependencies in example modules. Merged into dev on 2023-12-20."
+title: "PR #996 merged · Go dependencies for example modules"
+summary: "The PR to update Go dependencies in example modules merged into dev on December 20, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/996"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #996 · 2023 · record 996", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #996 · Update Go dependencies in example modules
+# PR #996 merged · Go dependencies for example modules
 
 ## Observation
 
-Update Go dependencies in example modules. Merged into dev on 2023-12-20.
+The PR to update Go dependencies in example modules merged into dev on December 20, 2023.
 
 - Status: merged
 - Created at: 2023-12-20T15:00:36Z

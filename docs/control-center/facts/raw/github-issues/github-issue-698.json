@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how to count pending user messages in a local actor mailbox through its PID without maintaining a fork. Closed on 2024-04-08.",
-  "title": "Issue #698 · How to get UserMessageCount in mailbox of local pids?"
+  "summary": "A user wanted to count pending user messages in an actor’s mailbox without maintaining a separate copy of Proto.Actor. Closed on 2024-04-08.",
+  "title": "Issue #698 · Can a local actor’s PID reveal how many messages are waiting?"
 }

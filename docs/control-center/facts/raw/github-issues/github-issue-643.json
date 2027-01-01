@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting actor statistics support. Closed on 2026-01-16.",
-  "title": "Issue #643 · Port Actor statistics"
+  "summary": "The request was to bring support for collecting actor statistics to Proto.Actor Go. Closed on 2026-01-16.",
+  "title": "Issue #643 · A contributor requested actor statistics in Go"
 }

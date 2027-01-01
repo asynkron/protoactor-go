@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1145"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1145 · Data Race on actor.Future"
-summary: "The report described a data race on an actor.Future when one actor waited for its result while another responded. Closed on 2026-12-23. Related PR #1389 merged."
+title: "Issue #1145 · Two actors raced while one waited for the other’s reply"
+summary: "A user reported a data race on an actor.Future when one actor waited for the result while the other supplied it. Closed on 2026-12-23. Related PR #1389 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1145"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1145 · 2025 · record 1145", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2025-20261224t135842z.json"}
 ---
 
-# Issue #1145 · Data Race on actor.Future
+# Issue #1145 · Two actors raced while one waited for the other’s reply
 
 ## Observation
 
-The report described a data race on an actor.Future when one actor waited for its result while another responded. Closed on 2026-12-23. Related PR #1389 merged.
+A user reported a data race on an actor.Future when one actor waited for the result while the other supplied it. Closed on 2026-12-23. Related PR #1389 merged.
 
 - Status: closed
 - State reason: completed

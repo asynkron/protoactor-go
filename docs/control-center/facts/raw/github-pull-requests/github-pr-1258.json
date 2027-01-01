@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add KeepAliveTTL and RetryInterval options for etcd configuration. Merged into dev on 2026-01-18. Related issue #1279.",
-  "title": "PR #1258 · Add KeepAliveTTL and RetryInterval options for etcd configuration"
+  "summary": "The PR to add KeepAliveTTL and RetryInterval options for etcd configuration merged into dev on January 18, 2026. GitHub linked the PR to issue #1279.",
+  "title": "PR #1258 merged · Keepalive and retry settings for etcd"
 }

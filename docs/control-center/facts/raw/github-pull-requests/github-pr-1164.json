@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use unwrapped message type in dead letter metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1164 · Use unwrapped message type in dead letter metrics"
+  "summary": "The PR to use the underlying message type when counting undeliverable messages merged into dev on August 12, 2025.",
+  "title": "PR #1164 merged · Message types in dead letter metrics"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-667"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #667 · Update k8s.io/client-go from 0.23.6 to 0.24.0"
-summary: "Update k8s.io/client-go from 0.23.6 to 0.24.0. Merged into dev on 2022-05-08."
+title: "PR #667 merged · k8s.io/client-go 0.24.0"
+summary: "The update from 0.23.6 to 0.24.0 merged into dev on May 8, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/667"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #667 · 2022 · record 667", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #667 · Update k8s.io/client-go from 0.23.6 to 0.24.0
+# PR #667 merged · k8s.io/client-go 0.24.0
 
 ## Observation
 
-Update k8s.io/client-go from 0.23.6 to 0.24.0. Merged into dev on 2022-05-08.
+The update from 0.23.6 to 0.24.0 merged into dev on May 8, 2022.
 
 - Status: merged
 - Created at: 2022-05-04T04:06:46Z

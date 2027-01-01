@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-943"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #943 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing"
-summary: "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing. Merged into dev on 2023-11-21."
+title: "PR #943 merged · golang.org/x/net 0.17.0 in remote-routing"
+summary: "The update from 0.15.0 to 0.17.0 merged into dev on November 21, 2023. The change affected /_examples/remote-routing."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/943"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #943 · 2023 · record 943", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #943 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing
+# PR #943 merged · golang.org/x/net 0.17.0 in remote-routing
 
 ## Observation
 
-Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-routing. Merged into dev on 2023-11-21.
+The update from 0.15.0 to 0.17.0 merged into dev on November 21, 2023. The change affected /_examples/remote-routing.
 
 - Status: merged
 - Created at: 2023-11-21T07:15:56Z

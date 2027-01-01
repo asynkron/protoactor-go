@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update published benchmark results. Merged into dev on 2020-07-29.",
-  "title": "PR #387 · Update published benchmark results"
+  "summary": "The PR to refresh the published benchmark results merged into dev on July 29, 2020.",
+  "title": "PR #387 merged · Updated benchmark results"
 }

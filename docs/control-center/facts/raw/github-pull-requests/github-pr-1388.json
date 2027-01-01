@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Evaluate Go-Lean and document the actor behavior stack with contract tests. Merged into dev on 2026-12-23.",
-  "title": "PR #1388 · Evaluate Go-Lean and document the actor behavior stack with contract tests"
+  "summary": "The PR aimed to evaluate Go-Lean and document the actor behavior stack with contract tests. It merged into dev on December 23, 2026.",
+  "title": "PR #1388 merged · Go-Lean and actor behavior tests"
 }

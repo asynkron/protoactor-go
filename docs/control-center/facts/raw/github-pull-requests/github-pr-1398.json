@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Canvas Changes evidence for the project. Merged into dev on 2026-12-23.",
-  "title": "PR #1398 · Record Canvas Changes evidence for the project"
+  "summary": "The PR added a snapshot of canvas changes to the project’s records. It merged into dev on December 23, 2026.",
+  "title": "PR #1398 merged · Canvas changes for Dec 23, 2026 at 17:57 UTC"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1144"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1144 · Why haven't there been any updates recently"
-summary: "The question asked why the project had gone without recent updates. Open at the time of collection."
+title: "Issue #1144 · A user asked about a gap in project updates"
+summary: "The user wanted to know why there had been no recent updates to Proto.Actor for Go. The issue was still open on 2026-12-24."
 dedupe_key: "asynkron/protoactor-go/github-issues/1144"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1144 · 2025 · record 1144", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2025-20261224t135842z.json"}
 ---
 
-# Issue #1144 · Why haven't there been any updates recently
+# Issue #1144 · A user asked about a gap in project updates
 
 ## Observation
 
-The question asked why the project had gone without recent updates. Open at the time of collection.
+The user wanted to know why there had been no recent updates to Proto.Actor for Go. The issue was still open on 2026-12-24.
 
 - Status: open
 - Created at: 2025-06-17T06:34:45Z

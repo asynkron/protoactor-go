@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-449"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #449 · Select log settings through the PROTO_ACTOR_ENV environment variable"
-summary: "Select log settings through the PROTO_ACTOR_ENV environment variable. Merged into dev on 2021-04-05."
+title: "PR #449 merged · Log settings by environment"
+summary: "The PR aimed to let users choose log settings through the PROTO_ACTOR_ENV environment variable. It merged into dev on April 5, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/449"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #449 · 2021 · record 449", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #449 · Select log settings through the PROTO_ACTOR_ENV environment variable
+# PR #449 merged · Log settings by environment
 
 ## Observation
 
-Select log settings through the PROTO_ACTOR_ENV environment variable. Merged into dev on 2021-04-05.
+The PR aimed to let users choose log settings through the PROTO_ACTOR_ENV environment variable. It merged into dev on April 5, 2021.
 
 - Status: merged
 - Created at: 2021-01-12T11:18:36Z

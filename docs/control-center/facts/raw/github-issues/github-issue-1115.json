@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed passing Go contexts through actor requests so downstream actors and database operations could share deadlines and tracing data. Closed on 2026-01-16.",
-  "title": "Issue #1115 · Context propagation"
+  "summary": "The proposal would pass Go contexts along with actor requests so other actors and database operations could share the same deadline and trace. Closed on 2026-01-16.",
+  "title": "Issue #1115 · Could actor requests carry deadlines and tracing data?"
 }

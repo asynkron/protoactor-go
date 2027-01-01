@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1077"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1077 · Update github.com/stretchr/testify from 1.8.4 to 1.9.0"
-summary: "Update github.com/stretchr/testify from 1.8.4 to 1.9.0. Closed without merging on 2025-08-12. The target branch was dev."
+title: "PR #1077 closed without merging · github.com/stretchr/testify 1.9.0"
+summary: "The update from 1.8.4 to 1.9.0 targeted dev. The PR closed without merging on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1077"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1077 · 2024 · record 1077", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1077 · Update github.com/stretchr/testify from 1.8.4 to 1.9.0
+# PR #1077 closed without merging · github.com/stretchr/testify 1.9.0
 
 ## Observation
 
-Update github.com/stretchr/testify from 1.8.4 to 1.9.0. Closed without merging on 2025-08-12. The target branch was dev.
+The update from 1.8.4 to 1.9.0 targeted dev. The PR closed without merging on August 12, 2025.
 
 - Status: closed_unmerged
 - Created at: 2024-04-15T04:34:50Z

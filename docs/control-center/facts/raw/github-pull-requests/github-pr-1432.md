@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1432"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1432 · Add test-scoped event assertions with automatic subscription cleanup"
-summary: "Add test-scoped event assertions with automatic subscription cleanup. Merged into dev on 2026-12-24."
+title: "PR #1432 merged · Test event checks with automatic cleanup"
+summary: "The PR aimed to let tests check events and automatically remove the subscriptions afterward. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1432"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1432 · 2026 · record 1432", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1432 · Add test-scoped event assertions with automatic subscription cleanup
+# PR #1432 merged · Test event checks with automatic cleanup
 
 ## Observation
 
-Add test-scoped event assertions with automatic subscription cleanup. Merged into dev on 2026-12-24.
+The PR aimed to let tests check events and automatically remove the subscriptions afterward. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T07:52:12Z

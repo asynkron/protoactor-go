@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-638"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #638 · Port SeedNodeProvider"
-summary: "The request proposed porting the .NET seed node provider to support cluster membership through gossip. Closed on 2026-01-16."
+title: "Issue #638 · Could Go use seed nodes to manage cluster membership?"
+summary: "A contributor proposed bringing the .NET seed node provider to Go so nodes could share cluster membership information through gossip. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/638"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #638 · 2022 · record 638", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #638 · Port SeedNodeProvider
+# Issue #638 · Could Go use seed nodes to manage cluster membership?
 
 ## Observation
 
-The request proposed porting the .NET seed node provider to support cluster membership through gossip. Closed on 2026-01-16.
+A contributor proposed bringing the .NET seed node provider to Go so nodes could share cluster membership information through gossip. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

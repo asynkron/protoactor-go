@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-430"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #430 · Remove map iteration order assumptions from remote server tests"
-summary: "Remove map iteration order assumptions from remote server tests. Merged into dev on 2020-11-28."
+title: "PR #430 merged · Remote server tests and map ordering"
+summary: "The PR aimed to remove the assumption that a Go map returns entries in a fixed order. It merged into dev on November 28, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/430"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #430 · 2020 · record 430", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #430 · Remove map iteration order assumptions from remote server tests
+# PR #430 merged · Remote server tests and map ordering
 
 ## Observation
 
-Remove map iteration order assumptions from remote server tests. Merged into dev on 2020-11-28.
+The PR aimed to remove the assumption that a Go map returns entries in a fixed order. It merged into dev on November 28, 2020.
 
 - Status: merged
 - Created at: 2020-11-26T12:10:33Z

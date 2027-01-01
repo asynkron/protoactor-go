@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-640"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #640 · Port Gracefully Left"
-summary: "The request proposed porting support for graceful member departures. Closed on 2024-04-06."
+title: "Issue #640 · Could members leave a cluster gracefully?"
+summary: "A contributor wanted Go to support planned departures from the cluster. Closed on 2024-04-06."
 dedupe_key: "asynkron/protoactor-go/github-issues/640"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #640 · 2022 · record 640", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #640 · Port Gracefully Left
+# Issue #640 · Could members leave a cluster gracefully?
 
 ## Observation
 
-The request proposed porting support for graceful member departures. Closed on 2024-04-06.
+A contributor wanted Go to support planned departures from the cluster. Closed on 2024-04-06.
 
 - Status: closed
 - State reason: completed

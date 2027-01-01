@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how actors kept map writes safe when different goroutines handled successive calls to Receive. Closed on 2024-04-04.",
-  "title": "Issue #1039 · Goroutine safety in actor Receive calls"
+  "summary": "A user saw different goroutines handle successive calls to Receive and asked what kept their writes to the same map safe. Closed on 2024-04-04.",
+  "title": "Issue #1039 · How could different goroutines safely update an actor’s map?"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1377"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1377 · Update the project roadmap and its README references"
-summary: "Update the project roadmap and its README references. Merged into dev on 2026-12-23."
+title: "PR #1377 merged · Roadmap links in the README"
+summary: "The PR to update the project roadmap and its README references merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1377"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1377 · 2026 · record 1377", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1377 · Update the project roadmap and its README references
+# PR #1377 merged · Roadmap links in the README
 
 ## Observation
 
-Update the project roadmap and its README references. Merged into dev on 2026-12-23.
+The PR to update the project roadmap and its README references merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T08:59:21Z

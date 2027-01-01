@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1221"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1221 · Update AGENTS.md with coding guidelines"
-summary: "Update AGENTS.md with coding guidelines. Merged into dev on 2025-08-25."
+title: "PR #1221 merged · Coding guidelines in AGENTS.md"
+summary: "The PR to update AGENTS.md with coding guidelines merged into dev on August 25, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1221"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1221 · 2025 · record 1221", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1221 · Update AGENTS.md with coding guidelines
+# PR #1221 merged · Coding guidelines in AGENTS.md
 
 ## Observation
 
-Update AGENTS.md with coding guidelines. Merged into dev on 2025-08-25.
+The PR to update AGENTS.md with coding guidelines merged into dev on August 25, 2025.
 
 - Status: merged
 - Created at: 2025-08-25T06:27:54Z

@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "component": "Remote recovery and caller failure feedback",
-  "title": "Separate producing failure feedback from delivering it back after disruption",
-  "summary": "For a remote request after disruption, successful request arrival cannot establish that failure feedback can return to its caller. Combine the failure-phase decision with directional recovery evidence: observe whether the handler produces the selected failure outcome and whether the caller receives it before attributing a timeout to failure handling. This is a conditional diagnostic inference from saved historical topics, not a reproduced defect.",
-  "why": "An application author investigating a caller timeout could change error-response handling when feedback was already produced but its return direction was unproven. Separate observations let the author decide whether to investigate feedback production or delivery, while leaving unresolved causes explicit.",
-  "how": "Choose one revision, a defined disruption and explicit identities: caller B on the returning system and handler A on the surviving system. For one correlated remote request, record B-to-A request arrival, whether A produces the chosen failure outcome, and whether B observes that outcome over A-to-B before its deadline. Record membership acceptance separately where applicable. These are proposed observations; none was executed here.",
+  "component": "Remote error handling",
+  "title": "After a restart, requests may arrive while error replies cannot return",
+  "summary": "One historical report described messages arriving from a restarted system while delivery back to it failed. That raises a question for remote requests after a restart. A timeout alone cannot tell whether the handler produced an error reply or whether it reached the caller in time.",
+  "why": "If the handler already produced the error, investigating how the reply traveled back could explain more than changing how the handler reports failures.",
+  "how": "On a known version after a restart, trace one request from the returning system to a surviving node. Record whether the request arrived, whether the handler produced an error reply and whether the caller received it before its deadline.",
   "derived_from": [
     "level-1-recovery-direction-and-membership",
     "level-1-startup-request-failure-feedback"

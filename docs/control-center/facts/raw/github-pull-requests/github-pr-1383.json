@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document Kubernetes namespace configuration and index it in the feature catalog. Merged into dev on 2026-12-23.",
-  "title": "PR #1383 · Document Kubernetes namespace configuration and index it in the feature catalog"
+  "summary": "The PR aimed to document Kubernetes namespace configuration and index it in the feature catalog. It merged into dev on December 23, 2026.",
+  "title": "PR #1383 merged · Kubernetes namespace settings in the documentation"
 }

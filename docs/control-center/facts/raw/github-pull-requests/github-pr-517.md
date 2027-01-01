@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-517"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #517 · Port the Kubernetes cluster provider"
-summary: "Port the Kubernetes cluster provider. Merged into dev on 2021-11-18."
+title: "PR #517 merged · A Go version of the Kubernetes cluster provider"
+summary: "The PR to port the Kubernetes cluster provider merged into dev on November 18, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/517"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #517 · 2021 · record 517", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #517 · Port the Kubernetes cluster provider
+# PR #517 merged · A Go version of the Kubernetes cluster provider
 
 ## Observation
 
-Port the Kubernetes cluster provider. Merged into dev on 2021-11-18.
+The PR to port the Kubernetes cluster provider merged into dev on November 18, 2021.
 
 - Status: merged
 - Created at: 2021-11-15T11:20:55Z

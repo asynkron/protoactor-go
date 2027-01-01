@@ -57,6 +57,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request called for updating the remaining Go examples to use the ActorSystem API. Closed on 2022-04-15. Related PR #418 merged. Related PR #421 merged. Related PR #454 merged.",
-  "title": "Issue #413 · Update _examples folder to work with the ActorSystem api"
+  "summary": "A contributor asked to update the remaining examples in the _examples folder to show how to use ActorSystem. Closed on 2022-04-15. Related PR #418 merged. Related PR #421 merged. Related PR #454 merged.",
+  "title": "Issue #413 · Some Go examples still needed the ActorSystem API"
 }

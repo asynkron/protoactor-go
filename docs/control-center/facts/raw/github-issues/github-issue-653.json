@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a failed Kubernetes pod label update when the provider sent a single JSON Patch object instead of an array of operations. Closed on 2023-11-18. Related PR #671 merged.",
-  "title": "Issue #653 · K8S Provider is trying to do an invalid patch operation"
+  "summary": "A user reported that the provider sent a single JSON Patch object. Kubernetes expected an array of operations. Closed on 2023-11-18. Related PR #671 merged.",
+  "title": "Issue #653 · Kubernetes rejected a request to change pod labels"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Reverse the order in which child actors stop. Merged into dev on 2023-11-21.",
-  "title": "PR #935 · Reverse the order in which child actors stop"
+  "summary": "The PR to reverse the order in which child actors stop merged into dev on November 21, 2023.",
+  "title": "PR #935 merged · The order in which child actors stop"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Timer scheduling and cancellation. Merged into dev on 2026-12-23.",
-  "title": "PR #1365 · Performance audit: Timer scheduling and cancellation"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 5 files, including docs/compliance/scheduler-performance-audit.md.",
+  "title": "PR #1365 merged · Performance review of timer scheduling and cancellation"
 }

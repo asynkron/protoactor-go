@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting FutureBatch so multiple requests could share one registered future while retaining distinct request IDs. Closed on 2026-01-16.",
-  "title": "Issue #642 · Port BatchFutures and co."
+  "summary": "The proposed FutureBatch feature would let several requests share one registered object that waits for replies. Each request would keep its own ID. Closed on 2026-01-16.",
+  "title": "Issue #642 · Could several requests share one future?"
 }

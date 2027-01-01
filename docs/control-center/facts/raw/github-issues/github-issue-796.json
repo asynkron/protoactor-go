@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed updating Proto.Actor for OpenTelemetry 0.35.0 so dependent applications could upgrade their telemetry packages. Closed on 2023-01-31.",
-  "title": "Issue #796 · Update code to match new releases of opentelemetry (0.35.0)"
+  "summary": "A user requested an update to Proto.Actor so applications that depend on it could upgrade their OpenTelemetry packages. Closed on 2023-01-31.",
+  "title": "Issue #796 · Applications needed Proto.Actor support for OpenTelemetry 0.35.0"
 }

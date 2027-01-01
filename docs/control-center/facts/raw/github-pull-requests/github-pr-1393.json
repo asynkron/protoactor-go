@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Reject nil JSON messages during remote serialization and type lookup. Merged into dev on 2026-12-23.",
-  "title": "PR #1393 · Reject nil JSON messages during remote serialization and type lookup"
+  "summary": "The PR to reject nil JSON messages during serialization and type lookup merged into dev on December 23, 2026.",
+  "title": "PR #1393 merged · Nil JSON messages during remote delivery"
 }

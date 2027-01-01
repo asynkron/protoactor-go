@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1022"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1022 · Extend grain error responses with a protobuf error reason"
-summary: "Extend grain error responses with a protobuf error reason. Merged into dev on 2024-01-24."
+title: "PR #1022 merged · Error details in grain replies"
+summary: "The PR aimed to include a protobuf error reason when a grain call fails. It merged into dev on January 24, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1022"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1022 · 2024 · record 1022", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1022 · Extend grain error responses with a protobuf error reason
+# PR #1022 merged · Error details in grain replies
 
 ## Observation
 
-Extend grain error responses with a protobuf error reason. Merged into dev on 2024-01-24.
+The PR aimed to include a protobuf error reason when a grain call fails. It merged into dev on January 24, 2024.
 
 - Status: merged
 - Created at: 2024-01-19T05:57:02Z

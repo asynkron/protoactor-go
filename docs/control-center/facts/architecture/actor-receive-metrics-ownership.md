@@ -1,4 +1,10 @@
-# Proposal: evaluate actor receive metrics ownership
+---
+title: "Actor receive metrics could be separated from timeout handling"
+summary: "InvokeUserMessage mixes optional metrics with the logic that stops and restarts the receive timer. A private helper could record mailbox size before dispatch and duration afterward while ensuring each message is dispatched exactly once. A separate fix already ensures that wrapping a message leaves its timeout exemption intact."
+component: "Actor metrics"
+---
+
+# Actor receive metrics could be separated from timeout handling
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `actor.actorContext`.

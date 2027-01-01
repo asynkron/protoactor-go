@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1208"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1208 · Add Consul startup instructions"
-summary: "Add Consul startup instructions. Merged into dev on 2025-08-14."
+title: "PR #1208 merged · Consul startup instructions"
+summary: "The PR to add Consul startup instructions merged into dev on August 14, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1208"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1208 · 2025 · record 1208", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1208 · Add Consul startup instructions
+# PR #1208 merged · Consul startup instructions
 
 ## Observation
 
-Add Consul startup instructions. Merged into dev on 2025-08-14.
+The PR to add Consul startup instructions merged into dev on August 14, 2025.
 
 - Status: merged
 - Created at: 2025-08-14T16:33:06Z

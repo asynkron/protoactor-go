@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-394"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #394 · Add an automanaged cluster provider"
-summary: "Add an automanaged cluster provider. Merged into dev on 2020-11-08."
+title: "PR #394 merged · An automanaged cluster provider"
+summary: "The PR to add an automanaged cluster provider merged into dev on November 8, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/394"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #394 · 2020 · record 394", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #394 · Add an automanaged cluster provider
+# PR #394 merged · An automanaged cluster provider
 
 ## Observation
 
-Add an automanaged cluster provider. Merged into dev on 2020-11-08.
+The PR to add an automanaged cluster provider merged into dev on November 8, 2020.
 
 - Status: merged
 - Created at: 2020-08-21T15:13:57Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Generate error definitions even for files without services. Merged into dev on 2024-03-08.",
-  "title": "PR #1037 · Generate error definitions even for files without services"
+  "summary": "The PR to generate error definitions even for files without services merged into dev on March 8, 2024.",
+  "title": "PR #1037 merged · Error definitions in files without services"
 }

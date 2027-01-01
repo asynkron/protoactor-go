@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a cluster request returning both a successful response and a timeout error and proposed exiting the request loop after success. Closed on 2024-04-08.",
-  "title": "Issue #800 · Cluster Request return successful result but err is not nil"
+  "summary": "A user received a successful reply along with a timeout error. They suggested ending the request loop as soon as the reply arrives. Closed on 2024-04-08.",
+  "title": "Issue #800 · A cluster request returned a reply and a timeout error together"
 }

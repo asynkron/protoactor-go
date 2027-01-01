@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-465"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #465 · Update github.com/golang/protobuf from 1.4.3 to 1.5.2"
-summary: "Update github.com/golang/protobuf from 1.4.3 to 1.5.2. Merged into dev on 2021-04-05."
+title: "PR #465 merged · github.com/golang/protobuf 1.5.2"
+summary: "The update from 1.4.3 to 1.5.2 merged into dev on April 5, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/465"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #465 · 2021 · record 465", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #465 · Update github.com/golang/protobuf from 1.4.3 to 1.5.2
+# PR #465 merged · github.com/golang/protobuf 1.5.2
 
 ## Observation
 
-Update github.com/golang/protobuf from 1.4.3 to 1.5.2. Merged into dev on 2021-04-05.
+The update from 1.4.3 to 1.5.2 merged into dev on April 5, 2021.
 
 - Status: merged
 - Created at: 2021-03-30T04:14:07Z

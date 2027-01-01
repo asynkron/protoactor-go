@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1419"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1419 · Update k8s.io/apimachinery from 0.34.2 to 0.38.0"
-summary: "Update k8s.io/apimachinery from 0.34.2 to 0.38.0. Open against dev at the time of collection."
+title: "PR #1419 was open · k8s.io/apimachinery 0.38.0"
+summary: "The update from 0.34.2 to 0.38.0 targeted dev. The PR was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1419"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1419 · 2026 · record 1419", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1419 · Update k8s.io/apimachinery from 0.34.2 to 0.38.0
+# PR #1419 was open · k8s.io/apimachinery 0.38.0
 
 ## Observation
 
-Update k8s.io/apimachinery from 0.34.2 to 0.38.0. Open against dev at the time of collection.
+The update from 0.34.2 to 0.38.0 targeted dev. The PR was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T04:02:10Z

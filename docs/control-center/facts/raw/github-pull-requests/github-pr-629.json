@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Improve names in bounded and unbounded actor mailboxes. Merged into dev on 2022-04-14.",
-  "title": "PR #629 · Improve names in bounded and unbounded actor mailboxes"
+  "summary": "The PR to improve names in bounded and unbounded actor mailboxes merged into dev on April 14, 2022.",
+  "title": "PR #629 merged · Clearer names in actor mailboxes"
 }

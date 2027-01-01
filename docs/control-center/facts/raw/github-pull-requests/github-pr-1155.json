@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add round-robin group router tests. Merged into dev on 2025-08-11.",
-  "title": "PR #1155 · Add round-robin group router tests"
+  "summary": "The PR to add round-robin group router tests merged into dev on August 11, 2025.",
+  "title": "PR #1155 merged · Tests for round-robin group routers"
 }

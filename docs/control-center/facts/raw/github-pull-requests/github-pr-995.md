@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-995"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #995 · Handle stopping and stopped messages in the gossip actor"
-summary: "Handle stopping and stopped messages in the gossip actor. Merged into dev on 2023-12-19."
+title: "PR #995 merged · Shutdown messages in the gossip actor"
+summary: "The PR aimed to handle both Stopping and Stopped messages in the gossip actor. It merged into dev on December 19, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/995"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #995 · 2023 · record 995", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #995 · Handle stopping and stopped messages in the gossip actor
+# PR #995 merged · Shutdown messages in the gossip actor
 
 ## Observation
 
-Handle stopping and stopped messages in the gossip actor. Merged into dev on 2023-12-19.
+The PR aimed to handle both Stopping and Stopped messages in the gossip actor. It merged into dev on December 19, 2023.
 
 - Status: merged
 - Created at: 2023-12-19T13:56:10Z

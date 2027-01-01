@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed waiting for gossip consensus on cluster topology before identity lookups decided when to hand over or stop local actors. Closed on 2026-01-16.",
-  "title": "Issue #637 · Await consensus on topology in identity lookup"
+  "summary": "The proposal would wait until nodes agreed on the cluster layout through gossip before deciding whether to transfer or stop local actors. Closed on 2026-01-16.",
+  "title": "Issue #637 · Should nodes agree on cluster membership before moving actors?"
 }

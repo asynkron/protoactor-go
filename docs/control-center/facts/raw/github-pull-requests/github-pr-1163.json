@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Instrument core actor metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1163 · Instrument core actor metrics"
+  "summary": "The PR to instrument core actor metrics merged into dev on August 12, 2025.",
+  "title": "PR #1163 merged · Core actor metrics"
 }

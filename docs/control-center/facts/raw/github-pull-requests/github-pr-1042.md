@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1042"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1042 · Skip caching a nil PID after cluster identity lookup"
-summary: "Skip caching a nil PID after cluster identity lookup. Merged into dev on 2024-03-22."
+title: "PR #1042 merged · A cache check for missing actor IDs"
+summary: "The PR aimed to skip caching a nil PID when cluster identity lookup returns no actor. It merged into dev on March 22, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1042"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1042 · 2024 · record 1042", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1042 · Skip caching a nil PID after cluster identity lookup
+# PR #1042 merged · A cache check for missing actor IDs
 
 ## Observation
 
-Skip caching a nil PID after cluster identity lookup. Merged into dev on 2024-03-22.
+The PR aimed to skip caching a nil PID when cluster identity lookup returns no actor. It merged into dev on March 22, 2024.
 
 - Status: merged
 - Created at: 2024-03-22T02:02:52Z

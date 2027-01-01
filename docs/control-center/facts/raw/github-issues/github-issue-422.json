@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked whether a C# example showed how to use the grain code generator with a cluster. Closed on 2020-11-10.",
-  "title": "Issue #422 · Cluster example for the grain generator"
+  "summary": "A user wanted an example showing how to use the grain code generator with a cluster in C#. Closed on 2020-11-10.",
+  "title": "Issue #422 · Was there a C# example of generating code for a cluster?"
 }

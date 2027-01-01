@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-414"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #414 · Remove all left over \"Tell\" code/comments and replace with Send"
-summary: "The request called for replacing remaining references to Tell with Send in code and comments. Closed on 2020-11-08."
+title: "Issue #414 · A request to replace remaining uses of Tell with Send"
+summary: "The request covered both calls in the code and references in comments. Closed on 2020-11-08."
 dedupe_key: "asynkron/protoactor-go/github-issues/414"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #414 · 2020 · record 414", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #414 · Remove all left over "Tell" code/comments and replace with Send
+# Issue #414 · A request to replace remaining uses of Tell with Send
 
 ## Observation
 
-The request called for replacing remaining references to Tell with Send in code and comments. Closed on 2020-11-08.
+The request covered both calls in the code and references in comments. Closed on 2020-11-08.
 
 - Status: closed
 - State reason: completed

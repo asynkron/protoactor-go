@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Allow cluster provider loggers to be configured. Merged into dev on 2021-11-18. Related issue #519.",
-  "title": "PR #520 · Allow cluster provider loggers to be configured"
+  "summary": "The PR to allow cluster provider loggers to be configured merged into dev on November 18, 2021. GitHub linked the PR to issue #519.",
+  "title": "PR #520 merged · Configurable logging for cluster providers"
 }

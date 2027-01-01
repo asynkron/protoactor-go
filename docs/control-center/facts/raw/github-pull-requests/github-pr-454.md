@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-454"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #454 · Update cluster broadcast example"
-summary: "Update cluster broadcast example. Merged into dev on 2021-01-22. Related issue #413."
+title: "PR #454 merged · A revised cluster broadcast example"
+summary: "The PR to update cluster broadcast example merged into dev on January 22, 2021. GitHub linked the PR to issue #413."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/454"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #454 · 2021 · record 454", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #454 · Update cluster broadcast example
+# PR #454 merged · A revised cluster broadcast example
 
 ## Observation
 
-Update cluster broadcast example. Merged into dev on 2021-01-22. Related issue #413.
+The PR to update cluster broadcast example merged into dev on January 22, 2021. GitHub linked the PR to issue #413.
 
 - Status: merged
 - Created at: 2021-01-22T16:51:41Z

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-799"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #799 · When adding nodes, actors with the same id may be activated in multiple places"
-summary: "The report described actors with the same identity sometimes becoming active on two nodes after a new node joined the cluster. Closed on 2024-04-06."
+title: "Issue #799 · Adding a node could leave the same actor active on two nodes"
+summary: "A user reported that after a new node joined the cluster, two nodes sometimes activated actors with the same identity. Closed on 2024-04-06."
 dedupe_key: "asynkron/protoactor-go/github-issues/799"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #799 · 2023 · record 799", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #799 · When adding nodes, actors with the same id may be activated in multiple places
+# Issue #799 · Adding a node could leave the same actor active on two nodes
 
 ## Observation
 
-The report described actors with the same identity sometimes becoming active on two nodes after a new node joined the cluster. Closed on 2024-04-06.
+A user reported that after a new node joined the cluster, two nodes sometimes activated actors with the same identity. Closed on 2024-04-06.
 
 - Status: closed
 - State reason: completed

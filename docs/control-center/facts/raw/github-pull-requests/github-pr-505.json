@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct Go package names in the grain generators. Merged into dev on 2021-08-15.",
-  "title": "PR #505 · Correct Go package names in the grain generators"
+  "summary": "The PR to correct Go package names in the grain generators merged into dev on August 15, 2021.",
+  "title": "PR #505 merged · Go package names in generated grain code"
 }

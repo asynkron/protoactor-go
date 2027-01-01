@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a nil pointer panic in the placement actor during shutdown of a cluster using a consistent hash router pool. Closed on 2026-12-23. Related PR #1355 merged.",
-  "title": "Issue #1142 · router.NewConsistentHashPool has error occurred while closing"
+  "summary": "A user reported a nil pointer panic in the actor that handles placement when the cluster shut down. Closed on 2026-12-23. Related PR #1355 merged.",
+  "title": "Issue #1142 · A cluster using a consistent hash router pool panicked during shutdown"
 }

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said the SSL example lacked the node packages it referenced. Closed on 2026-01-16.",
-  "title": "Issue #461 · SSL example is missing nodes package"
+  "summary": "A user reported that the node packages the SSL example depended on were missing. Closed on 2026-01-16.",
+  "title": "Issue #461 · The SSL example referenced missing packages"
 }

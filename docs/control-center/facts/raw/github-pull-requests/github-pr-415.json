@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Migrate example programs to the ActorSystem API. Merged into dev on 2020-11-08.",
-  "title": "PR #415 · Migrate example programs to the ActorSystem API"
+  "summary": "The PR to migrate example programs to the ActorSystem API merged into dev on November 8, 2020.",
+  "title": "PR #415 merged · Example programs using ActorSystem"
 }

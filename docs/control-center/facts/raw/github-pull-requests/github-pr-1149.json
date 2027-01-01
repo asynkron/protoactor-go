@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Modernize workflows and update Go version. Merged into dev on 2025-08-09.",
-  "title": "PR #1149 · Modernize workflows and update Go version"
+  "summary": "The PR to update the build workflows and the Go version merged into dev on August 9, 2025.",
+  "title": "PR #1149 merged · Go and workflow updates"
 }

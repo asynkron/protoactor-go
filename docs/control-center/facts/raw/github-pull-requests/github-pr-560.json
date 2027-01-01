@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Implement cluster gossip. Merged into dev on 2022-02-19.",
-  "title": "PR #560 · Implement cluster gossip"
+  "summary": "The PR aimed to implement the gossip protocol that lets cluster members share information. It merged into dev on February 19, 2022.",
+  "title": "PR #560 merged · Gossip between cluster members"
 }

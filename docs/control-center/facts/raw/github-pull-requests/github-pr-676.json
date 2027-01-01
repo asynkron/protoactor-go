@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Throttle verbose debug logs from cluster gossip. Merged into dev on 2022-05-28.",
-  "title": "PR #676 · Throttle verbose debug logs from cluster gossip"
+  "summary": "The PR to limit how often cluster gossip writes verbose debug messages merged into dev on May 28, 2022.",
+  "title": "PR #676 merged · Rate limits for gossip logs"
 }

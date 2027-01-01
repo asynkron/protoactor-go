@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Retain test results from coverage runs. Merged into dev on 2026-12-24.",
-  "title": "PR #1417 · Retain test results from coverage runs"
+  "summary": "The PR to retain test results from coverage runs merged into dev on December 24, 2026.",
+  "title": "PR #1417 merged · Test results from coverage runs"
 }

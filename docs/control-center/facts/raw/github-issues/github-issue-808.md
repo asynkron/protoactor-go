@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-808"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #808 · Protobuf compatibility in persistence"
-summary: "The request proposed a protobuf update for persistence after a Message passed to PersistEvent failed to satisfy the protoreflect.ProtoMessage interface. Closed on 2023-02-21. Related PR #809 merged."
+title: "Issue #808 · PersistEvent couldn’t accept a protobuf message"
+summary: "A user asked for a protobuf update after a message passed to PersistEvent failed to meet the requirements of protoreflect.ProtoMessage. Closed on 2023-02-21. Related PR #809 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/808"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #808 · 2023 · record 808", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #808 · Protobuf compatibility in persistence
+# Issue #808 · PersistEvent couldn’t accept a protobuf message
 
 ## Observation
 
-The request proposed a protobuf update for persistence after a Message passed to PersistEvent failed to satisfy the protoreflect.ProtoMessage interface. Closed on 2023-02-21. Related PR #809 merged.
+A user asked for a protobuf update after a message passed to PersistEvent failed to meet the requirements of protoreflect.ProtoMessage. Closed on 2023-02-21. Related PR #809 merged.
 
 - Status: closed
 - State reason: completed

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1154"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1154 · Add remote kinds registration tests"
-summary: "Add remote kinds registration tests. Merged into dev on 2025-08-11."
+title: "PR #1154 merged · Tests for registering remote actor kinds"
+summary: "The PR to add remote kinds registration tests merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1154"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1154 · 2025 · record 1154", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1154 · Add remote kinds registration tests
+# PR #1154 merged · Tests for registering remote actor kinds
 
 ## Observation
 
-Add remote kinds registration tests. Merged into dev on 2025-08-11.
+The PR to add remote kinds registration tests merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T16:58:53Z

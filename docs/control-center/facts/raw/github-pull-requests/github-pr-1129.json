@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use maps.Equal instead of reflect.DeepEqual. Merged into dev on 2025-08-09.",
-  "title": "PR #1129 · Use maps.Equal instead of reflect.DeepEqual"
+  "summary": "The PR to use maps.Equal instead of reflect.DeepEqual merged into dev on August 9, 2025.",
+  "title": "PR #1129 merged · A simpler way to compare maps"
 }

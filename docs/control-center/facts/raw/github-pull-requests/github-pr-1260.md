@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1260"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1260 · Update github.com/Workiva/go-datastructures from 1.1.6 to 1.1.7"
-summary: "Update github.com/Workiva/go-datastructures from 1.1.6 to 1.1.7. Merged into dev on 2026-01-18."
+title: "PR #1260 merged · github.com/Workiva/go-datastructures 1.1.7"
+summary: "The update from 1.1.6 to 1.1.7 merged into dev on January 18, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1260"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1260 · 2025 · record 1260", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1260 · Update github.com/Workiva/go-datastructures from 1.1.6 to 1.1.7
+# PR #1260 merged · github.com/Workiva/go-datastructures 1.1.7
 
 ## Observation
 
-Update github.com/Workiva/go-datastructures from 1.1.6 to 1.1.7. Merged into dev on 2026-01-18.
+The update from 1.1.6 to 1.1.7 merged into dev on January 18, 2026.
 
 - Status: merged
 - Created at: 2025-11-03T04:02:36Z

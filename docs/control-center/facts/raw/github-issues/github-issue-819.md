@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-819"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #819 · Documentation for examples and benchmarks"
-summary: "The request proposed adding README files explaining how to run examples, understand their behavior and capture output, with priority given to benchmarks. Closed on 2026-01-16."
+title: "Issue #819 · A contributor requested instructions for running the benchmarks"
+summary: "The proposal called for a README for each example, starting with the benchmarks. It would explain how to run the example, what to expect and how to capture the output. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/819"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #819 · 2023 · record 819", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #819 · Documentation for examples and benchmarks
+# Issue #819 · A contributor requested instructions for running the benchmarks
 
 ## Observation
 
-The request proposed adding README files explaining how to run examples, understand their behavior and capture output, with priority given to benchmarks. Closed on 2026-01-16.
+The proposal called for a README for each example, starting with the benchmarks. It would explain how to run the example, what to expect and how to capture the output. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust OpenTelemetry dependencies and update affected examples and build files. Closed without merging on 2022-03-29. The target branch was dev.",
-  "title": "PR #590 · Adjust OpenTelemetry dependencies and update affected examples and build files"
+  "summary": "The PR aimed to adjust OpenTelemetry dependencies and update affected examples and build files. It targeted dev and closed without merging on March 29, 2022.",
+  "title": "PR #590 closed without merging · OpenTelemetry dependencies in examples and builds"
 }

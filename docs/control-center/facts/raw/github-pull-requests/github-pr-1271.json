@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast. Merged into dev on 2026-01-16.",
-  "title": "PR #1271 · Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast"
+  "summary": "The update from 0.42.0 to 0.45.0 merged into dev on January 16, 2026. The change affected /examples/cluster-broadcast.",
+  "title": "PR #1271 merged · golang.org/x/crypto 0.45.0 in cluster-broadcast"
 }

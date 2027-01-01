@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1040"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1040 · Add key enumeration to cluster storage and update subscriber removal logging"
-summary: "Add key enumeration to cluster storage and update subscriber removal logging. Closed without merging on 2024-03-18. The target branch was dev."
+title: "PR #1040 closed without merging · Cluster storage keys and subscriber logs"
+summary: "The PR aimed to let callers list cluster storage keys and adjust logging when subscribers are removed. It targeted dev and closed without merging on March 18, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1040"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1040 · 2024 · record 1040", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1040 · Add key enumeration to cluster storage and update subscriber removal logging
+# PR #1040 closed without merging · Cluster storage keys and subscriber logs
 
 ## Observation
 
-Add key enumeration to cluster storage and update subscriber removal logging. Closed without merging on 2024-03-18. The target branch was dev.
+The PR aimed to let callers list cluster storage keys and adjust logging when subscribers are removed. It targeted dev and closed without merging on March 18, 2024.
 
 - Status: closed_unmerged
 - Created at: 2024-03-18T08:34:37Z

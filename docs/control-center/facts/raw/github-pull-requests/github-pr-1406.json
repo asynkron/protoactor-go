@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Propagate OpenTelemetry traces through message headers and prevent shutdown span leaks. Merged into dev on 2026-12-23.",
-  "title": "PR #1406 · Propagate OpenTelemetry traces through message headers and prevent shutdown span leaks"
+  "summary": "The PR aimed to carry OpenTelemetry traces in message headers and prevent spans from staying open during shutdown. It merged into dev on December 23, 2026.",
+  "title": "PR #1406 merged · Trace headers and cleanup during shutdown"
 }

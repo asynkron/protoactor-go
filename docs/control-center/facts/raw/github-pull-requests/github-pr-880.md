@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-880"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #880 · Address a race in the event stream"
-summary: "Address a race in the event stream. Merged into dev on 2023-08-12."
+title: "PR #880 merged · Concurrent access in the event stream"
+summary: "The PR to address a race in the event stream merged into dev on August 12, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/880"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #880 · 2023 · record 880", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #880 · Address a race in the event stream
+# PR #880 merged · Concurrent access in the event stream
 
 ## Observation
 
-Address a race in the event stream. Merged into dev on 2023-08-12.
+The PR to address a race in the event stream merged into dev on August 12, 2023.
 
 - Status: merged
 - Created at: 2023-08-09T13:37:27Z

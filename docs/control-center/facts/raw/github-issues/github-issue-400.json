@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a load test in which a round-robin pool of five workers counted fewer than one million items after one million sends. Closed on 2020-10-07.",
-  "title": "Issue #400 · Messages are lost when doing load testing on simple actor"
+  "summary": "A load test sent one million messages to five workers in turn. The workers counted fewer than one million items. Closed on 2020-10-07.",
+  "title": "Issue #400 · Five workers counted fewer messages than the load test sent"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-534"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #534 · Preserve monitor errors in the automanaged cluster provider"
-summary: "Preserve monitor errors in the automanaged cluster provider. Merged into dev on 2021-12-09."
+title: "PR #534 merged · Lost errors from cluster monitoring"
+summary: "The PR to preserve errors from the automanaged cluster provider’s monitor merged into dev on December 9, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/534"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #534 · 2021 · record 534", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #534 · Preserve monitor errors in the automanaged cluster provider
+# PR #534 merged · Lost errors from cluster monitoring
 
 ## Observation
 
-Preserve monitor errors in the automanaged cluster provider. Merged into dev on 2021-12-09.
+The PR to preserve errors from the automanaged cluster provider’s monitor merged into dev on December 9, 2021.
 
 - Status: merged
 - Created at: 2021-12-09T07:16:32Z

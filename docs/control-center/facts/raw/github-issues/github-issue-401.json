@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described intermittent, sustained 100% CPU usage when about 2,000 actors used SendRepeatedly at one-minute intervals. Closed on 2020-11-11.",
-  "title": "Issue #401 · scheduler 100% CPU usage"
+  "summary": "A user scheduled messages once a minute with SendRepeatedly for about 2,000 actors. CPU usage sometimes reached 100% and stayed there. Closed on 2020-11-11.",
+  "title": "Issue #401 · Scheduling messages for 2,000 actors sometimes kept CPU at 100%"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1011"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1011 · subscriber may block PubSubMemberDeliveryActor"
-summary: "The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor. Closed on 2026-01-16."
+title: "Issue #1011 · One slow subscriber could delay the next message batch"
+summary: "A user reported that when one subscriber was slow, PubSubMemberDeliveryActor could take longer to send the next batch. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1011"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1011 · 2023 · record 1011", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #1011 · subscriber may block PubSubMemberDeliveryActor
+# Issue #1011 · One slow subscriber could delay the next message batch
 
 ## Observation
 
-The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor. Closed on 2026-01-16.
+A user reported that when one subscriber was slow, PubSubMemberDeliveryActor could take longer to send the next batch. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

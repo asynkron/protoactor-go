@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add a generic cluster consensus check builder. Merged into dev on 2025-08-25.",
-  "title": "PR #1232 · Add a generic cluster consensus check builder"
+  "summary": "The PR to add a generic cluster consensus check builder merged into dev on August 25, 2025.",
+  "title": "PR #1232 merged · A builder for cluster consensus checks"
 }

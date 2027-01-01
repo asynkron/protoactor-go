@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct the Slack invitation in the README. Merged into dev on 2020-12-28.",
-  "title": "PR #437 · Correct the Slack invitation in the README"
+  "summary": "The PR to correct the Slack invitation in the README merged into dev on December 28, 2020.",
+  "title": "PR #437 merged · The Slack invitation in the README"
 }

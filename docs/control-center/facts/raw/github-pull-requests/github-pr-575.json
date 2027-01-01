@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix closure capture in the cluster gossiper. Merged into dev on 2022-03-28.",
-  "title": "PR #575 · Fix closure capture in the cluster gossiper"
+  "summary": "The PR aimed to fix how a function in the cluster gossiper captured a variable. It merged into dev on March 28, 2022.",
+  "title": "PR #575 merged · Variables captured by cluster gossip code"
 }

@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Replace the cluster partition implementation. Merged into dev on 2020-12-25. Related issue #409.",
-  "title": "PR #435 · Replace the cluster partition implementation"
+  "summary": "The PR to replace the cluster partition implementation merged into dev on December 25, 2020. GitHub linked the PR to issue #409.",
+  "title": "PR #435 merged · A replacement for cluster partitioning"
 }

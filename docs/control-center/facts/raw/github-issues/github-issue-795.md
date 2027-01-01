@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-795"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #795 · The actor is deadlocked in some cases"
-summary: "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy. Closed on 2023-02-02."
+title: "Issue #795 · A callback between two actors caused a deadlock"
+summary: "A user reported a deadlock when one actor called back into the actor waiting for its reply. They asked whether an actor can handle another call while waiting. Closed on 2023-02-02."
 dedupe_key: "asynkron/protoactor-go/github-issues/795"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #795 · 2023 · record 795", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #795 · The actor is deadlocked in some cases
+# Issue #795 · A callback between two actors caused a deadlock
 
 ## Observation
 
-The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy. Closed on 2023-02-02.
+A user reported a deadlock when one actor called back into the actor waiting for its reply. They asked whether an actor can handle another call while waiting. Closed on 2023-02-02.
 
 - Status: closed
 - State reason: completed

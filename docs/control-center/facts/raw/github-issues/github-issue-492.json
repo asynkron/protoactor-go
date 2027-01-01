@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked about long-term support for Go, compatibility with the .NET implementation, Go documentation and Asynkron's role in the project. Closed on 2021-06-12.",
-  "title": "Issue #492 · Protoactor Go project positioning and future plans?"
+  "summary": "A user asked about ongoing support for Go, compatibility with .NET, documentation for Go users and Asynkron’s role in the project. Closed on 2021-06-12.",
+  "title": "Issue #492 · What support could Go users expect in the long term?"
 }

@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Unchanged retained error totals conceal different log scope composition",
-  "summary": "Both retained log samples contain three errors, but their observed error scopes are disjoint: webui/chat earlier and cloudmcp/telemetry later. Diagnose by instrumentation scope before interpreting the unchanged total; truncated changing samples cannot establish error migration, resolution or cause.",
-  "why": "An unchanged count of three errors could send investigators back to the web interface and chat. The later sample instead records errors in the agent’s cloud tools and telemetry.",
-  "how": "Group errors by the component that logged them. Compare equivalent workloads on known versions, check for missing log entries and match each error to its trace before deciding whether the same failure recurred.",
-  "component": "OTel logs",
+  "title": "The error count stayed at three, but the labels on the errors changed",
+  "summary": "The December 24, 2026 log sample had two errors under webui and one under chat. The next day’s sample had two under telemetry and one under cloudmcp. Both 30-minute samples were incomplete, and those labels alone cannot identify the failing component.",
+  "why": "The equal totals could send investigators back to the web interface and chat. The samples lack the error details and workload data needed to tell whether earlier failures recurred or cleared.",
+  "how": "Group errors by their logging labels and match each to a trace to identify where it occurred. Compare similar workloads on known versions and check for missing entries before concluding that a failure recurred.",
+  "component": "Error logs",
   "derived_from": [
     "otel-logs-20261224t220202z",
     "otel-logs-20261225t125217z"

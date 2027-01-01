@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-951"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #951 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-channels"
-summary: "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-channels. Merged into dev on 2023-11-23."
+title: "PR #951 merged · golang.org/x/net 0.17.0 in remote-channels"
+summary: "The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-channels."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/951"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #951 · 2023 · record 951", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #951 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-channels
+# PR #951 merged · golang.org/x/net 0.17.0 in remote-channels
 
 ## Observation
 
-Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-channels. Merged into dev on 2023-11-23.
+The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-channels.
 
 - Status: merged
 - Created at: 2023-11-23T17:53:13Z

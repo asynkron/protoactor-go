@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-490"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #490 · Upgrade to etcd/v3"
-summary: "Upgrade to etcd/v3. Merged into dev on 2021-08-14."
+title: "PR #490 merged · The switch to etcd v3"
+summary: "The PR to upgrade to etcd/v3 merged into dev on August 14, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/490"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #490 · 2021 · record 490", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #490 · Upgrade to etcd/v3
+# PR #490 merged · The switch to etcd v3
 
 ## Observation
 
-Upgrade to etcd/v3. Merged into dev on 2021-08-14.
+The PR to upgrade to etcd/v3 merged into dev on August 14, 2021.
 
 - Status: merged
 - Created at: 2021-05-17T06:39:19Z

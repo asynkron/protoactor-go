@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Collect correlated OpenTelemetry traces and logs from benchmark apps. Merged into dev on 2026-12-24.",
-  "title": "PR #1442 · Collect correlated OpenTelemetry traces and logs from benchmark apps"
+  "summary": "The PR to link OpenTelemetry traces and logs from benchmark applications merged into dev on December 24, 2026.",
+  "title": "PR #1442 merged · Traces and logs from benchmark apps"
 }

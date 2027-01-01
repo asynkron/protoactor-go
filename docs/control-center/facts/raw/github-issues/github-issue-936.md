@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-936"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #936 · Go 1.21 slog"
-summary: "The proposal called for adopting the slog package introduced in Go 1.21 and asked how to configure the default logger. Closed on 2023-11-23."
+title: "Issue #936 · A contributor proposed using Go’s built-in slog logger"
+summary: "The proposal would adopt the slog package introduced in Go 1.21. The contributor also asked how to configure the default logger. Closed on 2023-11-23."
 dedupe_key: "asynkron/protoactor-go/github-issues/936"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #936 · 2023 · record 936", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #936 · Go 1.21 slog
+# Issue #936 · A contributor proposed using Go’s built-in slog logger
 
 ## Observation
 
-The proposal called for adopting the slog package introduced in Go 1.21 and asked how to configure the default logger. Closed on 2023-11-23.
+The proposal would adopt the slog package introduced in Go 1.21. The contributor also asked how to configure the default logger. Closed on 2023-11-23.
 
 - Status: closed
 - State reason: completed

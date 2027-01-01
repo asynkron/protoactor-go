@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add MaxRetryCount field to remote config. Merged into dev on 2022-10-02.",
-  "title": "PR #707 · Add MaxRetryCount field to remote config"
+  "summary": "The PR to add MaxRetryCount to the remote configuration merged into dev on October 2, 2022.",
+  "title": "PR #707 merged · A retry limit for remote calls"
 }

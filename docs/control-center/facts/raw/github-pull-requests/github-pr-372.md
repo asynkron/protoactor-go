@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-372"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #372 · Synchronize the fork with upstream actor, cluster and example changes"
-summary: "Synchronize the fork with upstream actor, cluster and example changes. Closed without merging on 2020-01-23. The target branch was dev."
+title: "PR #372 closed without merging · Upstream changes for the fork"
+summary: "The PR aimed to synchronize the fork with upstream actor, cluster and example changes. It targeted dev and closed without merging on January 23, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/372"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #372 · 2020 · record 372", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #372 · Synchronize the fork with upstream actor, cluster and example changes
+# PR #372 closed without merging · Upstream changes for the fork
 
 ## Observation
 
-Synchronize the fork with upstream actor, cluster and example changes. Closed without merging on 2020-01-23. The target branch was dev.
+The PR aimed to synchronize the fork with upstream actor, cluster and example changes. It targeted dev and closed without merging on January 23, 2020.
 
 - Status: closed_unmerged
 - Created at: 2020-01-23T22:20:27Z

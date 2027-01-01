@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1053"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1053 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/router-demo"
-summary: "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/router-demo. Merged into dev on 2024-04-12."
+title: "PR #1053 merged · google.golang.org/protobuf 1.33.0 in router-demo"
+summary: "The update from 1.31.0 to 1.33.0 merged into dev on April 12, 2024. The change affected /examples/router-demo."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1053"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1053 · 2024 · record 1053", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1053 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/router-demo
+# PR #1053 merged · google.golang.org/protobuf 1.33.0 in router-demo
 
 ## Observation
 
-Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/router-demo. Merged into dev on 2024-04-12.
+The update from 1.31.0 to 1.33.0 merged into dev on April 12, 2024. The change affected /examples/router-demo.
 
 - Status: merged
 - Created at: 2024-04-12T17:18:33Z

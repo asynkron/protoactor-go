@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1210"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1210 · Upgrade Go to 1.25 and update dependencies"
-summary: "Upgrade Go to 1.25 and update dependencies. Merged into dev on 2025-08-16."
+title: "PR #1210 merged · Go 1.25 and dependency updates"
+summary: "The PR to upgrade Go to 1.25 and update dependencies merged into dev on August 16, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1210"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1210 · 2025 · record 1210", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1210 · Upgrade Go to 1.25 and update dependencies
+# PR #1210 merged · Go 1.25 and dependency updates
 
 ## Observation
 
-Upgrade Go to 1.25 and update dependencies. Merged into dev on 2025-08-16.
+The PR to upgrade Go to 1.25 and update dependencies merged into dev on August 16, 2025.
 
 - Status: merged
 - Created at: 2025-08-15T20:19:13Z

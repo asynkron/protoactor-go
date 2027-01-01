@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address etcd cluster rejoining after connectivity returns. Merged into dev on 2026-12-23. Related issue #1133.",
-  "title": "PR #1405 · Address etcd cluster rejoining after connectivity returns"
+  "summary": "The PR aimed to address how a node rejoins a cluster after connectivity returns when it uses etcd for discovery. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1133.",
+  "title": "PR #1405 merged · Rejoining an etcd cluster after a disconnect"
 }

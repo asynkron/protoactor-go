@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Enable cluster Get test. Merged into dev on 2025-08-09.",
-  "title": "PR #1151 · Enable cluster Get test"
+  "summary": "The PR to enable cluster Get test merged into dev on August 9, 2025.",
+  "title": "PR #1151 merged · The cluster Get test"
 }

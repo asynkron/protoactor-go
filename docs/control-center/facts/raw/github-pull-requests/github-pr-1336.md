@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1336"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1336 · Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks"
-summary: "Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks. Merged into dev on 2026-12-20."
+title: "PR #1336 merged · Propagating actor settings and closing spans"
+summary: "The PR aimed to prevent repeated changes to Props in the propagator and close leaked OpenTelemetry and OpenTracing spans. It merged into dev on December 20, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1336"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1336 · 2026 · record 1336", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1336 · Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks
+# PR #1336 merged · Propagating actor settings and closing spans
 
 ## Observation
 
-Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks. Merged into dev on 2026-12-20.
+The PR aimed to prevent repeated changes to Props in the propagator and close leaked OpenTelemetry and OpenTracing spans. It merged into dev on December 20, 2026.
 
 - Status: merged
 - Created at: 2026-12-15T12:04:03Z

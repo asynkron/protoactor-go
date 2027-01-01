@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether a parent grain could supervise child grains on the same node and stop them when it shut down. Closed on 2023-11-18.",
-  "title": "Issue #903 · Grain parent child supervision"
+  "summary": "A user asked whether a parent grain could supervise child grains on the same node and stop them all when the parent stopped. Closed on 2023-11-18.",
+  "title": "Issue #903 · Could a parent grain stop its children when it shuts down?"
 }

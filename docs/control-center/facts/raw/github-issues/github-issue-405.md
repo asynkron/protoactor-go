@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-405"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #405 · Process exits from generated grain logging"
-summary: "The issue questioned the use of log.Fatalf in generated grain code because it could terminate the entire process and all its actors. Closed on 2021-01-08."
+title: "Issue #405 · Generated logging code could stop every actor in the process"
+summary: "A user questioned why the generated code for virtual actors called log.Fatalf. That call could exit the entire process. Closed on 2021-01-08."
 dedupe_key: "asynkron/protoactor-go/github-issues/405"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #405 · 2020 · record 405", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #405 · Process exits from generated grain logging
+# Issue #405 · Generated logging code could stop every actor in the process
 
 ## Observation
 
-The issue questioned the use of log.Fatalf in generated grain code because it could terminate the entire process and all its actors. Closed on 2021-01-08.
+A user questioned why the generated code for virtual actors called log.Fatalf. That call could exit the entire process. Closed on 2021-01-08.
 
 - Status: closed
 - State reason: completed

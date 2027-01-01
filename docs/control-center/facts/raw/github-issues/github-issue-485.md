@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-485"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #485 · Port DefaultClusterContext"
-summary: "The request proposed porting DefaultClusterContext to Go as part of the cluster identity lookup work. Closed on 2022-04-03."
+title: "Issue #485 · A request to bring DefaultClusterContext to Go"
+summary: "The proposed change was part of the work to let Go applications find actors by identity in a cluster. Closed on 2022-04-03."
 dedupe_key: "asynkron/protoactor-go/github-issues/485"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #485 · 2021 · record 485", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #485 · Port DefaultClusterContext
+# Issue #485 · A request to bring DefaultClusterContext to Go
 
 ## Observation
 
-The request proposed porting DefaultClusterContext to Go as part of the cluster identity lookup work. Closed on 2022-04-03.
+The proposed change was part of the work to let Go applications find actors by identity in a cluster. Closed on 2022-04-03.
 
 - Status: closed
 - State reason: completed

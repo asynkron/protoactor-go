@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1379"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1379 · Validate remote batches and envelopes before endpoint reader lookups"
-summary: "Validate remote batches and envelopes before endpoint reader lookups. Merged into dev on 2026-12-23."
+title: "PR #1379 merged · Remote batch checks before endpoint lookups"
+summary: "The PR to validate remote batches and envelopes before endpoint reader lookups merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1379"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1379 · 2026 · record 1379", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1379 · Validate remote batches and envelopes before endpoint reader lookups
+# PR #1379 merged · Remote batch checks before endpoint lookups
 
 ## Observation
 
-Validate remote batches and envelopes before endpoint reader lookups. Merged into dev on 2026-12-23.
+The PR to validate remote batches and envelopes before endpoint reader lookups merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T09:15:40Z

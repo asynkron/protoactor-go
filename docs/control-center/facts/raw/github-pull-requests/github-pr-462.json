@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/golang/protobuf from 1.4.3 to 1.5.1. Closed without merging on 2021-03-30. The target branch was dev.",
-  "title": "PR #462 · Update github.com/golang/protobuf from 1.4.3 to 1.5.1"
+  "summary": "The update from 1.4.3 to 1.5.1 targeted dev. The PR closed without merging on March 30, 2021.",
+  "title": "PR #462 closed without merging · github.com/golang/protobuf 1.5.1"
 }

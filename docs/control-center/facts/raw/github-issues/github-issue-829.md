@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-829"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #829 · Lost `onInit` property when clone a `Props`"
-summary: "The report described how cloning Props dropped the onInit callback, which then failed to run when a cluster actor started. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830."
+title: "Issue #829 · Cloning Props dropped the actor’s startup callback"
+summary: "A user reported that copying Props lost the onInit callback. The cluster actor then started without running the callback. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830."
 dedupe_key: "asynkron/protoactor-go/github-issues/829"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #829 · 2023 · record 829", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #829 · Lost `onInit` property when clone a `Props`
+# Issue #829 · Cloning Props dropped the actor’s startup callback
 
 ## Observation
 
-The report described how cloning Props dropped the onInit callback, which then failed to run when a cluster actor started. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830.
+A user reported that copying Props lost the onInit callback. The cluster actor then started without running the callback. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830.
 
 - Status: closed
 - State reason: completed

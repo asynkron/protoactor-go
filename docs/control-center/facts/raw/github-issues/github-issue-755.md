@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-755"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #755 · Negative SliceMap bucket index on 32-bit Go"
-summary: "The report described a panic in SliceMap.GetBucket on 32-bit systems when converting a hash to an integer produced a negative bucket index. Closed on 2026-12-23. Related PR #1357 merged."
+title: "Issue #755 · A negative index caused a panic on 32-bit Go"
+summary: "A user reported that converting a hash to an integer could produce a negative bucket index on 32-bit systems. SliceMap.GetBucket then panicked. Closed on 2026-12-23. Related PR #1357 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/755"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #755 · 2022 · record 755", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #755 · Negative SliceMap bucket index on 32-bit Go
+# Issue #755 · A negative index caused a panic on 32-bit Go
 
 ## Observation
 
-The report described a panic in SliceMap.GetBucket on 32-bit systems when converting a hash to an integer produced a negative bucket index. Closed on 2026-12-23. Related PR #1357 merged.
+A user reported that converting a hash to an integer could produce a negative bucket index on 32-bit systems. SliceMap.GetBucket then panicked. Closed on 2026-12-23. Related PR #1357 merged.
 
 - Status: closed
 - State reason: completed

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1046"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1046 · Close the CPU profile after recording"
-summary: "Close the CPU profile after recording. Merged into dev on 2024-04-04."
+title: "PR #1046 merged · Closing a CPU profile after recording"
+summary: "The PR to close the CPU profile after recording merged into dev on April 4, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1046"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1046 · 2024 · record 1046", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1046 · Close the CPU profile after recording
+# PR #1046 merged · Closing a CPU profile after recording
 
 ## Observation
 
-Close the CPU profile after recording. Merged into dev on 2024-04-04.
+The PR to close the CPU profile after recording merged into dev on April 4, 2024.
 
 - Status: merged
 - Created at: 2024-04-04T03:21:59Z

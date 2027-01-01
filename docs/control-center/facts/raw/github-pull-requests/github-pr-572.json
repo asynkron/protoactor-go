@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent unintended cancellation of the receive timeout timer. Merged into dev on 2022-03-28.",
-  "title": "PR #572 · Prevent unintended cancellation of the receive timeout timer"
+  "summary": "The PR aimed to prevent the timer for receive timeouts from being canceled unintentionally. It merged into dev on March 28, 2022.",
+  "title": "PR #572 merged · Unexpected cancellation of receive timeouts"
 }

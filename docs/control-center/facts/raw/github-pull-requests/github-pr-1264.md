@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1264"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1264 · Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6"
-summary: "Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6. Merged into dev on 2026-01-16."
+title: "PR #1264 merged · go.etcd.io/etcd/client/v3 3.6.6"
+summary: "The update from 3.6.5 to 3.6.6 merged into dev on January 16, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1264"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1264 · 2025 · record 1264", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1264 · Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6
+# PR #1264 merged · go.etcd.io/etcd/client/v3 3.6.6
 
 ## Observation
 
-Update go.etcd.io/etcd/client/v3 from 3.6.5 to 3.6.6. Merged into dev on 2026-01-16.
+The update from 3.6.5 to 3.6.6 merged into dev on January 16, 2026.
 
 - Status: merged
 - Created at: 2025-11-13T04:01:56Z

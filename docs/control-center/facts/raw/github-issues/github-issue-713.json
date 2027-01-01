@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether the mailbox should skip the MailboxEmpty callback when a compare-and-swap operation failed. Closed on 2024-04-08.",
-  "title": "Issue #713 · MailboxEmpty callback after a failed compare-and-swap"
+  "summary": "A user asked whether the mailbox should skip the MailboxEmpty callback when a compare-and-swap operation fails. Closed on 2024-04-08.",
+  "title": "Issue #713 · When should a mailbox report that it is empty?"
 }

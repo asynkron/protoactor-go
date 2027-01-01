@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-400"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #400 · Messages are lost when doing load testing on simple actor"
-summary: "The report described a load test in which a round-robin pool of five workers counted fewer than one million items after one million sends. Closed on 2020-10-07."
+title: "Issue #400 · Five workers counted fewer messages than the load test sent"
+summary: "A load test sent one million messages to five workers in turn. The workers counted fewer than one million items. Closed on 2020-10-07."
 dedupe_key: "asynkron/protoactor-go/github-issues/400"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #400 · 2020 · record 400", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #400 · Messages are lost when doing load testing on simple actor
+# Issue #400 · Five workers counted fewer messages than the load test sent
 
 ## Observation
 
-The report described a load test in which a round-robin pool of five workers counted fewer than one million items after one million sends. Closed on 2020-10-07.
+A load test sent one million messages to five workers in turn. The workers counted fewer than one million items. Closed on 2020-10-07.
 
 - Status: closed
 - State reason: completed

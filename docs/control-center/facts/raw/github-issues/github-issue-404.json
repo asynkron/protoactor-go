@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked how to preserve grain state during rolling upgrades after reporting state loss when cluster nodes shut down gracefully. Closed on 2026-01-16.",
-  "title": "Issue #404 · How to rolling update protoactor cluster without losing states?"
+  "summary": "A user reported losing the state of virtual actors, known as grains, even when nodes shut down cleanly. They asked how to upgrade the cluster without losing that state. Closed on 2026-01-16.",
+  "title": "Issue #404 · How can a cluster keep actor state during a rolling upgrade?"
 }

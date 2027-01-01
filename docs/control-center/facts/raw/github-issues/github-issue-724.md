@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-724"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #724 · Error while trying to read a message in Go client sent by C# server"
-summary: "The report described a Go remote chat client encountering invalid protobuf wire data when reading messages from a C# server, including built-in messages. Closed on 2026-01-16."
+title: "Issue #724 · A Go chat client could not decode messages from a C# server"
+summary: "A user reported that the Go client rejected messages from the C# server as invalid protobuf data. Even built-in messages failed. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/724"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #724 · 2022 · record 724", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #724 · Error while trying to read a message in Go client sent by C# server
+# Issue #724 · A Go chat client could not decode messages from a C# server
 
 ## Observation
 
-The report described a Go remote chat client encountering invalid protobuf wire data when reading messages from a C# server, including built-in messages. Closed on 2026-01-16.
+A user reported that the Go client rejected messages from the C# server as invalid protobuf data. Even built-in messages failed. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

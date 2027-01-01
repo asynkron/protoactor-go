@@ -42,6 +42,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described immediate cancellation of Kubernetes pod watches and a lack of retries after watch timeouts. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671.",
-  "title": "Issue #654 · K8S Provider cancels watches immediately"
+  "summary": "A user reported that the provider stopped watching for pod changes as soon as it started. It also failed to retry after a watch timed out. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671.",
+  "title": "Issue #654 · The Kubernetes provider canceled pod watches immediately"
 }

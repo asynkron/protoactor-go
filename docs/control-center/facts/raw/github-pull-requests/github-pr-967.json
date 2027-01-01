@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust cluster example module definitions used by tests. Merged into dev on 2023-11-24.",
-  "title": "PR #967 · Adjust cluster example module definitions used by tests"
+  "summary": "The PR to adjust cluster example module definitions used by tests merged into dev on November 24, 2023.",
+  "title": "PR #967 merged · Go modules for cluster example tests"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1414"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1414 · Record Task History evidence for the project"
-summary: "Record Task History evidence for the project. Merged into dev on 2026-12-24."
+title: "PR #1414 merged · Task history for Dec 24, 2026 at 00:57 UTC"
+summary: "The PR added a snapshot of task history to the project’s records. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1414"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1414 · 2026 · record 1414", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1414 · Record Task History evidence for the project
+# PR #1414 merged · Task history for Dec 24, 2026 at 00:57 UTC
 
 ## Observation
 
-Record Task History evidence for the project. Merged into dev on 2026-12-24.
+The PR added a snapshot of task history to the project’s records. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T01:02:38Z

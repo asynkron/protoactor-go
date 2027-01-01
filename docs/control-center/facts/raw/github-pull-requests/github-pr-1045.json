@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent overwrites when starting two clusters in memory. Merged into dev on 2024-03-31.",
-  "title": "PR #1045 · Prevent overwrites when starting two clusters in memory"
+  "summary": "The PR aimed to prevent one cluster from overwriting data when two clusters start in memory. It merged into dev on March 31, 2024.",
+  "title": "PR #1045 merged · Starting two clusters in memory"
 }

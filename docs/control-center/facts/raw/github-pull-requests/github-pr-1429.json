@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Make actor ping-pong and spawn benchmarks reproducible for unattended runs. Merged into dev on 2026-12-24.",
-  "title": "PR #1429 · Make actor ping-pong and spawn benchmarks reproducible for unattended runs"
+  "summary": "The PR aimed to make actor ping-pong and spawn benchmarks reproducible in unattended runs. It merged into dev on December 24, 2026.",
+  "title": "PR #1429 merged · Repeatable benchmarks without manual input"
 }

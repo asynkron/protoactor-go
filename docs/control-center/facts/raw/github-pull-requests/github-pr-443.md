@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-443"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #443 · Update github.com/golang/protobuf from 1.3.2 to 1.4.3"
-summary: "Update github.com/golang/protobuf from 1.3.2 to 1.4.3. Merged into dev on 2021-01-04."
+title: "PR #443 merged · github.com/golang/protobuf 1.4.3"
+summary: "The update from 1.3.2 to 1.4.3 merged into dev on January 4, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/443"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #443 · 2021 · record 443", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #443 · Update github.com/golang/protobuf from 1.3.2 to 1.4.3
+# PR #443 merged · github.com/golang/protobuf 1.4.3
 
 ## Observation
 
-Update github.com/golang/protobuf from 1.3.2 to 1.4.3. Merged into dev on 2021-01-04.
+The update from 1.3.2 to 1.4.3 merged into dev on January 4, 2021.
 
 - Status: merged
 - Created at: 2021-01-04T22:29:37Z

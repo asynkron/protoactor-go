@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add UnboundedPriority mailbox type. Merged into dev on 2020-08-15.",
-  "title": "PR #392 · Add UnboundedPriority mailbox type"
+  "summary": "The PR to add the UnboundedPriority mailbox merged into dev on August 15, 2020.",
+  "title": "PR #392 merged · A priority mailbox with no size limit"
 }

@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for porting ClusterInit to Go so virtual actors could receive their cluster, identity and kind to load persisted state. Closed on 2022-04-05. Related PR #435 merged.",
-  "title": "Issue #409 · Port ClusterInit to Go"
+  "summary": "The proposed Go version of ClusterInit would tell a virtual actor its cluster, identity and type so it could load its saved state. Closed on 2022-04-05. Related PR #435 merged.",
+  "title": "Issue #409 · A proposal to give virtual actors their identity at startup"
 }

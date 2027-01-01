@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1165"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1165 · Add actor system ID to metric labels"
-summary: "Add actor system ID to metric labels. Merged into dev on 2025-08-12."
+title: "PR #1165 merged · Actor system IDs in metrics"
+summary: "The PR to add actor system ID to metric labels merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1165"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1165 · 2025 · record 1165", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1165 · Add actor system ID to metric labels
+# PR #1165 merged · Actor system IDs in metrics
 
 ## Observation
 
-Add actor system ID to metric labels. Merged into dev on 2025-08-12.
+The PR to add actor system ID to metric labels merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T17:11:48Z

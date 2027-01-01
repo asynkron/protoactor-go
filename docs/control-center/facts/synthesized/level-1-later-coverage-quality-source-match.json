@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "A separate saved pass supplies the later coverage-source match",
-  "summary": "Execution 13535 passed at the December 29 coverage source. This supplies the later-source evidence left open by the older quality receipt, without transferring the earlier pass. Reported coverage and the returned zero-covered cohort still require execution and contract linkage before a test-adequacy conclusion.",
-  "why": "Run 13535 confirms a pass on the source used for the December 29 coverage report. The matching revision alone cannot tell a reviewer which tests produced that report or what they checked.",
+  "title": "Run 13535 passed on the revision measured for test coverage",
+  "summary": "Run 13535 passed on the revision used for the December 29, 2026 coverage report. Across 210 files, tests covered 11,790 of 16,302 reported lines (72.32%) and 1,197 of 1,453 reported functions (82.38%). The records do not establish which run generated that report.",
+  "why": "All eight files shown in the abbreviated ranking had zero coverage across 119 lines and 19 functions. Without parsed test results, the passing run cannot establish which behaviors the tests checked.",
   "how": "Find the run ID that generated the coverage report. Check its test suite, settings and full file list, then inspect which behaviors the tests assert for the eight files reporting zero coverage.",
-  "component": "Coverage and quality evidence",
+  "component": "Tests and coverage",
   "derived_from": [
     "test-coverage-20261229t011601z",
     "quality-20261229t054136z"

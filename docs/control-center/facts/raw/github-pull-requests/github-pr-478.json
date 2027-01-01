@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Extend cluster identity lookup and its integration with the runtime. Merged into dev on 2022-04-10.",
-  "title": "PR #478 · Extend cluster identity lookup and its integration with the runtime"
+  "summary": "The PR aimed to extend cluster identity lookup and its integration with the runtime. It merged into dev on April 10, 2022.",
+  "title": "PR #478 merged · Cluster identity lookup in the runtime"
 }

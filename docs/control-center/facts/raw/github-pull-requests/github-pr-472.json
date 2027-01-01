@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add a ZooKeeper cluster provider. Merged into dev on 2021-05-02.",
-  "title": "PR #472 · Add a ZooKeeper cluster provider"
+  "summary": "The PR to add a ZooKeeper cluster provider merged into dev on May 2, 2021.",
+  "title": "PR #472 merged · A ZooKeeper cluster provider"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-518"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #518 · Use the configured Consul server address"
-summary: "Use the configured Consul server address. Merged into dev on 2021-11-15."
+title: "PR #518 merged · Consul server selection"
+summary: "The PR to use the configured Consul server address merged into dev on November 15, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/518"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #518 · 2021 · record 518", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #518 · Use the configured Consul server address
+# PR #518 merged · Consul server selection
 
 ## Observation
 
-Use the configured Consul server address. Merged into dev on 2021-11-15.
+The PR to use the configured Consul server address merged into dev on November 15, 2021.
 
 - Status: merged
 - Created at: 2021-11-15T12:35:02Z

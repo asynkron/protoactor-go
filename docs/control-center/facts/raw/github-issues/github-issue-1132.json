@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a build failure involving a missing Float64Gauge method with the OpenTelemetry v1.29.0 metric API and v1.21.0 SDK. Closed on 2024-12-23.",
-  "title": "Issue #1132 · OpenTelemetry Meter and Float64Gauge version mismatch"
+  "summary": "A user reported a missing Float64Gauge method when building with the OpenTelemetry v1.29.0 metrics API and the v1.21.0 SDK. Closed on 2024-12-23.",
+  "title": "Issue #1132 · A build failed with two different OpenTelemetry versions"
 }

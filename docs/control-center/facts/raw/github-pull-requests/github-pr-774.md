@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-774"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #774 · Fix stopping running actors on shutdown"
-summary: "Fix stopping running actors on shutdown. Merged into dev on 2023-01-18."
+title: "PR #774 merged · Actor shutdown in the cluster"
+summary: "The PR aimed to correct how cluster placement code stops running actors during shutdown. It merged into dev on January 18, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/774"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #774 · 2023 · record 774", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #774 · Fix stopping running actors on shutdown
+# PR #774 merged · Actor shutdown in the cluster
 
 ## Observation
 
-Fix stopping running actors on shutdown. Merged into dev on 2023-01-18.
+The PR aimed to correct how cluster placement code stops running actors during shutdown. It merged into dev on January 18, 2023.
 
 - Status: merged
 - Created at: 2023-01-08T17:02:29Z

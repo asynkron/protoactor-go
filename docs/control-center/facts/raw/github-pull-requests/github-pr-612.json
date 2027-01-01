@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Makefile targets and the GitHub Sponsors workflow. Closed without merging on 2022-04-11. The target branch was dev.",
-  "title": "PR #612 · Update Makefile targets and the GitHub Sponsors workflow"
+  "summary": "The PR aimed to update Makefile targets and the GitHub Sponsors workflow. It targeted dev and closed without merging on April 11, 2022.",
+  "title": "PR #612 closed without merging · Makefile targets and GitHub Sponsors"
 }

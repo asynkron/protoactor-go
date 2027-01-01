@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Apply gofmpt formatting to actor source files and tests. Merged into dev on 2022-04-14.",
-  "title": "PR #631 · Apply gofmpt formatting to actor source files and tests"
+  "summary": "The PR to apply gofmpt formatting to actor source files and tests merged into dev on April 14, 2022.",
+  "title": "PR #631 merged · Formatting for actor code and tests"
 }

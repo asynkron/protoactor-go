@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust the test build and generated grain examples for GitHub Actions. Merged into dev on 2022-04-11.",
-  "title": "PR #611 · Adjust the test build and generated grain examples for GitHub Actions"
+  "summary": "The PR aimed to adjust the test build and generated grain examples for GitHub Actions. It merged into dev on April 11, 2022.",
+  "title": "PR #611 merged · Building tests and examples in GitHub Actions"
 }

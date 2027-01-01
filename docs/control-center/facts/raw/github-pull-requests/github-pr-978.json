@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Pass grain call options to the cluster context. Merged into dev on 2023-11-29.",
-  "title": "PR #978 · Pass grain call options to the cluster context"
+  "summary": "The PR to pass grain call options to the cluster context merged into dev on November 29, 2023.",
+  "title": "PR #978 merged · Grain call options in the cluster context"
 }

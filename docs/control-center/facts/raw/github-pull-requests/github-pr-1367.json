@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Cluster membership, gossip, consensus and providers. Merged into dev on 2026-12-23.",
-  "title": "PR #1367 · Performance audit: Cluster membership, gossip, consensus and providers"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 27 files, including docs/changes/fk55-cluster-performance-audit.md.",
+  "title": "PR #1367 merged · Performance review of cluster membership, gossip, consensus and providers"
 }

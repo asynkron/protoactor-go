@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add missing comments. Merged into dev on 2025-08-13.",
-  "title": "PR #1185 · Add missing comments"
+  "summary": "The PR aimed to add missing comments to the logging and protozip middleware code. It merged into dev on August 13, 2025.",
+  "title": "PR #1185 merged · Comments in the logging and middleware code"
 }

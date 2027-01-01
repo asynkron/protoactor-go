@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1407"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1407 · Document the mapping between Kubernetes pods and cluster members"
-summary: "Document the mapping between Kubernetes pods and cluster members. Merged into dev on 2026-12-23."
+title: "PR #1407 merged · How Kubernetes pods map to cluster members"
+summary: "The PR to document the mapping between Kubernetes pods and cluster members merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1407"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1407 · 2026 · record 1407", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1407 · Document the mapping between Kubernetes pods and cluster members
+# PR #1407 merged · How Kubernetes pods map to cluster members
 
 ## Observation
 
-Document the mapping between Kubernetes pods and cluster members. Merged into dev on 2026-12-23.
+The PR to document the mapping between Kubernetes pods and cluster members merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T21:39:41Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-560"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #560 · Implement cluster gossip"
-summary: "Implement cluster gossip. Merged into dev on 2022-02-19."
+title: "PR #560 merged · Gossip between cluster members"
+summary: "The PR aimed to implement the gossip protocol that lets cluster members share information. It merged into dev on February 19, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/560"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #560 · 2022 · record 560", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #560 · Implement cluster gossip
+# PR #560 merged · Gossip between cluster members
 
 ## Observation
 
-Implement cluster gossip. Merged into dev on 2022-02-19.
+The PR aimed to implement the gossip protocol that lets cluster members share information. It merged into dev on February 19, 2022.
 
 - Status: merged
 - Created at: 2022-02-08T18:44:38Z

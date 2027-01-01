@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add TestKit mailbox barriers and user, system and empty-queue assertions. Merged into dev on 2026-12-24.",
-  "title": "PR #1440 · Add TestKit mailbox barriers and user, system and empty-queue assertions"
+  "summary": "The PR aimed to add mailbox barriers and checks for user messages, system messages and empty queues in TestKit. It merged into dev on December 24, 2026.",
+  "title": "PR #1440 merged · TestKit checks for the mailbox queue"
 }

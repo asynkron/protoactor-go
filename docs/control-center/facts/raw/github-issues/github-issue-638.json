@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting the .NET seed node provider to support cluster membership through gossip. Closed on 2026-01-16.",
-  "title": "Issue #638 · Port SeedNodeProvider"
+  "summary": "A contributor proposed bringing the .NET seed node provider to Go so nodes could share cluster membership information through gossip. Closed on 2026-01-16.",
+  "title": "Issue #638 · Could Go use seed nodes to manage cluster membership?"
 }

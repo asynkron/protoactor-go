@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Consul cluster membership handling. Merged into dev on 2021-05-02.",
-  "title": "PR #479 · Update Consul cluster membership handling"
+  "summary": "The PR to update Consul cluster membership handling merged into dev on May 2, 2021.",
+  "title": "PR #479 merged · Consul cluster membership"
 }

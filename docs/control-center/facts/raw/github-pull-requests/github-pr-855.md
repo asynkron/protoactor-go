@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-855"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #855 · Renew the etcd lease ID"
-summary: "Renew the etcd lease ID. Merged into dev on 2023-07-12."
+title: "PR #855 merged · Renewal of the etcd lease ID"
+summary: "The PR to renew the etcd lease ID merged into dev on July 12, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/855"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #855 · 2023 · record 855", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #855 · Renew the etcd lease ID
+# PR #855 merged · Renewal of the etcd lease ID
 
 ## Observation
 
-Renew the etcd lease ID. Merged into dev on 2023-07-12.
+The PR to renew the etcd lease ID merged into dev on July 12, 2023.
 
 - Status: merged
 - Created at: 2023-07-11T12:04:31Z

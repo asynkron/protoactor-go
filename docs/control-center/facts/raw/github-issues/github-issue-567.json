@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed heartbeat checks to distinguish temporarily unreachable members from members that had permanently left the cluster. Closed on 2022-04-15.",
-  "title": "Issue #567 · [feature] cluster healthcheck"
+  "summary": "The proposal would use regular heartbeat checks to help the cluster distinguish a member it temporarily cannot reach from one that has left. Closed on 2022-04-15.",
+  "title": "Issue #567 · Could heartbeats tell a temporary outage from a permanent departure?"
 }

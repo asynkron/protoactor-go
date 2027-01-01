@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Remove unused thread pool latency metric. Merged into dev on 2025-08-12.",
-  "title": "PR #1166 · Remove unused thread pool latency metric"
+  "summary": "The PR to remove unused thread pool latency metric merged into dev on August 12, 2025.",
+  "title": "PR #1166 merged · Removal of an unused latency metric"
 }

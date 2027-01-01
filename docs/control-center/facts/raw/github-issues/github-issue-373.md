@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-373"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #373 · Joyent triton dependency"
-summary: "The issue asked why protoactor-go depended on the Joyent Triton Go client. Closed on 2020-07-14."
+title: "Issue #373 · Why did Proto.Actor Go depend on Joyent Triton?"
+summary: "A user asked what Proto.Actor used the Joyent Triton Go client for. Closed on 2020-07-14."
 dedupe_key: "asynkron/protoactor-go/github-issues/373"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #373 · 2020 · record 373", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #373 · Joyent triton dependency
+# Issue #373 · Why did Proto.Actor Go depend on Joyent Triton?
 
 ## Observation
 
-The issue asked why protoactor-go depended on the Joyent Triton Go client. Closed on 2020-07-14.
+A user asked what Proto.Actor used the Joyent Triton Go client for. Closed on 2020-07-14.
 
 - Status: closed
 - State reason: completed

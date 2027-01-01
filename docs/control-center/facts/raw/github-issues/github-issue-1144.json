@@ -27,6 +27,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked why the project had gone without recent updates. Open at the time of collection.",
-  "title": "Issue #1144 · Why haven't there been any updates recently"
+  "summary": "The user wanted to know why there had been no recent updates to Proto.Actor for Go. The issue was still open on 2026-12-24.",
+  "title": "Issue #1144 · A user asked about a gap in project updates"
 }

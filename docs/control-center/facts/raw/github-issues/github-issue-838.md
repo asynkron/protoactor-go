@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-838"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #838 · Bad performance test ping/pong messages"
-summary: "The report described a ping-pong benchmark in which RequestFuture took 5,538 nanoseconds per operation after an upgrade, up from 1,504. Closed on 2026-01-16."
+title: "Issue #838 · RequestFuture took over three times as long after an upgrade"
+summary: "In a user’s ping-pong benchmark, the time per RequestFuture operation rose from 1,504 to 5,538 nanoseconds. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/838"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #838 · 2023 · record 838", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #838 · Bad performance test ping/pong messages
+# Issue #838 · RequestFuture took over three times as long after an upgrade
 
 ## Observation
 
-The report described a ping-pong benchmark in which RequestFuture took 5,538 nanoseconds per operation after an upgrade, up from 1,504. Closed on 2026-01-16.
+In a user’s ping-pong benchmark, the time per RequestFuture operation rose from 1,504 to 5,538 nanoseconds. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

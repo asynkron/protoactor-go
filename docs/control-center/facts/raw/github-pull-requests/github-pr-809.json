@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update protobuf support in persistence examples. Merged into dev on 2023-02-21. Related issue #808.",
-  "title": "PR #809 · Update protobuf support in persistence examples"
+  "summary": "The PR to update protobuf support in persistence examples merged into dev on February 21, 2023. GitHub linked the PR to issue #808.",
+  "title": "PR #809 merged · Protobuf in persistence examples"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-515"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #515 · Update go.etcd.io/etcd/client/v3 from 3.5.0 to 3.5.1"
-summary: "Update go.etcd.io/etcd/client/v3 from 3.5.0 to 3.5.1. Merged into dev on 2021-10-18."
+title: "PR #515 merged · go.etcd.io/etcd/client/v3 3.5.1"
+summary: "The update from 3.5.0 to 3.5.1 merged into dev on October 18, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/515"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #515 · 2021 · record 515", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #515 · Update go.etcd.io/etcd/client/v3 from 3.5.0 to 3.5.1
+# PR #515 merged · go.etcd.io/etcd/client/v3 3.5.1
 
 ## Observation
 
-Update go.etcd.io/etcd/client/v3 from 3.5.0 to 3.5.1. Merged into dev on 2021-10-18.
+The update from 3.5.0 to 3.5.1 merged into dev on October 18, 2021.
 
 - Status: merged
 - Created at: 2021-10-18T04:11:45Z

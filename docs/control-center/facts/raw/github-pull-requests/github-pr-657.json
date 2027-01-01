@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use pointer receivers for the test identity lookup and adjust cluster and CI checks. Merged into dev on 2022-04-23.",
-  "title": "PR #657 · Use pointer receivers for the test identity lookup and adjust cluster and CI checks"
+  "summary": "The PR aimed to use pointer receivers for the test identity lookup and adjust cluster and CI checks. It merged into dev on April 23, 2022.",
+  "title": "PR #657 merged · Pointer receivers in identity lookup tests"
 }

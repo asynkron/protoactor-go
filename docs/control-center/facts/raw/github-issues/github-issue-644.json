@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting client connections and tracking the work needed for the feature. Closed on 2026-01-16.",
-  "title": "Issue #644 · Port Client connections"
+  "summary": "The request called for bringing client connections to Go and tracking the work needed to support them. Closed on 2026-01-16.",
+  "title": "Issue #644 · A contributor requested support for client connections"
 }

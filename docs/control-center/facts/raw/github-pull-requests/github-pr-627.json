@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add examples of automatic replies and message batching. Merged into dev on 2022-04-14.",
-  "title": "PR #627 · Add examples of automatic replies and message batching"
+  "summary": "The PR to add examples of automatic replies and message batching merged into dev on April 14, 2022.",
+  "title": "PR #627 merged · Examples of automatic replies and message batching"
 }

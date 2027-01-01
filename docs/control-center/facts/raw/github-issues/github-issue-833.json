@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a client that could reach a server bound to 127.0.0.1 but lost communication when the server bound to 0.0.0.0. Closed on 2026-01-16.",
-  "title": "Issue #833 · Server based on protoactor with address 0.0.0.0 doesn't work"
+  "summary": "A user could reach the server when it listened on 127.0.0.1. Communication stopped when the server switched to 0.0.0.0. Closed on 2026-01-16.",
+  "title": "Issue #833 · A client lost contact when the server bound to 0.0.0.0"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-786"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #786 · Run GitHub Actions checks with Go 1.19"
-summary: "Run GitHub Actions checks with Go 1.19. Merged into dev on 2023-01-21."
+title: "PR #786 merged · Go 1.19 in GitHub Actions"
+summary: "The PR to run GitHub Actions checks with Go 1.19 merged into dev on January 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/786"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #786 · 2023 · record 786", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #786 · Run GitHub Actions checks with Go 1.19
+# PR #786 merged · Go 1.19 in GitHub Actions
 
 ## Observation
 
-Run GitHub Actions checks with Go 1.19. Merged into dev on 2023-01-21.
+The PR to run GitHub Actions checks with Go 1.19 merged into dev on January 21, 2023.
 
 - Status: merged
 - Created at: 2023-01-21T16:38:57Z

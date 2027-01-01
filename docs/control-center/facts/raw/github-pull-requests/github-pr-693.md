@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-693"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #693 · Update google.golang.org/grpc from 1.46.2 to 1.48.0"
-summary: "Update google.golang.org/grpc from 1.46.2 to 1.48.0. Closed without merging on 2022-08-24. The target branch was dev."
+title: "PR #693 closed without merging · google.golang.org/grpc 1.48.0"
+summary: "The update from 1.46.2 to 1.48.0 targeted dev. The PR closed without merging on August 24, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/693"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #693 · 2022 · record 693", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #693 · Update google.golang.org/grpc from 1.46.2 to 1.48.0
+# PR #693 closed without merging · google.golang.org/grpc 1.48.0
 
 ## Observation
 
-Update google.golang.org/grpc from 1.46.2 to 1.48.0. Closed without merging on 2022-08-24. The target branch was dev.
+The update from 1.46.2 to 1.48.0 targeted dev. The PR closed without merging on August 24, 2022.
 
 - Status: closed_unmerged
 - Created at: 2022-07-13T04:10:06Z

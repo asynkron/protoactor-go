@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1368"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1368 · Performance audit: Event subscriptions and typed/untyped streams"
-summary: "Performance audit: Event subscriptions and typed/untyped streams. Merged into dev on 2026-12-23."
+title: "PR #1368 merged · Performance review of event subscriptions and typed/untyped streams"
+summary: "The PR merged into dev on December 23, 2026. It changed 11 files, including docs/compliance/fk59-events-streams-performance.md."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1368"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1368 · 2026 · record 1368", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1368 · Performance audit: Event subscriptions and typed/untyped streams
+# PR #1368 merged · Performance review of event subscriptions and typed/untyped streams
 
 ## Observation
 
-Performance audit: Event subscriptions and typed/untyped streams. Merged into dev on 2026-12-23.
+The PR merged into dev on December 23, 2026. It changed 11 files, including docs/compliance/fk59-events-streams-performance.md.
 
 - Status: merged
 - Created at: 2026-12-23T01:46:39Z

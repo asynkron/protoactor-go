@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1172"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1172 · Add OpenTelemetry cluster metrics"
-summary: "Add OpenTelemetry cluster metrics. Merged into dev on 2025-08-12."
+title: "PR #1172 merged · OpenTelemetry metrics for clusters"
+summary: "The PR to add OpenTelemetry cluster metrics merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1172"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1172 · 2025 · record 1172", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1172 · Add OpenTelemetry cluster metrics
+# PR #1172 merged · OpenTelemetry metrics for clusters
 
 ## Observation
 
-Add OpenTelemetry cluster metrics. Merged into dev on 2025-08-12.
+The PR to add OpenTelemetry cluster metrics merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T20:15:54Z

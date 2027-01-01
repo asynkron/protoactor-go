@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/emirpasic/gods from 1.18.0 to 1.18.1. Merged into dev on 2022-04-25.",
-  "title": "PR #658 · Update github.com/emirpasic/gods from 1.18.0 to 1.18.1"
+  "summary": "The update from 1.18.0 to 1.18.1 merged into dev on April 25, 2022.",
+  "title": "PR #658 merged · github.com/emirpasic/gods 1.18.1"
 }

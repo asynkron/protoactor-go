@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler. Closed without merging on 2026-04-08. The target branch was dev.",
-  "title": "PR #1291 · Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler"
+  "summary": "The update from 1.21.0 to 1.40.0 targeted dev. The PR closed without merging on April 8, 2026. The proposal covered /examples/scheduler.",
+  "title": "PR #1291 closed without merging · go.opentelemetry.io/otel/sdk 1.40.0 in scheduler"
 }

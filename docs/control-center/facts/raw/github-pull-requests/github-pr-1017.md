@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1017"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1017 · Migrate examples to the current logger and document Go workspaces"
-summary: "Migrate examples to the current logger and document Go workspaces. Closed without merging on 2024-01-19. The target branch was dev."
+title: "PR #1017 closed without merging · Example logging and Go workspace documentation"
+summary: "The PR aimed to migrate examples to the current logger and document Go workspaces. It targeted dev and closed without merging on January 19, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1017"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1017 · 2024 · record 1017", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1017 · Migrate examples to the current logger and document Go workspaces
+# PR #1017 closed without merging · Example logging and Go workspace documentation
 
 ## Observation
 
-Migrate examples to the current logger and document Go workspaces. Closed without merging on 2024-01-19. The target branch was dev.
+The PR aimed to migrate examples to the current logger and document Go workspaces. It targeted dev and closed without merging on January 19, 2024.
 
 - Status: closed_unmerged
 - Created at: 2024-01-17T10:23:27Z

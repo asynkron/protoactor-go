@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1450"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1450 · Discard stale ReenterAfter callbacks when an actor restarts"
-summary: "Discard stale ReenterAfter callbacks when an actor restarts. Open against dev at the time of collection."
+title: "PR #1450 was open · Stale callbacks after an actor restarts"
+summary: "The PR aimed to discard stale ReenterAfter callbacks after an actor restart. It targeted dev and was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1450"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1450 · 2026 · record 1450", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1450 · Discard stale ReenterAfter callbacks when an actor restarts
+# PR #1450 was open · Stale callbacks after an actor restarts
 
 ## Observation
 
-Discard stale ReenterAfter callbacks when an actor restarts. Open against dev at the time of collection.
+The PR aimed to discard stale ReenterAfter callbacks after an actor restart. It targeted dev and was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T13:32:32Z

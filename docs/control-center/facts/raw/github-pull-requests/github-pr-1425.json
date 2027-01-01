@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Assess main-branch quality stability from recorded runs. Merged into dev on 2026-12-24.",
-  "title": "PR #1425 · Assess main-branch quality stability from recorded runs"
+  "summary": "The PR aimed to assess how stable main-branch quality results were across recorded runs. It merged into dev on December 24, 2026.",
+  "title": "PR #1425 merged · Quality results on the main branch"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-504"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #504 · Skip imported files without services in both Go grain generators"
-summary: "Skip imported files without services in both Go grain generators. Merged into dev on 2021-08-15. Related issue #500."
+title: "PR #504 merged · Imported files without services"
+summary: "The PR aimed to make both Go grain generators skip imported files that declare no services. It merged into dev on August 15, 2021. GitHub linked the PR to issue #500."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/504"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #504 · 2021 · record 504", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #504 · Skip imported files without services in both Go grain generators
+# PR #504 merged · Imported files without services
 
 ## Observation
 
-Skip imported files without services in both Go grain generators. Merged into dev on 2021-08-15. Related issue #500.
+The PR aimed to make both Go grain generators skip imported files that declare no services. It merged into dev on August 15, 2021. GitHub linked the PR to issue #500.
 
 - Status: merged
 - Created at: 2021-08-14T14:00:25Z

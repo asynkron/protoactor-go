@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a memory leak when actors stopped with actor metrics enabled. Closed on 2026-01-16.",
-  "title": "Issue #745 · Memory leak when actor metrics are enabled"
+  "summary": "A user reported a memory leak when actors stopped while the system was collecting actor metrics. Closed on 2026-01-16.",
+  "title": "Issue #745 · Memory leaked when actors stopped with metrics enabled"
 }

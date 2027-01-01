@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-545"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #545 · Update the Windows protobuf regeneration script"
-summary: "Update the Windows protobuf regeneration script. Merged into dev on 2021-12-17."
+title: "PR #545 merged · Protobuf generation on Windows"
+summary: "The PR to update the Windows protobuf regeneration script merged into dev on December 17, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/545"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #545 · 2021 · record 545", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #545 · Update the Windows protobuf regeneration script
+# PR #545 merged · Protobuf generation on Windows
 
 ## Observation
 
-Update the Windows protobuf regeneration script. Merged into dev on 2021-12-17.
+The PR to update the Windows protobuf regeneration script merged into dev on December 17, 2021.
 
 - Status: merged
 - Created at: 2021-12-17T07:02:35Z

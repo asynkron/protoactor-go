@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Actor execution, lifecycle, mailboxes and queues. Merged into dev on 2026-12-23.",
-  "title": "PR #1362 · Performance audit: Actor execution, lifecycle, mailboxes and queues"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 7 files, including docs/compliance/fk52-actor-performance.md.",
+  "title": "PR #1362 merged · Performance review of actor execution, lifecycle, mailboxes and queues"
 }

@@ -1,4 +1,10 @@
-# Proposal: separate OpenTracing receive and shutdown span ownership
+---
+title: "OpenTracing could separate message tracing from actor shutdown tracing"
+summary: "ReceiverMiddleware manages two kinds of spans that finish at different times. A message span ends when its handler returns or panics, while an actor shutdown span normally stays open from Stopping through Stopped. Separate cleanup code could make that distinction easier to preserve."
+component: "Actor tracing"
+---
+
+# OpenTracing could separate message tracing from actor shutdown tracing
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `actor/middleware/opentracing`, specifically `ReceiverMiddleware`.

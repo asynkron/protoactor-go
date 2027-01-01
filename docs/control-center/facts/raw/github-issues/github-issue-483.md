@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-483"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #483 · Port PartitionPlacementActor"
-summary: "The request proposed porting PartitionPlacementActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15."
+title: "Issue #483 · A request for actor placement by partition in Go"
+summary: "The request proposed bringing PartitionPlacementActor to Go as part of the work to find actors in a cluster. Closed on 2021-05-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/483"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #483 · 2021 · record 483", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #483 · Port PartitionPlacementActor
+# Issue #483 · A request for actor placement by partition in Go
 
 ## Observation
 
-The request proposed porting PartitionPlacementActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15.
+The request proposed bringing PartitionPlacementActor to Go as part of the work to find actors in a cluster. Closed on 2021-05-15.
 
 - Status: closed
 - State reason: completed

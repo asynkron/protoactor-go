@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1012"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1012 · Remove sprintf logging"
-summary: "The request proposed using structured log fields in place of messages formatted with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged."
+title: "Issue #1012 · A contributor proposed recording log values in separate fields"
+summary: "The change would store values as named fields in the log entry instead of combining them into one message with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1012"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1012 · 2023 · record 1012", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #1012 · Remove sprintf logging
+# Issue #1012 · A contributor proposed recording log values in separate fields
 
 ## Observation
 
-The request proposed using structured log fields in place of messages formatted with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged.
+The change would store values as named fields in the log entry instead of combining them into one message with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged.
 
 - Status: closed
 - State reason: completed

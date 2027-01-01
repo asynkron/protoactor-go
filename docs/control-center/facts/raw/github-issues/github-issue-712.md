@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-712"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #712 · Growth of child restart history"
-summary: "The report raised concern that the list of child restart failure times could grow indefinitely when the reset condition remained unmet. Closed on 2023-11-18."
+title: "Issue #712 · Could a child actor’s restart history grow without limit?"
+summary: "A user asked whether the list of failure times would keep growing if the condition for resetting it never occurred. Closed on 2023-11-18."
 dedupe_key: "asynkron/protoactor-go/github-issues/712"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #712 · 2022 · record 712", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #712 · Growth of child restart history
+# Issue #712 · Could a child actor’s restart history grow without limit?
 
 ## Observation
 
-The report raised concern that the list of child restart failure times could grow indefinitely when the reset condition remained unmet. Closed on 2023-11-18.
+A user asked whether the list of failure times would keep growing if the condition for resetting it never occurred. Closed on 2023-11-18.
 
 - Status: closed
 - State reason: completed

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update dependencies for the etcd provider. Merged into dev on 2021-01-25.",
-  "title": "PR #455 · Update dependencies for the etcd provider"
+  "summary": "The PR to update dependencies for the etcd provider merged into dev on January 25, 2021.",
+  "title": "PR #455 merged · Dependency updates for the etcd provider"
 }

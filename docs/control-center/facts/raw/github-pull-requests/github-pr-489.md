@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-489"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #489 · Update Mergify configuration"
-summary: "Update Mergify configuration. Merged into dev on 2021-05-12."
+title: "PR #489 merged · Updated Mergify configuration"
+summary: "The PR to update Mergify configuration merged into dev on May 12, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/489"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #489 · 2021 · record 489", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #489 · Update Mergify configuration
+# PR #489 merged · Updated Mergify configuration
 
 ## Observation
 
-Update Mergify configuration. Merged into dev on 2021-05-12.
+The PR to update Mergify configuration merged into dev on May 12, 2021.
 
 - Status: merged
 - Created at: 2021-05-12T05:01:31Z

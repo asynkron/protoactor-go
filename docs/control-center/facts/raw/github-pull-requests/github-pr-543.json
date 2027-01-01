@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/apimachinery from 0.23.0 to 0.23.1. Closed without merging on 2021-12-17. The target branch was dev.",
-  "title": "PR #543 · Update k8s.io/apimachinery from 0.23.0 to 0.23.1"
+  "summary": "The update from 0.23.0 to 0.23.1 targeted dev. The PR closed without merging on December 17, 2021.",
+  "title": "PR #543 closed without merging · k8s.io/apimachinery 0.23.1"
 }

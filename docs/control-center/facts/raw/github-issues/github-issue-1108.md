@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1108"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1108 · Concurrent reads and writes to gossip actor counts"
-summary: "The report described a data race between the gossip loop reading the actor count and the distributed hash placement actor updating it. Closed on 2024-08-22. Related PR #1130 merged."
+title: "Issue #1108 · The cluster could read the actor count while it was changing"
+summary: "A user reported a data race. The gossip loop read the actor count while the actor responsible for hash-based placement was updating it. Closed on 2024-08-22. Related PR #1130 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1108"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1108 · 2024 · record 1108", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1108 · Concurrent reads and writes to gossip actor counts
+# Issue #1108 · The cluster could read the actor count while it was changing
 
 ## Observation
 
-The report described a data race between the gossip loop reading the actor count and the distributed hash placement actor updating it. Closed on 2024-08-22. Related PR #1130 merged.
+A user reported a data race. The gossip loop read the actor count while the actor responsible for hash-based placement was updating it. Closed on 2024-08-22. Related PR #1130 merged.
 
 - Status: closed
 - State reason: completed

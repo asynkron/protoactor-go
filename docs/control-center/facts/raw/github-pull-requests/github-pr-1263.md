@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1263"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1263 · Update golang.org/x/text from 0.30.0 to 0.31.0"
-summary: "Update golang.org/x/text from 0.30.0 to 0.31.0. Merged into dev on 2026-01-18."
+title: "PR #1263 merged · golang.org/x/text 0.31.0"
+summary: "The update from 0.30.0 to 0.31.0 merged into dev on January 18, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1263"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1263 · 2025 · record 1263", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1263 · Update golang.org/x/text from 0.30.0 to 0.31.0
+# PR #1263 merged · golang.org/x/text 0.31.0
 
 ## Observation
 
-Update golang.org/x/text from 0.30.0 to 0.31.0. Merged into dev on 2026-01-18.
+The update from 0.30.0 to 0.31.0 merged into dev on January 18, 2026.
 
 - Status: merged
 - Created at: 2025-11-12T04:02:00Z

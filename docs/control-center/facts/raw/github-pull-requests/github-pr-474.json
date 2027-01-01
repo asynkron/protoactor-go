@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update gogo/protobuf from v1.3.1 to v1.3.2. Merged into dev on 2021-04-29. Related issue #473.",
-  "title": "PR #474 · Update gogo/protobuf from v1.3.1 to v1.3.2"
+  "summary": "The update from v1.3.1 to v1.3.2 merged into dev on April 29, 2021. GitHub linked the PR to issue #473.",
+  "title": "PR #474 merged · gogo/protobuf v1.3.2"
 }

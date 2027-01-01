@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-388"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #388 · High CPU usage in default mailbox processing"
-summary: "The report described 100% CPU usage on CentOS 7 and identified the default mailbox's processMessages method in the CPU profile. Closed on 2020-08-11."
+title: "Issue #388 · A CentOS server reached 100% CPU usage"
+summary: "A user on CentOS 7 reported 100% CPU usage. The CPU profile pointed to processMessages in the default mailbox. Closed on 2020-08-11."
 dedupe_key: "asynkron/protoactor-go/github-issues/388"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #388 · 2020 · record 388", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #388 · High CPU usage in default mailbox processing
+# Issue #388 · A CentOS server reached 100% CPU usage
 
 ## Observation
 
-The report described 100% CPU usage on CentOS 7 and identified the default mailbox's processMessages method in the CPU profile. Closed on 2020-08-11.
+A user on CentOS 7 reported 100% CPU usage. The CPU profile pointed to processMessages in the default mailbox. Closed on 2020-08-11.
 
 - Status: closed
 - State reason: completed

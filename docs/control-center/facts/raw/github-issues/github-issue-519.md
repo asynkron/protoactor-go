@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-519"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #519 · Configurable log levels in cluster providers"
-summary: "The report described a lack of public controls for log levels in the automanaged, Consul, etcd and ZooKeeper cluster providers. Closed on 2021-11-18. Related PR #520 merged."
+title: "Issue #519 · Applications had no public setting for cluster log levels"
+summary: "A user reported that the automanaged, Consul, etcd and ZooKeeper providers gave applications no way to set the log level through their public APIs. Closed on 2021-11-18. Related PR #520 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/519"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #519 · 2021 · record 519", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #519 · Configurable log levels in cluster providers
+# Issue #519 · Applications had no public setting for cluster log levels
 
 ## Observation
 
-The report described a lack of public controls for log levels in the automanaged, Consul, etcd and ZooKeeper cluster providers. Closed on 2021-11-18. Related PR #520 merged.
+A user reported that the automanaged, Consul, etcd and ZooKeeper providers gave applications no way to set the log level through their public APIs. Closed on 2021-11-18. Related PR #520 merged.
 
 - Status: closed
 - State reason: completed

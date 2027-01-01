@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add actor system ID to metric labels. Merged into dev on 2025-08-12.",
-  "title": "PR #1165 · Add actor system ID to metric labels"
+  "summary": "The PR to add actor system ID to metric labels merged into dev on August 12, 2025.",
+  "title": "PR #1165 merged · Actor system IDs in metrics"
 }

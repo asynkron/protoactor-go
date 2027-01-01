@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/hashicorp/consul/api from 1.33.0 to 1.35.1. Open against dev at the time of collection.",
-  "title": "PR #1423 · Update github.com/hashicorp/consul/api from 1.33.0 to 1.35.1"
+  "summary": "The update from 1.33.0 to 1.35.1 targeted dev. The PR was still open on December 24, 2026.",
+  "title": "PR #1423 was open · github.com/hashicorp/consul/api 1.35.1"
 }

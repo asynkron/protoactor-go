@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add cluster member list tests. Merged into dev on 2022-04-14.",
-  "title": "PR #623 · Add cluster member list tests"
+  "summary": "The PR to add cluster member list tests merged into dev on April 14, 2022.",
+  "title": "PR #623 merged · Tests for the cluster member list"
 }

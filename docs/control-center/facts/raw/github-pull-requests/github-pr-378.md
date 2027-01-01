@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-378"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #378 · Prevent Consul member re-registration after shutdown"
-summary: "Prevent Consul member re-registration after shutdown. Merged into dev on 2020-07-29. Related issue #377."
+title: "PR #378 merged · Consul registration after shutdown"
+summary: "The PR aimed to stop cluster members from registering with Consul again after shutdown. It merged into dev on July 29, 2020. GitHub linked the PR to issue #377."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/378"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #378 · 2020 · record 378", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #378 · Prevent Consul member re-registration after shutdown
+# PR #378 merged · Consul registration after shutdown
 
 ## Observation
 
-Prevent Consul member re-registration after shutdown. Merged into dev on 2020-07-29. Related issue #377.
+The PR aimed to stop cluster members from registering with Consul again after shutdown. It merged into dev on July 29, 2020. GitHub linked the PR to issue #377.
 
 - Status: merged
 - Created at: 2020-02-24T12:21:10Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Ensure DeadLetterResponse carries target PID. Merged into dev on 2025-08-11.",
-  "title": "PR #1153 · Ensure DeadLetterResponse carries target PID"
+  "summary": "The PR to include the intended recipient’s PID in DeadLetterResponse merged into dev on August 11, 2025.",
+  "title": "PR #1153 merged · The target PID in DeadLetterResponse"
 }

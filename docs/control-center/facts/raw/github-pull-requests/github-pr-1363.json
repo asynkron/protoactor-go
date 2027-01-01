@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Cluster activation, requests, identity and grains. Merged into dev on 2026-12-23.",
-  "title": "PR #1363 · Performance audit: Cluster activation, requests, identity and grains"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 12 files, including docs/compliance/cluster-runtime-performance-audit.md.",
+  "title": "PR #1363 merged · Performance review of cluster activation, requests, identity and grains"
 }

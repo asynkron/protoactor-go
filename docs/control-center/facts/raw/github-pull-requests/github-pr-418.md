@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-418"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #418 · Adapt the remote benchmark nodes to ActorSystem"
-summary: "Adapt the remote benchmark nodes to ActorSystem. Merged into dev on 2020-11-11. Related issue #413."
+title: "PR #418 merged · ActorSystem in the remote benchmark"
+summary: "The PR to adapt the remote benchmark nodes to ActorSystem merged into dev on November 11, 2020. GitHub linked the PR to issue #413."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/418"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #418 · 2020 · record 418", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #418 · Adapt the remote benchmark nodes to ActorSystem
+# PR #418 merged · ActorSystem in the remote benchmark
 
 ## Observation
 
-Adapt the remote benchmark nodes to ActorSystem. Merged into dev on 2020-11-11. Related issue #413.
+The PR to adapt the remote benchmark nodes to ActorSystem merged into dev on November 11, 2020. GitHub linked the PR to issue #413.
 
 - Status: merged
 - Created at: 2020-11-09T07:44:46Z

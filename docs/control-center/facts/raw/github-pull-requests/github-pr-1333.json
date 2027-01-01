@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Replace deprecated gogo/protobuf with google.golang.org/protobuf. Merged into dev on 2026-12-20.",
-  "title": "PR #1333 · Replace deprecated gogo/protobuf with google.golang.org/protobuf"
+  "summary": "The PR to replace deprecated gogo/protobuf with google.golang.org/protobuf merged into dev on December 20, 2026.",
+  "title": "PR #1333 merged · A switch to Google’s protobuf package"
 }

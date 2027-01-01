@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Count only timed-out futures in timeout metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1167 · Count only timed-out futures in timeout metrics"
+  "summary": "The PR to count only timed-out futures in timeout metrics merged into dev on August 12, 2025.",
+  "title": "PR #1167 merged · Which futures count as timeouts"
 }

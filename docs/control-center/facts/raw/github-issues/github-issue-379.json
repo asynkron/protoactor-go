@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked how to implement a priority queue in Proto.Actor when the default mailbox type was unexported. Closed on 2026-01-16. Related PR #380 closed without merging.",
-  "title": "Issue #379 · priority queues?"
+  "summary": "A user wanted a priority queue but could not access the default mailbox type from outside the package. Closed on 2026-01-16. Related PR #380 closed without merging.",
+  "title": "Issue #379 · How can an actor process urgent messages first?"
 }

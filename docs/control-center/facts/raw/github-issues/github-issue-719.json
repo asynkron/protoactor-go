@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a grain's child actor receiving a nil sender from its context for messages sent by its parent. Closed on 2023-11-26.",
-  "title": "Issue #719 · Sender is nil in the grain actor's child actor"
+  "summary": "A user reported that the child of a grain received messages from its parent, but the child’s context returned nil for the sender. Closed on 2023-11-26.",
+  "title": "Issue #719 · A child actor could not identify its parent as the sender"
 }

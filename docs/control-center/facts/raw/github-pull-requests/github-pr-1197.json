@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Compile all packages and examples. Merged into dev on 2025-08-13.",
-  "title": "PR #1197 · Compile all packages and examples"
+  "summary": "The PR aimed to compile all packages and examples in the GitHub Actions checks. It merged into dev on August 13, 2025.",
+  "title": "PR #1197 merged · Build checks for packages and examples"
 }

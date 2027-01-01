@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1428"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1428 · Document remote batch decoding and dispatch boundaries"
-summary: "Document remote batch decoding and dispatch boundaries. Merged into dev on 2026-12-24."
+title: "PR #1428 merged · How remote batches are decoded and dispatched"
+summary: "The PR aimed to document which code decodes remote batches and which code dispatches the messages. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1428"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1428 · 2026 · record 1428", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1428 · Document remote batch decoding and dispatch boundaries
+# PR #1428 merged · How remote batches are decoded and dispatched
 
 ## Observation
 
-Document remote batch decoding and dispatch boundaries. Merged into dev on 2026-12-24.
+The PR aimed to document which code decodes remote batches and which code dispatches the messages. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T06:16:30Z

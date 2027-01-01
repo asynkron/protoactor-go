@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update gofmpt checks and formatting in the actor package. Merged into dev on 2022-04-15.",
-  "title": "PR #632 · Update gofmpt checks and formatting in the actor package"
+  "summary": "The PR to update gofmpt checks and formatting in the actor package merged into dev on April 15, 2022.",
+  "title": "PR #632 merged · Formatting checks for the actor package"
 }

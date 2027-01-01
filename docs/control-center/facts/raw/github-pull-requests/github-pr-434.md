@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-434"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #434 · Publish missing supervisor events from the supervisor strategy handler"
-summary: "Publish missing supervisor events from the supervisor strategy handler. Merged into dev on 2020-12-13."
+title: "PR #434 merged · Missing supervisor events"
+summary: "The PR aimed to publish supervisor events that the strategy handler had been skipping. It merged into dev on December 13, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/434"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #434 · 2020 · record 434", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #434 · Publish missing supervisor events from the supervisor strategy handler
+# PR #434 merged · Missing supervisor events
 
 ## Observation
 
-Publish missing supervisor events from the supervisor strategy handler. Merged into dev on 2020-12-13.
+The PR aimed to publish supervisor events that the strategy handler had been skipping. It merged into dev on December 13, 2020.
 
 - Status: merged
 - Created at: 2020-12-09T16:46:32Z

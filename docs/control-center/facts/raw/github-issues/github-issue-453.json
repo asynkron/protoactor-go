@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a one-time stack overflow during a cluster test, with the remote endpoint manager's ensureConnected method in the trace. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506.",
-  "title": "Issue #453 · Stack overflow in remote endpoint connection handling"
+  "summary": "A user saw the failure once. The stack trace included ensureConnected in the remote endpoint manager. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506.",
+  "title": "Issue #453 · A cluster test hit a stack overflow in remote connection handling"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-484"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #484 · Port PartitionIdentityLookup"
-summary: "The request proposed porting PartitionIdentityLookup to Go as part of the cluster identity lookup work. Closed on 2021-05-15."
+title: "Issue #484 · A request to bring PartitionIdentityLookup to Go"
+summary: "The proposal concerned how a Go cluster could find an actor by its identity across partitions. Closed on 2021-05-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/484"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #484 · 2021 · record 484", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #484 · Port PartitionIdentityLookup
+# Issue #484 · A request to bring PartitionIdentityLookup to Go
 
 ## Observation
 
-The request proposed porting PartitionIdentityLookup to Go as part of the cluster identity lookup work. Closed on 2021-05-15.
+The proposal concerned how a Go cluster could find an actor by its identity across partitions. Closed on 2021-05-15.
 
 - Status: closed
 - State reason: completed

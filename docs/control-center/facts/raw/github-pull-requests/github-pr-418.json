@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adapt the remote benchmark nodes to ActorSystem. Merged into dev on 2020-11-11. Related issue #413.",
-  "title": "PR #418 · Adapt the remote benchmark nodes to ActorSystem"
+  "summary": "The PR to adapt the remote benchmark nodes to ActorSystem merged into dev on November 11, 2020. GitHub linked the PR to issue #413.",
+  "title": "PR #418 merged · ActorSystem in the remote benchmark"
 }

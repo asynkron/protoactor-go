@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Discard stale ReenterAfter callbacks when an actor restarts. Open against dev at the time of collection.",
-  "title": "PR #1450 · Discard stale ReenterAfter callbacks when an actor restarts"
+  "summary": "The PR aimed to discard stale ReenterAfter callbacks after an actor restart. It targeted dev and was still open on December 24, 2026.",
+  "title": "PR #1450 was open · Stale callbacks after an actor restarts"
 }

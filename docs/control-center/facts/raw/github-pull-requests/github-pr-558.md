@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-558"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #558 · Update code contributor credits"
-summary: "Update code contributor credits. Merged into dev on 2022-02-08."
+title: "PR #558 merged · Contributor credits"
+summary: "The PR aimed to update contributor credits in the README and the contributor list. It merged into dev on February 8, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/558"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #558 · 2022 · record 558", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #558 · Update code contributor credits
+# PR #558 merged · Contributor credits
 
 ## Observation
 
-Update code contributor credits. Merged into dev on 2022-02-08.
+The PR aimed to update contributor credits in the README and the contributor list. It merged into dev on February 8, 2022.
 
 - Status: merged
 - Created at: 2022-02-08T15:11:04Z

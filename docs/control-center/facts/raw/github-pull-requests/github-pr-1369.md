@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1369"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1369 · Performance audit: Middleware, instrumentation and support packages"
-summary: "Performance audit: Middleware, instrumentation and support packages. Merged into dev on 2026-12-23."
+title: "PR #1369 merged · Performance review of middleware, instrumentation and support packages"
+summary: "The PR merged into dev on December 23, 2026. It changed 12 files, including docs/compliance/fk61-instrumentation-performance.md."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1369"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1369 · 2026 · record 1369", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1369 · Performance audit: Middleware, instrumentation and support packages
+# PR #1369 merged · Performance review of middleware, instrumentation and support packages
 
 ## Observation
 
-Performance audit: Middleware, instrumentation and support packages. Merged into dev on 2026-12-23.
+The PR merged into dev on December 23, 2026. It changed 12 files, including docs/compliance/fk61-instrumentation-performance.md.
 
 - Status: merged
 - Created at: 2026-12-23T01:51:47Z

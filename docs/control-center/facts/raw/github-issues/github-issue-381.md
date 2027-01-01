@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-381"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #381 · Are there any benchmark numbers available?"
-summary: "The issue requested benchmarks comparing protoactor-go with native Go channels. Closed on 2020-11-01."
+title: "Issue #381 · How fast was Proto.Actor compared with Go channels?"
+summary: "A user requested benchmarks comparing Proto.Actor Go with Go’s built-in channels. Closed on 2020-11-01."
 dedupe_key: "asynkron/protoactor-go/github-issues/381"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #381 · 2020 · record 381", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #381 · Are there any benchmark numbers available?
+# Issue #381 · How fast was Proto.Actor compared with Go channels?
 
 ## Observation
 
-The issue requested benchmarks comparing protoactor-go with native Go channels. Closed on 2020-11-01.
+A user requested benchmarks comparing Proto.Actor Go with Go’s built-in channels. Closed on 2020-11-01.
 
 - Status: closed
 - State reason: completed

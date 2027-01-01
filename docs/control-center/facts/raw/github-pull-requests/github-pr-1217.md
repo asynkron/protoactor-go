@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1217"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1217 · Add condition waiting and cluster helpers to TestKit"
-summary: "Add condition waiting and cluster helpers to TestKit. Merged into dev on 2025-08-24."
+title: "PR #1217 merged · TestKit helpers for waiting and cluster tests"
+summary: "The PR aimed to let TestKit users wait for conditions and work with clusters. It merged into dev on August 24, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1217"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1217 · 2025 · record 1217", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1217 · Add condition waiting and cluster helpers to TestKit
+# PR #1217 merged · TestKit helpers for waiting and cluster tests
 
 ## Observation
 
-Add condition waiting and cluster helpers to TestKit. Merged into dev on 2025-08-24.
+The PR aimed to let TestKit users wait for conditions and work with clusters. It merged into dev on August 24, 2025.
 
 - Status: merged
 - Created at: 2025-08-24T07:24:36Z

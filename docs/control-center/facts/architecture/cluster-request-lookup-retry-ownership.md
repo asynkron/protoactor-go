@@ -1,4 +1,10 @@
-# Proposal: evaluate shared cluster lookup and retry ownership
+---
+title: "Cluster requests could share actor lookup and retry logic"
+summary: "Request and RequestFuture repeat the same steps when an actor lookup fails. A shared helper could handle those retries while keeping delivery behavior separate. Request waits for a response and retries certain delivery failures, while RequestFuture returns immediately after sending and never retries a later delivery failure."
+component: "Cluster retries"
+---
+
+# Cluster requests could share actor lookup and retry logic
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `cluster.DefaultContext`.

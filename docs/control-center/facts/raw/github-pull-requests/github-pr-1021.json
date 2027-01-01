@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/api from 0.28.4 to 0.29.1. Closed without merging on 2024-02-15. The target branch was dev.",
-  "title": "PR #1021 · Update k8s.io/api from 0.28.4 to 0.29.1"
+  "summary": "The update from 0.28.4 to 0.29.1 targeted dev. The PR closed without merging on February 15, 2024.",
+  "title": "PR #1021 closed without merging · k8s.io/api 0.29.1"
 }

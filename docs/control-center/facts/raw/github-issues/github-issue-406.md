@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-406"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #406 · Align Go implementation with .NET"
-summary: "The proposal called for porting .NET features to Go, including ActorSystem, dead-letter log throttling, pluggable identity lookup and separate remote and cluster kinds. Closed on 2022-04-11."
+title: "Issue #406 · A proposal to bring .NET actor features to Go"
+summary: "The proposal covered ActorSystem, limits on logging undelivered messages, a choice of actor lookup methods and separate actor types for remote and cluster use. Closed on 2022-04-11."
 dedupe_key: "asynkron/protoactor-go/github-issues/406"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #406 · 2020 · record 406", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #406 · Align Go implementation with .NET
+# Issue #406 · A proposal to bring .NET actor features to Go
 
 ## Observation
 
-The proposal called for porting .NET features to Go, including ActorSystem, dead-letter log throttling, pluggable identity lookup and separate remote and cluster kinds. Closed on 2022-04-11.
+The proposal covered ActorSystem, limits on logging undelivered messages, a choice of actor lookup methods and separate actor types for remote and cluster use. Closed on 2022-04-11.
 
 - Status: closed
 - State reason: completed

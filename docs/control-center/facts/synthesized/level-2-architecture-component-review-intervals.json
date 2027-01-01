@@ -5,10 +5,10 @@
   "kind": "synthesis",
   "level": 2,
   "component": "Architecture",
-  "title": "Keep both actor intervals when widening the later component review",
-  "summary": "The saved December 28-31 observations report actor dependency and relation increments in both adjacent intervals, while cluster and extensions counts change only in the later interval. Widening the latest review to those components does not answer the earlier actor question. Keep interval-specific answers rather than treating endpoint growth as one persistent set of dependencies.",
-  "why": "A maintainer reviewing only the newly widened component list could lose the earlier actor question. Conversely, extending the actor baseline to every component would imply earlier cluster and extensions changes that these records do not report.",
-  "how": "Reconcile complete, revision-aligned actor dependency and relation identities for each adjacent interval, retaining an answer or unknown for each. Inspect cluster and extensions identities for the later interval. Compare actor identities through the shared middle observation before combining answers; revise each question independently if fresh mapping removes its reported change.",
+  "title": "Only actor’s dependency count rose in both intervals",
+  "summary": "On December 28, 29 and 31, 2026, scans reported 77, 78 and 81 dependencies in actor. Only the later interval showed increases in cluster, from 37 to 38, and extensions, from 0 to 1. Outdated code maps in the last two scans and incomplete lists of connections leave the actual changes unconfirmed.",
+  "why": "Comparing only December 28 and 31 could hide which actor dependencies changed in each interval. Choosing components by file growth would also overlook cluster, which stayed at 135 files.",
+  "how": "Repeat the scans with complete results and a code map matching each revision. Compare which dependencies and connections appeared, disappeared or were replaced in actor across both intervals, and in cluster and extensions from December 29 to 31.",
   "derived_from": [
     "level-1-architecture-growth-freshness-comparison",
     "level-1-architecture-multicomponent-coupling"

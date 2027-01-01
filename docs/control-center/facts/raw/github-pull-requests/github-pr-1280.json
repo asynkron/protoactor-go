@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig. Merged into dev on 2026-01-18. Related issue #1279.",
-  "title": "PR #1280 · Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig"
+  "summary": "The PR to handle concurrent cluster RequestFuture calls using a shared GrainCallConfig merged into dev on January 18, 2026. GitHub linked the PR to issue #1279.",
+  "title": "PR #1280 merged · Shared configuration across concurrent cluster calls"
 }

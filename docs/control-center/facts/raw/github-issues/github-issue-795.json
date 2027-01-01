@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy. Closed on 2023-02-02.",
-  "title": "Issue #795 · The actor is deadlocked in some cases"
+  "summary": "A user reported a deadlock when one actor called back into the actor waiting for its reply. They asked whether an actor can handle another call while waiting. Closed on 2023-02-02.",
+  "title": "Issue #795 · A callback between two actors caused a deadlock"
 }

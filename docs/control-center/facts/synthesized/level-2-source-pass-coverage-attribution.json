@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "A later-source pass resolves alignment while coverage improvement remains unattributed",
-  "summary": "The December 29 coverage source has its own saved pass, yet the higher line ratio accompanies fewer covered and reported lines. Resolve execution-to-coverage and full unit membership before crediting improved tests: source alignment answers one question without explaining denominator movement or closing observed gaps.",
-  "why": "The coverage percentage rose even though tests reached three fewer lines. A passing run on the same revision could lead maintainers to credit a test improvement without checking which lines left the report.",
-  "how": "Identify the run that produced each coverage report. Compare the sets of reported and covered lines by file to explain the drop of six reported lines and three covered lines.",
-  "component": "Coverage and quality evidence",
+  "title": "The December 29 revision passed checks, but the coverage gain remains unexplained",
+  "summary": "From December 28 to 29, 2026, line coverage rose from 72.3142% to 72.3224%. Covered lines fell from 11,793 to 11,790 while total reported lines fell from 16,308 to 16,302. Run 13535 passed on the December 29 revision, but it’s unclear whether it produced the coverage report.",
+  "why": "The higher percentage alone doesn’t show that tests improved. Function coverage stayed at 1,197 of 1,453, and the same eight listed files still showed zero coverage across 119 lines and 19 functions.",
+  "how": "Identify the run, test suite and settings behind each coverage report. Obtain both full reports and match lines by file to see which lines entered or left the report and which changed coverage. Check what existing tests assert about the behavior of the eight listed files.",
+  "component": "Tests and coverage",
   "derived_from": [
     "level-1-coverage-denominator-contraction",
     "level-1-later-coverage-quality-source-match"

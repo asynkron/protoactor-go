@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Log parse errors in etcd node. Merged into dev on 2025-08-25.",
-  "title": "PR #1227 · Log parse errors in etcd node"
+  "summary": "The PR to log parse errors in etcd node merged into dev on August 25, 2025.",
+  "title": "PR #1227 merged · Parse errors in the etcd node"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-833"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #833 · Server based on protoactor with address 0.0.0.0 doesn't work"
-summary: "The report described a client that could reach a server bound to 127.0.0.1 but lost communication when the server bound to 0.0.0.0. Closed on 2026-01-16."
+title: "Issue #833 · A client lost contact when the server bound to 0.0.0.0"
+summary: "A user could reach the server when it listened on 127.0.0.1. Communication stopped when the server switched to 0.0.0.0. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/833"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #833 · 2023 · record 833", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #833 · Server based on protoactor with address 0.0.0.0 doesn't work
+# Issue #833 · A client lost contact when the server bound to 0.0.0.0
 
 ## Observation
 
-The report described a client that could reach a server bound to 127.0.0.1 but lost communication when the server bound to 0.0.0.0. Closed on 2026-01-16.
+A user could reach the server when it listened on 127.0.0.1. Communication stopped when the server switched to 0.0.0.0. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

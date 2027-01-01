@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1193"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1193 · Check actor meta before cleanup"
-summary: "Check actor meta before cleanup. Merged into dev on 2025-08-13."
+title: "PR #1193 merged · Actor metadata checks before cleanup"
+summary: "The PR aimed to check actor metadata before the cluster placement actor cleans up. It merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1193"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1193 · 2025 · record 1193", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1193 · Check actor meta before cleanup
+# PR #1193 merged · Actor metadata checks before cleanup
 
 ## Observation
 
-Check actor meta before cleanup. Merged into dev on 2025-08-13.
+The PR aimed to check actor metadata before the cluster placement actor cleans up. It merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T14:34:35Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-974"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #974 · Remove unnecessary whitespace from generated Go grain code"
-summary: "Remove unnecessary whitespace from generated Go grain code. Merged into dev on 2023-11-28."
+title: "PR #974 merged · Whitespace in generated Go grain code"
+summary: "The PR to remove unnecessary whitespace from generated Go grain code merged into dev on November 28, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/974"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #974 · 2023 · record 974", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #974 · Remove unnecessary whitespace from generated Go grain code
+# PR #974 merged · Whitespace in generated Go grain code
 
 ## Observation
 
-Remove unnecessary whitespace from generated Go grain code. Merged into dev on 2023-11-28.
+The PR to remove unnecessary whitespace from generated Go grain code merged into dev on November 28, 2023.
 
 - Status: merged
 - Created at: 2023-11-28T01:08:07Z

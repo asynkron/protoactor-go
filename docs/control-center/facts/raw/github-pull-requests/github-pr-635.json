@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Enable cluster gossip and update broadcast examples. Merged into dev on 2022-04-15.",
-  "title": "PR #635 · Enable cluster gossip and update broadcast examples"
+  "summary": "The PR to enable cluster gossip and update broadcast examples merged into dev on April 15, 2022.",
+  "title": "PR #635 merged · Cluster gossip and broadcast examples"
 }

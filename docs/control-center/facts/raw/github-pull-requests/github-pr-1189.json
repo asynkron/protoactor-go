@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add comments for cluster linting. Merged into dev on 2025-08-13.",
-  "title": "PR #1189 · Add comments for cluster linting"
+  "summary": "The PR to add comments required by the cluster package’s lint checks merged into dev on August 13, 2025.",
+  "title": "PR #1189 merged · Comments in the cluster package"
 }

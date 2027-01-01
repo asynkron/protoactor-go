@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting PartitionIdentityLookup to Go as part of the cluster identity lookup work. Closed on 2021-05-15.",
-  "title": "Issue #484 · Port PartitionIdentityLookup"
+  "summary": "The proposal concerned how a Go cluster could find an actor by its identity across partitions. Closed on 2021-05-15.",
+  "title": "Issue #484 · A request to bring PartitionIdentityLookup to Go"
 }

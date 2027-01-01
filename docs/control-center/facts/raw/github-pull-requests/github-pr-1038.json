@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust structured logging and error handling across cluster and actor code. Merged into dev on 2024-03-19. Related issue #1012.",
-  "title": "PR #1038 · Adjust structured logging and error handling across cluster and actor code"
+  "summary": "The PR aimed to adjust structured logging and error handling across cluster and actor code. It merged into dev on March 19, 2024. GitHub linked the PR to issue #1012.",
+  "title": "PR #1038 merged · Structured logging and error handling"
 }

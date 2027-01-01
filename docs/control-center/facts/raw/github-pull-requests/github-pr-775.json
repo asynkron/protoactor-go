@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct cluster member selection in GetByIdentity. Merged into dev on 2023-01-22. Related issue #701.",
-  "title": "PR #775 · Correct cluster member selection in GetByIdentity"
+  "summary": "The PR to correct cluster member selection in GetByIdentity merged into dev on January 22, 2023. GitHub linked the PR to issue #701.",
+  "title": "PR #775 merged · Member selection in GetByIdentity"
 }

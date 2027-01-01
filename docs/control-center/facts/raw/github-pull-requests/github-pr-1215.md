@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1215"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1215 · Make remote metrics test deterministic"
-summary: "Make remote metrics test deterministic. Merged into dev on 2025-08-21."
+title: "PR #1215 merged · A more predictable remote metrics test"
+summary: "The PR to make the remote metrics test deterministic merged into dev on August 21, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1215"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1215 · 2025 · record 1215", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1215 · Make remote metrics test deterministic
+# PR #1215 merged · A more predictable remote metrics test
 
 ## Observation
 
-Make remote metrics test deterministic. Merged into dev on 2025-08-21.
+The PR to make the remote metrics test deterministic merged into dev on August 21, 2025.
 
 - Status: merged
 - Created at: 2025-08-21T19:14:14Z

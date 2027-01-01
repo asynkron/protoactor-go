@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Skip imported files without services in both Go grain generators. Merged into dev on 2021-08-15. Related issue #500.",
-  "title": "PR #504 · Skip imported files without services in both Go grain generators"
+  "summary": "The PR aimed to make both Go grain generators skip imported files that declare no services. It merged into dev on August 15, 2021. GitHub linked the PR to issue #500.",
+  "title": "PR #504 merged · Imported files without services"
 }

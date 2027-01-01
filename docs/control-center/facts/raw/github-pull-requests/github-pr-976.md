@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-976"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #976 · Repair the actor mailbox middleware example"
-summary: "Repair the actor mailbox middleware example. Merged into dev on 2023-11-29."
+title: "PR #976 merged · The mailbox middleware example"
+summary: "The PR to repair the actor mailbox middleware example merged into dev on November 29, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/976"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #976 · 2023 · record 976", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #976 · Repair the actor mailbox middleware example
+# PR #976 merged · The mailbox middleware example
 
 ## Observation
 
-Repair the actor mailbox middleware example. Merged into dev on 2023-11-29.
+The PR to repair the actor mailbox middleware example merged into dev on November 29, 2023.
 
 - Status: merged
 - Created at: 2023-11-28T08:28:30Z

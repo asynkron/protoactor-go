@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-704"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #704 · Use the same Consul configuration for the client and the watch"
-summary: "Use the same Consul configuration for the client and the watch. Merged into dev on 2022-10-02. Related issue #703."
+title: "PR #704 merged · Shared Consul settings for clients and watches"
+summary: "The PR aimed to use the same Consul configuration for the client and the watch. It merged into dev on October 2, 2022. GitHub linked the PR to issue #703."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/704"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #704 · 2022 · record 704", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #704 · Use the same Consul configuration for the client and the watch
+# PR #704 merged · Shared Consul settings for clients and watches
 
 ## Observation
 
-Use the same Consul configuration for the client and the watch. Merged into dev on 2022-10-02. Related issue #703.
+The PR aimed to use the same Consul configuration for the client and the watch. It merged into dev on October 2, 2022. GitHub linked the PR to issue #703.
 
 - Status: merged
 - Created at: 2022-08-03T11:54:31Z

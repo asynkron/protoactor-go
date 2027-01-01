@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Test gossip state exchange and the cluster informer. Merged into dev on 2022-04-12.",
-  "title": "PR #620 · Test gossip state exchange and the cluster informer"
+  "summary": "The PR to test gossip state exchange and the cluster informer merged into dev on April 12, 2022.",
+  "title": "PR #620 merged · Tests for gossip and cluster notifications"
 }

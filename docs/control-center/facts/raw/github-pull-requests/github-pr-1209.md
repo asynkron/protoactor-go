@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1209"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1209 · Address cluster lint warnings"
-summary: "Address cluster lint warnings. Merged into dev on 2025-08-15."
+title: "PR #1209 merged · Lint warnings in the cluster package"
+summary: "The PR to address cluster lint warnings merged into dev on August 15, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1209"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1209 · 2025 · record 1209", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1209 · Address cluster lint warnings
+# PR #1209 merged · Lint warnings in the cluster package
 
 ## Observation
 
-Address cluster lint warnings. Merged into dev on 2025-08-15.
+The PR to address cluster lint warnings merged into dev on August 15, 2025.
 
 - Status: merged
 - Created at: 2025-08-14T21:21:57Z

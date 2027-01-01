@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Cache the actor type label in CommonLabels. Closed without merging on 2026-12-23. The target branch was dev.",
-  "title": "PR #1328 · Cache the actor type label in CommonLabels"
+  "summary": "The PR aimed to cache the actor type label in CommonLabels. It targeted dev and closed without merging on December 23, 2026.",
+  "title": "PR #1328 closed without merging · Caching the actor type in CommonLabels"
 }

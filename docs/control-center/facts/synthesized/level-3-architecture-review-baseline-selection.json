@@ -5,10 +5,10 @@
   "kind": "synthesis",
   "level": 3,
   "component": "Architecture",
-  "title": "Extending file reconciliation must preserve component-specific coupling intervals",
-  "summary": "For the saved December 27-31 architecture evidence, reconcile the full file endpoint while retaining separate December 28-29 and December 29-31 actor answers and the latter cluster/extensions scope. A latest-only file window omits an earlier net increase of 24 reported scripts files; applying the full file window to every coupling question would erase the interval distinctions.",
-  "why": "A maintainer combining the endpoint file review with the newly widened component review needs different baselines for the two questions. One common latest window loses earlier file changes; one common endpoint window cannot locate each component's reported coupling increment.",
-  "how": "Reconcile root/scripts file identities and classifications from December 27 to 31, retaining intermediate observations. Separately reconcile actor dependencies and relations for December 28-29 and December 29-31, and cluster/extensions for December 29-31. Preserve older actor questions until evidence answers their own horizons.",
+  "title": "The file count rose over four days, but dependencies changed at different times",
+  "summary": "Actor’s reported dependency count rose from 77 to 78 on December 28–29 and to 81 on December 29–31. Cluster and extensions showed increases only in the second interval. From December 27 to 31, reported files rose from 492 to 540 overall and from 7 to 52 under scripts.",
+  "why": "Reviewing only December 29–31 would miss an earlier net increase of 24 script files and the first actor increase. The last two architecture maps were stale, and incomplete lists of connections leave the actual changes uncertain.",
+  "how": "Refresh the code maps and compare file names and groups across all four scans from December 27 to 31. Check dependencies in actor over each interval starting December 28 and in cluster and extensions from December 29 to 31.",
   "derived_from": [
     "level-2-architecture-endpoint-phase-review",
     "level-2-architecture-component-review-intervals"

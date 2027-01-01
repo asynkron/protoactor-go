@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1444"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1444 · Document how message envelopes affect priority ordering"
-summary: "Document how message envelopes affect priority ordering. Merged into dev on 2026-12-24."
+title: "PR #1444 merged · How envelopes affect message priority"
+summary: "The PR to document how message envelopes affect priority ordering merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1444"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1444 · 2026 · record 1444", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1444 · Document how message envelopes affect priority ordering
+# PR #1444 merged · How envelopes affect message priority
 
 ## Observation
 
-Document how message envelopes affect priority ordering. Merged into dev on 2026-12-24.
+The PR to document how message envelopes affect priority ordering merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T12:25:28Z

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-800"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #800 · Cluster Request return successful result but err is not nil"
-summary: "The report described a cluster request returning both a successful response and a timeout error and proposed exiting the request loop after success. Closed on 2024-04-08."
+title: "Issue #800 · A cluster request returned a reply and a timeout error together"
+summary: "A user received a successful reply along with a timeout error. They suggested ending the request loop as soon as the reply arrives. Closed on 2024-04-08."
 dedupe_key: "asynkron/protoactor-go/github-issues/800"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #800 · 2023 · record 800", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #800 · Cluster Request return successful result but err is not nil
+# Issue #800 · A cluster request returned a reply and a timeout error together
 
 ## Observation
 
-The report described a cluster request returning both a successful response and a timeout error and proposed exiting the request loop after success. Closed on 2024-04-08.
+A user received a successful reply along with a timeout error. They suggested ending the request loop as soon as the reply arrives. Closed on 2024-04-08.
 
 - Status: closed
 - State reason: completed

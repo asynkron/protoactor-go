@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 2,
-  "title": "One envelope merge cannot discharge three delivery review questions",
-  "summary": "The header/envelope and size/envelope comparisons share the same completed envelope report. Their combination calls for separate evidence of configured header semantics, internal middleware envelope handling and payload-size delivery; the shared dev merge cannot settle all three.",
-  "why": "A maintainer could read two references to the same envelope fix as evidence that request headers and large messages also work. Both questions still need their own delivery checks.",
-  "how": "On a known version, inspect outgoing headers for Request and RequestFuture. Separately test delivery through middleware that wraps internal messages, then send payloads just below and above the configured receive limit.",
-  "component": "Message delivery evidence",
+  "title": "The middleware merge left request headers and large messages unverified",
+  "summary": "As of December 24, 2026, the middleware crash report and the report of a 4 MiB receive limit were closed. Only the crash report linked to a change merged into dev. The question of whether RootContext requests carry configured headers remained open.",
+  "why": "A missing message alone cannot tell a maintainer whether middleware wrapping or the receive limit affected delivery. The merge also gives no assurance that a released version includes the change.",
+  "how": "Check which headers arrive through RootContext.Request and RootContext.RequestFuture. On that same version, compare small deliveries with and without middleware wrapping the internal remoteDeliver message, then send payloads just below and above the configured receive limit.",
+  "component": "Message delivery",
   "derived_from": [
     "level-1-rootcontext-envelope-issue-contrast",
     "level-1-remote-delivery-size-envelope-boundaries"

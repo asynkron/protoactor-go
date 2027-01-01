@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-390"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #390 · Defer mutex release in the event stream"
-summary: "Defer mutex release in the event stream. Merged into dev on 2020-07-29."
+title: "PR #390 merged · Mutex release in the event stream"
+summary: "The PR to defer unlocking the mutex in the event stream merged into dev on July 29, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/390"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #390 · 2020 · record 390", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #390 · Defer mutex release in the event stream
+# PR #390 merged · Mutex release in the event stream
 
 ## Observation
 
-Defer mutex release in the event stream. Merged into dev on 2020-07-29.
+The PR to defer unlocking the mutex in the event stream merged into dev on July 29, 2020.
 
 - Status: merged
 - Created at: 2020-07-28T08:57:46Z

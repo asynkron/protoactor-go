@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go. Open against dev at the time of collection.",
-  "title": "PR #1430 · Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go"
+  "summary": "The PR aimed to correct the time units for supervisor retry jitter and prevent backoff overflow on 32-bit Go. It targeted dev and was still open on December 24, 2026.",
+  "title": "PR #1430 was open · Retry delays on 32-bit Go"
 }

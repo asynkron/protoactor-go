@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use the same Consul configuration for the client and the watch. Merged into dev on 2022-10-02. Related issue #703.",
-  "title": "PR #704 · Use the same Consul configuration for the client and the watch"
+  "summary": "The PR aimed to use the same Consul configuration for the client and the watch. It merged into dev on October 2, 2022. GitHub linked the PR to issue #703.",
+  "title": "PR #704 merged · Shared Consul settings for clients and watches"
 }

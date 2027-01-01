@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described failed deliveries to remote actors when messages exceeded the gRPC receive limit of 4 MiB. Closed on 2026-01-16.",
-  "title": "Issue #1114 · Error when sending large message to remote actors"
+  "summary": "A user reported that remote actors did not receive messages that exceeded the 4 MiB gRPC receive limit. Closed on 2026-01-16.",
+  "title": "Issue #1114 · Remote messages larger than 4 MiB failed to arrive"
 }

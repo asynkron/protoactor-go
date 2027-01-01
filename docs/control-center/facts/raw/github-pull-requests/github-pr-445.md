@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-445"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #445 · Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52"
-summary: "Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52. Merged into dev on 2021-01-04."
+title: "PR #445 merged · github.com/Workiva/go-datastructures 1.0.52"
+summary: "The update from 1.0.50 to 1.0.52 merged into dev on January 4, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/445"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #445 · 2021 · record 445", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #445 · Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52
+# PR #445 merged · github.com/Workiva/go-datastructures 1.0.52
 
 ## Observation
 
-Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52. Merged into dev on 2021-01-04.
+The update from 1.0.50 to 1.0.52 merged into dev on January 4, 2021.
 
 - Status: merged
 - Created at: 2021-01-04T22:35:43Z

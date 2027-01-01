@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Set the missing etcd lease ID. Merged into dev on 2023-07-03.",
-  "title": "PR #853 · Set the missing etcd lease ID"
+  "summary": "The PR to set the missing etcd lease ID merged into dev on July 3, 2023.",
+  "title": "PR #853 merged · The missing etcd lease ID"
 }

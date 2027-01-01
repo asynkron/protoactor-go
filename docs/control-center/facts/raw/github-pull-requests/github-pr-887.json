@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use the HashiCorp Consul image in the example. Merged into dev on 2023-09-16.",
-  "title": "PR #887 · Use the HashiCorp Consul image in the example"
+  "summary": "The PR to use the HashiCorp Consul image in the example merged into dev on September 16, 2023.",
+  "title": "PR #887 merged · The Consul image in the example"
 }

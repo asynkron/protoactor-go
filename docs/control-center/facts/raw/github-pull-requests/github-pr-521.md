@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-521"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #521 · Fix infinite loop in startTimer"
-summary: "Fix infinite loop in startTimer. Merged into dev on 2021-11-19. Related issue #452."
+title: "PR #521 merged · An infinite loop in startTimer"
+summary: "The PR to fix an infinite loop in startTimer merged into dev on November 19, 2021. GitHub linked the PR to issue #452."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/521"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #521 · 2021 · record 521", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #521 · Fix infinite loop in startTimer
+# PR #521 merged · An infinite loop in startTimer
 
 ## Observation
 
-Fix infinite loop in startTimer. Merged into dev on 2021-11-19. Related issue #452.
+The PR to fix an infinite loop in startTimer merged into dev on November 19, 2021. GitHub linked the PR to issue #452.
 
 - Status: merged
 - Created at: 2021-11-18T23:15:51Z

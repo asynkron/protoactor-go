@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-370"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #370 · Add an automanaged cluster package"
-summary: "Add an automanaged cluster package. Closed without merging on 2020-08-21. The target branch was dev."
+title: "PR #370 closed without merging · An automanaged cluster package"
+summary: "The PR aimed to add an automanaged cluster package. It targeted dev and closed without merging on August 21, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/370"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #370 · 2020 · record 370", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #370 · Add an automanaged cluster package
+# PR #370 closed without merging · An automanaged cluster package
 
 ## Observation
 
-Add an automanaged cluster package. Closed without merging on 2020-08-21. The target branch was dev.
+The PR aimed to add an automanaged cluster package. It targeted dev and closed without merging on August 21, 2020.
 
 - Status: closed_unmerged
 - Created at: 2020-01-18T22:38:14Z

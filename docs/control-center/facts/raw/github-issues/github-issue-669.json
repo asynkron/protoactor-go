@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a build failure on the dev branch where the protocb persistence provider referenced an undefined cbState identifier. Closed on 2023-01-21.",
-  "title": "Issue #669 · branch dev cannot build"
+  "summary": "A user reported that the protocb persistence provider referred to cbState, which the compiler could not find. Closed on 2023-01-21.",
+  "title": "Issue #669 · An undefined name in the persistence code broke the dev build"
 }

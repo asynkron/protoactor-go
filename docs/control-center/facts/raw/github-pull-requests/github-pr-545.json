@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the Windows protobuf regeneration script. Merged into dev on 2021-12-17.",
-  "title": "PR #545 · Update the Windows protobuf regeneration script"
+  "summary": "The PR to update the Windows protobuf regeneration script merged into dev on December 17, 2021.",
+  "title": "PR #545 merged · Protobuf generation on Windows"
 }

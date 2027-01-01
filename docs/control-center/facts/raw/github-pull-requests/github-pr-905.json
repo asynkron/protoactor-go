@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/sync from 0.2.0 to 0.4.0. Closed without merging on 2023-11-06. The target branch was dev.",
-  "title": "PR #905 · Update golang.org/x/sync from 0.2.0 to 0.4.0"
+  "summary": "The update from 0.2.0 to 0.4.0 targeted dev. The PR closed without merging on November 6, 2023.",
+  "title": "PR #905 closed without merging · golang.org/x/sync 0.4.0"
 }

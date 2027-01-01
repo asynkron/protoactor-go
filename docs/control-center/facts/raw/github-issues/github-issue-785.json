@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The discussion asked whether to adopt a standard logging library or expand log subscriptions and how to integrate logs with OpenTelemetry traces. Closed on 2023-11-18.",
-  "title": "Issue #785 · Logging discussion"
+  "summary": "The discussion covered whether to adopt a standard logging library or expand log subscriptions, and how to connect logs to traces. Closed on 2023-11-18.",
+  "title": "Issue #785 · How should logging work with OpenTelemetry traces?"
 }

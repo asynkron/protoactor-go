@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1202"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1202 · Fix timer race and test concurrent actor behavior"
-summary: "Fix timer race and test concurrent actor behavior. Merged into dev on 2025-08-13."
+title: "PR #1202 merged · A timer race and concurrent actor tests"
+summary: "The PR to fix timer race and test concurrent actor behavior merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1202"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1202 · 2025 · record 1202", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1202 · Fix timer race and test concurrent actor behavior
+# PR #1202 merged · A timer race and concurrent actor tests
 
 ## Observation
 
-Fix timer race and test concurrent actor behavior. Merged into dev on 2025-08-13.
+The PR to fix timer race and test concurrent actor behavior merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T18:45:23Z

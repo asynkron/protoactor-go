@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-573"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #573 · Fix use of obsolete PublishUnsafe"
-summary: "Fix use of obsolete PublishUnsafe. Merged into dev on 2022-02-23."
+title: "PR #573 merged · The obsolete PublishUnsafe call"
+summary: "The PR aimed to correct the cluster member list’s use of the obsolete PublishUnsafe method. It merged into dev on February 23, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/573"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #573 · 2022 · record 573", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #573 · Fix use of obsolete PublishUnsafe
+# PR #573 merged · The obsolete PublishUnsafe call
 
 ## Observation
 
-Fix use of obsolete PublishUnsafe. Merged into dev on 2022-02-23.
+The PR aimed to correct the cluster member list’s use of the obsolete PublishUnsafe method. It merged into dev on February 23, 2022.
 
 - Status: merged
 - Created at: 2022-02-23T10:21:24Z

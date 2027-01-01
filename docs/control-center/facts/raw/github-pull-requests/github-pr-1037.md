@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1037"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1037 · Generate error definitions even for files without services"
-summary: "Generate error definitions even for files without services. Merged into dev on 2024-03-08."
+title: "PR #1037 merged · Error definitions in files without services"
+summary: "The PR to generate error definitions even for files without services merged into dev on March 8, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1037"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1037 · 2024 · record 1037", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1037 · Generate error definitions even for files without services
+# PR #1037 merged · Error definitions in files without services
 
 ## Observation
 
-Generate error definitions even for files without services. Merged into dev on 2024-03-08.
+The PR to generate error definitions even for files without services merged into dev on March 8, 2024.
 
 - Status: merged
 - Created at: 2024-03-08T05:35:34Z

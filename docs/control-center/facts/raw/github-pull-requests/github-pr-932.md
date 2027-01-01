@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-932"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #932 · Update go.opentelemetry.io/otel/metric from 1.16.0 to 1.21.0"
-summary: "Update go.opentelemetry.io/otel/metric from 1.16.0 to 1.21.0. Merged into dev on 2023-11-23."
+title: "PR #932 merged · go.opentelemetry.io/otel/metric 1.21.0"
+summary: "The update from 1.16.0 to 1.21.0 merged into dev on November 23, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/932"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #932 · 2023 · record 932", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #932 · Update go.opentelemetry.io/otel/metric from 1.16.0 to 1.21.0
+# PR #932 merged · go.opentelemetry.io/otel/metric 1.21.0
 
 ## Observation
 
-Update go.opentelemetry.io/otel/metric from 1.16.0 to 1.21.0. Merged into dev on 2023-11-23.
+The update from 1.16.0 to 1.21.0 merged into dev on November 23, 2023.
 
 - Status: merged
 - Created at: 2023-11-17T04:16:23Z

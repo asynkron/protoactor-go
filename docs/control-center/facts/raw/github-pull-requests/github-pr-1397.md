@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1397"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1397 · Record Coverage evidence for the project"
-summary: "Record Coverage evidence for the project. Merged into dev on 2026-12-23."
+title: "PR #1397 merged · Test coverage for Dec 23, 2026 at 15:27 UTC"
+summary: "The PR added a snapshot of test coverage to the project’s records. It merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1397"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1397 · 2026 · record 1397", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1397 · Record Coverage evidence for the project
+# PR #1397 merged · Test coverage for Dec 23, 2026 at 15:27 UTC
 
 ## Observation
 
-Record Coverage evidence for the project. Merged into dev on 2026-12-23.
+The PR added a snapshot of test coverage to the project’s records. It merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T15:27:52Z

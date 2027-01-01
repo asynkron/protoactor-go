@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Task activity and closure ages need a shared outcome cohort before they can measure automation efficiency",
-  "summary": "Task-heavy API activity and short ages among completed automation children do not jointly establish efficient delivery. The observations lack a shared task, time, resource and accepted-outcome population. Require that linkage before ranking or scaling automation by efficiency; these records support neither a requests-per-closure ratio nor a claim of waste.",
+  "title": "Faktorial request counts and closure times cannot show automation efficiency",
+  "summary": "About 99% of the 15,030 and 10,183 requests recorded during parts of December 25 and 26 involved tasks or executions. The December 23 task records did not link those requests or worker time to accepted results. Two long-standing issues accounted for 99.99% of the combined time to closure in the later task sample.",
   "why": "Only four of eleven automated tasks had closed. Dividing later request counts by those four closures could charge the tasks for unrelated status checks and overlook unfinished work.",
   "how": "Follow comparable automated tasks from creation to a fixed cutoff. For each task, link requests and worker time to the accepted result, separating time spent waiting and keeping unfinished tasks visible.",
-  "component": "Automation efficiency evidence",
+  "component": "Automated task activity",
   "derived_from": [
     "level-1-closure-lead-cohorts",
     "level-1-api-usage-inference-limits"

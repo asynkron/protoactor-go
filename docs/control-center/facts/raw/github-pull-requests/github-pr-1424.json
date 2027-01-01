@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/twmb/murmur3 from 1.1.8 to 1.2.2. Open against dev at the time of collection.",
-  "title": "PR #1424 · Update github.com/twmb/murmur3 from 1.1.8 to 1.2.2"
+  "summary": "The update from 1.1.8 to 1.2.2 targeted dev. The PR was still open on December 24, 2026.",
+  "title": "PR #1424 was open · github.com/twmb/murmur3 1.2.2"
 }

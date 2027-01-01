@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Configure terminal settings and colored Revive output for CI checks. Merged into dev on 2022-04-22.",
-  "title": "PR #656 · Configure terminal settings and colored Revive output for CI checks"
+  "summary": "The PR aimed to configure the terminal so Revive could show colored output during CI checks. It merged into dev on April 22, 2022.",
+  "title": "PR #656 merged · Colored output for Revive in CI"
 }

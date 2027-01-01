@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-969"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #969 · Repair example module definitions and dependencies"
-summary: "Repair example module definitions and dependencies. Merged into dev on 2023-11-24."
+title: "PR #969 merged · Dependencies in example programs"
+summary: "The PR to repair example module definitions and dependencies merged into dev on November 24, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/969"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #969 · 2023 · record 969", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #969 · Repair example module definitions and dependencies
+# PR #969 merged · Dependencies in example programs
 
 ## Observation
 
-Repair example module definitions and dependencies. Merged into dev on 2023-11-24.
+The PR to repair example module definitions and dependencies merged into dev on November 24, 2023.
 
 - Status: merged
 - Created at: 2023-11-24T14:57:28Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1120"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1120 · Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14"
-summary: "Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14. Closed without merging on 2025-08-12. The target branch was dev."
+title: "PR #1120 closed without merging · go.etcd.io/etcd/client/v3 3.5.14"
+summary: "The update from 3.5.10 to 3.5.14 targeted dev. The PR closed without merging on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1120"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1120 · 2024 · record 1120", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1120 · Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14
+# PR #1120 closed without merging · go.etcd.io/etcd/client/v3 3.5.14
 
 ## Observation
 
-Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14. Closed without merging on 2025-08-12. The target branch was dev.
+The update from 3.5.10 to 3.5.14 targeted dev. The PR closed without merging on August 12, 2025.
 
 - Status: closed_unmerged
 - Created at: 2024-05-30T04:18:17Z

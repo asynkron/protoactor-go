@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies. Merged into dev on 2026-12-20.",
-  "title": "PR #1332 · Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies"
+  "summary": "The PR aimed to raise the minimum Go version to 1.26.0 and patch vulnerable dependencies. It merged into dev on December 20, 2026.",
+  "title": "PR #1332 merged · Go 1.26.0 as the minimum version"
 }

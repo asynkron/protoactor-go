@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1291"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1291 · Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler"
-summary: "Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler. Closed without merging on 2026-04-08. The target branch was dev."
+title: "PR #1291 closed without merging · go.opentelemetry.io/otel/sdk 1.40.0 in scheduler"
+summary: "The update from 1.21.0 to 1.40.0 targeted dev. The PR closed without merging on April 8, 2026. The proposal covered /examples/scheduler."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1291"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1291 · 2026 · record 1291", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1291 · Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler
+# PR #1291 closed without merging · go.opentelemetry.io/otel/sdk 1.40.0 in scheduler
 
 ## Observation
 
-Update go.opentelemetry.io/otel/sdk from 1.21.0 to 1.40.0 in /examples/scheduler. Closed without merging on 2026-04-08. The target branch was dev.
+The update from 1.21.0 to 1.40.0 targeted dev. The PR closed without merging on April 8, 2026. The proposal covered /examples/scheduler.
 
 - Status: closed_unmerged
 - Created at: 2026-03-01T21:55:47Z

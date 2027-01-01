@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Mergify configuration. Merged into dev on 2021-05-12.",
-  "title": "PR #489 · Update Mergify configuration"
+  "summary": "The PR to update Mergify configuration merged into dev on May 12, 2021.",
+  "title": "PR #489 merged · Updated Mergify configuration"
 }

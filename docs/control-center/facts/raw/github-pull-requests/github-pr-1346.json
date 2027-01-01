@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Runtime Resources evidence for the project. Closed without merging on 2026-12-22. The target branch was dev.",
-  "title": "PR #1346 · Record Runtime Resources evidence for the project"
+  "summary": "The PR proposed adding a snapshot of runtime resource usage to the project’s records. It targeted dev and closed without merging on December 22, 2026.",
+  "title": "PR #1346 closed without merging · Runtime resource usage for Dec 22, 2026 at 15:27 UTC"
 }

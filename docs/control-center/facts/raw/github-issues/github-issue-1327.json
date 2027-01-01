@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. Closed on 2026-12-23. Related PR #1356 merged.",
-  "title": "Issue #1327 · Sender middleware wraps remote deliveries and causes an EndpointWriter panic"
+  "summary": "A user reported that RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. EndpointWriter expected a different type and panicked. Closed on 2026-12-23. Related PR #1356 merged.",
+  "title": "Issue #1327 · Wrapping an internal message caused a panic during remote delivery"
 }

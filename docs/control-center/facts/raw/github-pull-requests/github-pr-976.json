@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Repair the actor mailbox middleware example. Merged into dev on 2023-11-29.",
-  "title": "PR #976 · Repair the actor mailbox middleware example"
+  "summary": "The PR to repair the actor mailbox middleware example merged into dev on November 29, 2023.",
+  "title": "PR #976 merged · The mailbox middleware example"
 }

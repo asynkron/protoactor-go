@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-699"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #699 · Actors not terminated on graceful shutdown"
-summary: "The report described active actors missing termination events during a cluster node's graceful shutdown. Closed on 2023-01-23. Related PR #700 merged."
+title: "Issue #699 · Some actors missed termination events during a planned shutdown"
+summary: "A user reported that active actors did not receive termination events when a cluster node shut down gracefully. Closed on 2023-01-23. Related PR #700 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/699"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #699 · 2022 · record 699", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #699 · Actors not terminated on graceful shutdown
+# Issue #699 · Some actors missed termination events during a planned shutdown
 
 ## Observation
 
-The report described active actors missing termination events during a cluster node's graceful shutdown. Closed on 2023-01-23. Related PR #700 merged.
+A user reported that active actors did not receive termination events when a cluster node shut down gracefully. Closed on 2023-01-23. Related PR #700 merged.
 
 - Status: closed
 - State reason: completed

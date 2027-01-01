@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described how Go actors failed to route replies to C# peers when the remote reader left sender addresses empty. Closed as not planned on 2026-10-15.",
-  "title": "Issue #1325 · remote: empty sender addresses from C# peers are never restored, breaking cross-language reply routing"
+  "summary": "A user reported that the code reading incoming messages left the sender address empty. Go actors then had no address to send their replies to. Closed as not planned on 2026-10-15.",
+  "title": "Issue #1325 · Go actors couldn’t route replies back to C# senders"
 }

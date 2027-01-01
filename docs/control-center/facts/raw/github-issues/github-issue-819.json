@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed adding README files explaining how to run examples, understand their behavior and capture output, with priority given to benchmarks. Closed on 2026-01-16.",
-  "title": "Issue #819 · Documentation for examples and benchmarks"
+  "summary": "The proposal called for a README for each example, starting with the benchmarks. It would explain how to run the example, what to expect and how to capture the output. Closed on 2026-01-16.",
+  "title": "Issue #819 · A contributor requested instructions for running the benchmarks"
 }

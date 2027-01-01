@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-480"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #480 · Remote EndpointWriter stopped not close *grpc.ClientConn"
-summary: "The report said stopping the remote endpoint writer closed its stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged."
+title: "Issue #480 · Stopping a remote writer left a gRPC connection open"
+summary: "A user reported that stopping EndpointWriter closed its message stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/480"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #480 · 2021 · record 480", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #480 · Remote EndpointWriter stopped not close *grpc.ClientConn
+# Issue #480 · Stopping a remote writer left a gRPC connection open
 
 ## Observation
 
-The report said stopping the remote endpoint writer closed its stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged.
+A user reported that stopping EndpointWriter closed its message stream but left the underlying gRPC client connection open. Closed on 2021-05-02. Related PR #481 merged.
 
 - Status: closed
 - State reason: completed

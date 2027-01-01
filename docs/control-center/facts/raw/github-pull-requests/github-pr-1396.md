@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1396"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1396 · Record Project Health evidence for the project"
-summary: "Record Project Health evidence for the project. Merged into dev on 2026-12-23."
+title: "PR #1396 merged · Project health at 90f8d4c757"
+summary: "This PR saved a snapshot of project health. It merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1396"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1396 · 2026 · record 1396", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1396 · Record Project Health evidence for the project
+# PR #1396 merged · Project health at 90f8d4c757
 
 ## Observation
 
-Record Project Health evidence for the project. Merged into dev on 2026-12-23.
+This PR saved a snapshot of project health. It merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T14:33:04Z

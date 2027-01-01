@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1071"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1071 · Refresh dependency checksums across root and example Go modules"
-summary: "Refresh dependency checksums across root and example Go modules. Merged into dev on 2024-04-13."
+title: "PR #1071 merged · Dependency checksums in Go modules"
+summary: "The PR to refresh dependency checksums across root and example Go modules merged into dev on April 13, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1071"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1071 · 2024 · record 1071", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1071 · Refresh dependency checksums across root and example Go modules
+# PR #1071 merged · Dependency checksums in Go modules
 
 ## Observation
 
-Refresh dependency checksums across root and example Go modules. Merged into dev on 2024-04-13.
+The PR to refresh dependency checksums across root and example Go modules merged into dev on April 13, 2024.
 
 - Status: merged
 - Created at: 2024-04-13T04:50:18Z

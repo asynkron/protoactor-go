@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Bump x/crypto to unblock Dependabot Updates. Merged into dev on 2026-01-16. Related issue #1277.",
-  "title": "PR #1278 · Bump x/crypto to unblock Dependabot Updates"
+  "summary": "The PR to bump x/crypto to unblock Dependabot Updates merged into dev on January 16, 2026. GitHub linked the PR to issue #1277.",
+  "title": "PR #1278 merged · An x/crypto update for Dependabot"
 }

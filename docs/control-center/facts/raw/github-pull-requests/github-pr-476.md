@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-476"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #476 · Introduce ActorSystem configuration for actor and dead letter behavior"
-summary: "Introduce ActorSystem configuration for actor and dead letter behavior. Merged into dev on 2021-04-29."
+title: "PR #476 merged · ActorSystem configuration for dead letters"
+summary: "The PR aimed to let users configure how ActorSystem handles actors and undeliverable messages. It merged into dev on April 29, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/476"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #476 · 2021 · record 476", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #476 · Introduce ActorSystem configuration for actor and dead letter behavior
+# PR #476 merged · ActorSystem configuration for dead letters
 
 ## Observation
 
-Introduce ActorSystem configuration for actor and dead letter behavior. Merged into dev on 2021-04-29.
+The PR aimed to let users configure how ActorSystem handles actors and undeliverable messages. It merged into dev on April 29, 2021.
 
 - Status: merged
 - Created at: 2021-04-29T16:13:18Z

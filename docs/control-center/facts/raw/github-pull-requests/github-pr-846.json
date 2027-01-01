@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/sdk/metric from 0.35.0 to 0.38.1. Closed without merging on 2023-07-19. The target branch was dev.",
-  "title": "PR #846 · Update go.opentelemetry.io/otel/sdk/metric from 0.35.0 to 0.38.1"
+  "summary": "The update from 0.35.0 to 0.38.1 targeted dev. The PR closed without merging on July 19, 2023.",
+  "title": "PR #846 closed without merging · go.opentelemetry.io/otel/sdk/metric 0.38.1"
 }

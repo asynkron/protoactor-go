@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refactor grain context test to use testkit probe. Merged into dev on 2025-08-21.",
-  "title": "PR #1216 · Refactor grain context test to use testkit probe"
+  "summary": "The PR to refactor grain context test to use testkit probe merged into dev on August 21, 2025.",
+  "title": "PR #1216 merged · A TestKit probe in the grain context test"
 }

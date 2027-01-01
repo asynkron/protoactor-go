@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Skip caching a nil PID after cluster identity lookup. Merged into dev on 2024-03-22.",
-  "title": "PR #1042 · Skip caching a nil PID after cluster identity lookup"
+  "summary": "The PR aimed to skip caching a nil PID when cluster identity lookup returns no actor. It merged into dev on March 22, 2024.",
+  "title": "PR #1042 merged · A cache check for missing actor IDs"
 }

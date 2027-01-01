@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Treat receive timeouts shorter than a millisecond as zero. Merged into dev on 2023-12-21.",
-  "title": "PR #999 · Treat receive timeouts shorter than a millisecond as zero"
+  "summary": "The PR to treat receive timeouts shorter than a millisecond as zero merged into dev on December 21, 2023.",
+  "title": "PR #999 merged · Receive timeouts under one millisecond"
 }

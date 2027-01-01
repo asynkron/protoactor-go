@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document OpenTracing receive span ownership and test remote reads. Merged into dev on 2026-12-23.",
-  "title": "PR #1380 · Document OpenTracing receive span ownership and test remote reads"
+  "summary": "The PR aimed to document who closes receive spans in OpenTracing and test remote reads. It merged into dev on December 23, 2026.",
+  "title": "PR #1380 merged · OpenTracing spans and remote reader tests"
 }

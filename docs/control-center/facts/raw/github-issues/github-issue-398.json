@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked how a monitor could periodically message actors without explicit registration after messages to PIDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08.",
-  "title": "Issue #398 · Way to send periodical messages to actors without tracking"
+  "summary": "A user wanted to send periodic messages without tracking every actor. Messages sent to the process IDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08.",
+  "title": "Issue #398 · How can a monitor contact actors without registering each one?"
 }

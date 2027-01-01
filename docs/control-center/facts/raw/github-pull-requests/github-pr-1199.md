@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1199"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1199 · Address lint warnings"
-summary: "Address lint warnings. Merged into dev on 2025-08-13."
+title: "PR #1199 merged · Lint warnings in actor, cluster and remote code"
+summary: "The PR aimed to address lint warnings in the actor, cluster and remote packages. It merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1199"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1199 · 2025 · record 1199", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1199 · Address lint warnings
+# PR #1199 merged · Lint warnings in actor, cluster and remote code
 
 ## Observation
 
-Address lint warnings. Merged into dev on 2025-08-13.
+The PR aimed to address lint warnings in the actor, cluster and remote packages. It merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T16:07:44Z

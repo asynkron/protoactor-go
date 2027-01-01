@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Port the Kubernetes cluster provider. Merged into dev on 2021-11-18.",
-  "title": "PR #517 · Port the Kubernetes cluster provider"
+  "summary": "The PR to port the Kubernetes cluster provider merged into dev on November 18, 2021.",
+  "title": "PR #517 merged · A Go version of the Kubernetes cluster provider"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle unexpected message type in endpoint writer. Merged into dev on 2025-08-25.",
-  "title": "PR #1226 · Handle unexpected message type in endpoint writer"
+  "summary": "The PR to handle unexpected message type in endpoint writer merged into dev on August 25, 2025.",
+  "title": "PR #1226 merged · Unexpected message types in the endpoint writer"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Harden gossip, topology handling, disthash lookup, and pubsub. Closed without merging on 2026-12-24. The target branch was dev.",
-  "title": "PR #1338 · Harden gossip, topology handling, disthash lookup, and pubsub"
+  "summary": "The PR aimed to strengthen gossip, topology handling, distributed hash lookups and PubSub. It targeted dev and closed without merging on December 24, 2026.",
+  "title": "PR #1338 closed without merging · Changes to cluster gossip and routing"
 }

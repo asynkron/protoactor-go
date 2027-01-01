@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Product Usage evidence for the project. Merged into dev on 2026-12-22.",
-  "title": "PR #1343 · Record Product Usage evidence for the project"
+  "summary": "The PR added a snapshot of product usage to the project’s records. It merged into dev on December 22, 2026.",
+  "title": "PR #1343 merged · Product usage for Dec 22, 2026 at 15:26 UTC"
 }

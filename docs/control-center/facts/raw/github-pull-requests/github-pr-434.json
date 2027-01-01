@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Publish missing supervisor events from the supervisor strategy handler. Merged into dev on 2020-12-13.",
-  "title": "PR #434 · Publish missing supervisor events from the supervisor strategy handler"
+  "summary": "The PR aimed to publish supervisor events that the strategy handler had been skipping. It merged into dev on December 13, 2020.",
+  "title": "PR #434 merged · Missing supervisor events"
 }

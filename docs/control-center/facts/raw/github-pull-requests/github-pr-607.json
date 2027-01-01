@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Run tests through GitHub Actions. Merged into dev on 2022-04-11.",
-  "title": "PR #607 · Run tests through GitHub Actions"
+  "summary": "The PR to run tests through GitHub Actions merged into dev on April 11, 2022.",
+  "title": "PR #607 merged · Automated tests in GitHub Actions"
 }

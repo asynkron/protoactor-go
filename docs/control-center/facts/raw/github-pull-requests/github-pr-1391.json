@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Test persistence replies during snapshot handling and update the persistence plugin. Merged into dev on 2026-12-23.",
-  "title": "PR #1391 · Test persistence replies during snapshot handling and update the persistence plugin"
+  "summary": "The PR aimed to test persistence replies during snapshot handling and update the persistence plugin. It merged into dev on December 23, 2026.",
+  "title": "PR #1391 merged · Persistence replies during snapshot handling"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1218"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1218 · Clarify exported APIs"
-summary: "Clarify exported APIs. Merged into dev on 2025-08-24."
+title: "PR #1218 merged · Documentation for public APIs"
+summary: "The PR aimed to clarify documentation for exported APIs such as the actor dispatcher and cluster provider. It merged into dev on August 24, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1218"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1218 · 2025 · record 1218", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1218 · Clarify exported APIs
+# PR #1218 merged · Documentation for public APIs
 
 ## Observation
 
-Clarify exported APIs. Merged into dev on 2025-08-24.
+The PR aimed to clarify documentation for exported APIs such as the actor dispatcher and cluster provider. It merged into dev on August 24, 2025.
 
 - Status: merged
 - Created at: 2025-08-24T10:03:16Z

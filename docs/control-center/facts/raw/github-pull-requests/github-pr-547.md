@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-547"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #547 · Update k8s.io/apimachinery from 0.23.1 to 0.23.2"
-summary: "Update k8s.io/apimachinery from 0.23.1 to 0.23.2. Merged into dev on 2022-01-20."
+title: "PR #547 merged · k8s.io/apimachinery 0.23.2"
+summary: "The update from 0.23.1 to 0.23.2 merged into dev on January 20, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/547"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #547 · 2022 · record 547", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #547 · Update k8s.io/apimachinery from 0.23.1 to 0.23.2
+# PR #547 merged · k8s.io/apimachinery 0.23.2
 
 ## Observation
 
-Update k8s.io/apimachinery from 0.23.1 to 0.23.2. Merged into dev on 2022-01-20.
+The update from 0.23.1 to 0.23.2 merged into dev on January 20, 2022.
 
 - Status: merged
 - Created at: 2022-01-20T04:06:00Z

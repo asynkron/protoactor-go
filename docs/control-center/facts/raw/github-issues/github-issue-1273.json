@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The roadmap identified etcd node rejoining and persistence reply ordering as priorities and listed request headers as a planned feature. Closed on 2026-12-24.",
-  "title": "Issue #1273 · Roadmap for cluster recovery, persistence and headers"
+  "summary": "The roadmap highlighted helping nodes rejoin through etcd and preserving the order of replies when saving data. It also listed request headers as a planned feature. Closed on 2026-12-24.",
+  "title": "Issue #1273 · The roadmap prioritized cluster recovery and the order of replies"
 }

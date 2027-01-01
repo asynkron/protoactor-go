@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-469"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #469 · Can a version be released?"
-summary: "The issue requested a versioned release of protoactor-go for use in an existing project. Closed on 2022-04-11."
+title: "Issue #469 · A project needed a versioned Proto.Actor Go release"
+summary: "A user wanted to use Proto.Actor Go in an existing project and asked for a release with a version number. Closed on 2022-04-11."
 dedupe_key: "asynkron/protoactor-go/github-issues/469"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #469 · 2021 · record 469", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #469 · Can a version be released?
+# Issue #469 · A project needed a versioned Proto.Actor Go release
 
 ## Observation
 
-The issue requested a versioned release of protoactor-go for use in an existing project. Closed on 2022-04-11.
+A user wanted to use Proto.Actor Go in an existing project and asked for a release with a version number. Closed on 2022-04-11.
 
 - Status: closed
 - State reason: completed

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Repair the Go examples and refresh their module data. Merged into dev on 2020-11-17.",
-  "title": "PR #425 · Repair the Go examples and refresh their module data"
+  "summary": "The PR to repair the Go examples and refresh their module data merged into dev on November 17, 2020.",
+  "title": "PR #425 merged · Go examples and their module files"
 }

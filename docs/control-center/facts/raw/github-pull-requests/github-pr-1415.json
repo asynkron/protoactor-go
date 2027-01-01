@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Keep the opt-in .NET gossip fixture out of automatic language detection. Merged into dev on 2026-12-24.",
-  "title": "PR #1415 · Keep the opt-in .NET gossip fixture out of automatic language detection"
+  "summary": "The PR aimed to keep the opt-in .NET gossip fixture out of automatic language detection. It merged into dev on December 24, 2026.",
+  "title": "PR #1415 merged · Language detection for the .NET gossip example"
 }

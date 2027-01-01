@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1448"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1448 · Clarify local service reuse and isolated Compose ports for test runs"
-summary: "Clarify local service reuse and isolated Compose ports for test runs. Merged into dev on 2026-12-24."
+title: "PR #1448 merged · Test runs with local services and isolated ports"
+summary: "The PR aimed to explain how tests can reuse local services and isolate Docker Compose ports. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1448"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1448 · 2026 · record 1448", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1448 · Clarify local service reuse and isolated Compose ports for test runs
+# PR #1448 merged · Test runs with local services and isolated ports
 
 ## Observation
 
-Clarify local service reuse and isolated Compose ports for test runs. Merged into dev on 2026-12-24.
+The PR aimed to explain how tests can reuse local services and isolate Docker Compose ports. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T12:38:22Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Middleware, instrumentation and support packages. Merged into dev on 2026-12-23.",
-  "title": "PR #1369 · Performance audit: Middleware, instrumentation and support packages"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 12 files, including docs/compliance/fk61-instrumentation-performance.md.",
+  "title": "PR #1369 merged · Performance review of middleware, instrumentation and support packages"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1169"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1169 · Configure global meter provider in metrics"
-summary: "Configure global meter provider in metrics. Merged into dev on 2025-08-12."
+title: "PR #1169 merged · A global provider for metrics"
+summary: "The PR to configure global meter provider in metrics merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1169"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1169 · 2025 · record 1169", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1169 · Configure global meter provider in metrics
+# PR #1169 merged · A global provider for metrics
 
 ## Observation
 
-Configure global meter provider in metrics. Merged into dev on 2025-08-12.
+The PR to configure global meter provider in metrics merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T17:38:12Z

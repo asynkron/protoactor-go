@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1425"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1425 · Assess main-branch quality stability from recorded runs"
-summary: "Assess main-branch quality stability from recorded runs. Merged into dev on 2026-12-24."
+title: "PR #1425 merged · Quality results on the main branch"
+summary: "The PR aimed to assess how stable main-branch quality results were across recorded runs. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1425"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1425 · 2026 · record 1425", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1425 · Assess main-branch quality stability from recorded runs
+# PR #1425 merged · Quality results on the main branch
 
 ## Observation
 
-Assess main-branch quality stability from recorded runs. Merged into dev on 2026-12-24.
+The PR aimed to assess how stable main-branch quality results were across recorded runs. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T04:07:57Z

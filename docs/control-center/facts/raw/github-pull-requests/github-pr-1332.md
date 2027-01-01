@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1332"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1332 · Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies"
-summary: "Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies. Merged into dev on 2026-12-20."
+title: "PR #1332 merged · Go 1.26.0 as the minimum version"
+summary: "The PR aimed to raise the minimum Go version to 1.26.0 and patch vulnerable dependencies. It merged into dev on December 20, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1332"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1332 · 2026 · record 1332", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1332 · Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies
+# PR #1332 merged · Go 1.26.0 as the minimum version
 
 ## Observation
 
-Upgrade minimum Go version to 1.26.0 and patch vulnerable dependencies. Merged into dev on 2026-12-20.
+The PR aimed to raise the minimum Go version to 1.26.0 and patch vulnerable dependencies. It merged into dev on December 20, 2026.
 
 - Status: merged
 - Created at: 2026-12-14T20:07:55Z

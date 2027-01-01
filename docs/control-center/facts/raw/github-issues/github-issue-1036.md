@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1036"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1036 · Custom cluster member strategy ignored during placement"
-summary: "The report described how cluster.Get appeared to ignore a custom member strategy intended to favor local placement. Closed on 2026-01-16."
+title: "Issue #1036 · Cluster placement seemed to ignore a preference for the local node"
+summary: "A user configured a custom rule to favor the local node. They reported that cluster.Get appeared to ignore the rule when choosing where to place an actor. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1036"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1036 · 2024 · record 1036", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1036 · Custom cluster member strategy ignored during placement
+# Issue #1036 · Cluster placement seemed to ignore a preference for the local node
 
 ## Observation
 
-The report described how cluster.Get appeared to ignore a custom member strategy intended to favor local placement. Closed on 2026-01-16.
+A user configured a custom rule to favor the local node. They reported that cluster.Get appeared to ignore the rule when choosing where to place an actor. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

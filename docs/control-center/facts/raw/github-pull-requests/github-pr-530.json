@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add DefaultClusterContext. Merged into identity_lookup on 2021-12-19.",
-  "title": "PR #530 · Add DefaultClusterContext"
+  "summary": "The PR to add DefaultClusterContext merged into identity_lookup on December 19, 2021.",
+  "title": "PR #530 merged · The default cluster context"
 }

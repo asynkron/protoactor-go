@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-888"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #888 · Update golang.org/x/net from 0.8.0 to 0.15.0"
-summary: "Update golang.org/x/net from 0.8.0 to 0.15.0. Merged into dev on 2023-09-16."
+title: "PR #888 merged · golang.org/x/net 0.15.0"
+summary: "The update from 0.8.0 to 0.15.0 merged into dev on September 16, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/888"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #888 · 2023 · record 888", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #888 · Update golang.org/x/net from 0.8.0 to 0.15.0
+# PR #888 merged · golang.org/x/net 0.15.0
 
 ## Observation
 
-Update golang.org/x/net from 0.8.0 to 0.15.0. Merged into dev on 2023-09-16.
+The update from 0.8.0 to 0.15.0 merged into dev on September 16, 2023.
 
 - Status: merged
 - Created at: 2023-09-06T04:45:27Z

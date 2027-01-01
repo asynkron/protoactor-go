@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-activate. Merged into dev on 2023-11-23.",
-  "title": "PR #953 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-activate"
+  "summary": "The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-activate.",
+  "title": "PR #953 merged · golang.org/x/net 0.17.0 in remote-activate"
 }

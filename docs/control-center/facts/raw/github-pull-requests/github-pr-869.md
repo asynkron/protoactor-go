@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-869"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #869 · Upgrade the OpenTelemetry Go module"
-summary: "Upgrade the OpenTelemetry Go module. Closed without merging on 2023-07-20. The target branch was dev."
+title: "PR #869 closed without merging · A proposed OpenTelemetry upgrade"
+summary: "The PR aimed to upgrade the OpenTelemetry Go module. It targeted dev and closed without merging on July 20, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/869"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #869 · 2023 · record 869", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #869 · Upgrade the OpenTelemetry Go module
+# PR #869 closed without merging · A proposed OpenTelemetry upgrade
 
 ## Observation
 
-Upgrade the OpenTelemetry Go module. Closed without merging on 2023-07-20. The target branch was dev.
+The PR aimed to upgrade the OpenTelemetry Go module. It targeted dev and closed without merging on July 20, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-07-20T15:56:16Z

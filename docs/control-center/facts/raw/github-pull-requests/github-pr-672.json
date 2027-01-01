@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix ZooKeeper provider behavior on Windows. Merged into dev on 2022-05-28.",
-  "title": "PR #672 · Fix ZooKeeper provider behavior on Windows"
+  "summary": "The PR to fix the ZooKeeper cluster provider on Windows merged into dev on May 28, 2022.",
+  "title": "PR #672 merged · ZooKeeper on Windows"
 }

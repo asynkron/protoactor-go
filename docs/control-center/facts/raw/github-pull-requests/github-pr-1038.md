@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1038"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1038 · Adjust structured logging and error handling across cluster and actor code"
-summary: "Adjust structured logging and error handling across cluster and actor code. Merged into dev on 2024-03-19. Related issue #1012."
+title: "PR #1038 merged · Structured logging and error handling"
+summary: "The PR aimed to adjust structured logging and error handling across cluster and actor code. It merged into dev on March 19, 2024. GitHub linked the PR to issue #1012."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1038"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1038 · 2024 · record 1038", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1038 · Adjust structured logging and error handling across cluster and actor code
+# PR #1038 merged · Structured logging and error handling
 
 ## Observation
 
-Adjust structured logging and error handling across cluster and actor code. Merged into dev on 2024-03-19. Related issue #1012.
+The PR aimed to adjust structured logging and error handling across cluster and actor code. It merged into dev on March 19, 2024. GitHub linked the PR to issue #1012.
 
 - Status: merged
 - Created at: 2024-03-14T08:34:15Z

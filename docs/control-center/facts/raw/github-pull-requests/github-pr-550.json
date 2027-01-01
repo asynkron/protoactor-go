@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix race condition in actor_metrics.go scope. Merged into dev on 2022-01-21. Related issue #546.",
-  "title": "PR #550 · Fix race condition in actor_metrics.go scope"
+  "summary": "The PR to address concurrent access in actor_metrics.go merged into dev on January 21, 2022. GitHub linked the PR to issue #546.",
+  "title": "PR #550 merged · A data race in actor metrics"
 }

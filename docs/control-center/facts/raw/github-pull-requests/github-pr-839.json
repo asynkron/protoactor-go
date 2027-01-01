@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Optimize PIDSet performance. Merged into dev on 2023-04-14.",
-  "title": "PR #839 · Optimize PIDSet performance"
+  "summary": "The PR to speed up PIDSet operations merged into dev on April 14, 2023.",
+  "title": "PR #839 merged · PIDSet performance"
 }

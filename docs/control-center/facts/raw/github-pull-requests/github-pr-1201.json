@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add cluster node failure and recovery example with OpenTelemetry. Merged into dev on 2025-08-13.",
-  "title": "PR #1201 · Add cluster node failure and recovery example with OpenTelemetry"
+  "summary": "The PR to add cluster node failure and recovery example with OpenTelemetry merged into dev on August 13, 2025.",
+  "title": "PR #1201 merged · A cluster recovery example with OpenTelemetry"
 }

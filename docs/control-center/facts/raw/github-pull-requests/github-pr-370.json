@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add an automanaged cluster package. Closed without merging on 2020-08-21. The target branch was dev.",
-  "title": "PR #370 · Add an automanaged cluster package"
+  "summary": "The PR aimed to add an automanaged cluster package. It targeted dev and closed without merging on August 21, 2020.",
+  "title": "PR #370 closed without merging · An automanaged cluster package"
 }

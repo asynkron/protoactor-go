@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add a metrics plugin. Merged into dev on 2021-11-29. Related issue #477.",
-  "title": "PR #529 · Add a metrics plugin"
+  "summary": "The PR to add a metrics plugin merged into dev on November 29, 2021. GitHub linked the PR to issue #477.",
+  "title": "PR #529 merged · A metrics plugin"
 }

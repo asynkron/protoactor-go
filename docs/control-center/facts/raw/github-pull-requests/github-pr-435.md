@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-435"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #435 · Replace the cluster partition implementation"
-summary: "Replace the cluster partition implementation. Merged into dev on 2020-12-25. Related issue #409."
+title: "PR #435 merged · A replacement for cluster partitioning"
+summary: "The PR to replace the cluster partition implementation merged into dev on December 25, 2020. GitHub linked the PR to issue #409."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/435"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #435 · 2020 · record 435", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #435 · Replace the cluster partition implementation
+# PR #435 merged · A replacement for cluster partitioning
 
 ## Observation
 
-Replace the cluster partition implementation. Merged into dev on 2020-12-25. Related issue #409.
+The PR to replace the cluster partition implementation merged into dev on December 25, 2020. GitHub linked the PR to issue #409.
 
 - Status: merged
 - Created at: 2020-12-14T14:00:54Z

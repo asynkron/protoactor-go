@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Expand logging for mailbox and remote endpoint processing. Merged into dev on 2024-04-05.",
-  "title": "PR #1047 · Expand logging for mailbox and remote endpoint processing"
+  "summary": "The PR to expand logging for mailbox and remote endpoint processing merged into dev on April 5, 2024.",
+  "title": "PR #1047 merged · Mailbox and remote endpoint logs"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-758"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #758 · Pointer check failure during actor system creation"
-summary: "The report described a fatal pointer check failure when creating an actor system under the Go race detector and asked whether switching to murmur3.Sum64 could help. Closed on 2023-01-18. Related PR #759 merged."
+title: "Issue #758 · A pointer check failed while creating an actor system"
+summary: "A user reported a fatal pointer check failure with Go’s race detector enabled and asked whether switching to murmur3.Sum64 would help. Closed on 2023-01-18. Related PR #759 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/758"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #758 · 2022 · record 758", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #758 · Pointer check failure during actor system creation
+# Issue #758 · A pointer check failed while creating an actor system
 
 ## Observation
 
-The report described a fatal pointer check failure when creating an actor system under the Go race detector and asked whether switching to murmur3.Sum64 could help. Closed on 2023-01-18. Related PR #759 merged.
+A user reported a fatal pointer check failure with Go’s race detector enabled and asked whether switching to murmur3.Sum64 would help. Closed on 2023-01-18. Related PR #759 merged.
 
 - Status: closed
 - State reason: completed

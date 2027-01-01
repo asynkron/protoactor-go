@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add extensive actor OpenTelemetry metric tests. Merged into dev on 2025-08-12.",
-  "title": "PR #1170 · Add extensive actor OpenTelemetry metric tests"
+  "summary": "The PR to add extensive actor OpenTelemetry metric tests merged into dev on August 12, 2025.",
+  "title": "PR #1170 merged · Tests for OpenTelemetry actor metrics"
 }

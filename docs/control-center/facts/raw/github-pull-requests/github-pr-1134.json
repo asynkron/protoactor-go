@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the cluster metrics example. Merged into dev on 2025-08-09.",
-  "title": "PR #1134 · Update the cluster metrics example"
+  "summary": "The PR to update the cluster metrics example merged into dev on August 9, 2025.",
+  "title": "PR #1134 merged · The cluster metrics example"
 }

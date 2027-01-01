@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Go module files across the example programs. Merged into dev on 2023-11-24.",
-  "title": "PR #970 · Update Go module files across the example programs"
+  "summary": "The PR to update Go module files across the example programs merged into dev on November 24, 2023.",
+  "title": "PR #970 merged · Go module files for the examples"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1110"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1110 · Growing memory use on idle cluster nodes"
-summary: "The report described rising memory use and ConcurrentMap allocations on idle Consul cluster nodes and suggested a possible memory leak in gossip. Closed on 2026-01-16."
+title: "Issue #1110 · Memory use grew on idle Consul cluster nodes"
+summary: "A user saw rising memory use and more ConcurrentMap allocations on idle nodes. They suspected a leak in the code that shares cluster updates. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1110"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1110 · 2024 · record 1110", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1110 · Growing memory use on idle cluster nodes
+# Issue #1110 · Memory use grew on idle Consul cluster nodes
 
 ## Observation
 
-The report described rising memory use and ConcurrentMap allocations on idle Consul cluster nodes and suggested a possible memory leak in gossip. Closed on 2026-01-16.
+A user saw rising memory use and more ConcurrentMap allocations on idle nodes. They suspected a leak in the code that shares cluster updates. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

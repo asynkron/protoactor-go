@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-861"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #861 · Update k8s.io/client-go from 0.26.1 to 0.27.3"
-summary: "Update k8s.io/client-go from 0.26.1 to 0.27.3. Closed without merging on 2023-07-20. The target branch was dev."
+title: "PR #861 closed without merging · k8s.io/client-go 0.27.3"
+summary: "The update from 0.26.1 to 0.27.3 targeted dev. The PR closed without merging on July 20, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/861"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #861 · 2023 · record 861", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #861 · Update k8s.io/client-go from 0.26.1 to 0.27.3
+# PR #861 closed without merging · k8s.io/client-go 0.27.3
 
 ## Observation
 
-Update k8s.io/client-go from 0.26.1 to 0.27.3. Closed without merging on 2023-07-20. The target branch was dev.
+The update from 0.26.1 to 0.27.3 targeted dev. The PR closed without merging on July 20, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-07-19T04:35:10Z

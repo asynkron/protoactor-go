@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Temporarily disable cluster gossip. Merged into dev on 2022-04-09.",
-  "title": "PR #606 · Temporarily disable cluster gossip"
+  "summary": "The PR to temporarily disable cluster gossip merged into dev on April 9, 2022.",
+  "title": "PR #606 merged · A temporary pause in cluster gossip"
 }

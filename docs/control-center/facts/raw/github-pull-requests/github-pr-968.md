@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-968"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #968 · Update the actor and cluster examples’ Go modules for testing"
-summary: "Update the actor and cluster examples’ Go modules for testing. Merged into dev on 2023-11-24."
+title: "PR #968 merged · Go modules for actor and cluster tests"
+summary: "The PR aimed to update the actor and cluster examples’ Go modules for testing. It merged into dev on November 24, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/968"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #968 · 2023 · record 968", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #968 · Update the actor and cluster examples’ Go modules for testing
+# PR #968 merged · Go modules for actor and cluster tests
 
 ## Observation
 
-Update the actor and cluster examples’ Go modules for testing. Merged into dev on 2023-11-24.
+The PR aimed to update the actor and cluster examples’ Go modules for testing. It merged into dev on November 24, 2023.
 
 - Status: merged
 - Created at: 2023-11-24T14:29:01Z

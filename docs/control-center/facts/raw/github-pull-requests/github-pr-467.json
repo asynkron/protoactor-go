@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refresh Go module files for the examples and their build targets. Merged into dev on 2021-04-05.",
-  "title": "PR #467 · Refresh Go module files for the examples and their build targets"
+  "summary": "The PR aimed to refresh Go module files for the examples and their build targets. It merged into dev on April 5, 2021.",
+  "title": "PR #467 merged · Go modules and build targets for examples"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-513"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #513 · Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0"
-summary: "Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0. Merged into dev on 2021-09-28."
+title: "PR #513 merged · github.com/hashicorp/consul/api 1.11.0"
+summary: "The update from 1.10.1 to 1.11.0 merged into dev on September 28, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/513"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #513 · 2021 · record 513", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #513 · Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0
+# PR #513 merged · github.com/hashicorp/consul/api 1.11.0
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0. Merged into dev on 2021-09-28.
+The update from 1.10.1 to 1.11.0 merged into dev on September 28, 2021.
 
 - Status: merged
 - Created at: 2021-09-28T04:09:36Z

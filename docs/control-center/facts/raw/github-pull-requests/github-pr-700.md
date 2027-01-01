@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-700"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #700 · Stop running actors on graceful shutdown"
-summary: "Stop running actors on graceful shutdown. Merged into dev on 2022-10-02. Related issue #699."
+title: "PR #700 merged · Running actors during graceful shutdown"
+summary: "The PR to stop running actors on graceful shutdown merged into dev on October 2, 2022. GitHub linked the PR to issue #699."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/700"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #700 · 2022 · record 700", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #700 · Stop running actors on graceful shutdown
+# PR #700 merged · Running actors during graceful shutdown
 
 ## Observation
 
-Stop running actors on graceful shutdown. Merged into dev on 2022-10-02. Related issue #699.
+The PR to stop running actors on graceful shutdown merged into dev on October 2, 2022. GitHub linked the PR to issue #699.
 
 - Status: merged
 - Created at: 2022-07-31T22:41:24Z

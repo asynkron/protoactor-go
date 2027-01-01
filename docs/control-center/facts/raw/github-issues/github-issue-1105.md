@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1105"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1105 · How can I make ‘Spawn’ return the error that occurred when 'Started' is received?"
-summary: "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started. Closed on 2026-01-16."
+title: "Issue #1105 · Could Spawn return an error if actor startup failed?"
+summary: "A user wanted Spawn to stop the actor and return the error if initialization failed while the actor handled Started. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1105"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1105 · 2024 · record 1105", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1105 · How can I make ‘Spawn’ return the error that occurred when 'Started' is received?
+# Issue #1105 · Could Spawn return an error if actor startup failed?
 
 ## Observation
 
-The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started. Closed on 2026-01-16.
+A user wanted Spawn to stop the actor and return the error if initialization failed while the actor handled Started. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

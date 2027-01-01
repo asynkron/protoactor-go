@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-426"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #426 · Add `make benchmark`"
-summary: "Add `make benchmark`. Merged into dev on 2020-11-21."
+title: "PR #426 merged · A benchmark command in the Makefile"
+summary: "The PR to add the make benchmark command merged into dev on November 21, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/426"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #426 · 2020 · record 426", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #426 · Add `make benchmark`
+# PR #426 merged · A benchmark command in the Makefile
 
 ## Observation
 
-Add `make benchmark`. Merged into dev on 2020-11-21.
+The PR to add the make benchmark command merged into dev on November 21, 2020.
 
 - Status: merged
 - Created at: 2020-11-18T17:34:24Z

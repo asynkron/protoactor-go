@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address concurrent access to actor counts by cluster gossip and placement. Merged into dev on 2024-08-22. Related issue #1108.",
-  "title": "PR #1130 · Address concurrent access to actor counts by cluster gossip and placement"
+  "summary": "The PR aimed to address concurrent access to actor counts by gossip and placement code. It merged into dev on August 22, 2024. GitHub linked the PR to issue #1108.",
+  "title": "PR #1130 merged · Shared actor counts in the cluster"
 }

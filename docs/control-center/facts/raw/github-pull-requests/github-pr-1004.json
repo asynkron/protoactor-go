@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add retry support for cluster and grain calls. Closed without merging on 2023-12-27. The target branch was dev.",
-  "title": "PR #1004 · Add retry support for cluster and grain calls"
+  "summary": "The PR aimed to add retry support for cluster and grain calls. It targeted dev and closed without merging on December 27, 2023.",
+  "title": "PR #1004 closed without merging · Retries for cluster and grain calls"
 }

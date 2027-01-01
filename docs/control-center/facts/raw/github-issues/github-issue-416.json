@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for copying the .NET Protocol Buffers definitions into the Go project to align the two APIs. Closed on 2021-05-02.",
-  "title": "Issue #416 · Copy Proto.Actor .NET proto files to Go"
+  "summary": "A contributor proposed copying the .NET Protocol Buffers definitions into the Go project so the two APIs would agree. Closed on 2021-05-02.",
+  "title": "Issue #416 · A proposal to share message definitions between Go and .NET"
 }

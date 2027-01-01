@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-486"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #486 · Port KubernetesClusterProvider"
-summary: "The request proposed porting KubernetesClusterProvider to Go as part of the cluster identity lookup work. Closed on 2022-04-03."
+title: "Issue #486 · A request for a Kubernetes cluster provider in Go"
+summary: "The proposal would bring KubernetesClusterProvider to Go as part of the work to find actors in a cluster. Closed on 2022-04-03."
 dedupe_key: "asynkron/protoactor-go/github-issues/486"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #486 · 2021 · record 486", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #486 · Port KubernetesClusterProvider
+# Issue #486 · A request for a Kubernetes cluster provider in Go
 
 ## Observation
 
-The request proposed porting KubernetesClusterProvider to Go as part of the cluster identity lookup work. Closed on 2022-04-03.
+The proposal would bring KubernetesClusterProvider to Go as part of the work to find actors in a cluster. Closed on 2022-04-03.
 
 - Status: closed
 - State reason: completed

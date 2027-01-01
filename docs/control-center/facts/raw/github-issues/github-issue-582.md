@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-582"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #582 · Grain generation with imported protobuf definitions"
-summary: "The question asked which grain generator version to use and how to import Google protobuf definitions after an import of empty.proto produced incomplete code. Closed on 2022-03-19."
+title: "Issue #582 · Importing empty.proto left generated grain code incomplete"
+summary: "A user asked which version of the grain generator to use and how to import Google protobuf definitions. Closed on 2022-03-19."
 dedupe_key: "asynkron/protoactor-go/github-issues/582"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #582 · 2022 · record 582", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #582 · Grain generation with imported protobuf definitions
+# Issue #582 · Importing empty.proto left generated grain code incomplete
 
 ## Observation
 
-The question asked which grain generator version to use and how to import Google protobuf definitions after an import of empty.proto produced incomplete code. Closed on 2022-03-19.
+A user asked which version of the grain generator to use and how to import Google protobuf definitions. Closed on 2022-03-19.
 
 - Status: closed
 - State reason: completed

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add OpenTelemetry middleware for remoting and clustering. Merged into dev on 2025-08-12.",
-  "title": "PR #1162 · Add OpenTelemetry middleware for remoting and clustering"
+  "summary": "The PR to add OpenTelemetry middleware for remoting and clustering merged into dev on August 12, 2025.",
+  "title": "PR #1162 merged · OpenTelemetry for remote calls and clusters"
 }

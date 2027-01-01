@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3. Merged into dev on 2022-04-15.",
-  "title": "PR #633 · Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3"
+  "summary": "The update from 3.5.2 to 3.5.3 merged into dev on April 15, 2022.",
+  "title": "PR #633 merged · go.etcd.io/etcd/client/v3 3.5.3"
 }

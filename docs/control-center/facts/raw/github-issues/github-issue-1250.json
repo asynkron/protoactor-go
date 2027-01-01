@@ -27,6 +27,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether RootContext.Request and RequestFuture should copy configured headers into outgoing message envelopes. Open at the time of collection.",
-  "title": "Issue #1250 · Is it necessary to append headers when using RootContext's Request/RequestFuture?"
+  "summary": "A user asked whether RootContext.Request and RequestFuture should copy the configured headers into each outgoing message envelope. The issue was still open on 2026-12-24.",
+  "title": "Issue #1250 · Should RootContext include configured headers on outgoing requests?"
 }

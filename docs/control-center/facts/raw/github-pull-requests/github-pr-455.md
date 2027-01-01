@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-455"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #455 · Update dependencies for the etcd provider"
-summary: "Update dependencies for the etcd provider. Merged into dev on 2021-01-25."
+title: "PR #455 merged · Dependency updates for the etcd provider"
+summary: "The PR to update dependencies for the etcd provider merged into dev on January 25, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/455"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #455 · 2021 · record 455", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #455 · Update dependencies for the etcd provider
+# PR #455 merged · Dependency updates for the etcd provider
 
 ## Observation
 
-Update dependencies for the etcd provider. Merged into dev on 2021-01-25.
+The PR to update dependencies for the etcd provider merged into dev on January 25, 2021.
 
 - Status: merged
 - Created at: 2021-01-25T09:53:27Z

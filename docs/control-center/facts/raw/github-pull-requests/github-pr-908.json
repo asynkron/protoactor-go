@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.17.0 in /_examples/cluster-pubsub. Closed without merging on 2023-11-24. The target branch was dev.",
-  "title": "PR #908 · Update golang.org/x/net from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.17.0 in /_examples/cluster-pubsub"
+  "summary": "The update from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.17.0 targeted dev. The PR closed without merging on November 24, 2023. The proposal covered /_examples/cluster-pubsub.",
+  "title": "PR #908 closed without merging · golang.org/x/net 0.17.0 in cluster-pubsub"
 }

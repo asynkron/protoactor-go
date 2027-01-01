@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-945"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #945 · Document how to run actor examples, including AutoRespond and dead letters"
-summary: "Document how to run actor examples, including AutoRespond and dead letters. Merged into dev on 2023-11-21."
+title: "PR #945 merged · Instructions for running actor examples"
+summary: "The PR aimed to document how to run actor examples, including AutoRespond and dead letters. It merged into dev on November 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/945"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #945 · 2023 · record 945", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #945 · Document how to run actor examples, including AutoRespond and dead letters
+# PR #945 merged · Instructions for running actor examples
 
 ## Observation
 
-Document how to run actor examples, including AutoRespond and dead letters. Merged into dev on 2023-11-21.
+The PR aimed to document how to run actor examples, including AutoRespond and dead letters. It merged into dev on November 21, 2023.
 
 - Status: merged
 - Created at: 2023-11-21T17:22:03Z

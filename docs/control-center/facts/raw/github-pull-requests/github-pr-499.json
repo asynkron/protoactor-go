@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address intermittent hangs in ZooKeeper tests. Merged into dev on 2021-08-01.",
-  "title": "PR #499 · Address intermittent hangs in ZooKeeper tests"
+  "summary": "The PR to address intermittent hangs in ZooKeeper tests merged into dev on August 1, 2021.",
+  "title": "PR #499 merged · ZooKeeper tests that sometimes hung"
 }

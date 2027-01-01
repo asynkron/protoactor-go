@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Lower absolute Git churn does not establish stabilization",
-  "summary": "Two consecutive Git observations fall from 30 commits, 212 distinct paths and 22126 changed lines to 16 commits, 128 paths and 7687 changed lines. However, commits touching paths outside docs/ remain 26/30 (86.6667%) and 14/16 (87.5%). The lower absolute totals are encouraging but do not establish stabilization, correctness or release readiness.",
-  "why": "A quieter period can reflect a different mix of work. Fourteen of the 16 later commits still touched files outside the documentation directory, and the change counts say nothing about whether tests passed.",
+  "title": "Recorded Git changes fell from 22,126 lines to 7,687",
+  "summary": "In consecutive samples ending December 24 and 25, 2026, recorded commits fell from 30 to 16 and distinct file paths fell from 212 to 128. The share of commits touching files outside docs/ stayed similar at 26 of 30 and 14 of 16. These two samples cannot establish whether the library was stabilizing.",
+  "why": "A quieter period can reflect a different mix of work. The change counts alone cannot tell a release reviewer whether tests passed or defect risk fell.",
   "how": "Compare several periods with similar workloads. For each revision, match the changed files to test results and coverage, then check whether failures recur under the same conditions.",
   "component": "Repository",
   "derived_from": [

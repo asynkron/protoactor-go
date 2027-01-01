@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-948"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #948 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-chat"
-summary: "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-chat. Merged into dev on 2023-11-23."
+title: "PR #948 merged · golang.org/x/net 0.17.0 in remote-chat"
+summary: "The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-chat."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/948"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #948 · 2023 · record 948", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #948 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-chat
+# PR #948 merged · golang.org/x/net 0.17.0 in remote-chat
 
 ## Observation
 
-Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-chat. Merged into dev on 2023-11-23.
+The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-chat.
 
 - Status: merged
 - Created at: 2023-11-23T17:51:22Z

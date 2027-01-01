@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1039"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1039 · Goroutine safety in actor Receive calls"
-summary: "The question asked how actors kept map writes safe when different goroutines handled successive calls to Receive. Closed on 2024-04-04."
+title: "Issue #1039 · How could different goroutines safely update an actor’s map?"
+summary: "A user saw different goroutines handle successive calls to Receive and asked what kept their writes to the same map safe. Closed on 2024-04-04."
 dedupe_key: "asynkron/protoactor-go/github-issues/1039"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1039 · 2024 · record 1039", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1039 · Goroutine safety in actor Receive calls
+# Issue #1039 · How could different goroutines safely update an actor’s map?
 
 ## Observation
 
-The question asked how actors kept map writes safe when different goroutines handled successive calls to Receive. Closed on 2024-04-04.
+A user saw different goroutines handle successive calls to Receive and asked what kept their writes to the same map safe. Closed on 2024-04-04.
 
 - Status: closed
 - State reason: completed

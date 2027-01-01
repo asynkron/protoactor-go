@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described type mismatches in Couchbase persistence and remote serializers during an attempted migration from Go's reflect package to go-reflect. Closed on 2026-01-16.",
-  "title": "Issue #460 · Migrating the reflection API"
+  "summary": "A contributor trying to replace Go’s reflect package with go-reflect reported type mismatches in Couchbase storage and in the code that encodes remote messages. Closed on 2026-01-16.",
+  "title": "Issue #460 · Switching reflection libraries exposed incompatible types"
 }

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a Go remote chat client encountering invalid protobuf wire data when reading messages from a C# server, including built-in messages. Closed on 2026-01-16.",
-  "title": "Issue #724 · Error while trying to read a message in Go client sent by C# server"
+  "summary": "A user reported that the Go client rejected messages from the C# server as invalid protobuf data. Even built-in messages failed. Closed on 2026-01-16.",
+  "title": "Issue #724 · A Go chat client could not decode messages from a C# server"
 }

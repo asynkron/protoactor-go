@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-978"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #978 · Pass grain call options to the cluster context"
-summary: "Pass grain call options to the cluster context. Merged into dev on 2023-11-29."
+title: "PR #978 merged · Grain call options in the cluster context"
+summary: "The PR to pass grain call options to the cluster context merged into dev on November 29, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/978"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #978 · 2023 · record 978", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #978 · Pass grain call options to the cluster context
+# PR #978 merged · Grain call options in the cluster context
 
 ## Observation
 
-Pass grain call options to the cluster context. Merged into dev on 2023-11-29.
+The PR to pass grain call options to the cluster context merged into dev on November 29, 2023.
 
 - Status: merged
 - Created at: 2023-11-29T12:46:32Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Event subscriptions and typed/untyped streams. Merged into dev on 2026-12-23.",
-  "title": "PR #1368 · Performance audit: Event subscriptions and typed/untyped streams"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 11 files, including docs/compliance/fk59-events-streams-performance.md.",
+  "title": "PR #1368 merged · Performance review of event subscriptions and typed/untyped streams"
 }

@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.33.0. Closed without merging on 2022-12-06. The target branch was dev.",
-  "title": "PR #749 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.30.0 to 0.33.0"
+  "summary": "The update from 0.30.0 to 0.33.0 targeted dev. The PR closed without merging on December 6, 2022.",
+  "title": "PR #749 closed without merging · go.opentelemetry.io/otel/exporters/prometheus 0.33.0"
 }

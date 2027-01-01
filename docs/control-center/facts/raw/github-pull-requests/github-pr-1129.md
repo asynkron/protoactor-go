@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1129"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1129 · Use maps.Equal instead of reflect.DeepEqual"
-summary: "Use maps.Equal instead of reflect.DeepEqual. Merged into dev on 2025-08-09."
+title: "PR #1129 merged · A simpler way to compare maps"
+summary: "The PR to use maps.Equal instead of reflect.DeepEqual merged into dev on August 9, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1129"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1129 · 2024 · record 1129", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1129 · Use maps.Equal instead of reflect.DeepEqual
+# PR #1129 merged · A simpler way to compare maps
 
 ## Observation
 
-Use maps.Equal instead of reflect.DeepEqual. Merged into dev on 2025-08-09.
+The PR to use maps.Equal instead of reflect.DeepEqual merged into dev on August 9, 2025.
 
 - Status: merged
 - Created at: 2024-07-23T12:32:08Z

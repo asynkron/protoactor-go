@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1008"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1008 · Require protobuf messages for remote delivery"
-summary: "Require protobuf messages for remote delivery. Merged into dev on 2023-12-28."
+title: "PR #1008 merged · Protobuf messages for remote delivery"
+summary: "The PR to require protobuf messages for remote delivery merged into dev on December 28, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1008"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1008 · 2023 · record 1008", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #1008 · Require protobuf messages for remote delivery
+# PR #1008 merged · Protobuf messages for remote delivery
 
 ## Observation
 
-Require protobuf messages for remote delivery. Merged into dev on 2023-12-28.
+The PR to require protobuf messages for remote delivery merged into dev on December 28, 2023.
 
 - Status: merged
 - Created at: 2023-12-28T07:09:18Z

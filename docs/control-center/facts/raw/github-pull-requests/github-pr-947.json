@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update logging in the examples and runtime. Merged into dev on 2023-11-23.",
-  "title": "PR #947 · Update logging in the examples and runtime"
+  "summary": "The PR to update logging in the examples and runtime merged into dev on November 23, 2023.",
+  "title": "PR #947 merged · Logging in examples and the runtime"
 }

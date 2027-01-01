@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1399"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1399 · Record Git History evidence for the project"
-summary: "Record Git History evidence for the project. Merged into dev on 2026-12-23."
+title: "PR #1399 merged · Git history at 6648024a49"
+summary: "This PR recorded changes in Git for the project. It merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1399"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1399 · 2026 · record 1399", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1399 · Record Git History evidence for the project
+# PR #1399 merged · Git history at 6648024a49
 
 ## Observation
 
-Record Git History evidence for the project. Merged into dev on 2026-12-23.
+This PR recorded changes in Git for the project. It merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T18:04:37Z

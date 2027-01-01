@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs. Merged into dev on 2025-10-08.",
-  "title": "PR #1256 · Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs"
+  "summary": "The PR aimed to upgrade to Go 1.25.2 and update dependencies to address reported vulnerabilities. It merged into dev on October 8, 2025.",
+  "title": "PR #1256 merged · Go 1.25.2 and dependency security updates"
 }

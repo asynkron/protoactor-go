@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1194"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1194 · Reduce topology member logging"
-summary: "Reduce topology member logging. Merged into dev on 2025-08-13."
+title: "PR #1194 merged · Less logging about topology changes"
+summary: "The PR to reduce logging about members of the cluster topology merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1194"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1194 · 2025 · record 1194", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1194 · Reduce topology member logging
+# PR #1194 merged · Less logging about topology changes
 
 ## Observation
 
-Reduce topology member logging. Merged into dev on 2025-08-13.
+The PR to reduce logging about members of the cluster topology merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T14:37:46Z

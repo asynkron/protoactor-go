@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said the Consul provider wrote member status to service metadata but read node metadata, passing an empty value to the serializer. Closed on 2020-02-21. Related PR #375 merged.",
-  "title": "Issue #374 · Cluster: consul provider writes to service-meta but reads from node-meta"
+  "summary": "The report said Proto.Actor saved a member’s status on the Consul service, then looked for it on the node. That left the serializer with an empty value. Closed on 2020-02-21. Related PR #375 merged.",
+  "title": "Issue #374 · Consul read cluster status from the wrong place"
 }

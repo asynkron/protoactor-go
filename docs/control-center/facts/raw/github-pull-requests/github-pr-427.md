@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-427"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #427 · Update cluster kind lookup, provider code and examples"
-summary: "Update cluster kind lookup, provider code and examples. Merged into dev on 2020-11-21."
+title: "PR #427 merged · Cluster provider lookup and examples"
+summary: "The PR aimed to update how the cluster finds actor kinds, along with provider code and examples. It merged into dev on November 21, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/427"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #427 · 2020 · record 427", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #427 · Update cluster kind lookup, provider code and examples
+# PR #427 merged · Cluster provider lookup and examples
 
 ## Observation
 
-Update cluster kind lookup, provider code and examples. Merged into dev on 2020-11-21.
+The PR aimed to update how the cluster finds actor kinds, along with provider code and examples. It merged into dev on November 21, 2020.
 
 - Status: merged
 - Created at: 2020-11-18T18:21:31Z

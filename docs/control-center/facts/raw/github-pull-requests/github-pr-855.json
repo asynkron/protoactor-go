@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Renew the etcd lease ID. Merged into dev on 2023-07-12.",
-  "title": "PR #855 · Renew the etcd lease ID"
+  "summary": "The PR to renew the etcd lease ID merged into dev on July 12, 2023.",
+  "title": "PR #855 merged · Renewal of the etcd lease ID"
 }

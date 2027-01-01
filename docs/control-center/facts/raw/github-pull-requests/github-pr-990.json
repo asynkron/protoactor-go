@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/crypto from 0.15.0 to 0.17.0. Merged into dev on 2024-04-12.",
-  "title": "PR #990 · Update golang.org/x/crypto from 0.15.0 to 0.17.0"
+  "summary": "The update from 0.15.0 to 0.17.0 merged into dev on April 12, 2024.",
+  "title": "PR #990 merged · golang.org/x/crypto 0.17.0"
 }

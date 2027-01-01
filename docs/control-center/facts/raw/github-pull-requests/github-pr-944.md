@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-944"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #944 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header"
-summary: "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header. Merged into dev on 2023-11-23."
+title: "PR #944 merged · golang.org/x/net 0.17.0 in remote-header"
+summary: "The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-header."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/944"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #944 · 2023 · record 944", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #944 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header
+# PR #944 merged · golang.org/x/net 0.17.0 in remote-header
 
 ## Observation
 
-Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header. Merged into dev on 2023-11-23.
+The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-header.
 
 - Status: merged
 - Created at: 2023-11-21T14:00:36Z

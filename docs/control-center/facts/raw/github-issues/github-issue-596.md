@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-596"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #596 · Go API and protobuf changes"
-summary: "The proposal outlined a Go API update with pluggable identity lookup, configuration options, standard Google protobuf packages and changes to generated grain methods. Closed on 2022-04-14."
+title: "Issue #596 · A proposal would let Go applications choose how to look up actor identities"
+summary: "The proposed Go API also included configuration options, standard Google protobuf packages and changes to the grain methods the generator produces. Closed on 2022-04-14."
 dedupe_key: "asynkron/protoactor-go/github-issues/596"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #596 · 2022 · record 596", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #596 · Go API and protobuf changes
+# Issue #596 · A proposal would let Go applications choose how to look up actor identities
 
 ## Observation
 
-The proposal outlined a Go API update with pluggable identity lookup, configuration options, standard Google protobuf packages and changes to generated grain methods. Closed on 2022-04-14.
+The proposed Go API also included configuration options, standard Google protobuf packages and changes to the grain methods the generator produces. Closed on 2022-04-14.
 
 - Status: closed
 - State reason: completed

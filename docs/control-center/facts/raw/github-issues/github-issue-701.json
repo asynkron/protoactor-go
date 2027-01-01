@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described two Rendezvous lookup methods returning different addresses for the same identity when cluster members supported different grain kinds. Closed on 2023-01-23. Related PR #775 merged.",
-  "title": "Issue #701 · Inconsistent address assignment in cluster.Rendezvous"
+  "summary": "A user reported that two methods in cluster.Rendezvous disagreed about the address when nodes supported different kinds of grains. Closed on 2023-01-23. Related PR #775 merged.",
+  "title": "Issue #701 · Two cluster lookups returned different addresses for the same identity"
 }

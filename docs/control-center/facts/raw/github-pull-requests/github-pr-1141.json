@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Skip etcd watch events for the local node. Merged into dev on 2025-08-09.",
-  "title": "PR #1141 · Skip etcd watch events for the local node"
+  "summary": "The PR to skip etcd watch events for the local node merged into dev on August 9, 2025.",
+  "title": "PR #1141 merged · Local node events from etcd watches"
 }

@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described missing metric packages when importing the actor package after upgrading OpenTelemetry to v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging.",
-  "title": "Issue #851 · Compatibility issues with opentelemetry-go v1.16.0"
+  "summary": "A user reported that importing the actor package failed because some metrics packages were missing after the upgrade to OpenTelemetry v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging.",
+  "title": "Issue #851 · An OpenTelemetry upgrade left the actor package missing dependencies"
 }

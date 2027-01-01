@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Completed roadmap does not resolve the open request-header question",
-  "summary": "At the 2026-12-24T13:58:42Z snapshot, the roadmap that listed request headers as planned was closed as completed while the specific RootContext request-header question remained open. The roadmap status alone does not establish an answer to that question.",
-  "why": "Developers reading the completed roadmap could assume their configured headers reach the recipient. The specific question about both RootContext request methods was still open in the snapshot.",
+  "title": "The roadmap closed while developers still had a question about request headers",
+  "summary": "On December 24, 2026, maintainers marked the roadmap complete. It listed request headers as planned, but a separate issue still asked whether RootContext.Request and RootContext.RequestFuture should copy configured headers into outgoing messages.",
+  "why": "Developers relying on those headers cannot tell from the roadmap whether either method passes them to recipients in a released version.",
   "how": "Check the documented behavior for the version in use. Set a distinctive header, send requests with RootContext.Request and RootContext.RequestFuture, and inspect the headers received through each method.",
   "component": "GitHub issues",
   "derived_from": [

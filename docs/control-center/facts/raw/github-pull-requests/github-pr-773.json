@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Keep hashing consistent under concurrent requests. Merged into dev on 2023-01-18.",
-  "title": "PR #773 · Keep hashing consistent under concurrent requests"
+  "summary": "The PR to keep hashing consistent under concurrent requests merged into dev on January 18, 2023.",
+  "title": "PR #773 merged · Consistent hashing under concurrent requests"
 }

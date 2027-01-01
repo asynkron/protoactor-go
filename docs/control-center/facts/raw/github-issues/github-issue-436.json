@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request asked to restore member.Alive so applications could react when cluster members became unavailable. Closed on 2020-12-25.",
-  "title": "Issue #436 · [cluster] member.Alive was removed?"
+  "summary": "A user asked to bring back member.Alive so applications could react when a cluster member became unavailable. Closed on 2020-12-25.",
+  "title": "Issue #436 · How could applications tell when a cluster member went offline?"
 }

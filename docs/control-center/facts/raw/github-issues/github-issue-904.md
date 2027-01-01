@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-904"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #904 · Is this project still active?"
-summary: "The question asked whether Proto.Actor for Go was still maintained and stable enough to adopt. Closed on 2023-11-18."
+title: "Issue #904 · Was Proto.Actor for Go stable enough to adopt?"
+summary: "A user wanted to know whether the project was still maintained and whether they could rely on it. Closed on 2023-11-18."
 dedupe_key: "asynkron/protoactor-go/github-issues/904"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #904 · 2023 · record 904", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #904 · Is this project still active?
+# Issue #904 · Was Proto.Actor for Go stable enough to adopt?
 
 ## Observation
 
-The question asked whether Proto.Actor for Go was still maintained and stable enough to adopt. Closed on 2023-11-18.
+A user wanted to know whether the project was still maintained and whether they could rely on it. Closed on 2023-11-18.
 
 - Status: closed
 - State reason: completed

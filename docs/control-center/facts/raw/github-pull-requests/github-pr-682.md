@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-682"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #682 · Save new values correctly in GossipState.setKey"
-summary: "Save new values correctly in GossipState.setKey. Merged into dev on 2022-06-16. Related issue #681."
+title: "PR #682 merged · New values in the gossip state"
+summary: "The PR to fix how GossipState.setKey stores new values merged into dev on June 16, 2022. GitHub linked the PR to issue #681."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/682"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #682 · 2022 · record 682", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #682 · Save new values correctly in GossipState.setKey
+# PR #682 merged · New values in the gossip state
 
 ## Observation
 
-Save new values correctly in GossipState.setKey. Merged into dev on 2022-06-16. Related issue #681.
+The PR to fix how GossipState.setKey stores new values merged into dev on June 16, 2022. GitHub linked the PR to issue #681.
 
 - Status: merged
 - Created at: 2022-06-16T07:01:12Z

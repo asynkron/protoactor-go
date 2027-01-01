@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-528"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #528 · Copyright headers in source files"
-summary: "The question asked whether contributors should add copyright headers to each file given the discrepancy between the contribution guide and existing files. Closed on 2022-02-24."
+title: "Issue #528 · Does every source file need a copyright header?"
+summary: "The contribution guide and existing source files disagreed. A contributor asked which practice to follow. Closed on 2022-02-24."
 dedupe_key: "asynkron/protoactor-go/github-issues/528"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #528 · 2021 · record 528", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #528 · Copyright headers in source files
+# Issue #528 · Does every source file need a copyright header?
 
 ## Observation
 
-The question asked whether contributors should add copyright headers to each file given the discrepancy between the contribution guide and existing files. Closed on 2022-02-24.
+The contribution guide and existing source files disagreed. A contributor asked which practice to follow. Closed on 2022-02-24.
 
 - Status: closed
 - State reason: completed

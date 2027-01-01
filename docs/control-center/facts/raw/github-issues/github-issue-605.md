@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-605"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #605 · Private reporting channel for security concerns"
-summary: "The request proposed adding a SECURITY.md file with a contact method for privately reporting security concerns. Closed on 2022-04-15."
+title: "Issue #605 · How could someone report a security concern privately?"
+summary: "A contributor proposed adding a SECURITY.md file that tells people whom to contact privately about security concerns. Closed on 2022-04-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/605"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #605 · 2022 · record 605", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #605 · Private reporting channel for security concerns
+# Issue #605 · How could someone report a security concern privately?
 
 ## Observation
 
-The request proposed adding a SECURITY.md file with a contact method for privately reporting security concerns. Closed on 2022-04-15.
+A contributor proposed adding a SECURITY.md file that tells people whom to contact privately about security concerns. Closed on 2022-04-15.
 
 - Status: closed
 - State reason: completed

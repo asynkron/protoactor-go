@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/lmittmann/tint from 1.0.3 to 1.0.4. Closed without merging on 2024-07-12. The target branch was dev.",
-  "title": "PR #1072 · Update github.com/lmittmann/tint from 1.0.3 to 1.0.4"
+  "summary": "The update from 1.0.3 to 1.0.4 targeted dev. The PR closed without merging on July 12, 2024.",
+  "title": "PR #1072 closed without merging · github.com/lmittmann/tint 1.0.4"
 }

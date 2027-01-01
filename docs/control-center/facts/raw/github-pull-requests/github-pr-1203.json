@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add remote and cluster reconnection tests. Merged into dev on 2025-08-13.",
-  "title": "PR #1203 · Add remote and cluster reconnection tests"
+  "summary": "The PR to add remote and cluster reconnection tests merged into dev on August 13, 2025.",
+  "title": "PR #1203 merged · Reconnection tests for remote calls and clusters"
 }

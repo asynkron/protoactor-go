@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-740"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #740 · Update go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.3"
-summary: "Update go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.3. Closed without merging on 2022-10-20. The target branch was dev."
+title: "PR #740 closed without merging · go.opentelemetry.io/otel/sdk/metric 0.32.3"
+summary: "The update from 0.30.0 to 0.32.3 targeted dev. The PR closed without merging on October 20, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/740"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #740 · 2022 · record 740", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #740 · Update go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.3
+# PR #740 closed without merging · go.opentelemetry.io/otel/sdk/metric 0.32.3
 
 ## Observation
 
-Update go.opentelemetry.io/otel/sdk/metric from 0.30.0 to 0.32.3. Closed without merging on 2022-10-20. The target branch was dev.
+The update from 0.30.0 to 0.32.3 targeted dev. The PR closed without merging on October 20, 2022.
 
 - Status: closed_unmerged
 - Created at: 2022-10-13T04:05:34Z

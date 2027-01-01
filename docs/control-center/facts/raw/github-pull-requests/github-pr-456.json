@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent repeated remote endpoint actor crashes. Merged into dev on 2021-01-25.",
-  "title": "PR #456 · Prevent repeated remote endpoint actor crashes"
+  "summary": "The PR to prevent repeated remote endpoint actor crashes merged into dev on January 25, 2021.",
+  "title": "PR #456 merged · Repeated remote endpoint crashes"
 }

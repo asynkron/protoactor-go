@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system. Closed on 2021-02-26.",
-  "title": "Issue #458 · Cannot send remote message after failing to deliver remote message to remote actor system"
+  "summary": "A user reported that after a failed delivery during an outage, the sender still could not reach the other system once it restarted. Messages from that system continued to arrive. Closed on 2021-02-26.",
+  "title": "Issue #458 · Messages from a restarted system arrived, but sends to it failed"
 }

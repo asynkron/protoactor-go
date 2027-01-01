@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address concurrent access to passivation timers. Merged into dev on 2026-12-23. Related issue #1139.",
-  "title": "PR #1354 · Address concurrent access to passivation timers"
+  "summary": "The PR aimed to address a race between stopping and canceling an actor’s passivation timer. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1139.",
+  "title": "PR #1354 merged · Concurrent access to actor passivation timers"
 }

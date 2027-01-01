@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent deadlocks when subscribing to or unsubscribing from the event stream. Merged into dev on 2020-02-21.",
-  "title": "PR #371 · Prevent deadlocks when subscribing to or unsubscribing from the event stream"
+  "summary": "The PR aimed to prevent the event stream from deadlocking when someone subscribes or unsubscribes. It merged into dev on February 21, 2020.",
+  "title": "PR #371 merged · Deadlocks when event subscriptions change"
 }

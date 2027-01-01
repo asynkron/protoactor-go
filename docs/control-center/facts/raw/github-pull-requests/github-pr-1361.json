@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Remote transport, batching and serialization. Merged into dev on 2026-12-23.",
-  "title": "PR #1361 · Performance audit: Remote transport, batching and serialization"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 9 files, including docs/compliance/remote-performance-audit.md.",
+  "title": "PR #1361 merged · Performance review of remote transport, batching and serialization"
 }

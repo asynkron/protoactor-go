@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-672"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #672 · Fix ZooKeeper provider behavior on Windows"
-summary: "Fix ZooKeeper provider behavior on Windows. Merged into dev on 2022-05-28."
+title: "PR #672 merged · ZooKeeper on Windows"
+summary: "The PR to fix the ZooKeeper cluster provider on Windows merged into dev on May 28, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/672"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #672 · 2022 · record 672", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #672 · Fix ZooKeeper provider behavior on Windows
+# PR #672 merged · ZooKeeper on Windows
 
 ## Observation
 
-Fix ZooKeeper provider behavior on Windows. Merged into dev on 2022-05-28.
+The PR to fix the ZooKeeper cluster provider on Windows merged into dev on May 28, 2022.
 
 - Status: merged
 - Created at: 2022-05-23T21:24:00Z

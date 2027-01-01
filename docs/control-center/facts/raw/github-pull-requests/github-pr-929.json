@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/client-go from 0.26.1 to 0.28.4. Merged into dev on 2023-11-23.",
-  "title": "PR #929 · Update k8s.io/client-go from 0.26.1 to 0.28.4"
+  "summary": "The update from 0.26.1 to 0.28.4 merged into dev on November 23, 2023.",
+  "title": "PR #929 merged · k8s.io/client-go 0.28.4"
 }

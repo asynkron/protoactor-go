@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged.",
-  "title": "Issue #1133 · Node fails to rejoin the cluster after network reconnect when using etcd for service discovery"
+  "summary": "A user reported that an active node failed to rejoin the cluster even after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged.",
+  "title": "Issue #1133 · A node reconnected to etcd but stayed outside the cluster"
 }

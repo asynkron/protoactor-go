@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header. Merged into dev on 2023-11-23.",
-  "title": "PR #944 · Update golang.org/x/net from 0.15.0 to 0.17.0 in /_examples/remote-header"
+  "summary": "The update from 0.15.0 to 0.17.0 merged into dev on November 23, 2023. The change affected /_examples/remote-header.",
+  "title": "PR #944 merged · golang.org/x/net 0.17.0 in remote-header"
 }

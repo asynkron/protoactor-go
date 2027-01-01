@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address duplicate identifiers across the actor system and cluster providers. Merged into dev on 2022-04-11.",
-  "title": "PR #614 · Address duplicate identifiers across the actor system and cluster providers"
+  "summary": "The PR aimed to address duplicate identifiers across the actor system and cluster providers. It merged into dev on April 11, 2022.",
+  "title": "PR #614 merged · Duplicate actor and cluster identifiers"
 }

@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.4.0 to 0.5.0. Merged into dev on 2023-01-23.",
-  "title": "PR #787 · Update golang.org/x/net from 0.4.0 to 0.5.0"
+  "summary": "The update from 0.4.0 to 0.5.0 merged into dev on January 23, 2023.",
+  "title": "PR #787 merged · golang.org/x/net 0.5.0"
 }

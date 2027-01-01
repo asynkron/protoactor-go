@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Repair the ZooKeeper cluster provider. Merged into dev on 2022-05-07. Related issue #475.",
-  "title": "PR #668 · Repair the ZooKeeper cluster provider"
+  "summary": "The PR to repair the ZooKeeper cluster provider merged into dev on May 7, 2022. GitHub linked the PR to issue #475.",
+  "title": "PR #668 merged · Repairs to the ZooKeeper cluster provider"
 }

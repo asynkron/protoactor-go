@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Repair and document the remote advertised address examples. Closed without merging on 2021-04-09. The target branch was dev.",
-  "title": "PR #471 · Repair and document the remote advertised address examples"
+  "summary": "The PR aimed to repair and document the remote advertised address examples. It targeted dev and closed without merging on April 9, 2021.",
+  "title": "PR #471 closed without merging · Examples of advertised remote addresses"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-487"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #487 · Check Context and Process interface implementations at compile time"
-summary: "Check Context and Process interface implementations at compile time. Merged into dev on 2021-05-10."
+title: "PR #487 merged · Compile-time checks for Context and Process"
+summary: "The PR aimed to check at compile time that types implement the Context and Process interfaces. It merged into dev on May 10, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/487"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #487 · 2021 · record 487", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #487 · Check Context and Process interface implementations at compile time
+# PR #487 merged · Compile-time checks for Context and Process
 
 ## Observation
 
-Check Context and Process interface implementations at compile time. Merged into dev on 2021-05-10.
+The PR aimed to check at compile time that types implement the Context and Process interfaces. It merged into dev on May 10, 2021.
 
 - Status: merged
 - Created at: 2021-05-10T06:50:36Z

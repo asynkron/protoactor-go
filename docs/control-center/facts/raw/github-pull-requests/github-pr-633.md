@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-633"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #633 · Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3"
-summary: "Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3. Merged into dev on 2022-04-15."
+title: "PR #633 merged · go.etcd.io/etcd/client/v3 3.5.3"
+summary: "The update from 3.5.2 to 3.5.3 merged into dev on April 15, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/633"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #633 · 2022 · record 633", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #633 · Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3
+# PR #633 merged · go.etcd.io/etcd/client/v3 3.5.3
 
 ## Observation
 
-Update go.etcd.io/etcd/client/v3 from 3.5.2 to 3.5.3. Merged into dev on 2022-04-15.
+The update from 3.5.2 to 3.5.3 merged into dev on April 15, 2022.
 
 - Status: merged
 - Created at: 2022-04-15T04:08:20Z

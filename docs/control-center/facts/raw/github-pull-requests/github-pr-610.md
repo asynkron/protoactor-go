@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-610"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #610 · Exercise the GitHub Actions test workflow"
-summary: "Exercise the GitHub Actions test workflow. Merged into dev on 2022-04-11."
+title: "PR #610 merged · A trial of the GitHub Actions test workflow"
+summary: "The PR to exercise the GitHub Actions test workflow merged into dev on April 11, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/610"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #610 · 2022 · record 610", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #610 · Exercise the GitHub Actions test workflow
+# PR #610 merged · A trial of the GitHub Actions test workflow
 
 ## Observation
 
-Exercise the GitHub Actions test workflow. Merged into dev on 2022-04-11.
+The PR to exercise the GitHub Actions test workflow merged into dev on April 11, 2022.
 
 - Status: merged
 - Created at: 2022-04-11T11:33:05Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1334"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1334 · Harden Kubernetes cluster provider membership, watch, patching, and lifecycle"
-summary: "Harden Kubernetes cluster provider membership, watch, patching, and lifecycle. Merged into dev on 2026-12-20."
+title: "PR #1334 merged · Kubernetes membership and lifecycle changes"
+summary: "The PR aimed to improve how the Kubernetes provider tracks members, watches for changes, patches pods and manages its lifecycle. It merged into dev on December 20, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1334"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1334 · 2026 · record 1334", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1334 · Harden Kubernetes cluster provider membership, watch, patching, and lifecycle
+# PR #1334 merged · Kubernetes membership and lifecycle changes
 
 ## Observation
 
-Harden Kubernetes cluster provider membership, watch, patching, and lifecycle. Merged into dev on 2026-12-20.
+The PR aimed to improve how the Kubernetes provider tracks members, watches for changes, patches pods and manages its lifecycle. It merged into dev on December 20, 2026.
 
 - Status: merged
 - Created at: 2026-12-15T11:51:00Z

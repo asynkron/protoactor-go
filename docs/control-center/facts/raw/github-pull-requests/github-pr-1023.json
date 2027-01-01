@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the Go grain generator README. Merged into dev on 2024-01-24.",
-  "title": "PR #1023 · Update the Go grain generator README"
+  "summary": "The PR to update the Go grain generator README merged into dev on January 24, 2024.",
+  "title": "PR #1023 merged · The Go grain generator README"
 }

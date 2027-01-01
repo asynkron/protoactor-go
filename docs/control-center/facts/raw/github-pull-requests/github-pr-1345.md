@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1345"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1345 · Record Quality Runs evidence for the project"
-summary: "Record Quality Runs evidence for the project. Merged into dev on 2026-12-22."
+title: "PR #1345 merged · Quality checks for Dec 22, 2026 at 15:27 UTC"
+summary: "The PR added a snapshot of quality checks to the project’s records. It merged into dev on December 22, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1345"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1345 · 2026 · record 1345", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1345 · Record Quality Runs evidence for the project
+# PR #1345 merged · Quality checks for Dec 22, 2026 at 15:27 UTC
 
 ## Observation
 
-Record Quality Runs evidence for the project. Merged into dev on 2026-12-22.
+The PR added a snapshot of quality checks to the project’s records. It merged into dev on December 22, 2026.
 
 - Status: merged
 - Created at: 2026-12-22T15:27:15Z

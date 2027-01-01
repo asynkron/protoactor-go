@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-577"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #577 · Update github.com/stretchr/testify from 1.7.0 to 1.7.1"
-summary: "Update github.com/stretchr/testify from 1.7.0 to 1.7.1. Merged into dev on 2022-03-16."
+title: "PR #577 merged · github.com/stretchr/testify 1.7.1"
+summary: "The update from 1.7.0 to 1.7.1 merged into dev on March 16, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/577"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #577 · 2022 · record 577", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #577 · Update github.com/stretchr/testify from 1.7.0 to 1.7.1
+# PR #577 merged · github.com/stretchr/testify 1.7.1
 
 ## Observation
 
-Update github.com/stretchr/testify from 1.7.0 to 1.7.1. Merged into dev on 2022-03-16.
+The update from 1.7.0 to 1.7.1 merged into dev on March 16, 2022.
 
 - Status: merged
 - Created at: 2022-03-16T04:07:27Z

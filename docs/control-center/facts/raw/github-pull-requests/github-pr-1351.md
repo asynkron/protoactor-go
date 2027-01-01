@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1351"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1351 · Add make quality and Go test evidence for Faktorial"
-summary: "Add make quality and Go test evidence for Faktorial. Merged into dev on 2026-12-22."
+title: "PR #1351 merged · Faktorial quality checks and Go test results"
+summary: "The PR aimed to add the make quality command and provide Go test results to Faktorial. It merged into dev on December 22, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1351"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1351 · 2026 · record 1351", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1351 · Add make quality and Go test evidence for Faktorial
+# PR #1351 merged · Faktorial quality checks and Go test results
 
 ## Observation
 
-Add make quality and Go test evidence for Faktorial. Merged into dev on 2026-12-22.
+The PR aimed to add the make quality command and provide Go test results to Faktorial. It merged into dev on December 22, 2026.
 
 - Status: merged
 - Created at: 2026-12-22T17:35:11Z

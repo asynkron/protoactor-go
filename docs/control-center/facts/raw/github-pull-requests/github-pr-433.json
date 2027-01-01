@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Support graceful shutdown of remote connections. Merged into dev on 2020-12-08.",
-  "title": "PR #433 · Support graceful shutdown of remote connections"
+  "summary": "The PR to support graceful shutdown of remote connections merged into dev on December 8, 2020.",
+  "title": "PR #433 merged · Graceful shutdown for remote connections"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-402"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #402 · Data race remote.ensureConnected()"
-summary: "The report documented a data race between concurrent reads and writes in the remote endpoint manager's ensureConnected method. Closed on 2021-08-15. Related PR #506 merged."
+title: "Issue #402 · Concurrent connection attempts exposed a data race"
+summary: "A report described two operations reading and writing the same data at once in ensureConnected, the method that manages remote connections. Closed on 2021-08-15. Related PR #506 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/402"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #402 · 2020 · record 402", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #402 · Data race remote.ensureConnected()
+# Issue #402 · Concurrent connection attempts exposed a data race
 
 ## Observation
 
-The report documented a data race between concurrent reads and writes in the remote endpoint manager's ensureConnected method. Closed on 2021-08-15. Related PR #506 merged.
+A report described two operations reading and writing the same data at once in ensureConnected, the method that manages remote connections. Closed on 2021-08-15. Related PR #506 merged.
 
 - Status: closed
 - State reason: completed

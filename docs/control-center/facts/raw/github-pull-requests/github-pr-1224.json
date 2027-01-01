@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add note to fix lint issues after running make lint. Merged into dev on 2025-08-25.",
-  "title": "PR #1224 · Add note to fix lint issues after running make lint"
+  "summary": "The PR aimed to document that developers should fix lint issues after running make lint. It merged into dev on August 25, 2025.",
+  "title": "PR #1224 merged · Instructions for fixing lint findings"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade protobuf dependencies and regenerate actor and cluster types. Closed without merging on 2020-06-08. The target branch was dev.",
-  "title": "PR #385 · Upgrade protobuf dependencies and regenerate actor and cluster types"
+  "summary": "The PR aimed to upgrade protobuf dependencies and regenerate actor and cluster types. It targeted dev and closed without merging on June 8, 2020.",
+  "title": "PR #385 closed without merging · Protobuf updates for actors and clusters"
 }

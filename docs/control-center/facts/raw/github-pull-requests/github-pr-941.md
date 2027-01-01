@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-941"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #941 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-header"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-header. Merged into dev on 2023-11-23."
+title: "PR #941 merged · google.golang.org/grpc 1.56.3 in remote-header"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-header."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/941"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #941 · 2023 · record 941", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #941 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-header
+# PR #941 merged · google.golang.org/grpc 1.56.3 in remote-header
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-header. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-header.
 
 - Status: merged
 - Created at: 2023-11-21T07:15:31Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1420"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1420 · Update go.etcd.io/etcd/client/v3 from 3.6.6 to 3.7.5"
-summary: "Update go.etcd.io/etcd/client/v3 from 3.6.6 to 3.7.5. Open against dev at the time of collection."
+title: "PR #1420 was open · go.etcd.io/etcd/client/v3 3.7.5"
+summary: "The update from 3.6.6 to 3.7.5 targeted dev. The PR was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1420"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1420 · 2026 · record 1420", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1420 · Update go.etcd.io/etcd/client/v3 from 3.6.6 to 3.7.5
+# PR #1420 was open · go.etcd.io/etcd/client/v3 3.7.5
 
 ## Observation
 
-Update go.etcd.io/etcd/client/v3 from 3.6.6 to 3.7.5. Open against dev at the time of collection.
+The update from 3.6.6 to 3.7.5 targeted dev. The PR was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T04:02:19Z

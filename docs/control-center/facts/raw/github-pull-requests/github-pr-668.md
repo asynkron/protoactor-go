@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-668"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #668 · Repair the ZooKeeper cluster provider"
-summary: "Repair the ZooKeeper cluster provider. Merged into dev on 2022-05-07. Related issue #475."
+title: "PR #668 merged · Repairs to the ZooKeeper cluster provider"
+summary: "The PR to repair the ZooKeeper cluster provider merged into dev on May 7, 2022. GitHub linked the PR to issue #475."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/668"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #668 · 2022 · record 668", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #668 · Repair the ZooKeeper cluster provider
+# PR #668 merged · Repairs to the ZooKeeper cluster provider
 
 ## Observation
 
-Repair the ZooKeeper cluster provider. Merged into dev on 2022-05-07. Related issue #475.
+The PR to repair the ZooKeeper cluster provider merged into dev on May 7, 2022. GitHub linked the PR to issue #475.
 
 - Status: merged
 - Created at: 2022-05-07T03:11:34Z

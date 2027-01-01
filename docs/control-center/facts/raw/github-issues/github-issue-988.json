@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for generated grain APIs to omit input parameters and result values represented by google.protobuf.Empty. Closed on 2023-12-24.",
-  "title": "Issue #988 · Improve code generation"
+  "summary": "The proposal would leave out an argument or return value when its protobuf type is google.protobuf.Empty. Closed on 2023-12-24.",
+  "title": "Issue #988 · Could generated grain methods omit empty arguments and results?"
 }

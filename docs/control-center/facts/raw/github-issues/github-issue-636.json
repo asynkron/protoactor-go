@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal suggested that a gossip recipient send its state back to the sender and receive a final acknowledgment to speed convergence. Closed on 2026-01-16.",
-  "title": "Issue #636 · Complete Gossip handover"
+  "summary": "The proposal would have a node reply to a gossip message with its own state. The original sender would then confirm receipt. Closed on 2026-01-16.",
+  "title": "Issue #636 · A reply and an acknowledgment could help nodes agree sooner"
 }

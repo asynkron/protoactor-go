@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Test, benchmark and example harnesses. Merged into dev on 2026-12-23.",
-  "title": "PR #1372 · Performance audit: Test, benchmark and example harnesses"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 21 files, including docs/compliance/harness-performance-audit.md.",
+  "title": "PR #1372 merged · Performance review of test, benchmark and example harnesses"
 }

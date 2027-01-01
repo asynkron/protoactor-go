@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Separate code generation for reentrant methods and futures. Merged into dev on 2023-12-26.",
-  "title": "PR #1002 · Separate code generation for reentrant methods and futures"
+  "summary": "The PR to separate code generation for reentrant methods and futures merged into dev on December 26, 2023.",
+  "title": "PR #1002 merged · Generated code for reentrant methods and futures"
 }

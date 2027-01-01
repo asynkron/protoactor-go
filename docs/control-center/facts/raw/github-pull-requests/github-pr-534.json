@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Preserve monitor errors in the automanaged cluster provider. Merged into dev on 2021-12-09.",
-  "title": "PR #534 · Preserve monitor errors in the automanaged cluster provider"
+  "summary": "The PR to preserve errors from the automanaged cluster provider’s monitor merged into dev on December 9, 2021.",
+  "title": "PR #534 merged · Lost errors from cluster monitoring"
 }

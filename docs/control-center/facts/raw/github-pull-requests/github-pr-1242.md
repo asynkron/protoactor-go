@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1242"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1242 · Go version and dependencies upgrade"
-summary: "Go version and dependencies upgrade. Merged into dev on 2025-09-09."
+title: "PR #1242 merged · Go and dependency upgrades"
+summary: "The PR to upgrade Go and project dependencies merged into dev on September 9, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1242"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1242 · 2025 · record 1242", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1242 · Go version and dependencies upgrade
+# PR #1242 merged · Go and dependency upgrades
 
 ## Observation
 
-Go version and dependencies upgrade. Merged into dev on 2025-09-09.
+The PR to upgrade Go and project dependencies merged into dev on September 9, 2025.
 
 - Status: merged
 - Created at: 2025-09-09T11:14:26Z

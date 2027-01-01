@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 2,
-  "title": "Race coordination evidence leaves actor completion questions open",
-  "summary": "Evidence resolving timer cancellation/stop and Future wait/respond coordination cannot alone establish mailbox queue contents or completion before termination. Retain separate answers or unknowns before a broad actor completion conclusion; the four completed historical issues and two dev merges establish saved status, not current runtime behavior.",
-  "why": "A developer shutting down an actor needs to know which queued messages will finish. Evidence about coordinating timers and replies leaves open what enters the mailbox and what the actor processes before it stops.",
-  "how": "Submit a batch with identifiable messages, record which entries reach the mailbox, then send PoisonPill and track which messages finish before termination. Check timer cancellation and concurrent replies separately on that revision.",
-  "component": "Actor completion evidence",
+  "title": "Timer and Future changes leave mailbox behavior unverified",
+  "summary": "One issue asked whether the mailbox should stop after queuing the individual messages to avoid also queuing the whole batch. Another reported that PoisonPill stopped an actor before queued messages finished. Both reports closed, but the changes merged into dev on December 23, 2026 addressed separate reports about timer and Future races.",
+  "why": "A developer relying on an actor to finish queued work before shutdown needs to know exactly what enters the queue and which handlers finish before the actor stops.",
+  "how": "Submit a batch of identifiable messages and record every queue entry, including any entry for the batch itself. In a separate test, queue user messages followed by PoisonPill and record which handlers finish before termination.",
+  "component": "Actor completion",
   "derived_from": [
     "level-1-mailbox-review-boundaries",
     "level-1-actor-concurrency-review-boundaries"

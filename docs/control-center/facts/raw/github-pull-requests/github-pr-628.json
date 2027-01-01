@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Make the grain context compatible with Go contexts. Merged into dev on 2022-04-14.",
-  "title": "PR #628 · Make the grain context compatible with Go contexts"
+  "summary": "The PR to make the grain context compatible with Go contexts merged into dev on April 14, 2022.",
+  "title": "PR #628 merged · Go context support for grains"
 }

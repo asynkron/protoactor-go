@@ -43,6 +43,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for selecting a stable metrics interface and porting the .NET metrics plugin to Go. Closed on 2022-04-03. Related PR #529 merged.",
-  "title": "Issue #477 · Metrics plugin"
+  "summary": "The proposal called for choosing a stable way to report metrics before adapting the .NET plugin for Go. Closed on 2022-04-03. Related PR #529 merged.",
+  "title": "Issue #477 · A proposal to bring the .NET metrics plugin to Go"
 }

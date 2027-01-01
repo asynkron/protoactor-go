@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent Consul member re-registration after shutdown. Merged into dev on 2020-07-29. Related issue #377.",
-  "title": "PR #378 · Prevent Consul member re-registration after shutdown"
+  "summary": "The PR aimed to stop cluster members from registering with Consul again after shutdown. It merged into dev on July 29, 2020. GitHub linked the PR to issue #377.",
+  "title": "PR #378 merged · Consul registration after shutdown"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-658"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #658 · Update github.com/emirpasic/gods from 1.18.0 to 1.18.1"
-summary: "Update github.com/emirpasic/gods from 1.18.0 to 1.18.1. Merged into dev on 2022-04-25."
+title: "PR #658 merged · github.com/emirpasic/gods 1.18.1"
+summary: "The update from 1.18.0 to 1.18.1 merged into dev on April 25, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/658"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #658 · 2022 · record 658", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #658 · Update github.com/emirpasic/gods from 1.18.0 to 1.18.1
+# PR #658 merged · github.com/emirpasic/gods 1.18.1
 
 ## Observation
 
-Update github.com/emirpasic/gods from 1.18.0 to 1.18.1. Merged into dev on 2022-04-25.
+The update from 1.18.0 to 1.18.1 merged into dev on April 25, 2022.
 
 - Status: merged
 - Created at: 2022-04-25T04:07:10Z

@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described how protoc-gen-gograinv2 stopped midway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged.",
-  "title": "Issue #826 · protoc-gen-gograinv2 fail to generate complete code if reference an imported message"
+  "summary": "A user reported that protoc-gen-gograinv2 stopped halfway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged.",
+  "title": "Issue #826 · An imported Empty parameter left a generated method unfinished"
 }

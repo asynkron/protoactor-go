@@ -33,6 +33,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. Merged into dev on 2023-01-21. Related issues #599, #639.",
-  "title": "PR #783 · Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET"
+  "summary": "The PR aimed to port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. It merged into dev on January 21, 2023. GitHub linked the PR to issues #599 and #639.",
+  "title": "PR #783 merged · Cluster messaging and heartbeat checks from .NET"
 }

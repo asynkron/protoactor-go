@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1352"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1352 · Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows"
-summary: "Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. Merged into dev on 2026-12-22."
+title: "PR #1352 merged · Windows worktrees and tests for Faktorial"
+summary: "The PR aimed to prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. It merged into dev on December 22, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1352"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1352 · 2026 · record 1352", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1352 · Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows
+# PR #1352 merged · Windows worktrees and tests for Faktorial
 
 ## Observation
 
-Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. Merged into dev on 2026-12-22.
+The PR aimed to prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. It merged into dev on December 22, 2026.
 
 - Status: merged
 - Created at: 2026-12-22T17:45:32Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Migrate examples to the current logger and document Go workspaces. Closed without merging on 2024-01-19. The target branch was dev.",
-  "title": "PR #1017 · Migrate examples to the current logger and document Go workspaces"
+  "summary": "The PR aimed to migrate examples to the current logger and document Go workspaces. It targeted dev and closed without merging on January 19, 2024.",
+  "title": "PR #1017 closed without merging · Example logging and Go workspace documentation"
 }

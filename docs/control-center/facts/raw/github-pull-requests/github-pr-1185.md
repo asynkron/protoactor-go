@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1185"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1185 · Add missing comments"
-summary: "Add missing comments. Merged into dev on 2025-08-13."
+title: "PR #1185 merged · Comments in the logging and middleware code"
+summary: "The PR aimed to add missing comments to the logging and protozip middleware code. It merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1185"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1185 · 2025 · record 1185", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1185 · Add missing comments
+# PR #1185 merged · Comments in the logging and middleware code
 
 ## Observation
 
-Add missing comments. Merged into dev on 2025-08-13.
+The PR aimed to add missing comments to the logging and protozip middleware code. It merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T05:37:02Z

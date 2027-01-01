@@ -1,4 +1,10 @@
-# Proposal: separate endpoint disconnect notifications from watch bookkeeping
+---
+title: "Endpoint disconnect notifications could be separated from watch registration"
+summary: "A private helper could notify each registered local watcher when an endpoint disconnects. The endpoint watcher would still check registrations and finish sending notifications before clearing them and stopping. AddressTerminated signals lost connectivity and does not establish whether the remote actor died."
+component: "Disconnect notifications"
+---
+
+# Endpoint disconnect notifications could be separated from watch registration
 
 Status: proposed for evaluation; no runtime change or accepted decision.
 Owner: `remote`, specifically `endpointWatcher.connected` and `terminated`.

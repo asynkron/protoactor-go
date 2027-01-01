@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report raised concern that the list of child restart failure times could grow indefinitely when the reset condition remained unmet. Closed on 2023-11-18.",
-  "title": "Issue #712 · Growth of child restart history"
+  "summary": "A user asked whether the list of failure times would keep growing if the condition for resetting it never occurred. Closed on 2023-11-18.",
+  "title": "Issue #712 · Could a child actor’s restart history grow without limit?"
 }

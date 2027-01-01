@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Log mailbox queue errors. Merged into dev on 2025-08-25.",
-  "title": "PR #1228 · Log mailbox queue errors"
+  "summary": "The PR to log mailbox queue errors merged into dev on August 25, 2025.",
+  "title": "PR #1228 merged · Mailbox queue errors"
 }

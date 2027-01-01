@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The design review highlighted heavy identity handover traffic during cluster scaling and repeated forwarding of activation and termination messages. Closed on 2022-05-08.",
-  "title": "Issue #511 · Cluster scaling and identity handover"
+  "summary": "A design review flagged how much data nodes exchanged when transferring responsibility for actor identities. Nodes also forwarded the same messages about starting and stopping actors repeatedly. Closed on 2022-05-08.",
+  "title": "Issue #511 · Moving actor identities as the cluster scaled generated heavy traffic"
 }

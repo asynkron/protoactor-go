@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/apimachinery from 0.34.2 to 0.38.0. Open against dev at the time of collection.",
-  "title": "PR #1419 · Update k8s.io/apimachinery from 0.34.2 to 0.38.0"
+  "summary": "The update from 0.34.2 to 0.38.0 targeted dev. The PR was still open on December 24, 2026.",
+  "title": "PR #1419 was open · k8s.io/apimachinery 0.38.0"
 }

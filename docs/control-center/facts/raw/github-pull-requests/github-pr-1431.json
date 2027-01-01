@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Detect actors blocking on their own stop or poison futures in Receive. Merged into dev on 2026-12-24.",
-  "title": "PR #1431 · Detect actors blocking on their own stop or poison futures in Receive"
+  "summary": "The PR aimed to detect when an actor blocks in Receive waiting for its own stop or poison future. It merged into dev on December 24, 2026.",
+  "title": "PR #1431 merged · Actors waiting for themselves to stop"
 }

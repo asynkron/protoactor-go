@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting MessageBatch from .NET so an actor could receive each message in a batch as a separate mailbox entry. Closed on 2022-04-07.",
-  "title": "Issue #601 · Port over MessageBatch interface from .NET"
+  "summary": "A contributor asked to bring .NET’s MessageBatch interface to Go so each message in a batch would get its own mailbox entry. Closed on 2022-04-07.",
+  "title": "Issue #601 · Could actors receive a batch as separate mailbox entries?"
 }

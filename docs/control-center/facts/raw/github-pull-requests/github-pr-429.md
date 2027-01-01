@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-429"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #429 · Refactor remote.endpointManager"
-summary: "Refactor remote.endpointManager. Merged into dev on 2020-11-28."
+title: "PR #429 merged · Remote endpoint management"
+summary: "The PR to reorganize the code in remote.endpointManager merged into dev on November 28, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/429"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #429 · 2020 · record 429", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #429 · Refactor remote.endpointManager
+# PR #429 merged · Remote endpoint management
 
 ## Observation
 
-Refactor remote.endpointManager. Merged into dev on 2020-11-28.
+The PR to reorganize the code in remote.endpointManager merged into dev on November 28, 2020.
 
 - Status: merged
 - Created at: 2020-11-26T11:53:34Z

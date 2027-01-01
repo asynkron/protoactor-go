@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Implement OpenTelemetry tracing middleware. Closed without merging on 2025-02-26. The target branch was dev.",
-  "title": "PR #1137 · Implement OpenTelemetry tracing middleware"
+  "summary": "The PR aimed to implement OpenTelemetry tracing middleware. It targeted dev and closed without merging on February 26, 2025.",
+  "title": "PR #1137 closed without merging · OpenTelemetry tracing middleware"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Harden remoting, cluster gossip, placement and PubSub. Merged into dev on 2026-12-24.",
-  "title": "PR #1412 · Harden remoting, cluster gossip, placement and PubSub"
+  "summary": "The PR to strengthen remote messaging, cluster gossip, placement and PubSub merged into dev on December 24, 2026.",
+  "title": "PR #1412 merged · Remote messaging, cluster gossip and placement"
 }

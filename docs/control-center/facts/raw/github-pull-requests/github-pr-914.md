@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-914"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #914 · Update google.golang.org/grpc from 1.55.0 to 1.59.0"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.59.0. Merged into dev on 2023-11-24."
+title: "PR #914 merged · google.golang.org/grpc 1.59.0"
+summary: "The update from 1.55.0 to 1.59.0 merged into dev on November 24, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/914"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #914 · 2023 · record 914", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #914 · Update google.golang.org/grpc from 1.55.0 to 1.59.0
+# PR #914 merged · google.golang.org/grpc 1.59.0
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.59.0. Merged into dev on 2023-11-24.
+The update from 1.55.0 to 1.59.0 merged into dev on November 24, 2023.
 
 - Status: merged
 - Created at: 2023-10-18T04:02:14Z

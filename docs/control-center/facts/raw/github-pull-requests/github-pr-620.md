@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-620"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #620 · Test gossip state exchange and the cluster informer"
-summary: "Test gossip state exchange and the cluster informer. Merged into dev on 2022-04-12."
+title: "PR #620 merged · Tests for gossip and cluster notifications"
+summary: "The PR to test gossip state exchange and the cluster informer merged into dev on April 12, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/620"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #620 · 2022 · record 620", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #620 · Test gossip state exchange and the cluster informer
+# PR #620 merged · Tests for gossip and cluster notifications
 
 ## Observation
 
-Test gossip state exchange and the cluster informer. Merged into dev on 2022-04-12.
+The PR to test gossip state exchange and the cluster informer merged into dev on April 12, 2022.
 
 - Status: merged
 - Created at: 2022-04-12T14:33:36Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-628"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #628 · Make the grain context compatible with Go contexts"
-summary: "Make the grain context compatible with Go contexts. Merged into dev on 2022-04-14."
+title: "PR #628 merged · Go context support for grains"
+summary: "The PR to make the grain context compatible with Go contexts merged into dev on April 14, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/628"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #628 · 2022 · record 628", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #628 · Make the grain context compatible with Go contexts
+# PR #628 merged · Go context support for grains
 
 ## Observation
 
-Make the grain context compatible with Go contexts. Merged into dev on 2022-04-14.
+The PR to make the grain context compatible with Go contexts merged into dev on April 14, 2022.
 
 - Status: merged
 - Created at: 2022-04-14T10:55:14Z

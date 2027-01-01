@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.19.0 to 0.20.0. Closed without merging on 2024-02-08. The target branch was dev.",
-  "title": "PR #1015 · Update golang.org/x/net from 0.19.0 to 0.20.0"
+  "summary": "The update from 0.19.0 to 0.20.0 targeted dev. The PR closed without merging on February 8, 2024.",
+  "title": "PR #1015 closed without merging · golang.org/x/net 0.20.0"
 }

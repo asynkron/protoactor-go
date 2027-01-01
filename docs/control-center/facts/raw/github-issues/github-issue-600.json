@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting AutoRespond from .NET so the actor context could automatically acknowledge messages that implemented the interface. Closed on 2022-04-07.",
-  "title": "Issue #600 · Port over AutoRespond interface from .NET"
+  "summary": "The proposed Go version of .NET’s AutoRespond interface would let the actor context acknowledge any message that implements it. Closed on 2022-04-07.",
+  "title": "Issue #600 · Could actors acknowledge some messages automatically?"
 }

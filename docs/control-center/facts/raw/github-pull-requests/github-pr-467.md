@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-467"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #467 · Refresh Go module files for the examples and their build targets"
-summary: "Refresh Go module files for the examples and their build targets. Merged into dev on 2021-04-05."
+title: "PR #467 merged · Go modules and build targets for examples"
+summary: "The PR aimed to refresh Go module files for the examples and their build targets. It merged into dev on April 5, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/467"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #467 · 2021 · record 467", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #467 · Refresh Go module files for the examples and their build targets
+# PR #467 merged · Go modules and build targets for examples
 
 ## Observation
 
-Refresh Go module files for the examples and their build targets. Merged into dev on 2021-04-05.
+The PR aimed to refresh Go module files for the examples and their build targets. It merged into dev on April 5, 2021.
 
 - Status: merged
 - Created at: 2021-04-02T08:15:20Z

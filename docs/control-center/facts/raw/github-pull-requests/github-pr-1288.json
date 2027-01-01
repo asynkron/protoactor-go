@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0. Closed without merging on 2026-12-23. The target branch was dev.",
-  "title": "PR #1288 · Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0"
+  "summary": "The update from 4.13.4 to 4.15.0 targeted dev. The PR closed without merging on December 23, 2026.",
+  "title": "PR #1288 closed without merging · github.com/labstack/echo/v4 4.15.0"
 }

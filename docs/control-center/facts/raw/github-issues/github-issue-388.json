@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described 100% CPU usage on CentOS 7 and identified the default mailbox's processMessages method in the CPU profile. Closed on 2020-08-11.",
-  "title": "Issue #388 · High CPU usage in default mailbox processing"
+  "summary": "A user on CentOS 7 reported 100% CPU usage. The CPU profile pointed to processMessages in the default mailbox. Closed on 2020-08-11.",
+  "title": "Issue #388 · A CentOS server reached 100% CPU usage"
 }

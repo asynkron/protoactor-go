@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add key enumeration to cluster storage and update subscriber removal logging. Closed without merging on 2024-03-18. The target branch was dev.",
-  "title": "PR #1040 · Add key enumeration to cluster storage and update subscriber removal logging"
+  "summary": "The PR aimed to let callers list cluster storage keys and adjust logging when subscribers are removed. It targeted dev and closed without merging on March 18, 2024.",
+  "title": "PR #1040 closed without merging · Cluster storage keys and subscriber logs"
 }

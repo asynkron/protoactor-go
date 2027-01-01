@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked when Proto.Actor for Go would reach version 1.0. Closed on 2023-11-18.",
-  "title": "Issue #832 · Just curious. When is the Release 1.0?"
+  "summary": "A user asked when to expect the first 1.0 release of Proto.Actor for Go. Closed on 2023-11-18.",
+  "title": "Issue #832 · When would Proto.Actor for Go reach 1.0?"
 }

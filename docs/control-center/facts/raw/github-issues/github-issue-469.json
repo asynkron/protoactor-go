@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue requested a versioned release of protoactor-go for use in an existing project. Closed on 2022-04-11.",
-  "title": "Issue #469 · Can a version be released?"
+  "summary": "A user wanted to use Proto.Actor Go in an existing project and asked for a release with a version number. Closed on 2022-04-11.",
+  "title": "Issue #469 · A project needed a versioned Proto.Actor Go release"
 }

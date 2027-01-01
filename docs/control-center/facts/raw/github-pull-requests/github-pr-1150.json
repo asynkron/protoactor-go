@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Go module dependencies. Merged into dev on 2025-08-09.",
-  "title": "PR #1150 · Update Go module dependencies"
+  "summary": "The PR to update Go module dependencies merged into dev on August 9, 2025.",
+  "title": "PR #1150 merged · Dependency updates in Go modules"
 }

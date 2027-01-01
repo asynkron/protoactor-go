@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Preserve the onInit callback when cloning actor Props. Merged into dev on 2023-03-22. Related issue #829.",
-  "title": "PR #830 · Preserve the onInit callback when cloning actor Props"
+  "summary": "The PR to keep the onInit callback when copying actor Props merged into dev on March 22, 2023. GitHub linked the PR to issue #829.",
+  "title": "PR #830 merged · The onInit callback in cloned actor settings"
 }

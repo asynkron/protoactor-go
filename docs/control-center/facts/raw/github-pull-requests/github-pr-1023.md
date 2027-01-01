@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1023"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1023 · Update the Go grain generator README"
-summary: "Update the Go grain generator README. Merged into dev on 2024-01-24."
+title: "PR #1023 merged · The Go grain generator README"
+summary: "The PR to update the Go grain generator README merged into dev on January 24, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1023"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1023 · 2024 · record 1023", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1023 · Update the Go grain generator README
+# PR #1023 merged · The Go grain generator README
 
 ## Observation
 
-Update the Go grain generator README. Merged into dev on 2024-01-24.
+The PR to update the Go grain generator README merged into dev on January 24, 2024.
 
 - Status: merged
 - Created at: 2024-01-24T09:27:22Z

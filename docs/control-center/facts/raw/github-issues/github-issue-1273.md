@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1273"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1273 · Roadmap for cluster recovery, persistence and headers"
-summary: "The roadmap identified etcd node rejoining and persistence reply ordering as priorities and listed request headers as a planned feature. Closed on 2026-12-24."
+title: "Issue #1273 · The roadmap prioritized cluster recovery and the order of replies"
+summary: "The roadmap highlighted helping nodes rejoin through etcd and preserving the order of replies when saving data. It also listed request headers as a planned feature. Closed on 2026-12-24."
 dedupe_key: "asynkron/protoactor-go/github-issues/1273"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1273 · 2026 · record 1273", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2026-20261224t135842z.json"}
 ---
 
-# Issue #1273 · Roadmap for cluster recovery, persistence and headers
+# Issue #1273 · The roadmap prioritized cluster recovery and the order of replies
 
 ## Observation
 
-The roadmap identified etcd node rejoining and persistence reply ordering as priorities and listed request headers as a planned feature. Closed on 2026-12-24.
+The roadmap highlighted helping nodes rejoin through etcd and preserving the order of replies when saving data. It also listed request headers as a planned feature. Closed on 2026-12-24.
 
 - Status: closed
 - State reason: completed

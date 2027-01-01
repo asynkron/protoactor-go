@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Make scheduler time controllable and expose timer registrations. Merged into dev on 2026-12-24.",
-  "title": "PR #1433 · Make scheduler time controllable and expose timer registrations"
+  "summary": "The PR to let callers control scheduler time and inspect registered timers merged into dev on December 24, 2026.",
+  "title": "PR #1433 merged · Controllable scheduler time and visible timers"
 }

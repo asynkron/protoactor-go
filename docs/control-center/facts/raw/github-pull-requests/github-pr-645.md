@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-645"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #645 · Update the remote protocol contract and cluster integration"
-summary: "Update the remote protocol contract and cluster integration. Merged into dev on 2022-04-17."
+title: "PR #645 merged · The remote protocol used by the cluster"
+summary: "The PR aimed to update the remote protocol and how cluster code uses it. It merged into dev on April 17, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/645"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #645 · 2022 · record 645", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #645 · Update the remote protocol contract and cluster integration
+# PR #645 merged · The remote protocol used by the cluster
 
 ## Observation
 
-Update the remote protocol contract and cluster integration. Merged into dev on 2022-04-17.
+The PR aimed to update the remote protocol and how cluster code uses it. It merged into dev on April 17, 2022.
 
 - Status: merged
 - Created at: 2022-04-17T11:24:59Z

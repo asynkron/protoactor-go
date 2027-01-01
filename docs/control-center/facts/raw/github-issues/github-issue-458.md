@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-458"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #458 · Cannot send remote message after failing to deliver remote message to remote actor system"
-summary: "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system. Closed on 2021-02-26."
+title: "Issue #458 · Messages from a restarted system arrived, but sends to it failed"
+summary: "A user reported that after a failed delivery during an outage, the sender still could not reach the other system once it restarted. Messages from that system continued to arrive. Closed on 2021-02-26."
 dedupe_key: "asynkron/protoactor-go/github-issues/458"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #458 · 2021 · record 458", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #458 · Cannot send remote message after failing to deliver remote message to remote actor system
+# Issue #458 · Messages from a restarted system arrived, but sends to it failed
 
 ## Observation
 
-The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system. Closed on 2021-02-26.
+A user reported that after a failed delivery during an outage, the sender still could not reach the other system once it restarted. Messages from that system continued to arrive. Closed on 2021-02-26.
 
 - Status: closed
 - State reason: completed

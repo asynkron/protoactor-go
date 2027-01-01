@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/stretchr/testify from 1.7.1 to 1.8.1. Merged into dev on 2023-01-21.",
-  "title": "PR #751 · Update github.com/stretchr/testify from 1.7.1 to 1.8.1"
+  "summary": "The update from 1.7.1 to 1.8.1 merged into dev on January 21, 2023.",
+  "title": "PR #751 merged · github.com/stretchr/testify 1.8.1"
 }

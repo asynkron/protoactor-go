@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1278"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1278 · Bump x/crypto to unblock Dependabot Updates"
-summary: "Bump x/crypto to unblock Dependabot Updates. Merged into dev on 2026-01-16. Related issue #1277."
+title: "PR #1278 merged · An x/crypto update for Dependabot"
+summary: "The PR to bump x/crypto to unblock Dependabot Updates merged into dev on January 16, 2026. GitHub linked the PR to issue #1277."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1278"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1278 · 2026 · record 1278", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1278 · Bump x/crypto to unblock Dependabot Updates
+# PR #1278 merged · An x/crypto update for Dependabot
 
 ## Observation
 
-Bump x/crypto to unblock Dependabot Updates. Merged into dev on 2026-01-16. Related issue #1277.
+The PR to bump x/crypto to unblock Dependabot Updates merged into dev on January 16, 2026. GitHub linked the PR to issue #1277.
 
 - Status: merged
 - Created at: 2026-01-16T16:12:31Z

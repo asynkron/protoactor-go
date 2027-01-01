@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-639"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #639 · Port heartbeat eviction"
-summary: "The request proposed porting support for heartbeat-based eviction. Closed on 2023-01-21. Related PR #783 merged."
+title: "Issue #639 · Could the cluster remove members that miss heartbeats?"
+summary: "A contributor asked to bring heartbeat-based removal of cluster members to Go. Closed on 2023-01-21. Related PR #783 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/639"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #639 · 2022 · record 639", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #639 · Port heartbeat eviction
+# Issue #639 · Could the cluster remove members that miss heartbeats?
 
 ## Observation
 
-The request proposed porting support for heartbeat-based eviction. Closed on 2023-01-21. Related PR #783 merged.
+A contributor asked to bring heartbeat-based removal of cluster members to Go. Closed on 2023-01-21. Related PR #783 merged.
 
 - Status: closed
 - State reason: completed

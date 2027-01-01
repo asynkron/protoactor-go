@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1139"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1139 · Data Race bug in Actor passivation logic"
-summary: "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop. Closed on 2026-12-23. Related PR #1354 merged."
+title: "Issue #1139 · Two handlers could stop an idle actor’s timer at once"
+summary: "A user reported a race when an idle actor was about to become inactive. The timeout handler canceled a timer while the code handling a message tried to stop it. Closed on 2026-12-23. Related PR #1354 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1139"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1139 · 2025 · record 1139", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2025-20261224t135842z.json"}
 ---
 
-# Issue #1139 · Data Race bug in Actor passivation logic
+# Issue #1139 · Two handlers could stop an idle actor’s timer at once
 
 ## Observation
 
-The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop. Closed on 2026-12-23. Related PR #1354 merged.
+A user reported a race when an idle actor was about to become inactive. The timeout handler canceled a timer while the code handling a message tried to stop it. Closed on 2026-12-23. Related PR #1354 merged.
 
 - Status: closed
 - State reason: completed

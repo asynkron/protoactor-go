@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1155"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1155 · Add round-robin group router tests"
-summary: "Add round-robin group router tests. Merged into dev on 2025-08-11."
+title: "PR #1155 merged · Tests for round-robin group routers"
+summary: "The PR to add round-robin group router tests merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1155"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1155 · 2025 · record 1155", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1155 · Add round-robin group router tests
+# PR #1155 merged · Tests for round-robin group routers
 
 ## Observation
 
-Add round-robin group router tests. Merged into dev on 2025-08-11.
+The PR to add round-robin group router tests merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T16:59:14Z

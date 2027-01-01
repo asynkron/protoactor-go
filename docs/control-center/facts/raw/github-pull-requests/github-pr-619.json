@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update message batching, cluster consensus, PID caching and generated grain code. Merged into dev on 2022-04-12.",
-  "title": "PR #619 · Update message batching, cluster consensus, PID caching and generated grain code"
+  "summary": "The PR aimed to update message batching, cluster consensus, PID caching and generated grain code. It merged into dev on April 12, 2022.",
+  "title": "PR #619 merged · Message batches, consensus and generated grain code"
 }

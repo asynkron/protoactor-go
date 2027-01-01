@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue requested benchmarks comparing protoactor-go with native Go channels. Closed on 2020-11-01.",
-  "title": "Issue #381 · Are there any benchmark numbers available?"
+  "summary": "A user requested benchmarks comparing Proto.Actor Go with Go’s built-in channels. Closed on 2020-11-01.",
+  "title": "Issue #381 · How fast was Proto.Actor compared with Go channels?"
 }

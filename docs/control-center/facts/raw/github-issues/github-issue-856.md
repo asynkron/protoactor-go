@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-856"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #856 · Update OpenTelemetry to latest version"
-summary: "The proposal called for upgrading OpenTelemetry to v1.16.0 and adapting metric recording to its revised attribute API. Closed on 2023-09-14."
+title: "Issue #856 · A contributor proposed updating metrics for OpenTelemetry v1.16.0"
+summary: "The change would upgrade OpenTelemetry and adapt the code that records metrics to the new way of setting attributes. Closed on 2023-09-14."
 dedupe_key: "asynkron/protoactor-go/github-issues/856"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #856 · 2023 · record 856", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #856 · Update OpenTelemetry to latest version
+# Issue #856 · A contributor proposed updating metrics for OpenTelemetry v1.16.0
 
 ## Observation
 
-The proposal called for upgrading OpenTelemetry to v1.16.0 and adapting metric recording to its revised attribute API. Closed on 2023-09-14.
+The change would upgrade OpenTelemetry and adapt the code that records metrics to the new way of setting attributes. Closed on 2023-09-14.
 
 - Status: closed
 - State reason: completed

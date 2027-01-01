@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Stop the gossiper during shutdown. Merged into dev on 2023-01-18.",
-  "title": "PR #776 · Stop the gossiper during shutdown"
+  "summary": "The PR to stop the gossiper during shutdown merged into dev on January 18, 2023.",
+  "title": "PR #776 merged · Shutdown of cluster gossip"
 }

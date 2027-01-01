@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1191"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1191 · Clarify TestConcurrency"
-summary: "Clarify TestConcurrency. Merged into dev on 2025-08-13."
+title: "PR #1191 merged · Documentation for router concurrency tests"
+summary: "The PR to clarify what TestConcurrency checks in the router tests merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1191"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1191 · 2025 · record 1191", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1191 · Clarify TestConcurrency
+# PR #1191 merged · Documentation for router concurrency tests
 
 ## Observation
 
-Clarify TestConcurrency. Merged into dev on 2025-08-13.
+The PR to clarify what TestConcurrency checks in the router tests merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T12:45:19Z

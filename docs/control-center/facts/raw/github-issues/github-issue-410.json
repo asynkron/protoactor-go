@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for porting RequestAsyncStrategy to Go to look up a cluster actor's PID, send a request and retry if the actor did not respond. Closed on 2021-05-02.",
-  "title": "Issue #410 · Port RequestAsyncStrategy to Go"
+  "summary": "The proposed Go version of RequestAsyncStrategy would find the actor’s process ID, send a request and retry if no reply arrived. Closed on 2021-05-02.",
+  "title": "Issue #410 · A proposal to retry requests when a cluster actor does not reply"
 }

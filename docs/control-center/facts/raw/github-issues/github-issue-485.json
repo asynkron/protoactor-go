@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting DefaultClusterContext to Go as part of the cluster identity lookup work. Closed on 2022-04-03.",
-  "title": "Issue #485 · Port DefaultClusterContext"
+  "summary": "The proposed change was part of the work to let Go applications find actors by identity in a cluster. Closed on 2022-04-03.",
+  "title": "Issue #485 · A request to bring DefaultClusterContext to Go"
 }

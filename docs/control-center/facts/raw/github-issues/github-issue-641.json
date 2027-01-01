@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting the .NET remote protobuf contract so request IDs could reduce the number of futures registered in the process registry. Closed on 2022-05-08.",
-  "title": "Issue #641 · Port the final proto contract for Remote from .NET"
+  "summary": "The proposal would bring the .NET protobuf format for remote calls to Go. Request IDs could let the process registry track fewer objects that wait for replies. Closed on 2022-05-08.",
+  "title": "Issue #641 · Request IDs could reduce the number of registered futures"
 }

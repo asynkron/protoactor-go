@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add deduplication context test. Merged into dev on 2025-08-12.",
-  "title": "PR #1161 · Add deduplication context test"
+  "summary": "The PR to add deduplication context test merged into dev on August 12, 2025.",
+  "title": "PR #1161 merged · A test for deduplication"
 }

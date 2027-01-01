@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add TestKit utilities for actor testing. Merged into dev on 2025-08-21.",
-  "title": "PR #1213 · Add TestKit utilities for actor testing"
+  "summary": "The PR to add TestKit utilities for actor testing merged into dev on August 21, 2025.",
+  "title": "PR #1213 merged · TestKit helpers for actor tests"
 }

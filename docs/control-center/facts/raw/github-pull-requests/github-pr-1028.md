@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1028"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1028 · Avoid calling the ZooKeeper event logger before initialization"
-summary: "Avoid calling the ZooKeeper event logger before initialization. Merged into dev on 2024-02-04."
+title: "PR #1028 merged · ZooKeeper logging during startup"
+summary: "The PR to avoid calling the ZooKeeper event logger before initialization merged into dev on February 4, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1028"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1028 · 2024 · record 1028", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1028 · Avoid calling the ZooKeeper event logger before initialization
+# PR #1028 merged · ZooKeeper logging during startup
 
 ## Observation
 
-Avoid calling the ZooKeeper event logger before initialization. Merged into dev on 2024-02-04.
+The PR to avoid calling the ZooKeeper event logger before initialization merged into dev on February 4, 2024.
 
 - Status: merged
 - Created at: 2024-02-04T14:13:12Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-809"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #809 · Update protobuf support in persistence examples"
-summary: "Update protobuf support in persistence examples. Merged into dev on 2023-02-21. Related issue #808."
+title: "PR #809 merged · Protobuf in persistence examples"
+summary: "The PR to update protobuf support in persistence examples merged into dev on February 21, 2023. GitHub linked the PR to issue #808."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/809"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #809 · 2023 · record 809", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #809 · Update protobuf support in persistence examples
+# PR #809 merged · Protobuf in persistence examples
 
 ## Observation
 
-Update protobuf support in persistence examples. Merged into dev on 2023-02-21. Related issue #808.
+The PR to update protobuf support in persistence examples merged into dev on February 21, 2023. GitHub linked the PR to issue #808.
 
 - Status: merged
 - Created at: 2023-02-20T14:05:41Z

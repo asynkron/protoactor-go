@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Reduce topology member logging. Merged into dev on 2025-08-13.",
-  "title": "PR #1194 · Reduce topology member logging"
+  "summary": "The PR to reduce logging about members of the cluster topology merged into dev on August 13, 2025.",
+  "title": "PR #1194 merged · Less logging about topology changes"
 }

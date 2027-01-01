@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a panic in SliceMap.GetBucket on 32-bit systems when converting a hash to an integer produced a negative bucket index. Closed on 2026-12-23. Related PR #1357 merged.",
-  "title": "Issue #755 · Negative SliceMap bucket index on 32-bit Go"
+  "summary": "A user reported that converting a hash to an integer could produce a negative bucket index on 32-bit systems. SliceMap.GetBucket then panicked. Closed on 2026-12-23. Related PR #1357 merged.",
+  "title": "Issue #755 · A negative index caused a panic on 32-bit Go"
 }

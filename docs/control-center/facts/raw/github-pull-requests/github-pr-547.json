@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/apimachinery from 0.23.1 to 0.23.2. Merged into dev on 2022-01-20.",
-  "title": "PR #547 · Update k8s.io/apimachinery from 0.23.1 to 0.23.2"
+  "summary": "The update from 0.23.1 to 0.23.2 merged into dev on January 20, 2022.",
+  "title": "PR #547 merged · k8s.io/apimachinery 0.23.2"
 }

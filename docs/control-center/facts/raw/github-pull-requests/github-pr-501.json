@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Expose user message queue count in mailbox. Merged into dev on 2021-08-10.",
-  "title": "PR #501 · Expose user message queue count in mailbox"
+  "summary": "The PR aimed to expose the count of queued user messages in a mailbox. It merged into dev on August 10, 2021.",
+  "title": "PR #501 merged · The number of messages waiting in a mailbox"
 }

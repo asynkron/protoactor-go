@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1330"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1330 · Update performance tracking in the NATS key-value cluster provider"
-summary: "Update performance tracking in the NATS key-value cluster provider. Closed without merging on 2026-08-25. The target branch was dev."
+title: "PR #1330 closed without merging · Tracking performance in the NATS cluster provider"
+summary: "The PR aimed to update performance tracking in the NATS key-value cluster provider. It targeted dev and closed without merging on August 25, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1330"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1330 · 2026 · record 1330", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1330 · Update performance tracking in the NATS key-value cluster provider
+# PR #1330 closed without merging · Tracking performance in the NATS cluster provider
 
 ## Observation
 
-Update performance tracking in the NATS key-value cluster provider. Closed without merging on 2026-08-25. The target branch was dev.
+The PR aimed to update performance tracking in the NATS key-value cluster provider. It targeted dev and closed without merging on August 25, 2026.
 
 - Status: closed_unmerged
 - Created at: 2026-08-25T14:07:02Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Port cluster identity lookup, storage and worker code from .NET. Merged into identity_lookup on 2021-04-30.",
-  "title": "PR #431 · Port cluster identity lookup, storage and worker code from .NET"
+  "summary": "The PR aimed to port the .NET code for cluster identity lookup, storage and workers to Go. It merged into identity_lookup on April 30, 2021.",
+  "title": "PR #431 merged · Cluster identity lookup ported from .NET"
 }

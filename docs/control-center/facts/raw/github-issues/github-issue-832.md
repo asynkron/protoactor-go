@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-832"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #832 · Just curious. When is the Release 1.0?"
-summary: "The question asked when Proto.Actor for Go would reach version 1.0. Closed on 2023-11-18."
+title: "Issue #832 · When would Proto.Actor for Go reach 1.0?"
+summary: "A user asked when to expect the first 1.0 release of Proto.Actor for Go. Closed on 2023-11-18."
 dedupe_key: "asynkron/protoactor-go/github-issues/832"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #832 · 2023 · record 832", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #832 · Just curious. When is the Release 1.0?
+# Issue #832 · When would Proto.Actor for Go reach 1.0?
 
 ## Observation
 
-The question asked when Proto.Actor for Go would reach version 1.0. Closed on 2023-11-18.
+A user asked when to expect the first 1.0 release of Proto.Actor for Go. Closed on 2023-11-18.
 
 - Status: closed
 - State reason: completed

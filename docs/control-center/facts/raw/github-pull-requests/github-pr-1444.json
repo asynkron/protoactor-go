@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document how message envelopes affect priority ordering. Merged into dev on 2026-12-24.",
-  "title": "PR #1444 · Document how message envelopes affect priority ordering"
+  "summary": "The PR to document how message envelopes affect priority ordering merged into dev on December 24, 2026.",
+  "title": "PR #1444 merged · How envelopes affect message priority"
 }

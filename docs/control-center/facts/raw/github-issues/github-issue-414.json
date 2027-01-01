@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request called for replacing remaining references to Tell with Send in code and comments. Closed on 2020-11-08.",
-  "title": "Issue #414 · Remove all left over \"Tell\" code/comments and replace with Send"
+  "summary": "The request covered both calls in the code and references in comments. Closed on 2020-11-08.",
+  "title": "Issue #414 · A request to replace remaining uses of Tell with Send"
 }
