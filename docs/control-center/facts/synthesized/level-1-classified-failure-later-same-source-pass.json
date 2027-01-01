@@ -1,0 +1,40 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-classified-failure-later-same-source-pass",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Quality runs",
+  "title": "A later same-source pass adds evidence without explaining the classified failure",
+  "summary": "Saved main executions 13896 and 13898 at acc014d4a2fb9378794d5e6862da48f71656a29b record a real_verification_failure followed by a passed outcome. The January receipt supplies the previously unknown later same-source pass. Preserve both results: successful execution at that source is now observed, while failure cause and repeatability remain unestablished.",
+  "why": "A reviewer investigating failure 13896 can retain positive evidence at the identical source without requiring a source-change explanation or treating the later pass as an explanation of the failure. The diagnostic question remains what happened in the failed execution.",
+  "how": "Keep execution-addressed results 13896 and 13898 together. Seek attributed gate and failing-test evidence for 13896, and compare suite, configuration and environment evidence for both executions before assessing recurrence. These are proposed checks; no follow-up operation is queued.",
+  "derived_from": ["quality-20261231t204200z", "quality-20270101t030251z"],
+  "comparison": {
+    "collections": [
+      {"fact_id": "quality-20261231t204200z", "observed_at": "2026-12-31T20:42:00.937769052Z", "record_ids": [13862, 13876, 13886, 13896]},
+      {"fact_id": "quality-20270101t030251z", "observed_at": "2027-01-01T03:02:51.238676361Z", "record_ids": [13898, 13902, 13911, 13919, 13928, 13934]}
+    ],
+    "distinct_executions": 10,
+    "quality_outcomes": {"passed": 9, "real_verification_failure": 1},
+    "runs_by_finish": [
+      {"record_id": 13896, "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b", "finished_at": "2026-12-31T20:37:46.776421Z", "duration_ms": 362956, "state": "fail", "quality_outcome": "real_verification_failure", "parser_status": "unknown", "population": "main", "profile": "main-evidence"},
+      {"record_id": 13898, "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b", "finished_at": "2026-12-31T20:44:46.566538Z", "duration_ms": 393049, "state": "pass", "quality_outcome": "passed", "parser_status": "unknown", "population": "main", "profile": "main-evidence"}
+    ],
+    "boundary_accounting": {
+      "repeated_execution_id": 13896,
+      "additional_executions": 0,
+      "excluded_earlier_boundary_id": 13854
+    }
+  },
+  "evidence": [
+    {"label": "Direct level-0 observation", "path": "docs/control-center/facts/raw/quality/quality-20261231t204200z.json"},
+    {"label": "Original December receipt", "path": "docs/control-center/evidence/quality/quality-20261231t204200z.json"},
+    {"label": "Direct level-0 observation", "path": "docs/control-center/facts/raw/quality/quality-20270101t030251z.json"},
+    {"label": "Original January receipt", "path": "docs/control-center/evidence/quality/quality-20270101t030251z.json"},
+    {"label": "Supporting novelty context, not direct lineage", "path": "docs/control-center/facts/synthesized/level-1-quality-outcome-parser-separation.json"},
+    {"label": "Supporting diagnostic context, not direct lineage", "path": "docs/control-center/facts/synthesized/level-2-quality-diagnostic-selection.json"},
+    {"label": "Supporting earlier stability comparison, not direct lineage", "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"}
+  ],
+  "body": "Decision: update the retained diagnostic view of acc014d4a2fb9378794d5e6862da48f71656a29b to include a later successful execution while keeping the classified failure open for explanation. Execution 13896 finished at 2026-12-31T20:37:46.776421Z with state fail and quality_outcome real_verification_failure. Execution 13898 finished later at 2026-12-31T20:44:46.566538Z with state pass and quality_outcome passed at the identical measured revision. Both are population main, profile main-evidence, with parser_status unknown. A source change between measured revisions is therefore unnecessary to account for the existence of these differing recorded outcomes; the receipts do not identify why they differ.\n\nWhat the new evidence settles: level-1-quality-outcome-parser-separation leaves later same-source outcomes outside its selected records unknown. Level-2-quality-diagnostic-selection likewise preserves any separately identified later same-source result without supplying one. The January receipt supplies that exact missing positive observation for the explicitly classified failure, rather than relabeling missing parser detail as an outcome. Its later pass cannot erase failure 13896 or establish zero failing tests. Level-1-main-quality-stability describes an earlier same-source failure/pass sequence whose failed quality outcome was unknown; this comparison adds the distinct later evidence for a real_verification_failure. Novelty is bounded to the synthesis ID/summary inventory at Build base 56712da0de42e5f4a85c94464bda47a58e2ff74c and those three closest bodies, not exhaustive semantic retrieval. No further abstraction is warranted from these inputs.\n\nProvenance and accounting: exactly quality-20261231t204200z and quality-20270101t030251z are distinct observed level-0 direct inputs to this level-1 comparison. Supporting syntheses are citations, not parents. record_id identifies an execution; revision identifies measured code; finished_at is execution finish; observed_at is collection time. The December collection at 2026-12-31T20:42:00.937769052Z predates the later pass's finish; the January collection at 2027-01-01T03:02:51.238676361Z retains it. The two data.runs cohorts contain four and six disjoint executions, ten total, with nine passed outcomes and one real_verification_failure. These totals describe the selected retained cohorts only, not a success-rate estimate or historical census. January retained_main_boundary 13896 repeats the December execution's identity, revision, finish and duration; it adds zero executions and no independent corroboration. December boundary 13854 lies outside the union and is not added. The receipts share one collection process, not independent controlled experiments. comparison preserves collection provenance, selected full execution rows and deduplicated cohort accounting for source inspection.\n\nLimits and next evidence: both receipts use retained three-day queries with limit 50 and has_more false. Their query total_count values describe retained query populations, not additional executions. Both observations have zero parsed_runs and null failed_cases, and both receipts have empty failure_signatures. Missing detail does not rewrite either outcome or prove suite completeness. January's timing sample is bounded, truncated and tied to another execution; it supplies no failing-test attribution for this sequence. The failing tests, cause of 13896, suite/configuration equivalence and environment equivalence remain unknown. Identical source and profile do not establish matching execution conditions, repeatability, a source fix, infrastructure cause, flakiness cause, current defect status, current health or release readiness. Seek attributed evidence for the failed execution and matching execution-condition evidence before deciding whether the result recurs; these requests describe proposed checks only.\n\nOriginal observations, evidence receipts, checkpoints and existing syntheses remain intact. This is a durable diagnostic observation under existing fact rules, with no runtime, collector, policy or Go maintenance changes. The static proof checks adjacent lineage, contained citations, original receipt projections, chronology and boundary accounting. Editorial review owns novelty and uncertainty; ordinary native quality owns lint, all tests and Consul setup. Neither static proof nor this historical pass establishes current candidate acceptance."
+}
