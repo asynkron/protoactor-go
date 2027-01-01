@@ -293,15 +293,15 @@
     },
     {
       "name": "TestKit condition and membership waits",
-      "description": "Wait for observable readiness or a requested member ID, with immediate condition evaluation, timeout defaults, termination precedence and classifiable wrapped context causes.",
+      "description": "Wait for observable readiness or a requested member ID, with immediate condition evaluation, timeout defaults, caller termination precedence even before derived-context propagation and classifiable wrapped context causes.",
       "document": "docs/features/testkit-waits.md",
-      "reviewed_against_source": "2026-12-26",
+      "reviewed_against_source": "2027-01-01",
       "route_scope": "Go library APIs; no HTTP routes",
       "routes": [],
       "code_paths": [
         {
           "path": "testkit/await.go",
-          "description": "Owns synchronous condition polling, context termination precedence, wrapped diagnostics and the blocking Background wrapper."
+          "description": "Owns synchronous condition polling, caller and derived timeout checks before/after evaluation, wrapped diagnostics and the blocking Background wrapper."
         },
         {
           "path": "testkit/cluster_helpers.go",

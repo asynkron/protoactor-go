@@ -838,7 +838,7 @@
           "testkit:go:AwaitConditionAsync:AwaitConditionAsync",
           "testkit:go:ExpectMemberToExist:ExpectMemberToExist"
         ],
-        "failure_behavior": "Observed context cancellation or deadline before or after a predicate takes precedence over success. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
+        "failure_behavior": "Caller or derived timeout context termination observed before or after a predicate takes precedence over success; caller cancellation or deadline wins even before propagation into the derived context. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
         "recovery": "Classify errors with errors.Is, resolve the readiness or membership cause and explicitly start another wait with an appropriate context and timeout. Helpers do not repair readiness or membership.",
         "roles": [
           "test author"
@@ -879,7 +879,7 @@
           ],
           "flow": [
             "Call AwaitCondition with a context, predicate, timeout and optional diagnostic prefix.",
-            "Evaluate immediately unless the derived context is already terminal; recheck termination after evaluation before accepting success.",
+            "Evaluate immediately unless the caller or derived timeout context is already terminal; recheck both after evaluation before accepting success, even before caller termination propagates into the derived context.",
             "If unmatched, wait for the 20ms polling interval or context completion and repeat.",
             "Return nil on an active-context match, otherwise a diagnostic wrapping the terminal cause."
           ],
@@ -889,7 +889,7 @@
             "ExpectMemberToExist delegates with context.Background and a requested-ID predicate; nonpositive membership timeouts default to 10 seconds."
           ],
           "expected_outcome": "Observable readiness or requested-ID presence yields nil; cancellation and deadline failures retain classifiable causes and useful diagnostics.",
-          "failure_behavior": "Observed context cancellation or deadline before or after a predicate takes precedence over success. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
+          "failure_behavior": "Caller or derived timeout context termination observed before or after a predicate takes precedence over success; caller cancellation or deadline wins even before propagation into the derived context. Errors wrap context.Canceled or context.DeadlineExceeded; the first optional message replaces only the diagnostic prefix. A blocked synchronous callback must return before the helper can return.",
           "recovery": "Classify errors with errors.Is, resolve the readiness or membership cause and explicitly start another wait with an appropriate context and timeout. Helpers do not repair readiness or membership.",
           "entry_point_refs": [
             "testkit:go:AwaitCondition:AwaitCondition",
@@ -938,17 +938,10 @@
             },
             {
               "path": "testkit/await_test.go",
-              "name": "TestAwaitConditionCancellationDuringMatch",
+              "name": "TestAwaitConditionTerminalDuringMatch",
               "framework": "go",
               "evidence_type": "direct",
-              "supports": "Cancellation during a true-returning callback takes precedence over success."
-            },
-            {
-              "path": "testkit/await_test.go",
-              "name": "TestAwaitConditionDeadlineDuringMatch",
-              "framework": "go",
-              "evidence_type": "direct",
-              "supports": "A callback waiting for its parent deadline then returning true yields DeadlineExceeded."
+              "supports": "Caller cancellation and deadline during a true-returning callback override success while derived cancellation is explicitly gated, preserving both errors.Is causes and default/custom diagnostic prefixes without a wall-clock deadline."
             },
             {
               "path": "testkit/cluster_helpers_test.go",

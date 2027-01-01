@@ -13,8 +13,10 @@ timeout through classifiable errors.
    `AwaitCondition` with a timeout and optional diagnostic prefix.
 2. An active context permits immediate evaluation. An unmatched condition polls
    with a 20 ms waiting interval, also waking for context completion.
-3. Context termination observed before or after evaluation takes precedence
-   over a matching predicate. Otherwise a match returns nil.
+3. Caller or derived timeout context termination observed before or after
+   evaluation takes precedence over a matching predicate. Caller cancellation
+   or deadline wins even before propagation into the derived context. Otherwise
+   a match returns nil.
 4. Classify failure with `errors.Is(err, context.Canceled)` or
    `errors.Is(err, context.DeadlineExceeded)`. The first optional message replaces
    the diagnostic prefix without losing the cause.
@@ -38,10 +40,14 @@ repair the condition or establish cluster topology consensus.
 ## Evidence
 
 The [feature page](../testkit-waits.md) maps owning source, the three registered
-Go ports and eight exact Go test declarations. The [story manifest](features.json)
+Go ports and seven exact Go test declarations (six condition declarations and
+one member declaration). The [story manifest](features.json)
 records their paths, framework `go`, evidence type `direct` and supported outcomes.
 Condition tests observe readiness, timeout, terminal context and termination
-during a match. The member test observes a controlled ID map and diagnostics.
+during a match. `TestAwaitConditionTerminalDuringMatch` gates derived cancellation
+and observes both caller causes with default/custom diagnostics before propagation,
+without a wall-clock deadline. The member test observes a controlled ID map and
+diagnostics.
 Existing helper-boundary coverage is retained without duplicate tests.
 
 This is inspected source, not an execution receipt. Live cluster convergence,
