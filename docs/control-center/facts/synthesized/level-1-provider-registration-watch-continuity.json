@@ -1,0 +1,102 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-provider-registration-watch-continuity",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 1,
+  "component": "Cluster provider discovery",
+  "title": "Provider registration leaves change watching and watch recovery unverified",
+  "summary": "A Consul report described successful registration with custom client settings while watching for changes failed. A Kubernetes report described immediate watch cancellation and no retry after timeout. Together they motivate separate checks for registration, watch startup and continued delivery after a watch ends.",
+  "why": "An operator checking only registration or initial startup could miss that a provider no longer receives membership changes. The saved reports identify different points where that evidence can stop.",
+  "how": "At a known revision, observe registration and then a membership change through the configured watch. Separately end or time out the watch, observe its replacement, and confirm a subsequent change reaches the provider. Keep configuration and observed results for each stage.",
+  "derived_from": [
+    "github-issue-654",
+    "github-issue-703"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 report 654",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-654.json"
+    },
+    {
+      "label": "Direct level-0 report 703",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-703.json"
+    },
+    {
+      "label": "Shared original receipt, rows 654 and 703",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json"
+    },
+    {
+      "label": "Nearest membership and PubSub readiness conclusion",
+      "path": "docs/control-center/facts/synthesized/level-2-cluster-readiness-evidence.json"
+    },
+    {
+      "label": "Nearest directional delivery and membership recovery conclusion",
+      "path": "docs/control-center/facts/synthesized/level-1-recovery-direction-and-membership.json"
+    },
+    {
+      "label": "Snapshot scope and omitted source material",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "retained_history": {
+    "repository": "asynkron/protoactor-go",
+    "observed_at": "2026-12-24T13:58:42Z",
+    "issues": [
+      {
+        "fact_id": "github-issue-654",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json",
+        "saved_topic": "The report described immediate cancellation of Kubernetes pod watches and a lack of retries after watch timeouts.",
+        "number": 654,
+        "url": "https://github.com/asynkron/protoactor-go/issues/654",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2022-05-26T12:16:26Z",
+        "closure": {
+          "at": "2022-05-26T12:16:26Z",
+          "commit_sha": "a5fc4a99ed82d79247e68e6b2551934bcf38a449",
+          "event_id": 6685196699
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "closing_commit",
+              "referenced_merge_commit",
+              "pr_title"
+            ],
+            "merged_at": "2022-05-26T12:16:24Z",
+            "number": 671,
+            "state": "closed"
+          }
+        ]
+      },
+      {
+        "fact_id": "github-issue-703",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2022-20261224t135842z.json",
+        "saved_topic": "The report described a Consul watch connection failure with custom client settings even though service registration succeeded.",
+        "number": 703,
+        "url": "https://github.com/asynkron/protoactor-go/issues/703",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2022-10-02T14:20:35Z",
+        "closure": {
+          "at": "2022-10-02T14:20:36Z",
+          "commit_sha": null,
+          "event_id": 7502090870
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference",
+              "pr_description"
+            ],
+            "merged_at": "2022-10-02T14:20:35Z",
+            "number": 704,
+            "state": "closed"
+          }
+        ]
+      }
+    ]
+  },
+  "body": "Decision: assess provider discovery over a watch lifecycle rather than treating registration or a started watch as sufficient evidence. The saved Consul #703 topic reports registration succeeding with custom client settings while its watch connection failed. The saved Kubernetes #654 topic reports watches canceled immediately and no retries after watch timeouts. Combining them identifies two distinct unanswered questions after registration: can change observation begin with the intended configuration, and can it resume after the watch ends? A successful initial change observation would answer only the first. These reports motivate that distinction; they do not establish that Consul had the Kubernetes retry problem, that Kubernetes registered successfully in #654, or that both providers shared a cause.\n\nHistorical status provides contrary evidence to a current-defect interpretation. Both issues were closed as completed at the 2026-12-24T13:58:42Z collection horizon. Issue #654 closed on 2022-05-26T12:16:26Z with a recorded closing commit associated with merged PR #671. Issue #703 closed on 2022-10-02T14:20:35Z and references merged PR #704 through a timeline cross-reference and PR description; its closure commit is null. The #703 timeline closure event is one second later than its issue close timestamp, which takes precedence. These different association strengths must remain visible. Neither closure nor a merged association demonstrates runtime repair, a release containing it, or behavior at the current revision.\n\nHierarchy and evidence: exactly github-issue-654 and github-issue-703 are direct observed level-0 inputs. Both come from the same 2022 GitHub receipt and collection horizon; separate issue numbers are not independent experimental corroboration. Behavioral descriptions come from the saved raw observation topics. The receipt supplies structured status and relationship metadata, not issue bodies or reproduction evidence. retained_history preserves those sources separately for deterministic inspection. The snapshot omits issue bodies, comment text, patches and author identities. Configuration details, execution conditions, current reproducibility and implementation mechanics remain unknown.\n\nBounded novelty: at Build base 9fc1ad02eab22afa120ecafb310be2e375ba3ba9, the 79 synthesis titles and the closest cluster-readiness and recovery bodies were inspected. The readiness conclusion separates peer membership acceptance from topic persistence and subscriber progress. The recovery conclusion separates the two message directions from membership acceptance. This synthesis adds the provider watch lifecycle: initial registration, watch establishment under configuration, and resumed change delivery after termination require distinct observations. It does not infer a downstream membership or PubSub failure from either report. This comparison is bounded editorial review, not exhaustive semantic retrieval. No further abstraction level is supported here.\n\nNext discriminating evaluation, proposed only: on a known revision with explicit provider settings and member identities, retain registration results, observe an initial membership change, then end or time out the watch and observe both replacement and a subsequent change. An established watch without post-timeout delivery would leave continuity unanswered even after startup succeeded. No evaluation, collection, runtime repair or follow-up assignment is performed or queued. No current acceptance, test adequacy, common cause, latency threshold or release-readiness conclusion follows. Original facts, receipts and checkpoints remain intact."
+}
