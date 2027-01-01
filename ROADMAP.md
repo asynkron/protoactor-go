@@ -1,6 +1,6 @@
 # Project roadmap
 
-Updated 2026-12-31. This is a dated view of existing Proto.Actor Go work,
+Updated 2027-01-01. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. The baseline task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
@@ -11,9 +11,11 @@ refreshes event assertions, reply metadata, actor-aware analysis, gh1250 and the
 listed unresolved local work. The Dec 29 correction refreshes only fk513, fk515,
 fk516 and gh1250's owning task states. The Dec 30 correction refreshes only fk668,
 fk669, fk649, fk650, fk671 and fk655. The Dec 31 correction refreshes those
-local owners plus fk724 and fk726; other entries retain their dates.
+local owners plus fk724 and fk726. The Jan 1 correction refreshes fk724, fk726,
+fk669, fk649, fk650, fk671 and fk655, and adds the unresolved fk772 owner;
+other entries retain their dates.
 
-## Now — 2026-12-31
+## Now — 2027-01-01
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -23,6 +25,47 @@ Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
 owners remain open in the saved proposal. The dated corrections below record
 completed individual owners without establishing phase completion.
+
+**Local-work status correction — 2027-01-01.** Owning Faktorial `get_task`
+reads on Jan 1 at approximately 05:35 UTC supersede the Dec 31 unresolved
+classification of these owners:
+
+- [Fact synthesis (fk724)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk724)
+  is closed/done, record updated 2026-12-31 04:43:17 UTC, with recorded merge
+  `9df38c7f57d5c98f91f22cba90a8b6efeb384d98`.
+- [Future synchronous PipeTo repair (fk726)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk726)
+  is closed/done, record updated 2026-12-31 05:04:33 UTC, with recorded merge
+  `ee7a4a8e54d00404ce13d64c68a06489396ce177`.
+- [Quality-runs collection (fk650)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk650)
+  is closed/done, record updated 2026-12-31 14:41:27 UTC, with recorded merge
+  `97ce440723b8ae2ed27959cacbdab4b52eb4b0d1`.
+- [Coverage collection (fk671)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk671)
+  is closed/done, record updated 2026-12-31 15:26:01 UTC, with recorded merge
+  `26bab45b0acaafd691f8e1e4b573006388bcff5f`.
+- [Main analysis failure notice (fk669)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk669)
+  is closed, record updated 2026-12-31 13:25:31 UTC. No runtime state is
+  available in this task read; notice closure does not establish Main analysis
+  recovery or current health.
+
+Unresolved local work remains visible through its existing owners:
+
+- [Project-health collection (fk649)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk649)
+  remains open in Build, waiting for retry because unrelated checkout edits
+  are preserved. This lifecycle record does not establish fresh collection results.
+- [Host storage (fk655)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk655)
+  remains open awaiting operator-approved C: cleanup. Its retained Dec 29
+  low-space finding does not establish current free space or a disk-caused failure.
+- [Credential rotation (fk772)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk772)
+  remains open awaiting operator credential rotation and this instance's
+  configured-secret update; completion is not recorded.
+
+Recorded closures and merges correct delivery tracking without claiming fresh
+execution, current release readiness or live provider PR/issue status. The
+Product Info proposal remains at revision 59, version
+`2b0f3d24-32ca-44be-8109-11f612f9c6ea`, confirmed on Jan 1; its overview,
+Phase 1 sequence and Dec 25 cancellation deferral are unchanged. This status
+correction adds no Now/Next commitment or phase completion. The Dec 31 snapshot
+and older corrections remain below as dated history.
 
 **Local-work status correction — 2026-12-31.** Owning Faktorial `get_task`
 reads on Dec 31 at approximately 04:38 UTC supersede the Dec 30 open
