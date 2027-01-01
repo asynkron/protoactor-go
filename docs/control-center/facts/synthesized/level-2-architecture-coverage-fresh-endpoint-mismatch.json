@@ -1,0 +1,708 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-architecture-coverage-fresh-endpoint-mismatch",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "component": "Architecture and test coverage",
+  "title": "Architecture and coverage became fresh at different January revisions",
+  "summary": "The January 1 architecture and coverage reports each match the revision recorded as current when collected, but those revisions differ. In December the two stale reports shared a measured revision. Recovering freshness in both lenses therefore still leaves no common January source for combining the structural findings with file coverage.",
+  "why": "A maintainer checking the earlier actor, cluster or extensions questions cannot treat two fresh same-day reports as a single baseline. The January coverage recovery removes the older stale-coverage limitation, but does not link that coverage to the January architecture source or answer the historical dependency-identity questions.",
+  "how": "Choose the revision and question to reconcile, then obtain architecture identities and complete per-file coverage at that same revision with the coverage-producing execution, suite and environment identified. Preserve the earlier actor intervals and later cluster/extensions interval separately; a fresh endpoint alone does not answer them. This is a proposed check, not a queued collection or assignment.",
+  "derived_from": [
+    "level-1-architecture-freshness-recovery",
+    "level-1-coverage-freshness-recovery-with-persistent-gaps"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-architecture-freshness-recovery.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-freshness-recovery-with-persistent-gaps.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20261231t144214z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/architecture/architecture-20261231t144214z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/architecture/architecture-20270101t122301z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/architecture/architecture-20270101t122301z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Supporting level-0 ancestor",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20270101t152609z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json"
+    },
+    {
+      "label": "Nearby synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-coverage-freshness-separation.json"
+    },
+    {
+      "label": "Nearby synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-component-review-intervals.json"
+    },
+    {
+      "label": "Nearby synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-3-architecture-review-baseline-selection.json"
+    },
+    {
+      "label": "Nearby synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-extensions-review-evidence-boundaries.json"
+    },
+    {
+      "label": "Nearby synthesis inspected; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-4-actor-review-discharge-boundaries.json"
+    }
+  ],
+  "body": "The joint finding is that freshness recovery changes the reason these two lenses cannot yet be joined. December architecture and coverage measured 5fd01e3a5039d92b724607e44c311e68086c3aa6 against recorded current revision 97ce440723b8ae2ed27959cacbdab4b52eb4b0d1; their maps were identical and stale. January architecture measures/current matches 9fc1ad02eab22afa120ecafb310be2e375ba3ba9, while the later January coverage report measures/current matches 1403cc3be190255334eb9f52784b782ccd450471. Both are fresh at collection, yet the measured revisions and map generation times differ. Same date, shared days=30 and two ok states do not establish a common source, equivalent populations or a shared producing execution.\n\nThis updates the scope of architecture-coverage-freshness-separation without rewriting it. That earlier synthesis correctly contrasted fresh January architecture with stale December coverage. The subsequently saved January coverage recovery means that stale coverage is no longer the latest saved limitation; the remaining cross-lens source mismatch is. Neither direct parent alone compares the two January endpoints. The component-interval and baseline-selection syntheses preserve December actor questions across December 28-29 and December 29-31, and the later cluster/extensions question. Unchanged January coupling counts do not identify which dependencies persisted, appeared, disappeared or were replaced, so this newer endpoint is not an answer to those historical questions. The earlier extensions file question also cannot be answered by an architecture score or absence from a shortened coverage ranking.\n\nPositive contrary evidence matters: both roots become nonpartial, scored architecture entries become ok/nonpartial, and January coverage warnings drop to zero. Architecture root score/dependencies/relations remain 93/239/449; actor, cluster and extensions coupling counts likewise match December 31. Root files rise 540 to 553 and scripts files 52 to 65, with scripts still unavailable/partial. Coverage changes from 11892/16330 to 11897/16337 covered/total lines and stays at 1206/1455 functions across 210 reported files. All eight returned file coverage metrics persist, totaling zero covered units out of 120 lines and 16 functions. These improvements and persistent gaps are saved observations, not proof of test adequacy, unchanged identities or runtime correctness.\n\nCompleteness remains lens-specific. Architecture traversal is complete and its 24-entry ranking untruncated in both selected receipts, but both relation pages are incomplete and their 50 returned relations have static support and no observed support. Available snapshot spans do not make those relations runtime observations or establish workload representativeness. Both coverage rankings stop at eight and are truncated, with ranked totals 540 and 555 distinct from 210 reported files. Root nonpartial does not make either relation pagination or the coverage ranking exhaustive. In particular, 553 architecture production_files and 555 coverage ranked units do not prove two uncovered or missing files: their revisions and population definitions differ. Full membership, source contents, coverage execution/suite/environment linkage, causes and current runtime behavior remain unknown.\n\nHierarchy and bounded novelty: exactly architecture-freshness-recovery and coverage-freshness-recovery-with-persistent-gaps are distinct level-1 inputs, promoted once to level 2. They have four distinct raw ancestors listed once; the shared collector infrastructure and repeated citations are not independent corroboration. Supporting nearby syntheses are not extra parents. At task base ad9d2f21e37105332c044798f65a6a2391535a28 the synthesized title/summary inventory, selected parent bodies and nearby component-interval, baseline-selection, extensions and actor-discharge bodies were inspected. A further level-3 restatement of review boundaries adds less than this concrete new distinction between two fresh but unequal January endpoints. Semantic novelty and usefulness remain editorial judgments. No further promotion is supported.\n\nOnly saved sanitized project records are used. Original observations, receipts, checkpoints and existing syntheses remain intact. No Go/API, collector, automation, Canvas, architecture policy or general prevention rule changes are introduced. The proof checks adjacent lineage, resolving citations, original-record preservation and structured receipt comparisons; it cannot establish editorial novelty, a live fact publication, health, release readiness or acceptance. Proof sources may enter future script inventories and cannot explain historical growth. Ordinary native quality owns lint, all tests and necessary Consul setup.",
+  "comparison": {
+    "raw_ancestors": [
+      "architecture-20261231t144214z",
+      "architecture-20270101t122301z",
+      "test-coverage-20261231t144249z",
+      "test-coverage-20270101t152609z"
+    ],
+    "snapshots": [
+      {
+        "fact_id": "architecture-20261231t144214z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20261231t144214z.json",
+        "observed_at": "2026-12-31T14:42:14.5898406Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T13:53:42.962318343Z",
+            "state": "stale"
+          },
+          "sources": [
+            {
+              "source": "Architectural score",
+              "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+              "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+              "generated_at": "2026-12-31T13:53:42.962318343Z",
+              "state": "stale"
+            }
+          ],
+          "snapshot": {
+            "code_revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "mapping_revision": "1755ab521914b3c2e9491f61ae782c2b063c86b3980c6bc2f85f90e6dde850aa:aliases=false",
+            "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+            "generated_at": "2026-12-31T13:53:42.962318343Z",
+            "observed_state": "available",
+            "observed_span_count": 1591
+          },
+          "root_score": 93,
+          "root_metrics": {
+            "cycle_pressure": 0.008403361344537815,
+            "internal_dependencies": 239,
+            "merge_pressure": 0.046218487394957986,
+            "model_relations": 449,
+            "production_files": 540,
+            "tree_excess": 0.03333333333333333
+          },
+          "root_partial": true,
+          "state": "ok",
+          "total": 24,
+          "truncated": false,
+          "warning_count": 0,
+          "traversal_complete": true,
+          "page_complete": false,
+          "edge_groups": [
+            {
+              "edges": 17,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "implements"
+            },
+            {
+              "edges": 10,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "imports"
+            },
+            {
+              "edges": 22,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "unknown"
+            },
+            {
+              "edges": 1,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "uses"
+            }
+          ],
+          "ranked": [
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 81,
+                "merge_pressure": 0.0375,
+                "model_relations": 194,
+                "production_files": 126,
+                "tree_excess": 0
+              },
+              "partial": true,
+              "path": "actor",
+              "score": 97,
+              "state": "stale"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 38,
+                "merge_pressure": 0.02631578947368421,
+                "model_relations": 48,
+                "production_files": 135,
+                "tree_excess": 0
+              },
+              "partial": true,
+              "path": "cluster",
+              "score": 98,
+              "state": "stale"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 1,
+                "merge_pressure": 0,
+                "model_relations": 2,
+                "production_files": 2,
+                "tree_excess": 0
+              },
+              "partial": true,
+              "path": "extensions",
+              "score": 100,
+              "state": "stale"
+            },
+            {
+              "evidence": "no_internal_dependencies",
+              "metrics": {
+                "internal_dependencies": 0,
+                "model_relations": 0,
+                "production_files": 52
+              },
+              "partial": true,
+              "path": "scripts",
+              "score": null,
+              "state": "unavailable"
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "architecture-20270101t122301z",
+        "receipt": "docs/control-center/evidence/architecture/architecture-20270101t122301z.json",
+        "observed_at": "2027-01-01T12:23:01.8272236Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "diagram": {
+            "depth": "1",
+            "exclude_tests": true,
+            "limit": 50
+          },
+          "lens": "architecture",
+          "limit": 50,
+          "tool": "get_project_health",
+          "view": "children"
+        },
+        "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+            "current_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+            "generated_at": "2027-01-01T11:04:09.282245477Z",
+            "state": "ok"
+          },
+          "sources": [
+            {
+              "source": "Architectural score",
+              "revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+              "current_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+              "generated_at": "2027-01-01T11:04:09.282245477Z",
+              "state": "ok"
+            }
+          ],
+          "snapshot": {
+            "code_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+            "mapping_revision": "679acd7f7461becd94c70f3c58d85afba21a1a0720d2a812730c56b0902a7d8e:aliases=false",
+            "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+            "generated_at": "2027-01-01T11:04:09.282245477Z",
+            "observed_state": "available",
+            "observed_span_count": 1629
+          },
+          "root_score": 93,
+          "root_metrics": {
+            "cycle_pressure": 0.008403361344537815,
+            "internal_dependencies": 239,
+            "merge_pressure": 0.046218487394957986,
+            "model_relations": 449,
+            "production_files": 553,
+            "tree_excess": 0.03333333333333333
+          },
+          "root_partial": false,
+          "state": "ok",
+          "total": 24,
+          "truncated": false,
+          "warning_count": 0,
+          "traversal_complete": true,
+          "page_complete": false,
+          "edge_groups": [
+            {
+              "edges": 17,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "implements"
+            },
+            {
+              "edges": 10,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "imports"
+            },
+            {
+              "edges": 22,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "unknown"
+            },
+            {
+              "edges": 1,
+              "has_observation": false,
+              "has_static": true,
+              "relation": "uses"
+            }
+          ],
+          "ranked": [
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 81,
+                "merge_pressure": 0.0375,
+                "model_relations": 194,
+                "production_files": 126,
+                "tree_excess": 0
+              },
+              "partial": false,
+              "path": "actor",
+              "score": 97,
+              "state": "ok"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 38,
+                "merge_pressure": 0.02631578947368421,
+                "model_relations": 48,
+                "production_files": 135,
+                "tree_excess": 0
+              },
+              "partial": false,
+              "path": "cluster",
+              "score": 98,
+              "state": "ok"
+            },
+            {
+              "evidence": "scored",
+              "metrics": {
+                "cycle_pressure": 0,
+                "internal_dependencies": 1,
+                "merge_pressure": 0,
+                "model_relations": 2,
+                "production_files": 2,
+                "tree_excess": 0
+              },
+              "partial": false,
+              "path": "extensions",
+              "score": 100,
+              "state": "ok"
+            },
+            {
+              "evidence": "no_internal_dependencies",
+              "metrics": {
+                "internal_dependencies": 0,
+                "model_relations": 0,
+                "production_files": 65
+              },
+              "partial": true,
+              "path": "scripts",
+              "score": null,
+              "state": "unavailable"
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "test-coverage-20261231t144249z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json",
+        "observed_at": "2026-12-31T14:42:49.0034532Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T13:53:42.962318343Z",
+            "state": "stale"
+          },
+          "source": {
+            "source": "Merged coverage",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T14:07:18Z",
+            "state": "stale"
+          },
+          "metrics": {
+            "functions_covered": 1206,
+            "functions_total": 1455,
+            "lines_covered": 11892,
+            "lines_total": 16330,
+            "reported_files": 210
+          },
+          "root_score": 72.82302510716472,
+          "root_partial": true,
+          "total": 540,
+          "truncated": true,
+          "warning_count": 1,
+          "ranked": [
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 7,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "actor/middleware/logging.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 32,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/clusterproviders/zk/singleton.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 16,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/grain_context.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/member_status.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 11,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/member_status_events.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 28,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cmd/benchmark-observation/main.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cmd/protoactor-analyzer/main.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 20,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "internal/core/debug.go",
+              "score": 0,
+              "state": "stale"
+            }
+          ]
+        }
+      },
+      {
+        "fact_id": "test-coverage-20270101t152609z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json",
+        "observed_at": "2027-01-01T15:26:09.4489192Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "generated_at": "2027-01-01T14:11:51.975256137Z",
+            "state": "ok"
+          },
+          "source": {
+            "source": "Merged coverage",
+            "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "generated_at": "2027-01-01T14:23:18Z",
+            "state": "ok"
+          },
+          "metrics": {
+            "functions_covered": 1206,
+            "functions_total": 1455,
+            "lines_covered": 11897,
+            "lines_total": 16337,
+            "reported_files": 210
+          },
+          "root_score": 72.82242761828977,
+          "root_partial": false,
+          "total": 555,
+          "truncated": true,
+          "warning_count": 0,
+          "ranked": [
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 7,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "actor/middleware/logging.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 32,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/clusterproviders/zk/singleton.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 16,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/grain_context.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 11,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status_events.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 28,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/benchmark-observation/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/protoactor-analyzer/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 20,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "internal/core/debug.go",
+              "score": 0,
+              "state": "ok"
+            }
+          ]
+        }
+      }
+    ],
+    "alignment": {
+      "december_maps_equal": true,
+      "december_measured_revisions_equal": true,
+      "january_both_source_aligned": true,
+      "january_measured_revisions_equal": false,
+      "january_architecture_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+      "january_coverage_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+      "coverage_execution_linkage": "unknown",
+      "full_cross_lens_membership": "unknown",
+      "historical_dependency_identities": "unknown"
+    },
+    "architecture_delta": {
+      "production_files": 13,
+      "scripts_production_files": 13,
+      "internal_dependencies": 0,
+      "model_relations": 0
+    },
+    "coverage_delta": {
+      "lines_covered": 5,
+      "lines_total": 7,
+      "functions_covered": 0,
+      "functions_total": 0,
+      "reported_files": 0
+    },
+    "january_returned_coverage_totals": {
+      "lines_covered": 0,
+      "lines_total": 120,
+      "functions_covered": 0,
+      "functions_total": 16,
+      "reported_files": 8
+    }
+  }
+}

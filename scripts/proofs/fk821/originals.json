@@ -1,0 +1,1186 @@
+{
+  "docs/control-center/facts/raw/architecture/architecture-20261231t144214z.json": {
+    "component": "Architecture",
+    "evidence": [
+      {
+        "label": "Architecture · 2026-12-31T14:42:14.5898406Z",
+        "path": "docs/control-center/evidence/architecture/architecture-20261231t144214z.json"
+      }
+    ],
+    "id": "architecture-20261231t144214z",
+    "kind": "observation",
+    "level": 0,
+    "observation": {
+      "cycle_pressure": 0.008403361344537815,
+      "internal_dependencies": 239,
+      "model_relations": 449,
+      "observed_at": "2026-12-31T14:42:14.5898406Z",
+      "observed_edges": 0,
+      "production_files": 540,
+      "returned_edges": 50,
+      "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+      "score": 93,
+      "static_edges": 50
+    },
+    "schema_version": "fact.v2",
+    "source_type": "architecture",
+    "state": "observed",
+    "summary": "Architecture health scored 93.0. The first 50 relations included 50 with static support and 0 observed.",
+    "title": "Architecture · 2026-12-31 14:42 UTC"
+  },
+  "docs/control-center/evidence/architecture/architecture-20261231t144214z.json": {
+    "data": {
+      "edge_groups": [
+        {
+          "edges": 17,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "implements"
+        },
+        {
+          "edges": 10,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "imports"
+        },
+        {
+          "edges": 22,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "unknown"
+        },
+        {
+          "edges": 1,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "uses"
+        }
+      ],
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+        "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+        "generated_at": "2026-12-31T13:53:42.962318343Z",
+        "state": "stale"
+      },
+      "page_complete": false,
+      "ranked": [
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 81,
+            "merge_pressure": 0.0375,
+            "model_relations": 194,
+            "production_files": 126,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "actor",
+          "score": 97,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 38,
+            "merge_pressure": 0.02631578947368421,
+            "model_relations": 48,
+            "production_files": 135,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "cluster",
+          "score": 98,
+          "state": "stale"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 5
+          },
+          "partial": true,
+          "path": "cmd",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 1,
+            "production_files": 2,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "ctxext",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 5
+          },
+          "partial": true,
+          "path": "eventstream",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0.3333333333333333,
+            "internal_dependencies": 6,
+            "merge_pressure": 0.16666666666666666,
+            "model_relations": 6,
+            "production_files": 66,
+            "tree_excess": 0.25
+          },
+          "partial": true,
+          "path": "examples",
+          "score": 52,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 2,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "extensions",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 3,
+            "production_files": 28,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "internal",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "insufficient_components",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 1
+          },
+          "partial": true,
+          "path": "log",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 3
+          },
+          "partial": true,
+          "path": "metrics",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 7,
+            "merge_pressure": 0,
+            "model_relations": 12,
+            "production_files": 15,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "persistence",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 3,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "plugin",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 8
+          },
+          "partial": true,
+          "path": "protobuf",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 4,
+            "merge_pressure": 0,
+            "model_relations": 5,
+            "production_files": 40,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "remote",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 15,
+            "merge_pressure": 0.06666666666666667,
+            "model_relations": 19,
+            "production_files": 19,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "router",
+          "score": 95,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 7,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "scheduler",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 52
+          },
+          "partial": true,
+          "path": "scripts",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 6,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "stream",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 12,
+            "tree_excess": 0
+          },
+          "partial": true,
+          "path": "testkit",
+          "score": 100,
+          "state": "stale"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "Makefile",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "buildall.sh",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "doc.go",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "make.cmd",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "modtidy.sh",
+          "score": null,
+          "state": "unavailable"
+        }
+      ],
+      "root_metrics": {
+        "cycle_pressure": 0.008403361344537815,
+        "internal_dependencies": 239,
+        "merge_pressure": 0.046218487394957986,
+        "model_relations": 449,
+        "production_files": 540,
+        "tree_excess": 0.03333333333333333
+      },
+      "root_partial": true,
+      "root_score": 93,
+      "snapshot": {
+        "code_revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+        "mapping_revision": "1755ab521914b3c2e9491f61ae782c2b063c86b3980c6bc2f85f90e6dde850aa:aliases=false",
+        "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+        "generated_at": "2026-12-31T13:53:42.962318343Z",
+        "observed_state": "available",
+        "observed_span_count": 1591
+      },
+      "sources": [
+        {
+          "source": "Architectural score",
+          "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+          "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+          "generated_at": "2026-12-31T13:53:42.962318343Z",
+          "state": "stale"
+        }
+      ],
+      "state": "ok",
+      "total": 24,
+      "traversal_complete": true,
+      "truncated": false,
+      "warning_count": 0
+    },
+    "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+    "observed_at": "2026-12-31T14:42:14.5898406Z",
+    "query": {
+      "clock": "request UTC",
+      "days": 30,
+      "diagram": {
+        "depth": "1",
+        "exclude_tests": true,
+        "limit": 50
+      },
+      "lens": "architecture",
+      "limit": 50,
+      "tool": "get_project_health",
+      "view": "children"
+    },
+    "schema_version": "architecture.v1",
+    "source": "architecture"
+  },
+  "docs/control-center/facts/raw/architecture/architecture-20270101t122301z.json": {
+    "component": "Architecture",
+    "evidence": [
+      {
+        "label": "Architecture · 2027-01-01T12:23:01.8272236Z",
+        "path": "docs/control-center/evidence/architecture/architecture-20270101t122301z.json"
+      }
+    ],
+    "id": "architecture-20270101t122301z",
+    "kind": "observation",
+    "level": 0,
+    "observation": {
+      "cycle_pressure": 0.008403361344537815,
+      "internal_dependencies": 239,
+      "model_relations": 449,
+      "observed_at": "2027-01-01T12:23:01.8272236Z",
+      "observed_edges": 0,
+      "production_files": 553,
+      "returned_edges": 50,
+      "revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+      "score": 93,
+      "static_edges": 50
+    },
+    "schema_version": "fact.v2",
+    "source_type": "architecture",
+    "state": "observed",
+    "summary": "Architecture health scored 93.0. The first 50 relations included 50 with static support and 0 observed.",
+    "title": "Architecture · 2027-01-01 12:23 UTC"
+  },
+  "docs/control-center/evidence/architecture/architecture-20270101t122301z.json": {
+    "data": {
+      "edge_groups": [
+        {
+          "edges": 17,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "implements"
+        },
+        {
+          "edges": 10,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "imports"
+        },
+        {
+          "edges": 22,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "unknown"
+        },
+        {
+          "edges": 1,
+          "has_observation": false,
+          "has_static": true,
+          "relation": "uses"
+        }
+      ],
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+        "current_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+        "generated_at": "2027-01-01T11:04:09.282245477Z",
+        "state": "ok"
+      },
+      "page_complete": false,
+      "ranked": [
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 81,
+            "merge_pressure": 0.0375,
+            "model_relations": 194,
+            "production_files": 126,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "actor",
+          "score": 97,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 38,
+            "merge_pressure": 0.02631578947368421,
+            "model_relations": 48,
+            "production_files": 135,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "cluster",
+          "score": 98,
+          "state": "ok"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 5
+          },
+          "partial": true,
+          "path": "cmd",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 1,
+            "production_files": 2,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "ctxext",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 5
+          },
+          "partial": true,
+          "path": "eventstream",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0.3333333333333333,
+            "internal_dependencies": 6,
+            "merge_pressure": 0.16666666666666666,
+            "model_relations": 6,
+            "production_files": 66,
+            "tree_excess": 0.25
+          },
+          "partial": false,
+          "path": "examples",
+          "score": 52,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 2,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "extensions",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 3,
+            "production_files": 28,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "internal",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "insufficient_components",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 1
+          },
+          "partial": true,
+          "path": "log",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 3
+          },
+          "partial": true,
+          "path": "metrics",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 7,
+            "merge_pressure": 0,
+            "model_relations": 12,
+            "production_files": 15,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "persistence",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 3,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "plugin",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 8
+          },
+          "partial": true,
+          "path": "protobuf",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 4,
+            "merge_pressure": 0,
+            "model_relations": 5,
+            "production_files": 40,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "remote",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 15,
+            "merge_pressure": 0.06666666666666667,
+            "model_relations": 19,
+            "production_files": 19,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "router",
+          "score": 95,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 1,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 7,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "scheduler",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "no_internal_dependencies",
+          "metrics": {
+            "internal_dependencies": 0,
+            "model_relations": 0,
+            "production_files": 65
+          },
+          "partial": true,
+          "path": "scripts",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 6,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "stream",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "evidence": "scored",
+          "metrics": {
+            "cycle_pressure": 0,
+            "internal_dependencies": 2,
+            "merge_pressure": 0,
+            "model_relations": 2,
+            "production_files": 12,
+            "tree_excess": 0
+          },
+          "partial": false,
+          "path": "testkit",
+          "score": 100,
+          "state": "ok"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "Makefile",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "buildall.sh",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "doc.go",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "make.cmd",
+          "score": null,
+          "state": "unavailable"
+        },
+        {
+          "metrics": {},
+          "partial": true,
+          "path": "modtidy.sh",
+          "score": null,
+          "state": "unavailable"
+        }
+      ],
+      "root_metrics": {
+        "cycle_pressure": 0.008403361344537815,
+        "internal_dependencies": 239,
+        "merge_pressure": 0.046218487394957986,
+        "model_relations": 449,
+        "production_files": 553,
+        "tree_excess": 0.03333333333333333
+      },
+      "root_partial": false,
+      "root_score": 93,
+      "snapshot": {
+        "code_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+        "mapping_revision": "679acd7f7461becd94c70f3c58d85afba21a1a0720d2a812730c56b0902a7d8e:aliases=false",
+        "spec_revision": "3351227865e288f246bfd8bf565ac1f84818a154f1c05dcd80f91571293dcfb8",
+        "generated_at": "2027-01-01T11:04:09.282245477Z",
+        "observed_state": "available",
+        "observed_span_count": 1629
+      },
+      "sources": [
+        {
+          "source": "Architectural score",
+          "revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+          "current_revision": "9fc1ad02eab22afa120ecafb310be2e375ba3ba9",
+          "generated_at": "2027-01-01T11:04:09.282245477Z",
+          "state": "ok"
+        }
+      ],
+      "state": "ok",
+      "total": 24,
+      "traversal_complete": true,
+      "truncated": false,
+      "warning_count": 0
+    },
+    "limitations": "Partial traversal is a lower bound. Static and observed evidence can overlap. Missing observations cannot prove an unused dependency.",
+    "observed_at": "2027-01-01T12:23:01.8272236Z",
+    "query": {
+      "clock": "request UTC",
+      "days": 30,
+      "diagram": {
+        "depth": "1",
+        "exclude_tests": true,
+        "limit": 50
+      },
+      "lens": "architecture",
+      "limit": 50,
+      "tool": "get_project_health",
+      "view": "children"
+    },
+    "schema_version": "architecture.v1",
+    "source": "architecture"
+  },
+  "docs/control-center/facts/raw/test-coverage/test-coverage-20261231t144249z.json": {
+    "component": "Test coverage",
+    "evidence": [
+      {
+        "label": "Test coverage · 2026-12-31T14:42:49.0034532Z",
+        "path": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json"
+      }
+    ],
+    "id": "test-coverage-20261231t144249z",
+    "kind": "observation",
+    "level": 0,
+    "observation": {
+      "functions_percent": 82.89,
+      "lines_percent": 72.82,
+      "measurement_revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+      "observed_at": "2026-12-31T14:42:49.0034532Z",
+      "reported_files": 210
+    },
+    "schema_version": "fact.v2",
+    "source_type": "test-coverage",
+    "state": "observed",
+    "summary": "210 files had merged coverage measurements. 72.82% of 16330 reported lines were covered. 82.89% of 1455 reported functions were covered.",
+    "title": "Test coverage · 2026-12-31 14:42 UTC"
+  },
+  "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json": {
+    "data": {
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+        "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+        "generated_at": "2026-12-31T13:53:42.962318343Z",
+        "state": "stale"
+      },
+      "metrics": {
+        "functions_covered": 1206,
+        "functions_total": 1455,
+        "lines_covered": 11892,
+        "lines_total": 16330,
+        "reported_files": 210
+      },
+      "ranked": [
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 7,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "actor/middleware/logging.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 32,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cluster/clusterproviders/zk/singleton.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 16,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cluster/grain_context.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cluster/member_status.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 11,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cluster/member_status_events.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 28,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cmd/benchmark-observation/main.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "cmd/protoactor-analyzer/main.go",
+          "score": 0,
+          "state": "stale"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 20,
+            "reported_files": 1
+          },
+          "partial": true,
+          "path": "internal/core/debug.go",
+          "score": 0,
+          "state": "stale"
+        }
+      ],
+      "root_partial": true,
+      "root_score": 72.82302510716472,
+      "source": {
+        "source": "Merged coverage",
+        "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+        "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+        "generated_at": "2026-12-31T14:07:18Z",
+        "state": "stale"
+      },
+      "total": 540,
+      "truncated": true,
+      "warning_count": 1
+    },
+    "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+    "observed_at": "2026-12-31T14:42:49.0034532Z",
+    "query": {
+      "clock": "request UTC",
+      "days": 30,
+      "lens": "coverage",
+      "limit": 8,
+      "tool": "get_project_health",
+      "view": "files"
+    },
+    "schema_version": "test-coverage.v1",
+    "source": "test-coverage"
+  },
+  "docs/control-center/facts/raw/test-coverage/test-coverage-20270101t152609z.json": {
+    "component": "Test coverage",
+    "evidence": [
+      {
+        "label": "Test coverage · 2027-01-01T15:26:09.4489192Z",
+        "path": "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json"
+      }
+    ],
+    "id": "test-coverage-20270101t152609z",
+    "kind": "observation",
+    "level": 0,
+    "observation": {
+      "functions_percent": 82.89,
+      "lines_percent": 72.82,
+      "measurement_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+      "observed_at": "2027-01-01T15:26:09.4489192Z",
+      "reported_files": 210
+    },
+    "schema_version": "fact.v2",
+    "source_type": "test-coverage",
+    "state": "observed",
+    "summary": "210 files had merged coverage measurements. 72.82% of 16337 reported lines were covered. 82.89% of 1455 reported functions were covered.",
+    "title": "Test coverage · 2027-01-01 15:26 UTC"
+  },
+  "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json": {
+    "data": {
+      "map": {
+        "source": "CodeGraph repository structure",
+        "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+        "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+        "generated_at": "2027-01-01T14:11:51.975256137Z",
+        "state": "ok"
+      },
+      "metrics": {
+        "functions_covered": 1206,
+        "functions_total": 1455,
+        "lines_covered": 11897,
+        "lines_total": 16337,
+        "reported_files": 210
+      },
+      "ranked": [
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 7,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "actor/middleware/logging.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 32,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/clusterproviders/zk/singleton.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 4,
+            "lines_covered": 0,
+            "lines_total": 16,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/grain_context.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/member_status.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 11,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cluster/member_status_events.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 2,
+            "lines_covered": 0,
+            "lines_total": 28,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cmd/benchmark-observation/main.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 3,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "cmd/protoactor-analyzer/main.go",
+          "score": 0,
+          "state": "ok"
+        },
+        {
+          "metrics": {
+            "functions_covered": 0,
+            "functions_total": 1,
+            "lines_covered": 0,
+            "lines_total": 20,
+            "reported_files": 1
+          },
+          "partial": false,
+          "path": "internal/core/debug.go",
+          "score": 0,
+          "state": "ok"
+        }
+      ],
+      "root_partial": false,
+      "root_score": 72.82242761828977,
+      "source": {
+        "source": "Merged coverage",
+        "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+        "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+        "generated_at": "2027-01-01T14:23:18Z",
+        "state": "ok"
+      },
+      "total": 555,
+      "truncated": true,
+      "warning_count": 0
+    },
+    "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+    "observed_at": "2027-01-01T15:26:09.4489192Z",
+    "query": {
+      "clock": "request UTC",
+      "days": 30,
+      "lens": "coverage",
+      "limit": 8,
+      "tool": "get_project_health",
+      "view": "files"
+    },
+    "schema_version": "test-coverage.v1",
+    "source": "test-coverage"
+  }
+}
