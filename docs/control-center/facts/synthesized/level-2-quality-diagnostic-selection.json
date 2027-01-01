@@ -1,0 +1,209 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-quality-diagnostic-selection",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 2,
+  "title": "Choose the diagnostic question from revision chronology and recorded quality outcome",
+  "summary": "For the saved quality records, source-specific latest/last-pass chronology selects the execution to explain, and its outcome class selects the question. Recover outcome evidence for unavailable execution 13586 despite earlier same-source pass 13578; explain classified failure 13896 despite unknown parser detail. Other-source pass 13587 answers neither question.",
+  "why": "A maintainer deciding what evidence to request can otherwise chase a test failure that was never established, or treat a known failure as merely missing parser output. A last-pass or global-latest shortcut can also select evidence for the wrong execution.",
+  "how": "Locate the requested revision's latest retained execution alongside its last pass. Preserve its recorded outcome, then request attributed outcome evidence for unavailable quality or failure details for a classified failure. Keep the requested execution ID with that question; record any later result separately.",
+  "component": "Quality evidence",
+  "derived_from": [
+    "level-1-quality-evidence-selection",
+    "level-1-quality-outcome-parser-separation"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-evidence-selection.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-outcome-parser-separation.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20261229t054136z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20261229t120606z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20261231t134738z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20261231t134738z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20261231t204200z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20261231t204200z.json"
+    },
+    {
+      "label": "Closest continuity synthesis; novelty context only",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-evidence-continuity.json"
+    }
+  ],
+  "body": "Decision: select the diagnostic question using revision-specific chronology and recorded outcome together. First identify what the latest retained execution at the requested revision actually established, while keeping its last pass visible. Then choose the missing evidence from that execution's outcome class. An unavailable outcome needs outcome recovery; a classified failure needs explanation of the recorded failure. Unknown parser detail does not turn these into the same question. The deliverable is an execution-addressed evidence request, not a single revision status or an acceptance-policy change.\n\nSaved counterexamples: execution 13578 passed at revision 558f4fa8e73a3e7fe34c06e82f283a960e7b60f6, finishing at 2026-12-29T08:50:37.676976Z. Execution 13586 at that same revision finished later, at 2026-12-29T10:15:59.17567Z, with execution state fail and quality_outcome quality_evidence_unavailable. Ask for attributed outcome evidence for 13586 rather than calling it a test failure or selecting only 13578. Pass 13587 finished still later at 2026-12-29T10:33:08.422989Z, but measured 423ffe9ce40637b12c456199b87919e91bc49bb7. Its positive result cannot supply the missing outcome at the requested revision.\n\nIn contrast, execution 13896 at acc014d4a2fb9378794d5e6862da48f71656a29b finished at 2026-12-31T20:37:46.776421Z with state fail and quality_outcome real_verification_failure. Request the attributed failure details for that execution while retaining its explicit historical classification. The selected receipts contain no earlier pass at that revision, so last_pass_id is null within this scope, not a claim that the revision never passed. All four structured example parser statuses are unknown, including the two passes. Parser status therefore cannot select among these outcome classes. The receipts do not identify failing tests or the cause of 13896.\n\nContrary evidence and chronology limits: 13578 and 13587 remain positive observations, and the original receipts retain many other passes. They oppose a blanket failure claim. The four cited data.runs cohorts supply the bounded chronology used by diagnostic_cases; retained_main_boundary entries are links to saved executions, not additional observations to count. Neither the earlier same-source pass nor a pass at another revision answers the later execution's unresolved question. Any separately identified later same-source result would add evidence without rewriting the earlier classification. Outcomes outside these retained cohorts remain unknown.\n\nHierarchy and provenance: exactly level-1-quality-evidence-selection and level-1-quality-outcome-parser-separation are direct inputs, each at level 1. Their four level-0 observation IDs are distinct, but the syntheses share a collection process and boundary references: the December 31 earlier receipt retains 13587 as its boundary, already present in the December 29 later receipt. Additional abstraction and repeated references do not provide independent corroboration. Supporting raw observations, receipts and the continuity synthesis are citations rather than direct parents. record_id identifies an execution; revision identifies measured code; finished_at is execution finish; observed_at is collection time. None substitutes for another.\n\nBounded novelty: the synthesis ID/summary inventory at Build base b27be4a88e3cfe1a89a316cc27e946b50b194d68, both direct parent bodies and level-2-quality-evidence-continuity were reviewed. Evidence-selection chooses latest/last-pass records; outcome-parser-separation distinguishes classifications despite absent detail. Continuity reconciles historical query retention before chronology, including query absence versus retained unavailability. This synthesis adds a joint decision procedure: bind the next evidence request to the revision-selected execution and choose its question by recorded outcome, so preserving chronology alone cannot collapse a classified failure into an evidence gap, and outcome classification alone cannot select an unrelated pass. This is a bounded editorial judgment, not exhaustive semantic retrieval; no further level is manufactured.\n\nRetained-window limits: comparison.cohorts preserves the four original collection times, queries and limitations. All queries cover retained three-day windows with limit 50, two pages, has_more false and zero deferred runs. Query total_count is not an incremental execution count or a census. Complete retained pages do not establish complete history, representative sampling or absence of other executions. Empty failure_signatures, zero parsed_runs and null failed_cases do not establish zero failing tests or complete suites. Timing samples concern complete Go test events in bounded task logs with possible parent/child overlap; no performance conclusion is drawn. Suite/configuration and environment equivalence, current defect status, current health, release readiness and test adequacy are unestablished.\n\nNext checks are proposed only: recover attributed outcome evidence for 13586 and attributed failure details for 13896, preserving their execution IDs, measured revisions and original classifications. These questions are not evidence that a collection, repair or follow-up operation ran or was queued. Original observations, receipts, checkpoints and existing syntheses remain intact. No runtime, collector, Canvas, automation or Go maintenance change is made. The committed static proof checks identity, adjacent lineage, citations, original execution rows and source chronology; shared format validation checks publication fields. Neither establishes editorial novelty, live publication or current acceptance. Ordinary native quality owns repository lint, all tests and required Consul setup.",
+  "comparison": {
+    "cohorts": [
+      {
+        "fact_id": "quality-20261229t054136z",
+        "observed_at": "2026-12-29T05:41:36.141821823Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13518,
+            "overlap_record_id": 13512
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 67
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired."
+      },
+      {
+        "fact_id": "quality-20261229t120606z",
+        "observed_at": "2026-12-29T12:06:06.892856071Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 74
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap."
+      },
+      {
+        "fact_id": "quality-20261231t134738z",
+        "observed_at": "2026-12-31T13:47:38.016139773Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 54
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap."
+      },
+      {
+        "fact_id": "quality-20261231t204200z",
+        "observed_at": "2026-12-31T20:42:00.937769052Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 58
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap."
+      }
+    ],
+    "example_execution_ids": [
+      13578,
+      13586,
+      13587,
+      13896
+    ],
+    "examples": [
+      {
+        "duration_ms": 168841,
+        "finished_at": "2026-12-29T08:50:37.676976Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13578,
+        "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 45755,
+        "finished_at": "2026-12-29T10:15:59.17567Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "quality_evidence_unavailable",
+        "record_id": 13586,
+        "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+        "state": "fail"
+      },
+      {
+        "duration_ms": 341064,
+        "finished_at": "2026-12-29T10:33:08.422989Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13587,
+        "revision": "423ffe9ce40637b12c456199b87919e91bc49bb7",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 362956,
+        "finished_at": "2026-12-31T20:37:46.776421Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "real_verification_failure",
+        "record_id": 13896,
+        "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b",
+        "state": "fail"
+      }
+    ],
+    "diagnostic_cases": [
+      {
+        "revision": "558f4fa8e73a3e7fe34c06e82f283a960e7b60f6",
+        "record_ids_by_finish": [
+          13578,
+          13586
+        ],
+        "latest_execution_id": 13586,
+        "last_pass_id": 13578,
+        "quality_outcome": "quality_evidence_unavailable",
+        "parser_status": "unknown",
+        "next_check": "recover_outcome_evidence"
+      },
+      {
+        "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b",
+        "record_ids_by_finish": [
+          13896
+        ],
+        "latest_execution_id": 13896,
+        "last_pass_id": null,
+        "quality_outcome": "real_verification_failure",
+        "parser_status": "unknown",
+        "next_check": "explain_classified_failure"
+      }
+    ],
+    "other_source_pass_id": 13587
+  }
+}
