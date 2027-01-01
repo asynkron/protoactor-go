@@ -24,6 +24,7 @@ and custom-sender requests.
 `F19` owns [F19-US1](F19-US1.md), generated-ID extension registration and lookup.
 `F20` owns [F20-US1](F20-US1.md), Future completion publication before synchronous pipe delivery.
 `F21` owns [F21-US1](F21-US1.md), shared guardian initialization under competing cold lookups.
+`F22` owns [F22-US1](F22-US1.md), authenticated cluster remoting admission.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -81,6 +82,22 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F22/F22-US1 were allocated on 2027-01-01 after rechecking the current inventory
+and available all-ref feature history; no F22 allocation or removal was found
+in that bounded review. The feature is `background` and the story is `current`.
+`TestClusterRemotingAdmissionProtectsStateAndDelivery` directly observes real
+gRPC rejection without gossip/block/subscription/delivery effects and successful
+authenticated state changes plus topic/direct delivery. Mailbox barriers and
+channels synchronize observations; deadlines bound hangs.
+`TestClusterRequiresAuthenticationBeforeCreatingServices` directly covers early
+failure and startup guards; `TestAuthenticationConfigurationFailsClosed` directly
+covers configuration validation. `TestAuthenticationCannotBeDisabledByChangingConfiguration`
+technically supports credential snapshotting. These are inspected sources, not
+execution receipts. Production security, TLS/mTLS setup, live rotation and
+cross-language execution remain outside mapped evidence. Shared-secret authority,
+plaintext transport defaults and permanent-block recovery limits are explicit
+on the feature page.
 
 F21/F21-US1 were allocated on 2026-12-31 after rechecking the inventory and
 available all-ref documentation history; no F21 allocation or removal was found

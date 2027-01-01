@@ -2191,6 +2191,135 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F22",
+      "document": "docs/features/authenticated-cluster-remoting.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Cluster operators prevent unauthenticated gossip, permanent-block poisoning, subscription changes and PubSub delivery while admitting traffic from holders of the shared credential.",
+        "current_limitations": "Shared-secret possession grants cluster-wide actor messaging authority, not per-member identity or tenant isolation. WithAuthentication does not encrypt transport: use TLS with server verification or an encrypted private network. Standalone remoting may remain unauthenticated on trusted networks. Production deployment, TLS/mTLS setup, rotation execution and external-language interoperability have no mapped execution evidence.",
+        "entry_points": [
+          "remoting:go:WithAuthentication:WithAuthentication",
+          "remoting:go:Config.ValidateAuthentication:Config.ValidateAuthentication",
+          "remoting:go:Remote.AuthenticationEnabled:Remote.AuthenticationEnabled",
+          "cluster-round-robin:go:New:New",
+          "cluster-round-robin:go:Cluster.StartMember:Cluster.StartMember",
+          "cluster-round-robin:go:Cluster.StartClient:Cluster.StartClient",
+          "remoting:go:NewRemote:NewRemote",
+          "remoting:go:Remote.Start:Remote.Start",
+          "remoting:grpc:Receive:/remote.Remoting/Receive"
+        ],
+        "failure_behavior": "Invalid configured secrets panic; cluster construction without valid credentials or with an existing endpoint panics before creating cluster services. Member/client startup rejects a missing, unauthenticated or foreign endpoint. Receive rejects missing, incorrect or duplicate tokens with Unauthenticated before reading the handshake or dispatching batches.",
+        "recovery": "Provision the same independently generated secret on every trusted member and client. Upgrade peers together or isolate legacy peers. Rotate with fresh ActorSystems and drain/stop old endpoints; configuration mutation neither rotates existing credentials nor revokes admitted streams. Investigate previously poisoned topology/permanent blocks separately; authentication does not undo them.",
+        "roles": [
+          "cluster operator",
+          "cluster application developer"
+        ],
+        "runtime_owners": [
+          "remote/authentication.go",
+          "remote/server.go",
+          "remote/endpoint_reader.go",
+          "remote/endpoint_writer.go",
+          "cluster/cluster.go"
+        ],
+        "principal_states": [
+          "Configure a valid shared credential.",
+          "Construct the sole authenticated endpoint before cluster services.",
+          "Admit or reject a Receive stream before handshake and dispatch.",
+          "Drain old endpoints and recreate ActorSystems during rotation."
+        ],
+        "outcome_signals": [
+          "Missing, wrong and duplicate tokens yield Unauthenticated.",
+          "Rejected traffic leaves gossip, permanent blocks and subscriptions unchanged and delivers no PubSub payloads.",
+          "Valid traffic merges gossip, updates subscriptions and completes topic/direct delivery."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F22-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F22-US1",
+          "title": "Reject unauthenticated cluster state changes and delivery",
+          "role": "cluster operator",
+          "action": "Configure a shared remoting secret for every member and client and admit only matching Receive streams.",
+          "benefit": "Prevent unauthenticated peers from changing cluster state or delivering PubSub traffic while trusted peers continue working.",
+          "status": "current",
+          "preconditions": [
+            "Provision the same independently generated 32–4096 printable non-space ASCII character secret on trusted peers; length validation alone does not establish entropy.",
+            "Protect the bearer token with verified TLS or an encrypted private network.",
+            "Let cluster.New create the ActorSystem's sole remoting endpoint."
+          ],
+          "flow": [
+            "Apply remote.WithAuthentication when configuring remoting.",
+            "Construct cluster.New; validate the secret before registering services.",
+            "StartMember or StartClient verifies ownership of the authenticated endpoint.",
+            "Outbound writers attach the endpoint credential to Receive stream metadata.",
+            "Inbound admission requires exactly one matching token before reading handshake, registering the reader or dispatching batches.",
+            "Observe rejected streams leave gossip, block and subscription state unchanged with no PubSub delivery; valid streams can merge state, subscribe and deliver."
+          ],
+          "variants": [
+            "Standalone remoting without WithAuthentication retains trusted-network compatibility.",
+            "Logical senders, request IDs and message headers retain routing semantics and cannot substitute for stream admission."
+          ],
+          "expected_outcome": "Absent, wrong or duplicate tokens produce Unauthenticated and no cluster state/delivery effects; an admitted working batch can merge gossip, affect block/subscription state and deliver topic and direct messages.",
+          "failure_behavior": "Invalid configured secrets panic; cluster construction without valid credentials or with an existing endpoint panics before creating cluster services. Member/client startup rejects a missing, unauthenticated or foreign endpoint. Receive rejects missing, incorrect or duplicate tokens with Unauthenticated before reading the handshake or dispatching batches.",
+          "recovery": "Provision the same independently generated secret on every trusted member and client. Upgrade peers together or isolate legacy peers. Rotate with fresh ActorSystems and drain/stop old endpoints; configuration mutation neither rotates existing credentials nor revokes admitted streams. Investigate previously poisoned topology/permanent blocks separately; authentication does not undo them.",
+          "entry_point_refs": [
+            "remoting:go:WithAuthentication:WithAuthentication",
+            "remoting:go:Config.ValidateAuthentication:Config.ValidateAuthentication",
+            "remoting:go:Remote.AuthenticationEnabled:Remote.AuthenticationEnabled",
+            "cluster-round-robin:go:New:New",
+            "cluster-round-robin:go:Cluster.StartMember:Cluster.StartMember",
+            "cluster-round-robin:go:Cluster.StartClient:Cluster.StartClient",
+            "remoting:go:NewRemote:NewRemote",
+            "remoting:go:Remote.Start:Remote.Start",
+            "remoting:grpc:Receive:/remote.Remoting/Receive"
+          ],
+          "source_anchors": [
+            "remote/authentication.go",
+            "remote/server.go",
+            "remote/endpoint_reader.go",
+            "remote/endpoint_writer.go",
+            "cluster/cluster.go",
+            "docs/security/cluster-remoting.md"
+          ],
+          "test_references": [
+            {
+              "path": "cluster/authentication_test.go",
+              "name": "TestClusterRequiresAuthenticationBeforeCreatingServices",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Observes missing/nil credentials fail before extensions exist, rejects a preexisting standalone endpoint, and guards manually assembled insecure member/client startup. Source inspected; no execution receipt claimed."
+            },
+            {
+              "path": "cluster/authentication_test.go",
+              "name": "TestClusterRemotingAdmissionProtectsStateAndDelivery",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Real gRPC rejects absent/wrong/duplicate tokens, including forged sender/handshake identities, without gossip merge, permanent block, subscription or PubSub delivery effects. Authenticated payloads change state and complete topic/direct delivery; mailbox barriers and channels synchronize observations. Source inspected; no execution receipt claimed."
+            },
+            {
+              "path": "remote/authentication_test.go",
+              "name": "TestAuthenticationConfigurationFailsClosed",
+              "framework": "go",
+              "evidence_type": "direct",
+              "supports": "Observes invalid credential option panics, nil/missing configuration errors and acceptance of a valid-length secret; length does not establish entropy. Source inspected; no execution receipt claimed."
+            },
+            {
+              "path": "remote/authentication_test.go",
+              "name": "TestAuthenticationCannotBeDisabledByChangingConfiguration",
+              "framework": "go",
+              "evidence_type": "technical",
+              "supports": "Clearing the configuration after endpoint construction leaves unauthenticated Receive rejected, supporting snapshotted admission policy. Source inspected; no execution receipt claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

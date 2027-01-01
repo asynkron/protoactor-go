@@ -1628,6 +1628,108 @@
         "path": "actor/root_context.go",
         "symbol": "RootContext.Self"
       }
+    },
+    {
+      "id": "remoting:go:WithAuthentication:WithAuthentication",
+      "protocol": "go",
+      "method": "WithAuthentication",
+      "path": "WithAuthentication",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/authentication.go",
+        "symbol": "WithAuthentication"
+      }
+    },
+    {
+      "id": "remoting:go:Config.ValidateAuthentication:Config.ValidateAuthentication",
+      "protocol": "go",
+      "method": "Config.ValidateAuthentication",
+      "path": "Config.ValidateAuthentication",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/authentication.go",
+        "symbol": "Config.ValidateAuthentication"
+      }
+    },
+    {
+      "id": "remoting:go:Remote.AuthenticationEnabled:Remote.AuthenticationEnabled",
+      "protocol": "go",
+      "method": "Remote.AuthenticationEnabled",
+      "path": "Remote.AuthenticationEnabled",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "remoting"
+      },
+      "source": {
+        "path": "remote/authentication.go",
+        "symbol": "Remote.AuthenticationEnabled"
+      }
+    },
+    {
+      "id": "cluster-round-robin:go:New:New",
+      "protocol": "go",
+      "method": "New",
+      "path": "New",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-round-robin"
+      },
+      "source": {
+        "path": "cluster/cluster.go",
+        "symbol": "New"
+      }
+    },
+    {
+      "id": "cluster-round-robin:go:Cluster.StartMember:Cluster.StartMember",
+      "protocol": "go",
+      "method": "Cluster.StartMember",
+      "path": "Cluster.StartMember",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-round-robin"
+      },
+      "source": {
+        "path": "cluster/cluster.go",
+        "symbol": "Cluster.StartMember"
+      }
+    },
+    {
+      "id": "cluster-round-robin:go:Cluster.StartClient:Cluster.StartClient",
+      "protocol": "go",
+      "method": "Cluster.StartClient",
+      "path": "Cluster.StartClient",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "cluster-round-robin"
+      },
+      "source": {
+        "path": "cluster/cluster.go",
+        "symbol": "Cluster.StartClient"
+      }
     }
   ]
 }

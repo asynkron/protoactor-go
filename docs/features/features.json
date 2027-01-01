@@ -676,6 +676,51 @@
         "actor-runtime:go:RootContext.Self:RootContext.Self",
         "actor-runtime:go:RootContext.SpawnNamed:RootContext.SpawnNamed"
       ]
+    },
+    {
+      "name": "Authenticated cluster remoting",
+      "description": "Require a shared remoting credential before cluster services are created and admit gRPC streams before handshake or message dispatch, preventing unauthenticated topology, subscription and delivery effects while permitting authenticated traffic.",
+      "document": "docs/features/authenticated-cluster-remoting.md",
+      "reviewed_against_source": "2027-01-01",
+      "route_scope": "Go library APIs and bidirectional gRPC Receive; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "remote/authentication.go",
+          "description": "Validates credential shape and enforces exactly one matching incoming token against the endpoint snapshot."
+        },
+        {
+          "path": "remote/server.go",
+          "description": "Owns a single remoting extension per ActorSystem, snapshots credentials and registers the gRPC service at startup."
+        },
+        {
+          "path": "remote/endpoint_reader.go",
+          "description": "Admits streams before reader registration, handshake reads, decoding and dispatch."
+        },
+        {
+          "path": "remote/endpoint_writer.go",
+          "description": "Attaches the endpoint credential to outbound Receive metadata independently of message senders and headers."
+        },
+        {
+          "path": "cluster/cluster.go",
+          "description": "Validates authentication before cluster services exist and guards member/client startup endpoint ownership."
+        }
+      ],
+      "slice_refs": [
+        "remoting",
+        "cluster-round-robin"
+      ],
+      "entry_point_refs": [
+        "remoting:go:WithAuthentication:WithAuthentication",
+        "remoting:go:Config.ValidateAuthentication:Config.ValidateAuthentication",
+        "remoting:go:Remote.AuthenticationEnabled:Remote.AuthenticationEnabled",
+        "cluster-round-robin:go:New:New",
+        "cluster-round-robin:go:Cluster.StartMember:Cluster.StartMember",
+        "cluster-round-robin:go:Cluster.StartClient:Cluster.StartClient",
+        "remoting:go:NewRemote:NewRemote",
+        "remoting:go:Remote.Start:Remote.Start",
+        "remoting:grpc:Receive:/remote.Remoting/Receive"
+      ]
     }
   ]
 }
