@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-946"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #946 · Add README files for example programs"
-summary: "Add README files for example programs. Merged into dev on 2023-11-21."
+title: "PR #946 merged · README files for examples"
+summary: "The PR to add README files for example programs merged into dev on November 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/946"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #946 · 2023 · record 946", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #946 · Add README files for example programs
+# PR #946 merged · README files for examples
 
 ## Observation
 
-Add README files for example programs. Merged into dev on 2023-11-21.
+The PR to add README files for example programs merged into dev on November 21, 2023.
 
 - Status: merged
 - Created at: 2023-11-21T19:07:54Z

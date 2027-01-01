@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Improve cluster startup and logging. Merged into dev on 2021-08-15.",
-  "title": "PR #507 · Improve cluster startup and logging"
+  "summary": "The PR to improve cluster startup and logging merged into dev on August 15, 2021.",
+  "title": "PR #507 merged · Cluster startup and logging"
 }

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described how cluster.Get appeared to ignore a custom member strategy intended to favor local placement. Closed on 2026-01-16.",
-  "title": "Issue #1036 · Custom cluster member strategy ignored during placement"
+  "summary": "A user configured a custom rule to favor the local node. They reported that cluster.Get appeared to ignore the rule when choosing where to place an actor. Closed on 2026-01-16.",
+  "title": "Issue #1036 · Cluster placement seemed to ignore a preference for the local node"
 }

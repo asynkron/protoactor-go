@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the root README and the Hello World example documentation. Merged into dev on 2026-12-23.",
-  "title": "PR #1378 · Update the root README and the Hello World example documentation"
+  "summary": "The PR aimed to update the root README and the Hello World example documentation. It merged into dev on December 23, 2026.",
+  "title": "PR #1378 merged · The README and Hello World instructions"
 }

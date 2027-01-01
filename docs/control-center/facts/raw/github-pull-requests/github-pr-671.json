@@ -34,6 +34,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct Kubernetes watch cancellation, pod patch format and request timeouts. Merged into dev on 2022-05-26. Related issues #652, #653, #654.",
-  "title": "PR #671 · Correct Kubernetes watch cancellation, pod patch format and request timeouts"
+  "summary": "The PR aimed to correct how the provider cancels watches, formats pod patches and times out requests. It merged into dev on May 26, 2022. GitHub linked the PR to issues #652, #653 and #654.",
+  "title": "PR #671 merged · Kubernetes watches, pod updates and timeouts"
 }

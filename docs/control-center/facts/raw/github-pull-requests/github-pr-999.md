@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-999"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #999 · Treat receive timeouts shorter than a millisecond as zero"
-summary: "Treat receive timeouts shorter than a millisecond as zero. Merged into dev on 2023-12-21."
+title: "PR #999 merged · Receive timeouts under one millisecond"
+summary: "The PR to treat receive timeouts shorter than a millisecond as zero merged into dev on December 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/999"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #999 · 2023 · record 999", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #999 · Treat receive timeouts shorter than a millisecond as zero
+# PR #999 merged · Receive timeouts under one millisecond
 
 ## Observation
 
-Treat receive timeouts shorter than a millisecond as zero. Merged into dev on 2023-12-21.
+The PR to treat receive timeouts shorter than a millisecond as zero merged into dev on December 21, 2023.
 
 - Status: merged
 - Created at: 2023-12-21T01:23:10Z

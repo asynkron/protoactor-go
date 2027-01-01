@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct retry counting for cluster requests. Merged into dev on 2023-12-27.",
-  "title": "PR #1005 · Correct retry counting for cluster requests"
+  "summary": "The PR to correct retry counting for cluster requests merged into dev on December 27, 2023.",
+  "title": "PR #1005 merged · How cluster requests count retries"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1440"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1440 · Add TestKit mailbox barriers and user, system and empty-queue assertions"
-summary: "Add TestKit mailbox barriers and user, system and empty-queue assertions. Merged into dev on 2026-12-24."
+title: "PR #1440 merged · TestKit checks for the mailbox queue"
+summary: "The PR aimed to add mailbox barriers and checks for user messages, system messages and empty queues in TestKit. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1440"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1440 · 2026 · record 1440", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1440 · Add TestKit mailbox barriers and user, system and empty-queue assertions
+# PR #1440 merged · TestKit checks for the mailbox queue
 
 ## Observation
 
-Add TestKit mailbox barriers and user, system and empty-queue assertions. Merged into dev on 2026-12-24.
+The PR aimed to add mailbox barriers and checks for user messages, system messages and empty queues in TestKit. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T10:59:23Z

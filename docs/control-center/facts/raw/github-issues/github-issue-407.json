@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for porting ActorSystem from .NET to Go so each system could manage its own actors and process registry. Closed on 2020-11-08. Related PR #412 merged.",
-  "title": "Issue #407 · Port ActorSystem"
+  "summary": "The proposal would bring ActorSystem from .NET to Go so each system could manage its own actors and process registry. Closed on 2020-11-08. Related PR #412 merged.",
+  "title": "Issue #407 · A proposal to give each actor system its own registry"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Ensure gossip topology consensus. Merged into dev on 2025-08-12.",
-  "title": "PR #1160 · Ensure gossip topology consensus"
+  "summary": "The PR aimed to check whether cluster members agree on the topology through gossip. It merged into dev on August 12, 2025.",
+  "title": "PR #1160 merged · A test for agreement on cluster topology"
 }

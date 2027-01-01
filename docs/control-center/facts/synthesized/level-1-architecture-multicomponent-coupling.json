@@ -5,10 +5,10 @@
   "kind": "comparison",
   "level": 1,
   "component": "Architecture",
-  "title": "Scripts-dominated file growth leaves coupling inspection across three components",
-  "summary": "December 29-31 saved architecture receipts report root files 517 to 540 and scripts 31 to 52, alongside dependency/relation increases in actor, cluster and extensions. Cluster files stay 135. Review coupling identities across those three components rather than limiting inspection to actor or choosing it by file growth; stale maps and partial root evidence constrain attribution.",
-  "why": "A maintainer carrying forward the earlier actor-focused inspection would omit two components with reported coupling changes. Selecting library review by reported file growth would instead emphasize scripts, whose reported dependencies and relations stay zero. Neither selection answers this interval's coupling question.",
-  "how": "Reconcile complete dependency/relation additions, removals and replacements for actor, cluster and extensions at both measured code and mapping identities. Separately classify revision-aligned root/scripts file populations. Align fresh measured/current revisions and complete traversal and relation pagination before changing priorities or attributing a defect.",
+  "title": "Actor, cluster and extensions all showed more internal dependencies",
+  "summary": "Between December 29 and 31, 2026, actor showed three more internal dependencies, while cluster and extensions each showed one more. Cluster stayed at 135 files. Both scans used outdated code maps and returned partial results, so the specific dependency changes remain unconfirmed.",
+  "why": "Choosing what to review by file growth would draw attention to scripts, which went from 31 to 52 files but showed zero dependencies in both scans. It would miss the change in cluster entirely.",
+  "how": "Rebuild the code map for each revision and retrieve all pages of connections. Compare dependencies in actor, cluster and extensions to identify additions, removals and replacements, then check the project and scripts file counts separately.",
   "derived_from": [
     "architecture-20261229t164345z",
     "architecture-20261231t144214z"

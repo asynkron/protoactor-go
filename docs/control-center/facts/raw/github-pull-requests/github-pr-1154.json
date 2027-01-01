@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add remote kinds registration tests. Merged into dev on 2025-08-11.",
-  "title": "PR #1154 · Add remote kinds registration tests"
+  "summary": "The PR to add remote kinds registration tests merged into dev on August 11, 2025.",
+  "title": "PR #1154 merged · Tests for registering remote actor kinds"
 }

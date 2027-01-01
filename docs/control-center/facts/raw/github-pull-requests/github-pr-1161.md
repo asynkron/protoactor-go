@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1161"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1161 · Add deduplication context test"
-summary: "Add deduplication context test. Merged into dev on 2025-08-12."
+title: "PR #1161 merged · A test for deduplication"
+summary: "The PR to add deduplication context test merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1161"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1161 · 2025 · record 1161", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1161 · Add deduplication context test
+# PR #1161 merged · A test for deduplication
 
 ## Observation
 
-Add deduplication context test. Merged into dev on 2025-08-12.
+The PR to add deduplication context test merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T10:45:52Z

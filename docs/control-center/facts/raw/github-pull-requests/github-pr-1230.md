@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1230"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1230 · Avoid dead letter send for unknown system messages"
-summary: "Avoid dead letter send for unknown system messages. Merged into dev on 2025-08-25."
+title: "PR #1230 merged · Unknown system messages and dead letters"
+summary: "The PR to avoid dead letter send for unknown system messages merged into dev on August 25, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1230"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1230 · 2025 · record 1230", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1230 · Avoid dead letter send for unknown system messages
+# PR #1230 merged · Unknown system messages and dead letters
 
 ## Observation
 
-Avoid dead letter send for unknown system messages. Merged into dev on 2025-08-25.
+The PR to avoid dead letter send for unknown system messages merged into dev on August 25, 2025.
 
 - Status: merged
 - Created at: 2025-08-25T07:17:27Z

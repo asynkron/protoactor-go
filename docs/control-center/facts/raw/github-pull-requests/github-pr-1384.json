@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Task History evidence for the project. Merged into dev on 2026-12-23.",
-  "title": "PR #1384 · Record Task History evidence for the project"
+  "summary": "The PR added a snapshot of task history to the project’s records. It merged into dev on December 23, 2026.",
+  "title": "PR #1384 merged · Task history for Dec 23, 2026 at 09:41 UTC"
 }

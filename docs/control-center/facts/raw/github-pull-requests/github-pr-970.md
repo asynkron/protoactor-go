@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-970"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #970 · Update Go module files across the example programs"
-summary: "Update Go module files across the example programs. Merged into dev on 2023-11-24."
+title: "PR #970 merged · Go module files for the examples"
+summary: "The PR to update Go module files across the example programs merged into dev on November 24, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/970"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #970 · 2023 · record 970", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #970 · Update Go module files across the example programs
+# PR #970 merged · Go module files for the examples
 
 ## Observation
 
-Update Go module files across the example programs. Merged into dev on 2023-11-24.
+The PR to update Go module files across the example programs merged into dev on November 24, 2023.
 
 - Status: merged
 - Created at: 2023-11-24T15:26:43Z

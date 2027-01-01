@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed using structured log fields in place of messages formatted with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged.",
-  "title": "Issue #1012 · Remove sprintf logging"
+  "summary": "The change would store values as named fields in the log entry instead of combining them into one message with fmt.Sprintf. Closed on 2024-04-06. Related PR #1038 merged.",
+  "title": "Issue #1012 · A contributor proposed recording log values in separate fields"
 }

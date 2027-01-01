@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Check actor meta before cleanup. Merged into dev on 2025-08-13.",
-  "title": "PR #1193 · Check actor meta before cleanup"
+  "summary": "The PR aimed to check actor metadata before the cluster placement actor cleans up. It merged into dev on August 13, 2025.",
+  "title": "PR #1193 merged · Actor metadata checks before cleanup"
 }

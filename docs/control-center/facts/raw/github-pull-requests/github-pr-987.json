@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refresh generated protobuf and grain bindings. Merged into dev on 2023-12-16.",
-  "title": "PR #987 · Refresh generated protobuf and grain bindings"
+  "summary": "The PR to refresh generated protobuf and grain bindings merged into dev on December 16, 2023.",
+  "title": "PR #987 merged · Regenerated protobuf and grain bindings"
 }

@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Preserve query history and source chronology together for quality evidence continuity",
-  "summary": "Missing-query pass 13518 and retained unavailable-quality execution 13586 are different continuity gaps. Carry saved executions forward before selecting latest/last-pass evidence per source, and retain later unknowns alongside historical passes. The two parents share nine executions; their original receipts union to 27, not 36.",
-  "why": "Reading only the newest report loses a recorded pass that disappeared from the query. Showing only successful runs can hide a later run on the same revision whose quality result was unavailable.",
-  "how": "Combine saved runs by execution ID. For each revision, show the latest run alongside its last pass. Check retention for missing records and inspect the execution log when a recorded run lacks a quality result.",
-  "component": "Quality evidence",
+  "title": "A saved quality pass disappeared from a later query",
+  "summary": "Task run 13518 passed on December 28, 2026, but the next query omitted it for unknown reasons. On another revision, run 13578 passed before run 13586 returned no usable quality result. The newest project-wide pass covered different code.",
+  "why": "Relying on the newest query would erase a recorded success. Showing only the last pass for each revision would hide a later gap without establishing whether any tests failed.",
+  "how": "Combine saved runs by execution ID, counting the nine shared runs once for 27 distinct runs. Order each revision’s runs by finish time and show the latest attempt alongside the last pass.",
+  "component": "Test history",
   "derived_from": [
     "level-1-quality-checkpoint-composition",
     "level-1-quality-evidence-selection"

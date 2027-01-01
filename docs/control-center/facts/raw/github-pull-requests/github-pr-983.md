@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-983"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #983 · Build the Go grain generator with protogen to handle imported message types"
-summary: "Build the Go grain generator with protogen to handle imported message types. Merged into dev on 2023-12-16. Related issues #826, #977, #980."
+title: "PR #983 merged · Imported message types in the grain generator"
+summary: "The PR aimed to build the Go grain generator with protogen to handle imported message types. It merged into dev on December 16, 2023. GitHub linked the PR to issues #826, #977 and #980."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/983"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #983 · 2023 · record 983", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #983 · Build the Go grain generator with protogen to handle imported message types
+# PR #983 merged · Imported message types in the grain generator
 
 ## Observation
 
-Build the Go grain generator with protogen to handle imported message types. Merged into dev on 2023-12-16. Related issues #826, #977, #980.
+The PR aimed to build the Go grain generator with protogen to handle imported message types. It merged into dev on December 16, 2023. GitHub linked the PR to issues #826, #977 and #980.
 
 - Status: merged
 - Created at: 2023-12-13T06:14:22Z

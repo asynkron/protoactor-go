@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1393"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1393 · Reject nil JSON messages during remote serialization and type lookup"
-summary: "Reject nil JSON messages during remote serialization and type lookup. Merged into dev on 2026-12-23."
+title: "PR #1393 merged · Nil JSON messages during remote delivery"
+summary: "The PR to reject nil JSON messages during serialization and type lookup merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1393"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1393 · 2026 · record 1393", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1393 · Reject nil JSON messages during remote serialization and type lookup
+# PR #1393 merged · Nil JSON messages during remote delivery
 
 ## Observation
 
-Reject nil JSON messages during remote serialization and type lookup. Merged into dev on 2026-12-23.
+The PR to reject nil JSON messages during serialization and type lookup merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T13:23:46Z

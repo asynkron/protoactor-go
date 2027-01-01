@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Clarify TestConcurrency. Merged into dev on 2025-08-13.",
-  "title": "PR #1191 · Clarify TestConcurrency"
+  "summary": "The PR to clarify what TestConcurrency checks in the router tests merged into dev on August 13, 2025.",
+  "title": "PR #1191 merged · Documentation for router concurrency tests"
 }

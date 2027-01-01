@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1213"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1213 · Add TestKit utilities for actor testing"
-summary: "Add TestKit utilities for actor testing. Merged into dev on 2025-08-21."
+title: "PR #1213 merged · TestKit helpers for actor tests"
+summary: "The PR to add TestKit utilities for actor testing merged into dev on August 21, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1213"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1213 · 2025 · record 1213", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1213 · Add TestKit utilities for actor testing
+# PR #1213 merged · TestKit helpers for actor tests
 
 ## Observation
 
-Add TestKit utilities for actor testing. Merged into dev on 2025-08-21.
+The PR to add TestKit utilities for actor testing merged into dev on August 21, 2025.
 
 - Status: merged
 - Created at: 2025-08-21T17:53:54Z

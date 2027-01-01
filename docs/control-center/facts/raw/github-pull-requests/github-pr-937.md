@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-937"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #937 · Adopt Go structured logging with slog"
-summary: "Adopt Go structured logging with slog. Merged into dev on 2023-11-21."
+title: "PR #937 merged · Structured logging with Go’s slog package"
+summary: "The PR to adopt Go structured logging with slog merged into dev on November 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/937"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #937 · 2023 · record 937", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #937 · Adopt Go structured logging with slog
+# PR #937 merged · Structured logging with Go’s slog package
 
 ## Observation
 
-Adopt Go structured logging with slog. Merged into dev on 2023-11-21.
+The PR to adopt Go structured logging with slog merged into dev on November 21, 2023.
 
 - Status: merged
 - Created at: 2023-11-18T20:31:44Z

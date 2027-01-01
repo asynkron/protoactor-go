@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1049"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1049 · Actor goroutines and Redis operations"
-summary: "The question asked whether each actor ran Receive in a dedicated goroutine and whether it could perform Redis operations there. Closed on 2024-04-12."
+title: "Issue #1049 · Could an actor access Redis inside Receive?"
+summary: "A user asked whether each actor ran Receive in its own goroutine and whether it could run Redis operations there. Closed on 2024-04-12."
 dedupe_key: "asynkron/protoactor-go/github-issues/1049"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1049 · 2024 · record 1049", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1049 · Actor goroutines and Redis operations
+# Issue #1049 · Could an actor access Redis inside Receive?
 
 ## Observation
 
-The question asked whether each actor ran Receive in a dedicated goroutine and whether it could perform Redis operations there. Closed on 2024-04-12.
+A user asked whether each actor ran Receive in its own goroutine and whether it could run Redis operations there. Closed on 2024-04-12.
 
 - Status: closed
 - State reason: completed

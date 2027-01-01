@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Grain code generation and generated runtime contract. Merged into dev on 2026-12-23.",
-  "title": "PR #1371 · Performance audit: Grain code generation and generated runtime contract"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 4 files, including protobuf/protoc-gen-go-grain/PERFORMANCE.md.",
+  "title": "PR #1371 merged · Performance review of grain code generation and generated runtime contract"
 }

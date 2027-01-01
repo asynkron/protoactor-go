@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1047"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1047 · Expand logging for mailbox and remote endpoint processing"
-summary: "Expand logging for mailbox and remote endpoint processing. Merged into dev on 2024-04-05."
+title: "PR #1047 merged · Mailbox and remote endpoint logs"
+summary: "The PR to expand logging for mailbox and remote endpoint processing merged into dev on April 5, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1047"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1047 · 2024 · record 1047", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1047 · Expand logging for mailbox and remote endpoint processing
+# PR #1047 merged · Mailbox and remote endpoint logs
 
 ## Observation
 
-Expand logging for mailbox and remote endpoint processing. Merged into dev on 2024-04-05.
+The PR to expand logging for mailbox and remote endpoint processing merged into dev on April 5, 2024.
 
 - Status: merged
 - Created at: 2024-04-05T20:48:40Z

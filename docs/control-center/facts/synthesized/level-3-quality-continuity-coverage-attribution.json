@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 3,
-  "title": "Preserving a coverage-source pass leaves coverage attribution as a separate evidence obligation",
-  "summary": "Carry the historical coverage-source pass with its saved execution and source-specific chronology, then resolve coverage production and unit changes separately. Query absence and unavailable quality at another source cannot erase that match, while recovering a pass cannot explain a higher coverage ratio. The parents share nine executions; their union remains 27.",
+  "title": "The saved pass and the coverage report share a revision but may come from different runs",
+  "summary": "Run 13535 passed on the revision measured on December 29. The saved records don’t show which run produced the coverage report. Coverage rose from 72.3142% to 72.3224% as the report counted six fewer lines overall and three fewer covered lines.",
   "why": "A newer query can omit an earlier pass. Recovering that result preserves the history of the revision but still leaves the reason for the coverage increase open.",
-  "how": "Track each saved run by execution ID and revision across queries. Separately identify the run that produced each coverage report and compare which lines it counted and exercised.",
-  "component": "Coverage and quality evidence",
+  "how": "Track each saved run by ID and revision across queries, showing the latest attempt beside the last pass. Identify the run behind each coverage report and compare which lines it counted and exercised.",
+  "component": "Tests and coverage",
   "derived_from": [
     "level-2-quality-evidence-continuity",
     "level-2-source-pass-coverage-attribution"

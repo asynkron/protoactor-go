@@ -42,6 +42,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said the grain generator emitted empty artifacts for imported proto files that defined no RPC services. Closed on 2021-08-15. Related PR #504 merged.",
-  "title": "Issue #500 · Proto Grain generator generates code for imported files"
+  "summary": "A user reported that the generator wrote empty output files when an imported protobuf file defined no RPC services. Closed on 2021-08-15. Related PR #504 merged.",
+  "title": "Issue #500 · The grain generator created empty files for some imports"
 }

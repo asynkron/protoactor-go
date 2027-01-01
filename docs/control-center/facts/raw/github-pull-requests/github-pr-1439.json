@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Offer opt-in reply headers while preserving Future.Result payloads. Merged into dev on 2026-12-24.",
-  "title": "PR #1439 · Offer opt-in reply headers while preserving Future.Result payloads"
+  "summary": "The PR to offer opt-in reply headers while preserving Future.Result payloads merged into dev on December 24, 2026.",
+  "title": "PR #1439 merged · Optional reply headers and Future.Result values"
 }

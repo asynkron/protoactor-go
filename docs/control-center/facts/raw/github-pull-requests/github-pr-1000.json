@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct a typo in the actor package documentation. Merged into dev on 2023-12-24.",
-  "title": "PR #1000 · Correct a typo in the actor package documentation"
+  "summary": "The PR to correct a typo in the actor package documentation merged into dev on December 24, 2023.",
+  "title": "PR #1000 merged · An actor documentation typo"
 }

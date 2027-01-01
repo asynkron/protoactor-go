@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust logging in actor throttling, dead letters, cluster placement and PubSub. Merged into dev on 2024-03-31.",
-  "title": "PR #1044 · Adjust logging in actor throttling, dead letters, cluster placement and PubSub"
+  "summary": "The PR aimed to adjust logging in actor throttling, dead letters, cluster placement and PubSub. It merged into dev on March 31, 2024.",
+  "title": "PR #1044 merged · Logs for actor and cluster events"
 }

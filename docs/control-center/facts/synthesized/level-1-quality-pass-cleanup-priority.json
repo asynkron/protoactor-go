@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 1,
-  "title": "Reported quality success does not retire cleanup review priority",
-  "summary": "At revision 84d982f7903e7c9bbb7d0560db3c2112d4580f7e, one retained main quality execution reports a pass while internal/quality/main.go leads the cleanup ranking at 86.01223224149524. The pass is positive execution evidence but does not dismiss the review candidate; partial scoring of 453/549 files (82.5136612022%) neither proves a defect nor authorizes cleanup.",
-  "why": "The quality runner passed a check on the same revision where it topped the cleanup list. A pass says little about maintenance effort, and 96 files had no score to compare against it.",
+  "title": "internal/quality/main.go ranked highest for cleanup despite a passing quality check",
+  "summary": "On December 26, 2026, internal/quality/main.go scored 86.01 and was the only high-priority file among 453 scored files. Another 96 files had no score. Of five passing quality runs, only one used the revision assessed for cleanup.",
+  "why": "The pass says little about maintenance effort. The file had 400 lines of source code, a maximum complexity score of 39 and 20 commits in 30 days, but those figures alone do not establish a defect.",
   "how": "Review the recent changes and most complex branches in internal/quality/main.go for a concrete maintenance problem. Check whether the ranking holds after accounting for the unscored files and measurement warnings.",
   "component": "Quality and cleanup review",
   "derived_from": [

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report questioned whether a reversed nil check in MemberList.memberLeave prevented removal of departing members from their per-kind strategies. Closed on 2023-11-26.",
-  "title": "Issue #708 · Member cannot be removed when member leaved"
+  "summary": "A user asked whether MemberList.memberLeave checked for nil the wrong way around, leaving departed members in the lists used to select nodes for each actor kind. Closed on 2023-11-26.",
+  "title": "Issue #708 · Could a faulty check leave departed nodes eligible for work?"
 }

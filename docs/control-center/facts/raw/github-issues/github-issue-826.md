@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-826"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #826 · protoc-gen-gograinv2 fail to generate complete code if reference an imported message"
-summary: "The report described how protoc-gen-gograinv2 stopped midway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged."
+title: "Issue #826 · An imported Empty parameter left a generated method unfinished"
+summary: "A user reported that protoc-gen-gograinv2 stopped halfway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/826"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #826 · 2023 · record 826", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #826 · protoc-gen-gograinv2 fail to generate complete code if reference an imported message
+# Issue #826 · An imported Empty parameter left a generated method unfinished
 
 ## Observation
 
-The report described how protoc-gen-gograinv2 stopped midway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged.
+A user reported that protoc-gen-gograinv2 stopped halfway through a method signature when the service used an imported google.protobuf.Empty parameter. Closed on 2023-12-16. Related PR #983 merged.
 
 - Status: closed
 - State reason: completed

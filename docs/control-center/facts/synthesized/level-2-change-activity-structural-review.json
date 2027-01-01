@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Lower recorded change activity does not retire a structural review candidate",
-  "summary": "Earlier Git intervals show less recorded churn, while later architecture observations retain actor as an inspection priority. Keep activity and structural review decisions separate: these different windows and measurement populations cannot establish a shared trend, causal relationship or reason to dismiss the actor review candidate.",
-  "why": "A quieter period in Git could lead maintainers to skip reviewing the actor package. The dependency counts rose in later snapshots, outside the period covered by the edit counts.",
-  "how": "Compare edits between the exact revisions used for the architecture snapshots. Trace each added or removed actor dependency to the source and check whether changes in the analysis explain any difference.",
-  "component": "Maintenance review evidence",
+  "title": "Git edits declined before scans reported 13 more actor dependencies",
+  "summary": "Across two Git samples, commits fell from 30 to 16 and changed lines fell from 22,126 to 7,687. Later scans of different revisions showed actor dependencies rising from 64 to 77. The second scan was incomplete, so other packages may also have changed.",
+  "why": "The quieter Git period gives little reason to skip reviewing actor. Its architecture score stayed at 97 even as the reported dependency count rose.",
+  "how": "Compare edits between the exact revisions used for the architecture scans. Repeat the full scans with consistent mapping rules and trace each added or removed actor dependency to the source.",
+  "component": "Code cleanup",
   "derived_from": [
     "level-1-git-change-stabilization-limits",
     "level-1-architecture-growth-concentration"

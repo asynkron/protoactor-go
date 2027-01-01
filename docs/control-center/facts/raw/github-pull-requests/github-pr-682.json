@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Save new values correctly in GossipState.setKey. Merged into dev on 2022-06-16. Related issue #681.",
-  "title": "PR #682 · Save new values correctly in GossipState.setKey"
+  "summary": "The PR to fix how GossipState.setKey stores new values merged into dev on June 16, 2022. GitHub linked the PR to issue #681.",
+  "title": "PR #682 merged · New values in the gossip state"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-542"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #542 · Update k8s.io/api from 0.23.0 to 0.23.1"
-summary: "Update k8s.io/api from 0.23.0 to 0.23.1. Merged into dev on 2021-12-17."
+title: "PR #542 merged · k8s.io/api 0.23.1"
+summary: "The update from 0.23.0 to 0.23.1 merged into dev on December 17, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/542"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #542 · 2021 · record 542", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #542 · Update k8s.io/api from 0.23.0 to 0.23.1
+# PR #542 merged · k8s.io/api 0.23.1
 
 ## Observation
 
-Update k8s.io/api from 0.23.0 to 0.23.1. Merged into dev on 2021-12-17.
+The update from 0.23.0 to 0.23.1 merged into dev on December 17, 2021.
 
 - Status: merged
 - Created at: 2021-12-17T04:15:24Z

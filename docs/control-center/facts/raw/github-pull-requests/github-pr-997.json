@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update build scripts and generated grain code in cluster examples. Merged into dev on 2023-12-20.",
-  "title": "PR #997 · Update build scripts and generated grain code in cluster examples"
+  "summary": "The PR aimed to update build scripts and generated grain code in cluster examples. It merged into dev on December 20, 2023.",
+  "title": "PR #997 merged · Build scripts and grain code for cluster examples"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add condition waiting and cluster helpers to TestKit. Merged into dev on 2025-08-24.",
-  "title": "PR #1217 · Add condition waiting and cluster helpers to TestKit"
+  "summary": "The PR aimed to let TestKit users wait for conditions and work with clusters. It merged into dev on August 24, 2025.",
+  "title": "PR #1217 merged · TestKit helpers for waiting and cluster tests"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1256"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1256 · Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs"
-summary: "Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs. Merged into dev on 2025-10-08."
+title: "PR #1256 merged · Go 1.25.2 and dependency security updates"
+summary: "The PR aimed to upgrade to Go 1.25.2 and update dependencies to address reported vulnerabilities. It merged into dev on October 8, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1256"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1256 · 2025 · record 1256", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1256 · Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs
+# PR #1256 merged · Go 1.25.2 and dependency security updates
 
 ## Observation
 
-Upgrade to Go 1.25.2 and Update Dependencies to Address CVEs. Merged into dev on 2025-10-08.
+The PR aimed to upgrade to Go 1.25.2 and update dependencies to address reported vulnerabilities. It merged into dev on October 8, 2025.
 
 - Status: merged
 - Created at: 2025-10-08T16:13:40Z

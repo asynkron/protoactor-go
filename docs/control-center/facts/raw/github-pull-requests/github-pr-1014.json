@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Recover from non-protobuf messages in remote delivery. Merged into dev on 2024-01-16.",
-  "title": "PR #1014 · Recover from non-protobuf messages in remote delivery"
+  "summary": "The PR to recover from non-protobuf messages in remote delivery merged into dev on January 16, 2024.",
+  "title": "PR #1014 merged · Non-protobuf messages in remote delivery"
 }

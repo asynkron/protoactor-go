@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct the OpenTelemetry custom provider example. Closed without merging on 2025-07-03. The target branch was dev.",
-  "title": "PR #1136 · Correct the OpenTelemetry custom provider example"
+  "summary": "The PR aimed to correct the OpenTelemetry custom provider example. It targeted dev and closed without merging on July 3, 2025.",
+  "title": "PR #1136 closed without merging · The custom OpenTelemetry provider example"
 }

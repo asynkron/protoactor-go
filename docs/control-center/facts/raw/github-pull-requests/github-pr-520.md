@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-520"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #520 · Allow cluster provider loggers to be configured"
-summary: "Allow cluster provider loggers to be configured. Merged into dev on 2021-11-18. Related issue #519."
+title: "PR #520 merged · Configurable logging for cluster providers"
+summary: "The PR to allow cluster provider loggers to be configured merged into dev on November 18, 2021. GitHub linked the PR to issue #519."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/520"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #520 · 2021 · record 520", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #520 · Allow cluster provider loggers to be configured
+# PR #520 merged · Configurable logging for cluster providers
 
 ## Observation
 
-Allow cluster provider loggers to be configured. Merged into dev on 2021-11-18. Related issue #519.
+The PR to allow cluster provider loggers to be configured merged into dev on November 18, 2021. GitHub linked the PR to issue #519.
 
 - Status: merged
 - Created at: 2021-11-18T14:53:12Z

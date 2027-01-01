@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked why protoactor-go depended on the Joyent Triton Go client. Closed on 2020-07-14.",
-  "title": "Issue #373 · Joyent triton dependency"
+  "summary": "A user asked what Proto.Actor used the Joyent Triton Go client for. Closed on 2020-07-14.",
+  "title": "Issue #373 · Why did Proto.Actor Go depend on Joyent Triton?"
 }

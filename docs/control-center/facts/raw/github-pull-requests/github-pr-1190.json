@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Introduce Future interface for protoactor-go. Merged into dev on 2025-08-13.",
-  "title": "PR #1190 · Introduce Future interface for protoactor-go"
+  "summary": "The PR to introduce Future interface for protoactor-go merged into dev on August 13, 2025.",
+  "title": "PR #1190 merged · The Future interface for Proto.Actor Go"
 }

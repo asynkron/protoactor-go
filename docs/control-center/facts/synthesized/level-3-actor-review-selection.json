@@ -4,11 +4,11 @@
     "state":  "synthesized",
     "kind":  "synthesis",
     "level":  3,
-    "title":  "Choosing actor still leaves distinct dependency, maintainability and coverage questions",
-    "summary":  "Actor component selection does not complete review selection: actor_context.go is a cleanup candidate while middleware/logging.go is a separate zero-coverage candidate omitted by both cleanup top tens. Retain a separate answer or unknown for dependency identities, file maintainability and intended contract coverage before retiring the component nomination.",
-    "why":  "A cleanup review focused on actor_context.go could miss gaps in tests for logging behavior. The cleanup rankings also leave open which dependencies changed in the actor package.",
-    "how":  "Compare the actor package’s dependency lists, inspect the reported maintenance burden in actor_context.go, and check which tests exercise the intended behavior of middleware/logging.go. Record each result separately.",
-    "component":  "Actor review selection evidence",
+    "title":  "The actor cleanup lists left out a logging file with zero reported coverage",
+    "summary":  "Two cleanup reports ranked actor/actor_context.go second and then third. Neither top ten included actor/middleware/logging.go, where both coverage reports showed zero coverage for all seven lines and the one function. Separately, architecture scans counted 13 more internal dependencies in actor without identifying which ones changed.",
+    "why":  "Reviewing actor_context.go alone would leave open which dependencies changed and whether existing tests exercise the intended logging behavior. Zero coverage in the measured suite does not establish that more tests are needed.",
+    "how":  "Compare the dependency lists for actor. Inspect where actor_context.go is hard to change, then check whether existing tests verify what callers expect from the logging middleware.",
+    "component":  "Actor code review",
     "derived_from":  [
                          "level-2-maintenance-triage-lenses",
                          "level-2-coverage-cleanup-selection"

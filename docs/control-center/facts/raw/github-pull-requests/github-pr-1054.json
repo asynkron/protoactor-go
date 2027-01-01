@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-chat. Closed without merging on 2024-04-13. The target branch was dev.",
-  "title": "PR #1054 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-chat"
+  "summary": "The update from 1.31.0 to 1.33.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/remote-chat.",
+  "title": "PR #1054 closed without merging · google.golang.org/protobuf 1.33.0 in remote-chat"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add all-for-one supervision tests. Merged into dev on 2025-08-11.",
-  "title": "PR #1157 · Add all-for-one supervision tests"
+  "summary": "The PR to add all-for-one supervision tests merged into dev on August 11, 2025.",
+  "title": "PR #1157 merged · Tests for all-for-one supervision"
 }

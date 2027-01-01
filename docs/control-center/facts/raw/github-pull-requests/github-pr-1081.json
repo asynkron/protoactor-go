@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/prometheus/client_golang from 1.17.0 to 1.19.0. Closed without merging on 2024-05-10. The target branch was dev.",
-  "title": "PR #1081 · Update github.com/prometheus/client_golang from 1.17.0 to 1.19.0"
+  "summary": "The update from 1.17.0 to 1.19.0 targeted dev. The PR closed without merging on May 10, 2024.",
+  "title": "PR #1081 closed without merging · github.com/prometheus/client_golang 1.19.0"
 }

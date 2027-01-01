@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade the OpenTelemetry Go module. Closed without merging on 2023-07-20. The target branch was dev.",
-  "title": "PR #869 · Upgrade the OpenTelemetry Go module"
+  "summary": "The PR aimed to upgrade the OpenTelemetry Go module. It targeted dev and closed without merging on July 20, 2023.",
+  "title": "PR #869 closed without merging · A proposed OpenTelemetry upgrade"
 }

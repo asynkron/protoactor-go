@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-457"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #457 · Revert the change to remote endpoint crash handling"
-summary: "Revert the change to remote endpoint crash handling. Merged into dev on 2021-02-25."
+title: "PR #457 merged · Reversal of the remote endpoint crash fix"
+summary: "The PR aimed to revert the change to how the remote endpoint handled repeated crashes. It merged into dev on February 25, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/457"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #457 · 2021 · record 457", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #457 · Revert the change to remote endpoint crash handling
+# PR #457 merged · Reversal of the remote endpoint crash fix
 
 ## Observation
 
-Revert the change to remote endpoint crash handling. Merged into dev on 2021-02-25.
+The PR aimed to revert the change to how the remote endpoint handled repeated crashes. It merged into dev on February 25, 2021.
 
 - Status: merged
 - Created at: 2021-01-27T08:10:09Z

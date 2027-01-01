@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 3,
-  "title": "Later delivery receipts fill the open cohort outcome gap without supplying closure or efficiency",
-  "summary": "All seven automation children observed open in the December 23 task snapshot join later exact delivery receipts: six merge/quality and one no-change. This task-ID overlap supplies later positive delivery evidence for the previously unfinished cohort, but no closure timestamps, useful acceptance criterion or task-linked effort; it cannot establish eventual closure or efficiency.",
-  "why": "Counting the seven open tasks and their later deliveries separately would count the same work twice. A delivery receipt alone leaves the time to acceptance and effort unknown.",
-  "how": "Match each of the seven task IDs to its later receipt. Check closure time and acceptance criteria for both merged and no-change results, then link the attempts and resources used by each task.",
-  "component": "Automation cohort delivery evidence",
+  "title": "All seven open automation tasks later had recorded outcomes",
+  "summary": "The seven automated tasks listed as open on December 23, 2026 matched later records by task ID. Six had merge and quality records, and one had a decision to leave the code unchanged. The records did not establish whether the tasks closed, whether the results met their goals or how much effort they took.",
+  "why": "Counting the seven open tasks and their later deliveries separately would count the same work twice. Treating them as permanent failures would also overlook the recorded outcomes.",
+  "how": "Check whether and when each task closed and whether its outcome met the task’s goal. Link each task’s attempts and resource use to its accepted result before comparing efficiency.",
+  "component": "Automated tasks",
   "derived_from": [
     "level-2-automation-efficiency-evidence",
     "level-2-delivery-and-verification-populations"

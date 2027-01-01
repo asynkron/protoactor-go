@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-626"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #626 · Port OpenTelemetry Tracing"
-summary: "The proposal suggested using the existing OpenTracing integration as a starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16."
+title: "Issue #626 · Could Go reuse its tracing code for OpenTelemetry?"
+summary: "The proposal would use the existing OpenTracing integration as the starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/626"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #626 · 2022 · record 626", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #626 · Port OpenTelemetry Tracing
+# Issue #626 · Could Go reuse its tracing code for OpenTelemetry?
 
 ## Observation
 
-The proposal suggested using the existing OpenTracing integration as a starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16.
+The proposal would use the existing OpenTracing integration as the starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

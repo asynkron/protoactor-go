@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Read Consul member status from the correct metadata field. Merged into dev on 2020-02-21. Related issue #374.",
-  "title": "PR #375 · Read Consul member status from the correct metadata field"
+  "summary": "The PR aimed to read member status from Consul service metadata instead of node metadata. It merged into dev on February 21, 2020. GitHub linked the PR to issue #374.",
+  "title": "PR #375 merged · Consul member status lookup"
 }

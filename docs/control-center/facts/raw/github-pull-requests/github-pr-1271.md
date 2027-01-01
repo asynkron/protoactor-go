@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1271"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1271 · Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast"
-summary: "Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast. Merged into dev on 2026-01-16."
+title: "PR #1271 merged · golang.org/x/crypto 0.45.0 in cluster-broadcast"
+summary: "The update from 0.42.0 to 0.45.0 merged into dev on January 16, 2026. The change affected /examples/cluster-broadcast."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1271"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1271 · 2026 · record 1271", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1271 · Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast
+# PR #1271 merged · golang.org/x/crypto 0.45.0 in cluster-broadcast
 
 ## Observation
 
-Update golang.org/x/crypto from 0.42.0 to 0.45.0 in /examples/cluster-broadcast. Merged into dev on 2026-01-16.
+The update from 0.42.0 to 0.45.0 merged into dev on January 16, 2026. The change affected /examples/cluster-broadcast.
 
 - Status: merged
 - Created at: 2026-01-03T22:01:46Z

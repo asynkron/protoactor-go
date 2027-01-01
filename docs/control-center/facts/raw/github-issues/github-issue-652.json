@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described repeated Kubernetes member registration failures when the provider used a zero-second timeout to fetch pod information. Closed on 2023-11-18. Related PR #671 merged.",
-  "title": "Issue #652 · K8s Provider uses a context deadline with 0 second timeout"
+  "summary": "A user reported repeated registration failures because the Kubernetes provider allowed no time to fetch pod information. Closed on 2023-11-18. Related PR #671 merged.",
+  "title": "Issue #652 · A zero-second timeout blocked Kubernetes member registration"
 }

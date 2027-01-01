@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the actor and cluster examples’ Go modules for testing. Merged into dev on 2023-11-24.",
-  "title": "PR #968 · Update the actor and cluster examples’ Go modules for testing"
+  "summary": "The PR aimed to update the actor and cluster examples’ Go modules for testing. It merged into dev on November 24, 2023.",
+  "title": "PR #968 merged · Go modules for actor and cluster tests"
 }

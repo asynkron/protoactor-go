@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/trace from 1.36.0 to 1.37.0. Closed without merging on 2025-08-16. The target branch was dev.",
-  "title": "PR #1182 · Update go.opentelemetry.io/otel/trace from 1.36.0 to 1.37.0"
+  "summary": "The update from 1.36.0 to 1.37.0 targeted dev. The PR closed without merging on August 16, 2025.",
+  "title": "PR #1182 closed without merging · go.opentelemetry.io/otel/trace 1.37.0"
 }

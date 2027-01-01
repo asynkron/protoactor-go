@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add reentrant grain calls, generated code and an example. Merged into dev on 2023-12-20. Related issue #994.",
-  "title": "PR #993 · Add reentrant grain calls, generated code and an example"
+  "summary": "The PR to add reentrant grain calls, generated code and an example merged into dev on December 20, 2023. GitHub linked the PR to issue #994.",
+  "title": "PR #993 merged · Reentrant grain calls and an example"
 }

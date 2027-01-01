@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3. Merged into dev on 2023-01-21.",
-  "title": "PR #778 · Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3"
+  "summary": "The update from 1.0.2 to 1.0.3 merged into dev on January 21, 2023.",
+  "title": "PR #778 merged · github.com/go-zookeeper/zk 1.0.3"
 }

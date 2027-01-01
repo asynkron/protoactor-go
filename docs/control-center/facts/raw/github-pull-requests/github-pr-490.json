@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade to etcd/v3. Merged into dev on 2021-08-14.",
-  "title": "PR #490 · Upgrade to etcd/v3"
+  "summary": "The PR to upgrade to etcd/v3 merged into dev on August 14, 2021.",
+  "title": "PR #490 merged · The switch to etcd v3"
 }

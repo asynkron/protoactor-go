@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1151"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1151 · Enable cluster Get test"
-summary: "Enable cluster Get test. Merged into dev on 2025-08-09."
+title: "PR #1151 merged · The cluster Get test"
+summary: "The PR to enable cluster Get test merged into dev on August 9, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1151"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1151 · 2025 · record 1151", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1151 · Enable cluster Get test
+# PR #1151 merged · The cluster Get test
 
 ## Observation
 
-Enable cluster Get test. Merged into dev on 2025-08-09.
+The PR to enable cluster Get test merged into dev on August 9, 2025.
 
 - Status: merged
 - Created at: 2025-08-09T10:14:03Z

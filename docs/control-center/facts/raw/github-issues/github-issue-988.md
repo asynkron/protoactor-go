@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-988"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #988 · Improve code generation"
-summary: "The proposal called for generated grain APIs to omit input parameters and result values represented by google.protobuf.Empty. Closed on 2023-12-24."
+title: "Issue #988 · Could generated grain methods omit empty arguments and results?"
+summary: "The proposal would leave out an argument or return value when its protobuf type is google.protobuf.Empty. Closed on 2023-12-24."
 dedupe_key: "asynkron/protoactor-go/github-issues/988"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #988 · 2023 · record 988", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #988 · Improve code generation
+# Issue #988 · Could generated grain methods omit empty arguments and results?
 
 ## Observation
 
-The proposal called for generated grain APIs to omit input parameters and result values represented by google.protobuf.Empty. Closed on 2023-12-24.
+The proposal would leave out an argument or return value when its protobuf type is google.protobuf.Empty. Closed on 2023-12-24.
 
 - Status: closed
 - State reason: completed

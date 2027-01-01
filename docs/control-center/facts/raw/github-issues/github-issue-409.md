@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-409"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #409 · Port ClusterInit to Go"
-summary: "The proposal called for porting ClusterInit to Go so virtual actors could receive their cluster, identity and kind to load persisted state. Closed on 2022-04-05. Related PR #435 merged."
+title: "Issue #409 · A proposal to give virtual actors their identity at startup"
+summary: "The proposed Go version of ClusterInit would tell a virtual actor its cluster, identity and type so it could load its saved state. Closed on 2022-04-05. Related PR #435 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/409"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #409 · 2020 · record 409", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #409 · Port ClusterInit to Go
+# Issue #409 · A proposal to give virtual actors their identity at startup
 
 ## Observation
 
-The proposal called for porting ClusterInit to Go so virtual actors could receive their cluster, identity and kind to load persisted state. Closed on 2022-04-05. Related PR #435 merged.
+The proposed Go version of ClusterInit would tell a virtual actor its cluster, identity and type so it could load its saved state. Closed on 2022-04-05. Related PR #435 merged.
 
 - Status: closed
 - State reason: completed

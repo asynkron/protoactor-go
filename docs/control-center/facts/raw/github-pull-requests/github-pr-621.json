@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Expand cluster test coverage and update gossip and response handling. Merged into dev on 2022-04-13.",
-  "title": "PR #621 · Expand cluster test coverage and update gossip and response handling"
+  "summary": "The PR aimed to expand cluster test coverage and update gossip and response handling. It merged into dev on April 13, 2022.",
+  "title": "PR #621 merged · Cluster tests, gossip and response handling"
 }

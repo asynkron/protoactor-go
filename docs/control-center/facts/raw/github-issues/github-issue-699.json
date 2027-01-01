@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described active actors missing termination events during a cluster node's graceful shutdown. Closed on 2023-01-23. Related PR #700 merged.",
-  "title": "Issue #699 · Actors not terminated on graceful shutdown"
+  "summary": "A user reported that active actors did not receive termination events when a cluster node shut down gracefully. Closed on 2023-01-23. Related PR #700 merged.",
+  "title": "Issue #699 · Some actors missed termination events during a planned shutdown"
 }

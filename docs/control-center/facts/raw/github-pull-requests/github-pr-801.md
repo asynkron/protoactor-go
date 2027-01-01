@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-801"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #801 · Update go.opentelemetry.io/otel from 1.12.0 to 1.13.0"
-summary: "Update go.opentelemetry.io/otel from 1.12.0 to 1.13.0. Closed without merging on 2023-02-28. The target branch was dev."
+title: "PR #801 closed without merging · go.opentelemetry.io/otel 1.13.0"
+summary: "The update from 1.12.0 to 1.13.0 targeted dev. The PR closed without merging on February 28, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/801"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #801 · 2023 · record 801", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #801 · Update go.opentelemetry.io/otel from 1.12.0 to 1.13.0
+# PR #801 closed without merging · go.opentelemetry.io/otel 1.13.0
 
 ## Observation
 
-Update go.opentelemetry.io/otel from 1.12.0 to 1.13.0. Closed without merging on 2023-02-28. The target branch was dev.
+The update from 1.12.0 to 1.13.0 targeted dev. The PR closed without merging on February 28, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-02-08T04:02:11Z

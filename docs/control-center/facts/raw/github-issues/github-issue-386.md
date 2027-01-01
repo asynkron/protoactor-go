@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-386"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #386 · Sender is lost after PersistReceive"
-summary: "The report said a snapshot request during PersistReceive could clear the sender and send a subsequent reply to dead letters. Closed on 2026-01-16."
+title: "Issue #386 · A snapshot request could leave a reply without a recipient"
+summary: "A user reported that a snapshot request during PersistReceive could clear the sender’s address. The next reply then went to dead letters. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/386"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #386 · 2020 · record 386", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #386 · Sender is lost after PersistReceive
+# Issue #386 · A snapshot request could leave a reply without a recipient
 
 ## Observation
 
-The report said a snapshot request during PersistReceive could clear the sender and send a subsequent reply to dead letters. Closed on 2026-01-16.
+A user reported that a snapshot request during PersistReceive could clear the sender’s address. The next reply then went to dead letters. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

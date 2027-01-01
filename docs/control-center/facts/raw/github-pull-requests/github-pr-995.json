@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle stopping and stopped messages in the gossip actor. Merged into dev on 2023-12-19.",
-  "title": "PR #995 · Handle stopping and stopped messages in the gossip actor"
+  "summary": "The PR aimed to handle both Stopping and Stopped messages in the gossip actor. It merged into dev on December 19, 2023.",
+  "title": "PR #995 merged · Shutdown messages in the gossip actor"
 }

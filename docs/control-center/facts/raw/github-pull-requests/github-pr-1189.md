@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1189"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1189 · Add comments for cluster linting"
-summary: "Add comments for cluster linting. Merged into dev on 2025-08-13."
+title: "PR #1189 merged · Comments in the cluster package"
+summary: "The PR to add comments required by the cluster package’s lint checks merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1189"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1189 · 2025 · record 1189", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1189 · Add comments for cluster linting
+# PR #1189 merged · Comments in the cluster package
 
 ## Observation
 
-Add comments for cluster linting. Merged into dev on 2025-08-13.
+The PR to add comments required by the cluster package’s lint checks merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T06:35:55Z

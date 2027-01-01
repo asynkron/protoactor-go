@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-669"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #669 · branch dev cannot build"
-summary: "The report described a build failure on the dev branch where the protocb persistence provider referenced an undefined cbState identifier. Closed on 2023-01-21."
+title: "Issue #669 · An undefined name in the persistence code broke the dev build"
+summary: "A user reported that the protocb persistence provider referred to cbState, which the compiler could not find. Closed on 2023-01-21."
 dedupe_key: "asynkron/protoactor-go/github-issues/669"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #669 · 2022 · record 669", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #669 · branch dev cannot build
+# Issue #669 · An undefined name in the persistence code broke the dev build
 
 ## Observation
 
-The report described a build failure on the dev branch where the protocb persistence provider referenced an undefined cbState identifier. Closed on 2023-01-21.
+A user reported that the protocb persistence provider referred to cbState, which the compiler could not find. Closed on 2023-01-21.
 
 - Status: closed
 - State reason: completed

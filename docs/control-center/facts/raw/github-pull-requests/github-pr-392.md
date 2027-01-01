@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-392"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #392 · Add UnboundedPriority mailbox type"
-summary: "Add UnboundedPriority mailbox type. Merged into dev on 2020-08-15."
+title: "PR #392 merged · A priority mailbox with no size limit"
+summary: "The PR to add the UnboundedPriority mailbox merged into dev on August 15, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/392"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #392 · 2020 · record 392", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #392 · Add UnboundedPriority mailbox type
+# PR #392 merged · A priority mailbox with no size limit
 
 ## Observation
 
-Add UnboundedPriority mailbox type. Merged into dev on 2020-08-15.
+The PR to add the UnboundedPriority mailbox merged into dev on August 15, 2020.
 
 - Status: merged
 - Created at: 2020-08-15T18:40:14Z

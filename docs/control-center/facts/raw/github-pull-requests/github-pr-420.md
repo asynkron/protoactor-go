@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-420"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #420 · Correct test compilation errors"
-summary: "Correct test compilation errors. Merged into dev on 2020-11-11."
+title: "PR #420 merged · Tests that failed to compile"
+summary: "The PR to correct test compilation errors merged into dev on November 11, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/420"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #420 · 2020 · record 420", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #420 · Correct test compilation errors
+# PR #420 merged · Tests that failed to compile
 
 ## Observation
 
-Correct test compilation errors. Merged into dev on 2020-11-11.
+The PR to correct test compilation errors merged into dev on November 11, 2020.
 
 - Status: merged
 - Created at: 2020-11-09T11:27:02Z

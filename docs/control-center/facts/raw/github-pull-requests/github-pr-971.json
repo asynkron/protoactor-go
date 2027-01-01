@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refresh dependencies across the Go examples. Merged into dev on 2023-11-24.",
-  "title": "PR #971 · Refresh dependencies across the Go examples"
+  "summary": "The PR to refresh dependencies across the Go examples merged into dev on November 24, 2023.",
+  "title": "PR #971 merged · Dependency updates across the Go examples"
 }

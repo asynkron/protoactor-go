@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Remove map iteration order assumptions from remote server tests. Merged into dev on 2020-11-28.",
-  "title": "PR #430 · Remove map iteration order assumptions from remote server tests"
+  "summary": "The PR aimed to remove the assumption that a Go map returns entries in a fixed order. It merged into dev on November 28, 2020.",
+  "title": "PR #430 merged · Remote server tests and map ordering"
 }

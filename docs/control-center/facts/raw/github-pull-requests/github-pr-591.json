@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Roll back OpenTelemetry to 1.5.0 and metric packages to 0.27.0. Merged into dev on 2022-03-29.",
-  "title": "PR #591 · Roll back OpenTelemetry to 1.5.0 and metric packages to 0.27.0"
+  "summary": "The PR aimed to roll back OpenTelemetry to 1.5.0 and metric packages to 0.27.0. It merged into dev on March 29, 2022.",
+  "title": "PR #591 merged · OpenTelemetry version rollback"
 }

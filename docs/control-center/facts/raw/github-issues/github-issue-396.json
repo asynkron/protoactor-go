@@ -48,6 +48,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue proposed using a shared logging library to make log output consistent across cluster providers and other components. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged.",
-  "title": "Issue #396 · log: maybe we need a logging library?"
+  "summary": "The proposal would use one logging library so cluster providers and other components could produce logs in the same format. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged.",
+  "title": "Issue #396 · A proposal for consistent logs across cluster providers"
 }

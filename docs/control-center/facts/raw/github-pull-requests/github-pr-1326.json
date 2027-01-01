@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct a spelling error in the README. Closed without merging on 2026-12-23. The target branch was dev.",
-  "title": "PR #1326 · Correct a spelling error in the README"
+  "summary": "The PR aimed to correct a spelling error in the README. It targeted dev and closed without merging on December 23, 2026.",
+  "title": "PR #1326 closed without merging · A spelling correction in the README"
 }

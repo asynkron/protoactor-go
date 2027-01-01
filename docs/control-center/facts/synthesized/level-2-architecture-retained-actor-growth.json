@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Root count reversal leaves reported actor growth at the three-observation endpoint",
-  "summary": "Across three saved architecture observations, root dependencies/relations finish +3/+18 while actor finishes +13/+28; files finish -57 at root and +1 in actor. The later root contraction does not unwind reported actor growth. Retain the actor inspection candidate until dependency identities and coverage are reconciled.",
-  "why": "Reviewers looking only at the recent drop in project dependencies could overlook the actor package. Its reported count rose from 64 to 77 and stayed there, even as the project total fell.",
+  "title": "Actor dependencies stayed at 77 as the repository total fell",
+  "summary": "Across three scans on December 26 and 27, reported actor dependencies rose from 64 to 77 and stayed there, while the repository total rose from 230 to 243 and fell to 233. Actor also ended with 28 more connections and one more file than it started with. The middle scan was incomplete, and the counts alone cannot show which dependencies remained.",
+  "why": "The repository ended with just three more dependencies overall. Using that figure to set review priorities could obscure the larger change in actor, whose architecture score stayed at 97.",
   "how": "Compare the complete lists of actor dependencies at the first and last revisions using the same mapping rules. Check which differences remain after accounting for changes in the files included.",
   "component": "Architecture",
   "derived_from": [

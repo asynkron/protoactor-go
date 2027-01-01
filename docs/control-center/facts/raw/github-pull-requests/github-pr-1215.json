@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Make remote metrics test deterministic. Merged into dev on 2025-08-21.",
-  "title": "PR #1215 · Make remote metrics test deterministic"
+  "summary": "The PR to make the remote metrics test deterministic merged into dev on August 21, 2025.",
+  "title": "PR #1215 merged · A more predictable remote metrics test"
 }

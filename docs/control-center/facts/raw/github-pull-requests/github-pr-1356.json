@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle remote deliveries wrapped in message envelopes by RootContext middleware. Merged into dev on 2026-12-23. Related issue #1327.",
-  "title": "PR #1356 · Handle remote deliveries wrapped in message envelopes by RootContext middleware"
+  "summary": "The PR to handle remote messages wrapped in envelopes by RootContext middleware merged into dev on December 23, 2026. GitHub linked the PR to issue #1327.",
+  "title": "PR #1356 merged · Delivering messages wrapped by middleware"
 }

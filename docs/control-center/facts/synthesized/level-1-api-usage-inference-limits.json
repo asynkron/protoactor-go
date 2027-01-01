@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Task-heavy API activity cannot establish human adoption or reliability improvement",
-  "summary": "Two disjoint partial-day observations record 15030 and 10183 Faktorial API requests, with 98.948769% and 99.234017% in task and execution APIs. These counts establish observed activity, but unequal windows, unclassified callers and separate partial reliability samples leave human adoption and reliability trends unverified.",
-  "why": "Repeated reads of the same task can generate thousands of requests without showing how many people used Faktorial. The shorter reporting window can also reduce the count, and the separate error sample covers only minutes.",
+  "title": "Task lookups accounted for over 96% of this project’s Faktorial API requests",
+  "summary": "For the Proto.Actor Go project, Faktorial recorded 14,461 task lookups out of 15,030 requests in the first 9 hours and 27 minutes of December 25, 2026 UTC. On December 26 it recorded 9,836 out of 10,183 in about 6 hours and 32 minutes. Both samples included automated calls, so the lower total says little about how many people used Faktorial.",
+  "why": "Repeated task lookups can inflate request counts without adding users. Separate samples covering only minutes recorded one error and then zero, too little to establish a reliability improvement.",
   "how": "Compare equal time windows and count distinct human users separately from automated and diagnostic callers. To compare reliability, count errors and requests from the same workload and sampling window, recording which version served them.",
-  "component": "Product usage evidence",
+  "component": "API usage",
   "derived_from": [
     "usage-20261225t092702z",
     "usage-20261226t063154z"

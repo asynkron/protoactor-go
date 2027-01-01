@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-543"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #543 · Update k8s.io/apimachinery from 0.23.0 to 0.23.1"
-summary: "Update k8s.io/apimachinery from 0.23.0 to 0.23.1. Closed without merging on 2021-12-17. The target branch was dev."
+title: "PR #543 closed without merging · k8s.io/apimachinery 0.23.1"
+summary: "The update from 0.23.0 to 0.23.1 targeted dev. The PR closed without merging on December 17, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/543"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #543 · 2021 · record 543", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #543 · Update k8s.io/apimachinery from 0.23.0 to 0.23.1
+# PR #543 closed without merging · k8s.io/apimachinery 0.23.1
 
 ## Observation
 
-Update k8s.io/apimachinery from 0.23.0 to 0.23.1. Closed without merging on 2021-12-17. The target branch was dev.
+The update from 0.23.0 to 0.23.1 targeted dev. The PR closed without merging on December 17, 2021.
 
 - Status: closed_unmerged
 - Created at: 2021-12-17T04:15:39Z

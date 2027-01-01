@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1. Merged into dev on 2022-02-17.",
-  "title": "PR #568 · Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1"
+  "summary": "The update from 1.4.0 to 1.4.1 merged into dev on February 17, 2022.",
+  "title": "PR #568 merged · go.opentelemetry.io/otel 1.4.1"
 }

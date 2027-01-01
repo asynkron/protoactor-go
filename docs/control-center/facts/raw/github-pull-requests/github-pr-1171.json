@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Instrument remote messaging metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1171 · Instrument remote messaging metrics"
+  "summary": "The PR to instrument remote messaging metrics merged into dev on August 12, 2025.",
+  "title": "PR #1171 merged · Metrics for remote messaging"
 }

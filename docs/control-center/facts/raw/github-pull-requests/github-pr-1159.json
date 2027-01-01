@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add OpenTelemetry middleware for actors. Merged into dev on 2025-08-11.",
-  "title": "PR #1159 · Add OpenTelemetry middleware for actors"
+  "summary": "The PR to add OpenTelemetry middleware for actors merged into dev on August 11, 2025.",
+  "title": "PR #1159 merged · OpenTelemetry middleware for actors"
 }

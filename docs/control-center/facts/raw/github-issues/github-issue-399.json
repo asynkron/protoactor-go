@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked whether RootContext intentionally lacked the AwaitFuture method required by the actor.Context interface. Closed on 2020-10-06.",
-  "title": "Issue #399 · RootContext and actor.Context compatibility"
+  "summary": "A user asked whether the omission was intentional. Without that method, RootContext did not satisfy the actor.Context interface. Closed on 2020-10-06.",
+  "title": "Issue #399 · Why did RootContext lack AwaitFuture?"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1389"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1389 · Address concurrent access to actor.Future results"
-summary: "Address concurrent access to actor.Future results. Merged into dev on 2026-12-23. Related issue #1145."
+title: "PR #1389 merged · Concurrent access to actor.Future results"
+summary: "The PR aimed to address a race between waiting for an actor.Future result and supplying it. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1145."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1389"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1389 · 2026 · record 1389", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1389 · Address concurrent access to actor.Future results
+# PR #1389 merged · Concurrent access to actor.Future results
 
 ## Observation
 
-Address concurrent access to actor.Future results. Merged into dev on 2026-12-23. Related issue #1145.
+The PR aimed to address a race between waiting for an actor.Future result and supplying it. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1145.
 
 - Status: merged
 - Created at: 2026-12-23T13:01:25Z

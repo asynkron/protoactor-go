@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "component": "Extensions review evidence",
-  "title": "Extensions score eligibility and ranking departure leave its file coverage question open",
-  "summary": "The saved December 29-31 records show extensions becoming architecturally scored at 100 while extensions/extensions.go leaves the truncated coverage top eight. Retain the file's coverage question: component score eligibility and ranking departure together supply no later file coverage, even at their shared later measured revision.",
-  "why": "A maintainer deciding whether to retire the earlier extensions/extensions.go coverage question needs file-level contract evidence. Treating the new component score and ranking departure as two confirmations of resolution would discard that question without an answer.",
-  "how": "Check complete per-file coverage and reported-unit membership at aligned source and execution/configuration identities, including extensions/extensions.go's missing later status. Then inspect intended behavior and existing deterministic contract coverage before deciding whether any new test is useful.",
+  "component": "Extension tests",
+  "title": "Coverage remained unknown after extensions/extensions.go dropped from the eight-file list",
+  "summary": "On December 29, extensions/extensions.go showed coverage of 0 of 19 lines and 0 of 4 functions. On December 31 the extensions component scored 100 for architecture, but the shortened coverage list no longer showed that file. Both later reports used an older revision than the one recorded as current.",
+  "why": "The architecture score measures the component's structure. The file could have gained coverage, been removed or simply fallen outside the eight displayed results, so closing its coverage review would be premature.",
+  "how": "Check whether the file appears in complete coverage reports for both measured revisions and the current revision. Compare its covered lines and functions under equivalent test settings, then check which expected behaviors existing tests verify.",
   "derived_from": [
     "level-1-architecture-multicomponent-coupling",
     "level-1-coverage-gains-freshness-and-ranking-turnover"

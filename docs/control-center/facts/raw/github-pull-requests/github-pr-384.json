@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Move example programs to the _examples directory. Merged into dev on 2020-07-29.",
-  "title": "PR #384 · Move example programs to the _examples directory"
+  "summary": "The PR to move example programs to the _examples directory merged into dev on July 29, 2020.",
+  "title": "PR #384 merged · The _examples directory"
 }

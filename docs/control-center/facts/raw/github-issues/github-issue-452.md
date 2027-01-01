@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-452"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #452 · Timer initialization and shadowed state"
-summary: "The report said a local state variable in the timer callback shadowed the shared state and could leave the callback waiting indefinitely for initialization. Closed on 2022-04-05. Related PR #521 merged."
+title: "Issue #452 · A timer callback could wait forever for initialization"
+summary: "The report said the callback checked a local variable with the same name as the shared state. It could miss the update that signaled initialization was complete. Closed on 2022-04-05. Related PR #521 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/452"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #452 · 2021 · record 452", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #452 · Timer initialization and shadowed state
+# Issue #452 · A timer callback could wait forever for initialization
 
 ## Observation
 
-The report said a local state variable in the timer callback shadowed the shared state and could leave the callback waiting indefinitely for initialization. Closed on 2022-04-05. Related PR #521 merged.
+The report said the callback checked a local variable with the same name as the shared state. It could miss the update that signaled initialization was complete. Closed on 2022-04-05. Related PR #521 merged.
 
 - Status: closed
 - State reason: completed

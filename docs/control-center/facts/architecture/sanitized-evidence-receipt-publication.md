@@ -1,4 +1,10 @@
-# Proposal: evaluate shared sanitized evidence receipt publication
+---
+title: "Baseline and profile writers could share code for JSON files and receipts"
+summary: "Both writers save JSON and record the filename, SHA-256 hash, byte count and full evidence in a receipt. Changes to that format need review in two places. The proposal would evaluate a shared helper while keeping each writer’s error reporting and cleanup rules separate."
+component: "Test reports"
+---
+
+# Baseline and profile writers could share code for JSON files and receipts
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `internal/quality`, baseline and profile evidence publication.

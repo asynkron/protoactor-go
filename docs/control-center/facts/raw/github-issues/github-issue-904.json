@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether Proto.Actor for Go was still maintained and stable enough to adopt. Closed on 2023-11-18.",
-  "title": "Issue #904 · Is this project still active?"
+  "summary": "A user wanted to know whether the project was still maintained and whether they could rely on it. Closed on 2023-11-18.",
+  "title": "Issue #904 · Was Proto.Actor for Go stable enough to adopt?"
 }

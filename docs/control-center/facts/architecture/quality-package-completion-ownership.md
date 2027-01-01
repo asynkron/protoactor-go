@@ -1,4 +1,10 @@
-# Proposal: evaluate quality collector package-completion ownership
+---
+title: "The test results collector could handle package completion separately"
+summary: "The collector handles package completion alongside individual test results. A separate helper could check the package’s final status, write diagnostics for unfinished tests and remove the package from tracking. Cleanup would need to preserve the last 16 KiB of emitted diagnostics and the count of omitted bytes across collection calls."
+component: "Test results"
+---
+
+# The test results collector could handle package completion separately
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `internal/quality`, specifically `(*results).collect`.

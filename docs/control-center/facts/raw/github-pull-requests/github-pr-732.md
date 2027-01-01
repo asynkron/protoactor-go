@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-732"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #732 · Update Kubernetes membership monitoring and the sample deployment"
-summary: "Update Kubernetes membership monitoring and the sample deployment. Merged into dev on 2022-10-02."
+title: "PR #732 merged · Kubernetes membership monitoring"
+summary: "The PR to update Kubernetes membership monitoring and the sample deployment merged into dev on October 2, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/732"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #732 · 2022 · record 732", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #732 · Update Kubernetes membership monitoring and the sample deployment
+# PR #732 merged · Kubernetes membership monitoring
 
 ## Observation
 
-Update Kubernetes membership monitoring and the sample deployment. Merged into dev on 2022-10-02.
+The PR to update Kubernetes membership monitoring and the sample deployment merged into dev on October 2, 2022.
 
 - Status: merged
 - Created at: 2022-09-30T13:55:17Z

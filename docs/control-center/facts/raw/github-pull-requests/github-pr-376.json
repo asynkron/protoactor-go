@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Store event stream subscriptions in a concurrent map. Closed without merging on 2022-03-30. The target branch was dev.",
-  "title": "PR #376 · Store event stream subscriptions in a concurrent map"
+  "summary": "The PR aimed to store event stream subscriptions in a concurrent map. It targeted dev and closed without merging on March 30, 2022.",
+  "title": "PR #376 closed without merging · A concurrent map for event subscriptions"
 }

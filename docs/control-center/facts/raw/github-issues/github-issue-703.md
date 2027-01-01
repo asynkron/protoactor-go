@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-703"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #703 · Consul provider fails to watch when a custom config is used for consul client"
-summary: "The report described a Consul watch connection failure with custom client settings even though service registration succeeded. Closed on 2022-10-02. Related PR #704 merged."
+title: "Issue #703 · Consul registration worked but watching for changes failed"
+summary: "A user reported that Consul accepted service registration with custom client settings, but the connection for watching changes failed. Closed on 2022-10-02. Related PR #704 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/703"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #703 · 2022 · record 703", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #703 · Consul provider fails to watch when a custom config is used for consul client
+# Issue #703 · Consul registration worked but watching for changes failed
 
 ## Observation
 
-The report described a Consul watch connection failure with custom client settings even though service registration succeeded. Closed on 2022-10-02. Related PR #704 merged.
+A user reported that Consul accepted service registration with custom client settings, but the connection for watching changes failed. Closed on 2022-10-02. Related PR #704 merged.
 
 - Status: closed
 - State reason: completed

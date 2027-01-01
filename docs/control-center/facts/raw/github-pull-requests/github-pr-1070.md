@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1070"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1070 · Refresh example dependencies and the build script"
-summary: "Refresh example dependencies and the build script. Merged into dev on 2024-04-13."
+title: "PR #1070 merged · Example dependencies and the build script"
+summary: "The PR to refresh example dependencies and the build script merged into dev on April 13, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1070"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1070 · 2024 · record 1070", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1070 · Refresh example dependencies and the build script
+# PR #1070 merged · Example dependencies and the build script
 
 ## Observation
 
-Refresh example dependencies and the build script. Merged into dev on 2024-04-13.
+The PR to refresh example dependencies and the build script merged into dev on April 13, 2024.
 
 - Status: merged
 - Created at: 2024-04-13T04:11:15Z

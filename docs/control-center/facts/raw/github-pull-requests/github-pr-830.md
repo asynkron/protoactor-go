@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-830"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #830 · Preserve the onInit callback when cloning actor Props"
-summary: "Preserve the onInit callback when cloning actor Props. Merged into dev on 2023-03-22. Related issue #829."
+title: "PR #830 merged · The onInit callback in cloned actor settings"
+summary: "The PR to keep the onInit callback when copying actor Props merged into dev on March 22, 2023. GitHub linked the PR to issue #829."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/830"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #830 · 2023 · record 830", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #830 · Preserve the onInit callback when cloning actor Props
+# PR #830 merged · The onInit callback in cloned actor settings
 
 ## Observation
 
-Preserve the onInit callback when cloning actor Props. Merged into dev on 2023-03-22. Related issue #829.
+The PR to keep the onInit callback when copying actor Props merged into dev on March 22, 2023. GitHub linked the PR to issue #829.
 
 - Status: merged
 - Created at: 2023-03-22T02:01:23Z

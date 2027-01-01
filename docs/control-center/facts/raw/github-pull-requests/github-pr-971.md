@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-971"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #971 · Refresh dependencies across the Go examples"
-summary: "Refresh dependencies across the Go examples. Merged into dev on 2023-11-24."
+title: "PR #971 merged · Dependency updates across the Go examples"
+summary: "The PR to refresh dependencies across the Go examples merged into dev on November 24, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/971"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #971 · 2023 · record 971", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #971 · Refresh dependencies across the Go examples
+# PR #971 merged · Dependency updates across the Go examples
 
 ## Observation
 
-Refresh dependencies across the Go examples. Merged into dev on 2023-11-24.
+The PR to refresh dependencies across the Go examples merged into dev on November 24, 2023.
 
 - Status: merged
 - Created at: 2023-11-24T15:35:53Z

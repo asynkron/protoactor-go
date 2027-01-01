@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed a protobuf update for persistence after a Message passed to PersistEvent failed to satisfy the protoreflect.ProtoMessage interface. Closed on 2023-02-21. Related PR #809 merged.",
-  "title": "Issue #808 · Protobuf compatibility in persistence"
+  "summary": "A user asked for a protobuf update after a message passed to PersistEvent failed to meet the requirements of protoreflect.ProtoMessage. Closed on 2023-02-21. Related PR #809 merged.",
+  "title": "Issue #808 · PersistEvent couldn’t accept a protobuf message"
 }

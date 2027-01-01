@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Defer mutex release in the event stream. Merged into dev on 2020-07-29.",
-  "title": "PR #390 · Defer mutex release in the event stream"
+  "summary": "The PR to defer unlocking the mutex in the event stream merged into dev on July 29, 2020.",
+  "title": "PR #390 merged · Mutex release in the event stream"
 }

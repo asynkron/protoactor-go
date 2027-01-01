@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1115"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1115 · Context propagation"
-summary: "The request proposed passing Go contexts through actor requests so downstream actors and database operations could share deadlines and tracing data. Closed on 2026-01-16."
+title: "Issue #1115 · Could actor requests carry deadlines and tracing data?"
+summary: "The proposal would pass Go contexts along with actor requests so other actors and database operations could share the same deadline and trace. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1115"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1115 · 2024 · record 1115", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1115 · Context propagation
+# Issue #1115 · Could actor requests carry deadlines and tracing data?
 
 ## Observation
 
-The request proposed passing Go contexts through actor requests so downstream actors and database operations could share deadlines and tracing data. Closed on 2026-01-16.
+The proposal would pass Go contexts along with actor requests so other actors and database operations could share the same deadline and trace. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

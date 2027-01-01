@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-719"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #719 · Sender is nil in the grain actor's child actor"
-summary: "The report described a grain's child actor receiving a nil sender from its context for messages sent by its parent. Closed on 2023-11-26."
+title: "Issue #719 · A child actor could not identify its parent as the sender"
+summary: "A user reported that the child of a grain received messages from its parent, but the child’s context returned nil for the sender. Closed on 2023-11-26."
 dedupe_key: "asynkron/protoactor-go/github-issues/719"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #719 · 2022 · record 719", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #719 · Sender is nil in the grain actor's child actor
+# Issue #719 · A child actor could not identify its parent as the sender
 
 ## Observation
 
-The report described a grain's child actor receiving a nil sender from its context for messages sent by its parent. Closed on 2023-11-26.
+A user reported that the child of a grain received messages from its parent, but the child’s context returned nil for the sender. Closed on 2023-11-26.
 
 - Status: closed
 - State reason: completed

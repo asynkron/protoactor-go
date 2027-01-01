@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.28.0. Merged into dev on 2022-03-30.",
-  "title": "PR #592 · Update go.opentelemetry.io/otel/sdk/metric from 0.27.0 to 0.28.0"
+  "summary": "The update from 0.27.0 to 0.28.0 merged into dev on March 30, 2022.",
+  "title": "PR #592 merged · go.opentelemetry.io/otel/sdk/metric 0.28.0"
 }

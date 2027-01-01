@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a ping-pong benchmark in which RequestFuture took 5,538 nanoseconds per operation after an upgrade, up from 1,504. Closed on 2026-01-16.",
-  "title": "Issue #838 · Bad performance test ping/pong messages"
+  "summary": "In a user’s ping-pong benchmark, the time per RequestFuture operation rose from 1,504 to 5,538 nanoseconds. Closed on 2026-01-16.",
+  "title": "Issue #838 · RequestFuture took over three times as long after an upgrade"
 }

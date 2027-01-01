@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-959"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #959 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-eventstream-broadcast"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-eventstream-broadcast. Merged into dev on 2023-11-23."
+title: "PR #959 merged · google.golang.org/grpc 1.56.3 in cluster-eventstream-broadcast"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-eventstream-broadcast."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/959"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #959 · 2023 · record 959", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #959 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-eventstream-broadcast
+# PR #959 merged · google.golang.org/grpc 1.56.3 in cluster-eventstream-broadcast
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-eventstream-broadcast. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-eventstream-broadcast.
 
 - Status: merged
 - Created at: 2023-11-23T18:59:41Z

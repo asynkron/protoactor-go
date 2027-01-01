@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-411"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #411 · Update the GitHub bug report template"
-summary: "Update the GitHub bug report template. Merged into dev on 2020-11-03."
+title: "PR #411 merged · A revised GitHub bug report form"
+summary: "The PR to update the GitHub bug report template merged into dev on November 3, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/411"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #411 · 2020 · record 411", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #411 · Update the GitHub bug report template
+# PR #411 merged · A revised GitHub bug report form
 
 ## Observation
 
-Update the GitHub bug report template. Merged into dev on 2020-11-03.
+The PR to update the GitHub bug report template merged into dev on November 3, 2020.
 
 - Status: merged
 - Created at: 2020-11-01T20:09:02Z

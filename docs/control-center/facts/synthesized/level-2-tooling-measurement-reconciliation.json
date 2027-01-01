@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Reconcile tooling populations before treating activity and file growth as corroboration",
-  "summary": "The later Git receipt has ten proof-script-only retained entries among fifteen outside-doc commits; separately, architecture reports root files 492 to 505 and scripts 7 to 20 with unchanged coupling indicators. Require revision-aligned file identities and tooling classification before counting these as separate support for increased library work. Their actual overlap is unknown.",
+  "title": "Changes to proof scripts can make the library look busier than it was",
+  "summary": "In one Git sample, 10 of 15 commits with reported changes outside the documentation directory listed only scripts that check evidence. Architecture scans counted 13 more files overall and 13 more under scripts, with dependencies steady at 233. The reports do not establish which files they had in common.",
   "why": "A proof script can count both as a change outside documentation and as a new file in the architecture inventory. Counting both signals as library growth could send reviewers to the wrong code.",
-  "how": "Match changed paths in Git to the files added to the architecture inventory over the same revisions. Separate proof scripts from library files and count the overlap.",
-  "component": "Maintenance review evidence",
+  "how": "Match the full set of changed paths in Git to the files added to the architecture inventory over the same revisions. Separate proof scripts from library files and count the overlap.",
+  "component": "Code cleanup",
   "derived_from": [
     "level-1-git-activity-composition",
     "level-1-architecture-file-growth-composition"

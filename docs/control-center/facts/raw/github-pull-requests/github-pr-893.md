@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-893"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #893 · Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1"
-summary: "Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1. Merged into dev on 2023-09-16."
+title: "PR #893 merged · github.com/Workiva/go-datastructures 1.1.1"
+summary: "The update from 1.0.53 to 1.1.1 merged into dev on September 16, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/893"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #893 · 2023 · record 893", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #893 · Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1
+# PR #893 merged · github.com/Workiva/go-datastructures 1.1.1
 
 ## Observation
 
-Update github.com/Workiva/go-datastructures from 1.0.53 to 1.1.1. Merged into dev on 2023-09-16.
+The update from 1.0.53 to 1.1.1 merged into dev on September 16, 2023.
 
 - Status: merged
 - Created at: 2023-09-14T04:29:18Z

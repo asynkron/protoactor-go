@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel from 1.11.2 to 1.12.0. Merged into dev on 2023-01-30.",
-  "title": "PR #791 · Update go.opentelemetry.io/otel from 1.11.2 to 1.12.0"
+  "summary": "The update from 1.11.2 to 1.12.0 merged into dev on January 30, 2023.",
+  "title": "PR #791 merged · go.opentelemetry.io/otel 1.12.0"
 }

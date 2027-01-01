@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1171"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1171 · Instrument remote messaging metrics"
-summary: "Instrument remote messaging metrics. Merged into dev on 2025-08-12."
+title: "PR #1171 merged · Metrics for remote messaging"
+summary: "The PR to instrument remote messaging metrics merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1171"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1171 · 2025 · record 1171", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1171 · Instrument remote messaging metrics
+# PR #1171 merged · Metrics for remote messaging
 
 ## Observation
 
-Instrument remote messaging metrics. Merged into dev on 2025-08-12.
+The PR to instrument remote messaging metrics merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T19:24:11Z

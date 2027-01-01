@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update code contributor credits. Merged into dev on 2022-02-08.",
-  "title": "PR #557 · Update code contributor credits"
+  "summary": "The PR aimed to update contributor credits in the README and the contributor list. It merged into dev on February 8, 2022.",
+  "title": "PR #557 merged · Contributor credits"
 }

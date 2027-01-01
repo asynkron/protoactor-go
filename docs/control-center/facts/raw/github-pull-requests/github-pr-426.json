@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add `make benchmark`. Merged into dev on 2020-11-21.",
-  "title": "PR #426 · Add `make benchmark`"
+  "summary": "The PR to add the make benchmark command merged into dev on November 21, 2020.",
+  "title": "PR #426 merged · A benchmark command in the Makefile"
 }

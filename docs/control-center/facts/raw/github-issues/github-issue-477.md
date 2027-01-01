@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-477"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #477 · Metrics plugin"
-summary: "The proposal called for selecting a stable metrics interface and porting the .NET metrics plugin to Go. Closed on 2022-04-03. Related PR #529 merged."
+title: "Issue #477 · A proposal to bring the .NET metrics plugin to Go"
+summary: "The proposal called for choosing a stable way to report metrics before adapting the .NET plugin for Go. Closed on 2022-04-03. Related PR #529 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/477"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #477 · 2021 · record 477", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #477 · Metrics plugin
+# Issue #477 · A proposal to bring the .NET metrics plugin to Go
 
 ## Observation
 
-The proposal called for selecting a stable metrics interface and porting the .NET metrics plugin to Go. Closed on 2022-04-03. Related PR #529 merged.
+The proposal called for choosing a stable way to report metrics before adapting the .NET plugin for Go. Closed on 2022-04-03. Related PR #529 merged.
 
 - Status: closed
 - State reason: completed

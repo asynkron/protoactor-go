@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-371"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #371 · Prevent deadlocks when subscribing to or unsubscribing from the event stream"
-summary: "Prevent deadlocks when subscribing to or unsubscribing from the event stream. Merged into dev on 2020-02-21."
+title: "PR #371 merged · Deadlocks when event subscriptions change"
+summary: "The PR aimed to prevent the event stream from deadlocking when someone subscribes or unsubscribes. It merged into dev on February 21, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/371"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #371 · 2020 · record 371", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #371 · Prevent deadlocks when subscribing to or unsubscribing from the event stream
+# PR #371 merged · Deadlocks when event subscriptions change
 
 ## Observation
 
-Prevent deadlocks when subscribing to or unsubscribing from the event stream. Merged into dev on 2020-02-21.
+The PR aimed to prevent the event stream from deadlocking when someone subscribes or unsubscribes. It merged into dev on February 21, 2020.
 
 - Status: merged
 - Created at: 2020-01-21T15:50:01Z

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-574"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #574 · Pass Watch system message to inner.ReceiveDefault"
-summary: "Pass Watch system message to inner.ReceiveDefault. Closed without merging on 2022-02-25. The target branch was dev."
+title: "PR #574 closed without merging · Watch messages in generated grain code"
+summary: "The PR aimed to pass the Watch system message to inner.ReceiveDefault. It targeted dev and closed without merging on February 25, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/574"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #574 · 2022 · record 574", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #574 · Pass Watch system message to inner.ReceiveDefault
+# PR #574 closed without merging · Watch messages in generated grain code
 
 ## Observation
 
-Pass Watch system message to inner.ReceiveDefault. Closed without merging on 2022-02-25. The target branch was dev.
+The PR aimed to pass the Watch system message to inner.ReceiveDefault. It targeted dev and closed without merging on February 25, 2022.
 
 - Status: closed_unmerged
 - Created at: 2022-02-25T14:15:10Z

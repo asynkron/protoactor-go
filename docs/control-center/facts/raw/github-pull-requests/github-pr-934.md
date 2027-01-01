@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-934"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #934 · Allow poisoning router actors"
-summary: "Allow poisoning router actors. Merged into dev on 2023-11-21."
+title: "PR #934 merged · Stopping router actors with Poison"
+summary: "The PR aimed to allow callers to stop router actors with a Poison message. It merged into dev on November 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/934"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #934 · 2023 · record 934", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #934 · Allow poisoning router actors
+# PR #934 merged · Stopping router actors with Poison
 
 ## Observation
 
-Allow poisoning router actors. Merged into dev on 2023-11-21.
+The PR aimed to allow callers to stop router actors with a Poison message. It merged into dev on November 21, 2023.
 
 - Status: merged
 - Created at: 2023-11-17T11:51:44Z

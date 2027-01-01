@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Require protobuf messages for remote delivery. Merged into dev on 2023-12-28.",
-  "title": "PR #1008 · Require protobuf messages for remote delivery"
+  "summary": "The PR to require protobuf messages for remote delivery merged into dev on December 28, 2023.",
+  "title": "PR #1008 merged · Protobuf messages for remote delivery"
 }

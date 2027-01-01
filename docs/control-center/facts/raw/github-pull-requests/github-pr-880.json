@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address a race in the event stream. Merged into dev on 2023-08-12.",
-  "title": "PR #880 · Address a race in the event stream"
+  "summary": "The PR to address a race in the event stream merged into dev on August 12, 2023.",
+  "title": "PR #880 merged · Concurrent access in the event stream"
 }

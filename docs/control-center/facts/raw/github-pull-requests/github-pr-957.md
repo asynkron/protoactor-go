@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-957"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #957 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-grain"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-grain. Merged into dev on 2023-11-23."
+title: "PR #957 merged · google.golang.org/grpc 1.56.3 in cluster-grain"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-grain."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/957"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #957 · 2023 · record 957", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #957 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-grain
+# PR #957 merged · google.golang.org/grpc 1.56.3 in cluster-grain
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-grain. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-grain.
 
 - Status: merged
 - Created at: 2023-11-23T18:44:30Z

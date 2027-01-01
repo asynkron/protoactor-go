@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-783"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #783 · Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET"
-summary: "Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. Merged into dev on 2023-01-21. Related issues #599, #639."
+title: "PR #783 merged · Cluster messaging and heartbeat checks from .NET"
+summary: "The PR aimed to port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. It merged into dev on January 21, 2023. GitHub linked the PR to issues #599 and #639."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/783"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #783 · 2023 · record 783", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #783 · Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET
+# PR #783 merged · Cluster messaging and heartbeat checks from .NET
 
 ## Observation
 
-Port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. Merged into dev on 2023-01-21. Related issues #599, #639.
+The PR aimed to port cluster PubSub, a test provider and gossip heartbeat eviction from .NET. It merged into dev on January 21, 2023. GitHub linked the PR to issues #599 and #639.
 
 - Status: merged
 - Created at: 2023-01-21T05:20:05Z

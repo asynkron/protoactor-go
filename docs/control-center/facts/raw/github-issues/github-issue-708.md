@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-708"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #708 · Member cannot be removed when member leaved"
-summary: "The report questioned whether a reversed nil check in MemberList.memberLeave prevented removal of departing members from their per-kind strategies. Closed on 2023-11-26."
+title: "Issue #708 · Could a faulty check leave departed nodes eligible for work?"
+summary: "A user asked whether MemberList.memberLeave checked for nil the wrong way around, leaving departed members in the lists used to select nodes for each actor kind. Closed on 2023-11-26."
 dedupe_key: "asynkron/protoactor-go/github-issues/708"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #708 · 2022 · record 708", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #708 · Member cannot be removed when member leaved
+# Issue #708 · Could a faulty check leave departed nodes eligible for work?
 
 ## Observation
 
-The report questioned whether a reversed nil check in MemberList.memberLeave prevented removal of departing members from their per-kind strategies. Closed on 2023-11-26.
+A user asked whether MemberList.memberLeave checked for nil the wrong way around, leaving departed members in the lists used to select nodes for each actor kind. Closed on 2023-11-26.
 
 - Status: closed
 - State reason: completed

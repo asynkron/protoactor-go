@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-442"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #442 · Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1"
-summary: "Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1. Merged into dev on 2021-01-04."
+title: "PR #442 merged · github.com/hashicorp/consul/api 1.8.1"
+summary: "The update from 1.3.0 to 1.8.1 merged into dev on January 4, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/442"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #442 · 2021 · record 442", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #442 · Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1
+# PR #442 merged · github.com/hashicorp/consul/api 1.8.1
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.3.0 to 1.8.1. Merged into dev on 2021-01-04.
+The update from 1.3.0 to 1.8.1 merged into dev on January 4, 2021.
 
 - Status: merged
 - Created at: 2021-01-04T22:29:36Z

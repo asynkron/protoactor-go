@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-780"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #780 · Update k8s.io/api from 0.24.1 to 0.26.1"
-summary: "Update k8s.io/api from 0.24.1 to 0.26.1. Merged into dev on 2023-01-21."
+title: "PR #780 merged · k8s.io/api 0.26.1"
+summary: "The update from 0.24.1 to 0.26.1 merged into dev on January 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/780"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #780 · 2023 · record 780", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #780 · Update k8s.io/api from 0.24.1 to 0.26.1
+# PR #780 merged · k8s.io/api 0.26.1
 
 ## Observation
 
-Update k8s.io/api from 0.24.1 to 0.26.1. Merged into dev on 2023-01-21.
+The update from 0.24.1 to 0.26.1 merged into dev on January 21, 2023.
 
 - Status: merged
 - Created at: 2023-01-19T04:02:28Z

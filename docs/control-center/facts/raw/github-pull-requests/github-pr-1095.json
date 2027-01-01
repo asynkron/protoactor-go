@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.21.0 to 0.23.0 in /examples/remote-watch. Closed without merging on 2025-08-12. The target branch was dev.",
-  "title": "PR #1095 · Update golang.org/x/net from 0.21.0 to 0.23.0 in /examples/remote-watch"
+  "summary": "The update from 0.21.0 to 0.23.0 targeted dev. The PR closed without merging on August 12, 2025. The proposal covered /examples/remote-watch.",
+  "title": "PR #1095 closed without merging · golang.org/x/net 0.23.0 in remote-watch"
 }

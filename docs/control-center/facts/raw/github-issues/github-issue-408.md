@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-408"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #408 · IdentityLookup support for Go cluster"
-summary: "The request proposed adding IdentityLookup to Go clusters, using MongoIdentityLookup as a reference. Closed on 2021-05-02."
+title: "Issue #408 · A request for configurable actor lookup in Go clusters"
+summary: "The request proposed adding IdentityLookup to Go so clusters could look up actors by identity. It cited MongoIdentityLookup as an example. Closed on 2021-05-02."
 dedupe_key: "asynkron/protoactor-go/github-issues/408"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #408 · 2020 · record 408", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #408 · IdentityLookup support for Go cluster
+# Issue #408 · A request for configurable actor lookup in Go clusters
 
 ## Observation
 
-The request proposed adding IdentityLookup to Go clusters, using MongoIdentityLookup as a reference. Closed on 2021-05-02.
+The request proposed adding IdentityLookup to Go so clusters could look up actors by identity. It cited MongoIdentityLookup as an example. Closed on 2021-05-02.
 
 - Status: closed
 - State reason: completed

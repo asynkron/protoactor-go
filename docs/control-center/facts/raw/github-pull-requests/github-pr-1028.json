@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Avoid calling the ZooKeeper event logger before initialization. Merged into dev on 2024-02-04.",
-  "title": "PR #1028 · Avoid calling the ZooKeeper event logger before initialization"
+  "summary": "The PR to avoid calling the ZooKeeper event logger before initialization merged into dev on February 4, 2024.",
+  "title": "PR #1028 merged · ZooKeeper logging during startup"
 }

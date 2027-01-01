@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-421"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #421 · Update example programs for ActorSystem"
-summary: "Update example programs for ActorSystem. Merged into dev on 2020-11-17. Related issue #413."
+title: "PR #421 merged · ActorSystem in the examples"
+summary: "The PR to update example programs for ActorSystem merged into dev on November 17, 2020. GitHub linked the PR to issue #413."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/421"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #421 · 2020 · record 421", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #421 · Update example programs for ActorSystem
+# PR #421 merged · ActorSystem in the examples
 
 ## Observation
 
-Update example programs for ActorSystem. Merged into dev on 2020-11-17. Related issue #413.
+The PR to update example programs for ActorSystem merged into dev on November 17, 2020. GitHub linked the PR to issue #413.
 
 - Status: merged
 - Created at: 2020-11-09T21:05:26Z

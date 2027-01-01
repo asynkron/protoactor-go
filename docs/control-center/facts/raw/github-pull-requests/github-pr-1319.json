@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/sdk from 1.38.0 to 1.43.0 in /examples/cluster-broadcast. Closed without merging on 2026-12-23. The target branch was dev.",
-  "title": "PR #1319 · Update go.opentelemetry.io/otel/sdk from 1.38.0 to 1.43.0 in /examples/cluster-broadcast"
+  "summary": "The update from 1.38.0 to 1.43.0 targeted dev. The PR closed without merging on December 23, 2026. The proposal covered /examples/cluster-broadcast.",
+  "title": "PR #1319 closed without merging · go.opentelemetry.io/otel/sdk 1.43.0 in cluster-broadcast"
 }

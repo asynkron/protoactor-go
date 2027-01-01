@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1045"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1045 · Prevent overwrites when starting two clusters in memory"
-summary: "Prevent overwrites when starting two clusters in memory. Merged into dev on 2024-03-31."
+title: "PR #1045 merged · Starting two clusters in memory"
+summary: "The PR aimed to prevent one cluster from overwriting data when two clusters start in memory. It merged into dev on March 31, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1045"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1045 · 2024 · record 1045", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1045 · Prevent overwrites when starting two clusters in memory
+# PR #1045 merged · Starting two clusters in memory
 
 ## Observation
 
-Prevent overwrites when starting two clusters in memory. Merged into dev on 2024-03-31.
+The PR aimed to prevent one cluster from overwriting data when two clusters start in memory. It merged into dev on March 31, 2024.
 
 - Status: merged
 - Created at: 2024-03-30T05:24:33Z

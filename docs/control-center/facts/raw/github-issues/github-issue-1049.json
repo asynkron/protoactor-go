@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether each actor ran Receive in a dedicated goroutine and whether it could perform Redis operations there. Closed on 2024-04-12.",
-  "title": "Issue #1049 · Actor goroutines and Redis operations"
+  "summary": "A user asked whether each actor ran Receive in its own goroutine and whether it could run Redis operations there. Closed on 2024-04-12.",
+  "title": "Issue #1049 · Could an actor access Redis inside Receive?"
 }

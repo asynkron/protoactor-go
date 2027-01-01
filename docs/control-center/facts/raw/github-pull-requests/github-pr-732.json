@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update Kubernetes membership monitoring and the sample deployment. Merged into dev on 2022-10-02.",
-  "title": "PR #732 · Update Kubernetes membership monitoring and the sample deployment"
+  "summary": "The PR to update Kubernetes membership monitoring and the sample deployment merged into dev on October 2, 2022.",
+  "title": "PR #732 merged · Kubernetes membership monitoring"
 }

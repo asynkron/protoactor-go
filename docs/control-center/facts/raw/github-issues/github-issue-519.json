@@ -42,6 +42,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a lack of public controls for log levels in the automanaged, Consul, etcd and ZooKeeper cluster providers. Closed on 2021-11-18. Related PR #520 merged.",
-  "title": "Issue #519 · Configurable log levels in cluster providers"
+  "summary": "A user reported that the automanaged, Consul, etcd and ZooKeeper providers gave applications no way to set the log level through their public APIs. Closed on 2021-11-18. Related PR #520 merged.",
+  "title": "Issue #519 · Applications had no public setting for cluster log levels"
 }

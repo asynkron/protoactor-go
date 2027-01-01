@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-600"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #600 · Port over AutoRespond interface from .NET"
-summary: "The request proposed porting AutoRespond from .NET so the actor context could automatically acknowledge messages that implemented the interface. Closed on 2022-04-07."
+title: "Issue #600 · Could actors acknowledge some messages automatically?"
+summary: "The proposed Go version of .NET’s AutoRespond interface would let the actor context acknowledge any message that implements it. Closed on 2022-04-07."
 dedupe_key: "asynkron/protoactor-go/github-issues/600"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #600 · 2022 · record 600", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #600 · Port over AutoRespond interface from .NET
+# Issue #600 · Could actors acknowledge some messages automatically?
 
 ## Observation
 
-The request proposed porting AutoRespond from .NET so the actor context could automatically acknowledge messages that implemented the interface. Closed on 2022-04-07.
+The proposed Go version of .NET’s AutoRespond interface would let the actor context acknowledge any message that implements it. Closed on 2022-04-07.
 
 - Status: closed
 - State reason: completed

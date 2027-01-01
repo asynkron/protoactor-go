@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-851"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #851 · Compatibility issues with opentelemetry-go v1.16.0"
-summary: "The report described missing metric packages when importing the actor package after upgrading OpenTelemetry to v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging."
+title: "Issue #851 · An OpenTelemetry upgrade left the actor package missing dependencies"
+summary: "A user reported that importing the actor package failed because some metrics packages were missing after the upgrade to OpenTelemetry v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging."
 dedupe_key: "asynkron/protoactor-go/github-issues/851"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #851 · 2023 · record 851", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #851 · Compatibility issues with opentelemetry-go v1.16.0
+# Issue #851 · An OpenTelemetry upgrade left the actor package missing dependencies
 
 ## Observation
 
-The report described missing metric packages when importing the actor package after upgrading OpenTelemetry to v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging.
+A user reported that importing the actor package failed because some metrics packages were missing after the upgrade to OpenTelemetry v1.16.0. Closed as not planned on 2023-07-04. Related PR #852 closed without merging.
 
 - Status: closed
 - State reason: not_planned

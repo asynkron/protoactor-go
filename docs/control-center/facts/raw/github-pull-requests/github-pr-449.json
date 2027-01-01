@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Select log settings through the PROTO_ACTOR_ENV environment variable. Merged into dev on 2021-04-05.",
-  "title": "PR #449 · Select log settings through the PROTO_ACTOR_ENV environment variable"
+  "summary": "The PR aimed to let users choose log settings through the PROTO_ACTOR_ENV environment variable. It merged into dev on April 5, 2021.",
+  "title": "PR #449 merged · Log settings by environment"
 }

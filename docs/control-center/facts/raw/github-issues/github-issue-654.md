@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-654"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #654 · K8S Provider cancels watches immediately"
-summary: "The report described immediate cancellation of Kubernetes pod watches and a lack of retries after watch timeouts. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671."
+title: "Issue #654 · The Kubernetes provider canceled pod watches immediately"
+summary: "A user reported that the provider stopped watching for pod changes as soon as it started. It also failed to retry after a watch timed out. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671."
 dedupe_key: "asynkron/protoactor-go/github-issues/654"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #654 · 2022 · record 654", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #654 · K8S Provider cancels watches immediately
+# Issue #654 · The Kubernetes provider canceled pod watches immediately
 
 ## Observation
 
-The report described immediate cancellation of Kubernetes pod watches and a lack of retries after watch timeouts. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671.
+A user reported that the provider stopped watching for pod changes as soon as it started. It also failed to retry after a watch timed out. Closed on 2022-05-26. GitHub linked the closing commit to merged PR #671.
 
 - Status: closed
 - State reason: completed

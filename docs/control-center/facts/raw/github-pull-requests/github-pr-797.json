@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update OpenTelemetry integration and dependencies. Merged into dev on 2023-01-31.",
-  "title": "PR #797 · Update OpenTelemetry integration and dependencies"
+  "summary": "The PR to update OpenTelemetry integration and dependencies merged into dev on January 31, 2023.",
+  "title": "PR #797 merged · OpenTelemetry integration and dependencies"
 }

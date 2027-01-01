@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Clarify local service reuse and isolated Compose ports for test runs. Merged into dev on 2026-12-24.",
-  "title": "PR #1448 · Clarify local service reuse and isolated Compose ports for test runs"
+  "summary": "The PR aimed to explain how tests can reuse local services and isolate Docker Compose ports. It merged into dev on December 24, 2026.",
+  "title": "PR #1448 merged · Test runs with local services and isolated ports"
 }

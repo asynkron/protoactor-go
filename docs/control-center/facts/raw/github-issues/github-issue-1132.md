@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1132"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1132 · OpenTelemetry Meter and Float64Gauge version mismatch"
-summary: "The report described a build failure involving a missing Float64Gauge method with the OpenTelemetry v1.29.0 metric API and v1.21.0 SDK. Closed on 2024-12-23."
+title: "Issue #1132 · A build failed with two different OpenTelemetry versions"
+summary: "A user reported a missing Float64Gauge method when building with the OpenTelemetry v1.29.0 metrics API and the v1.21.0 SDK. Closed on 2024-12-23."
 dedupe_key: "asynkron/protoactor-go/github-issues/1132"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1132 · 2024 · record 1132", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1132 · OpenTelemetry Meter and Float64Gauge version mismatch
+# Issue #1132 · A build failed with two different OpenTelemetry versions
 
 ## Observation
 
-The report described a build failure involving a missing Float64Gauge method with the OpenTelemetry v1.29.0 metric API and v1.21.0 SDK. Closed on 2024-12-23.
+A user reported a missing Float64Gauge method when building with the OpenTelemetry v1.29.0 metrics API and the v1.21.0 SDK. Closed on 2024-12-23.
 
 - Status: closed
 - State reason: completed

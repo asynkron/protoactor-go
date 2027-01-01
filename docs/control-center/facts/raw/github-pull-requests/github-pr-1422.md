@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1422"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1422 · Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0"
-summary: "Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0. Open against dev at the time of collection."
+title: "PR #1422 was open · github.com/lithammer/shortuuid/v4 4.3.0"
+summary: "The update from 4.2.0 to 4.3.0 targeted dev. The PR was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1422"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1422 · 2026 · record 1422", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1422 · Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0
+# PR #1422 was open · github.com/lithammer/shortuuid/v4 4.3.0
 
 ## Observation
 
-Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0. Open against dev at the time of collection.
+The update from 4.2.0 to 4.3.0 targeted dev. The PR was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T04:02:32Z

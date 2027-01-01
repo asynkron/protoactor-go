@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Bump etcd to v3.5, grpc to v1.38.0. Closed without merging on 2021-06-23. The target branch was dev. Related issue #475.",
-  "title": "PR #494 · Bump etcd to v3.5, grpc to v1.38.0"
+  "summary": "The PR aimed to upgrade etcd to v3.5 and gRPC to v1.38.0. It targeted dev and closed without merging on June 23, 2021. GitHub linked the PR to issue #475.",
+  "title": "PR #494 closed without merging · Proposed etcd and gRPC upgrades"
 }

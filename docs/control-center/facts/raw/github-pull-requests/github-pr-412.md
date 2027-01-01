@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-412"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #412 · Introduce ActorSystem and update callers to use system-scoped actors"
-summary: "Introduce ActorSystem and update callers to use system-scoped actors. Merged into dev on 2020-11-08. Related issue #407."
+title: "PR #412 merged · ActorSystem and separate sets of actors"
+summary: "The PR aimed to introduce ActorSystem and let each system manage its own actors. It merged into dev on November 8, 2020. GitHub linked the PR to issue #407."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/412"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #412 · 2020 · record 412", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #412 · Introduce ActorSystem and update callers to use system-scoped actors
+# PR #412 merged · ActorSystem and separate sets of actors
 
 ## Observation
 
-Introduce ActorSystem and update callers to use system-scoped actors. Merged into dev on 2020-11-08. Related issue #407.
+The PR aimed to introduce ActorSystem and let each system manage its own actors. It merged into dev on November 8, 2020. GitHub linked the PR to issue #407.
 
 - Status: merged
 - Created at: 2020-11-02T22:11:48Z

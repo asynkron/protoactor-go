@@ -1,4 +1,10 @@
-# Proposal: evaluate actor throttle state-machine ownership
+---
+title: "Both actor throttle constructors could share counting and reset logic"
+summary: "NewThrottle and NewThrottleWithLogger duplicate the counter, timer and rules for when the throttle closes and reopens. NewThrottleWithLogger could adapt its optional callback and call NewThrottle, reducing the risk that the two implementations drift apart. Each throttle would keep its own counter and pass through the supplied logger, including nil."
+component: "Actor throttling"
+---
+
+# Both actor throttle constructors could share counting and reset logic
 
 Status: proposed for evaluation; no runtime change or accepted ADR.
 Owner: `actor.NewThrottle` and `actor.NewThrottleWithLogger`.

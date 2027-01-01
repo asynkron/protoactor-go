@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Introduce ActorSystem configuration for actor and dead letter behavior. Merged into dev on 2021-04-29.",
-  "title": "PR #476 · Introduce ActorSystem configuration for actor and dead letter behavior"
+  "summary": "The PR aimed to let users configure how ActorSystem handles actors and undeliverable messages. It merged into dev on April 29, 2021.",
+  "title": "PR #476 merged · ActorSystem configuration for dead letters"
 }

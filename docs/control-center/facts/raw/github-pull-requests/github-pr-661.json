@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.opentelemetry.io/otel/metric from 0.27.0 to 0.30.0. Closed without merging on 2022-05-28. The target branch was dev.",
-  "title": "PR #661 · Update go.opentelemetry.io/otel/metric from 0.27.0 to 0.30.0"
+  "summary": "The update from 0.27.0 to 0.30.0 targeted dev. The PR closed without merging on May 28, 2022.",
+  "title": "PR #661 closed without merging · go.opentelemetry.io/otel/metric 0.30.0"
 }

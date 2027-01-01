@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1335"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1335 · Fix mailbox spin loop, router panics/races, and runtime safety bugs"
-summary: "Fix mailbox spin loop, router panics/races, and runtime safety bugs. Merged into dev on 2026-12-20."
+title: "PR #1335 merged · Mailbox loops and router failures"
+summary: "The PR aimed to address a mailbox spin loop, router panics, data races and other runtime safety issues. It merged into dev on December 20, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1335"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1335 · 2026 · record 1335", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1335 · Fix mailbox spin loop, router panics/races, and runtime safety bugs
+# PR #1335 merged · Mailbox loops and router failures
 
 ## Observation
 
-Fix mailbox spin loop, router panics/races, and runtime safety bugs. Merged into dev on 2026-12-20.
+The PR aimed to address a mailbox spin loop, router panics, data races and other runtime safety issues. It merged into dev on December 20, 2026.
 
 - Status: merged
 - Created at: 2026-12-15T11:59:31Z

@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a possible race between cluster.Get and topology updates when looking up a PID immediately after a Consul cluster started. Closed on 2026-01-16. Related PR #1140 merged.",
-  "title": "Issue #1131 · Race during cluster PID lookup"
+  "summary": "A user reported a possible race just after a Consul cluster started. The cluster could be updating its view of the network while cluster.Get looked up an actor’s PID. Closed on 2026-01-16. Related PR #1140 merged.",
+  "title": "Issue #1131 · Actor lookup may have raced with cluster updates at startup"
 }

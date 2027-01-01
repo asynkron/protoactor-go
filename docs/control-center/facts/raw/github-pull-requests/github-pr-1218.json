@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Clarify exported APIs. Merged into dev on 2025-08-24.",
-  "title": "PR #1218 · Clarify exported APIs"
+  "summary": "The PR aimed to clarify documentation for exported APIs such as the actor dispatcher and cluster provider. It merged into dev on August 24, 2025.",
+  "title": "PR #1218 merged · Documentation for public APIs"
 }

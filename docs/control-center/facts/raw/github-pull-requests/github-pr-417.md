@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-417"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #417 · Update automanaged cluster membership and the cluster broadcast example"
-summary: "Update automanaged cluster membership and the cluster broadcast example. Merged into dev on 2020-11-08."
+title: "PR #417 merged · Cluster membership and broadcast examples"
+summary: "The PR to update automanaged cluster membership and the cluster broadcast example merged into dev on November 8, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/417"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #417 · 2020 · record 417", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #417 · Update automanaged cluster membership and the cluster broadcast example
+# PR #417 merged · Cluster membership and broadcast examples
 
 ## Observation
 
-Update automanaged cluster membership and the cluster broadcast example. Merged into dev on 2020-11-08.
+The PR to update automanaged cluster membership and the cluster broadcast example merged into dev on November 8, 2020.
 
 - Status: merged
 - Created at: 2020-11-08T12:41:30Z

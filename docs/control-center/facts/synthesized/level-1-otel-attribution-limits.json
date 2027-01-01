@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 1,
-  "title": "Tooling telemetry cannot establish protoactor-go runtime attribution",
-  "summary": "The retained sample contains 49 usable tooling traces and three tooling log errors, with different query windows and incomplete parentage. Withhold attribution to protoactor-go request latency, error causality or release health until aligned workload evidence identifies the process, revision, correlation and sampling coverage.",
-  "why": "A developer could spend time tuning actor code for a delay measured in Faktorial’s own agent. The logs do not connect the three errors to any application request.",
+  "title": "Faktorial’s three errors had no recorded link to Proto.Actor Go requests",
+  "summary": "On December 23, 2026, all three errors among 1,817 log entries carried Faktorial’s cloudmcp label. Across 49 usable tooling traces, the longest recorded operation took 1,613.92 ms. The two 30-minute samples overlapped, but the records could not link the errors to that operation or establish application response times.",
+  "why": "Tuning actor code based on these timings could target the wrong software. Each source covered only 120 minutes of the 24-hour period, and 16 traces lacked information about parent operations.",
   "how": "Trace a known set of application requests from start to finish on an identified process and revision. Match logs to those traces by request, check for missing parent operations and record how many requests were sampled.",
-  "component": "OTel evidence attribution",
+  "component": "Telemetry sources",
   "derived_from": [
     "otel-traces-20261223t192733z",
     "otel-logs-20261223t191724z"

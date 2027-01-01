@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described truncated grain code for an RPC that used google.protobuf.Empty for both input and output and suggested switching to protogen. Closed on 2023-12-16. Related PR #983 merged.",
-  "title": "Issue #977 · protoc-gen-gograinv2 cannot recognize google.protobuf.Empty"
+  "summary": "A user reported incomplete code for a remote call that used google.protobuf.Empty for both its request and reply. They suggested switching the generator to protogen. Closed on 2023-12-16. Related PR #983 merged.",
+  "title": "Issue #977 · The grain generator stopped early when both messages used Empty"
 }

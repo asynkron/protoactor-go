@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how to restore a restarted node to an etcd cluster when another member still had it on its blocklist. Closed on 2024-04-19.",
-  "title": "Issue #1083 · How can a member within a cluster be restarted?"
+  "summary": "A user asked how to bring a restarted node back into a cluster using etcd when another member still had it on its blocklist. Closed on 2024-04-19.",
+  "title": "Issue #1083 · How could a restarted node rejoin a cluster if still blocked?"
 }

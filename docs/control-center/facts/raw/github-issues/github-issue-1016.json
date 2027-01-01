@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether the mailbox should return after posting individual batch items to avoid also queuing the entire batch. Closed on 2024-01-16.",
-  "title": "Issue #1016 · Batch message sent twice?"
+  "summary": "A user asked whether the mailbox should stop after queuing each message in a batch. Continuing might also queue the whole batch. Closed on 2024-01-16.",
+  "title": "Issue #1016 · Could the mailbox deliver each message in a batch twice?"
 }

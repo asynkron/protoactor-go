@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1173"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1173 · Unify OpenTelemetry labels across modules"
-summary: "Unify OpenTelemetry labels across modules. Merged into dev on 2025-08-12."
+title: "PR #1173 merged · Consistent OpenTelemetry labels across modules"
+summary: "The PR to unify OpenTelemetry labels across modules merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1173"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1173 · 2025 · record 1173", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1173 · Unify OpenTelemetry labels across modules
+# PR #1173 merged · Consistent OpenTelemetry labels across modules
 
 ## Observation
 
-Unify OpenTelemetry labels across modules. Merged into dev on 2025-08-12.
+The PR to unify OpenTelemetry labels across modules merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T20:50:11Z

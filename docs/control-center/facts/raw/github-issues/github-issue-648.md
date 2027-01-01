@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-648"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #648 · Grain protogen generating invalid code"
-summary: "The report described invalid code from the grain generator when a service used message types imported from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged."
+title: "Issue #648 · Imported message types led to invalid grain code"
+summary: "A user reported that the grain generator produced invalid code when a service used message types from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/648"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #648 · 2022 · record 648", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #648 · Grain protogen generating invalid code
+# Issue #648 · Imported message types led to invalid grain code
 
 ## Observation
 
-The report described invalid code from the grain generator when a service used message types imported from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged.
+A user reported that the grain generator produced invalid code when a service used message types from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged.
 
 - Status: closed
 - State reason: completed

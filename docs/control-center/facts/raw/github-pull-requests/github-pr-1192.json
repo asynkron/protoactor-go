@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Disable flaky consistent hash router test. Merged into dev on 2025-08-13.",
-  "title": "PR #1192 · Disable flaky consistent hash router test"
+  "summary": "The PR to disable flaky consistent hash router test merged into dev on August 13, 2025.",
+  "title": "PR #1192 merged · A flaky consistent hash router test"
 }

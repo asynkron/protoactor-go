@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1024"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1024 · Update golang.org/x/crypto from 0.16.0 to 0.17.0 in /examples/cluster-broadcast"
-summary: "Update golang.org/x/crypto from 0.16.0 to 0.17.0 in /examples/cluster-broadcast. Closed without merging on 2024-04-13. The target branch was dev."
+title: "PR #1024 closed without merging · golang.org/x/crypto 0.17.0 in cluster-broadcast"
+summary: "The update from 0.16.0 to 0.17.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/cluster-broadcast."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1024"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1024 · 2024 · record 1024", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1024 · Update golang.org/x/crypto from 0.16.0 to 0.17.0 in /examples/cluster-broadcast
+# PR #1024 closed without merging · golang.org/x/crypto 0.17.0 in cluster-broadcast
 
 ## Observation
 
-Update golang.org/x/crypto from 0.16.0 to 0.17.0 in /examples/cluster-broadcast. Closed without merging on 2024-04-13. The target branch was dev.
+The update from 0.16.0 to 0.17.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/cluster-broadcast.
 
 - Status: closed_unmerged
 - Created at: 2024-01-24T09:56:16Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refactor event stream subscriptions and dispatch. Merged into dev on 2022-02-11.",
-  "title": "PR #561 · Refactor event stream subscriptions and dispatch"
+  "summary": "The PR aimed to reorganize how the event stream manages subscriptions and delivers events. It merged into dev on February 11, 2022.",
+  "title": "PR #561 merged · Event subscriptions and delivery"
 }

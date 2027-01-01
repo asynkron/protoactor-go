@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-993"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #993 · Add reentrant grain calls, generated code and an example"
-summary: "Add reentrant grain calls, generated code and an example. Merged into dev on 2023-12-20. Related issue #994."
+title: "PR #993 merged · Reentrant grain calls and an example"
+summary: "The PR to add reentrant grain calls, generated code and an example merged into dev on December 20, 2023. GitHub linked the PR to issue #994."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/993"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #993 · 2023 · record 993", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #993 · Add reentrant grain calls, generated code and an example
+# PR #993 merged · Reentrant grain calls and an example
 
 ## Observation
 
-Add reentrant grain calls, generated code and an example. Merged into dev on 2023-12-20. Related issue #994.
+The PR to add reentrant grain calls, generated code and an example merged into dev on December 20, 2023. GitHub linked the PR to issue #994.
 
 - Status: merged
 - Created at: 2023-12-19T10:03:38Z

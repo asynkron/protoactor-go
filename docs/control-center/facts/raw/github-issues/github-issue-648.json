@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described invalid code from the grain generator when a service used message types imported from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged.",
-  "title": "Issue #648 · Grain protogen generating invalid code"
+  "summary": "A user reported that the grain generator produced invalid code when a service used message types from other protobuf files or packages. Closed on 2022-05-08. Related PR #655 merged.",
+  "title": "Issue #648 · Imported message types led to invalid grain code"
 }

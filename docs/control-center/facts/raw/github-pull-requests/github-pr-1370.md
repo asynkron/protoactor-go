@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1370"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1370 · Performance audit: Persistence providers, recovery and passivation"
-summary: "Performance audit: Persistence providers, recovery and passivation. Merged into dev on 2026-12-23."
+title: "PR #1370 merged · Performance review of persistence providers, recovery and passivation"
+summary: "The PR merged into dev on December 23, 2026. It changed 18 files, including docs/compliance/fk60-persistence-performance.md."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1370"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1370 · 2026 · record 1370", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1370 · Performance audit: Persistence providers, recovery and passivation
+# PR #1370 merged · Performance review of persistence providers, recovery and passivation
 
 ## Observation
 
-Performance audit: Persistence providers, recovery and passivation. Merged into dev on 2026-12-23.
+The PR merged into dev on December 23, 2026. It changed 18 files, including docs/compliance/fk60-persistence-performance.md.
 
 - Status: merged
 - Created at: 2026-12-23T02:01:08Z

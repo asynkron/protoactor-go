@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix timer race and test concurrent actor behavior. Merged into dev on 2025-08-13.",
-  "title": "PR #1202 · Fix timer race and test concurrent actor behavior"
+  "summary": "The PR to fix timer race and test concurrent actor behavior merged into dev on August 13, 2025.",
+  "title": "PR #1202 merged · A timer race and concurrent actor tests"
 }

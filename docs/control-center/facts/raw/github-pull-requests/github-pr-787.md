@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-787"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #787 · Update golang.org/x/net from 0.4.0 to 0.5.0"
-summary: "Update golang.org/x/net from 0.4.0 to 0.5.0. Merged into dev on 2023-01-23."
+title: "PR #787 merged · golang.org/x/net 0.5.0"
+summary: "The update from 0.4.0 to 0.5.0 merged into dev on January 23, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/787"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #787 · 2023 · record 787", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #787 · Update golang.org/x/net from 0.4.0 to 0.5.0
+# PR #787 merged · golang.org/x/net 0.5.0
 
 ## Observation
 
-Update golang.org/x/net from 0.4.0 to 0.5.0. Merged into dev on 2023-01-23.
+The update from 0.4.0 to 0.5.0 merged into dev on January 23, 2023.
 
 - Status: merged
 - Created at: 2023-01-23T04:04:12Z

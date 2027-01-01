@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1418"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1418 · Document cluster round-robin behavior and feature entry points"
-summary: "Document cluster round-robin behavior and feature entry points. Merged into dev on 2026-12-24."
+title: "PR #1418 merged · Documentation for cluster round-robin routing"
+summary: "The PR to document cluster round-robin behavior and feature entry points merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1418"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1418 · 2026 · record 1418", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1418 · Document cluster round-robin behavior and feature entry points
+# PR #1418 merged · Documentation for cluster round-robin routing
 
 ## Observation
 
-Document cluster round-robin behavior and feature entry points. Merged into dev on 2026-12-24.
+The PR to document cluster round-robin behavior and feature entry points merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T02:54:03Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document middleware propagation in the feature catalog. Merged into dev on 2026-12-23.",
-  "title": "PR #1400 · Document middleware propagation in the feature catalog"
+  "summary": "The PR to document middleware propagation in the feature catalog merged into dev on December 23, 2026.",
+  "title": "PR #1400 merged · Documentation for middleware propagation"
 }

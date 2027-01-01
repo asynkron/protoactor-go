@@ -49,6 +49,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said go get failed while compiling the etcd client because its resolver and balancer code referenced undefined option types. Closed on 2022-04-14. Related PR #494 closed without merging. Related PR #668 merged.",
-  "title": "Issue #475 · Missing etcd resolver and balancer types"
+  "summary": "A user reported that go get failed because the etcd client’s resolver and load balancer referenced option types the compiler could not find. Closed on 2022-04-14. Related PR #494 closed without merging. Related PR #668 merged.",
+  "title": "Issue #475 · Undefined types prevented the etcd client from compiling"
 }

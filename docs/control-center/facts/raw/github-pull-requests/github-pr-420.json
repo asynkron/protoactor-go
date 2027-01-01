@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Correct test compilation errors. Merged into dev on 2020-11-11.",
-  "title": "PR #420 · Correct test compilation errors"
+  "summary": "The PR to correct test compilation errors merged into dev on November 11, 2020.",
+  "title": "PR #420 merged · Tests that failed to compile"
 }

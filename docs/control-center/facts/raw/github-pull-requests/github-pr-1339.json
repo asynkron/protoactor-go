@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Enforce handshake/BlockList, protect infra actors, preserve TLS options, and bound resource limits. Closed without merging on 2026-12-24. The target branch was dev.",
-  "title": "PR #1339 · Enforce handshake/BlockList, protect infra actors, preserve TLS options, and bound resource limits"
+  "summary": "The PR aimed to enforce the handshake and BlockList, protect infrastructure actors, preserve TLS settings and limit resource use. It targeted dev and closed without merging on December 24, 2026.",
+  "title": "PR #1339 closed without merging · Connection checks and limits for remote calls"
 }

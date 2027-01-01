@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1327"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1327 · Sender middleware wraps remote deliveries and causes an EndpointWriter panic"
-summary: "The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. Closed on 2026-12-23. Related PR #1356 merged."
+title: "Issue #1327 · Wrapping an internal message caused a panic during remote delivery"
+summary: "A user reported that RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. EndpointWriter expected a different type and panicked. Closed on 2026-12-23. Related PR #1356 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1327"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1327 · 2026 · record 1327", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2026-20261224t135842z.json"}
 ---
 
-# Issue #1327 · Sender middleware wraps remote deliveries and causes an EndpointWriter panic
+# Issue #1327 · Wrapping an internal message caused a panic during remote delivery
 
 ## Observation
 
-The report described an EndpointWriter type assertion panic when RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. Closed on 2026-12-23. Related PR #1356 merged.
+A user reported that RootContext sender middleware wrapped internal remoteDeliver messages in envelopes. EndpointWriter expected a different type and panicked. Closed on 2026-12-23. Related PR #1356 merged.
 
 - Status: closed
 - State reason: completed

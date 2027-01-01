@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Remove commented-out code in actor context, configuration and Props. Merged into dev on 2023-01-31.",
-  "title": "PR #798 · Remove commented-out code in actor context, configuration and Props"
+  "summary": "The PR to remove commented-out code in actor context, configuration and Props merged into dev on January 31, 2023.",
+  "title": "PR #798 merged · Commented-out actor code"
 }

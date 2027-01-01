@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a data race in PrepareMailboxLengthGauge while actors were being spawned with metrics enabled. Closed on 2022-01-21. Related PR #550 merged.",
-  "title": "Issue #546 · A race condition has been introduced with the addition of metrics in the last release"
+  "summary": "A user reported a data race in PrepareMailboxLengthGauge while the system started actors and tracked mailbox lengths. Closed on 2022-01-21. Related PR #550 merged.",
+  "title": "Issue #546 · Starting actors with metrics enabled exposed a data race"
 }

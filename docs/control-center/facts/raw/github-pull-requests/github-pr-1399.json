@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record Git History evidence for the project. Merged into dev on 2026-12-23.",
-  "title": "PR #1399 · Record Git History evidence for the project"
+  "summary": "This PR recorded changes in Git for the project. It merged into dev on December 23, 2026.",
+  "title": "PR #1399 merged · Git history at 6648024a49"
 }

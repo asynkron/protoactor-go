@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Test placement actor shutdown with a consistent hash router and update quality checks. Merged into dev on 2026-12-23. Related issue #1142.",
-  "title": "PR #1355 · Test placement actor shutdown with a consistent hash router and update quality checks"
+  "summary": "The PR aimed to test placement actor shutdown with a consistent hash router and update quality checks. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1142.",
+  "title": "PR #1355 merged · Placement actor shutdown with a consistent hash router"
 }

@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a race in which a TTL update could re-register a member during shutdown and leave Consul reporting it as critical. Closed on 2020-10-07. Related PR #378 merged.",
-  "title": "Issue #377 · Consul cluster race-condition: Service re-registration after cluster shutdown"
+  "summary": "A user reported that a last-minute update to a member’s expiry time could register it again while it was shutting down. Consul would then mark the member as critical. Closed on 2020-10-07. Related PR #378 merged.",
+  "title": "Issue #377 · Consul could list a member again during shutdown"
 }

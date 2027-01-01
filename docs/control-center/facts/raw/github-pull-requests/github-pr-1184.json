@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Align the remote protocol with .NET shared futures. Merged into dev on 2025-08-13.",
-  "title": "PR #1184 · Align the remote protocol with .NET shared futures"
+  "summary": "The PR to align the remote protocol with .NET shared futures merged into dev on August 13, 2025.",
+  "title": "PR #1184 merged · Shared futures across Go and .NET"
 }

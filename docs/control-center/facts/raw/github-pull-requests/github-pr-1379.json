@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Validate remote batches and envelopes before endpoint reader lookups. Merged into dev on 2026-12-23.",
-  "title": "PR #1379 · Validate remote batches and envelopes before endpoint reader lookups"
+  "summary": "The PR to validate remote batches and envelopes before endpoint reader lookups merged into dev on December 23, 2026.",
+  "title": "PR #1379 merged · Remote batch checks before endpoint lookups"
 }

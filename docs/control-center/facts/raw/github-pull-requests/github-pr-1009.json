@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Throttle debug log. Merged into dev on 2023-12-30.",
-  "title": "PR #1009 · Throttle debug log"
+  "summary": "The PR to limit how often the cluster gossiper writes debug messages merged into dev on December 30, 2023.",
+  "title": "PR #1009 merged · Rate limits for debug logs"
 }

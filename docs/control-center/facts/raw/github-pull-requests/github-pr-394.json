@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add an automanaged cluster provider. Merged into dev on 2020-11-08.",
-  "title": "PR #394 · Add an automanaged cluster provider"
+  "summary": "The PR to add an automanaged cluster provider merged into dev on November 8, 2020.",
+  "title": "PR #394 merged · An automanaged cluster provider"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix mailbox spin loop, router panics/races, and runtime safety bugs. Merged into dev on 2026-12-20.",
-  "title": "PR #1335 · Fix mailbox spin loop, router panics/races, and runtime safety bugs"
+  "summary": "The PR aimed to address a mailbox spin loop, router panics, data races and other runtime safety issues. It merged into dev on December 20, 2026.",
+  "title": "PR #1335 merged · Mailbox loops and router failures"
 }

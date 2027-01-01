@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Verify cluster identity for virtual actors. Merged into dev on 2025-08-13.",
-  "title": "PR #1204 · Verify cluster identity for virtual actors"
+  "summary": "The PR to test whether virtual actors have the expected cluster identity merged into dev on August 13, 2025.",
+  "title": "PR #1204 merged · A cluster identity test for virtual actors"
 }

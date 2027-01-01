@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-825"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #825 · Update github.com/hashicorp/consul/api from 1.18.0 to 1.20.0"
-summary: "Update github.com/hashicorp/consul/api from 1.18.0 to 1.20.0. Closed without merging on 2023-07-19. The target branch was dev."
+title: "PR #825 closed without merging · github.com/hashicorp/consul/api 1.20.0"
+summary: "The update from 1.18.0 to 1.20.0 targeted dev. The PR closed without merging on July 19, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/825"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #825 · 2023 · record 825", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #825 · Update github.com/hashicorp/consul/api from 1.18.0 to 1.20.0
+# PR #825 closed without merging · github.com/hashicorp/consul/api 1.20.0
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.18.0 to 1.20.0. Closed without merging on 2023-07-19. The target branch was dev.
+The update from 1.18.0 to 1.20.0 targeted dev. The PR closed without merging on July 19, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-03-08T04:58:15Z

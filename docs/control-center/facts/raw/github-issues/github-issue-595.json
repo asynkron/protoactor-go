@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a go mod tidy failure on the dev branch when OpenTelemetry metric v0.28.0 lacked the number and sdkapi packages required by the Prometheus exporter. Closed on 2022-04-03.",
-  "title": "Issue #595 · The dependency 'go.opentelemetry.io/otel/metric/number' is broken"
+  "summary": "A user reported that the Prometheus exporter needed the number and sdkapi packages. OpenTelemetry metric v0.28.0 lacked both. Closed on 2022-04-03.",
+  "title": "Issue #595 · Missing OpenTelemetry packages broke go mod tidy on dev"
 }

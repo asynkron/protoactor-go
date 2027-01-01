@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-565"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #565 · Update go.opentelemetry.io/otel/metric from 0.26.0 to 0.27.0"
-summary: "Update go.opentelemetry.io/otel/metric from 0.26.0 to 0.27.0. Closed without merging on 2022-02-14. The target branch was dev."
+title: "PR #565 closed without merging · go.opentelemetry.io/otel/metric 0.27.0"
+summary: "The update from 0.26.0 to 0.27.0 targeted dev. The PR closed without merging on February 14, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/565"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #565 · 2022 · record 565", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #565 · Update go.opentelemetry.io/otel/metric from 0.26.0 to 0.27.0
+# PR #565 closed without merging · go.opentelemetry.io/otel/metric 0.27.0
 
 ## Observation
 
-Update go.opentelemetry.io/otel/metric from 0.26.0 to 0.27.0. Closed without merging on 2022-02-14. The target branch was dev.
+The update from 0.26.0 to 0.27.0 targeted dev. The PR closed without merging on February 14, 2022.
 
 - Status: closed_unmerged
 - Created at: 2022-02-14T04:06:58Z

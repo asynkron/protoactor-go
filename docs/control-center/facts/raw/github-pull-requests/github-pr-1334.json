@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Harden Kubernetes cluster provider membership, watch, patching, and lifecycle. Merged into dev on 2026-12-20.",
-  "title": "PR #1334 · Harden Kubernetes cluster provider membership, watch, patching, and lifecycle"
+  "summary": "The PR aimed to improve how the Kubernetes provider tracks members, watches for changes, patches pods and manages its lifecycle. It merged into dev on December 20, 2026.",
+  "title": "PR #1334 merged · Kubernetes membership and lifecycle changes"
 }

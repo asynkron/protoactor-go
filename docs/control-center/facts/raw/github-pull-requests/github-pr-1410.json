@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Record OTel Logs evidence for the project. Merged into dev on 2026-12-24.",
-  "title": "PR #1410 · Record OTel Logs evidence for the project"
+  "summary": "The PR added a snapshot of OpenTelemetry logs to the project’s records. It merged into dev on December 24, 2026.",
+  "title": "PR #1410 merged · OpenTelemetry logs for Dec 23, 2026 at 23:33 UTC"
 }

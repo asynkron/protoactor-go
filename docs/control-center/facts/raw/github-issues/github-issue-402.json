@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report documented a data race between concurrent reads and writes in the remote endpoint manager's ensureConnected method. Closed on 2021-08-15. Related PR #506 merged.",
-  "title": "Issue #402 · Data race remote.ensureConnected()"
+  "summary": "A report described two operations reading and writing the same data at once in ensureConnected, the method that manages remote connections. Closed on 2021-08-15. Related PR #506 merged.",
+  "title": "Issue #402 · Concurrent connection attempts exposed a data race"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-387"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #387 · Update published benchmark results"
-summary: "Update published benchmark results. Merged into dev on 2020-07-29."
+title: "PR #387 merged · Updated benchmark results"
+summary: "The PR to refresh the published benchmark results merged into dev on July 29, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/387"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #387 · 2020 · record 387", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #387 · Update published benchmark results
+# PR #387 merged · Updated benchmark results
 
 ## Observation
 
-Update published benchmark results. Merged into dev on 2020-07-29.
+The PR to refresh the published benchmark results merged into dev on July 29, 2020.
 
 - Status: merged
 - Created at: 2020-06-22T10:41:13Z

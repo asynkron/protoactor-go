@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1223"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1223 · Validate serializer ID range before serialization"
-summary: "Validate serializer ID range before serialization. Merged into dev on 2025-08-25."
+title: "PR #1223 merged · Serializer ID checks before encoding"
+summary: "The PR to validate serializer ID range before serialization merged into dev on August 25, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1223"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1223 · 2025 · record 1223", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1223 · Validate serializer ID range before serialization
+# PR #1223 merged · Serializer ID checks before encoding
 
 ## Observation
 
-Validate serializer ID range before serialization. Merged into dev on 2025-08-25.
+The PR to validate serializer ID range before serialization merged into dev on August 25, 2025.
 
 - Status: merged
 - Created at: 2025-08-25T06:41:14Z

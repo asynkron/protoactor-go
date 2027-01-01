@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-512"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #512 · Update google.golang.org/grpc from 1.40.0 to 1.41.0"
-summary: "Update google.golang.org/grpc from 1.40.0 to 1.41.0. Merged into dev on 2021-09-27."
+title: "PR #512 merged · google.golang.org/grpc 1.41.0"
+summary: "The update from 1.40.0 to 1.41.0 merged into dev on September 27, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/512"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #512 · 2021 · record 512", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #512 · Update google.golang.org/grpc from 1.40.0 to 1.41.0
+# PR #512 merged · google.golang.org/grpc 1.41.0
 
 ## Observation
 
-Update google.golang.org/grpc from 1.40.0 to 1.41.0. Merged into dev on 2021-09-27.
+The update from 1.40.0 to 1.41.0 merged into dev on September 27, 2021.
 
 - Status: merged
 - Created at: 2021-09-27T04:11:04Z

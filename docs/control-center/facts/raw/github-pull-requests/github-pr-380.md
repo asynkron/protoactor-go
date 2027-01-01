@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-380"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #380 · Add UnboundedPriority mailbox type"
-summary: "Add UnboundedPriority mailbox type. Closed without merging on 2020-08-15. The target branch was dev. Related issue #379."
+title: "PR #380 closed without merging · A priority mailbox with no size limit"
+summary: "The PR aimed to add the UnboundedPriority mailbox. It targeted dev and closed without merging on August 15, 2020. GitHub linked the PR to issue #379."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/380"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #380 · 2020 · record 380", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #380 · Add UnboundedPriority mailbox type
+# PR #380 closed without merging · A priority mailbox with no size limit
 
 ## Observation
 
-Add UnboundedPriority mailbox type. Closed without merging on 2020-08-15. The target branch was dev. Related issue #379.
+The PR aimed to add the UnboundedPriority mailbox. It targeted dev and closed without merging on August 15, 2020. GitHub linked the PR to issue #379.
 
 - Status: closed_unmerged
 - Created at: 2020-02-27T16:26:57Z

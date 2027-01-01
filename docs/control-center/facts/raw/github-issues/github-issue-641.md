@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-641"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #641 · Port the final proto contract for Remote from .NET"
-summary: "The request proposed porting the .NET remote protobuf contract so request IDs could reduce the number of futures registered in the process registry. Closed on 2022-05-08."
+title: "Issue #641 · Request IDs could reduce the number of registered futures"
+summary: "The proposal would bring the .NET protobuf format for remote calls to Go. Request IDs could let the process registry track fewer objects that wait for replies. Closed on 2022-05-08."
 dedupe_key: "asynkron/protoactor-go/github-issues/641"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #641 · 2022 · record 641", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #641 · Port the final proto contract for Remote from .NET
+# Issue #641 · Request IDs could reduce the number of registered futures
 
 ## Observation
 
-The request proposed porting the .NET remote protobuf contract so request IDs could reduce the number of futures registered in the process registry. Closed on 2022-05-08.
+The proposal would bring the .NET protobuf format for remote calls to Go. Request IDs could let the process registry track fewer objects that wait for replies. Closed on 2022-05-08.
 
 - Status: closed
 - State reason: completed

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1449"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1449 · Link benchmark profile captures with their matching execution modes"
-summary: "Link benchmark profile captures with their matching execution modes. Merged into dev on 2026-12-24."
+title: "PR #1449 merged · Benchmark profiles and execution modes"
+summary: "The PR aimed to link each benchmark profile to the execution mode that produced it. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1449"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1449 · 2026 · record 1449", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1449 · Link benchmark profile captures with their matching execution modes
+# PR #1449 merged · Benchmark profiles and execution modes
 
 ## Observation
 
-Link benchmark profile captures with their matching execution modes. Merged into dev on 2026-12-24.
+The PR aimed to link each benchmark profile to the execution mode that produced it. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T13:29:39Z

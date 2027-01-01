@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed bringing the cluster publish and subscribe feature from Proto.Actor for .NET to Go. Closed on 2023-01-21. Related PR #783 merged.",
-  "title": "Issue #599 · Port over the Cluster PubSub feature from .NET"
+  "summary": "A contributor asked to bring Proto.Actor’s .NET feature for publishing messages to subscribers across the cluster to Go. Closed on 2023-01-21. Related PR #783 merged.",
+  "title": "Issue #599 · Could Go support cluster subscriptions like .NET?"
 }

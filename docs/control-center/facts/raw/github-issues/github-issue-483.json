@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting PartitionPlacementActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15.",
-  "title": "Issue #483 · Port PartitionPlacementActor"
+  "summary": "The request proposed bringing PartitionPlacementActor to Go as part of the work to find actors in a cluster. Closed on 2021-05-15.",
+  "title": "Issue #483 · A request for actor placement by partition in Go"
 }

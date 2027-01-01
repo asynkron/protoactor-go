@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed carrying a value and an error in RequestFuture responses so callers could learn about failures without waiting for a timeout. Closed on 2026-01-16.",
-  "title": "Issue #772 · Error handling in RequestFuture responses"
+  "summary": "The proposal would let a reply carry both a value and an error. Callers could then learn about a failure without waiting for the request to time out. Closed on 2026-01-16.",
+  "title": "Issue #772 · Could RequestFuture report errors before a timeout?"
 }

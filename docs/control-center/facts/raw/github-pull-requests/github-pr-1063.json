@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/persistence. Closed without merging on 2024-04-13. The target branch was dev.",
-  "title": "PR #1063 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/persistence"
+  "summary": "The update from 1.31.0 to 1.33.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/persistence.",
+  "title": "PR #1063 closed without merging · google.golang.org/protobuf 1.33.0 in persistence"
 }

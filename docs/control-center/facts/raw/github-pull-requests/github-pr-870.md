@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-870"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #870 · Upgrade the OpenTelemetry Go module"
-summary: "Upgrade the OpenTelemetry Go module. Merged into dev on 2023-07-21."
+title: "PR #870 merged · An OpenTelemetry upgrade"
+summary: "The PR to upgrade the OpenTelemetry Go module merged into dev on July 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/870"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #870 · 2023 · record 870", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #870 · Upgrade the OpenTelemetry Go module
+# PR #870 merged · An OpenTelemetry upgrade
 
 ## Observation
 
-Upgrade the OpenTelemetry Go module. Merged into dev on 2023-07-21.
+The PR to upgrade the OpenTelemetry Go module merged into dev on July 21, 2023.
 
 - Status: merged
 - Created at: 2023-07-20T16:01:45Z

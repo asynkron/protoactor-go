@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update automanaged cluster membership and the cluster broadcast example. Merged into dev on 2020-11-08.",
-  "title": "PR #417 · Update automanaged cluster membership and the cluster broadcast example"
+  "summary": "The PR to update automanaged cluster membership and the cluster broadcast example merged into dev on November 8, 2020.",
+  "title": "PR #417 merged · Cluster membership and broadcast examples"
 }

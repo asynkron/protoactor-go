@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add test-scoped event assertions with automatic subscription cleanup. Merged into dev on 2026-12-24.",
-  "title": "PR #1432 · Add test-scoped event assertions with automatic subscription cleanup"
+  "summary": "The PR aimed to let tests check events and automatically remove the subscriptions afterward. It merged into dev on December 24, 2026.",
+  "title": "PR #1432 merged · Test event checks with automatic cleanup"
 }

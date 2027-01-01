@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/protobuf from 1.36.7 to 1.36.8. Closed without merging on 2025-09-09. The target branch was dev.",
-  "title": "PR #1212 · Update google.golang.org/protobuf from 1.36.7 to 1.36.8"
+  "summary": "The update from 1.36.7 to 1.36.8 targeted dev. The PR closed without merging on September 9, 2025.",
+  "title": "PR #1212 closed without merging · google.golang.org/protobuf 1.36.8"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Create Dependabot config file. Merged into dev on 2021-01-04.",
-  "title": "PR #439 · Create Dependabot config file"
+  "summary": "The PR to create Dependabot config file merged into dev on January 4, 2021.",
+  "title": "PR #439 merged · A Dependabot configuration file"
 }

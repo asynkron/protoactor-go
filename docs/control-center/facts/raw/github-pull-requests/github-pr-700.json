@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Stop running actors on graceful shutdown. Merged into dev on 2022-10-02. Related issue #699.",
-  "title": "PR #700 · Stop running actors on graceful shutdown"
+  "summary": "The PR to stop running actors on graceful shutdown merged into dev on October 2, 2022. GitHub linked the PR to issue #699.",
+  "title": "PR #700 merged · Running actors during graceful shutdown"
 }

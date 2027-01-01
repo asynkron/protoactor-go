@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal suggested using the existing OpenTracing integration as a starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16.",
-  "title": "Issue #626 · Port OpenTelemetry Tracing"
+  "summary": "The proposal would use the existing OpenTracing integration as the starting point for OpenTelemetry tracing in Go. Closed on 2026-01-16.",
+  "title": "Issue #626 · Could Go reuse its tracing code for OpenTelemetry?"
 }

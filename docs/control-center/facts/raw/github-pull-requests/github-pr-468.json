@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Align 64-bit values for atomic access. Merged into dev on 2021-04-29.",
-  "title": "PR #468 · Align 64-bit values for atomic access"
+  "summary": "The PR to align 64-bit values used by atomic operations merged into dev on April 29, 2021.",
+  "title": "PR #468 merged · Memory alignment for atomic operations"
 }

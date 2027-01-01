@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Exercise the GitHub Actions test workflow. Merged into dev on 2022-04-11.",
-  "title": "PR #610 · Exercise the GitHub Actions test workflow"
+  "summary": "The PR to exercise the GitHub Actions test workflow merged into dev on April 11, 2022.",
+  "title": "PR #610 merged · A trial of the GitHub Actions test workflow"
 }

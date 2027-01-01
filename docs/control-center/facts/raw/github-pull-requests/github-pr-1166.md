@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1166"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1166 · Remove unused thread pool latency metric"
-summary: "Remove unused thread pool latency metric. Merged into dev on 2025-08-12."
+title: "PR #1166 merged · Removal of an unused latency metric"
+summary: "The PR to remove unused thread pool latency metric merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1166"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1166 · 2025 · record 1166", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1166 · Remove unused thread pool latency metric
+# PR #1166 merged · Removal of an unused latency metric
 
 ## Observation
 
-Remove unused thread pool latency metric. Merged into dev on 2025-08-12.
+The PR to remove unused thread pool latency metric merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T17:13:38Z

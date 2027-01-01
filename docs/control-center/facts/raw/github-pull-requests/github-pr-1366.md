@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1366"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1366 · Performance audit: Cluster pubsub, producers and delivery"
-summary: "Performance audit: Cluster pubsub, producers and delivery. Merged into dev on 2026-12-23."
+title: "PR #1366 merged · Performance review of cluster pubsub, producers and delivery"
+summary: "The PR merged into dev on December 23, 2026. It changed 11 files, including docs/compliance/pubsub-performance-audit.md."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1366"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1366 · 2026 · record 1366", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1366 · Performance audit: Cluster pubsub, producers and delivery
+# PR #1366 merged · Performance review of cluster pubsub, producers and delivery
 
 ## Observation
 
-Performance audit: Cluster pubsub, producers and delivery. Merged into dev on 2026-12-23.
+The PR merged into dev on December 23, 2026. It changed 11 files, including docs/compliance/pubsub-performance-audit.md.
 
 - Status: merged
 - Created at: 2026-12-23T01:37:16Z

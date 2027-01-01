@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-523"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #523 · Allow disabling the default standard error logger"
-summary: "Allow disabling the default standard error logger. Merged into dev on 2021-11-29. Related issue #522."
+title: "PR #523 merged · An option to disable the default logger"
+summary: "The PR aimed to let users disable the default logger that writes to standard error. It merged into dev on November 29, 2021. GitHub linked the PR to issue #522."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/523"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #523 · 2021 · record 523", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #523 · Allow disabling the default standard error logger
+# PR #523 merged · An option to disable the default logger
 
 ## Observation
 
-Allow disabling the default standard error logger. Merged into dev on 2021-11-29. Related issue #522.
+The PR aimed to let users disable the default logger that writes to standard error. It merged into dev on November 29, 2021. GitHub linked the PR to issue #522.
 
 - Status: merged
 - Created at: 2021-11-19T13:34:37Z

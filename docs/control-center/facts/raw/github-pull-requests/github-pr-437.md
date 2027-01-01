@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-437"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #437 · Correct the Slack invitation in the README"
-summary: "Correct the Slack invitation in the README. Merged into dev on 2020-12-28."
+title: "PR #437 merged · The Slack invitation in the README"
+summary: "The PR to correct the Slack invitation in the README merged into dev on December 28, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/437"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #437 · 2020 · record 437", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #437 · Correct the Slack invitation in the README
+# PR #437 merged · The Slack invitation in the README
 
 ## Observation
 
-Correct the Slack invitation in the README. Merged into dev on 2020-12-28.
+The PR to correct the Slack invitation in the README merged into dev on December 28, 2020.
 
 - Status: merged
 - Created at: 2020-12-28T16:06:31Z

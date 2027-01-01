@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-994"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #994 · Remove GrainResponse"
-summary: "The proposal called for returning grain replies directly and retiring the GrainResponse envelope. Closed on 2023-12-24. Related PR #993 merged."
+title: "Issue #994 · A contributor proposed letting grains return replies directly"
+summary: "The change would let a grain send its reply without wrapping it in a GrainResponse object. Closed on 2023-12-24. Related PR #993 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/994"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #994 · 2023 · record 994", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #994 · Remove GrainResponse
+# Issue #994 · A contributor proposed letting grains return replies directly
 
 ## Observation
 
-The proposal called for returning grain replies directly and retiring the GrainResponse envelope. Closed on 2023-12-24. Related PR #993 merged.
+The change would let a grain send its reply without wrapping it in a GrainResponse object. Closed on 2023-12-24. Related PR #993 merged.
 
 - Status: closed
 - State reason: completed

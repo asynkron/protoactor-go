@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Same-source quality durations vary without identifying test performance or its cause",
-  "summary": "Two retained cohorts contain 16 distinct executions across 13 revisions, with 15 passed outcomes and one unavailable quality outcome. At one revision, passes took 411248 and 282109 ms around an unavailable-evidence execution. Separate aggregate duration, gate outcome and evidence availability before judging performance; comparable conditions and phase/test evidence are missing.",
-  "why": "Two quality runs passed on identical code, but one took about 129 seconds longer. Treating the shorter run as a test speedup could send maintainers looking for an optimization in unchanged code.",
+  "title": "Passing quality runs on identical code differed by 129 seconds",
+  "summary": "On December 27, 2026, two runs on the same revision passed in about 6 minutes 51 seconds and 4 minutes 42 seconds. A run between them ended after about 1 minute 54 seconds without a usable quality result. Across the 16 sampled runs, 15 passed and one lacked a result.",
+  "why": "The durations cover entire runs. Without separate timings for setup and tests, there is no way to tell whether individual tests got faster or what caused the difference.",
   "how": "Repeat the same test suite on one revision with comparable machine load and cache state. Time setup and individual tests separately, and flag runs with missing quality results before comparing durations.",
   "component": "Quality runs",
   "derived_from": [

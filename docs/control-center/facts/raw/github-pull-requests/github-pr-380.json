@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add UnboundedPriority mailbox type. Closed without merging on 2020-08-15. The target branch was dev. Related issue #379.",
-  "title": "PR #380 · Add UnboundedPriority mailbox type"
+  "summary": "The PR aimed to add the UnboundedPriority mailbox. It targeted dev and closed without merging on August 15, 2020. GitHub linked the PR to issue #379.",
+  "title": "PR #380 closed without merging · A priority mailbox with no size limit"
 }

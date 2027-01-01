@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Embed automanaged provider mutexes. Merged into dev on 2025-08-09.",
-  "title": "PR #1148 · Embed automanaged provider mutexes"
+  "summary": "The PR to embed automanaged provider mutexes merged into dev on August 9, 2025.",
+  "title": "PR #1148 merged · Mutexes in the automanaged cluster provider"
 }

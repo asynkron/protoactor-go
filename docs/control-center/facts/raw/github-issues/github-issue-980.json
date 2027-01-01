@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how to let a grain handle a call back from a second grain while waiting for that grain to reply. Closed on 2023-12-24. Related PR #983 merged.",
-  "title": "Issue #980 · How to do grain reentrance"
+  "summary": "A user asked how one grain could take a call from a second grain while still waiting for that second grain to answer an earlier call. Closed on 2023-12-24. Related PR #983 merged.",
+  "title": "Issue #980 · Could a grain handle a callback while waiting for a reply?"
 }

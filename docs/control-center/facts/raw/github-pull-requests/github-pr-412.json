@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Introduce ActorSystem and update callers to use system-scoped actors. Merged into dev on 2020-11-08. Related issue #407.",
-  "title": "PR #412 · Introduce ActorSystem and update callers to use system-scoped actors"
+  "summary": "The PR aimed to introduce ActorSystem and let each system manage its own actors. It merged into dev on November 8, 2020. GitHub linked the PR to issue #407.",
+  "title": "PR #412 merged · ActorSystem and separate sets of actors"
 }

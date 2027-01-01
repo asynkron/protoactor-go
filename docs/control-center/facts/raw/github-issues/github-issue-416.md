@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-416"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #416 · Copy Proto.Actor .NET proto files to Go"
-summary: "The proposal called for copying the .NET Protocol Buffers definitions into the Go project to align the two APIs. Closed on 2021-05-02."
+title: "Issue #416 · A proposal to share message definitions between Go and .NET"
+summary: "A contributor proposed copying the .NET Protocol Buffers definitions into the Go project so the two APIs would agree. Closed on 2021-05-02."
 dedupe_key: "asynkron/protoactor-go/github-issues/416"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #416 · 2020 · record 416", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #416 · Copy Proto.Actor .NET proto files to Go
+# Issue #416 · A proposal to share message definitions between Go and .NET
 
 ## Observation
 
-The proposal called for copying the .NET Protocol Buffers definitions into the Go project to align the two APIs. Closed on 2021-05-02.
+A contributor proposed copying the .NET Protocol Buffers definitions into the Go project so the two APIs would agree. Closed on 2021-05-02.
 
 - Status: closed
 - State reason: completed

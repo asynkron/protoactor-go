@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-572"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #572 · Prevent unintended cancellation of the receive timeout timer"
-summary: "Prevent unintended cancellation of the receive timeout timer. Merged into dev on 2022-03-28."
+title: "PR #572 merged · Unexpected cancellation of receive timeouts"
+summary: "The PR aimed to prevent the timer for receive timeouts from being canceled unintentionally. It merged into dev on March 28, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/572"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #572 · 2022 · record 572", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #572 · Prevent unintended cancellation of the receive timeout timer
+# PR #572 merged · Unexpected cancellation of receive timeouts
 
 ## Observation
 
-Prevent unintended cancellation of the receive timeout timer. Merged into dev on 2022-03-28.
+The PR aimed to prevent the timer for receive timeouts from being canceled unintentionally. It merged into dev on March 28, 2022.
 
 - Status: merged
 - Created at: 2022-02-21T13:48:08Z

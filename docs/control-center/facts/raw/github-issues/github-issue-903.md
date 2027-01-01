@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-903"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #903 · Grain parent child supervision"
-summary: "The question asked whether a parent grain could supervise child grains on the same node and stop them when it shut down. Closed on 2023-11-18."
+title: "Issue #903 · Could a parent grain stop its children when it shuts down?"
+summary: "A user asked whether a parent grain could supervise child grains on the same node and stop them all when the parent stopped. Closed on 2023-11-18."
 dedupe_key: "asynkron/protoactor-go/github-issues/903"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #903 · 2023 · record 903", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #903 · Grain parent child supervision
+# Issue #903 · Could a parent grain stop its children when it shuts down?
 
 ## Observation
 
-The question asked whether a parent grain could supervise child grains on the same node and stop them when it shut down. Closed on 2023-11-18.
+A user asked whether a parent grain could supervise child grains on the same node and stop them all when the parent stopped. Closed on 2023-11-18.
 
 - Status: closed
 - State reason: completed

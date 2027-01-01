@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-396"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #396 · log: maybe we need a logging library?"
-summary: "The issue proposed using a shared logging library to make log output consistent across cluster providers and other components. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged."
+title: "Issue #396 · A proposal for consistent logs across cluster providers"
+summary: "The proposal would use one logging library so cluster providers and other components could produce logs in the same format. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/396"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #396 · 2020 · record 396", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #396 · log: maybe we need a logging library?
+# Issue #396 · A proposal for consistent logs across cluster providers
 
 ## Observation
 
-The issue proposed using a shared logging library to make log output consistent across cluster providers and other components. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged.
+The proposal would use one logging library so cluster providers and other components could produce logs in the same format. Closed on 2021-01-08. Related PR #423 merged. Related PR #424 merged.
 
 - Status: closed
 - State reason: completed

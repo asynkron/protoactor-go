@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-379"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #379 · priority queues?"
-summary: "The issue asked how to implement a priority queue in Proto.Actor when the default mailbox type was unexported. Closed on 2026-01-16. Related PR #380 closed without merging."
+title: "Issue #379 · How can an actor process urgent messages first?"
+summary: "A user wanted a priority queue but could not access the default mailbox type from outside the package. Closed on 2026-01-16. Related PR #380 closed without merging."
 dedupe_key: "asynkron/protoactor-go/github-issues/379"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #379 · 2020 · record 379", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #379 · priority queues?
+# Issue #379 · How can an actor process urgent messages first?
 
 ## Observation
 
-The issue asked how to implement a priority queue in Proto.Actor when the default mailbox type was unexported. Closed on 2026-01-16. Related PR #380 closed without merging.
+A user wanted a priority queue but could not access the default mailbox type from outside the package. Closed on 2026-01-16. Related PR #380 closed without merging.
 
 - Status: closed
 - State reason: completed

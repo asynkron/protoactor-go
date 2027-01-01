@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1331"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1331 · Restore the empty routee guard in the round robin and random routers"
-summary: "Restore the empty routee guard in the round robin and random routers. Closed without merging on 2026-12-23. The target branch was dev."
+title: "PR #1331 closed without merging · Routers with no recipients"
+summary: "The PR aimed to restore the check for an empty list of recipients in round-robin and random routers. It targeted dev and closed without merging on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1331"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1331 · 2026 · record 1331", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1331 · Restore the empty routee guard in the round robin and random routers
+# PR #1331 closed without merging · Routers with no recipients
 
 ## Observation
 
-Restore the empty routee guard in the round robin and random routers. Closed without merging on 2026-12-23. The target branch was dev.
+The PR aimed to restore the check for an empty list of recipients in round-robin and random routers. It targeted dev and closed without merging on December 23, 2026.
 
 - Status: closed_unmerged
 - Created at: 2026-11-07T19:55:22Z

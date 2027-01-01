@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1044"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1044 · Adjust logging in actor throttling, dead letters, cluster placement and PubSub"
-summary: "Adjust logging in actor throttling, dead letters, cluster placement and PubSub. Merged into dev on 2024-03-31."
+title: "PR #1044 merged · Logs for actor and cluster events"
+summary: "The PR aimed to adjust logging in actor throttling, dead letters, cluster placement and PubSub. It merged into dev on March 31, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1044"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1044 · 2024 · record 1044", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1044 · Adjust logging in actor throttling, dead letters, cluster placement and PubSub
+# PR #1044 merged · Logs for actor and cluster events
 
 ## Observation
 
-Adjust logging in actor throttling, dead letters, cluster placement and PubSub. Merged into dev on 2024-03-31.
+The PR aimed to adjust logging in actor throttling, dead letters, cluster placement and PubSub. It merged into dev on March 31, 2024.
 
 - Status: merged
 - Created at: 2024-03-30T05:21:37Z

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Compliance audit planning: Performance. Merged into dev on 2026-12-23.",
-  "title": "PR #1360 · Compliance audit planning: Performance"
+  "summary": "The PR to plan a compliance audit of performance merged into dev on December 23, 2026.",
+  "title": "PR #1360 merged · Planning for the performance audit"
 }

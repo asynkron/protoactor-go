@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described how a slow subscriber could delay delivery of the next batch in PubSubMemberDeliveryActor. Closed on 2026-01-16.",
-  "title": "Issue #1011 · subscriber may block PubSubMemberDeliveryActor"
+  "summary": "A user reported that when one subscriber was slow, PubSubMemberDeliveryActor could take longer to send the next batch. Closed on 2026-01-16.",
+  "title": "Issue #1011 · One slow subscriber could delay the next message batch"
 }

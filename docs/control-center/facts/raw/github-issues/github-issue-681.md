@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-681"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #681 · Nested heartbeat payloads in gossip state"
-summary: "The report described cluster gossip heartbeat packets that kept growing as protobuf Any messages became nested inside one another. Closed on 2022-06-16. Related PR #682 merged."
+title: "Issue #681 · Cluster heartbeat messages kept growing"
+summary: "A user reported that protobuf Any messages were nesting inside one another in cluster gossip. The heartbeat packets grew as a result. Closed on 2022-06-16. Related PR #682 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/681"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #681 · 2022 · record 681", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #681 · Nested heartbeat payloads in gossip state
+# Issue #681 · Cluster heartbeat messages kept growing
 
 ## Observation
 
-The report described cluster gossip heartbeat packets that kept growing as protobuf Any messages became nested inside one another. Closed on 2022-06-16. Related PR #682 merged.
+A user reported that protobuf Any messages were nesting inside one another in cluster gossip. The heartbeat packets grew as a result. Closed on 2022-06-16. Related PR #682 merged.
 
 - Status: closed
 - State reason: completed

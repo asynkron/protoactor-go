@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for returning grain replies directly and retiring the GrainResponse envelope. Closed on 2023-12-24. Related PR #993 merged.",
-  "title": "Issue #994 · Remove GrainResponse"
+  "summary": "The change would let a grain send its reply without wrapping it in a GrainResponse object. Closed on 2023-12-24. Related PR #993 merged.",
+  "title": "Issue #994 · A contributor proposed letting grains return replies directly"
 }

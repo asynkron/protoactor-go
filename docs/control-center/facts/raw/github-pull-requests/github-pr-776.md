@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-776"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #776 · Stop the gossiper during shutdown"
-summary: "Stop the gossiper during shutdown. Merged into dev on 2023-01-18."
+title: "PR #776 merged · Shutdown of cluster gossip"
+summary: "The PR to stop the gossiper during shutdown merged into dev on January 18, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/776"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #776 · 2023 · record 776", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #776 · Stop the gossiper during shutdown
+# PR #776 merged · Shutdown of cluster gossip
 
 ## Observation
 
-Stop the gossiper during shutdown. Merged into dev on 2023-01-18.
+The PR to stop the gossiper during shutdown merged into dev on January 18, 2023.
 
 - Status: merged
 - Created at: 2023-01-08T17:14:52Z

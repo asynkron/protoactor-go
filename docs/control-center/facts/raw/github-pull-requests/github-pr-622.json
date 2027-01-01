@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/emirpasic/gods from 1.15.0 to 1.16.0. Closed without merging on 2022-04-14. The target branch was dev.",
-  "title": "PR #622 · Update github.com/emirpasic/gods from 1.15.0 to 1.16.0"
+  "summary": "The update from 1.15.0 to 1.16.0 targeted dev. The PR closed without merging on April 14, 2022.",
+  "title": "PR #622 closed without merging · github.com/emirpasic/gods 1.16.0"
 }

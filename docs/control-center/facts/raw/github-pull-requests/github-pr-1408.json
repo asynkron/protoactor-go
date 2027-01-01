@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Assess what the collected OpenTelemetry data can establish about the runtime. Merged into dev on 2026-12-23.",
-  "title": "PR #1408 · Assess what the collected OpenTelemetry data can establish about the runtime"
+  "summary": "The PR aimed to assess what the collected OpenTelemetry data can establish about the runtime. It merged into dev on December 23, 2026.",
+  "title": "PR #1408 merged · What OpenTelemetry data can show about the runtime"
 }

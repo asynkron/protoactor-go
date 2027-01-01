@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked which grain generator version to use and how to import Google protobuf definitions after an import of empty.proto produced incomplete code. Closed on 2022-03-19.",
-  "title": "Issue #582 · Grain generation with imported protobuf definitions"
+  "summary": "A user asked which version of the grain generator to use and how to import Google protobuf definitions. Closed on 2022-03-19.",
+  "title": "Issue #582 · Importing empty.proto left generated grain code incomplete"
 }

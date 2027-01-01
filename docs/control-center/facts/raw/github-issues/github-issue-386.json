@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said a snapshot request during PersistReceive could clear the sender and send a subsequent reply to dead letters. Closed on 2026-01-16.",
-  "title": "Issue #386 · Sender is lost after PersistReceive"
+  "summary": "A user reported that a snapshot request during PersistReceive could clear the sender’s address. The next reply then went to dead letters. Closed on 2026-01-16.",
+  "title": "Issue #386 · A snapshot request could leave a reply without a recipient"
 }

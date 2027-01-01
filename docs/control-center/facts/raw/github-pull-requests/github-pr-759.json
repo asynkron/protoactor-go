@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Replace the spaolacci Murmur3 implementation with twmb Murmur3. Merged into dev on 2023-01-18. Related issue #758.",
-  "title": "PR #759 · Replace the spaolacci Murmur3 implementation with twmb Murmur3"
+  "summary": "The PR to replace spaolacci’s Murmur3 implementation with twmb’s merged into dev on January 18, 2023. GitHub linked the PR to issue #758.",
+  "title": "PR #759 merged · A different Murmur3 implementation"
 }

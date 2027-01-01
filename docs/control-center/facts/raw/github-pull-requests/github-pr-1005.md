@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1005"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1005 · Correct retry counting for cluster requests"
-summary: "Correct retry counting for cluster requests. Merged into dev on 2023-12-27."
+title: "PR #1005 merged · How cluster requests count retries"
+summary: "The PR to correct retry counting for cluster requests merged into dev on December 27, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1005"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1005 · 2023 · record 1005", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #1005 · Correct retry counting for cluster requests
+# PR #1005 merged · How cluster requests count retries
 
 ## Observation
 
-Correct retry counting for cluster requests. Merged into dev on 2023-12-27.
+The PR to correct retry counting for cluster requests merged into dev on December 27, 2023.
 
 - Status: merged
 - Created at: 2023-12-27T09:13:39Z

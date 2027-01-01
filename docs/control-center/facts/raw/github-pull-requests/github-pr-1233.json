@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle endpoint connection errors. Merged into dev on 2026-01-18.",
-  "title": "PR #1233 · Handle endpoint connection errors"
+  "summary": "The PR to handle endpoint connection errors merged into dev on January 18, 2026.",
+  "title": "PR #1233 merged · Endpoint connection errors"
 }

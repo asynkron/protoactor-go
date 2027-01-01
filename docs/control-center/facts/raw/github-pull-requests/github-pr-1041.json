@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Reduce warnings in cluster configuration, consensus and gossip code. Closed without merging on 2024-03-22. The target branch was dev.",
-  "title": "PR #1041 · Reduce warnings in cluster configuration, consensus and gossip code"
+  "summary": "The PR aimed to reduce warnings in cluster configuration, consensus and gossip code. It targeted dev and closed without merging on March 22, 2024.",
+  "title": "PR #1041 closed without merging · Warnings in cluster code"
 }

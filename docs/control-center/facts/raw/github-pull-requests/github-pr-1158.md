@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1158"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1158 · Port support for captured actor contexts"
-summary: "Port support for captured actor contexts. Merged into dev on 2025-08-11."
+title: "PR #1158 merged · Support for captured actor contexts"
+summary: "The PR to port support for captured actor contexts merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1158"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1158 · 2025 · record 1158", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1158 · Port support for captured actor contexts
+# PR #1158 merged · Support for captured actor contexts
 
 ## Observation
 
-Port support for captured actor contexts. Merged into dev on 2025-08-11.
+The PR to port support for captured actor contexts merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T17:12:02Z

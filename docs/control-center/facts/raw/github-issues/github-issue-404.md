@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-404"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #404 · How to rolling update protoactor cluster without losing states?"
-summary: "The issue asked how to preserve grain state during rolling upgrades after reporting state loss when cluster nodes shut down gracefully. Closed on 2026-01-16."
+title: "Issue #404 · How can a cluster keep actor state during a rolling upgrade?"
+summary: "A user reported losing the state of virtual actors, known as grains, even when nodes shut down cleanly. They asked how to upgrade the cluster without losing that state. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/404"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #404 · 2020 · record 404", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #404 · How to rolling update protoactor cluster without losing states?
+# Issue #404 · How can a cluster keep actor state during a rolling upgrade?
 
 ## Observation
 
-The issue asked how to preserve grain state during rolling upgrades after reporting state loss when cluster nodes shut down gracefully. Closed on 2026-01-16.
+A user reported losing the state of virtual actors, known as grains, even when nodes shut down cleanly. They asked how to upgrade the cluster without losing that state. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting support for graceful member departures. Closed on 2024-04-06.",
-  "title": "Issue #640 · Port Gracefully Left"
+  "summary": "A contributor wanted Go to support planned departures from the cluster. Closed on 2024-04-06.",
+  "title": "Issue #640 · Could members leave a cluster gracefully?"
 }

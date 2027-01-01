@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refresh dependency checksums across root and example Go modules. Merged into dev on 2024-04-13.",
-  "title": "PR #1071 · Refresh dependency checksums across root and example Go modules"
+  "summary": "The PR to refresh dependency checksums across root and example Go modules merged into dev on April 13, 2024.",
+  "title": "PR #1071 merged · Dependency checksums in Go modules"
 }

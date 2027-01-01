@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Remove unnecessary whitespace from generated Go grain code. Merged into dev on 2023-11-28.",
-  "title": "PR #974 · Remove unnecessary whitespace from generated Go grain code"
+  "summary": "The PR to remove unnecessary whitespace from generated Go grain code merged into dev on November 28, 2023.",
+  "title": "PR #974 merged · Whitespace in generated Go grain code"
 }

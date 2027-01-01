@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-854"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #854 · Use String methods in place of fmt.Sprintf"
-summary: "Use String methods in place of fmt.Sprintf. Merged into dev on 2023-10-13."
+title: "PR #854 merged · String formatting without fmt.Sprintf"
+summary: "The PR to use String methods in place of fmt.Sprintf merged into dev on October 13, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/854"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #854 · 2023 · record 854", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #854 · Use String methods in place of fmt.Sprintf
+# PR #854 merged · String formatting without fmt.Sprintf
 
 ## Observation
 
-Use String methods in place of fmt.Sprintf. Merged into dev on 2023-10-13.
+The PR to use String methods in place of fmt.Sprintf merged into dev on October 13, 2023.
 
 - Status: merged
 - Created at: 2023-07-09T07:43:43Z

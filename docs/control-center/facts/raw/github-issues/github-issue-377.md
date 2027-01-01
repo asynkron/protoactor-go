@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-377"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #377 · Consul cluster race-condition: Service re-registration after cluster shutdown"
-summary: "The report described a race in which a TTL update could re-register a member during shutdown and leave Consul reporting it as critical. Closed on 2020-10-07. Related PR #378 merged."
+title: "Issue #377 · Consul could list a member again during shutdown"
+summary: "A user reported that a last-minute update to a member’s expiry time could register it again while it was shutting down. Consul would then mark the member as critical. Closed on 2020-10-07. Related PR #378 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/377"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #377 · 2020 · record 377", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #377 · Consul cluster race-condition: Service re-registration after cluster shutdown
+# Issue #377 · Consul could list a member again during shutdown
 
 ## Observation
 
-The report described a race in which a TTL update could re-register a member during shutdown and leave Consul reporting it as critical. Closed on 2020-10-07. Related PR #378 merged.
+A user reported that a last-minute update to a member’s expiry time could register it again while it was shutting down. Consul would then mark the member as critical. Closed on 2020-10-07. Related PR #378 merged.
 
 - Status: closed
 - State reason: completed

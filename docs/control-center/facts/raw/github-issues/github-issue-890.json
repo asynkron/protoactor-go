@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how to build a WebSocket gateway that let clients send requests to a cluster and receive messages pushed by the cluster. Closed on 2026-01-16.",
-  "title": "Issue #890 · WebSocket gateway for cluster requests and push messages"
+  "summary": "A user wanted a gateway that could forward client requests to a cluster and deliver messages the cluster pushed back to clients. Closed on 2026-01-16.",
+  "title": "Issue #890 · How could WebSocket clients send requests and receive cluster updates?"
 }

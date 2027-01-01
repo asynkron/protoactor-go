@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1009"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1009 · Throttle debug log"
-summary: "Throttle debug log. Merged into dev on 2023-12-30."
+title: "PR #1009 merged · Rate limits for debug logs"
+summary: "The PR to limit how often the cluster gossiper writes debug messages merged into dev on December 30, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1009"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1009 · 2023 · record 1009", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #1009 · Throttle debug log
+# PR #1009 merged · Rate limits for debug logs
 
 ## Observation
 
-Throttle debug log. Merged into dev on 2023-12-30.
+The PR to limit how often the cluster gossiper writes debug messages merged into dev on December 30, 2023.
 
 - Status: merged
 - Created at: 2023-12-30T03:29:06Z

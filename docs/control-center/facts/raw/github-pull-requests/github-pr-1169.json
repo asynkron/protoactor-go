@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Configure global meter provider in metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1169 · Configure global meter provider in metrics"
+  "summary": "The PR to configure global meter provider in metrics merged into dev on August 12, 2025.",
+  "title": "PR #1169 merged · A global provider for metrics"
 }

@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-header. Merged into dev on 2024-04-12.",
-  "title": "PR #1058 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/remote-header"
+  "summary": "The update from 1.31.0 to 1.33.0 merged into dev on April 12, 2024. The change affected /examples/remote-header.",
+  "title": "PR #1058 merged · google.golang.org/protobuf 1.33.0 in remote-header"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document the mapping between Kubernetes pods and cluster members. Merged into dev on 2026-12-23.",
-  "title": "PR #1407 · Document the mapping between Kubernetes pods and cluster members"
+  "summary": "The PR to document the mapping between Kubernetes pods and cluster members merged into dev on December 23, 2026.",
+  "title": "PR #1407 merged · How Kubernetes pods map to cluster members"
 }

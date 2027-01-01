@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Close the CPU profile after recording. Merged into dev on 2024-04-04.",
-  "title": "PR #1046 · Close the CPU profile after recording"
+  "summary": "The PR to close the CPU profile after recording merged into dev on April 4, 2024.",
+  "title": "PR #1046 merged · Closing a CPU profile after recording"
 }

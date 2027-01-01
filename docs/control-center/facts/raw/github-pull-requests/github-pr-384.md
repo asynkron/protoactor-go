@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-384"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #384 · Move example programs to the _examples directory"
-summary: "Move example programs to the _examples directory. Merged into dev on 2020-07-29."
+title: "PR #384 merged · The _examples directory"
+summary: "The PR to move example programs to the _examples directory merged into dev on July 29, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/384"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #384 · 2020 · record 384", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #384 · Move example programs to the _examples directory
+# PR #384 merged · The _examples directory
 
 ## Observation
 
-Move example programs to the _examples directory. Merged into dev on 2020-07-29.
+The PR to move example programs to the _examples directory merged into dev on July 29, 2020.
 
 - Status: merged
 - Created at: 2020-06-06T01:01:42Z

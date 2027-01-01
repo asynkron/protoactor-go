@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Port support for captured actor contexts. Merged into dev on 2025-08-11.",
-  "title": "PR #1158 · Port support for captured actor contexts"
+  "summary": "The PR to port support for captured actor contexts merged into dev on August 11, 2025.",
+  "title": "PR #1158 merged · Support for captured actor contexts"
 }

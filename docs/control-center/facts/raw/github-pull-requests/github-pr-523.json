@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Allow disabling the default standard error logger. Merged into dev on 2021-11-29. Related issue #522.",
-  "title": "PR #523 · Allow disabling the default standard error logger"
+  "summary": "The PR aimed to let users disable the default logger that writes to standard error. It merged into dev on November 29, 2021. GitHub linked the PR to issue #522.",
+  "title": "PR #523 merged · An option to disable the default logger"
 }

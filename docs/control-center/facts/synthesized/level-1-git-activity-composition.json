@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Stratify retained Git activity before prioritizing library review",
-  "summary": "Outside-doc activity rises from 10/14 to 15/18 retained commits, while entries listing only scripts/proofs/ paths rise from 0 to 10. Ten of the later fifteen outside-doc entries therefore contain only retained proof-script paths. Separate tooling and documentation activity before prioritizing library review; these path categories do not measure semantic library work, full commits or delivery value.",
-  "why": "Reviewers could overestimate changes to the library. Ten of the 15 later commits with paths outside the documentation directory listed only scripts that check evidence.",
+  "title": "Ten of 15 commits outside docs listed only proof scripts",
+  "summary": "In consecutive Git samples ending December 27 and 28, 2026, the share of commits touching files outside docs/ rose from 10 of 14 to 15 of 18. The number listing only scripts/proofs/ files rose from zero to 10. The records may omit other files from those commits.",
+  "why": "Using the increase to prioritize library review could overstate how much library code changed. The later sample still included changes to actor configuration, the mailbox and actor tests.",
   "how": "Review the full changes in each commit, including paths omitted from the report. Separate changes to library behavior from changes to proof scripts, documentation, tests and dependencies before selecting code for review.",
   "component": "Repository",
   "derived_from": [

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1279"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1279 · January 18 dependency and PR review checklist"
-summary: "The January 18 checklist tracked reviews of dependency updates, including the cluster pub/sub example, alongside etcd settings and endpoint error handling. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged."
+title: "Issue #1279 · A dependency review included the cluster publish and subscribe example"
+summary: "The January 18 checklist covered updates to dependencies used by the example, along with etcd settings and how endpoints handle errors. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1279"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1279 · 2026 · record 1279", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2026-20261224t135842z.json"}
 ---
 
-# Issue #1279 · January 18 dependency and PR review checklist
+# Issue #1279 · A dependency review included the cluster publish and subscribe example
 
 ## Observation
 
-The January 18 checklist tracked reviews of dependency updates, including the cluster pub/sub example, alongside etcd settings and endpoint error handling. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged.
+The January 18 checklist covered updates to dependencies used by the example, along with etcd settings and how endpoints handle errors. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged.
 
 - Status: closed
 - State reason: completed

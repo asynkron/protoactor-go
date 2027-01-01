@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle message envelopes in priority mailboxes and update regression tests. Merged into dev on 2026-12-24.",
-  "title": "PR #1435 · Handle message envelopes in priority mailboxes and update regression tests"
+  "summary": "The PR aimed to handle message envelopes in priority mailboxes and update regression tests. It merged into dev on December 24, 2026.",
+  "title": "PR #1435 merged · Message envelopes in priority mailboxes"
 }

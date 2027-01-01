@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-973"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #973 · Reuse of the message queue implementation"
-summary: "The question asked whether another open source project could reuse mpsc.go with an added copyright notice and Apache 2.0 license header. Closed on 2024-04-06."
+title: "Issue #973 · Could another open source project reuse the message queue?"
+summary: "A user asked whether they could reuse mpsc.go by adding a copyright notice and an Apache 2.0 license header. Closed on 2024-04-06."
 dedupe_key: "asynkron/protoactor-go/github-issues/973"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #973 · 2023 · record 973", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #973 · Reuse of the message queue implementation
+# Issue #973 · Could another open source project reuse the message queue?
 
 ## Observation
 
-The question asked whether another open source project could reuse mpsc.go with an added copyright notice and Apache 2.0 license header. Closed on 2024-04-06.
+A user asked whether they could reuse mpsc.go by adding a copyright notice and an Apache 2.0 license header. Closed on 2024-04-06.
 
 - Status: closed
 - State reason: completed

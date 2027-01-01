@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Unify OpenTelemetry labels across modules. Merged into dev on 2025-08-12.",
-  "title": "PR #1173 · Unify OpenTelemetry labels across modules"
+  "summary": "The PR to unify OpenTelemetry labels across modules merged into dev on August 12, 2025.",
+  "title": "PR #1173 merged · Consistent OpenTelemetry labels across modules"
 }

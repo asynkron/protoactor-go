@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Avoid dead letter send for unknown system messages. Merged into dev on 2025-08-25.",
-  "title": "PR #1230 · Avoid dead letter send for unknown system messages"
+  "summary": "The PR to avoid dead letter send for unknown system messages merged into dev on August 25, 2025.",
+  "title": "PR #1230 merged · Unknown system messages and dead letters"
 }

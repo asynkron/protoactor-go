@@ -48,6 +48,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The January 18 checklist tracked reviews of dependency updates, including the cluster pub/sub example, alongside etcd settings and endpoint error handling. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged.",
-  "title": "Issue #1279 · January 18 dependency and PR review checklist"
+  "summary": "The January 18 checklist covered updates to dependencies used by the example, along with etcd settings and how endpoints handle errors. Closed on 2026-12-24. Related PR #1258 merged. Related PR #1280 merged.",
+  "title": "Issue #1279 · A dependency review included the cluster publish and subscribe example"
 }

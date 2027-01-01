@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the GitHub bug report template. Merged into dev on 2020-11-03.",
-  "title": "PR #411 · Update the GitHub bug report template"
+  "summary": "The PR to update the GitHub bug report template merged into dev on November 3, 2020.",
+  "title": "PR #411 merged · A revised GitHub bug report form"
 }

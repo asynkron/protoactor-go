@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use String methods in place of fmt.Sprintf. Merged into dev on 2023-10-13.",
-  "title": "PR #854 · Use String methods in place of fmt.Sprintf"
+  "summary": "The PR to use String methods in place of fmt.Sprintf merged into dev on October 13, 2023.",
+  "title": "PR #854 merged · String formatting without fmt.Sprintf"
 }

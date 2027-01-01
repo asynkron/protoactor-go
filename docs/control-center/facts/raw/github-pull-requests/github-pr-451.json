@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/grpc from 1.34.0 to 1.35.0. Closed without merging on 2021-02-25. The target branch was dev.",
-  "title": "PR #451 · Update google.golang.org/grpc from 1.34.0 to 1.35.0"
+  "summary": "The update from 1.34.0 to 1.35.0 targeted dev. The PR closed without merging on February 25, 2021.",
+  "title": "PR #451 closed without merging · google.golang.org/grpc 1.35.0"
 }

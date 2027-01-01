@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-508"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #508 · Resolve protobuf method types separately from the generated Go package name"
-summary: "Resolve protobuf method types separately from the generated Go package name. Merged into dev on 2021-08-19."
+title: "PR #508 merged · Protobuf types in generated Go code"
+summary: "The PR aimed to resolve protobuf method types separately from the generated Go package name. It merged into dev on August 19, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/508"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #508 · 2021 · record 508", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #508 · Resolve protobuf method types separately from the generated Go package name
+# PR #508 merged · Protobuf types in generated Go code
 
 ## Observation
 
-Resolve protobuf method types separately from the generated Go package name. Merged into dev on 2021-08-19.
+The PR aimed to resolve protobuf method types separately from the generated Go package name. It merged into dev on August 19, 2021.
 
 - Status: merged
 - Created at: 2021-08-18T20:45:29Z

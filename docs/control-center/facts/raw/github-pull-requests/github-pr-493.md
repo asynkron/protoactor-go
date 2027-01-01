@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-493"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #493 · Update github.com/golang/mock from 1.5.0 to 1.6.0"
-summary: "Update github.com/golang/mock from 1.5.0 to 1.6.0. Merged into dev on 2021-06-14."
+title: "PR #493 merged · github.com/golang/mock 1.6.0"
+summary: "The update from 1.5.0 to 1.6.0 merged into dev on June 14, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/493"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #493 · 2021 · record 493", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #493 · Update github.com/golang/mock from 1.5.0 to 1.6.0
+# PR #493 merged · github.com/golang/mock 1.6.0
 
 ## Observation
 
-Update github.com/golang/mock from 1.5.0 to 1.6.0. Merged into dev on 2021-06-14.
+The update from 1.5.0 to 1.6.0 merged into dev on June 14, 2021.
 
 - Status: merged
 - Created at: 2021-06-14T04:16:40Z

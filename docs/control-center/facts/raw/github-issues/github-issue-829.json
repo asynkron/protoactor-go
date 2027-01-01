@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described how cloning Props dropped the onInit callback, which then failed to run when a cluster actor started. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830.",
-  "title": "Issue #829 · Lost `onInit` property when clone a `Props`"
+  "summary": "A user reported that copying Props lost the onInit callback. The cluster actor then started without running the callback. Closed on 2023-03-22. GitHub linked the closing commit to merged PR #830.",
+  "title": "Issue #829 · Cloning Props dropped the actor’s startup callback"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-466"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #466 · Support opentelemetry"
-summary: "The request proposed adding built-in OpenTelemetry middleware to Proto.Actor. Closed on 2021-08-15."
+title: "Issue #466 · A request for built-in OpenTelemetry support"
+summary: "A user asked for OpenTelemetry middleware in Proto.Actor. Closed on 2021-08-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/466"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #466 · 2021 · record 466", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #466 · Support opentelemetry
+# Issue #466 · A request for built-in OpenTelemetry support
 
 ## Observation
 
-The request proposed adding built-in OpenTelemetry middleware to Proto.Actor. Closed on 2021-08-15.
+A user asked for OpenTelemetry middleware in Proto.Actor. Closed on 2021-08-15.
 
 - Status: closed
 - State reason: completed

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for adopting the slog package introduced in Go 1.21 and asked how to configure the default logger. Closed on 2023-11-23.",
-  "title": "Issue #936 · Go 1.21 slog"
+  "summary": "The proposal would adopt the slog package introduced in Go 1.21. The contributor also asked how to configure the default logger. Closed on 2023-11-23.",
+  "title": "Issue #936 · A contributor proposed using Go’s built-in slog logger"
 }

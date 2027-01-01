@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Report root-module Go coverage to Faktorial. Merged into dev on 2026-12-23.",
-  "title": "PR #1385 · Report root-module Go coverage to Faktorial"
+  "summary": "The PR to report root-module Go coverage to Faktorial merged into dev on December 23, 2026.",
+  "title": "PR #1385 merged · Go coverage reports for Faktorial"
 }

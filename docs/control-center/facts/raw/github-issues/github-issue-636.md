@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-636"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #636 · Complete Gossip handover"
-summary: "The proposal suggested that a gossip recipient send its state back to the sender and receive a final acknowledgment to speed convergence. Closed on 2026-01-16."
+title: "Issue #636 · A reply and an acknowledgment could help nodes agree sooner"
+summary: "The proposal would have a node reply to a gossip message with its own state. The original sender would then confirm receipt. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/636"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #636 · 2022 · record 636", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #636 · Complete Gossip handover
+# Issue #636 · A reply and an acknowledgment could help nodes agree sooner
 
 ## Observation
 
-The proposal suggested that a gossip recipient send its state back to the sender and receive a final acknowledgment to speed convergence. Closed on 2026-01-16.
+The proposal would have a node reply to a gossip message with its own state. The original sender would then confirm receipt. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1412"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1412 · Harden remoting, cluster gossip, placement and PubSub"
-summary: "Harden remoting, cluster gossip, placement and PubSub. Merged into dev on 2026-12-24."
+title: "PR #1412 merged · Remote messaging, cluster gossip and placement"
+summary: "The PR to strengthen remote messaging, cluster gossip, placement and PubSub merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1412"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1412 · 2026 · record 1412", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1412 · Harden remoting, cluster gossip, placement and PubSub
+# PR #1412 merged · Remote messaging, cluster gossip and placement
 
 ## Observation
 
-Harden remoting, cluster gossip, placement and PubSub. Merged into dev on 2026-12-24.
+The PR to strengthen remote messaging, cluster gossip, placement and PubSub merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T00:24:11Z

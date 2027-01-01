@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for upgrading OpenTelemetry to v1.16.0 and adapting metric recording to its revised attribute API. Closed on 2023-09-14.",
-  "title": "Issue #856 · Update OpenTelemetry to latest version"
+  "summary": "The change would upgrade OpenTelemetry and adapt the code that records metrics to the new way of setting attributes. Closed on 2023-09-14.",
+  "title": "Issue #856 · A contributor proposed updating metrics for OpenTelemetry v1.16.0"
 }

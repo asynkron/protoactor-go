@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add Docker Compose services for cluster tests. Merged into dev on 2021-08-01.",
-  "title": "PR #496 · Add Docker Compose services for cluster tests"
+  "summary": "The PR to add Docker Compose services for cluster tests merged into dev on August 1, 2021.",
+  "title": "PR #496 merged · Docker Compose services for cluster tests"
 }

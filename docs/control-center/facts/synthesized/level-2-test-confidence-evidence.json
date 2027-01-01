@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Coverage and quality passes need a shared execution population to corroborate test confidence",
-  "summary": "Coverage gains and 13 passed outcomes among 14 retained quality executions are positive observations, but none of those executions matches either coverage revision and none has parsed test results. Require revision-linked execution and reported-unit membership before combining these signals as corroboration of test confidence; neither signal supplies the other's missing linkage.",
-  "why": "Thirteen passing checks can look like confirmation that the newly covered code works. None of the saved runs used either revision in the coverage comparison, and individual test results are missing.",
+  "title": "None of the 14 quality runs matched either coverage revision",
+  "summary": "Coverage reports counted 214 more covered lines and 373 more lines overall, so line coverage fell from 72.53% to 72.19%. Function coverage rose from 81.82% to 82.17%. Thirteen of 14 quality runs passed, but none included parsed results for individual tests.",
+  "why": "The passing runs cannot confirm that either coverage revision passed its checks. After one run failed, another passed on the same revision, leaving the cause of the failure unknown.",
   "how": "For each revision, link a coverage report to the exact run that produced it. Compare the files and lines exercised, the tests that passed or failed, and the settings used for both runs.",
-  "component": "Test confidence evidence",
+  "component": "Test coverage",
   "derived_from": [
     "level-1-coverage-population-comparison",
     "level-1-main-quality-stability"

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1146"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1146 · Upgrade Go module dependencies"
-summary: "Upgrade Go module dependencies. Closed without merging on 2025-07-17. The target branch was dev."
+title: "PR #1146 closed without merging · Go module upgrades"
+summary: "The PR aimed to upgrade Go module dependencies. It targeted dev and closed without merging on July 17, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1146"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1146 · 2025 · record 1146", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1146 · Upgrade Go module dependencies
+# PR #1146 closed without merging · Go module upgrades
 
 ## Observation
 
-Upgrade Go module dependencies. Closed without merging on 2025-07-17. The target branch was dev.
+The PR aimed to upgrade Go module dependencies. It targeted dev and closed without merging on July 17, 2025.
 
 - Status: closed_unmerged
 - Created at: 2025-07-17T21:01:03Z

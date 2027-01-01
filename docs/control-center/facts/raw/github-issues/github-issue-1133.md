@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1133"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1133 · Node fails to rejoin the cluster after network reconnect when using etcd for service discovery"
-summary: "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged."
+title: "Issue #1133 · A node reconnected to etcd but stayed outside the cluster"
+summary: "A user reported that an active node failed to rejoin the cluster even after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1133"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1133 · 2024 · record 1133", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1133 · Node fails to rejoin the cluster after network reconnect when using etcd for service discovery
+# Issue #1133 · A node reconnected to etcd but stayed outside the cluster
 
 ## Observation
 
-The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged.
+A user reported that an active node failed to rejoin the cluster even after reconnecting to etcd and renewing its lease. Closed on 2026-12-23. Related PR #1405 merged.
 
 - Status: closed
 - State reason: completed

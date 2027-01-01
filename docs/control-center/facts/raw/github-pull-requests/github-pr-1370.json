@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Persistence providers, recovery and passivation. Merged into dev on 2026-12-23.",
-  "title": "PR #1370 · Performance audit: Persistence providers, recovery and passivation"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 18 files, including docs/compliance/fk60-persistence-performance.md.",
+  "title": "PR #1370 merged · Performance review of persistence providers, recovery and passivation"
 }

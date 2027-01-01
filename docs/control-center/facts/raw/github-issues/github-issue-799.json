@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described actors with the same identity sometimes becoming active on two nodes after a new node joined the cluster. Closed on 2024-04-06.",
-  "title": "Issue #799 · When adding nodes, actors with the same id may be activated in multiple places"
+  "summary": "A user reported that after a new node joined the cluster, two nodes sometimes activated actors with the same identity. Closed on 2024-04-06.",
+  "title": "Issue #799 · Adding a node could leave the same actor active on two nodes"
 }

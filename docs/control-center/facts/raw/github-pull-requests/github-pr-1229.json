@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Handle missing proto types during deserialization. Merged into dev on 2025-08-25.",
-  "title": "PR #1229 · Handle missing proto types during deserialization"
+  "summary": "The PR to handle missing protobuf types during deserialization merged into dev on August 25, 2025.",
+  "title": "PR #1229 merged · Missing protobuf types during decoding"
 }

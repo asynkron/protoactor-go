@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Use the configured Consul server address. Merged into dev on 2021-11-15.",
-  "title": "PR #518 · Use the configured Consul server address"
+  "summary": "The PR to use the configured Consul server address merged into dev on November 15, 2021.",
+  "title": "PR #518 merged · Consul server selection"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust CI test reporting in the checks workflow and Makefile. Merged into dev on 2022-04-14.",
-  "title": "PR #630 · Adjust CI test reporting in the checks workflow and Makefile"
+  "summary": "The PR aimed to adjust how the checks workflow and Makefile report test results. It merged into dev on April 14, 2022.",
+  "title": "PR #630 merged · Test reports in continuous integration"
 }

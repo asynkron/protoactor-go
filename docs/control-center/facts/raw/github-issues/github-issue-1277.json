@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report flagged failed Dependabot workflow runs on the dev branch for an x/crypto security update. Closed on 2026-01-16. Related PR #1278 merged.",
-  "title": "Issue #1277 · CI on dev shows failing Dependabot Updates runs (x/crypto security update)"
+  "summary": "The report flagged failed Dependabot runs on the dev branch for a security update to x/crypto. Closed on 2026-01-16. Related PR #1278 merged.",
+  "title": "Issue #1277 · Dependabot runs for an x/crypto security update failed on dev"
 }

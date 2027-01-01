@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed disabling logging by default or raising the default threshold above INFO and documenting how to adjust it. Closed on 2024-04-04.",
-  "title": "Issue #1027 · Logging is a breaking change"
+  "summary": "The request called for turning off logs by default or showing only messages above INFO. It also asked for instructions on changing the setting. Closed on 2024-04-04.",
+  "title": "Issue #1027 · A user wanted less logging by default"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1118"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1118 · The release tag \"0.4.0\" does not work"
-summary: "The report described trouble using the 0.4.0 release tag and requested a new version tag with a leading v. Closed on 2026-01-16."
+title: "Issue #1118 · A user had trouble using the 0.4.0 release tag"
+summary: "The user asked for a new tag with a leading v after running into trouble with the tag named 0.4.0. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1118"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1118 · 2024 · record 1118", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1118 · The release tag "0.4.0" does not work
+# Issue #1118 · A user had trouble using the 0.4.0 release tag
 
 ## Observation
 
-The report described trouble using the 0.4.0 release tag and requested a new version tag with a leading v. Closed on 2026-01-16.
+The user asked for a new tag with a leading v after running into trouble with the tag named 0.4.0. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

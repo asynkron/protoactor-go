@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document remote batch decoding and dispatch boundaries. Merged into dev on 2026-12-24.",
-  "title": "PR #1428 · Document remote batch decoding and dispatch boundaries"
+  "summary": "The PR aimed to document which code decodes remote batches and which code dispatches the messages. It merged into dev on December 24, 2026.",
+  "title": "PR #1428 merged · How remote batches are decoded and dispatched"
 }

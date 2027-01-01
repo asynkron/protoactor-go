@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1349"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1349 · Record Database Usage evidence for the project"
-summary: "Record Database Usage evidence for the project. Closed without merging on 2026-12-22. The target branch was dev."
+title: "PR #1349 closed without merging · Database usage for Dec 22, 2026 at 15:29 UTC"
+summary: "The PR proposed adding a snapshot of database usage to the project’s records. It targeted dev and closed without merging on December 22, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1349"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1349 · 2026 · record 1349", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1349 · Record Database Usage evidence for the project
+# PR #1349 closed without merging · Database usage for Dec 22, 2026 at 15:29 UTC
 
 ## Observation
 
-Record Database Usage evidence for the project. Closed without merging on 2026-12-22. The target branch was dev.
+The PR proposed adding a snapshot of database usage to the project’s records. It targeted dev and closed without merging on December 22, 2026.
 
 - Status: closed_unmerged
 - Created at: 2026-12-22T15:30:06Z

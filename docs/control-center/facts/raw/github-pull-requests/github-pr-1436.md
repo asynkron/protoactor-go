@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1436"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1436 · Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0"
-summary: "Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0. Open against dev at the time of collection."
+title: "PR #1436 was open · github.com/grpc-ecosystem/grpc-gateway/v2 2.29.0"
+summary: "The update from 2.27.3 to 2.29.0 targeted dev. The PR was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1436"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1436 · 2026 · record 1436", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1436 · Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0
+# PR #1436 was open · github.com/grpc-ecosystem/grpc-gateway/v2 2.29.0
 
 ## Observation
 
-Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0. Open against dev at the time of collection.
+The update from 2.27.3 to 2.29.0 targeted dev. The PR was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T08:45:59Z

@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Close the gRPC connection when the endpoint writer stops. Merged into dev on 2021-05-02. Related issue #480.",
-  "title": "PR #481 · Close the gRPC connection when the endpoint writer stops"
+  "summary": "The PR to close the gRPC connection when the endpoint writer stops merged into dev on May 2, 2021. GitHub linked the PR to issue #480.",
+  "title": "PR #481 merged · Closing gRPC connections on shutdown"
 }

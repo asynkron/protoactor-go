@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-375"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #375 · Read Consul member status from the correct metadata field"
-summary: "Read Consul member status from the correct metadata field. Merged into dev on 2020-02-21. Related issue #374."
+title: "PR #375 merged · Consul member status lookup"
+summary: "The PR aimed to read member status from Consul service metadata instead of node metadata. It merged into dev on February 21, 2020. GitHub linked the PR to issue #374."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/375"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #375 · 2020 · record 375", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #375 · Read Consul member status from the correct metadata field
+# PR #375 merged · Consul member status lookup
 
 ## Observation
 
-Read Consul member status from the correct metadata field. Merged into dev on 2020-02-21. Related issue #374.
+The PR aimed to read member status from Consul service metadata instead of node metadata. It merged into dev on February 21, 2020. GitHub linked the PR to issue #374.
 
 - Status: merged
 - Created at: 2020-02-20T16:30:00Z

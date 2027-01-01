@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-756"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #756 · Update github.com/hashicorp/consul/api from 1.12.0 to 1.16.0"
-summary: "Update github.com/hashicorp/consul/api from 1.12.0 to 1.16.0. Closed without merging on 2022-11-22. The target branch was dev."
+title: "PR #756 closed without merging · github.com/hashicorp/consul/api 1.16.0"
+summary: "The update from 1.12.0 to 1.16.0 targeted dev. The PR closed without merging on November 22, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/756"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #756 · 2022 · record 756", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #756 · Update github.com/hashicorp/consul/api from 1.12.0 to 1.16.0
+# PR #756 closed without merging · github.com/hashicorp/consul/api 1.16.0
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.12.0 to 1.16.0. Closed without merging on 2022-11-22. The target branch was dev.
+The update from 1.12.0 to 1.16.0 targeted dev. The PR closed without merging on November 22, 2022.
 
 - Status: closed_unmerged
 - Created at: 2022-11-16T04:04:38Z

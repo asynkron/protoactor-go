@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the remote protocol contract and cluster integration. Merged into dev on 2022-04-17.",
-  "title": "PR #645 · Update the remote protocol contract and cluster integration"
+  "summary": "The PR aimed to update the remote protocol and how cluster code uses it. It merged into dev on April 17, 2022.",
+  "title": "PR #645 merged · The remote protocol used by the cluster"
 }

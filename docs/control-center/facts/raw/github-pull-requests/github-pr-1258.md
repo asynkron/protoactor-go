@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1258"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1258 · Add KeepAliveTTL and RetryInterval options for etcd configuration"
-summary: "Add KeepAliveTTL and RetryInterval options for etcd configuration. Merged into dev on 2026-01-18. Related issue #1279."
+title: "PR #1258 merged · Keepalive and retry settings for etcd"
+summary: "The PR to add KeepAliveTTL and RetryInterval options for etcd configuration merged into dev on January 18, 2026. GitHub linked the PR to issue #1279."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1258"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1258 · 2025 · record 1258", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1258 · Add KeepAliveTTL and RetryInterval options for etcd configuration
+# PR #1258 merged · Keepalive and retry settings for etcd
 
 ## Observation
 
-Add KeepAliveTTL and RetryInterval options for etcd configuration. Merged into dev on 2026-01-18. Related issue #1279.
+The PR to add KeepAliveTTL and RetryInterval options for etcd configuration merged into dev on January 18, 2026. GitHub linked the PR to issue #1279.
 
 - Status: merged
 - Created at: 2025-10-15T08:26:42Z

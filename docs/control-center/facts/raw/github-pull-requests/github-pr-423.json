@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refactor the Consul cluster provider and its tests. Merged into dev on 2020-11-17. Related issue #396.",
-  "title": "PR #423 · Refactor the Consul cluster provider and its tests"
+  "summary": "The PR to refactor the Consul cluster provider and its tests merged into dev on November 17, 2020. GitHub linked the PR to issue #396.",
+  "title": "PR #423 merged · The Consul provider and its tests"
 }

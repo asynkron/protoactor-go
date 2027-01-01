@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix lint issues in core modules. Merged into dev on 2025-08-13.",
-  "title": "PR #1200 · Fix lint issues in core modules"
+  "summary": "The PR to fix lint issues in core modules merged into dev on August 13, 2025.",
+  "title": "PR #1200 merged · Lint fixes in core modules"
 }

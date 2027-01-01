@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-796"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #796 · Update code to match new releases of opentelemetry (0.35.0)"
-summary: "The request proposed updating Proto.Actor for OpenTelemetry 0.35.0 so dependent applications could upgrade their telemetry packages. Closed on 2023-01-31."
+title: "Issue #796 · Applications needed Proto.Actor support for OpenTelemetry 0.35.0"
+summary: "A user requested an update to Proto.Actor so applications that depend on it could upgrade their OpenTelemetry packages. Closed on 2023-01-31."
 dedupe_key: "asynkron/protoactor-go/github-issues/796"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #796 · 2023 · record 796", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #796 · Update code to match new releases of opentelemetry (0.35.0)
+# Issue #796 · Applications needed Proto.Actor support for OpenTelemetry 0.35.0
 
 ## Observation
 
-The request proposed updating Proto.Actor for OpenTelemetry 0.35.0 so dependent applications could upgrade their telemetry packages. Closed on 2023-01-31.
+A user requested an update to Proto.Actor so applications that depend on it could upgrade their OpenTelemetry packages. Closed on 2023-01-31.
 
 - Status: closed
 - State reason: completed

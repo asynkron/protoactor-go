@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Support cancellation of long-running actor tasks. Closed without merging on 2024-04-13. The target branch was dev.",
-  "title": "PR #834 · Support cancellation of long-running actor tasks"
+  "summary": "The PR aimed to support cancellation of long-running actor tasks. It targeted dev and closed without merging on April 13, 2024.",
+  "title": "PR #834 closed without merging · Cancellation for long-running actor tasks"
 }

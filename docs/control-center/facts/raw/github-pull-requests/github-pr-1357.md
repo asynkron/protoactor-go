@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1357"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1357 · Handle slice map bucket indexes on 32-bit Go"
-summary: "Handle slice map bucket indexes on 32-bit Go. Merged into dev on 2026-12-23. Related issue #755."
+title: "PR #1357 merged · Slice map indexes on 32-bit Go"
+summary: "The PR to handle slice map bucket indexes on 32-bit Go merged into dev on December 23, 2026. GitHub linked the PR to issue #755."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1357"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1357 · 2026 · record 1357", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1357 · Handle slice map bucket indexes on 32-bit Go
+# PR #1357 merged · Slice map indexes on 32-bit Go
 
 ## Observation
 
-Handle slice map bucket indexes on 32-bit Go. Merged into dev on 2026-12-23. Related issue #755.
+The PR to handle slice map bucket indexes on 32-bit Go merged into dev on December 23, 2026. GitHub linked the PR to issue #755.
 
 - Status: merged
 - Created at: 2026-12-22T23:06:40Z

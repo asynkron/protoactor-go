@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-395"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #395 · Adapt examples to Go modules"
-summary: "Adapt examples to Go modules. Merged into dev on 2020-11-01."
+title: "PR #395 merged · Go modules for the examples"
+summary: "The PR to adapt examples to Go modules merged into dev on November 1, 2020."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/395"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #395 · 2020 · record 395", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #395 · Adapt examples to Go modules
+# PR #395 merged · Go modules for the examples
 
 ## Observation
 
-Adapt examples to Go modules. Merged into dev on 2020-11-01.
+The PR to adapt examples to Go modules merged into dev on November 1, 2020.
 
 - Status: merged
 - Created at: 2020-09-01T12:03:26Z

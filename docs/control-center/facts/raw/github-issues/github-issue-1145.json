@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a data race on an actor.Future when one actor waited for its result while another responded. Closed on 2026-12-23. Related PR #1389 merged.",
-  "title": "Issue #1145 · Data Race on actor.Future"
+  "summary": "A user reported a data race on an actor.Future when one actor waited for the result while the other supplied it. Closed on 2026-12-23. Related PR #1389 merged.",
+  "title": "Issue #1145 · Two actors raced while one waited for the other’s reply"
 }

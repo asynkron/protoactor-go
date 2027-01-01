@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1430"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1430 · Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go"
-summary: "Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go. Open against dev at the time of collection."
+title: "PR #1430 was open · Retry delays on 32-bit Go"
+summary: "The PR aimed to correct the time units for supervisor retry jitter and prevent backoff overflow on 32-bit Go. It targeted dev and was still open on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1430"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1430 · 2026 · record 1430", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1430 · Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go
+# PR #1430 was open · Retry delays on 32-bit Go
 
 ## Observation
 
-Fix supervisor retry jitter units and prevent backoff overflow on 32-bit Go. Open against dev at the time of collection.
+The PR aimed to correct the time units for supervisor retry jitter and prevent backoff overflow on 32-bit Go. It targeted dev and was still open on December 24, 2026.
 
 - Status: open
 - Created at: 2026-12-24T07:42:59Z

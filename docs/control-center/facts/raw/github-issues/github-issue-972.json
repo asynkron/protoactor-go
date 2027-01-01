@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed migrating the existing OpenTracing integration to OpenTelemetry. Closed on 2026-01-16.",
-  "title": "Issue #972 · Port OpenTelemetry tracing from OpenTracing"
+  "summary": "The proposal would replace the existing OpenTracing integration with OpenTelemetry. Closed on 2026-01-16.",
+  "title": "Issue #972 · A contributor proposed moving tracing to OpenTelemetry"
 }

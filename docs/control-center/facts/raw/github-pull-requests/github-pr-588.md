@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-588"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #588 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.28.0"
-summary: "Update go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.28.0. Merged into dev on 2022-03-29."
+title: "PR #588 merged · go.opentelemetry.io/otel/exporters/prometheus 0.28.0"
+summary: "The update from 0.27.0 to 0.28.0 merged into dev on March 29, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/588"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #588 · 2022 · record 588", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #588 · Update go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.28.0
+# PR #588 merged · go.opentelemetry.io/otel/exporters/prometheus 0.28.0
 
 ## Observation
 
-Update go.opentelemetry.io/otel/exporters/prometheus from 0.27.0 to 0.28.0. Merged into dev on 2022-03-29.
+The update from 0.27.0 to 0.28.0 merged into dev on March 29, 2022.
 
 - Status: merged
 - Created at: 2022-03-24T04:07:39Z

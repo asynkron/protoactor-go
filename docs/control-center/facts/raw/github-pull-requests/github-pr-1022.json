@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Extend grain error responses with a protobuf error reason. Merged into dev on 2024-01-24.",
-  "title": "PR #1022 · Extend grain error responses with a protobuf error reason"
+  "summary": "The PR aimed to include a protobuf error reason when a grain call fails. It merged into dev on January 24, 2024.",
+  "title": "PR #1022 merged · Error details in grain replies"
 }

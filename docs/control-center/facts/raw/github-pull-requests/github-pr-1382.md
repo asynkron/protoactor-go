@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1382"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1382 · Refresh module dependencies across the Go examples"
-summary: "Refresh module dependencies across the Go examples. Merged into dev on 2026-12-23."
+title: "PR #1382 merged · Go module updates for the examples"
+summary: "The PR to refresh module dependencies across the Go examples merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1382"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1382 · 2026 · record 1382", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1382 · Refresh module dependencies across the Go examples
+# PR #1382 merged · Go module updates for the examples
 
 ## Observation
 
-Refresh module dependencies across the Go examples. Merged into dev on 2026-12-23.
+The PR to refresh module dependencies across the Go examples merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T09:24:36Z

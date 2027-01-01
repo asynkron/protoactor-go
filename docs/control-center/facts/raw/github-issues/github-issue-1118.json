@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described trouble using the 0.4.0 release tag and requested a new version tag with a leading v. Closed on 2026-01-16.",
-  "title": "Issue #1118 · The release tag \"0.4.0\" does not work"
+  "summary": "The user asked for a new tag with a leading v after running into trouble with the tag named 0.4.0. Closed on 2026-01-16.",
+  "title": "Issue #1118 · A user had trouble using the 0.4.0 release tag"
 }

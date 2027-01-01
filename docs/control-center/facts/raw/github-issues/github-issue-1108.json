@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a data race between the gossip loop reading the actor count and the distributed hash placement actor updating it. Closed on 2024-08-22. Related PR #1130 merged.",
-  "title": "Issue #1108 · Concurrent reads and writes to gossip actor counts"
+  "summary": "A user reported a data race. The gossip loop read the actor count while the actor responsible for hash-based placement was updating it. Closed on 2024-08-22. Related PR #1130 merged.",
+  "title": "Issue #1108 · The cluster could read the actor count while it was changing"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1214"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1214 · Add props extensions for TestMailboxStats"
-summary: "Add props extensions for TestMailboxStats. Merged into dev on 2025-08-21."
+title: "PR #1214 merged · Actor settings for mailbox statistics tests"
+summary: "The PR to add Props extensions for TestMailboxStats merged into dev on August 21, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1214"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1214 · 2025 · record 1214", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1214 · Add props extensions for TestMailboxStats
+# PR #1214 merged · Actor settings for mailbox statistics tests
 
 ## Observation
 
-Add props extensions for TestMailboxStats. Merged into dev on 2025-08-21.
+The PR to add Props extensions for TestMailboxStats merged into dev on August 21, 2025.
 
 - Status: merged
 - Created at: 2025-08-21T18:26:33Z

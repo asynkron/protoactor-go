@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document cluster round-robin behavior and feature entry points. Merged into dev on 2026-12-24.",
-  "title": "PR #1418 · Document cluster round-robin behavior and feature entry points"
+  "summary": "The PR to document cluster round-robin behavior and feature entry points merged into dev on December 24, 2026.",
+  "title": "PR #1418 merged · Documentation for cluster round-robin routing"
 }

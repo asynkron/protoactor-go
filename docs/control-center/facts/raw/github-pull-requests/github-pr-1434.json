@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Capture CPU and memory pprof profiles for actor benchmarks. Open against dev at the time of collection.",
-  "title": "PR #1434 · Capture CPU and memory pprof profiles for actor benchmarks"
+  "summary": "The PR aimed to capture CPU and memory profiles with pprof during actor benchmarks. It targeted dev and was still open on December 24, 2026.",
+  "title": "PR #1434 was open · CPU and memory profiles for actor benchmarks"
 }

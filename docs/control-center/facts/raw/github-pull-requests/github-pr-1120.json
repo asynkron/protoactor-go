@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14. Closed without merging on 2025-08-12. The target branch was dev.",
-  "title": "PR #1120 · Update go.etcd.io/etcd/client/v3 from 3.5.10 to 3.5.14"
+  "summary": "The update from 3.5.10 to 3.5.14 targeted dev. The PR closed without merging on August 12, 2025.",
+  "title": "PR #1120 closed without merging · go.etcd.io/etcd/client/v3 3.5.14"
 }

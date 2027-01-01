@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-751"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #751 · Update github.com/stretchr/testify from 1.7.1 to 1.8.1"
-summary: "Update github.com/stretchr/testify from 1.7.1 to 1.8.1. Merged into dev on 2023-01-21."
+title: "PR #751 merged · github.com/stretchr/testify 1.8.1"
+summary: "The update from 1.7.1 to 1.8.1 merged into dev on January 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/751"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #751 · 2022 · record 751", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #751 · Update github.com/stretchr/testify from 1.7.1 to 1.8.1
+# PR #751 merged · github.com/stretchr/testify 1.8.1
 
 ## Observation
 
-Update github.com/stretchr/testify from 1.7.1 to 1.8.1. Merged into dev on 2023-01-21.
+The update from 1.7.1 to 1.8.1 merged into dev on January 21, 2023.
 
 - Status: merged
 - Created at: 2022-10-24T04:11:13Z

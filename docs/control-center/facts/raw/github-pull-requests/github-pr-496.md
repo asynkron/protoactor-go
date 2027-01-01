@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-496"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #496 · Add Docker Compose services for cluster tests"
-summary: "Add Docker Compose services for cluster tests. Merged into dev on 2021-08-01."
+title: "PR #496 merged · Docker Compose services for cluster tests"
+summary: "The PR to add Docker Compose services for cluster tests merged into dev on August 1, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/496"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #496 · 2021 · record 496", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #496 · Add Docker Compose services for cluster tests
+# PR #496 merged · Docker Compose services for cluster tests
 
 ## Observation
 
-Add Docker Compose services for cluster tests. Merged into dev on 2021-08-01.
+The PR to add Docker Compose services for cluster tests merged into dev on August 1, 2021.
 
 - Status: merged
 - Created at: 2021-06-23T08:30:34Z

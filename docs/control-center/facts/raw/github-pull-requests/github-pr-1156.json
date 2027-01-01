@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add always restart supervision test. Merged into dev on 2025-08-11.",
-  "title": "PR #1156 · Add always restart supervision test"
+  "summary": "The PR aimed to test the supervision strategy that always restarts a failed actor. It merged into dev on August 11, 2025.",
+  "title": "PR #1156 merged · A test for the always-restart strategy"
 }

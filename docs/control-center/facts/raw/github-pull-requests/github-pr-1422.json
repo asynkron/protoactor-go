@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0. Open against dev at the time of collection.",
-  "title": "PR #1422 · Update github.com/lithammer/shortuuid/v4 from 4.2.0 to 4.3.0"
+  "summary": "The update from 4.2.0 to 4.3.0 targeted dev. The PR was still open on December 24, 2026.",
+  "title": "PR #1422 was open · github.com/lithammer/shortuuid/v4 4.3.0"
 }

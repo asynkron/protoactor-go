@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1447"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1447 · Record Project Health evidence for the project"
-summary: "Record Project Health evidence for the project. Merged into dev on 2026-12-24."
+title: "PR #1447 merged · Project health at bb27441094"
+summary: "This PR saved a snapshot of project health. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1447"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1447 · 2026 · record 1447", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1447 · Record Project Health evidence for the project
+# PR #1447 merged · Project health at bb27441094
 
 ## Observation
 
-Record Project Health evidence for the project. Merged into dev on 2026-12-24.
+This PR saved a snapshot of project health. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T12:27:04Z

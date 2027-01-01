@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The proposal called for adding the necessary cluster.Call options to cluster.Request and retiring cluster.Call. Closed on 2023-11-21.",
-  "title": "Issue #938 · cluster.Request vs cluster.Call"
+  "summary": "The proposal would add the needed options from cluster.Call to cluster.Request and retire cluster.Call. Closed on 2023-11-21.",
+  "title": "Issue #938 · Could cluster.Request take over the work of cluster.Call?"
 }

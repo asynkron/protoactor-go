@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-456"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #456 · Prevent repeated remote endpoint actor crashes"
-summary: "Prevent repeated remote endpoint actor crashes. Merged into dev on 2021-01-25."
+title: "PR #456 merged · Repeated remote endpoint crashes"
+summary: "The PR to prevent repeated remote endpoint actor crashes merged into dev on January 25, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/456"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #456 · 2021 · record 456", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #456 · Prevent repeated remote endpoint actor crashes
+# PR #456 merged · Repeated remote endpoint crashes
 
 ## Observation
 
-Prevent repeated remote endpoint actor crashes. Merged into dev on 2021-01-25.
+The PR to prevent repeated remote endpoint actor crashes merged into dev on January 25, 2021.
 
 - Status: merged
 - Created at: 2021-01-25T11:50:37Z

@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/client-go from 0.26.1 to 0.27.0. Closed without merging on 2023-04-17. The target branch was dev.",
-  "title": "PR #837 · Update k8s.io/client-go from 0.26.1 to 0.27.0"
+  "summary": "The update from 0.26.1 to 0.27.0 targeted dev. The PR closed without merging on April 17, 2023.",
+  "title": "PR #837 closed without merging · k8s.io/client-go 0.27.0"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1128"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1128 · Protoactor underperforms in certain benchmarks"
-summary: "The question asked whether the project had investigated weak results in the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16."
+title: "Issue #1128 · Had anyone investigated three weak benchmark results?"
+summary: "A user asked whether the team had looked into Proto.Actor’s results on the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1128"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1128 · 2024 · record 1128", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2024-20261224t135842z.json"}
 ---
 
-# Issue #1128 · Protoactor underperforms in certain benchmarks
+# Issue #1128 · Had anyone investigated three weak benchmark results?
 
 ## Observation
 
-The question asked whether the project had investigated weak results in the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16.
+A user asked whether the team had looked into Proto.Actor’s results on the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

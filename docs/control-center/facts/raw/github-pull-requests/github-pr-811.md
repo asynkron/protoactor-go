@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-811"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #811 · Update github.com/stretchr/testify from 1.8.1 to 1.8.2"
-summary: "Update github.com/stretchr/testify from 1.8.1 to 1.8.2. Closed without merging on 2023-07-19. The target branch was dev."
+title: "PR #811 closed without merging · github.com/stretchr/testify 1.8.2"
+summary: "The update from 1.8.1 to 1.8.2 targeted dev. The PR closed without merging on July 19, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/811"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #811 · 2023 · record 811", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #811 · Update github.com/stretchr/testify from 1.8.1 to 1.8.2
+# PR #811 closed without merging · github.com/stretchr/testify 1.8.2
 
 ## Observation
 
-Update github.com/stretchr/testify from 1.8.1 to 1.8.2. Closed without merging on 2023-07-19. The target branch was dev.
+The update from 1.8.1 to 1.8.2 targeted dev. The PR closed without merging on July 19, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-02-27T04:59:31Z

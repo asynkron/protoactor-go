@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-671"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #671 · Correct Kubernetes watch cancellation, pod patch format and request timeouts"
-summary: "Correct Kubernetes watch cancellation, pod patch format and request timeouts. Merged into dev on 2022-05-26. Related issues #652, #653, #654."
+title: "PR #671 merged · Kubernetes watches, pod updates and timeouts"
+summary: "The PR aimed to correct how the provider cancels watches, formats pod patches and times out requests. It merged into dev on May 26, 2022. GitHub linked the PR to issues #652, #653 and #654."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/671"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #671 · 2022 · record 671", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #671 · Correct Kubernetes watch cancellation, pod patch format and request timeouts
+# PR #671 merged · Kubernetes watches, pod updates and timeouts
 
 ## Observation
 
-Correct Kubernetes watch cancellation, pod patch format and request timeouts. Merged into dev on 2022-05-26. Related issues #652, #653, #654.
+The PR aimed to correct how the provider cancels watches, formats pod patches and times out requests. It merged into dev on May 26, 2022. GitHub linked the PR to issues #652, #653 and #654.
 
 - Status: merged
 - Created at: 2022-05-17T09:36:20Z

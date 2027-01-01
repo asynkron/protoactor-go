@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0 in /examples/cluster-restartgracefully. Open against dev at the time of collection.",
-  "title": "PR #1437 · Update github.com/grpc-ecosystem/grpc-gateway/v2 from 2.27.3 to 2.29.0 in /examples/cluster-restartgracefully"
+  "summary": "The update from 2.27.3 to 2.29.0 targeted dev. The PR was still open on December 24, 2026. The proposal covered /examples/cluster-restartgracefully.",
+  "title": "PR #1437 was open · github.com/grpc-ecosystem/grpc-gateway/v2 2.29.0 in cluster-restartgracefully"
 }

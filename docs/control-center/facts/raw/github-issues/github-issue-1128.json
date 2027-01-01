@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether the project had investigated weak results in the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16.",
-  "title": "Issue #1128 · Protoactor underperforms in certain benchmarks"
+  "summary": "A user asked whether the team had looked into Proto.Actor’s results on the Big, parallel quicksort and cofactor expansion benchmarks. Closed on 2026-01-16.",
+  "title": "Issue #1128 · Had anyone investigated three weak benchmark results?"
 }

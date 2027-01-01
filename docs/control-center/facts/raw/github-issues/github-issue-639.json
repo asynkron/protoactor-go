@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed porting support for heartbeat-based eviction. Closed on 2023-01-21. Related PR #783 merged.",
-  "title": "Issue #639 · Port heartbeat eviction"
+  "summary": "A contributor asked to bring heartbeat-based removal of cluster members to Go. Closed on 2023-01-21. Related PR #783 merged.",
+  "title": "Issue #639 · Could the cluster remove members that miss heartbeats?"
 }

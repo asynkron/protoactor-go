@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update the project roadmap. Merged into dev on 2026-12-23.",
-  "title": "PR #1392 · Update the project roadmap"
+  "summary": "The PR to update the project roadmap merged into dev on December 23, 2026.",
+  "title": "PR #1392 merged · An updated project roadmap"
 }

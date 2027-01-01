@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-568"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #568 · Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1"
-summary: "Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1. Merged into dev on 2022-02-17."
+title: "PR #568 merged · go.opentelemetry.io/otel 1.4.1"
+summary: "The update from 1.4.0 to 1.4.1 merged into dev on February 17, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/568"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #568 · 2022 · record 568", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #568 · Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1
+# PR #568 merged · go.opentelemetry.io/otel 1.4.1
 
 ## Observation
 
-Update go.opentelemetry.io/otel from 1.4.0 to 1.4.1. Merged into dev on 2022-02-17.
+The update from 1.4.0 to 1.4.1 merged into dev on February 17, 2022.
 
 - Status: merged
 - Created at: 2022-02-17T04:07:17Z

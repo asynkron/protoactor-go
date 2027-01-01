@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-453"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #453 · Stack overflow in remote endpoint connection handling"
-summary: "The report described a one-time stack overflow during a cluster test, with the remote endpoint manager's ensureConnected method in the trace. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506."
+title: "Issue #453 · A cluster test hit a stack overflow in remote connection handling"
+summary: "A user saw the failure once. The stack trace included ensureConnected in the remote endpoint manager. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506."
 dedupe_key: "asynkron/protoactor-go/github-issues/453"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #453 · 2021 · record 453", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #453 · Stack overflow in remote endpoint connection handling
+# Issue #453 · A cluster test hit a stack overflow in remote connection handling
 
 ## Observation
 
-The report described a one-time stack overflow during a cluster test, with the remote endpoint manager's ensureConnected method in the trace. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506.
+A user saw the failure once. The stack trace included ensureConnected in the remote endpoint manager. Closed on 2021-08-15. GitHub linked the closing commit to merged PR #506.
 
 - Status: closed
 - State reason: completed

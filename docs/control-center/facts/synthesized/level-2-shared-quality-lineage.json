@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Architecture and coverage joins reuse one quality population",
-  "summary": "Two source-aligned domain joins descend from the same ten quality runs, not twenty executions or independent quality populations. Deduplicate shared ancestry and retain separate architecture relation review and coverage execution/unit linkage at their different measured revisions.",
-  "why": "Counting the same ten quality runs once for architecture and again for coverage would double the apparent evidence. The two reviews also matched passes at different revisions.",
-  "how": "Count each quality run once by execution ID and match it to the revision tested. Inspect the complete dependency list for the architecture review. For coverage, identify the run, suite and files behind the report.",
-  "component": "Architecture, coverage and quality evidence",
+  "title": "Architecture and coverage reviews drew on the same ten quality runs",
+  "summary": "Two runs passed on the revision used for the architecture review. A third passed on the different revision used for coverage. Counting the shared set twice would make ten runs look like twenty.",
+  "why": "The passes leave open whether the examples contain dependency cycles and which tests produced the coverage report. The eight files in the shortened ranking had zero coverage across 119 lines and 19 functions.",
+  "how": "Count each run once and match it to the revision tested. Look for dependency cycles in the examples and check which examples the passing runs exercised. Identify the run behind the coverage report and check which tests verify the behavior of the eight listed files.",
+  "component": "Architecture and tests",
   "derived_from": [
     "level-1-quality-pass-architecture-review",
     "level-1-coverage-quality-source-alignment"

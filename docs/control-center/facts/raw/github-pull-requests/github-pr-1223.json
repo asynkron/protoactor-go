@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Validate serializer ID range before serialization. Merged into dev on 2025-08-25.",
-  "title": "PR #1223 · Validate serializer ID range before serialization"
+  "summary": "The PR to validate serializer ID range before serialization merged into dev on August 25, 2025.",
+  "title": "PR #1223 merged · Serializer ID checks before encoding"
 }

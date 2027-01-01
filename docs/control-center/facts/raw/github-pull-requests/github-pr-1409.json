@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Make cluster round-robin indexing safe across integer overflow. Merged into dev on 2026-12-23.",
-  "title": "PR #1409 · Make cluster round-robin indexing safe across integer overflow"
+  "summary": "The PR to keep cluster round-robin routing safe when the index overflows merged into dev on December 23, 2026.",
+  "title": "PR #1409 merged · Round-robin routing when the index overflows"
 }

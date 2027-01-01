@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address lint warnings. Merged into dev on 2025-08-13.",
-  "title": "PR #1199 · Address lint warnings"
+  "summary": "The PR aimed to address lint warnings in the actor, cluster and remote packages. It merged into dev on August 13, 2025.",
+  "title": "PR #1199 merged · Lint warnings in actor, cluster and remote code"
 }

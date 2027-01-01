@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-940"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #940 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-watch"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-watch. Merged into dev on 2023-11-23."
+title: "PR #940 merged · google.golang.org/grpc 1.56.3 in remote-watch"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-watch."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/940"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #940 · 2023 · record 940", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #940 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-watch
+# PR #940 merged · google.golang.org/grpc 1.56.3 in remote-watch
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-watch. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-watch.
 
 - Status: merged
 - Created at: 2023-11-21T07:15:31Z

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-599"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #599 · Port over the Cluster PubSub feature from .NET"
-summary: "The request proposed bringing the cluster publish and subscribe feature from Proto.Actor for .NET to Go. Closed on 2023-01-21. Related PR #783 merged."
+title: "Issue #599 · Could Go support cluster subscriptions like .NET?"
+summary: "A contributor asked to bring Proto.Actor’s .NET feature for publishing messages to subscribers across the cluster to Go. Closed on 2023-01-21. Related PR #783 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/599"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #599 · 2022 · record 599", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #599 · Port over the Cluster PubSub feature from .NET
+# Issue #599 · Could Go support cluster subscriptions like .NET?
 
 ## Observation
 
-The request proposed bringing the cluster publish and subscribe feature from Proto.Actor for .NET to Go. Closed on 2023-01-21. Related PR #783 merged.
+A contributor asked to bring Proto.Actor’s .NET feature for publishing messages to subscribers across the cluster to Go. Closed on 2023-01-21. Related PR #783 merged.
 
 - Status: closed
 - State reason: completed

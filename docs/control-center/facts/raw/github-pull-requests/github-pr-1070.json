@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refresh example dependencies and the build script. Merged into dev on 2024-04-13.",
-  "title": "PR #1070 · Refresh example dependencies and the build script"
+  "summary": "The PR to refresh example dependencies and the build script merged into dev on April 13, 2024.",
+  "title": "PR #1070 merged · Example dependencies and the build script"
 }

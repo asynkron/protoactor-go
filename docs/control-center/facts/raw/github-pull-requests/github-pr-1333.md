@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1333"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1333 · Replace deprecated gogo/protobuf with google.golang.org/protobuf"
-summary: "Replace deprecated gogo/protobuf with google.golang.org/protobuf. Merged into dev on 2026-12-20."
+title: "PR #1333 merged · A switch to Google’s protobuf package"
+summary: "The PR to replace deprecated gogo/protobuf with google.golang.org/protobuf merged into dev on December 20, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1333"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1333 · 2026 · record 1333", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1333 · Replace deprecated gogo/protobuf with google.golang.org/protobuf
+# PR #1333 merged · A switch to Google’s protobuf package
 
 ## Observation
 
-Replace deprecated gogo/protobuf with google.golang.org/protobuf. Merged into dev on 2026-12-20.
+The PR to replace deprecated gogo/protobuf with google.golang.org/protobuf merged into dev on December 20, 2026.
 
 - Status: merged
 - Created at: 2026-12-14T20:07:57Z

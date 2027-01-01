@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adopt Go structured logging with slog. Merged into dev on 2023-11-21.",
-  "title": "PR #937 · Adopt Go structured logging with slog"
+  "summary": "The PR to adopt Go structured logging with slog merged into dev on November 21, 2023.",
+  "title": "PR #937 merged · Structured logging with Go’s slog package"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1149"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1149 · Modernize workflows and update Go version"
-summary: "Modernize workflows and update Go version. Merged into dev on 2025-08-09."
+title: "PR #1149 merged · Go and workflow updates"
+summary: "The PR to update the build workflows and the Go version merged into dev on August 9, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1149"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1149 · 2025 · record 1149", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1149 · Modernize workflows and update Go version
+# PR #1149 merged · Go and workflow updates
 
 ## Observation
 
-Modernize workflows and update Go version. Merged into dev on 2025-08-09.
+The PR to update the build workflows and the Go version merged into dev on August 9, 2025.
 
 - Status: merged
 - Created at: 2025-08-09T08:11:41Z

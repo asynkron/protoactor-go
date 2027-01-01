@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/google/uuid from 1.3.0 to 1.4.0. Closed without merging on 2023-11-24. The target branch was dev.",
-  "title": "PR #963 · Update github.com/google/uuid from 1.3.0 to 1.4.0"
+  "summary": "The update from 1.3.0 to 1.4.0 targeted dev. The PR closed without merging on November 24, 2023.",
+  "title": "PR #963 closed without merging · github.com/google/uuid 1.4.0"
 }

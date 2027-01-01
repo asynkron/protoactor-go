@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked whether a parent could address its children locally while an actor on another host addressed the same children remotely. Closed on 2020-08-31.",
-  "title": "Issue #389 · Could an actor has both local address and remote address?"
+  "summary": "A user asked whether a parent could use its child’s local address while an actor on another host used a remote address for that child. Closed on 2020-08-31.",
+  "title": "Issue #389 · Can local and remote actors reach the same child actor?"
 }

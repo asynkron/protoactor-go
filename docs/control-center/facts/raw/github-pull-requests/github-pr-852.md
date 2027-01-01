@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-852"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #852 · Fix compatibility issues with opentelemetry-go v1.16.0"
-summary: "Fix compatibility issues with opentelemetry-go v1.16.0. Closed without merging on 2023-07-04. The target branch was dev. Related issue #851."
+title: "PR #852 closed without merging · Compatibility with opentelemetry-go v1.16.0"
+summary: "The PR aimed to fix compatibility issues with opentelemetry-go v1.16.0. It targeted dev and closed without merging on July 4, 2023. GitHub linked the PR to issue #851."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/852"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #852 · 2023 · record 852", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #852 · Fix compatibility issues with opentelemetry-go v1.16.0
+# PR #852 closed without merging · Compatibility with opentelemetry-go v1.16.0
 
 ## Observation
 
-Fix compatibility issues with opentelemetry-go v1.16.0. Closed without merging on 2023-07-04. The target branch was dev. Related issue #851.
+The PR aimed to fix compatibility issues with opentelemetry-go v1.16.0. It targeted dev and closed without merging on July 4, 2023. GitHub linked the PR to issue #851.
 
 - Status: closed_unmerged
 - Created at: 2023-05-29T04:51:16Z

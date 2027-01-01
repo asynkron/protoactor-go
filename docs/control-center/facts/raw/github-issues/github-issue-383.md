@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-383"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #383 · Timer test failure on Linux"
-summary: "The report described a failure at line 43 of timer_test.go when running the README test instructions on Linux. Closed on 2020-06-17."
+title: "Issue #383 · The timer test failed on Linux"
+summary: "A user followed the README instructions on Linux and reported a failure at line 43 of timer_test.go. Closed on 2020-06-17."
 dedupe_key: "asynkron/protoactor-go/github-issues/383"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #383 · 2020 · record 383", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #383 · Timer test failure on Linux
+# Issue #383 · The timer test failed on Linux
 
 ## Observation
 
-The report described a failure at line 43 of timer_test.go when running the README test instructions on Linux. Closed on 2020-06-17.
+A user followed the README instructions on Linux and reported a failure at line 43 of timer_test.go. Closed on 2020-06-17.
 
 - Status: closed
 - State reason: completed

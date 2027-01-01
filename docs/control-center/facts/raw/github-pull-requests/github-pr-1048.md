@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1048"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1048 · Update examples and regenerate cluster and remote protobuf files"
-summary: "Update examples and regenerate cluster and remote protobuf files. Merged into dev on 2024-04-06."
+title: "PR #1048 merged · Examples and regenerated protobuf files"
+summary: "The PR to update examples and regenerate cluster and remote protobuf files merged into dev on April 6, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1048"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1048 · 2024 · record 1048", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1048 · Update examples and regenerate cluster and remote protobuf files
+# PR #1048 merged · Examples and regenerated protobuf files
 
 ## Observation
 
-Update examples and regenerate cluster and remote protobuf files. Merged into dev on 2024-04-06.
+The PR to update examples and regenerate cluster and remote protobuf files merged into dev on April 6, 2024.
 
 - Status: merged
 - Created at: 2024-04-06T08:36:52Z

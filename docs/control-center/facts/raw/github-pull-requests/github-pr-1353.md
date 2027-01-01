@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1353"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1353 · Examine the limits of project health evidence"
-summary: "Examine the limits of project health evidence. Merged into dev on 2026-12-23."
+title: "PR #1353 merged · What project health measurements can show"
+summary: "The PR to examine the limits of project health evidence merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1353"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1353 · 2026 · record 1353", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1353 · Examine the limits of project health evidence
+# PR #1353 merged · What project health measurements can show
 
 ## Observation
 
-Examine the limits of project health evidence. Merged into dev on 2026-12-23.
+The PR to examine the limits of project health evidence merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-22T19:34:06Z

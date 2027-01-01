@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started. Closed on 2026-01-16.",
-  "title": "Issue #1105 · How can I make ‘Spawn’ return the error that occurred when 'Started' is received?"
+  "summary": "A user wanted Spawn to stop the actor and return the error if initialization failed while the actor handled Started. Closed on 2026-01-16.",
+  "title": "Issue #1105 · Could Spawn return an error if actor startup failed?"
 }

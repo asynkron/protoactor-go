@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1156"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1156 · Add always restart supervision test"
-summary: "Add always restart supervision test. Merged into dev on 2025-08-11."
+title: "PR #1156 merged · A test for the always-restart strategy"
+summary: "The PR aimed to test the supervision strategy that always restarts a failed actor. It merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1156"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1156 · 2025 · record 1156", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1156 · Add always restart supervision test
+# PR #1156 merged · A test for the always-restart strategy
 
 ## Observation
 
-Add always restart supervision test. Merged into dev on 2025-08-11.
+The PR aimed to test the supervision strategy that always restarts a failed actor. It merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T16:59:40Z

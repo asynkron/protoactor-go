@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update performance tracking in the NATS key-value cluster provider. Closed without merging on 2026-08-25. The target branch was dev.",
-  "title": "PR #1330 · Update performance tracking in the NATS key-value cluster provider"
+  "summary": "The PR aimed to update performance tracking in the NATS key-value cluster provider. It targeted dev and closed without merging on August 25, 2026.",
+  "title": "PR #1330 closed without merging · Tracking performance in the NATS cluster provider"
 }

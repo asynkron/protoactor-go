@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-785"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #785 · Logging discussion"
-summary: "The discussion asked whether to adopt a standard logging library or expand log subscriptions and how to integrate logs with OpenTelemetry traces. Closed on 2023-11-18."
+title: "Issue #785 · How should logging work with OpenTelemetry traces?"
+summary: "The discussion covered whether to adopt a standard logging library or expand log subscriptions, and how to connect logs to traces. Closed on 2023-11-18."
 dedupe_key: "asynkron/protoactor-go/github-issues/785"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #785 · 2023 · record 785", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2023-20261224t135842z.json"}
 ---
 
-# Issue #785 · Logging discussion
+# Issue #785 · How should logging work with OpenTelemetry traces?
 
 ## Observation
 
-The discussion asked whether to adopt a standard logging library or expand log subscriptions and how to integrate logs with OpenTelemetry traces. Closed on 2023-11-18.
+The discussion covered whether to adopt a standard logging library or expand log subscriptions, and how to connect logs to traces. Closed on 2023-11-18.
 
 - Status: closed
 - State reason: completed

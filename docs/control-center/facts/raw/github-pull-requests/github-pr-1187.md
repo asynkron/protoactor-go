@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1187"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1187 · Document exported actor components"
-summary: "Document exported actor components. Merged into dev on 2025-08-13."
+title: "PR #1187 merged · Documentation for exported actor components"
+summary: "The PR to document exported actor components merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1187"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1187 · 2025 · record 1187", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1187 · Document exported actor components
+# PR #1187 merged · Documentation for exported actor components
 
 ## Observation
 
-Document exported actor components. Merged into dev on 2025-08-13.
+The PR to document exported actor components merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T06:01:18Z

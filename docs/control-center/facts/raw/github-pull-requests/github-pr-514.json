@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Broadcast cluster events through the member list and add an example. Merged into dev on 2021-10-13.",
-  "title": "PR #514 · Broadcast cluster events through the member list and add an example"
+  "summary": "The PR aimed to broadcast cluster events through the member list and add an example. It merged into dev on October 13, 2021.",
+  "title": "PR #514 merged · Cluster broadcasts through the member list"
 }

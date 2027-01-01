@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Revert the change to remote endpoint crash handling. Merged into dev on 2021-02-25.",
-  "title": "PR #457 · Revert the change to remote endpoint crash handling"
+  "summary": "The PR aimed to revert the change to how the remote endpoint handled repeated crashes. It merged into dev on February 25, 2021.",
+  "title": "PR #457 merged · Reversal of the remote endpoint crash fix"
 }

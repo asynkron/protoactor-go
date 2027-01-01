@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0. Merged into dev on 2021-09-28.",
-  "title": "PR #513 · Update github.com/hashicorp/consul/api from 1.10.1 to 1.11.0"
+  "summary": "The update from 1.10.1 to 1.11.0 merged into dev on September 28, 2021.",
+  "title": "PR #513 merged · github.com/hashicorp/consul/api 1.11.0"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-924"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #924 · Update github.com/hashicorp/consul/api from 1.18.0 to 1.26.1"
-summary: "Update github.com/hashicorp/consul/api from 1.18.0 to 1.26.1. Merged into dev on 2023-11-23."
+title: "PR #924 merged · github.com/hashicorp/consul/api 1.26.1"
+summary: "The update from 1.18.0 to 1.26.1 merged into dev on November 23, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/924"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #924 · 2023 · record 924", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #924 · Update github.com/hashicorp/consul/api from 1.18.0 to 1.26.1
+# PR #924 merged · github.com/hashicorp/consul/api 1.26.1
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.18.0 to 1.26.1. Merged into dev on 2023-11-23.
+The update from 1.18.0 to 1.26.1 merged into dev on November 23, 2023.
 
 - Status: merged
 - Created at: 2023-11-01T04:35:05Z

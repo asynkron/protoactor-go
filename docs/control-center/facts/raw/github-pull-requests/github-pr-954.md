@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-954"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #954 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics. Merged into dev on 2023-11-23."
+title: "PR #954 merged · google.golang.org/grpc 1.56.3 in cluster-metrics"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-metrics."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/954"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #954 · 2023 · record 954", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #954 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics
+# PR #954 merged · google.golang.org/grpc 1.56.3 in cluster-metrics
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-metrics.
 
 - Status: merged
 - Created at: 2023-11-23T18:25:39Z

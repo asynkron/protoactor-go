@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1429"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1429 · Make actor ping-pong and spawn benchmarks reproducible for unattended runs"
-summary: "Make actor ping-pong and spawn benchmarks reproducible for unattended runs. Merged into dev on 2026-12-24."
+title: "PR #1429 merged · Repeatable benchmarks without manual input"
+summary: "The PR aimed to make actor ping-pong and spawn benchmarks reproducible in unattended runs. It merged into dev on December 24, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1429"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1429 · 2026 · record 1429", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1429 · Make actor ping-pong and spawn benchmarks reproducible for unattended runs
+# PR #1429 merged · Repeatable benchmarks without manual input
 
 ## Observation
 
-Make actor ping-pong and spawn benchmarks reproducible for unattended runs. Merged into dev on 2026-12-24.
+The PR aimed to make actor ping-pong and spawn benchmarks reproducible in unattended runs. It merged into dev on December 24, 2026.
 
 - Status: merged
 - Created at: 2026-12-24T06:20:47Z

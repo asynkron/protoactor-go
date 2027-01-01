@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-611"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #611 · Adjust the test build and generated grain examples for GitHub Actions"
-summary: "Adjust the test build and generated grain examples for GitHub Actions. Merged into dev on 2022-04-11."
+title: "PR #611 merged · Building tests and examples in GitHub Actions"
+summary: "The PR aimed to adjust the test build and generated grain examples for GitHub Actions. It merged into dev on April 11, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/611"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #611 · 2022 · record 611", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #611 · Adjust the test build and generated grain examples for GitHub Actions
+# PR #611 merged · Building tests and examples in GitHub Actions
 
 ## Observation
 
-Adjust the test build and generated grain examples for GitHub Actions. Merged into dev on 2022-04-11.
+The PR aimed to adjust the test build and generated grain examples for GitHub Actions. It merged into dev on April 11, 2022.
 
 - Status: merged
 - Created at: 2022-04-11T12:04:20Z

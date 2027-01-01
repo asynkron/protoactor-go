@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Restore the empty routee guard in the round robin and random routers. Closed without merging on 2026-12-23. The target branch was dev.",
-  "title": "PR #1331 · Restore the empty routee guard in the round robin and random routers"
+  "summary": "The PR aimed to restore the check for an empty list of recipients in round-robin and random routers. It targeted dev and closed without merging on December 23, 2026.",
+  "title": "PR #1331 closed without merging · Routers with no recipients"
 }

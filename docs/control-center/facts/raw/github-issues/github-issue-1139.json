@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a data race during actor passivation when the timeout handler canceled the same timer that message processing tried to stop. Closed on 2026-12-23. Related PR #1354 merged.",
-  "title": "Issue #1139 · Data Race bug in Actor passivation logic"
+  "summary": "A user reported a race when an idle actor was about to become inactive. The timeout handler canceled a timer while the code handling a message tried to stop it. Closed on 2026-12-23. Related PR #1354 merged.",
+  "title": "Issue #1139 · Two handlers could stop an idle actor’s timer at once"
 }

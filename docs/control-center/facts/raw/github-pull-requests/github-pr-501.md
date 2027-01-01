@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-501"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #501 · Expose user message queue count in mailbox"
-summary: "Expose user message queue count in mailbox. Merged into dev on 2021-08-10."
+title: "PR #501 merged · The number of messages waiting in a mailbox"
+summary: "The PR aimed to expose the count of queued user messages in a mailbox. It merged into dev on August 10, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/501"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #501 · 2021 · record 501", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #501 · Expose user message queue count in mailbox
+# PR #501 merged · The number of messages waiting in a mailbox
 
 ## Observation
 
-Expose user message queue count in mailbox. Merged into dev on 2021-08-10.
+The PR aimed to expose the count of queued user messages in a mailbox. It merged into dev on August 10, 2021.
 
 - Status: merged
 - Created at: 2021-08-05T07:33:25Z

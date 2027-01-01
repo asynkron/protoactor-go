@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-657"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #657 · Use pointer receivers for the test identity lookup and adjust cluster and CI checks"
-summary: "Use pointer receivers for the test identity lookup and adjust cluster and CI checks. Merged into dev on 2022-04-23."
+title: "PR #657 merged · Pointer receivers in identity lookup tests"
+summary: "The PR aimed to use pointer receivers for the test identity lookup and adjust cluster and CI checks. It merged into dev on April 23, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/657"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #657 · 2022 · record 657", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #657 · Use pointer receivers for the test identity lookup and adjust cluster and CI checks
+# PR #657 merged · Pointer receivers in identity lookup tests
 
 ## Observation
 
-Use pointer receivers for the test identity lookup and adjust cluster and CI checks. Merged into dev on 2022-04-23.
+The PR aimed to use pointer receivers for the test identity lookup and adjust cluster and CI checks. It merged into dev on April 23, 2022.
 
 - Status: merged
 - Created at: 2022-04-23T06:32:22Z

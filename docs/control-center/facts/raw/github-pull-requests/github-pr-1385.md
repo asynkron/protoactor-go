@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1385"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1385 · Report root-module Go coverage to Faktorial"
-summary: "Report root-module Go coverage to Faktorial. Merged into dev on 2026-12-23."
+title: "PR #1385 merged · Go coverage reports for Faktorial"
+summary: "The PR to report root-module Go coverage to Faktorial merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1385"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1385 · 2026 · record 1385", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1385 · Report root-module Go coverage to Faktorial
+# PR #1385 merged · Go coverage reports for Faktorial
 
 ## Observation
 
-Report root-module Go coverage to Faktorial. Merged into dev on 2026-12-23.
+The PR to report root-module Go coverage to Faktorial merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T12:07:19Z

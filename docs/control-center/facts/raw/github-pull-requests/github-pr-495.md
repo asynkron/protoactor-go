@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-495"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #495 · Update github.com/hashicorp/consul/api from 1.8.1 to 1.9.0"
-summary: "Update github.com/hashicorp/consul/api from 1.8.1 to 1.9.0. Merged into dev on 2021-06-23."
+title: "PR #495 merged · github.com/hashicorp/consul/api 1.9.0"
+summary: "The update from 1.8.1 to 1.9.0 merged into dev on June 23, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/495"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #495 · 2021 · record 495", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #495 · Update github.com/hashicorp/consul/api from 1.8.1 to 1.9.0
+# PR #495 merged · github.com/hashicorp/consul/api 1.9.0
 
 ## Observation
 
-Update github.com/hashicorp/consul/api from 1.8.1 to 1.9.0. Merged into dev on 2021-06-23.
+The update from 1.8.1 to 1.9.0 merged into dev on June 23, 2021.
 
 - Status: merged
 - Created at: 2021-06-23T04:10:02Z

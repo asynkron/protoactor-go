@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-500"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #500 · Proto Grain generator generates code for imported files"
-summary: "The report said the grain generator emitted empty artifacts for imported proto files that defined no RPC services. Closed on 2021-08-15. Related PR #504 merged."
+title: "Issue #500 · The grain generator created empty files for some imports"
+summary: "A user reported that the generator wrote empty output files when an imported protobuf file defined no RPC services. Closed on 2021-08-15. Related PR #504 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/500"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #500 · 2021 · record 500", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #500 · Proto Grain generator generates code for imported files
+# Issue #500 · The grain generator created empty files for some imports
 
 ## Observation
 
-The report said the grain generator emitted empty artifacts for imported proto files that defined no RPC services. Closed on 2021-08-15. Related PR #504 merged.
+A user reported that the generator wrote empty output files when an imported protobuf file defined no RPC services. Closed on 2021-08-15. Related PR #504 merged.
 
 - Status: closed
 - State reason: completed

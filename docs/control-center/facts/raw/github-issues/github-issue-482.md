@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-482"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #482 · Port PartitionIdentityActor"
-summary: "The request proposed porting PartitionIdentityActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15."
+title: "Issue #482 · A request for actor identity lookup by partition in Go"
+summary: "The request proposed bringing PartitionIdentityActor to Go as part of the work to find actors in a cluster. Closed on 2021-05-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/482"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #482 · 2021 · record 482", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #482 · Port PartitionIdentityActor
+# Issue #482 · A request for actor identity lookup by partition in Go
 
 ## Observation
 
-The request proposed porting PartitionIdentityActor to Go as part of the cluster identity lookup work. Closed on 2021-05-15.
+The request proposed bringing PartitionIdentityActor to Go as part of the work to find actors in a cluster. Closed on 2021-05-15.
 
 - Status: closed
 - State reason: completed

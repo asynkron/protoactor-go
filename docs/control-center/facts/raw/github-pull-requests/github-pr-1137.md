@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1137"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1137 · Implement OpenTelemetry tracing middleware"
-summary: "Implement OpenTelemetry tracing middleware. Closed without merging on 2025-02-26. The target branch was dev."
+title: "PR #1137 closed without merging · OpenTelemetry tracing middleware"
+summary: "The PR aimed to implement OpenTelemetry tracing middleware. It targeted dev and closed without merging on February 26, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1137"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1137 · 2025 · record 1137", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1137 · Implement OpenTelemetry tracing middleware
+# PR #1137 closed without merging · OpenTelemetry tracing middleware
 
 ## Observation
 
-Implement OpenTelemetry tracing middleware. Closed without merging on 2025-02-26. The target branch was dev.
+The PR aimed to implement OpenTelemetry tracing middleware. It targeted dev and closed without merging on February 26, 2025.
 
 - Status: closed_unmerged
 - Created at: 2025-01-11T08:19:49Z

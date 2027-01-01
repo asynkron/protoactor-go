@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Choose the diagnostic question from revision chronology and recorded quality outcome",
-  "summary": "For the saved quality records, source-specific latest/last-pass chronology selects the execution to explain, and its outcome class selects the question. Recover outcome evidence for unavailable execution 13586 despite earlier same-source pass 13578; explain classified failure 13896 despite unknown parser detail. Other-source pass 13587 answers neither question.",
-  "why": "A maintainer deciding what evidence to request can otherwise chase a test failure that was never established, or treat a known failure as merely missing parser output. A last-pass or global-latest shortcut can also select evidence for the wrong execution.",
-  "how": "Locate the requested revision's latest retained execution alongside its last pass. Preserve its recorded outcome, then request attributed outcome evidence for unavailable quality or failure details for a classified failure. Keep the requested execution ID with that question; record any later result separately.",
-  "component": "Quality evidence",
+  "title": "Run 13586 lacked a quality result while 13896 recorded a failure",
+  "summary": "On December 29, 2026, run 13578 passed before run 13586 failed to provide a quality result for the same revision. The later pass in 13587 covered different code. On December 31, run 13896 recorded a verification failure, but the records identify neither the failing check nor the cause.",
+  "why": "Treating both runs as test failures could send maintainers looking for a failed test in 13586 without evidence. Treating both as missing data would overlook the confirmed failure in 13896.",
+  "how": "Group runs by revision and show the latest attempt beside the last pass. Look for the quality check’s result for 13586 and the failure details for 13896, keeping any later results separate.",
+  "component": "Test history",
   "derived_from": [
     "level-1-quality-evidence-selection",
     "level-1-quality-outcome-parser-separation"

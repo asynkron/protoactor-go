@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1153"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1153 · Ensure DeadLetterResponse carries target PID"
-summary: "Ensure DeadLetterResponse carries target PID. Merged into dev on 2025-08-11."
+title: "PR #1153 merged · The target PID in DeadLetterResponse"
+summary: "The PR to include the intended recipient’s PID in DeadLetterResponse merged into dev on August 11, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1153"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1153 · 2025 · record 1153", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1153 · Ensure DeadLetterResponse carries target PID
+# PR #1153 merged · The target PID in DeadLetterResponse
 
 ## Observation
 
-Ensure DeadLetterResponse carries target PID. Merged into dev on 2025-08-11.
+The PR to include the intended recipient’s PID in DeadLetterResponse merged into dev on August 11, 2025.
 
 - Status: merged
 - Created at: 2025-08-11T16:53:45Z

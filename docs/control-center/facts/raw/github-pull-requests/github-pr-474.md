@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-474"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #474 · Update gogo/protobuf from v1.3.1 to v1.3.2"
-summary: "Update gogo/protobuf from v1.3.1 to v1.3.2. Merged into dev on 2021-04-29. Related issue #473."
+title: "PR #474 merged · gogo/protobuf v1.3.2"
+summary: "The update from v1.3.1 to v1.3.2 merged into dev on April 29, 2021. GitHub linked the PR to issue #473."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/474"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #474 · 2021 · record 474", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #474 · Update gogo/protobuf from v1.3.1 to v1.3.2
+# PR #474 merged · gogo/protobuf v1.3.2
 
 ## Observation
 
-Update gogo/protobuf from v1.3.1 to v1.3.2. Merged into dev on 2021-04-29. Related issue #473.
+The update from v1.3.1 to v1.3.2 merged into dev on April 29, 2021. GitHub linked the PR to issue #473.
 
 - Status: merged
 - Created at: 2021-04-23T12:01:26Z

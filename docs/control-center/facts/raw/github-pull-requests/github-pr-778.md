@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-778"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #778 · Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3"
-summary: "Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3. Merged into dev on 2023-01-21."
+title: "PR #778 merged · github.com/go-zookeeper/zk 1.0.3"
+summary: "The update from 1.0.2 to 1.0.3 merged into dev on January 21, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/778"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #778 · 2023 · record 778", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #778 · Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3
+# PR #778 merged · github.com/go-zookeeper/zk 1.0.3
 
 ## Observation
 
-Update github.com/go-zookeeper/zk from 1.0.2 to 1.0.3. Merged into dev on 2023-01-21.
+The update from 1.0.2 to 1.0.3 merged into dev on January 21, 2023.
 
 - Status: merged
 - Created at: 2023-01-19T04:02:08Z

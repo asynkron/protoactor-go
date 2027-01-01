@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-556"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #556 · Correct the default dead letter log throttle configuration"
-summary: "Correct the default dead letter log throttle configuration. Merged into dev on 2022-02-08."
+title: "PR #556 merged · Default rate limits for dead letter logs"
+summary: "The PR aimed to correct the default rate limit on logs for undeliverable messages. It merged into dev on February 8, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/556"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #556 · 2022 · record 556", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #556 · Correct the default dead letter log throttle configuration
+# PR #556 merged · Default rate limits for dead letter logs
 
 ## Observation
 
-Correct the default dead letter log throttle configuration. Merged into dev on 2022-02-08.
+The PR aimed to correct the default rate limit on logs for undeliverable messages. It merged into dev on February 8, 2022.
 
 - Status: merged
 - Created at: 2022-02-08T09:36:08Z

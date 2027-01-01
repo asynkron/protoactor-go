@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1029"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1029 · Update examples and generated protobuf bindings"
-summary: "Update examples and generated protobuf bindings. Merged into dev on 2024-02-04."
+title: "PR #1029 merged · Examples and generated protobuf bindings"
+summary: "The PR to update examples and generated protobuf bindings merged into dev on February 4, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1029"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1029 · 2024 · record 1029", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1029 · Update examples and generated protobuf bindings
+# PR #1029 merged · Examples and generated protobuf bindings
 
 ## Observation
 
-Update examples and generated protobuf bindings. Merged into dev on 2024-02-04.
+The PR to update examples and generated protobuf bindings merged into dev on February 4, 2024.
 
 - Status: merged
 - Created at: 2024-02-04T16:49:59Z

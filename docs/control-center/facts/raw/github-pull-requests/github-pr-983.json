@@ -34,6 +34,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Build the Go grain generator with protogen to handle imported message types. Merged into dev on 2023-12-16. Related issues #826, #977, #980.",
-  "title": "PR #983 · Build the Go grain generator with protogen to handle imported message types"
+  "summary": "The PR aimed to build the Go grain generator with protogen to handle imported message types. It merged into dev on December 16, 2023. GitHub linked the PR to issues #826, #977 and #980.",
+  "title": "PR #983 merged · Imported message types in the grain generator"
 }

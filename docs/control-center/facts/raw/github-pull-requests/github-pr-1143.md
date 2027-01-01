@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1143"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1143 · Add an etcd singleton scheduler"
-summary: "Add an etcd singleton scheduler. Merged into dev on 2025-08-09."
+title: "PR #1143 merged · A singleton scheduler for etcd"
+summary: "The PR to add an etcd singleton scheduler merged into dev on August 9, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1143"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1143 · 2025 · record 1143", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1143 · Add an etcd singleton scheduler
+# PR #1143 merged · A singleton scheduler for etcd
 
 ## Observation
 
-Add an etcd singleton scheduler. Merged into dev on 2025-08-09.
+The PR to add an etcd singleton scheduler merged into dev on August 9, 2025.
 
 - Status: merged
 - Created at: 2025-05-15T07:53:29Z

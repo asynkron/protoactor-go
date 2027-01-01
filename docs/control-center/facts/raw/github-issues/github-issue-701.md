@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-701"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #701 · Inconsistent address assignment in cluster.Rendezvous"
-summary: "The report described two Rendezvous lookup methods returning different addresses for the same identity when cluster members supported different grain kinds. Closed on 2023-01-23. Related PR #775 merged."
+title: "Issue #701 · Two cluster lookups returned different addresses for the same identity"
+summary: "A user reported that two methods in cluster.Rendezvous disagreed about the address when nodes supported different kinds of grains. Closed on 2023-01-23. Related PR #775 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/701"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #701 · 2022 · record 701", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #701 · Inconsistent address assignment in cluster.Rendezvous
+# Issue #701 · Two cluster lookups returned different addresses for the same identity
 
 ## Observation
 
-The report described two Rendezvous lookup methods returning different addresses for the same identity when cluster members supported different grain kinds. Closed on 2023-01-23. Related PR #775 merged.
+A user reported that two methods in cluster.Rendezvous disagreed about the address when nodes supported different kinds of grains. Closed on 2023-01-23. Related PR #775 merged.
 
 - Status: closed
 - State reason: completed

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add OpenTelemetry cluster metrics. Merged into dev on 2025-08-12.",
-  "title": "PR #1172 · Add OpenTelemetry cluster metrics"
+  "summary": "The PR to add OpenTelemetry cluster metrics merged into dev on August 12, 2025.",
+  "title": "PR #1172 merged · OpenTelemetry metrics for clusters"
 }

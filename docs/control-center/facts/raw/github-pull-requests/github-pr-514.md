@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-514"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #514 · Broadcast cluster events through the member list and add an example"
-summary: "Broadcast cluster events through the member list and add an example. Merged into dev on 2021-10-13."
+title: "PR #514 merged · Cluster broadcasts through the member list"
+summary: "The PR aimed to broadcast cluster events through the member list and add an example. It merged into dev on October 13, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/514"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #514 · 2021 · record 514", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #514 · Broadcast cluster events through the member list and add an example
+# PR #514 merged · Cluster broadcasts through the member list
 
 ## Observation
 
-Broadcast cluster events through the member list and add an example. Merged into dev on 2021-10-13.
+The PR aimed to broadcast cluster events through the member list and add an example. It merged into dev on October 13, 2021.
 
 - Status: merged
 - Created at: 2021-10-04T18:10:24Z

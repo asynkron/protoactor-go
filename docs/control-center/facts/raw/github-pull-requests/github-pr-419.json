@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add default instance of ActorSystem and Remote. Closed without merging on 2020-11-10. The target branch was dev.",
-  "title": "PR #419 · Add default instance of ActorSystem and Remote"
+  "summary": "The PR aimed to provide default instances of ActorSystem and Remote. It targeted dev and closed without merging on November 10, 2020.",
+  "title": "PR #419 closed without merging · Default ActorSystem and Remote instances"
 }

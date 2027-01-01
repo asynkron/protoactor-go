@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue questioned the use of log.Fatalf in generated grain code because it could terminate the entire process and all its actors. Closed on 2021-01-08.",
-  "title": "Issue #405 · Process exits from generated grain logging"
+  "summary": "A user questioned why the generated code for virtual actors called log.Fatalf. That call could exit the entire process. Closed on 2021-01-08.",
+  "title": "Issue #405 · Generated logging code could stop every actor in the process"
 }

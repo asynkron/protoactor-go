@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1142"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1142 · router.NewConsistentHashPool has error occurred while closing"
-summary: "The report described a nil pointer panic in the placement actor during shutdown of a cluster using a consistent hash router pool. Closed on 2026-12-23. Related PR #1355 merged."
+title: "Issue #1142 · A cluster using a consistent hash router pool panicked during shutdown"
+summary: "A user reported a nil pointer panic in the actor that handles placement when the cluster shut down. Closed on 2026-12-23. Related PR #1355 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/1142"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1142 · 2025 · record 1142", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2025-20261224t135842z.json"}
 ---
 
-# Issue #1142 · router.NewConsistentHashPool has error occurred while closing
+# Issue #1142 · A cluster using a consistent hash router pool panicked during shutdown
 
 ## Observation
 
-The report described a nil pointer panic in the placement actor during shutdown of a cluster using a consistent hash router pool. Closed on 2026-12-23. Related PR #1355 merged.
+A user reported a nil pointer panic in the actor that handles placement when the cluster shut down. Closed on 2026-12-23. Related PR #1355 merged.
 
 - Status: closed
 - State reason: completed

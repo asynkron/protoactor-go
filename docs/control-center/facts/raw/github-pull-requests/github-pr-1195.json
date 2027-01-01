@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Log activation errors in distributed hash manager. Closed without merging on 2025-08-13. The target branch was dev.",
-  "title": "PR #1195 · Log activation errors in distributed hash manager"
+  "summary": "The PR aimed to log activation errors in distributed hash manager. It targeted dev and closed without merging on August 13, 2025.",
+  "title": "PR #1195 closed without merging · Activation errors in the distributed hash manager"
 }

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed adding built-in OpenTelemetry middleware to Proto.Actor. Closed on 2021-08-15.",
-  "title": "Issue #466 · Support opentelemetry"
+  "summary": "A user asked for OpenTelemetry middleware in Proto.Actor. Closed on 2021-08-15.",
+  "title": "Issue #466 · A request for built-in OpenTelemetry support"
 }

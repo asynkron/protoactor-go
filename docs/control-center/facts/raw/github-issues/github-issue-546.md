@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-546"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #546 · A race condition has been introduced with the addition of metrics in the last release"
-summary: "The report described a data race in PrepareMailboxLengthGauge while actors were being spawned with metrics enabled. Closed on 2022-01-21. Related PR #550 merged."
+title: "Issue #546 · Starting actors with metrics enabled exposed a data race"
+summary: "A user reported a data race in PrepareMailboxLengthGauge while the system started actors and tracked mailbox lengths. Closed on 2022-01-21. Related PR #550 merged."
 dedupe_key: "asynkron/protoactor-go/github-issues/546"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #546 · 2022 · record 546", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #546 · A race condition has been introduced with the addition of metrics in the last release
+# Issue #546 · Starting actors with metrics enabled exposed a data race
 
 ## Observation
 
-The report described a data race in PrepareMailboxLengthGauge while actors were being spawned with metrics enabled. Closed on 2022-01-21. Related PR #550 merged.
+A user reported a data race in PrepareMailboxLengthGauge while the system started actors and tracked mailbox lengths. Closed on 2022-01-21. Related PR #550 merged.
 
 - Status: closed
 - State reason: completed

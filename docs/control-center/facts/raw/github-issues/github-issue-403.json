@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described 100% CPU usage with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11.",
-  "title": "Issue #403 · mailbox.BoundedDropping 100% CPU usage"
+  "summary": "A user reported that CPU usage reached 100% with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11.",
+  "title": "Issue #403 · A mailbox limited to ten messages saw 100% CPU usage"
 }

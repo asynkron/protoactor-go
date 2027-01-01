@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The January 16 checklist called for reviewing dependency updates, etcd configuration options and endpoint connection error handling. Closed on 2026-01-16.",
-  "title": "Issue #1274 · January 16 dependency and PR review checklist"
+  "summary": "The January 16 checklist covered dependency updates, configuration options for etcd and how endpoints handle connection errors. Closed on 2026-01-16.",
+  "title": "Issue #1274 · A checklist called for reviewing dependencies and connection errors"
 }

@@ -5,10 +5,10 @@
   "kind": "comparison",
   "level": 1,
   "component": "Test coverage",
-  "title": "Coverage gains and ranking turnover require freshness reconciliation before closing gaps",
-  "summary": "December 29-31 reported covered lines rise from 11790/16302 to 11892/16330 and functions from 1197/1453 to 1206/1455. Seven returned zero-covered paths persist, while one path leaves and another enters the truncated eight. The later source and map are stale and partial evidence is reported. Reconcile freshness and full unit membership before treating these gains or ranking changes as current gap closure.",
-  "why": "A reviewer could retire extensions/extensions.go from coverage review because it disappears from the returned ranking, or label internal/core/debug.go a new regression because it appears. Neither inference follows from a truncated list, especially when the later report measures an older source than its recorded current revision.",
-  "how": "Obtain complete per-file covered and total units at both measured revisions and revision-aligned current coverage, retaining execution identity, suite/configuration, environment and generation times. Resolve the coverage of the departing path and the earlier status of the entering path before changing gap-review status; identify the units behind aggregate changes before attributing improvement.",
+  "title": "Coverage rose, but the later report used an outdated revision",
+  "summary": "From December 29 to 31, 2026, line coverage rose from 72.32% to 72.82% and function coverage from 82.38% to 82.89%. The later report was incomplete and measured an older revision than the one current that day. Both lists showed eight files with zero coverage, seven of them in common.",
+  "why": "Only eight files appeared in each ranking. The disappearance of extensions/extensions.go doesn't establish that it gained coverage, and the appearance of internal/core/debug.go doesn't establish that it lost coverage.",
+  "how": "Compare complete per-file reports for both measured revisions and obtain fresh coverage for the current revision with the test run and settings recorded. Check the later coverage of extensions/extensions.go and the earlier coverage of internal/core/debug.go before changing either file's status.",
   "derived_from": [
     "test-coverage-20261229t011601z",
     "test-coverage-20261231t144249z"

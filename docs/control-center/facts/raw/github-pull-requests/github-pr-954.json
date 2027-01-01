@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics. Merged into dev on 2023-11-23.",
-  "title": "PR #954 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-metrics"
+  "summary": "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/cluster-metrics.",
+  "title": "PR #954 merged · google.golang.org/grpc 1.56.3 in cluster-metrics"
 }

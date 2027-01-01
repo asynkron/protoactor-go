@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix compatibility issues with opentelemetry-go v1.16.0. Closed without merging on 2023-07-04. The target branch was dev. Related issue #851.",
-  "title": "PR #852 · Fix compatibility issues with opentelemetry-go v1.16.0"
+  "summary": "The PR aimed to fix compatibility issues with opentelemetry-go v1.16.0. It targeted dev and closed without merging on July 4, 2023. GitHub linked the PR to issue #851.",
+  "title": "PR #852 closed without merging · Compatibility with opentelemetry-go v1.16.0"
 }

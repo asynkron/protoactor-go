@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade the OpenTelemetry Go module. Merged into dev on 2023-07-21.",
-  "title": "PR #870 · Upgrade the OpenTelemetry Go module"
+  "summary": "The PR to upgrade the OpenTelemetry Go module merged into dev on July 21, 2023.",
+  "title": "PR #870 merged · An OpenTelemetry upgrade"
 }

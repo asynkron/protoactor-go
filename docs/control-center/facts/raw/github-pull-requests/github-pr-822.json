@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update golang.org/x/net from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.7.0 in /_examples/cluster-pubsub-batching-producer. Closed without merging on 2023-10-11. The target branch was dev.",
-  "title": "PR #822 · Update golang.org/x/net from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.7.0 in /_examples/cluster-pubsub-batching-producer"
+  "summary": "The update from 0.3.1-0.20221206200815-1e63c2f08a10 to 0.7.0 targeted dev. The PR closed without merging on October 11, 2023. The proposal covered /_examples/cluster-pubsub-batching-producer.",
+  "title": "PR #822 closed without merging · golang.org/x/net 0.7.0 in cluster-pubsub-batching-producer"
 }

@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update k8s.io/api from 0.23.0 to 0.23.1. Merged into dev on 2021-12-17.",
-  "title": "PR #542 · Update k8s.io/api from 0.23.0 to 0.23.1"
+  "summary": "The update from 0.23.0 to 0.23.1 merged into dev on December 17, 2021.",
+  "title": "PR #542 merged · k8s.io/api 0.23.1"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update examples and regenerate cluster and remote protobuf files. Merged into dev on 2024-04-06.",
-  "title": "PR #1048 · Update examples and regenerate cluster and remote protobuf files"
+  "summary": "The PR to update examples and regenerate cluster and remote protobuf files merged into dev on April 6, 2024.",
+  "title": "PR #1048 merged · Examples and regenerated protobuf files"
 }

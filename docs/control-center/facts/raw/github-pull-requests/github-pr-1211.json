@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update google.golang.org/grpc from 1.74.2 to 1.75.0. Closed without merging on 2025-09-09. The target branch was dev.",
-  "title": "PR #1211 · Update google.golang.org/grpc from 1.74.2 to 1.75.0"
+  "summary": "The update from 1.74.2 to 1.75.0 targeted dev. The PR closed without merging on September 9, 2025.",
+  "title": "PR #1211 closed without merging · google.golang.org/grpc 1.75.0"
 }

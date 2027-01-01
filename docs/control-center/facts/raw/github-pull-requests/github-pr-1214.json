@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add props extensions for TestMailboxStats. Merged into dev on 2025-08-21.",
-  "title": "PR #1214 · Add props extensions for TestMailboxStats"
+  "summary": "The PR to add Props extensions for TestMailboxStats merged into dev on August 21, 2025.",
+  "title": "PR #1214 merged · Actor settings for mailbox statistics tests"
 }

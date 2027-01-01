@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add WithEtcdClient method for etcd provider. Merged into dev on 2026-01-16.",
-  "title": "PR #1272 · Add WithEtcdClient method for etcd provider"
+  "summary": "The PR to add the WithEtcdClient method to the etcd provider merged into dev on January 16, 2026.",
+  "title": "PR #1272 merged · A way to supply an etcd client"
 }

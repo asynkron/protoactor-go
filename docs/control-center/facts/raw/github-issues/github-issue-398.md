@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-398"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #398 · Way to send periodical messages to actors without tracking"
-summary: "The issue asked how a monitor could periodically message actors without explicit registration after messages to PIDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08."
+title: "Issue #398 · How can a monitor contact actors without registering each one?"
+summary: "A user wanted to send periodic messages without tracking every actor. Messages sent to the process IDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08."
 dedupe_key: "asynkron/protoactor-go/github-issues/398"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #398 · 2020 · record 398", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #398 · Way to send periodical messages to actors without tracking
+# Issue #398 · How can a monitor contact actors without registering each one?
 
 ## Observation
 
-The issue asked how a monitor could periodically message actors without explicit registration after messages to PIDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08.
+A user wanted to send periodic messages without tracking every actor. Messages sent to the process IDs from GetMemberPIDs went to dead letters. Closed on 2024-04-08.
 
 - Status: closed
 - State reason: completed

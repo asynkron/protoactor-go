@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Address concurrent access to actor.Future results. Merged into dev on 2026-12-23. Related issue #1145.",
-  "title": "PR #1389 · Address concurrent access to actor.Future results"
+  "summary": "The PR aimed to address a race between waiting for an actor.Future result and supplying it. It merged into dev on December 23, 2026. GitHub linked the PR to issue #1145.",
+  "title": "PR #1389 merged · Concurrent access to actor.Future results"
 }

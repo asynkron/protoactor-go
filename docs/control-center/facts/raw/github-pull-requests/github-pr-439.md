@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-439"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #439 · Create Dependabot config file"
-summary: "Create Dependabot config file. Merged into dev on 2021-01-04."
+title: "PR #439 merged · A Dependabot configuration file"
+summary: "The PR to create Dependabot config file merged into dev on January 4, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/439"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #439 · 2021 · record 439", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #439 · Create Dependabot config file
+# PR #439 merged · A Dependabot configuration file
 
 ## Observation
 
-Create Dependabot config file. Merged into dev on 2021-01-04.
+The PR to create Dependabot config file merged into dev on January 4, 2021.
 
 - Status: merged
 - Created at: 2021-01-04T22:29:05Z

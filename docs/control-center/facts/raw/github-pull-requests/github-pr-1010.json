@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Restrict publication to protobuf messages. Merged into dev on 2023-12-31.",
-  "title": "PR #1010 · Restrict publication to protobuf messages"
+  "summary": "The PR to restrict cluster publishing to protobuf messages merged into dev on December 31, 2023.",
+  "title": "PR #1010 merged · Protobuf messages for publication"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1280"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1280 · Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig"
-summary: "Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig. Merged into dev on 2026-01-18. Related issue #1279."
+title: "PR #1280 merged · Shared configuration across concurrent cluster calls"
+summary: "The PR to handle concurrent cluster RequestFuture calls using a shared GrainCallConfig merged into dev on January 18, 2026. GitHub linked the PR to issue #1279."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1280"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1280 · 2026 · record 1280", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1280 · Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig
+# PR #1280 merged · Shared configuration across concurrent cluster calls
 
 ## Observation
 
-Handle concurrent cluster RequestFuture calls using a shared GrainCallConfig. Merged into dev on 2026-01-18. Related issue #1279.
+The PR to handle concurrent cluster RequestFuture calls using a shared GrainCallConfig merged into dev on January 18, 2026. GitHub linked the PR to issue #1279.
 
 - Status: merged
 - Created at: 2026-01-17T08:45:28Z

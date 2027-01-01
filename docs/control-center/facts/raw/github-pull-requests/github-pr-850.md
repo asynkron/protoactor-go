@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-850"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #850 · Update google.golang.org/grpc from 1.52.3 to 1.55.0"
-summary: "Update google.golang.org/grpc from 1.52.3 to 1.55.0. Merged into dev on 2023-07-18."
+title: "PR #850 merged · google.golang.org/grpc 1.55.0"
+summary: "The update from 1.52.3 to 1.55.0 merged into dev on July 18, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/850"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #850 · 2023 · record 850", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #850 · Update google.golang.org/grpc from 1.52.3 to 1.55.0
+# PR #850 merged · google.golang.org/grpc 1.55.0
 
 ## Observation
 
-Update google.golang.org/grpc from 1.52.3 to 1.55.0. Merged into dev on 2023-07-18.
+The update from 1.52.3 to 1.55.0 merged into dev on July 18, 2023.
 
 - Status: merged
 - Created at: 2023-05-05T04:59:30Z

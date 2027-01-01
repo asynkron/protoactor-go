@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-939"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #939 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-routing"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-routing. Merged into dev on 2023-11-23."
+title: "PR #939 merged · google.golang.org/grpc 1.56.3 in remote-routing"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-routing."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/939"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #939 · 2023 · record 939", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #939 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-routing
+# PR #939 merged · google.golang.org/grpc 1.56.3 in remote-routing
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/remote-routing. Merged into dev on 2023-11-23.
+The update from 1.55.0 to 1.56.3 merged into dev on November 23, 2023. The change affected /_examples/remote-routing.
 
 - Status: merged
 - Created at: 2023-11-21T07:15:28Z

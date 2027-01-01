@@ -4,11 +4,11 @@
   "state": "synthesized",
   "kind": "synthesis",
   "level": 2,
-  "title": "Daemon parentage gaps and scoped log errors need separate diagnostic answers",
-  "summary": "Persistent retained daemon parentage gaps and changing log-error scopes support two tooling questions. The selected current cross-source windows do not overlap and no process/event join is retained; require discriminating linked evidence before adopting a common fault or claiming one repair resolves both.",
-  "why": "Treating gaps in trace parentage and errors in the logs as one fault could leave a second problem undiagnosed. The saved observations cover different times.",
-  "how": "Collect traces and logs from the same process and revision over the same period. Match errors to traces by event ID and check whether missing parents coincide with errors after accounting for sampling.",
-  "component": "OTel cross-source diagnosis",
+  "title": "The logs cannot explain why Faktorial’s daemon traces lacked parent operations",
+  "summary": "The reported number of missing parent operations fell from 18 to 9, yet all nine later daemon traces still lacked a parent operation. Separate log samples showed three errors each, first under the webui and chat labels, then under cloudmcp and telemetry. The samples covered different times and could not connect those errors to the missing operations.",
+  "why": "Treating both findings as one fault could leave a second problem undiagnosed. The incomplete samples cannot establish that either problem was fixed.",
+  "how": "Group missing parents by service and errors by logging label. Collect traces and logs from the same process, revision and period. Match errors to traces by event ID and check whether missing parents coincide with errors after accounting for sampling.",
+  "component": "Logs and traces",
   "derived_from": [
     "level-1-log-error-scope-comparison",
     "level-1-trace-parentage-cohort-comparison"

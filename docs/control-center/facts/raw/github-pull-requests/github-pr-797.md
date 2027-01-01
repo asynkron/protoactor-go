@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-797"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #797 · Update OpenTelemetry integration and dependencies"
-summary: "Update OpenTelemetry integration and dependencies. Merged into dev on 2023-01-31."
+title: "PR #797 merged · OpenTelemetry integration and dependencies"
+summary: "The PR to update OpenTelemetry integration and dependencies merged into dev on January 31, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/797"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #797 · 2023 · record 797", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #797 · Update OpenTelemetry integration and dependencies
+# PR #797 merged · OpenTelemetry integration and dependencies
 
 ## Observation
 
-Update OpenTelemetry integration and dependencies. Merged into dev on 2023-01-31.
+The PR to update OpenTelemetry integration and dependencies merged into dev on January 31, 2023.
 
 - Status: merged
 - Created at: 2023-01-31T09:33:51Z

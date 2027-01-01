@@ -40,6 +40,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The issue asked whether an upgrade to gogo/protobuf 1.3.2 was planned to address CVE-2021-3121. Closed on 2021-04-30. Related PR #474 merged.",
-  "title": "Issue #473 · gogo/protobuf 1.3.2 upgrade request for CVE-2021-3121"
+  "summary": "A user asked whether Proto.Actor Go would move to gogo/protobuf 1.3.2 to address the reported vulnerability. Closed on 2021-04-30. Related PR #474 merged.",
+  "title": "Issue #473 · Was a gogo/protobuf upgrade planned for CVE-2021-3121?"
 }

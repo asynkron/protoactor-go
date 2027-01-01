@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-403"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #403 · mailbox.BoundedDropping 100% CPU usage"
-summary: "The report described 100% CPU usage with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11."
+title: "Issue #403 · A mailbox limited to ten messages saw 100% CPU usage"
+summary: "A user reported that CPU usage reached 100% with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11."
 dedupe_key: "asynkron/protoactor-go/github-issues/403"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #403 · 2020 · record 403", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #403 · mailbox.BoundedDropping 100% CPU usage
+# Issue #403 · A mailbox limited to ten messages saw 100% CPU usage
 
 ## Observation
 
-The report described 100% CPU usage with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11.
+A user reported that CPU usage reached 100% with a BoundedDropping mailbox configured to hold ten messages. Closed on 2020-11-11.
 
 - Status: closed
 - State reason: completed

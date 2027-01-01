@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-432"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #432 · Couchbase provider compilation failures"
-summary: "The report described Couchbase provider build errors involving gocb.Connect arguments and missing bucket and query methods after following the README installation steps. Closed on 2022-04-03."
+title: "Issue #432 · The Couchbase provider failed to build after installation"
+summary: "A user followed the README and reported errors in the arguments to gocb.Connect. The compiler also could not find several bucket and query methods. Closed on 2022-04-03."
 dedupe_key: "asynkron/protoactor-go/github-issues/432"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #432 · 2020 · record 432", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #432 · Couchbase provider compilation failures
+# Issue #432 · The Couchbase provider failed to build after installation
 
 ## Observation
 
-The report described Couchbase provider build errors involving gocb.Connect arguments and missing bucket and query methods after following the README installation steps. Closed on 2022-04-03.
+A user followed the README and reported errors in the arguments to gocb.Connect. The compiler also could not find several bucket and query methods. Closed on 2022-04-03.
 
 - Status: closed
 - State reason: completed

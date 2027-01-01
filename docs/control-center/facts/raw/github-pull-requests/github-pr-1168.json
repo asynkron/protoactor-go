@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Remove pointer prefix from actor message metric label. Merged into dev on 2025-08-12.",
-  "title": "PR #1168 · Remove pointer prefix from actor message metric label"
+  "summary": "The PR to remove pointer prefix from actor message metric label merged into dev on August 12, 2025.",
+  "title": "PR #1168 merged · Message type labels in actor metrics"
 }

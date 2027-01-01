@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. Merged into dev on 2026-12-22.",
-  "title": "PR #1352 · Prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows"
+  "summary": "The PR aimed to prepare Faktorial worktrees and stabilize timer and broadcast tests on Windows. It merged into dev on December 22, 2026.",
+  "title": "PR #1352 merged · Windows worktrees and tests for Faktorial"
 }

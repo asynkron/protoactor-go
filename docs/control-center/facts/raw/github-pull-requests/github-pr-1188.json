@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add missing remote comments. Merged into dev on 2025-08-13.",
-  "title": "PR #1188 · Add missing remote comments"
+  "summary": "The PR to add missing comments in the remote package merged into dev on August 13, 2025.",
+  "title": "PR #1188 merged · Documentation for the remote package"
 }

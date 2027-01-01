@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Refactor remote.endpointManager. Merged into dev on 2020-11-28.",
-  "title": "PR #429 · Refactor remote.endpointManager"
+  "summary": "The PR to reorganize the code in remote.endpointManager merged into dev on November 28, 2020.",
+  "title": "PR #429 merged · Remote endpoint management"
 }

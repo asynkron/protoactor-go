@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/golang/protobuf from 1.4.3 to 1.5.2. Merged into dev on 2021-04-05.",
-  "title": "PR #465 · Update github.com/golang/protobuf from 1.4.3 to 1.5.2"
+  "summary": "The update from 1.4.3 to 1.5.2 merged into dev on April 5, 2021.",
+  "title": "PR #465 merged · github.com/golang/protobuf 1.5.2"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1069"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1069 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-eventstream-broadcast"
-summary: "Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-eventstream-broadcast. Closed without merging on 2024-04-13. The target branch was dev."
+title: "PR #1069 closed without merging · google.golang.org/protobuf 1.33.0 in cluster-eventstream-broadcast"
+summary: "The update from 1.31.0 to 1.33.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/cluster-eventstream-broadcast."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1069"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1069 · 2024 · record 1069", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1069 · Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-eventstream-broadcast
+# PR #1069 closed without merging · google.golang.org/protobuf 1.33.0 in cluster-eventstream-broadcast
 
 ## Observation
 
-Update google.golang.org/protobuf from 1.31.0 to 1.33.0 in /examples/cluster-eventstream-broadcast. Closed without merging on 2024-04-13. The target branch was dev.
+The update from 1.31.0 to 1.33.0 targeted dev. The PR closed without merging on April 13, 2024. The proposal covered /examples/cluster-eventstream-broadcast.
 
 - Status: closed_unmerged
 - Created at: 2024-04-12T17:30:46Z

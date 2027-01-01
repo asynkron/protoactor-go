@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Return failed activation for unknown cluster kinds. Merged into dev on 2025-08-13.",
-  "title": "PR #1196 · Return failed activation for unknown cluster kinds"
+  "summary": "The PR to return failed activation for unknown cluster kinds merged into dev on August 13, 2025.",
+  "title": "PR #1196 merged · Activation failures for unknown actor kinds"
 }

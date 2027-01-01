@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-567"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #567 · [feature] cluster healthcheck"
-summary: "The request proposed heartbeat checks to distinguish temporarily unreachable members from members that had permanently left the cluster. Closed on 2022-04-15."
+title: "Issue #567 · Could heartbeats tell a temporary outage from a permanent departure?"
+summary: "The proposal would use regular heartbeat checks to help the cluster distinguish a member it temporarily cannot reach from one that has left. Closed on 2022-04-15."
 dedupe_key: "asynkron/protoactor-go/github-issues/567"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #567 · 2022 · record 567", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #567 · [feature] cluster healthcheck
+# Issue #567 · Could heartbeats tell a temporary outage from a permanent departure?
 
 ## Observation
 
-The request proposed heartbeat checks to distinguish temporarily unreachable members from members that had permanently left the cluster. Closed on 2022-04-15.
+The proposal would use regular heartbeat checks to help the cluster distinguish a member it temporarily cannot reach from one that has left. Closed on 2022-04-15.
 
 - Status: closed
 - State reason: completed

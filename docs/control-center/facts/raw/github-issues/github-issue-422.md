@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-422"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #422 · Cluster example for the grain generator"
-summary: "The issue asked whether a C# example showed how to use the grain code generator with a cluster. Closed on 2020-11-10."
+title: "Issue #422 · Was there a C# example of generating code for a cluster?"
+summary: "A user wanted an example showing how to use the grain code generator with a cluster in C#. Closed on 2020-11-10."
 dedupe_key: "asynkron/protoactor-go/github-issues/422"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #422 · 2020 · record 422", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2020-20261224t135842z.json"}
 ---
 
-# Issue #422 · Cluster example for the grain generator
+# Issue #422 · Was there a C# example of generating code for a cluster?
 
 ## Observation
 
-The issue asked whether a C# example showed how to use the grain code generator with a cluster. Closed on 2020-11-10.
+A user wanted an example showing how to use the grain code generator with a cluster in C#. Closed on 2020-11-10.
 
 - Status: closed
 - State reason: completed

@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report said PoisonPill stopped an actor before it finished processing queued user messages. Closed on 2020-08-24.",
-  "title": "Issue #391 · PoisonPill stops actors without waiting for the mailbox to be processed"
+  "summary": "A user reported that the actor stopped before it finished processing the user messages already in its mailbox. Closed on 2020-08-24.",
+  "title": "Issue #391 · PoisonPill stopped an actor with messages still waiting"
 }

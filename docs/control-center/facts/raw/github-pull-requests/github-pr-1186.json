@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Add package comments for core modules. Merged into dev on 2025-08-13.",
-  "title": "PR #1186 · Add package comments for core modules"
+  "summary": "The PR to add package comments for core modules merged into dev on August 13, 2025.",
+  "title": "PR #1186 merged · Package documentation for core modules"
 }

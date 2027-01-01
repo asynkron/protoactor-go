@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1378"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1378 · Update the root README and the Hello World example documentation"
-summary: "Update the root README and the Hello World example documentation. Merged into dev on 2026-12-23."
+title: "PR #1378 merged · The README and Hello World instructions"
+summary: "The PR aimed to update the root README and the Hello World example documentation. It merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1378"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1378 · 2026 · record 1378", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1378 · Update the root README and the Hello World example documentation
+# PR #1378 merged · The README and Hello World instructions
 
 ## Observation
 
-Update the root README and the Hello World example documentation. Merged into dev on 2026-12-23.
+The PR aimed to update the root README and the Hello World example documentation. It merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T09:01:26Z

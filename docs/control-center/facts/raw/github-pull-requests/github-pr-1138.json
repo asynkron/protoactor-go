@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Implement a PostgreSQL persistence plugin. Closed without merging on 2025-01-27. The target branch was dev.",
-  "title": "PR #1138 · Implement a PostgreSQL persistence plugin"
+  "summary": "The PR aimed to implement a PostgreSQL persistence plugin. It targeted dev and closed without merging on January 27, 2025.",
+  "title": "PR #1138 closed without merging · A PostgreSQL persistence plugin"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-561"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #561 · Refactor event stream subscriptions and dispatch"
-summary: "Refactor event stream subscriptions and dispatch. Merged into dev on 2022-02-11."
+title: "PR #561 merged · Event subscriptions and delivery"
+summary: "The PR aimed to reorganize how the event stream manages subscriptions and delivers events. It merged into dev on February 11, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/561"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #561 · 2022 · record 561", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #561 · Refactor event stream subscriptions and dispatch
+# PR #561 merged · Event subscriptions and delivery
 
 ## Observation
 
-Refactor event stream subscriptions and dispatch. Merged into dev on 2022-02-11.
+The PR aimed to reorganize how the event stream manages subscriptions and delivers events. It merged into dev on February 11, 2022.
 
 - Status: merged
 - Created at: 2022-02-09T14:46:10Z

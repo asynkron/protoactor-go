@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-745"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #745 · Memory leak when actor metrics are enabled"
-summary: "The report described a memory leak when actors stopped with actor metrics enabled. Closed on 2026-01-16."
+title: "Issue #745 · Memory leaked when actors stopped with metrics enabled"
+summary: "A user reported a memory leak when actors stopped while the system was collecting actor metrics. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/745"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #745 · 2022 · record 745", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #745 · Memory leak when actor metrics are enabled
+# Issue #745 · Memory leaked when actors stopped with metrics enabled
 
 ## Observation
 
-The report described a memory leak when actors stopped with actor metrics enabled. Closed on 2026-01-16.
+A user reported a memory leak when actors stopped while the system was collecting actor metrics. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

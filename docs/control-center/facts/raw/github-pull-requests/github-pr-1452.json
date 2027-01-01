@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Compare architecture score changes across recorded observations. Open against dev at the time of collection.",
-  "title": "PR #1452 · Compare architecture score changes across recorded observations"
+  "summary": "The PR aimed to compare architecture scores across recorded observations. It targeted dev and was still open on December 24, 2026.",
+  "title": "PR #1452 was open · Comparing architecture scores over time"
 }

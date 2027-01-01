@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1188"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1188 · Add missing remote comments"
-summary: "Add missing remote comments. Merged into dev on 2025-08-13."
+title: "PR #1188 merged · Documentation for the remote package"
+summary: "The PR to add missing comments in the remote package merged into dev on August 13, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1188"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1188 · 2025 · record 1188", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1188 · Add missing remote comments
+# PR #1188 merged · Documentation for the remote package
 
 ## Observation
 
-Add missing remote comments. Merged into dev on 2025-08-13.
+The PR to add missing comments in the remote package merged into dev on August 13, 2025.
 
 - Status: merged
 - Created at: 2025-08-13T06:19:38Z

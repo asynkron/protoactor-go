@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52. Merged into dev on 2021-01-04.",
-  "title": "PR #445 · Update github.com/Workiva/go-datastructures from 1.0.50 to 1.0.52"
+  "summary": "The update from 1.0.50 to 1.0.52 merged into dev on January 4, 2021.",
+  "title": "PR #445 merged · github.com/Workiva/go-datastructures 1.0.52"
 }

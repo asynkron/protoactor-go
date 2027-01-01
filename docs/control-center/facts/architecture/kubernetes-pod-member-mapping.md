@@ -1,4 +1,10 @@
-# Proposal: separate Kubernetes per-pod decoding from collection policy
+---
+title: "Kubernetes pod validation could be separated from cluster member selection"
+summary: "A helper could check each pod’s readiness and decode its member labels, leaving mapPodsToMembers to sort pods and resolve duplicate member IDs. The earliest fully valid pod would still win, so an earlier pod with an invalid port could never block a valid one."
+component: "Kubernetes discovery"
+---
+
+# Kubernetes pod validation could be separated from cluster member selection
 
 Status: proposed for evaluation; no accepted architecture decision.
 Owner: `cluster/clusterproviders/k8s`, specifically `mapPodsToMembers`.

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1376"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1376 · Record OTel Traces evidence for the project"
-summary: "Record OTel Traces evidence for the project. Merged into dev on 2026-12-23."
+title: "PR #1376 merged · OpenTelemetry traces for Dec 23, 2026 at 07:53 UTC"
+summary: "The PR added a snapshot of OpenTelemetry traces to the project’s records. It merged into dev on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1376"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1376 · 2026 · record 1376", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1376 · Record OTel Traces evidence for the project
+# PR #1376 merged · OpenTelemetry traces for Dec 23, 2026 at 07:53 UTC
 
 ## Observation
 
-Record OTel Traces evidence for the project. Merged into dev on 2026-12-23.
+The PR added a snapshot of OpenTelemetry traces to the project’s records. It merged into dev on December 23, 2026.
 
 - Status: merged
 - Created at: 2026-12-23T07:53:28Z

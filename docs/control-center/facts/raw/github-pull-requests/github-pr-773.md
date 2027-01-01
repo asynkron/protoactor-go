@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-773"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #773 · Keep hashing consistent under concurrent requests"
-summary: "Keep hashing consistent under concurrent requests. Merged into dev on 2023-01-18."
+title: "PR #773 merged · Consistent hashing under concurrent requests"
+summary: "The PR to keep hashing consistent under concurrent requests merged into dev on January 18, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/773"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #773 · 2023 · record 773", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #773 · Keep hashing consistent under concurrent requests
+# PR #773 merged · Consistent hashing under concurrent requests
 
 ## Observation
 
-Keep hashing consistent under concurrent requests. Merged into dev on 2023-01-18.
+The PR to keep hashing consistent under concurrent requests merged into dev on January 18, 2023.
 
 - Status: merged
 - Created at: 2023-01-04T00:12:54Z

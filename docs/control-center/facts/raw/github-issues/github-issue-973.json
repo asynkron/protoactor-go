@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The question asked whether another open source project could reuse mpsc.go with an added copyright notice and Apache 2.0 license header. Closed on 2024-04-06.",
-  "title": "Issue #973 · Reuse of the message queue implementation"
+  "summary": "A user asked whether they could reuse mpsc.go by adding a copyright notice and an Apache 2.0 license header. Closed on 2024-04-06.",
+  "title": "Issue #973 · Could another open source project reuse the message queue?"
 }

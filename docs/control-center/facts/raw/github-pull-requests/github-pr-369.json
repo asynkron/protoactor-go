@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent the remote endpoint actor from repeatedly crashing. Closed without merging on 2022-03-30. The target branch was dev.",
-  "title": "PR #369 · Prevent the remote endpoint actor from repeatedly crashing"
+  "summary": "The PR aimed to prevent the remote endpoint actor from repeatedly crashing. It targeted dev and closed without merging on March 30, 2022.",
+  "title": "PR #369 closed without merging · Repeated remote endpoint crashes"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-798"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #798 · Remove commented-out code in actor context, configuration and Props"
-summary: "Remove commented-out code in actor context, configuration and Props. Merged into dev on 2023-01-31."
+title: "PR #798 merged · Commented-out actor code"
+summary: "The PR to remove commented-out code in actor context, configuration and Props merged into dev on January 31, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/798"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #798 · 2023 · record 798", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #798 · Remove commented-out code in actor context, configuration and Props
+# PR #798 merged · Commented-out actor code
 
 ## Observation
 
-Remove commented-out code in actor context, configuration and Props. Merged into dev on 2023-01-31.
+The PR to remove commented-out code in actor context, configuration and Props merged into dev on January 31, 2023.
 
 - Status: merged
 - Created at: 2023-01-31T11:03:22Z

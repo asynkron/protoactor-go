@@ -1,4 +1,10 @@
-# Proposal: separate remote envelope decoding from delivery policy
+---
+title: "Remote message decoding could be separated from delivery and security checks"
+summary: "A helper could validate and decode one envelope at a time while handleMessageBatch keeps control of delivery and security checks. The existing error policy would still apply. The reader logs decoding or root conversion errors and skips that envelope, while a malformed reference stops the batch."
+component: "Remote message delivery"
+---
+
+# Remote message decoding could be separated from delivery and security checks
 
 Status: extraction proposed for evaluation; codec-error isolation already accepted in ADR 0008.
 Owner: `remote`, specifically `endpointReader.handleMessageBatch`.

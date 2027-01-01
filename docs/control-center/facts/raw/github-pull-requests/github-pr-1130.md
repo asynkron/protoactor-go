@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1130"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1130 · Address concurrent access to actor counts by cluster gossip and placement"
-summary: "Address concurrent access to actor counts by cluster gossip and placement. Merged into dev on 2024-08-22. Related issue #1108."
+title: "PR #1130 merged · Shared actor counts in the cluster"
+summary: "The PR aimed to address concurrent access to actor counts by gossip and placement code. It merged into dev on August 22, 2024. GitHub linked the PR to issue #1108."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1130"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1130 · 2024 · record 1130", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1130 · Address concurrent access to actor counts by cluster gossip and placement
+# PR #1130 merged · Shared actor counts in the cluster
 
 ## Observation
 
-Address concurrent access to actor counts by cluster gossip and placement. Merged into dev on 2024-08-22. Related issue #1108.
+The PR aimed to address concurrent access to actor counts by gossip and placement code. It merged into dev on August 22, 2024. GitHub linked the PR to issue #1108.
 
 - Status: merged
 - Created at: 2024-08-17T19:30:10Z

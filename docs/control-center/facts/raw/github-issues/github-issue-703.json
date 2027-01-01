@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described a Consul watch connection failure with custom client settings even though service registration succeeded. Closed on 2022-10-02. Related PR #704 merged.",
-  "title": "Issue #703 · Consul provider fails to watch when a custom config is used for consul client"
+  "summary": "A user reported that Consul accepted service registration with custom client settings, but the connection for watching changes failed. Closed on 2022-10-02. Related PR #704 merged.",
+  "title": "Issue #703 · Consul registration worked but watching for changes failed"
 }

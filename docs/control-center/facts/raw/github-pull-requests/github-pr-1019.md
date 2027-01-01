@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1019"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1019 · Update k8s.io/apimachinery from 0.28.4 to 0.29.1"
-summary: "Update k8s.io/apimachinery from 0.28.4 to 0.29.1. Closed without merging on 2024-02-15. The target branch was dev."
+title: "PR #1019 closed without merging · k8s.io/apimachinery 0.29.1"
+summary: "The update from 0.28.4 to 0.29.1 targeted dev. The PR closed without merging on February 15, 2024."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1019"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1019 · 2024 · record 1019", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2024-20261224t135842z.json"}
 ---
 
-# PR #1019 · Update k8s.io/apimachinery from 0.28.4 to 0.29.1
+# PR #1019 closed without merging · k8s.io/apimachinery 0.29.1
 
 ## Observation
 
-Update k8s.io/apimachinery from 0.28.4 to 0.29.1. Closed without merging on 2024-02-15. The target branch was dev.
+The update from 0.28.4 to 0.29.1 targeted dev. The PR closed without merging on February 15, 2024.
 
 - Status: closed_unmerged
 - Created at: 2024-01-18T04:31:45Z

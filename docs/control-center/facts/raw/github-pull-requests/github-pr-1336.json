@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks. Merged into dev on 2026-12-20.",
-  "title": "PR #1336 · Prevent Props mutation amplification in propagator and fix OTel/OpenTracing span leaks"
+  "summary": "The PR aimed to prevent repeated changes to Props in the propagator and close leaked OpenTelemetry and OpenTracing spans. It merged into dev on December 20, 2026.",
+  "title": "PR #1336 merged · Propagating actor settings and closing spans"
 }

@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Switch Faktorial facts to validated pprof and benchmark-only OpenTelemetry evidence. Open against dev at the time of collection.",
-  "title": "PR #1451 · Switch Faktorial facts to validated pprof and benchmark-only OpenTelemetry evidence"
+  "summary": "The PR aimed to use validated pprof results and limit OpenTelemetry evidence to benchmarks. It targeted dev and was still open on December 24, 2026.",
+  "title": "PR #1451 was open · Evidence for Faktorial facts"
 }

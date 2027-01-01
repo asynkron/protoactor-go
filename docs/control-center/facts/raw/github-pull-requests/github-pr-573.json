@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Fix use of obsolete PublishUnsafe. Merged into dev on 2022-02-23.",
-  "title": "PR #573 · Fix use of obsolete PublishUnsafe"
+  "summary": "The PR aimed to correct the cluster member list’s use of the obsolete PublishUnsafe method. It merged into dev on February 23, 2022.",
+  "title": "PR #573 merged · The obsolete PublishUnsafe call"
 }

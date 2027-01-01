@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Check Context and Process interface implementations at compile time. Merged into dev on 2021-05-10.",
-  "title": "PR #487 · Check Context and Process interface implementations at compile time"
+  "summary": "The PR aimed to check at compile time that types implement the Context and Process interfaces. It merged into dev on May 10, 2021.",
+  "title": "PR #487 merged · Compile-time checks for Context and Process"
 }

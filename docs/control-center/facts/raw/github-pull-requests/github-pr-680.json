@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/stretchr/testify from 1.7.1 to 1.7.2. Closed without merging on 2022-06-21. The target branch was dev.",
-  "title": "PR #680 · Update github.com/stretchr/testify from 1.7.1 to 1.7.2"
+  "summary": "The update from 1.7.1 to 1.7.2 targeted dev. The PR closed without merging on June 21, 2022.",
+  "title": "PR #680 closed without merging · github.com/stretchr/testify 1.7.2"
 }

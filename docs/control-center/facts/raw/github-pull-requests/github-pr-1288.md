@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1288"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1288 · Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0"
-summary: "Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0. Closed without merging on 2026-12-23. The target branch was dev."
+title: "PR #1288 closed without merging · github.com/labstack/echo/v4 4.15.0"
+summary: "The update from 4.13.4 to 4.15.0 targeted dev. The PR closed without merging on December 23, 2026."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1288"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1288 · 2026 · record 1288", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2026-20261224t135842z.json"}
 ---
 
-# PR #1288 · Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0
+# PR #1288 closed without merging · github.com/labstack/echo/v4 4.15.0
 
 ## Observation
 
-Update github.com/labstack/echo/v4 from 4.13.4 to 4.15.0. Closed without merging on 2026-12-23. The target branch was dev.
+The update from 4.13.4 to 4.15.0 targeted dev. The PR closed without merging on December 23, 2026.
 
 - Status: closed_unmerged
 - Created at: 2026-01-19T04:19:08Z

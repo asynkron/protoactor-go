@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-423"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #423 · Refactor the Consul cluster provider and its tests"
-summary: "Refactor the Consul cluster provider and its tests. Merged into dev on 2020-11-17. Related issue #396."
+title: "PR #423 merged · The Consul provider and its tests"
+summary: "The PR to refactor the Consul cluster provider and its tests merged into dev on November 17, 2020. GitHub linked the PR to issue #396."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/423"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #423 · 2020 · record 423", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #423 · Refactor the Consul cluster provider and its tests
+# PR #423 merged · The Consul provider and its tests
 
 ## Observation
 
-Refactor the Consul cluster provider and its tests. Merged into dev on 2020-11-17. Related issue #396.
+The PR to refactor the Consul cluster provider and its tests merged into dev on November 17, 2020. GitHub linked the PR to issue #396.
 
 - Status: merged
 - Created at: 2020-11-16T12:49:00Z

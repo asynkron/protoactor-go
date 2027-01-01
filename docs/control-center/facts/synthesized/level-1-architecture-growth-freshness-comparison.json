@@ -4,9 +4,9 @@
   "state": "synthesized",
   "kind": "comparison",
   "level": 1,
-  "title": "Reconcile reported actor growth and stale measurement before carrying forward file-only review",
-  "summary": "Root files rise 505 to 517 and scripts 20 to 31, while actor files/dependencies/relations rise 124/77/188 to 125/78/189. Unlike the preceding file-only interval, reported coupling also changes. Stable scores and newly stale, incomplete measurement require identity/freshness reconciliation before changing maintenance priorities.",
-  "why": "Attributing all the December 28–29 growth to scripts would overlook an extra reported dependency in actor. The later scan was incomplete and used an outdated map, so the apparent change needs confirmation.",
+  "title": "An outdated code map showed one more dependency in actor",
+  "summary": "Between December 28 and 29, 2026, the project’s file count rose from 505 to 517. The scripts count rose from 20 to 31, while actor went from 124 to 125 files and from 77 to 78 internal dependencies. The second scan was incomplete and used a map from a different revision.",
+  "why": "Attributing all the growth to scripts would overlook a possible change in how actor depends on other code. The outdated map makes it hard to tell whether that change warrants maintenance work.",
   "how": "Check that each code map matches the revision being compared. Repeat the full scan with consistent mapping rules, identify added or removed files in actor and scripts, and check whether the extra actor dependency still appears.",
   "component": "Architecture",
   "derived_from": [

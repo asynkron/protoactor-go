@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Check cluster membership in the automanaged provider. Closed without merging on 2020-01-20. The target branch was dev.",
-  "title": "PR #367 · Check cluster membership in the automanaged provider"
+  "summary": "The PR aimed to check cluster membership in the automanaged provider. It targeted dev and closed without merging on January 20, 2020.",
+  "title": "PR #367 closed without merging · Membership checks for automanaged clusters"
 }

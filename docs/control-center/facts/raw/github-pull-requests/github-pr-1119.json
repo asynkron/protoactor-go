@@ -29,6 +29,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update github.com/hashicorp/consul/api from 1.26.1 to 1.29.1. Closed without merging on 2024-07-11. The target branch was dev.",
-  "title": "PR #1119 · Update github.com/hashicorp/consul/api from 1.26.1 to 1.29.1"
+  "summary": "The update from 1.26.1 to 1.29.1 targeted dev. The PR closed without merging on July 11, 2024.",
+  "title": "PR #1119 closed without merging · github.com/hashicorp/consul/api 1.29.1"
 }

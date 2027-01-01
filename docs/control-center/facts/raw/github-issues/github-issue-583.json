@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described unknown gossip message warnings and an index out of range panic in Informer.SendState during startup of the realtimemap-go backend. Closed on 2022-04-15.",
-  "title": "Issue #583 · gossip warnings and errors"
+  "summary": "A user reported warnings about unknown gossip messages as realtimemap-go started. Informer.SendState panicked when it tried to access an index outside the valid range. Closed on 2022-04-15.",
+  "title": "Issue #583 · realtimemap-go showed gossip warnings and panicked at startup"
 }

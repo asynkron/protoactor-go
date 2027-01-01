@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Synchronize the fork with upstream actor, cluster and example changes. Closed without merging on 2020-01-23. The target branch was dev.",
-  "title": "PR #372 · Synchronize the fork with upstream actor, cluster and example changes"
+  "summary": "The PR aimed to synchronize the fork with upstream actor, cluster and example changes. It targeted dev and closed without merging on January 23, 2020.",
+  "title": "PR #372 closed without merging · Upstream changes for the fork"
 }

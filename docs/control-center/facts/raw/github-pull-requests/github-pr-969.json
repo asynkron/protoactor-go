@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Repair example module definitions and dependencies. Merged into dev on 2023-11-24.",
-  "title": "PR #969 · Repair example module definitions and dependencies"
+  "summary": "The PR to repair example module definitions and dependencies merged into dev on November 24, 2023.",
+  "title": "PR #969 merged · Dependencies in example programs"
 }

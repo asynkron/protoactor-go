@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adjust the Makefile test command. Merged into dev on 2022-04-11.",
-  "title": "PR #613 · Adjust the Makefile test command"
+  "summary": "The PR to adjust the Makefile test command merged into dev on April 11, 2022.",
+  "title": "PR #613 merged · The Makefile test command"
 }

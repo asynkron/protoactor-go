@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Performance audit: Routing pools, groups and selection. Merged into dev on 2026-12-23.",
-  "title": "PR #1364 · Performance audit: Routing pools, groups and selection"
+  "summary": "The PR merged into dev on December 23, 2026. It changed 7 files, including router/broadcast_router_test.go.",
+  "title": "PR #1364 merged · Performance review of routing pools, groups and selection"
 }

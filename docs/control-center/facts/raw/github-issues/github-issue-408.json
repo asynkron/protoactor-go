@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The request proposed adding IdentityLookup to Go clusters, using MongoIdentityLookup as a reference. Closed on 2021-05-02.",
-  "title": "Issue #408 · IdentityLookup support for Go cluster"
+  "summary": "The request proposed adding IdentityLookup to Go so clusters could look up actors by identity. It cited MongoIdentityLookup as an example. Closed on 2021-05-02.",
+  "title": "Issue #408 · A request for configurable actor lookup in Go clusters"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-461"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #461 · SSL example is missing nodes package"
-summary: "The report said the SSL example lacked the node packages it referenced. Closed on 2026-01-16."
+title: "Issue #461 · The SSL example referenced missing packages"
+summary: "A user reported that the node packages the SSL example depended on were missing. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/461"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #461 · 2021 · record 461", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #461 · SSL example is missing nodes package
+# Issue #461 · The SSL example referenced missing packages
 
 ## Observation
 
-The report said the SSL example lacked the node packages it referenced. Closed on 2026-01-16.
+A user reported that the node packages the SSL example depended on were missing. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

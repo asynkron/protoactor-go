@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-637"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #637 · Await consensus on topology in identity lookup"
-summary: "The request proposed waiting for gossip consensus on cluster topology before identity lookups decided when to hand over or stop local actors. Closed on 2026-01-16."
+title: "Issue #637 · Should nodes agree on cluster membership before moving actors?"
+summary: "The proposal would wait until nodes agreed on the cluster layout through gossip before deciding whether to transfer or stop local actors. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/637"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #637 · 2022 · record 637", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #637 · Await consensus on topology in identity lookup
+# Issue #637 · Should nodes agree on cluster membership before moving actors?
 
 ## Observation
 
-The request proposed waiting for gossip consensus on cluster topology before identity lookups decided when to hand over or stop local actors. Closed on 2026-01-16.
+The proposal would wait until nodes agreed on the cluster layout through gossip before deciding whether to transfer or stop local actors. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

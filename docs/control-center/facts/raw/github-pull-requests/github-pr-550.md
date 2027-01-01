@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-550"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #550 · Fix race condition in actor_metrics.go scope"
-summary: "Fix race condition in actor_metrics.go scope. Merged into dev on 2022-01-21. Related issue #546."
+title: "PR #550 merged · A data race in actor metrics"
+summary: "The PR to address concurrent access in actor_metrics.go merged into dev on January 21, 2022. GitHub linked the PR to issue #546."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/550"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #550 · 2022 · record 550", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #550 · Fix race condition in actor_metrics.go scope
+# PR #550 merged · A data race in actor metrics
 
 ## Observation
 
-Fix race condition in actor_metrics.go scope. Merged into dev on 2022-01-21. Related issue #546.
+The PR to address concurrent access in actor_metrics.go merged into dev on January 21, 2022. GitHub linked the PR to issue #546.
 
 - Status: merged
 - Created at: 2022-01-21T12:55:07Z

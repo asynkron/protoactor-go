@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-629"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #629 · Improve names in bounded and unbounded actor mailboxes"
-summary: "Improve names in bounded and unbounded actor mailboxes. Merged into dev on 2022-04-14."
+title: "PR #629 merged · Clearer names in actor mailboxes"
+summary: "The PR to improve names in bounded and unbounded actor mailboxes merged into dev on April 14, 2022."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/629"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #629 · 2022 · record 629", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2022-20261224t135842z.json"}
 ---
 
-# PR #629 · Improve names in bounded and unbounded actor mailboxes
+# PR #629 merged · Clearer names in actor mailboxes
 
 ## Observation
 
-Improve names in bounded and unbounded actor mailboxes. Merged into dev on 2022-04-14.
+The PR to improve names in bounded and unbounded actor mailboxes merged into dev on April 14, 2022.
 
 - Status: merged
 - Created at: 2022-04-14T13:10:13Z

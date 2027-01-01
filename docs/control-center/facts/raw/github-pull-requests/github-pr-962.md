@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-962"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #962 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-basic"
-summary: "Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-basic. Merged into dev on 2023-11-24."
+title: "PR #962 merged · google.golang.org/grpc 1.56.3 in cluster-basic"
+summary: "The update from 1.55.0 to 1.56.3 merged into dev on November 24, 2023. The change affected /_examples/cluster-basic."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/962"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #962 · 2023 · record 962", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #962 · Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-basic
+# PR #962 merged · google.golang.org/grpc 1.56.3 in cluster-basic
 
 ## Observation
 
-Update google.golang.org/grpc from 1.55.0 to 1.56.3 in /_examples/cluster-basic. Merged into dev on 2023-11-24.
+The update from 1.55.0 to 1.56.3 merged into dev on November 24, 2023. The change affected /_examples/cluster-basic.
 
 - Status: merged
 - Created at: 2023-11-23T19:17:27Z

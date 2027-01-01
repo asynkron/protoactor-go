@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-887"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #887 · Use the HashiCorp Consul image in the example"
-summary: "Use the HashiCorp Consul image in the example. Merged into dev on 2023-09-16."
+title: "PR #887 merged · The Consul image in the example"
+summary: "The PR to use the HashiCorp Consul image in the example merged into dev on September 16, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/887"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #887 · 2023 · record 887", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #887 · Use the HashiCorp Consul image in the example
+# PR #887 merged · The Consul image in the example
 
 ## Observation
 
-Use the HashiCorp Consul image in the example. Merged into dev on 2023-09-16.
+The PR to use the HashiCorp Consul image in the example merged into dev on September 16, 2023.
 
 - Status: merged
 - Created at: 2023-08-30T02:57:10Z

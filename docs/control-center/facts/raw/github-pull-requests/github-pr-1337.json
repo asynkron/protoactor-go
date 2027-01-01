@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent gRPC/deserialization panics and shutdown races. Closed without merging on 2026-12-24. The target branch was dev.",
-  "title": "PR #1337 · Prevent gRPC/deserialization panics and shutdown races"
+  "summary": "The PR aimed to prevent panics in gRPC and deserialization and address races during shutdown. It targeted dev and closed without merging on December 24, 2026.",
+  "title": "PR #1337 closed without merging · Panics during remote calls and races at shutdown"
 }

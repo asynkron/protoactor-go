@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Resume Quality facts after a gap in retained runs. Merged into dev on 2026-12-23.",
-  "title": "PR #1402 · Resume Quality facts after a gap in retained runs"
+  "summary": "The PR aimed to resume recording quality results after a gap in the retained runs. It merged into dev on December 23, 2026.",
+  "title": "PR #1402 merged · Quality reports after a gap in saved runs"
 }

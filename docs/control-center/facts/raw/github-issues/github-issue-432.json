@@ -31,6 +31,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described Couchbase provider build errors involving gocb.Connect arguments and missing bucket and query methods after following the README installation steps. Closed on 2022-04-03.",
-  "title": "Issue #432 · Couchbase provider compilation failures"
+  "summary": "A user followed the README and reported errors in the arguments to gocb.Connect. The compiler also could not find several bucket and query methods. Closed on 2022-04-03.",
+  "title": "Issue #432 · The Couchbase provider failed to build after installation"
 }

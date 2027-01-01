@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1010"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1010 · Restrict publication to protobuf messages"
-summary: "Restrict publication to protobuf messages. Merged into dev on 2023-12-31."
+title: "PR #1010 merged · Protobuf messages for publication"
+summary: "The PR to restrict cluster publishing to protobuf messages merged into dev on December 31, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1010"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1010 · 2023 · record 1010", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #1010 · Restrict publication to protobuf messages
+# PR #1010 merged · Protobuf messages for publication
 
 ## Observation
 
-Restrict publication to protobuf messages. Merged into dev on 2023-12-31.
+The PR to restrict cluster publishing to protobuf messages merged into dev on December 31, 2023.
 
 - Status: merged
 - Created at: 2023-12-30T09:39:11Z

@@ -41,6 +41,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-issues",
   "state": "observed",
-  "summary": "The report described cluster gossip heartbeat packets that kept growing as protobuf Any messages became nested inside one another. Closed on 2022-06-16. Related PR #682 merged.",
-  "title": "Issue #681 · Nested heartbeat payloads in gossip state"
+  "summary": "A user reported that protobuf Any messages were nesting inside one another in cluster gossip. The heartbeat packets grew as a result. Closed on 2022-06-16. Related PR #682 merged.",
+  "title": "Issue #681 · Cluster heartbeat messages kept growing"
 }

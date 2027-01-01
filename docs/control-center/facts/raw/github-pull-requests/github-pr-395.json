@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Adapt examples to Go modules. Merged into dev on 2020-11-01.",
-  "title": "PR #395 · Adapt examples to Go modules"
+  "summary": "The PR to adapt examples to Go modules merged into dev on November 1, 2020.",
+  "title": "PR #395 merged · Go modules for the examples"
 }

@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-1168"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #1168 · Remove pointer prefix from actor message metric label"
-summary: "Remove pointer prefix from actor message metric label. Merged into dev on 2025-08-12."
+title: "PR #1168 merged · Message type labels in actor metrics"
+summary: "The PR to remove pointer prefix from actor message metric label merged into dev on August 12, 2025."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/1168"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #1168 · 2025 · record 1168", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2025-20261224t135842z.json"}
 ---
 
-# PR #1168 · Remove pointer prefix from actor message metric label
+# PR #1168 merged · Message type labels in actor metrics
 
 ## Observation
 
-Remove pointer prefix from actor message metric label. Merged into dev on 2025-08-12.
+The PR to remove pointer prefix from actor message metric label merged into dev on August 12, 2025.
 
 - Status: merged
 - Created at: 2025-08-12T17:24:28Z

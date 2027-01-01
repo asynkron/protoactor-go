@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade dependencies and fix metrics. Merged into dev on 2022-05-28.",
-  "title": "PR #677 · Upgrade dependencies and fix metrics"
+  "summary": "The PR to upgrade dependencies and fix metrics merged into dev on May 28, 2022.",
+  "title": "PR #677 merged · Dependency upgrades and metrics fixes"
 }

@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-1274"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #1274 · January 16 dependency and PR review checklist"
-summary: "The January 16 checklist called for reviewing dependency updates, etcd configuration options and endpoint connection error handling. Closed on 2026-01-16."
+title: "Issue #1274 · A checklist called for reviewing dependencies and connection errors"
+summary: "The January 16 checklist covered dependency updates, configuration options for etcd and how endpoints handle connection errors. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/1274"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #1274 · 2026 · record 1274", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2026-20261224t135842z.json"}
 ---
 
-# Issue #1274 · January 16 dependency and PR review checklist
+# Issue #1274 · A checklist called for reviewing dependencies and connection errors
 
 ## Observation
 
-The January 16 checklist called for reviewing dependency updates, etcd configuration options and endpoint connection error handling. Closed on 2026-01-16.
+The January 16 checklist covered dependency updates, configuration options for etcd and how endpoints handle connection errors. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

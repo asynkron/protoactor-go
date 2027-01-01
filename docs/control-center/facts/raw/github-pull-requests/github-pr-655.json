@@ -32,6 +32,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Prevent grain protogen from trying to generate code for includes. Merged into dev on 2022-04-22. Related issue #648.",
-  "title": "PR #655 · Prevent grain protogen from trying to generate code for includes"
+  "summary": "The PR aimed to stop the grain generator from generating code for imported files. It merged into dev on April 22, 2022. GitHub linked the PR to issue #648.",
+  "title": "PR #655 merged · Imported definitions in the grain generator"
 }

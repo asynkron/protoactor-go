@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Upgrade Go to 1.25 and update dependencies. Merged into dev on 2025-08-16.",
-  "title": "PR #1210 · Upgrade Go to 1.25 and update dependencies"
+  "summary": "The PR to upgrade Go to 1.25 and update dependencies merged into dev on August 16, 2025.",
+  "title": "PR #1210 merged · Go 1.25 and dependency updates"
 }

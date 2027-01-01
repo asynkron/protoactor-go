@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-530"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #530 · Add DefaultClusterContext"
-summary: "Add DefaultClusterContext. Merged into identity_lookup on 2021-12-19."
+title: "PR #530 merged · The default cluster context"
+summary: "The PR to add DefaultClusterContext merged into identity_lookup on December 19, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/530"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #530 · 2021 · record 530", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2021-20261224t135842z.json"}
 ---
 
-# PR #530 · Add DefaultClusterContext
+# PR #530 merged · The default cluster context
 
 ## Observation
 
-Add DefaultClusterContext. Merged into identity_lookup on 2021-12-19.
+The PR to add DefaultClusterContext merged into identity_lookup on December 19, 2021.
 
 - Status: merged
 - Created at: 2021-12-03T16:31:13Z

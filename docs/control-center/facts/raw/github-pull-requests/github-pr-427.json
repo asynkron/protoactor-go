@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Update cluster kind lookup, provider code and examples. Merged into dev on 2020-11-21.",
-  "title": "PR #427 · Update cluster kind lookup, provider code and examples"
+  "summary": "The PR aimed to update how the cluster finds actor kinds, along with provider code and examples. It merged into dev on November 21, 2020.",
+  "title": "PR #427 merged · Cluster provider lookup and examples"
 }

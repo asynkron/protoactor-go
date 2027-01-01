@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-875"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #875 · Update golang.org/x/sync from 0.2.0 to 0.3.0"
-summary: "Update golang.org/x/sync from 0.2.0 to 0.3.0. Closed without merging on 2023-10-06. The target branch was dev."
+title: "PR #875 closed without merging · golang.org/x/sync 0.3.0"
+summary: "The update from 0.2.0 to 0.3.0 targeted dev. The PR closed without merging on October 6, 2023."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/875"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #875 · 2023 · record 875", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2023-20261224t135842z.json"}
 ---
 
-# PR #875 · Update golang.org/x/sync from 0.2.0 to 0.3.0
+# PR #875 closed without merging · golang.org/x/sync 0.3.0
 
 ## Observation
 
-Update golang.org/x/sync from 0.2.0 to 0.3.0. Closed without merging on 2023-10-06. The target branch was dev.
+The update from 0.2.0 to 0.3.0 targeted dev. The PR closed without merging on October 6, 2023.
 
 - Status: closed_unmerged
 - Created at: 2023-07-24T04:09:23Z

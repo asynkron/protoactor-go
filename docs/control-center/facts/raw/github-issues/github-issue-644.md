@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-644"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #644 · Port Client connections"
-summary: "The request proposed porting client connections and tracking the work needed for the feature. Closed on 2026-01-16."
+title: "Issue #644 · A contributor requested support for client connections"
+summary: "The request called for bringing client connections to Go and tracking the work needed to support them. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/644"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #644 · 2022 · record 644", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #644 · Port Client connections
+# Issue #644 · A contributor requested support for client connections
 
 ## Observation
 
-The request proposed porting client connections and tracking the work needed for the feature. Closed on 2026-01-16.
+The request called for bringing client connections to Go and tracking the work needed to support them. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

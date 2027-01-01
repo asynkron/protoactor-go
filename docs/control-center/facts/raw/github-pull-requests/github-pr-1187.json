@@ -30,6 +30,6 @@
   "schema_version": "fact.v2",
   "source_type": "github-pull-requests",
   "state": "observed",
-  "summary": "Document exported actor components. Merged into dev on 2025-08-13.",
-  "title": "PR #1187 · Document exported actor components"
+  "summary": "The PR to document exported actor components merged into dev on August 13, 2025.",
+  "title": "PR #1187 merged · Documentation for exported actor components"
 }

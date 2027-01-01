@@ -4,8 +4,8 @@ id: "fact:github-pull-requests:github-pr-431"
 source_type: "github-pull-requests"
 provider_id: "github"
 kind: "observation"
-title: "PR #431 · Port cluster identity lookup, storage and worker code from .NET"
-summary: "Port cluster identity lookup, storage and worker code from .NET. Merged into identity_lookup on 2021-04-30."
+title: "PR #431 merged · Cluster identity lookup ported from .NET"
+summary: "The PR aimed to port the .NET code for cluster identity lookup, storage and workers to Go. It merged into identity_lookup on April 30, 2021."
 dedupe_key: "asynkron/protoactor-go/github-pull-requests/431"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub PR #431 · 2020 · record 431", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-pull-requests%2Fgithub-pull-requests-2020-20261224t135842z.json"}
 ---
 
-# PR #431 · Port cluster identity lookup, storage and worker code from .NET
+# PR #431 merged · Cluster identity lookup ported from .NET
 
 ## Observation
 
-Port cluster identity lookup, storage and worker code from .NET. Merged into identity_lookup on 2021-04-30.
+The PR aimed to port the .NET code for cluster identity lookup, storage and workers to Go. It merged into identity_lookup on April 30, 2021.
 
 - Status: merged
 - Created at: 2020-11-27T22:54:57Z

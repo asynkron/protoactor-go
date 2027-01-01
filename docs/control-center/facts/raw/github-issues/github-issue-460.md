@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-460"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #460 · Migrating the reflection API"
-summary: "The report described type mismatches in Couchbase persistence and remote serializers during an attempted migration from Go's reflect package to go-reflect. Closed on 2026-01-16."
+title: "Issue #460 · Switching reflection libraries exposed incompatible types"
+summary: "A contributor trying to replace Go’s reflect package with go-reflect reported type mismatches in Couchbase storage and in the code that encodes remote messages. Closed on 2026-01-16."
 dedupe_key: "asynkron/protoactor-go/github-issues/460"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #460 · 2021 · record 460", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2021-20261224t135842z.json"}
 ---
 
-# Issue #460 · Migrating the reflection API
+# Issue #460 · Switching reflection libraries exposed incompatible types
 
 ## Observation
 
-The report described type mismatches in Couchbase persistence and remote serializers during an attempted migration from Go's reflect package to go-reflect. Closed on 2026-01-16.
+A contributor trying to replace Go’s reflect package with go-reflect reported type mismatches in Couchbase storage and in the code that encodes remote messages. Closed on 2026-01-16.
 
 - Status: closed
 - State reason: completed

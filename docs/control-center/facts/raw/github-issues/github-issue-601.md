@@ -4,8 +4,8 @@ id: "fact:github-issues:github-issue-601"
 source_type: "github-issues"
 provider_id: "github"
 kind: "observation"
-title: "Issue #601 · Port over MessageBatch interface from .NET"
-summary: "The request proposed porting MessageBatch from .NET so an actor could receive each message in a batch as a separate mailbox entry. Closed on 2022-04-07."
+title: "Issue #601 · Could actors receive a batch as separate mailbox entries?"
+summary: "A contributor asked to bring .NET’s MessageBatch interface to Go so each message in a batch would get its own mailbox entry. Closed on 2022-04-07."
 dedupe_key: "asynkron/protoactor-go/github-issues/601"
 state: "raw"
 buildable: false
@@ -16,11 +16,11 @@ evidence_links:
   - {label: "GitHub Issue #601 · 2022 · record 601", url: "/api/docs/content?path=docs%2Fcontrol-center%2Fevidence%2Fgithub-issues%2Fgithub-issues-2022-20261224t135842z.json"}
 ---
 
-# Issue #601 · Port over MessageBatch interface from .NET
+# Issue #601 · Could actors receive a batch as separate mailbox entries?
 
 ## Observation
 
-The request proposed porting MessageBatch from .NET so an actor could receive each message in a batch as a separate mailbox entry. Closed on 2022-04-07.
+A contributor asked to bring .NET’s MessageBatch interface to Go so each message in a batch would get its own mailbox entry. Closed on 2022-04-07.
 
 - Status: closed
 - State reason: completed
