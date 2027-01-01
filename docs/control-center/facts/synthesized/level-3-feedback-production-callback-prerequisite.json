@@ -1,0 +1,325 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-3-feedback-production-callback-prerequisite",
+  "state": "synthesized",
+  "kind": "synthesis",
+  "level": 3,
+  "component": "Remote failure feedback and prerequisite callback progress",
+  "title": "Missing feedback production can leave a prerequisite return path unproven",
+  "summary": "If handler A must complete a remote callback to waiting caller B before producing failure feedback, unobserved feedback production at A cannot isolate response-generation logic from callback delivery or caller progress. B-to-A request arrival leaves the prerequisite A-to-B direction unanswered. This conditional diagnostic consequence combines the callback-progress and directional-feedback comparisons; no such dependency or failure was observed in a current interaction.",
+  "why": "An application author investigating a timeout could focus on error-generation logic because no feedback production was observed at A. When production itself depends on a callback, that observation also leaves an earlier remote delivery and caller-progress boundary unresolved. Identify the dependency before choosing which boundary to investigate.",
+  "how": "For a selected revision and correlated interaction, first establish whether A's production of the chosen failure outcome actually requires completion of a callback to waiting B. If it does, distinguish the applicable observations of callback attempt at A, receipt and handling at B, completion back at A, feedback production at A and final caller observation at B. Preserve unknown stages. If no prerequisite is identified, retain that uncertainty and use the parents' narrower production-versus-delivery distinction. These are proposed checks, not an executed workload or a universal test matrix.",
+  "derived_from": [
+    "level-2-failure-feedback-progress",
+    "level-2-failure-feedback-return-direction"
+  ],
+  "evidence": [
+    {
+      "label": "Original saved receipt: github-issues-2021-20261224t135842z",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json"
+    },
+    {
+      "label": "Original saved receipt: github-issues-2023-20261224t135842z",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original saved receipt: github-issues-2024-20261224t135842z",
+      "path": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json"
+    },
+    {
+      "label": "Original saved receipt: github-pull-requests-2023-20261224t135842z",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+    },
+    {
+      "label": "Original saved receipt: github-pull-requests-2026-20261224t135842z",
+      "path": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1039",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1039.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1049",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1049.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1105",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1105.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-1133",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-1133.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-458",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-458.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-772",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-772.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-795",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-795.json"
+    },
+    {
+      "label": "Supporting saved observation: github-issue-980",
+      "path": "docs/control-center/facts/raw/github-issues/github-issue-980.json"
+    },
+    {
+      "label": "Supporting saved observation: github-pr-1405",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-1405.json"
+    },
+    {
+      "label": "Supporting saved observation: github-pr-983",
+      "path": "docs/control-center/facts/raw/github-pull-requests/github-pr-983.json"
+    },
+    {
+      "label": "Supporting intermediate ancestor: level-1-execution-safety-callback-progress",
+      "path": "docs/control-center/facts/synthesized/level-1-execution-safety-callback-progress.json"
+    },
+    {
+      "label": "Supporting intermediate ancestor: level-1-recovery-direction-and-membership",
+      "path": "docs/control-center/facts/synthesized/level-1-recovery-direction-and-membership.json"
+    },
+    {
+      "label": "Supporting intermediate ancestor: level-1-startup-request-failure-feedback",
+      "path": "docs/control-center/facts/synthesized/level-1-startup-request-failure-feedback.json"
+    },
+    {
+      "label": "Direct level-2 input: level-2-failure-feedback-progress",
+      "path": "docs/control-center/facts/synthesized/level-2-failure-feedback-progress.json"
+    },
+    {
+      "label": "Direct level-2 input: level-2-failure-feedback-return-direction",
+      "path": "docs/control-center/facts/synthesized/level-2-failure-feedback-return-direction.json"
+    },
+    {
+      "label": "Closest level-3 comparison: delivered work versus actor completion",
+      "path": "docs/control-center/facts/synthesized/level-3-delivery-versus-actor-completion-evidence.json"
+    },
+    {
+      "label": "Collection scope and closure interpretation limits",
+      "path": "docs/control-center/github-history.md"
+    }
+  ],
+  "ancestry": {
+    "raw_by_parent": {
+      "level-2-failure-feedback-progress": [
+        "github-issue-1039",
+        "github-issue-1049",
+        "github-issue-1105",
+        "github-issue-772",
+        "github-issue-795",
+        "github-issue-980"
+      ],
+      "level-2-failure-feedback-return-direction": [
+        "github-issue-1105",
+        "github-issue-1133",
+        "github-issue-458",
+        "github-issue-772"
+      ]
+    },
+    "shared_raw": [
+      "github-issue-1105",
+      "github-issue-772"
+    ],
+    "unique_raw": [
+      "github-issue-1039",
+      "github-issue-1049",
+      "github-issue-1105",
+      "github-issue-1133",
+      "github-issue-458",
+      "github-issue-772",
+      "github-issue-795",
+      "github-issue-980"
+    ],
+    "shared_syntheses": [
+      "level-1-startup-request-failure-feedback"
+    ]
+  },
+  "retained_history": {
+    "observed_at": "2026-12-24T13:58:42Z",
+    "repository": "asynkron/protoactor-go",
+    "issues": [
+      {
+        "number": 458,
+        "url": "https://github.com/asynkron/protoactor-go/issues/458",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2021-02-26T11:05:52Z",
+        "closure": {
+          "at": "2021-02-26T11:05:52Z",
+          "commit_sha": null,
+          "event_id": 4381299221
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-458",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2021-20261224t135842z.json",
+        "saved_topic": "The report said a sender could no longer reach a restarted actor system after a failed delivery during the outage, though messages still arrived from that system."
+      },
+      {
+        "number": 772,
+        "url": "https://github.com/asynkron/protoactor-go/issues/772",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-01-16T18:43:01Z",
+        "closure": {
+          "at": "2026-01-16T18:43:01Z",
+          "commit_sha": null,
+          "event_id": 22102773535
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-772",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "saved_topic": "The request proposed carrying a value and an error in RequestFuture responses so callers could learn about failures without waiting for a timeout."
+      },
+      {
+        "number": 795,
+        "url": "https://github.com/asynkron/protoactor-go/issues/795",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2023-02-02T11:28:01Z",
+        "closure": {
+          "at": "2023-02-02T11:28:01Z",
+          "commit_sha": null,
+          "event_id": 8420075466
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-795",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "saved_topic": "The report described a deadlock when a second actor called back into its caller and asked whether actors supported reentrancy."
+      },
+      {
+        "number": 980,
+        "url": "https://github.com/asynkron/protoactor-go/issues/980",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2023-12-24T07:44:50Z",
+        "closure": {
+          "at": "2023-12-24T07:44:50Z",
+          "commit_sha": null,
+          "event_id": 11332065357
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference"
+            ],
+            "merged_at": "2023-12-16T15:45:40Z",
+            "number": 983,
+            "state": "closed"
+          }
+        ],
+        "fact_id": "github-issue-980",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2023-20261224t135842z.json",
+        "saved_topic": "The question asked how to let a grain handle a call back from a second grain while waiting for that grain to reply."
+      },
+      {
+        "number": 1039,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1039",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2024-04-04T06:30:50Z",
+        "closure": {
+          "at": "2024-04-04T06:30:50Z",
+          "commit_sha": null,
+          "event_id": 12352372276
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-1039",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The question asked how actors kept map writes safe when different goroutines handled successive calls to Receive."
+      },
+      {
+        "number": 1049,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1049",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2024-04-12T17:11:20Z",
+        "closure": {
+          "at": "2024-04-12T17:11:20Z",
+          "commit_sha": null,
+          "event_id": 12452147985
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-1049",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The question asked whether each actor ran Receive in a dedicated goroutine and whether it could perform Redis operations there."
+      },
+      {
+        "number": 1105,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1105",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-01-16T18:42:41Z",
+        "closure": {
+          "at": "2026-01-16T18:42:41Z",
+          "commit_sha": null,
+          "event_id": 22102768391
+        },
+        "related_prs": [],
+        "fact_id": "github-issue-1105",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The question asked how to make Spawn stop an actor and return an error if initialization failed while handling Started."
+      },
+      {
+        "number": 1133,
+        "url": "https://github.com/asynkron/protoactor-go/issues/1133",
+        "state": "closed",
+        "state_reason": "completed",
+        "closed_at": "2026-12-23T20:18:33Z",
+        "closure": {
+          "at": "2026-12-23T20:18:33Z",
+          "commit_sha": null,
+          "event_id": 40481547322
+        },
+        "related_prs": [
+          {
+            "basis": [
+              "timeline_cross_reference",
+              "pr_title"
+            ],
+            "merged_at": "2026-12-23T20:18:26Z",
+            "number": 1405,
+            "state": "closed"
+          }
+        ],
+        "fact_id": "github-issue-1133",
+        "receipt": "docs/control-center/evidence/github-issues/github-issues-2024-20261224t135842z.json",
+        "saved_topic": "The report described an active node that remained outside the cluster after reconnecting to etcd and renewing its lease."
+      }
+    ],
+    "supporting_prs": [
+      {
+        "number": 983,
+        "url": "https://github.com/asynkron/protoactor-go/pull/983",
+        "state": "closed",
+        "base_branch": "dev",
+        "merged_at": "2023-12-16T15:45:40Z",
+        "merge_commit_sha": "7b6b1f53ccac6c97789af93b6734585a5ea48667",
+        "related_issues": [
+          826,
+          977,
+          980
+        ],
+        "fact_id": "github-pr-983",
+        "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2023-20261224t135842z.json"
+      },
+      {
+        "number": 1405,
+        "url": "https://github.com/asynkron/protoactor-go/pull/1405",
+        "state": "closed",
+        "base_branch": "dev",
+        "merged_at": "2026-12-23T20:18:26Z",
+        "merge_commit_sha": "0fe0b7f7f66cc60ba82a15c5f8924bd75287ab88",
+        "related_issues": [
+          1133
+        ],
+        "fact_id": "github-pr-1405",
+        "receipt": "docs/control-center/evidence/github-pull-requests/github-pull-requests-2026-20261224t135842z.json"
+      }
+    ]
+  },
+  "body": "The added decision is to locate prerequisites before using missing feedback production to choose a diagnostic boundary. The callback-progress parent asks whether producing or delivering failure feedback depends on a callback into its waiting caller. The return-direction parent separates feedback production at handler A from observation at caller B and explains why successful B-to-A request arrival cannot establish A-to-B return delivery after disruption. Together they imply that return-direction uncertainty can precede feedback production, rather than only follow it. If production requires a callback to B, an unobserved production step is consistent with an unresolved callback delivery or caller-progress prerequisite as well as an unresolved generation step. It does not choose among them. This is a conditional inference, not evidence that these historical cases share an interaction.\n\nA discriminating hypothetical case makes the difference concrete: B's request reaches A, A attempts a callback that must finish before A can produce the selected failure feedback, and production is not observed. Request arrival establishes neither callback receipt at B nor B's ability to handle it while waiting. Even confirmed callback receipt leaves handling/completion unanswered. If callback completion is established but production remains unknown, the prerequisite has narrower supporting evidence and the remaining production step can be investigated with that limit recorded. If production is established while final caller observation is absent, the return-direction parent's later delivery distinction still applies. These are possible evidence states, not recorded executions or diagnoses. A missing observation does not prove that the event did not occur.\n\nThe next check therefore starts with dependency evidence for one chosen failure phase, revision and correlated interaction. Identify whether A must complete a remote callback to waiting B before producing the caller-visible failure outcome; do not infer this from a timeout, actor identity or the saved issue topics. Where relevant, distinguish callback attempt, receipt, caller handling, completion at A, production and final observation. Callback and final feedback can use different messages or paths, so observing one does not automatically settle the other. Keep membership acceptance separate where applicable. This prescribes no reentrancy mechanism, transport repair, error-response type or universal sequence for all requests. The startup/Started question must not inherit a remote request dependency without evidence. Current source mechanisms remain unexamined.\n\nThe saved topics motivate the questions without establishing this scenario. #772 concerns a value/error response proposal; #1105 concerns initialization failure during Started. #795 describes a historical callback deadlock report and #980 asks how a waiting grain can handle a callback. #1039 and #1049 concern execution and state-safety context. #458 concerns asymmetric delivery after restart and #1133 concerns membership after etcd recovery. The retained_history.saved_topic fields reproduce raw-fact interpretations, not original issue quotations or established API semantics. The original receipts omit issue bodies, comment text and patches.\n\nContrary historical evidence is preserved: all eight distinct issue ancestors were closed as completed at the 2026-12-24T13:58:42Z collection horizon, with null closing commit SHAs. Those completions weigh against calling the topics current unresolved defects; missing closing associations do not establish that no repair occurred. #980 references merged PR #983 on a timeline_cross_reference basis, while #1133 references merged PR #1405 on timeline_cross_reference and pr_title bases. The saved #983 title concerns the grain generator and imported message types, and #1405 provides recovery-related historical context. Both record dev merges, but neither a reference nor a merge identifies a common callback/feedback fix, runtime success or release inclusion. Their receipt projections are supporting context, separate from the eight issue ancestors.\n\nExactly the two named level-2 facts are direct inputs. They share level-1-startup-request-failure-feedback and raw issues #772/#1105. The callback-progress branch has six distinct raw issues; the return-direction branch has four; their union is eight, not ten. The ancestry object deduplicates these paths. The three intermediate level-1 facts, raw observations, original receipts, PRs and history index are supporting citations, not additional direct parents. Every record comes from the same collection horizon: another abstraction level and different issue numbers do not add independent experimental corroboration. Collection time is not runtime execution time. Existing observations, receipts, collector checkpoints and conclusions remain intact.\n\nBounded novelty: the two direct parents and the closest level-3-delivery-versus-actor-completion-evidence body were reviewed, alongside a bounded callback/feedback inventory scan. The progress parent identifies feedback's callback dependency without the remote directional diagnostic consequence. The return-direction parent separates production from later delivery without requiring a callback. The nearby level-3 fact concerns remotely delivered work and actor completion; it does not explain why a return-path prerequisite can leave production itself unobserved. The added decision here is to avoid isolating generation logic from that prerequisite when choosing a diagnostic boundary. Novelty and usefulness remain editorial judgments within this scope, not an exhaustive semantic novelty guarantee. No further adjacent-level conclusion is supported for promotion in this review.\n\nThe static proofs establish format, unique adjacent inputs, deduplicated lineage, contained citations and agreement of historical projections with original receipts and raw topics. They cannot establish this inference's usefulness, current callback dependencies, runtime progress, deadlock reproduction, repair success or release readiness. No live reproduction, new collection or runtime/API change is claimed."
+}
