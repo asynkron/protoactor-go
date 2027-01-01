@@ -25,7 +25,8 @@ change `b95f2326` (#1609), and rendezvous combined identity lookup from merged
 change `a9fe0104` (#1617), and generated-ID extension registration from merged
 change `86d499f3` (#1626), and Future completion publication before synchronous
 pipe delivery from merged change `ee7a4a8e` (#1640), and shared guardian
-initialization from merged change `307a80cb` (#1633). It is not a
+initialization from merged change `307a80cb` (#1633), and authenticated cluster
+remoting from merged change `4f331343` (#1502). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -55,6 +56,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F19 | [Generated-ID extension registry](extension-registry.md) | [F19-US1](user-stories/F19-US1.md) |
 | F20 | [Future completion publication](future-completion.md) | [F20-US1](user-stories/F20-US1.md) |
 | F21 | [Shared guardian initialization](guardian-initialization.md) | [F21-US1](user-stories/F21-US1.md) |
+| F22 | [Authenticated cluster remoting](authenticated-cluster-remoting.md) | [F22-US1](user-stories/F22-US1.md) |
 
 ## Manifest structure
 
@@ -164,6 +166,10 @@ The guardian initialization review allocated `F21` and `F21-US1` on 2026-12-31
 after rechecking the current inventory and available all-ref documentation
 history; no F21 allocation or removal was found in that bounded review. It
 reuses actor-runtime and preserves F2's independent parent-selection contract.
+The authenticated cluster remoting review allocated `F22` and `F22-US1` on
+2027-01-01 after rechecking the current inventory and available all-ref feature
+history; no F22 allocation or removal was found in that bounded review. It
+reuses remoting and the published cluster-root owner cluster-round-robin.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
