@@ -1,0 +1,117 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 13928,
+      "revision": "ec01cb0f72e42ae2ba6d4e4271e0969347992a7d",
+      "finished_at": "2027-01-01T01:42:26.624603Z",
+      "duration_ms": 361963
+    },
+    "runs": [
+      {
+        "duration_ms": 393091,
+        "finished_at": "2027-01-01T09:29:50.541096Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13976,
+        "revision": "1c4bfa363ae0c7f075f6d8613ac4f6745aeb4144",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 452230,
+        "finished_at": "2027-01-01T08:03:48.021644Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13970,
+        "revision": "52882c8209af27681f713b2608629e46a34bd389",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 379156,
+        "finished_at": "2027-01-01T06:35:13.956858Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13961,
+        "revision": "f629b58e2393ef02957294002738bf13636d8986",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 399984,
+        "finished_at": "2027-01-01T06:04:44.700109Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13957,
+        "revision": "d5cce4ee2133a1bdd515cac515470c35e9b47dc8",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 351319,
+        "finished_at": "2027-01-01T04:55:48.969158Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13951,
+        "revision": "b3c58e1ccbab7edbf59bb59c42da8164549b1d05",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 398439,
+        "finished_at": "2027-01-01T04:30:57.897302Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13947,
+        "revision": "aec5f18b8d0598f556c2d466d2bd505f3ea7d49c",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 339293,
+        "finished_at": "2027-01-01T03:41:42.184092Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13942,
+        "revision": "b27be4a88e3cfe1a89a316cc27e946b50b194d68",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 388832,
+        "finished_at": "2027-01-01T03:15:27.686938Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 13936,
+        "revision": "18d65c58f1b72f0c5ef120c9a56fd08d08131246",
+        "state": "pass"
+      }
+    ]
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+  "observed_at": "2027-01-01T09:33:56.733392696Z",
+  "query": {
+    "checkpoint_recovery": {
+      "missing_record_id": 13934,
+      "overlap_record_id": 13928
+    },
+    "days": 3,
+    "has_more": false,
+    "limit": 50,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 46
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
