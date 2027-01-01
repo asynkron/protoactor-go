@@ -1,0 +1,636 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-coverage-ranking-omission-after-freshness-recovery",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "component": "Test coverage",
+  "title": "Fresh coverage still leaves the earlier ranking departure unresolved",
+  "summary": "extensions/extensions.go left the eight-file coverage ranking between December 29 and 31, 2026 and remained absent when coverage became fresh on January 1, 2027. Seven returned paths retained identical zero-coverage metrics across all three snapshots. Recovering freshness therefore leaves the earlier file-status question open.",
+  "why": "A maintainer checking whether the departing file's coverage gap closed now has fresh saved evidence, but still lacks its later per-file coverage. Another freshness-only check would not supply the missing membership or file metrics needed to settle that question.",
+  "how": "Resolve extensions/extensions.go in complete per-file reports at the December 29, December 31 and January 1 measured revisions. Preserve reported-unit membership and the producing executions, suite, configuration and environment; distinguish improved coverage, removal and ranking displacement before changing its gap status. Then inspect the intended behavior and existing deterministic contract coverage before proposing tests.",
+  "derived_from": [
+    "level-1-coverage-gains-freshness-and-ranking-turnover",
+    "level-1-coverage-freshness-recovery-with-persistent-gaps"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-gains-freshness-and-ranking-turnover.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-coverage-freshness-recovery-with-persistent-gaps.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Original saved coverage receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Original saved coverage receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/test-coverage/test-coverage-20270101t152609z.json"
+    },
+    {
+      "label": "Original saved coverage receipt",
+      "path": "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json"
+    },
+    {
+      "label": "Nearby synthesis compared for novelty",
+      "path": "docs/control-center/facts/synthesized/level-2-extensions-review-evidence-boundaries.json"
+    },
+    {
+      "label": "Nearby synthesis compared for novelty",
+      "path": "docs/control-center/facts/synthesized/level-2-architecture-coverage-fresh-endpoint-mismatch.json"
+    }
+  ],
+  "body": "The combined inference is that the earlier ranking departure remains unresolved after freshness recovers. The first parent establishes the December turnover alongside aggregate gains and newly stale evidence. The second establishes January recovery with the December 31 cohort unchanged. Joining their intervals shows that extensions/extensions.go is missing from both the stale middle ranking and the later fresh ranking, while seven other zero-covered paths span all three observations. Freshness is no longer the outstanding limitation of the latest saved receipt; shortened membership still prevents an answer about the departing file. This does not identify what caused either omission or prove that staleness played no part in December.\n\nOn December 29 the file reports zero of 19 lines and zero of four functions covered, with state ok and partial=false. It is absent from both later eight-entry rankings. internal/core/debug.go appears in December 31 and January 1, but its earlier status is unknown. The seven paths common to all three rankings total 100 reported lines and 15 functions, with zero covered units and identical per-path metrics. They are actor/middleware/logging.go, cluster/clusterproviders/zk/singleton.go, cluster/grain_context.go, cluster/member_status.go, cluster/member_status_events.go, cmd/benchmark-observation/main.go and cmd/protoactor-analyzer/main.go. The later eight total 120 lines and 16 functions. Neither identical path metrics nor repeated zero coverage establishes unchanged source, absent tests or test inadequacy.\n\nPositive contrary evidence remains visible. Aggregate covered lines rise 11790 to 11892 to 11897 while total lines rise 16302 to 16330 to 16337. Covered functions rise 1197 to 1206 and then stay there; totals rise 1453 to 1455 and then stay there. Reported files remain 210, without proving identical membership. The December interval gains about 0.5006 percentage points of line coverage. January adds five covered and seven total lines, slightly lowering the exact percentage while both later displayed values round to 72.82%. These aggregate gains cannot be assigned to the departing file or used to close its question.\n\nDecember 29 source and map are ok at measured/current revision 2d436f491cc938b6a815a704ab8c61ca4271a288. December 31 measures 5fd01e3a5039d92b724607e44c311e68086c3aa6 against recorded current revision 97ce440723b8ae2ed27959cacbdab4b52eb4b0d1; both are stale, the root and entries partial, with one warning whose cause is not supplied. January source and map are ok at measured/current revision 1403cc3be190255334eb9f52784b782ccd450471; the root and entries are nonpartial and warnings return to zero. These are receipt-time identities, not this task's HEAD or a live deployment. All three rankings remain truncated at limit eight, across ranked totals 508, 540 and 555. Ranked totals are distinct from the 210 reported files; a nonpartial root does not make the ranking exhaustive. Missing later file metrics remain unknown, not zero.\n\nHierarchy: exactly the two named level-1 comparisons are promoted once to level 2. They share test-coverage-20261231t144249z, so their two pairs yield three distinct level-0 ancestors, not four independent confirmations. comparison lists that shared ancestor separately and each raw snapshot once. Both parents and all raw facts resolve to original receipts, which are supporting evidence rather than additional direct parents. The observations share the get_project_health coverage collector and days=30 query; they do not prove independent instrumentation, a common execution window or equivalent suite/configuration/environment. Full membership and coverage-producing execution identities remain unknown.\n\nBounded novelty: the synthesized summary inventory, both parent bodies, extensions-review-evidence-boundaries and architecture-coverage-fresh-endpoint-mismatch were compared at task base 2e4ee904f8faf8a2df0e957852c80630214f77ba. The extensions synthesis preserves the December architecture eligibility and file-departure question at a stale endpoint. The newer cross-lens synthesis identifies unequal fresh January architecture and coverage revisions. This finding instead carries the earlier coverage turnover through the subsequent freshness recovery, isolating the remaining file-membership question using a fresh coverage endpoint. It adds that interval connection rather than promoting either older conclusion unchanged. This is bounded editorial novelty, not exhaustive semantic assurance. No further adjacent-level inference follows from these records, so promotion stops at level 2.\n\nThe next check is proposed only: reconcile complete per-file membership and coverage at the three measured revisions with producing execution provenance. Determine whether the file was removed, gained coverage or merely fell outside the returned ranking; these receipts cannot distinguish them. Existing sufficient behavior coverage or no independent meaningful contract may justify no new tests. No collection, follow-up task or assignment is queued.\n\nOnly saved sanitized project evidence is used. Original observations, receipts, checkpoints and existing syntheses remain intact. No current defect, cause, runtime health, correctness, release readiness or task acceptance follows. There is no Go/API, collector, automation or Canvas change, and no new architecture or general prevention decision. The static proof checks resolvable adjacent lineage, citations, deduplicated ancestry and receipt-derived structured comparisons; editorial inference and novelty remain review judgments. Native quality owns lint, all tests and necessary Consul setup.",
+  "comparison": {
+    "raw_ancestors": [
+      "test-coverage-20261229t011601z",
+      "test-coverage-20261231t144249z",
+      "test-coverage-20270101t152609z"
+    ],
+    "shared_raw_ancestors": [
+      "test-coverage-20261231t144249z"
+    ],
+    "snapshots": [
+      {
+        "fact_id": "test-coverage-20261229t011601z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261229t011601z.json",
+        "observed_at": "2026-12-29T01:16:01.4655912Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "generated_at": "2026-12-29T00:51:12.298850752Z",
+            "state": "ok"
+          },
+          "metrics": {
+            "functions_covered": 1197,
+            "functions_total": 1453,
+            "lines_covered": 11790,
+            "lines_total": 16302,
+            "reported_files": 210
+          },
+          "ranked": [
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 7,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "actor/middleware/logging.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 32,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/clusterproviders/zk/singleton.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 16,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/grain_context.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 11,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status_events.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 28,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/benchmark-observation/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/protoactor-analyzer/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 19,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "extensions/extensions.go",
+              "score": 0,
+              "state": "ok"
+            }
+          ],
+          "root_partial": false,
+          "root_score": 72.32241442767759,
+          "source": {
+            "source": "Merged coverage",
+            "revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "current_revision": "2d436f491cc938b6a815a704ab8c61ca4271a288",
+            "generated_at": "2026-12-29T00:56:31Z",
+            "state": "ok"
+          },
+          "total": 508,
+          "truncated": true,
+          "warning_count": 0
+        }
+      },
+      {
+        "fact_id": "test-coverage-20261231t144249z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20261231t144249z.json",
+        "observed_at": "2026-12-31T14:42:49.0034532Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T13:53:42.962318343Z",
+            "state": "stale"
+          },
+          "metrics": {
+            "functions_covered": 1206,
+            "functions_total": 1455,
+            "lines_covered": 11892,
+            "lines_total": 16330,
+            "reported_files": 210
+          },
+          "ranked": [
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 7,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "actor/middleware/logging.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 32,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/clusterproviders/zk/singleton.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 16,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/grain_context.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/member_status.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 11,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cluster/member_status_events.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 28,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cmd/benchmark-observation/main.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "cmd/protoactor-analyzer/main.go",
+              "score": 0,
+              "state": "stale"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 20,
+                "reported_files": 1
+              },
+              "partial": true,
+              "path": "internal/core/debug.go",
+              "score": 0,
+              "state": "stale"
+            }
+          ],
+          "root_partial": true,
+          "root_score": 72.82302510716472,
+          "source": {
+            "source": "Merged coverage",
+            "revision": "5fd01e3a5039d92b724607e44c311e68086c3aa6",
+            "current_revision": "97ce440723b8ae2ed27959cacbdab4b52eb4b0d1",
+            "generated_at": "2026-12-31T14:07:18Z",
+            "state": "stale"
+          },
+          "total": 540,
+          "truncated": true,
+          "warning_count": 1
+        }
+      },
+      {
+        "fact_id": "test-coverage-20270101t152609z",
+        "receipt": "docs/control-center/evidence/test-coverage/test-coverage-20270101t152609z.json",
+        "observed_at": "2027-01-01T15:26:09.4489192Z",
+        "query": {
+          "clock": "request UTC",
+          "days": 30,
+          "lens": "coverage",
+          "limit": 8,
+          "tool": "get_project_health",
+          "view": "files"
+        },
+        "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+        "data": {
+          "map": {
+            "source": "CodeGraph repository structure",
+            "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "generated_at": "2027-01-01T14:11:51.975256137Z",
+            "state": "ok"
+          },
+          "metrics": {
+            "functions_covered": 1206,
+            "functions_total": 1455,
+            "lines_covered": 11897,
+            "lines_total": 16337,
+            "reported_files": 210
+          },
+          "ranked": [
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 7,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "actor/middleware/logging.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 32,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/clusterproviders/zk/singleton.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 4,
+                "lines_covered": 0,
+                "lines_total": 16,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/grain_context.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 11,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cluster/member_status_events.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 2,
+                "lines_covered": 0,
+                "lines_total": 28,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/benchmark-observation/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 3,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "cmd/protoactor-analyzer/main.go",
+              "score": 0,
+              "state": "ok"
+            },
+            {
+              "metrics": {
+                "functions_covered": 0,
+                "functions_total": 1,
+                "lines_covered": 0,
+                "lines_total": 20,
+                "reported_files": 1
+              },
+              "partial": false,
+              "path": "internal/core/debug.go",
+              "score": 0,
+              "state": "ok"
+            }
+          ],
+          "root_partial": false,
+          "root_score": 72.82242761828977,
+          "source": {
+            "source": "Merged coverage",
+            "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "current_revision": "1403cc3be190255334eb9f52784b782ccd450471",
+            "generated_at": "2027-01-01T14:23:18Z",
+            "state": "ok"
+          },
+          "total": 555,
+          "truncated": true,
+          "warning_count": 0
+        }
+      }
+    ],
+    "intervals": [
+      {
+        "from": "test-coverage-20261229t011601z",
+        "to": "test-coverage-20261231t144249z",
+        "aggregate_delta": {
+          "functions_covered": 9,
+          "functions_total": 2,
+          "lines_covered": 102,
+          "lines_total": 28,
+          "reported_files": 0
+        },
+        "percentage_point_delta": {
+          "lines": 0.5006106795,
+          "functions": 0.505317828
+        }
+      },
+      {
+        "from": "test-coverage-20261231t144249z",
+        "to": "test-coverage-20270101t152609z",
+        "aggregate_delta": {
+          "functions_covered": 0,
+          "functions_total": 0,
+          "lines_covered": 5,
+          "lines_total": 7,
+          "reported_files": 0
+        },
+        "percentage_point_delta": {
+          "lines": -0.0005974889,
+          "functions": 0
+        }
+      }
+    ],
+    "persistent_returned_paths": [
+      "actor/middleware/logging.go",
+      "cluster/clusterproviders/zk/singleton.go",
+      "cluster/grain_context.go",
+      "cluster/member_status.go",
+      "cluster/member_status_events.go",
+      "cmd/benchmark-observation/main.go",
+      "cmd/protoactor-analyzer/main.go"
+    ],
+    "persistent_returned_metrics": {
+      "actor/middleware/logging.go": {
+        "functions_covered": 0,
+        "functions_total": 1,
+        "lines_covered": 0,
+        "lines_total": 7,
+        "reported_files": 1
+      },
+      "cluster/clusterproviders/zk/singleton.go": {
+        "functions_covered": 0,
+        "functions_total": 4,
+        "lines_covered": 0,
+        "lines_total": 32,
+        "reported_files": 1
+      },
+      "cluster/grain_context.go": {
+        "functions_covered": 0,
+        "functions_total": 4,
+        "lines_covered": 0,
+        "lines_total": 16,
+        "reported_files": 1
+      },
+      "cluster/member_status.go": {
+        "functions_covered": 0,
+        "functions_total": 1,
+        "lines_covered": 0,
+        "lines_total": 3,
+        "reported_files": 1
+      },
+      "cluster/member_status_events.go": {
+        "functions_covered": 0,
+        "functions_total": 2,
+        "lines_covered": 0,
+        "lines_total": 11,
+        "reported_files": 1
+      },
+      "cmd/benchmark-observation/main.go": {
+        "functions_covered": 0,
+        "functions_total": 2,
+        "lines_covered": 0,
+        "lines_total": 28,
+        "reported_files": 1
+      },
+      "cmd/protoactor-analyzer/main.go": {
+        "functions_covered": 0,
+        "functions_total": 1,
+        "lines_covered": 0,
+        "lines_total": 3,
+        "reported_files": 1
+      }
+    },
+    "persistent_returned_totals": {
+      "functions_covered": 0,
+      "functions_total": 15,
+      "lines_covered": 0,
+      "lines_total": 100,
+      "reported_files": 7
+    },
+    "ranking_turnover": {
+      "departed": [
+        "extensions/extensions.go"
+      ],
+      "entered": [
+        "internal/core/debug.go"
+      ],
+      "recovery_interval_paths_equal": true,
+      "extensions_returned": [
+        true,
+        false,
+        false
+      ],
+      "extensions_coverage_after_departure": "unknown",
+      "debug_coverage_before_entry": "unknown"
+    },
+    "limits": {
+      "full_reported_file_membership": "unknown",
+      "coverage_producing_executions": "unknown",
+      "suite_configuration_environment_equivalence": "unknown",
+      "ranking_turnover_cause": "unknown"
+    }
+  }
+}
