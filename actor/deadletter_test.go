@@ -1,8 +1,6 @@
 package actor
 
 import (
-	"bytes"
-	"encoding/json"
 	"log/slog"
 	"testing"
 	"testing/synctest"
@@ -30,8 +28,8 @@ func TestDeadLetterLogBudget(t *testing.T) {
 					time.Sleep(period)
 					synctest.Wait()
 				}()
-				var output bytes.Buffer
-				logger := slog.New(slog.NewJSONHandler(&output, nil))
+				logs := &supervisionLog{}
+				logger := slog.New(logs)
 				system := NewActorSystem(
 					WithDeadLetterThrottleCount(test.limit),
 					WithDeadLetterThrottleInterval(period),
@@ -40,19 +38,20 @@ func TestDeadLetterLogBudget(t *testing.T) {
 				defer system.Shutdown()
 				target := system.NewLocalPID("missing")
 				for range 2 {
-					output.Reset()
+					start := len(logs.matching("[DeadLetter]"))
 					for _, message := range []string{"first", "second", "third", "fourth", "fifth"} {
 						// Local dead-letter publication and log handling are synchronous.
 						system.Root.Send(target, message)
 					}
 					var messages []string
-					decoder := json.NewDecoder(&output)
-					for decoder.More() {
-						var record struct {
-							Message string `json:"message"`
-						}
-						require.NoError(t, decoder.Decode(&record))
-						messages = append(messages, record.Message)
+					// Snapshot under the recorder's lock: the reset callback also logs.
+					for _, record := range logs.matching("[DeadLetter]")[start:] {
+						record.Attrs(func(attribute slog.Attr) bool {
+							if attribute.Key == "message" {
+								messages = append(messages, attribute.Value.String())
+							}
+							return true
+						})
 					}
 					require.Equal(t, test.want, messages)
 					// Install and finish the reset timer using virtual time.
