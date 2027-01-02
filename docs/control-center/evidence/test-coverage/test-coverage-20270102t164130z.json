@@ -1,0 +1,148 @@
+{
+  "data": {
+    "map": {
+      "source": "CodeGraph repository structure",
+      "revision": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+      "current_revision": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+      "generated_at": "2027-01-02T16:08:26.930233095Z",
+      "state": "ok"
+    },
+    "metrics": {
+      "functions_covered": 1208,
+      "functions_total": 1455,
+      "lines_covered": 11908,
+      "lines_total": 16337,
+      "reported_files": 210
+    },
+    "ranked": [
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 7,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "actor/middleware/logging.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 32,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/clusterproviders/zk/singleton.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 4,
+          "lines_covered": 0,
+          "lines_total": 16,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/grain_context.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 11,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cluster/member_status_events.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 2,
+          "lines_covered": 0,
+          "lines_total": 28,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/benchmark-observation/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 3,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "cmd/protoactor-analyzer/main.go",
+        "score": 0,
+        "state": "ok"
+      },
+      {
+        "metrics": {
+          "functions_covered": 0,
+          "functions_total": 1,
+          "lines_covered": 0,
+          "lines_total": 20,
+          "reported_files": 1
+        },
+        "partial": false,
+        "path": "internal/core/debug.go",
+        "score": 0,
+        "state": "ok"
+      }
+    ],
+    "root_partial": false,
+    "root_score": 72.88975944175797,
+    "source": {
+      "source": "Merged coverage",
+      "revision": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+      "current_revision": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+      "generated_at": "2027-01-02T16:15:55Z",
+      "state": "ok"
+    },
+    "total": 570,
+    "truncated": true,
+    "warning_count": 0
+  },
+  "limitations": "Only reported units contribute. Missing denominators remain unknown. The first eight ranked files cannot represent all files.",
+  "observed_at": "2027-01-02T16:41:30.7219458Z",
+  "query": {
+    "clock": "request UTC",
+    "days": 30,
+    "lens": "coverage",
+    "limit": 8,
+    "tool": "get_project_health",
+    "view": "files"
+  },
+  "schema_version": "test-coverage.v1",
+  "source": "test-coverage"
+}
