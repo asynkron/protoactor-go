@@ -1,0 +1,54 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-later-pass-earlier-evidence-questions",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "component": "Quality runs",
+  "title": "Later same-revision passes leave two different earlier questions open",
+  "summary": "Two saved main quality episodes end in a pass on the same revision as an earlier failed execution. In 13896 to 13898 the earlier outcome is a recorded verification failure; in 14061 to 14062 it is unavailable quality evidence. The later passes establish positive execution results in both episodes, but leave different earlier questions unresolved.",
+  "why": "When deciding what evidence to request after a later pass, a maintainer still needs the earlier execution's outcome class. A latest-pass view alone would hide either a known failure needing explanation or an unknown outcome needing recovery, even when both passes measured unchanged source.",
+  "how": "For 13896, seek the first failing check and compare its suite, settings and environment with 13898. For 14061, seek attributed outcome evidence and compare the execution context with 14062 before classifying it. Retain each later pass separately. These are proposed checks; no follow-up operation is queued.",
+  "derived_from": [
+    "level-1-classified-failure-later-same-source-pass",
+    "level-1-main-checkpoint-task-evidence-separation"
+  ],
+  "evidence": [
+    {"label": "Direct level-1 input; classified failure and later pass", "path": "docs/control-center/facts/synthesized/level-1-classified-failure-later-same-source-pass.json"},
+    {"label": "Direct level-1 input; unavailable main outcome and later pass within checkpoint comparison", "path": "docs/control-center/facts/synthesized/level-1-main-checkpoint-task-evidence-separation.json"},
+    {"label": "Supporting original observation", "path": "docs/control-center/facts/raw/quality/quality-20261231t204200z.json"},
+    {"label": "Original receipt for 13896", "path": "docs/control-center/evidence/quality/quality-20261231t204200z.json"},
+    {"label": "Supporting original observation", "path": "docs/control-center/facts/raw/quality/quality-20270101t030251z.json"},
+    {"label": "Original receipt for 13898 and boundary reference to 13896", "path": "docs/control-center/evidence/quality/quality-20270101t030251z.json"},
+    {"label": "Supporting original observation", "path": "docs/control-center/facts/raw/quality/quality-20270102t061623z.json"},
+    {"label": "Original receipt for 14061 and 14062", "path": "docs/control-center/evidence/quality/quality-20270102t061623z.json"},
+    {"label": "Closest diagnostic comparison; novelty context only", "path": "docs/control-center/facts/synthesized/level-2-quality-diagnostic-selection.json"},
+    {"label": "Closest population diagnostic synthesis; novelty context only", "path": "docs/control-center/facts/synthesized/level-3-quality-population-diagnostic-selection.json"}
+  ],
+  "body": "The two level-1 inputs expose a matched chronology pattern with different earlier evidence classes. Execution 13896 finished at 2026-12-31T20:37:46.776421Z with state fail and quality_outcome real_verification_failure. Execution 13898 finished later at 20:44:46.566538Z with state pass and outcome passed, on the same measured revision acc014d4a2fb9378794d5e6862da48f71656a29b. Execution 14061 finished at 2027-01-02T00:25:06.453408Z with state fail and quality_outcome quality_evidence_unavailable. Execution 14062 finished later at 00:36:32.573782Z with state pass and outcome passed, on the same measured revision eadaf82ff94785abfe501fe2af3ad284cf08c9ad. All four are main/main-evidence and have unknown parser status. The structured comparison copies the four original data.runs rows, including duration and finish time.\n\nThe later passes are contrary positive evidence against a blanket claim that either revision cannot pass. Holding measured source constant in each episode still does not make the earlier questions equivalent: 13896 has a classified failure to explain; 14061 has an outcome to recover before it can be called a verification failure. Neither later execution rewrites the earlier classification or supplies its missing details. Even if a revision's latest selected execution and last pass coincide, its earlier execution can retain a separate diagnostic obligation. This comparison does not infer flakiness, a repair, an unchanged environment or future repeatability from unchanged source.\n\nBounded novelty at Build base 38252b8a7ae14d7f72e04e562464e28e4f87f2ce: level-2-quality-diagnostic-selection already distinguishes outcome recovery from failure explanation, but its unavailable example 13586 has an earlier same-source pass and a later different-source pass 13587. Level-3-quality-population-diagnostic-selection adds population continuity and later same-source pass 13898 for the classified failure, while still using 13586 for unavailability. Neither named body compares a later same-source pass after an unavailable outcome with a later same-source pass after a classified failure. The added observation is that even the shared later-pass/same-revision pattern cannot choose or discharge the earlier diagnostic question. It extends those concrete examples with 14061 to 14062, rather than claiming a new general diagnostic policy. The checkpoint parent's separate missing task 14004 question remains unresolved; these main executions do not answer it. Novelty is an editorial judgment over these named bodies and the direct inputs, not an exhaustive semantic search. No further abstraction level is asserted.\n\nExactly the two specified level-1 syntheses are direct inputs, promoted once to level 2. Original observations, receipts and the two nearby syntheses are supporting citations, not additional direct lineage. The parents use the same quality collector, so these two episodes are not independent controlled experiments. The January 1 receipt's retained_main_boundary repeats 13896 without adding an execution. The January 2 boundary 14053 is not one of the selected four. The four selected rows are examples, not the full parent cohorts or a failure-rate denominator. record_id identifies execution, revision measured source, finished_at execution completion and observed_at collection time. The December collection precedes the finish of 13898; the January 1 collection supplies that pass. Both January 2 executions precede their shared collection.\n\nLimits: retained three-day queries with limit 50 and has_more false do not establish complete history, complete suites or representative sampling. Unknown parser status, zero parsed_runs, null failed_cases and empty failure_signatures provide no test-level diagnosis or failing-test count. Equal profile and revision do not establish equal suite, settings, dependencies or environment. Why 13896 failed, why 14061 lacked outcome evidence, causal relationships, current runtime health and present acceptance remain unknown. No source receipt, observation, collector checkpoint or existing synthesis is changed. This is saved-fact synthesis only; no runtime, collector, automation or live publication change is made. Shared format validation checks publication fields and the bounded receipt proof checks lineage, citations, rows and chronology. Neither proves editorial novelty or live acceptance; ordinary native quality owns current lint, tests and Consul setup.",
+  "comparison": {
+    "collections": [
+      {"fact_id": "quality-20261231t204200z", "observed_at": "2026-12-31T20:42:00.937769052Z"},
+      {"fact_id": "quality-20270101t030251z", "observed_at": "2027-01-01T03:02:51.238676361Z"},
+      {"fact_id": "quality-20270102t061623z", "observed_at": "2027-01-02T06:16:23.963299194Z"}
+    ],
+    "episodes": [
+      {
+        "direct_input_id": "level-1-classified-failure-later-same-source-pass",
+        "runs_by_finish": [
+          {"record_id": 13896, "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b", "finished_at": "2026-12-31T20:37:46.776421Z", "duration_ms": 362956, "state": "fail", "quality_outcome": "real_verification_failure", "parser_status": "unknown", "population": "main", "profile": "main-evidence"},
+          {"record_id": 13898, "revision": "acc014d4a2fb9378794d5e6862da48f71656a29b", "finished_at": "2026-12-31T20:44:46.566538Z", "duration_ms": 393049, "state": "pass", "quality_outcome": "passed", "parser_status": "unknown", "population": "main", "profile": "main-evidence"}
+        ],
+        "next_check": "explain_classified_failure"
+      },
+      {
+        "direct_input_id": "level-1-main-checkpoint-task-evidence-separation",
+        "runs_by_finish": [
+          {"record_id": 14061, "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad", "finished_at": "2027-01-02T00:25:06.453408Z", "duration_ms": 217163, "state": "fail", "quality_outcome": "quality_evidence_unavailable", "parser_status": "unknown", "population": "main", "profile": "main-evidence"},
+          {"record_id": 14062, "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad", "finished_at": "2027-01-02T00:36:32.573782Z", "duration_ms": 625829, "state": "pass", "quality_outcome": "passed", "parser_status": "unknown", "population": "main", "profile": "main-evidence"}
+        ],
+        "next_check": "recover_outcome_evidence"
+      }
+    ]
+  }
+}
