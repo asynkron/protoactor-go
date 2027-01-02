@@ -1,0 +1,241 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-quality-empty-timing-diagnostic",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Quality runs",
+  "title": "An available log sample gives no test-event diagnosis for a failed check",
+  "summary": "Two January 1 observations contain 14 main passes and one task verification failure. The failed task's available, untruncated timing sample contains no completed Go test events. It cannot identify a slow or failing test, and it does not clear the recorded failure.",
+  "why": "When investigating task run 14004, sample availability alone is not enough to choose a test to fix or optimize. The next useful evidence is the failing gate phase and its attributed failure details.",
+  "how": "Seek gate-phase and failure evidence tied to execution 14004 at revision 88806f01d923682a38653f54498fee7f4909905a. Establish what the retained sample covers before interpreting its empty test-event list. Keep the recorded failure and main passes visible; no new collection is required to publish this saved interpretation.",
+  "derived_from": [
+    "quality-20270101t093356z",
+    "quality-20270101t160505z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t093356z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t093356z.json"
+    },
+    {
+      "label": "Direct level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t160505z.json"
+    },
+    {
+      "label": "Original saved quality receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t160505z.json"
+    },
+    {
+      "label": "Supporting comparison context, not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-outcome-parser-separation.json"
+    },
+    {
+      "label": "Supporting comparison context, not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-classified-failure-later-same-source-pass.json"
+    },
+    {
+      "label": "Supporting comparison context, not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-checkpoint-composition.json"
+    },
+    {
+      "label": "Supporting comparison context, not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-duration-attribution.json"
+    },
+    {
+      "label": "Supporting comparison context, not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-diagnostic-selection.json"
+    },
+    {
+      "label": "Later saved observation, outside the two-parent comparison",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t234542z.json"
+    },
+    {
+      "label": "Later receipt, outside the two-parent comparison",
+      "path": "docs/control-center/evidence/quality/quality-20270101t234542z.json"
+    }
+  ],
+  "comparison": {
+    "cohorts": [
+      {
+        "fact_id": "quality-20270101t093356z",
+        "observed_at": "2027-01-01T09:33:56.733392696Z",
+        "query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13934,
+            "overlap_record_id": 13928
+          },
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 46
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "record_ids": [
+          13936,
+          13942,
+          13947,
+          13951,
+          13957,
+          13961,
+          13970,
+          13976
+        ],
+        "observation": {
+          "failed_cases": null,
+          "longest_run_ms": 452230,
+          "longest_run_record_id": 13970,
+          "observed_at": "2027-01-01T09:33:56.733392696Z",
+          "outcomes": {
+            "passed": 8
+          },
+          "parsed_runs": 0,
+          "run_count": 8
+        },
+        "failure_signatures": [],
+        "retained_main_boundary": {
+          "record_id": 13928,
+          "revision": "ec01cb0f72e42ae2ba6d4e4271e0969347992a7d",
+          "finished_at": "2027-01-01T01:42:26.624603Z",
+          "duration_ms": 361963
+        }
+      },
+      {
+        "fact_id": "quality-20270101t160505z",
+        "observed_at": "2027-01-01T16:05:05.210601621Z",
+        "query": {
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 53
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids": [
+          13979,
+          13983,
+          13985,
+          13987,
+          14000,
+          14003,
+          14004
+        ],
+        "observation": {
+          "failed_cases": null,
+          "longest_run_ms": 787893,
+          "longest_run_record_id": 14000,
+          "observed_at": "2027-01-01T16:05:05.210601621Z",
+          "outcomes": {
+            "passed": 6,
+            "real_verification_failure": 1
+          },
+          "parsed_runs": 0,
+          "run_count": 7
+        },
+        "failure_signatures": [],
+        "retained_main_boundary": {
+          "record_id": 13976,
+          "revision": "1c4bfa363ae0c7f075f6d8613ac4f6745aeb4144",
+          "finished_at": "2027-01-01T09:29:50.541096Z",
+          "duration_ms": 393091
+        }
+      }
+    ],
+    "record_ids": [
+      13936,
+      13942,
+      13947,
+      13951,
+      13957,
+      13961,
+      13970,
+      13976,
+      13979,
+      13983,
+      13985,
+      13987,
+      14000,
+      14003,
+      14004
+    ],
+    "distinct_executions": 15,
+    "quality_outcomes": {
+      "passed": 14,
+      "real_verification_failure": 1
+    },
+    "execution_states": {
+      "pass": 14,
+      "fail": 1
+    },
+    "parser_statuses": {
+      "unknown": 15
+    },
+    "strata": [
+      {
+        "population": "main",
+        "profile": "main-evidence",
+        "record_ids": [
+          13936,
+          13942,
+          13947,
+          13951,
+          13957,
+          13961,
+          13970,
+          13976,
+          13979,
+          13983,
+          13985,
+          13987,
+          14000,
+          14003
+        ],
+        "quality_outcomes": {
+          "passed": 14
+        }
+      },
+      {
+        "population": "task",
+        "profile": "run-quality",
+        "record_ids": [
+          14004
+        ],
+        "quality_outcomes": {
+          "real_verification_failure": 1
+        }
+      }
+    ],
+    "failed_execution": {
+      "duration_ms": 356589,
+      "finished_at": "2027-01-01T14:38:59.582758Z",
+      "parser_status": "unknown",
+      "population": "task",
+      "profile": "run-quality",
+      "quality_outcome": "real_verification_failure",
+      "record_id": 14004,
+      "revision": "88806f01d923682a38653f54498fee7f4909905a",
+      "state": "fail"
+    },
+    "timing_sample": {
+      "at_least_one_second": 0,
+      "available": true,
+      "failed_events": 0,
+      "longest": [],
+      "record_id": 14004,
+      "source_origin": "retained_native_task_log",
+      "timed_events": 0,
+      "truncated": false
+    },
+    "boundary_additional_executions": 0
+  },
+  "body": "Decision: distinguish an available timing sample from a diagnostically useful test-event sample. The January 1 16:05 receipt records task/run-quality execution 14004 as state fail and quality_outcome real_verification_failure. Its retained_native_task_log sample is available=true and truncated=false, but timed_events=0, failed_events=0, at_least_one_second=0 and longest=[]. There are no test events here from which to select slow tests or identify the failure. Preserve the gate outcome and seek execution-attributed failing-phase evidence. Zero completed events does not prove that no tests ran, that failure preceded tests, or that verification passed.\n\nExecution 14004 measured revision 88806f01d923682a38653f54498fee7f4909905a, finished at 2027-01-01T14:38:59.582758Z and took 356589 ms overall. Parser status is unknown. That aggregate duration supplies neither per-test time nor a failure phase. Sample record_id binds the empty list to this execution; collection time 2027-01-01T16:05:05.210601621Z is a different identity. Untruncated describes the saved bounded sample, not proof of complete gate logs or suite coverage. The failing check, test identity, cause, suite configuration and environment remain unknown.\n\nAccounting and contrary evidence: the 09:33 observation contributes eight main/main-evidence passes; the 16:05 observation contributes six main/main-evidence passes and this task/run-quality failure. Their data.runs arrays are disjoint, yielding 15 unique included executions, 14 passes and one classified failure. All 15 parser statuses are unknown, both raw parsed_runs values are zero, failed_cases is null and both failure_signatures lists are empty. The positive main results oppose a blanket failure claim, but their different populations and revisions cannot clear or diagnose the task failure. Later boundary 13976 repeats an earlier included execution with matching source, finish and duration and adds none. Earlier boundary 13928 is outside the union; the earlier query names missing checkpoint 13934 and overlap 13928 without explaining the omission.\n\nScope: exactly quality-20270101t093356z and quality-20270101t160505z are distinct level-0 parents, promoted once to level 1. Receipts and nearby syntheses are supporting citations. These observations share a collector and are not independent controlled experiments. Their three-day retained queries have limit 50 and has_more=false, with timing_sample_bytes=65536. Query total_count values 46 and 53 are retained query populations, not incremental execution counts. Complete retained pages do not establish complete history; timings cover complete Go test events in one bounded task log, with possible parent/child failure overlap.\n\nLater-change check: the task base also contains quality-20270101t234542z, which adds four main/main-evidence passes at other revisions. It is supporting context outside this comparison, not a third direct parent or evidence that 14004 passed later. The selected pair is not described as the latest saved collection. No current health, acceptance, retention cause or performance improvement is inferred.\n\nBounded novelty: outcome-parser-separation distinguishes known outcomes from missing parsed details; classified-failure-later-same-source-pass preserves a failure alongside a later pass; checkpoint-composition separates populations and includes an available but truncated empty sample from a passing task. Duration-attribution rejects per-test conclusions from whole-run time, and diagnostic-selection chooses the next question by execution outcome. The added distinction here is sample usefulness: even available, untruncated timing evidence can contain no test events while the gate is explicitly classified as failed. Checking availability or truncation alone cannot produce a test-level diagnostic. This is a bounded editorial comparison with the named findings, not exhaustive novelty assurance. No additional abstraction level is proposed.\n\nNext check is proposed only: obtain the failing phase and attributed failure evidence for 14004, preserving its source, population/profile and historical classification, and establish the sample's coverage before requesting test-level diagnosis. No operation, rerun or follow-up task is queued. Original observations, receipts, checkpoints and syntheses remain intact. This changes no collector, automation, Canvas, runtime or acceptance policy. Static proofs check publication structure and receipt fidelity, not editorial novelty or live behavior. The new proof script may appear in future tooling inventories; it cannot explain historical measurements. Ordinary native quality owns current lint, tests and Consul preparation."
+}
