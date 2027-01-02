@@ -15,13 +15,14 @@ type deadLetterProcess struct {
 
 var _ Process = &deadLetterProcess{}
 
+// NewDeadLetter registers a process that publishes undeliverable messages and handles their logging and responses.
 func NewDeadLetter(actorSystem *ActorSystem) *deadLetterProcess {
 	dp := &deadLetterProcess{
 		actorSystem: actorSystem,
 	}
 
-	shouldThrottle := NewThrottle(actorSystem.Config.DeadLetterThrottleCount, actorSystem.Config.DeadLetterThrottleInterval, func(i int32) {
-		actorSystem.Logger().Info("[DeadLetter]", slog.Int64("throttled", int64(i)))
+	shouldThrottle := NewThrottle(actorSystem.Config.DeadLetterThrottleCount, actorSystem.Config.DeadLetterThrottleInterval, func(count int32) {
+		actorSystem.Logger().Info("[DeadLetter]", slog.Int64("throttled", int64(count)))
 	})
 
 	actorSystem.ProcessRegistry.Add(dp, "deadletter")
@@ -39,7 +40,7 @@ func NewDeadLetter(actorSystem *ActorSystem) *deadLetterProcess {
 			}
 
 			if _, isIgnoreDeadLetter := deadLetter.Message.(IgnoreDeadLetterLogging); !isIgnoreDeadLetter {
-				if shouldThrottle() == Open {
+				if shouldThrottle() != Closed {
 					actorSystem.Logger().Info("[DeadLetter]", slog.Any("pid", deadLetter.PID), slog.Any("message", deadLetter.Message), slog.Any("sender", deadLetter.Sender))
 				}
 			}
