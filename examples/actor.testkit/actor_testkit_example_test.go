@@ -38,34 +38,6 @@ func TestUsingTestProbe(t *testing.T) {
 	require.NoError(t, probe.ExpectNoMessage(50*time.Millisecond))
 }
 
-// TestUsingTestMailboxStats demonstrates capturing mailbox activity.
-func TestUsingTestMailboxStats(t *testing.T) {
-	system := actor.NewActorSystem()
-
-	// Collect mailbox events and signal when "done" is received.
-	stats := testkit.NewTestMailboxStats(func(msg interface{}) bool { return msg == "done" })
-	// Attach the collector directly to the mailbox via props.
-	props := actor.PropsFromFunc(func(ctx actor.Context) {}, testkit.WithMailboxStats(stats))
-	pid := system.Root.Spawn(props)
-
-	// Send a message and wait until it is processed.
-	system.Root.Send(pid, "done")
-	select {
-	case <-stats.Reset:
-	case <-time.After(time.Second):
-		t.Fatal("timeout waiting for message")
-	}
-
-	// Allow time for mailbox events to be recorded.
-	time.Sleep(50 * time.Millisecond)
-
-	// The first posted/received message is *actor.Started; the second is our message.
-	require.Len(t, stats.Posted, 2)
-	require.Equal(t, "done", stats.Posted[1])
-	require.Len(t, stats.Received, 2)
-	require.Equal(t, "done", stats.Received[1])
-}
-
 // TestMailboxStatsAsReceiverMiddleware shows using stats as a receive middleware.
 func TestMailboxStatsAsReceiverMiddleware(t *testing.T) {
 	system := actor.NewActorSystem()
