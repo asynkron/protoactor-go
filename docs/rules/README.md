@@ -2,6 +2,8 @@
 
 Rules record source-level prevention guidance discovered during maintenance.
 
+- [Include the final allowed throttle event](throttle-closing-event.md)
+
 - [Classify message semantics from the payload](message-envelope-classification.md)
 
 - [Authenticate transport before actor dispatch](authenticated-actor-ingress.md)
