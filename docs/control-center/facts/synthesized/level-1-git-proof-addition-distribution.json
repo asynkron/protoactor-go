@@ -1,0 +1,112 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-git-proof-addition-distribution",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Repository",
+  "title": "No single retained commit accounts for the proof-script addition majority",
+  "summary": "Proof-script additions came from 27 of 45 retained commits in the interval ending December 31, 2026 and 17 of 23 in the next interval ending January 1, 2027. In each interval, removing any one retained commit still leaves more than half of the remaining added lines under scripts/proofs/.",
+  "why": "A reviewer investigating the reported tooling concentration needs to inspect its distribution across commits. In these saved projections, attributing the majority to one bulk change would miss contributions spread across many entries.",
+  "how": "Start with several of the contributing commits and inspect their full diffs with the collector exclusions explicit. Check whether scripts duplicate a contract or protect distinct evidence before proposing consolidation. The counts alone cannot decide their value or justify deleting them.",
+  "derived_from": [
+    "git-1612330995054d7a0192044420fbe20ee16829f7",
+    "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+  ],
+  "comparison": {
+    "path_prefix": "scripts/proofs/",
+    "snapshots": [
+      {
+        "input_id": "git-1612330995054d7a0192044420fbe20ee16829f7",
+        "raw_fact": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "receipt": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "observation": {
+          "base_exclusive": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+          "commit_count": 45,
+          "commits_outside_docs": 38,
+          "distinct_paths": 79,
+          "lines_added": 7100,
+          "lines_deleted": 256,
+          "observed_at": "2026-12-31T12:10:26Z",
+          "through_inclusive": "1612330995054d7a0192044420fbe20ee16829f7"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-29T04:09:23Z",
+        "proof_contributor_count": 27,
+        "proof_additions": 4019,
+        "all_single_commit_removals_preserve_proof_majority": true,
+        "largest_proof_contributor": {
+          "sha": "7e01dbbf7c551ee08d1a9dffcb9b75ee00bbe38d",
+          "committed_at": "2026-12-29T20:05:55Z",
+          "proof_additions": 202,
+          "all_additions": 202
+        },
+        "after_removing_largest_commit": {
+          "proof_additions": 3817,
+          "all_additions": 6898
+        }
+      },
+      {
+        "input_id": "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd",
+        "raw_fact": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "receipt": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "observation": {
+          "base_exclusive": "1612330995054d7a0192044420fbe20ee16829f7",
+          "commit_count": 23,
+          "commits_outside_docs": 20,
+          "distinct_paths": 43,
+          "lines_added": 3100,
+          "lines_deleted": 82,
+          "observed_at": "2027-01-01T15:51:38Z",
+          "through_inclusive": "58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-31T13:44:49Z",
+        "proof_contributor_count": 17,
+        "proof_additions": 2166,
+        "all_single_commit_removals_preserve_proof_majority": true,
+        "largest_proof_contributor": {
+          "sha": "1403cc3be190255334eb9f52784b782ccd450471",
+          "committed_at": "2027-01-01T14:07:10Z",
+          "proof_additions": 190,
+          "all_additions": 190
+        },
+        "after_removing_largest_commit": {
+          "proof_additions": 1976,
+          "all_additions": 2910
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Original retained commit paths and line counts",
+      "path": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Original retained commit paths and line counts",
+      "path": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-proof-addition-concentration.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-activity-composition.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-2-tooling-measurement-reconciliation.json"
+    }
+  ],
+  "body": "The existing addition-concentration comparison establishes a majority under scripts/proofs/ in both intervals. This comparison asks whether a single retained bulk commit could account for that majority. It cannot in either saved projection: recomputing the totals after each possible single-commit removal preserves the strict majority. This is a finite sensitivity calculation over the saved changes, not a reconstruction of unrecorded history or an experiment on repository behavior.\n\nThe earlier receipt has 45 retained commits, of which 27 add at least one line under scripts/proofs/. Its 4,019 proof additions are part of 7,100 total additions. The largest proof contributor is 7e01dbbf7c551ee08d1a9dffcb9b75ee00bbe38d, adding 202 proof lines and 202 total lines. Removing that entire retained commit leaves 3,817 proof additions out of 6,898 total additions; 2 * 3,817 > 6,898. The later receipt has 23 commits, with 17 proof contributors and 2,166 proof additions out of 3,100. Its largest proof contributor is 1403cc3be190255334eb9f52784b782ccd450471, adding 190 proof lines and 190 total lines. Removing it leaves 1,976 out of 2,910; 2 * 1,976 > 2,910. The validator checks every single-commit removal, including mixed-path entries, rather than assuming these two named examples prove the universal claim. Contributors here are commits with positive proof additions, not people, distinct tasks or independent contracts.\n\nContrary evidence: other retained paths still contribute 3,081 and 934 additions, and proof additions themselves decline from 4,019 to 2,166. A distributed majority does not mean that all changes were tooling, that tooling increased in absolute volume, or that the scripts are redundant. One logical change can span multiple commits; repeated edits can target the same file. Counts do not measure independent work items, effort, useful coverage, duplication, waste, library behavior, net tree growth or a long-term trend. The next semantic check is proposed only; no consolidation, fresh collection or follow-up task is performed.\n\nExactly the two named observed level-0 Git facts are direct inputs, raised once to level 1. The structured snapshots preserve their original observations, receipt paths, exclusion policy, first retained commit times and largest-contributor identities/times. The earlier revision interval is cd8ea39302509dfe6e3bb3ffc960aaa485c7c081 exclusive through 1612330995054d7a0192044420fbe20ee16829f7 inclusive, with retained times 2026-12-29T04:09:23Z through 2026-12-31T12:10:26Z. The next begins at that same boundary exclusive and ends at 58b129185b08983f3e58f86bf0c8b75d3536ecdd inclusive, with retained times 2026-12-31T13:44:49Z through 2027-01-01T15:51:38Z. The revision intervals are contiguous and retained SHA sets disjoint. They have unequal time windows and share a collector and repository history; neither normalized rates nor independent corroboration follows. Commit SHA identifies a retained history entry, observation boundaries identify the sampled interval, and this fact's publication revision is separate from both. None identifies a running process or release.\n\nCollector limits remain material: first-parent deltas count moves as delete/add and binary files as paths only, and exclude fact, evidence, checkpoint and task lineage proof files. All listed changes contribute to the denominator, including mixed-path commits. A retained proof-only commit need not be proof-only in its full diff. Summed additions count repeated edits repeatedly, not unique added lines surviving at the endpoint. The original receipts contain explicit retained changes without omitted totals, but that does not undo their exclusions or establish a representative workload. A future inventory may count this task's validator; it cannot explain the historical additions.\n\nBounded novelty at Build base 35f432887c64f8b934808d42f2cddb862063578c: the 95-file synthesis inventory, the three cited neighboring bodies and a literal search for outlier/largest-commit/distributed-commit/proof-contributor language were inspected. The concentration neighbor supplies aggregate addition shares and their direction; activity-composition supplies commit path categories in earlier intervals; tooling-measurement-reconciliation addresses cross-collector identity joins. This finding adds the within-interval distribution and the single-commit sensitivity result, so the existing majority cannot be dismissed as one retained bulk change. The lexical search found no matching text in that bounded scope, which is not an exhaustive semantic novelty guarantee. The neighbors and receipts support review without becoming extra direct inputs. No further adjacent-level conclusion is asserted.\n\nOriginal observations, receipts, checkpoints and existing syntheses remain intact. This is a saved-evidence interpretation, with no Go runtime/API, collector, automation, Canvas, architecture-policy or acceptance-policy change. It establishes no current health, correctness, release readiness or live graph publication result. Static proofs check the shared fact.v2 format, resolving adjacent lineage, citations, original receipt agreement and the distribution arithmetic. Editorial review still owns the inference and novelty judgment; ordinary native quality owns current lint, all repository tests and necessary Consul setup."
+}
