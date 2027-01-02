@@ -1,0 +1,106 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-git-proof-retained-line-balance",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Repository",
+  "title": "Proof scripts remain a majority after subtracting retained deletions",
+  "summary": "In the saved Git intervals ending December 31, 2026 and January 1, 2027, scripts/proofs/ accounts for 4019/6844 and 2153/3018 of the deletion-adjusted retained line balance. Both are strict majorities. This subtracts recorded deletions from additions within each collector projection; it does not measure full repository tree growth.",
+  "why": "A reviewer deciding what maintained tooling footprint to inspect should consider the deletion-adjusted balance separately from raw activity. In these saved projections, replacement churn alone does not explain the majority of proof-script additions: subtracting all recorded proof deletions still leaves proof scripts with most of the retained net line accounting.",
+  "how": "Use the linked original receipts to subtract additions and deletions separately for scripts/proofs/ and all retained paths. Before deciding whether to consolidate scripts, inspect their current contracts and revision-aligned full tree diffs with the exclusions explicit. The arithmetic settles the retained-balance question, while usefulness and actual maintained endpoint size still require that separate check.",
+  "derived_from": [
+    "git-1612330995054d7a0192044420fbe20ee16829f7",
+    "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+  ],
+  "comparison": {
+    "path_prefix": "scripts/proofs/",
+    "snapshots": [
+      {
+        "input_id": "git-1612330995054d7a0192044420fbe20ee16829f7",
+        "raw_fact": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "receipt": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "observation": {
+          "base_exclusive": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+          "commit_count": 45,
+          "commits_outside_docs": 38,
+          "distinct_paths": 79,
+          "lines_added": 7100,
+          "lines_deleted": 256,
+          "observed_at": "2026-12-31T12:10:26Z",
+          "through_inclusive": "1612330995054d7a0192044420fbe20ee16829f7"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-29T04:09:23Z",
+        "retained_commit_time_last": "2026-12-31T12:10:26Z",
+        "proof_additions": 4019,
+        "proof_deletions": 0,
+        "retained_line_balance": 6844,
+        "proof_line_balance": 4019,
+        "other_line_balance": 2825,
+        "proof_balance_share": {
+          "numerator": 4019,
+          "denominator": 6844
+        }
+      },
+      {
+        "input_id": "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd",
+        "raw_fact": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "receipt": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "observation": {
+          "base_exclusive": "1612330995054d7a0192044420fbe20ee16829f7",
+          "commit_count": 23,
+          "commits_outside_docs": 20,
+          "distinct_paths": 43,
+          "lines_added": 3100,
+          "lines_deleted": 82,
+          "observed_at": "2027-01-01T15:51:38Z",
+          "through_inclusive": "58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-31T13:44:49Z",
+        "retained_commit_time_last": "2027-01-01T15:51:38Z",
+        "proof_additions": 2166,
+        "proof_deletions": 13,
+        "retained_line_balance": 3018,
+        "proof_line_balance": 2153,
+        "other_line_balance": 865,
+        "proof_balance_share": {
+          "numerator": 2153,
+          "denominator": 3018
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Original retained paths and added/deleted line counts",
+      "path": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Original retained paths and added/deleted line counts",
+      "path": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-proof-addition-concentration.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-proof-addition-distribution.json"
+    },
+    {
+      "label": "Bounded novelty context; supporting citation only",
+      "path": "docs/control-center/facts/synthesized/level-2-tooling-measurement-reconciliation.json"
+    }
+  ],
+  "body": "Subtracting recorded deletions leaves a strict proof-script majority in each saved interval. Earlier, all retained paths add 7,100 lines and delete 256, giving 6,844; scripts/proofs/ adds 4,019 and deletes zero, giving 4,019. Other retained paths contribute a balance of 2,825. Later, all retained paths add 3,100 and delete 82, giving 3,018; proof paths add 2,166 and delete 13, giving 2,153. The other-path balance is 865. Thus 2 * 4,019 > 6,844 and 2 * 2,153 > 3,018. The fractions 4019/6844 and 2153/3018 are composition of signed retained line balances with positive denominators, not shares of unique surviving lines.\n\nThis changes the maintenance question from how much editing occurred to which path group accounts for the retained net line accounting. Recorded proof deletions are zero and 13, so within this projection they cannot cancel most proof additions. Replacement churn alone therefore does not account for that addition majority in the saved records. This is an accounting result, not a reconstruction of replacements or a claim that particular added lines survive. Inspect the scripts' distinct contracts and current endpoint footprint before judging their value or proposing consolidation. No consolidation is prescribed by these counts.\n\nContrary evidence: absolute proof additions fall from 4,019 to 2,166 and the proof balance falls from 4,019 to 2,153; the total retained balance also falls, from 6,844 to 3,018. The majority does not establish increasing absolute tooling volume, a growth rate, or a long-term trend. Other paths retain positive balances in both intervals. Counts cannot establish duplication, maintenance effort, waste, useful coverage, library behavior, runtime correctness, release health or causality.\n\nHierarchy: exactly the two named observed level-0 Git facts are direct inputs, raised once to level 1. Their raw facts and original git-history.v1 receipts are separately cited. The comparison preserves original observations, exclusion policy and retained time bounds, and derives its arithmetic from every commits[].changes[] entry, including mixed-path commits. Context syntheses are supporting citations, not additional parents or independent measurements. No supported further adjacent-level conclusion was identified, so no higher-level publication is added.\n\nObservation horizons: the earlier interval is cd8ea39302509dfe6e3bb3ffc960aaa485c7c081 exclusive through 1612330995054d7a0192044420fbe20ee16829f7 inclusive, with retained times 2026-12-29T04:09:23Z through 2026-12-31T12:10:26Z. The next begins at that same revision boundary exclusive and ends at 58b129185b08983f3e58f86bf0c8b75d3536ecdd inclusive, with retained times 2026-12-31T13:44:49Z through 2027-01-01T15:51:38Z. Revision intervals are contiguous and retained SHA sets disjoint. They have unequal windows and share a collector and repository history; distinct parents do not supply independent corroboration or normalized rates. Observation revisions identify saved source intervals, separately from this publication's commit; none identifies a deployed release or process.\n\nLimits: first-parent deltas count moves as delete/add, binary files as paths only, and exclude fact, evidence, checkpoint and task lineage proof files. Subtracting these retained edits does not restore excluded changes, identify full endpoint tree sizes, or prove that individual additions survived. Repeated edits, path moves and excluded contents remain relevant unknowns. The net balance is an accounting measure over the saved projection, not full-tree growth or all changes in a commit. Future collectors may count this task's validator; it cannot change the historical receipts or explain their deltas.\n\nBounded novelty at Build base 65160664f1bebfdcb06e02273d14c62b0eff99f6: the three cited neighboring bodies and a literal deletion-adjusted/retained-balance/net-line search over synthesized facts were inspected. Addition-concentration computes gross addition shares; addition-distribution checks contributors and single-commit removal sensitivity; tooling-measurement-reconciliation requires an identity join before combining Git and architecture signals. None of those bodies establishes this deletion-adjusted subtraction result. This publication adds a check on the replacement-churn explanation while preserving the need for endpoint and semantic inspection. Novelty is a bounded editorial judgment, not exhaustive semantic assurance.\n\nOnly saved sanitized records from this repository are used. Original observations, receipts, checkpoints and existing syntheses remain intact. No Go runtime/API, collector, automation, Canvas, architecture-policy or prevention-rule change is made, and no fresh evidence or follow-up assignment is claimed. The committed static evidence validator checks identity, adjacent lineage, separate citations, original raw/receipt agreement and independently recomputed balances; the existing shared validator checks fact.v2 format. Editorial review still owns novelty and interpretation. Ordinary native quality owns lint, all repository tests and necessary service setup; no current quality or live graph-publication result is inferred from this finding."
+}
