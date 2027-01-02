@@ -26,6 +26,7 @@ and custom-sender requests.
 `F21` owns [F21-US1](F21-US1.md), shared guardian initialization under competing cold lookups.
 `F22` owns [F22-US1](F22-US1.md), authenticated cluster remoting admission.
 `F23` owns [F23-US1](F23-US1.md), inbound remoting codec-error isolation.
+`F24` owns [F24-US1](F24-US1.md), dead-letter logging budgets.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -83,6 +84,17 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F24/F24-US1 were allocated on 2027-01-02 after checking the checkout and
+available all-ref feature history. Only prior unallocated F24 mentions were
+found, with no F24/F25 allocation or removal in that bounded review.
+The feature is `background` and the story is `current`.
+`TestDeadLetterLogBudget` directly observes captured first-N payloads for
+limits one and three, excess suppression and restoration over two virtual-time
+periods using `testing/synctest` and locked log snapshots. This is inspected
+source, not an execution receipt. Nonpositive configuration, summary counts,
+filter/response/event interactions, concurrent traffic and exact wall-clock
+reset timing are not proved by this regression.
 
 F23/F23-US1 were allocated on 2027-01-02 after rechecking the inventory and
 available all-ref feature history; no F23/F24 allocation or removal was found

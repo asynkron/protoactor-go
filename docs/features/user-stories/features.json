@@ -2416,6 +2416,102 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F24",
+      "document": "docs/features/dead-letter-log-budget.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers can inspect the first configured number of eligible undeliverable payloads, including the final permitted message, while excess payload logs are suppressed until reset.",
+        "current_limitations": "The mapped regression covers positive limits one and three across two virtual-time periods. Nonpositive configuration, summary counts, filtering/event/response interactions and concurrent traffic are not proved by it. Logger output depends on its handler and level; exact wall-clock reopening is not guaranteed.",
+        "entry_points": [
+          "actor-runtime:go:WithDeadLetterThrottleCount:WithDeadLetterThrottleCount",
+          "actor-runtime:go:WithDeadLetterThrottleInterval:WithDeadLetterThrottleInterval",
+          "actor-runtime:go:WithDeadLetterRequestLogging:WithDeadLetterRequestLogging",
+          "actor-runtime:go:RootContext.Send:RootContext.Send"
+        ],
+        "failure_behavior": "Excess payload logs are dropped, not buffered or replayed. Logging filters and throttling do not suppress event publication or the earlier DeadLetterResponse attempt to a sender. Missing targets do not receive the original messages.",
+        "recovery": "After the asynchronous reset, later eligible events regain the configured budget. There is no exact wall-clock reopening guarantee; a separate throttled-count summary can be emitted outside the payload budget.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "actor/deadletter.go",
+          "actor/throttler.go",
+          "actor/config.go",
+          "actor/config_opts.go",
+          "actor/actor_system.go",
+          "actor/root_context.go"
+        ],
+        "principal_states": [
+          "Positive count and interval configured",
+          "First eligible event starts reset timer",
+          "Open and final Closing events logged",
+          "Closed events suppressed",
+          "Asynchronous reset renews budget"
+        ],
+        "outcome_signals": [
+          "Limit one captures only the first payload of a five-message burst.",
+          "Limit three captures exactly the first, second and third payloads.",
+          "A second burst after reset captures the same first-N payloads."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F24-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F24-US1",
+          "title": "Observe the full dead-letter logging budget",
+          "role": "actor application developer",
+          "action": "Send more than the configured dead-letter count of eligible messages to a missing local PID.",
+          "benefit": "Inspect the full permitted sample of undeliverable payloads while excess payload logs are suppressed until reset.",
+          "status": "current",
+          "preconditions": [
+            "An ActorSystem uses a positive count and interval, defaulting to three and one second.",
+            "The logger records Info-level output and payloads are eligible for dead-letter logging."
+          ],
+          "flow": [
+            "Configure the ActorSystem using WithDeadLetterThrottleCount and WithDeadLetterThrottleInterval, or use their defaults.",
+            "Send a burst larger than the count through RootContext.Send to a missing local PID.",
+            "Observe the first N payload logs, including the Nth message, with excess payload logs suppressed.",
+            "After the asynchronous reset completes, send another burst and observe the renewed first-N budget."
+          ],
+          "variants": [
+            "Count one logs the first payload; count three logs the first, second and third.",
+            "WithDeadLetterRequestLogging(false) filters events with a sender; IgnoreDeadLetterLogging payloads also bypass logging and the budget. These interactions are source-reviewed only."
+          ],
+          "expected_outcome": "Exactly the first N eligible payloads are logged per budget, including the final permitted message; the budget is available again after reset and is shared across target PIDs in the ActorSystem.",
+          "failure_behavior": "Excess payload logs are dropped, not buffered or replayed. Logging filters and throttling do not suppress event publication or the earlier DeadLetterResponse attempt to a sender. Missing targets do not receive the original messages.",
+          "recovery": "After the asynchronous reset, later eligible events regain the configured budget. There is no exact wall-clock reopening guarantee; a separate throttled-count summary can be emitted outside the payload budget.",
+          "entry_point_refs": [
+            "actor-runtime:go:WithDeadLetterThrottleCount:WithDeadLetterThrottleCount",
+            "actor-runtime:go:WithDeadLetterThrottleInterval:WithDeadLetterThrottleInterval",
+            "actor-runtime:go:WithDeadLetterRequestLogging:WithDeadLetterRequestLogging",
+            "actor-runtime:go:RootContext.Send:RootContext.Send"
+          ],
+          "source_anchors": [
+            "actor/deadletter.go",
+            "actor/throttler.go",
+            "actor/config.go",
+            "actor/config_opts.go",
+            "actor/actor_system.go",
+            "actor/root_context.go"
+          ],
+          "test_references": [
+            {
+              "path": "actor/deadletter_test.go",
+              "framework": "go",
+              "name": "TestDeadLetterLogBudget",
+              "evidence_type": "direct",
+              "supports": "Captures actual message log fields for five literal payloads sent to a missing local PID; asserts first-N expectations at limits one and three, excess suppression and restoration over two virtual-time periods with testing/synctest and locked recorder snapshots. Source inspected; no execution receipt claimed. Does not prove filtering, response/event interactions, summary counts, nonpositive configuration or concurrent traffic."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

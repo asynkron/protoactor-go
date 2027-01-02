@@ -1730,6 +1730,57 @@
         "path": "cluster/cluster.go",
         "symbol": "Cluster.StartClient"
       }
+    },
+    {
+      "id": "actor-runtime:go:WithDeadLetterThrottleCount:WithDeadLetterThrottleCount",
+      "protocol": "go",
+      "method": "WithDeadLetterThrottleCount",
+      "path": "WithDeadLetterThrottleCount",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/config_opts.go",
+        "symbol": "WithDeadLetterThrottleCount"
+      }
+    },
+    {
+      "id": "actor-runtime:go:WithDeadLetterThrottleInterval:WithDeadLetterThrottleInterval",
+      "protocol": "go",
+      "method": "WithDeadLetterThrottleInterval",
+      "path": "WithDeadLetterThrottleInterval",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/config_opts.go",
+        "symbol": "WithDeadLetterThrottleInterval"
+      }
+    },
+    {
+      "id": "actor-runtime:go:WithDeadLetterRequestLogging:WithDeadLetterRequestLogging",
+      "protocol": "go",
+      "method": "WithDeadLetterRequestLogging",
+      "path": "WithDeadLetterRequestLogging",
+      "profiles": [
+        "default"
+      ],
+      "owner": {
+        "kind": "slice",
+        "id": "actor-runtime"
+      },
+      "source": {
+        "path": "actor/config_opts.go",
+        "symbol": "WithDeadLetterRequestLogging"
+      }
     }
   ]
 }
