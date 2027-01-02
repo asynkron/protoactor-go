@@ -1,0 +1,82 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 14130,
+      "revision": "35f432887c64f8b934808d42f2cddb862063578c",
+      "finished_at": "2027-01-02T11:43:09.222778Z",
+      "duration_ms": 418741
+    },
+    "runs": [
+      {
+        "duration_ms": 420452,
+        "finished_at": "2027-01-02T18:12:29.723712Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14154,
+        "revision": "40aeb1f3f7003ed607a6add316f2c5be028c7d98",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 446337,
+        "finished_at": "2027-01-02T17:15:44.482613Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14151,
+        "revision": "65160664f1bebfdcb06e02273d14c62b0eff99f6",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 401714,
+        "finished_at": "2027-01-02T16:15:54.925246Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14149,
+        "revision": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 403861,
+        "finished_at": "2027-01-02T14:45:49.120246Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14141,
+        "revision": "d5bb7da9ce00417b5f452b1ae72ff57c015ca13d",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 409249,
+        "finished_at": "2027-01-02T13:37:21.593392Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14139,
+        "revision": "f71861ae39f79f6b017281dee3a40f8bde7b60c3",
+        "state": "pass"
+      }
+    ]
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+  "observed_at": "2027-01-02T19:22:51.134404985Z",
+  "query": {
+    "days": 3,
+    "deferred_runs": 0,
+    "has_more": false,
+    "limit": 50,
+    "pages": 2,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 55
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
