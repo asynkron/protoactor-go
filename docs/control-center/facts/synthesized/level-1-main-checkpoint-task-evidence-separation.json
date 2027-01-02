@@ -1,0 +1,58 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-main-checkpoint-task-evidence-separation",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Quality runs",
+  "title": "Main checkpoint continuity leaves the missing task evidence unresolved",
+  "summary": "The January 2 collection resumes from main run 14053 in the preceding collection and adds six main runs. This links the main observations, but does not show that previously omitted task run 14004 returned to the query. Across the two incremental cohorts, nine of ten distinct executions passed and one lacked quality evidence.",
+  "why": "When checking whether the missing task evidence was restored, a resumed main checkpoint cannot answer for that task. Keep the task query-presence question open alongside the positive main observations.",
+  "how": "Seek an explicit query-presence or recovery observation for task execution 14004. Preserve its earlier recorded failure separately from any later task result. For unavailable main run 14061, seek attributed execution evidence while retaining later same-revision pass 14062 as a separate observation. These checks are proposed only; none is queued.",
+  "derived_from": [
+    "quality-20270101t234542z",
+    "quality-20270102t061623z"
+  ],
+  "evidence": [
+    {"label": "Direct level-0 input; earlier collection", "path": "docs/control-center/facts/raw/quality/quality-20270101t234542z.json"},
+    {"label": "Original receipt; explicit missing task checkpoint", "path": "docs/control-center/evidence/quality/quality-20270101t234542z.json"},
+    {"label": "Direct level-0 input; later collection", "path": "docs/control-center/facts/raw/quality/quality-20270102t061623z.json"},
+    {"label": "Original receipt; resumed main boundary", "path": "docs/control-center/evidence/quality/quality-20270102t061623z.json"},
+    {"label": "Earlier failure omission; supporting context only", "path": "docs/control-center/facts/synthesized/level-1-quality-failed-task-query-omission.json"},
+    {"label": "Source-specific evidence selection; supporting context only", "path": "docs/control-center/facts/synthesized/level-1-quality-evidence-selection.json"},
+    {"label": "Later same-source pass after a classified failure; contrary context only", "path": "docs/control-center/facts/synthesized/level-1-classified-failure-later-same-source-pass.json"}
+  ],
+  "body": "The collection at 2027-01-01T23:45:42.844260068Z explicitly records checkpoint_recovery with missing_record_id 14004 and overlap_record_id 14003. Its retained_main_boundary is 14003, and its incremental data.runs are 14026, 14038, 14047 and 14053. The next collection, at 2027-01-02T06:16:23.963299194Z, uses 14053 as its retained_main_boundary. That boundary agrees with the earlier execution's revision, finish time and duration and contributes zero additional executions. Six later incremental rows are all main/main-evidence. This establishes continuity through a saved main execution, a narrower observation than restoration of missing task evidence.\n\nThe later receipt has no checkpoint_recovery field. That omission supplies no explicit recovery observation for 14004. Neither incremental cohort contains 14004; this bounded absence cannot establish its absence from every retained page or its current status. The earlier supporting failure-omission synthesis preserves its original classified task failure. The new consequence here is that subsequent main checkpoint continuity does not discharge that earlier task query-presence question. The earlier omission finding explains the loss of a negative task observation; evidence-selection concerns latest/last-pass lookup; the classified-failure comparison preserves a separate historical failure followed by a same-source pass. They are context, not direct inputs or independent corroboration. No further adjacent-level promotion is supported here.\n\nThe two disjoint incremental cohorts contain four and six executions: ten distinct rows, nine with quality_outcome passed and one with quality_evidence_unavailable. Execution states separately total nine pass and one fail. All ten are main/main-evidence with unknown parser status. Earlier boundary 14003 is outside this incremental union; later boundary 14053 is already inside it. Query total_count values 56 and 44 describe retained-query metadata, not twelve lost executions or incremental cohort sizes. Both queries specify days 3, limit 50 and has_more false; only the earlier receipt records pages 2 and deferred_runs 0. Complete retained pages do not establish complete history. The collections share one collector rather than independent controlled experiments.\n\nRun 14061 finished at 2027-01-02T00:25:06.453408Z with state fail and quality_evidence_unavailable. Run 14062 finished at 2027-01-02T00:36:32.573782Z on the same measured revision eadaf82ff94785abfe501fe2af3ad284cf08c9ad with state pass and outcome passed. The later pass is positive evidence for that execution; it neither retroactively classifies 14061 nor explains why quality evidence was unavailable. The same source and profile do not establish matching suites, configuration or environment. Neither main execution answers the missing task question.\n\nExactly the two named level-0 observations are direct parents promoted once to level 1. Receipt paths and the three existing syntheses are supporting citations. record_id identifies an execution, revision the measured source, finished_at execution completion, and observed_at collection time; population and profile describe the execution category, not a task ID. The comparison retains these distinctions. Both raw observations report parsed_runs 0 and failed_cases null, and both receipts have empty failure_signatures; these values give no test-level diagnosis or complete-suite claim. Unknowns include why 14004 was omitted, whether it later reappeared outside these receipts, its present status, why 14061 lacked evidence and suite/environment equivalence. No cause, runtime-health or present acceptance conclusion follows. Original observations, receipts, checkpoints and existing syntheses are preserved. This saved-evidence comparison changes no runtime, collector, API, automation or acceptance policy. Static proofs check publication structure and receipt fidelity; ordinary native quality owns current lint, tests and Consul setup.",
+  "comparison": {
+    "collections": [
+      {
+        "fact_id": "quality-20270101t234542z",
+        "observed_at": "2027-01-01T23:45:42.844260068Z",
+        "record_ids": [14026, 14038, 14047, 14053],
+        "query": {"checkpoint_recovery": {"missing_record_id": 14004, "overlap_record_id": 14003}, "days": 3, "deferred_runs": 0, "has_more": false, "limit": 50, "pages": 2, "timing_sample_bytes": 65536, "tool": "faktorial_workspace_read_context", "total_count": 56},
+        "retained_main_boundary": {"record_id": 14003, "revision": "1403cc3be190255334eb9f52784b782ccd450471", "finished_at": "2027-01-01T14:23:17.456669Z", "duration_ms": 641391}
+      },
+      {
+        "fact_id": "quality-20270102t061623z",
+        "observed_at": "2027-01-02T06:16:23.963299194Z",
+        "record_ids": [14061, 14062, 14070, 14075, 14079, 14092],
+        "query": {"days": 3, "has_more": false, "limit": 50, "timing_sample_bytes": 65536, "tool": "faktorial_workspace_read_context", "total_count": 44},
+        "retained_main_boundary": {"record_id": 14053, "revision": "763f91165aa12443263b934429d154178d6bb925", "finished_at": "2027-01-01T23:23:29.626468Z", "duration_ms": 569710}
+      }
+    ],
+    "boundary_accounting": {"repeated_execution_id": 14053, "additional_executions": 0, "excluded_earlier_boundary_id": 14003},
+    "union": {
+      "record_ids": [14026, 14038, 14047, 14053, 14061, 14062, 14070, 14075, 14079, 14092],
+      "run_count": 10,
+      "quality_outcomes": {"passed": 9, "quality_evidence_unavailable": 1},
+      "execution_states": {"pass": 9, "fail": 1},
+      "parser_statuses": {"unknown": 10},
+      "populations": {"main": 10},
+      "profiles": {"main-evidence": 10}
+    },
+    "same_revision_runs_by_finish": [
+      {"duration_ms": 217163, "finished_at": "2027-01-02T00:25:06.453408Z", "parser_status": "unknown", "population": "main", "profile": "main-evidence", "quality_outcome": "quality_evidence_unavailable", "record_id": 14061, "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad", "state": "fail"},
+      {"duration_ms": 625829, "finished_at": "2027-01-02T00:36:32.573782Z", "parser_status": "unknown", "population": "main", "profile": "main-evidence", "quality_outcome": "passed", "record_id": 14062, "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad", "state": "pass"}
+    ]
+  }
+}
