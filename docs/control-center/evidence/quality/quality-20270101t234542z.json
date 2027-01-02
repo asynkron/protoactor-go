@@ -1,0 +1,75 @@
+{
+  "data": {
+    "failure_signatures": [],
+    "retained_main_boundary": {
+      "record_id": 14003,
+      "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+      "finished_at": "2027-01-01T14:23:17.456669Z",
+      "duration_ms": 641391
+    },
+    "runs": [
+      {
+        "duration_ms": 569710,
+        "finished_at": "2027-01-01T23:23:29.626468Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14053,
+        "revision": "763f91165aa12443263b934429d154178d6bb925",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 607836,
+        "finished_at": "2027-01-01T21:44:33.23426Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14047,
+        "revision": "2e4ee904f8faf8a2df0e957852c80630214f77ba",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 557408,
+        "finished_at": "2027-01-01T20:06:47.773063Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14038,
+        "revision": "4d45f925bfb8951b04bfd0341662dc9f6b573d36",
+        "state": "pass"
+      },
+      {
+        "duration_ms": 542700,
+        "finished_at": "2027-01-01T18:29:52.917664Z",
+        "parser_status": "unknown",
+        "population": "main",
+        "profile": "main-evidence",
+        "quality_outcome": "passed",
+        "record_id": 14026,
+        "revision": "ad9d2f21e37105332c044798f65a6a2391535a28",
+        "state": "pass"
+      }
+    ]
+  },
+  "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+  "observed_at": "2027-01-01T23:45:42.844260068Z",
+  "query": {
+    "checkpoint_recovery": {
+      "missing_record_id": 14004,
+      "overlap_record_id": 14003
+    },
+    "days": 3,
+    "deferred_runs": 0,
+    "has_more": false,
+    "limit": 50,
+    "pages": 2,
+    "timing_sample_bytes": 65536,
+    "tool": "faktorial_workspace_read_context",
+    "total_count": 56
+  },
+  "schema_version": "quality.v1",
+  "source": "quality"
+}
