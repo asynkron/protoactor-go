@@ -1,0 +1,205 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-2-quality-cross-outcome-task-omissions",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 2,
+  "component": "Quality runs",
+  "title": "Task query absence preserves both saved passes and saved failures",
+  "summary": "January 1, 2027 collections explicitly omit saved task pass 13934 and saved task failure 14004 while recovering through older main passes. Across these opposite outcomes, query absence cannot decide which task evidence remains valid: both historical classifications must travel with their execution identities.",
+  "why": "When carrying task evidence into a later assessment, replacing saved history with an all-pass main query can lose either a positive task observation or an unresolved negative one. Preserve both before asking what evidence is still missing.",
+  "how": "Proposed only: reconcile query presence for executions 13934 and 14004 separately from their saved outcomes and measured revisions. Seek the failed execution's attributed failing phase and any later task result with suite and environment identity. Main overlap recovery answers neither task question.",
+  "derived_from": [
+    "level-1-quality-recent-task-query-omission",
+    "level-1-quality-failed-task-query-omission"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-recent-task-query-omission.json"
+    },
+    {
+      "label": "Direct level-1 input",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-failed-task-query-omission.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t030251z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t030251z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t093356z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t093356z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t160505z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t160505z.json"
+    },
+    {
+      "label": "Original level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270101t234542z.json"
+    },
+    {
+      "label": "Original saved receipt",
+      "path": "docs/control-center/evidence/quality/quality-20270101t234542z.json"
+    },
+    {
+      "label": "Closest prior interpretation; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-task-continuity-checkpoints.json"
+    },
+    {
+      "label": "Closest prior interpretation; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-evidence-continuity.json"
+    },
+    {
+      "label": "Closest prior interpretation; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-3-quality-population-diagnostic-selection.json"
+    }
+  ],
+  "body": "The direct parents describe opposite-outcome omissions on the same UTC day. Task/run-quality pass 13934 finished at 03:01:23.801178Z; the 03:02 collection saved it and the 09:33 collection explicitly named it missing, recovering through older main/main-evidence pass 13928. Task/run-quality failure 14004 finished at 14:38:59.582758Z; the 16:05 collection saved its real_verification_failure classification and the 23:45 collection explicitly named it missing, recovering through older main pass 14003. comparison preserves each measured revision, duration, finish time, collection time, population/profile and original classification separately.\n\nTogether these episodes make outcome preservation apply in both directions. The missing pass remains a historical positive observation; the missing failure remains a historical verification failure. Neither absence changes an execution into quality_evidence_unavailable. Recovered main history cannot retract the positive result, clear the negative result or establish present task acceptance. This cross-outcome observation does not identify an outcome-independent retention mechanism, selective bias, an omission rate or any cause of selection.\n\nContrary positive evidence is retained: both overlaps and every execution in the two later incremental cohorts are main/main-evidence passes. They support those main executions. Each later execution measures a different revision from the corresponding missing task execution, and each overlap predates that task execution. They supply no later task pass at either missing source. Population task is not a task ID; suite/configuration and environment equivalence are unknown.\n\nCompared with the named closest bodies at Build base f5c64226099d3433a518a92e5449d5cddeb6a9fb, task-continuity-checkpoints establishes recurrence among missing task passes; evidence-continuity joins a missing pass with retained unavailable-result chronology; population-diagnostic-selection combines pass omissions with a separate retained main failure. The direct failure-omission parent establishes the negative episode and cites the positive episode as context. This level-2 comparison makes their joint consequence explicit: continuity checks must carry both positive and negative saved task classifications, rather than treating omission as a reason to keep or discard either outcome class. Novelty is a bounded editorial judgment over these bodies, not a static-proof result.\n\nExactly the two level-1 omission facts are direct inputs. Original raw observations, receipts and prior higher-level interpretations are supporting citations, not extra parents or independent experiments. The episodes share collection infrastructure. Original facts, evidence receipts, collector checkpoints and existing syntheses remain intact; no further abstraction is justified here.\n\nBoth later queries specify days 3, limit 50 and has_more false. These are retained-query bounds, not guarantees of complete history or continued availability, even for these same-day finishes. Other rows may have expired; why either named task row disappeared remains unknown. Parser statuses are unknown, raw parsed_runs are zero, failed_cases is null and failure_signatures are empty. The pass's bounded timing sample is truncated; the failure's is available and untruncated; both contain zero completed timed or failed Go test events. These limits establish neither zero tests nor a failing test or failure phase.\n\nThe next checks are proposals, not executed or queued work. Failure details for 14004, omission causes and current task outcome remain unknown. This comparison changes no collector, API, runtime, automation, Canvas or acceptance policy. Static proofs check publication structure and saved evidence fidelity; native quality owns current lint, tests and service setup.",
+  "comparison": {
+    "episodes": [
+      {
+        "parent_id": "level-1-quality-recent-task-query-omission",
+        "fact_ids": [
+          "quality-20270101t030251z",
+          "quality-20270101t093356z"
+        ],
+        "first_observed_at": "2027-01-01T03:02:51.238676361Z",
+        "later_observed_at": "2027-01-01T09:33:56.733392696Z",
+        "recovery_query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 13934,
+            "overlap_record_id": 13928
+          },
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 46
+        },
+        "query_limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "missing_execution": {
+          "duration_ms": 1305334,
+          "finished_at": "2027-01-01T03:01:23.801178Z",
+          "parser_status": "unknown",
+          "population": "task",
+          "profile": "run-quality",
+          "quality_outcome": "passed",
+          "record_id": 13934,
+          "revision": "e3f307c5ef8efe263a9ab8899f10170a59837e42",
+          "state": "pass"
+        },
+        "overlap_execution": {
+          "duration_ms": 361963,
+          "finished_at": "2027-01-01T01:42:26.624603Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 13928,
+          "revision": "ec01cb0f72e42ae2ba6d4e4271e0969347992a7d",
+          "state": "pass"
+        },
+        "missing_query_presence": "explicitly_absent",
+        "later_record_ids": [
+          13936,
+          13942,
+          13947,
+          13951,
+          13957,
+          13961,
+          13970,
+          13976
+        ],
+        "later_same_revision_record_ids": [],
+        "earlier_task_timing_sample": {
+          "at_least_one_second": 0,
+          "available": true,
+          "failed_events": 0,
+          "longest": [],
+          "record_id": 13934,
+          "source_origin": "retained_native_task_log",
+          "timed_events": 0,
+          "truncated": true
+        }
+      },
+      {
+        "parent_id": "level-1-quality-failed-task-query-omission",
+        "fact_ids": [
+          "quality-20270101t160505z",
+          "quality-20270101t234542z"
+        ],
+        "first_observed_at": "2027-01-01T16:05:05.210601621Z",
+        "later_observed_at": "2027-01-01T23:45:42.844260068Z",
+        "recovery_query": {
+          "checkpoint_recovery": {
+            "missing_record_id": 14004,
+            "overlap_record_id": 14003
+          },
+          "days": 3,
+          "deferred_runs": 0,
+          "has_more": false,
+          "limit": 50,
+          "pages": 2,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 56
+        },
+        "query_limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap. The checkpoint row was absent. A matching earlier run links the retained rows. Other runs may have expired.",
+        "missing_execution": {
+          "duration_ms": 356589,
+          "finished_at": "2027-01-01T14:38:59.582758Z",
+          "parser_status": "unknown",
+          "population": "task",
+          "profile": "run-quality",
+          "quality_outcome": "real_verification_failure",
+          "record_id": 14004,
+          "revision": "88806f01d923682a38653f54498fee7f4909905a",
+          "state": "fail"
+        },
+        "overlap_execution": {
+          "duration_ms": 641391,
+          "finished_at": "2027-01-01T14:23:17.456669Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 14003,
+          "revision": "1403cc3be190255334eb9f52784b782ccd450471",
+          "state": "pass"
+        },
+        "missing_query_presence": "explicitly_absent",
+        "later_record_ids": [
+          14026,
+          14038,
+          14047,
+          14053
+        ],
+        "later_same_revision_record_ids": [],
+        "earlier_task_timing_sample": {
+          "at_least_one_second": 0,
+          "available": true,
+          "failed_events": 0,
+          "longest": [],
+          "record_id": 14004,
+          "source_origin": "retained_native_task_log",
+          "timed_events": 0,
+          "truncated": false
+        }
+      }
+    ]
+  }
+}
