@@ -1,0 +1,129 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-usage-route-composition",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "API usage",
+  "title": "Fewer total requests coexist with more canvas requests",
+  "summary": "The saved December 26 and 27 usage windows contain 10183 then 5185 Faktorial API requests. Task-detail lookups account for 4900 of the 4998 fewer requests, while canvas requests rise from 1 to 10. The aggregate decrease therefore does not describe every feature's request count; these unequal partial days do not establish comparable activity rates.",
+  "why": "Inspect route composition before interpreting a lower aggregate as declining activity across features. A large change in repeated task lookups can obscure increased requests elsewhere without identifying people, successful outcomes or the reason for either change.",
+  "how": "Recompute totals and groups from the cited original receipts, keeping canvas operations separate from background context checks. To assess a change in activity rate or adoption, first align collection windows and obtain caller and workload identities; the saved counts alone cannot settle that question.",
+  "derived_from": [
+    "usage-20261226t063154z",
+    "usage-20261227t030752z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation: usage-20261226t063154z",
+      "path": "docs/control-center/facts/raw/usage/usage-20261226t063154z.json"
+    },
+    {
+      "label": "Original route counts and independent reliability sample: usage-20261226t063154z",
+      "path": "docs/control-center/evidence/usage/usage-20261226t063154z.json"
+    },
+    {
+      "label": "Direct level-0 observation: usage-20261227t030752z",
+      "path": "docs/control-center/facts/raw/usage/usage-20261227t030752z.json"
+    },
+    {
+      "label": "Original route counts and independent reliability sample: usage-20261227t030752z",
+      "path": "docs/control-center/evidence/usage/usage-20261227t030752z.json"
+    },
+    {
+      "label": "Closest existing comparison; supporting context, not a direct parent",
+      "path": "docs/control-center/facts/synthesized/level-1-api-usage-inference-limits.json"
+    }
+  ],
+  "comparison": {
+    "observations": [
+      {
+        "fact_id": "usage-20261226t063154z",
+        "receipt": "docs/control-center/evidence/usage/usage-20261226t063154z.json",
+        "observed_at": "2026-12-26T06:31:54.366126773Z",
+        "query": {
+          "days": 1,
+          "limit": 50,
+          "requested_from": "2026-12-26T00:00:00Z",
+          "requested_to": "2026-12-26T06:31:54.366126773Z",
+          "tool": "get_api_usage"
+        },
+        "limitations": "Requests include automation and diagnostics. Counts do not measure unique users. Retained reliability has independent coverage.",
+        "requests": 10183,
+        "task_detail_requests": 9836,
+        "remaining_requests": 347,
+        "groups": {
+          "task and execution APIs": 10105,
+          "other": 44,
+          "code intelligence": 24,
+          "diagnostics": 9,
+          "canvas operations": 1
+        },
+        "reliability": {
+          "conflicting_span_count": 0,
+          "coverage": "partial",
+          "error_count": 0,
+          "identified_span_count": 183,
+          "measured_count": 183,
+          "missing_span_count": 0,
+          "observed_from": "2026-12-26T06:25:43.487340996Z",
+          "observed_revisions": [
+            "68384ce46f3a33ebf2f63521e07b132fbb019e06"
+          ],
+          "observed_to": "2026-12-26T06:31:53.632958976Z",
+          "sampling_state": "unknown",
+          "selected_span_count": 183,
+          "state": "non_comparable",
+          "truncated": true
+        }
+      },
+      {
+        "fact_id": "usage-20261227t030752z",
+        "receipt": "docs/control-center/evidence/usage/usage-20261227t030752z.json",
+        "observed_at": "2026-12-27T03:07:52.186043324Z",
+        "query": {
+          "days": 1,
+          "limit": 50,
+          "requested_from": "2026-12-27T00:00:00Z",
+          "requested_to": "2026-12-27T03:07:52.186043324Z",
+          "tool": "get_api_usage"
+        },
+        "limitations": "Requests include automation and diagnostics. Counts do not measure unique users. Retained reliability has independent coverage.",
+        "requests": 5185,
+        "task_detail_requests": 4936,
+        "remaining_requests": 249,
+        "groups": {
+          "task and execution APIs": 5109,
+          "code intelligence": 25,
+          "other": 29,
+          "diagnostics": 10,
+          "canvas operations": 10,
+          "background context checks": 2
+        },
+        "reliability": {
+          "conflicting_span_count": 0,
+          "coverage": "partial",
+          "error_count": 1,
+          "identified_span_count": 167,
+          "measured_count": 167,
+          "missing_span_count": 0,
+          "observed_from": "2026-12-27T03:01:49.525157191Z",
+          "observed_revisions": [
+            "0758136827cb5b38f4d80dd205d60b053e7579e4"
+          ],
+          "observed_to": "2026-12-27T03:07:49.649633312Z",
+          "sampling_state": "unknown",
+          "selected_span_count": 167,
+          "state": "non_comparable",
+          "truncated": true
+        }
+      }
+    ],
+    "request_decrease": 4998,
+    "task_detail_decrease": 4900,
+    "remaining_decrease": 98,
+    "canvas_increase": 9,
+    "background_context_check_increase": 2
+  },
+  "body": "Decision: inspect route composition before describing this aggregate request decrease as declining activity across features. GET /api/tasks/{issue_ref} falls from 9836 to 4936 requests, a decrease of 4900 within the overall decrease of 4998. All remaining routes together fall from 347 to 249, a decrease of 98. Canvas operations move in the opposite direction, from 1 to 10 requests. This establishes a difference in the composition of saved counts, not its cause or a comparable activity rate.\n\nRecomputation includes every original route row, including withheld identities, and both receipts report omitted=0. The comparison object retains each receipt's summed groups and total, task-detail and remaining counts, collection query, observation time, limitations and separate reliability evidence. The later canvas group comprises 5 canvas reads, 3 element reads and 2 canvas-list reads. The 2 POST context-check requests belong to background context checks and are not added to the canvas group. The earlier canvas count is one element read. More canvas requests need not mean more people or successful canvas outcomes; these are saved API request counts.\n\nThe requested windows run from 2026-12-26T00:00:00Z to 2026-12-26T06:31:54.366126773Z and from 2026-12-27T00:00:00Z to 2026-12-27T03:07:52.186043324Z. They are unequal partial days, not full days or matched workloads. Both include automation and diagnostics without unique-user counts. Route groups describe API functions, not caller identities: task-detail calls cannot all be classified as automation, and canvas reads cannot all be classified as human engagement. No declining or increasing adoption trend, daily rate, automation share or causal explanation follows.\n\nReliability is a separate population. The receipts retain 0 errors among 183 measured requests and 1 among 167, with independently bounded observation times and different observed revisions preserved in comparison.observations. Both report partial coverage, unknown sampling, truncation and non_comparable state. Daily usage totals cannot serve as reliability denominators, and the later single error has no retained route attribution. It cannot establish a regression or be attributed to canvas. These historical process revisions do not establish the running process, current protoactor-go health, application workload or release readiness.\n\nHierarchy and provenance: exactly usage-20261226t063154z and usage-20261227t030752z are direct level-0 parents of this level-1 comparison. Their original receipts support the arithmetic; the existing inference-limits synthesis is context only. The observations concern the saved asynkron/protoactor-go project's Faktorial API usage, not a measured actor application workload. They are distinct collections through the same collector, not independent instrumentation or controlled experiments.\n\nBounded novelty: Investigation inspected 91 synthesis titles/summaries, and Build found no synthesis reference to the December 27 usage input at task base eb5b2ca85bcfe417b91f5ef5a56876a5680951cd. The closest inference-limits body addresses December 25/26 adoption and reliability limits. This comparison adds the December 26/27 decision to inspect route composition when a lower total coexists with increased canvas counts. It shares the December 26 source with that context and supplies no independent corroboration. Semantic novelty remains an editorial judgment; no further abstraction is forced without another distinct conclusion.\n\nNext check, proposed only: compare matched windows with caller classification and workload identities before interpreting feature activity or adoption; obtain population-aligned sampling and route-attributed errors before assessing reliability. No fresh collection, collector change, follow-up task or Canvas edit is performed. Original facts, receipts and checkpoints remain intact. The committed static proof checks lineage, citation resolution and receipt arithmetic, not semantic novelty or live graph ingestion. Its own tooling files may enter later inventories and cannot explain these historical counts. Native quality owns lint, full tests and required service setup."
+}
