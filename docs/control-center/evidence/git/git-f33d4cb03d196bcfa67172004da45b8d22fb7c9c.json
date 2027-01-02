@@ -1,0 +1,302 @@
+{
+  "schema_version": "git-history.v1",
+  "base_exclusive": "58b129185b08983f3e58f86bf0c8b75d3536ecdd",
+  "through_inclusive": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+  "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+  "commits": [
+    {
+      "sha": "ad9d2f21e37105332c044798f65a6a2391535a28",
+      "committed_at": "2027-01-01T18:13:12Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk815/check_fact_synthesis.py",
+          "added": 109,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "4d45f925bfb8951b04bfd0341662dc9f6b573d36",
+      "committed_at": "2027-01-01T19:52:50Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk821/check_synthesis_evidence.py",
+          "added": 194,
+          "deleted": 0
+        },
+        {
+          "path": "scripts/proofs/fk821/originals.json",
+          "added": 1186,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "2e4ee904f8faf8a2df0e957852c80630214f77ba",
+      "committed_at": "2027-01-01T21:30:04Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk825/check_synthesis_evidence.py",
+          "added": 185,
+          "deleted": 0
+        },
+        {
+          "path": "scripts/proofs/fk825/originals.json",
+          "added": 1366,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "763f91165aa12443263b934429d154178d6bb925",
+      "committed_at": "2027-01-01T23:10:35Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk827/check_synthesis_evidence.py",
+          "added": 172,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "59a42d83875ef5b69bf434443691f219692f89da",
+      "committed_at": "2027-01-02T01:02:24Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk832/check_synthesis_evidence.py",
+          "added": 134,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "d7b0a27f941c2565b6f888328629fe1d008b8dc9",
+      "committed_at": "2027-01-02T02:32:14Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 7,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 40,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/remoting-codec-isolation.md",
+          "added": 79,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F23-US1.md",
+          "added": 55,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 14,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 96,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "f5c64226099d3433a518a92e5449d5cddeb6a9fb",
+      "committed_at": "2027-01-02T03:14:13Z",
+      "changes": [
+        {
+          "path": "examples/actor.testkit/actor_testkit_example_test.go",
+          "added": 0,
+          "deleted": 28
+        },
+        {
+          "path": "scripts/proofs/fk837/check_synthesis_evidence.py",
+          "added": 126,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "7d8b54a96b1fb0d751592cfc5f94cb688c3a2735",
+      "committed_at": "2027-01-02T04:41:50Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk843/check_synthesis_evidence.py",
+          "added": 119,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "eb5b2ca85bcfe417b91f5ef5a56876a5680951cd",
+      "committed_at": "2027-01-02T04:55:58Z",
+      "changes": [
+        {
+          "path": "examples/actor-receive-timeout/readme.md",
+          "added": 15,
+          "deleted": 14
+        }
+      ]
+    },
+    {
+      "sha": "c45aaaba1d3520a0724814005f611ba3985e4aef",
+      "committed_at": "2027-01-02T06:10:00Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk846/check_synthesis_evidence.py",
+          "added": 101,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "33b70d0a7c3959a04cb4fc1527de7d48fb57dc55",
+      "committed_at": "2027-01-02T06:26:41Z",
+      "changes": [
+        {
+          "path": "ROADMAP.md",
+          "added": 30,
+          "deleted": 3
+        }
+      ]
+    },
+    {
+      "sha": "6a3e1710f7fc9761b9ad316ddccfc17f527868a8",
+      "committed_at": "2027-01-02T07:45:15Z",
+      "changes": [
+        {
+          "path": "actor/deadletter.go",
+          "added": 4,
+          "deleted": 3
+        },
+        {
+          "path": "actor/deadletter_test.go",
+          "added": 58,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/README.md",
+          "added": 2,
+          "deleted": 0
+        },
+        {
+          "path": "docs/rules/throttle-closing-event.md",
+          "added": 12,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "38252b8a7ae14d7f72e04e562464e28e4f87f2ce",
+      "committed_at": "2027-01-02T08:01:25Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk852/check_fact_synthesis.py",
+          "added": 108,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "192d557cffc1b0063511926b671555972b161bb8",
+      "committed_at": "2027-01-02T10:00:31Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk856/check_fact_synthesis.py",
+          "added": 96,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "7548835f2a2a2c99daf5db5cf846f3958e551289",
+      "committed_at": "2027-01-02T11:01:41Z",
+      "changes": [
+        {
+          "path": "docs/features/README.md",
+          "added": 8,
+          "deleted": 1
+        },
+        {
+          "path": "docs/features/backend-entry-points.json",
+          "added": 51,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/dead-letter-log-budget.md",
+          "added": 83,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/features.json",
+          "added": 43,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/F24-US1.md",
+          "added": 57,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/README.md",
+          "added": 12,
+          "deleted": 0
+        },
+        {
+          "path": "docs/features/user-stories/features.json",
+          "added": 96,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "35f432887c64f8b934808d42f2cddb862063578c",
+      "committed_at": "2027-01-02T11:32:25Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk861/check_fact_synthesis.py",
+          "added": 132,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "9928520713b60c75a8eca36e1fa6ac0aeead2883",
+      "committed_at": "2027-01-02T13:05:53Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk863/check_synthesis_evidence.py",
+          "added": 140,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "d5bb7da9ce00417b5f452b1ae72ff57c015ca13d",
+      "committed_at": "2027-01-02T14:35:23Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk867/check_synthesis_evidence.py",
+          "added": 141,
+          "deleted": 0
+        }
+      ]
+    },
+    {
+      "sha": "f33d4cb03d196bcfa67172004da45b8d22fb7c9c",
+      "committed_at": "2027-01-02T16:05:16Z",
+      "changes": [
+        {
+          "path": "scripts/proofs/fk871/check_synthesis_evidence.py",
+          "added": 153,
+          "deleted": 0
+        }
+      ]
+    }
+  ]
+}
