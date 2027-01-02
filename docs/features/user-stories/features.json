@@ -2320,6 +2320,102 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F23",
+      "document": "docs/features/remoting-codec-isolation.md",
+      "capability": {
+        "classification": "background",
+        "product_role": "customer_outcome",
+        "customer_outcome": "Actor application developers retain valid later message delivery when an unrelated inbound payload cannot be decoded or converted from its root wire representation.",
+        "current_limitations": "No arbitrary serializer-panic recovery or reliable-delivery guarantee. The mapped tests call the reader synchronously without a network or actor mailbox; transport continuation, live peer behavior and cross-language interoperability are not established by this evidence.",
+        "entry_points": [
+          "remoting:grpc:Receive:/remote.Remoting/Receive"
+        ],
+        "failure_behavior": "Returned decode or root-conversion errors are logged with type, serializer ID, target and error; the failed envelope is not delivered. Malformed references still return an error and Receive terminates the stream. Authentication, handshake, member blocking, batch-count and protected-message checks remain enforced.",
+        "recovery": "Later valid envelopes continue without reconnecting solely for a returned codec error. The failed envelope is not retried or acknowledged; applications own any retry and idempotency policy.",
+        "roles": [
+          "actor application developer"
+        ],
+        "runtime_owners": [
+          "remote/endpoint_reader.go",
+          "remote/server.go",
+          "remote/remote_grpc.pb.go",
+          "remote/serializer.go",
+          "remote/proto_serializer.go",
+          "remote/json_serializer.go"
+        ],
+        "principal_states": [
+          "Admitted peer stream after handshake",
+          "Batch references validated per envelope",
+          "Returned codec/root-conversion failure skipped",
+          "Later valid envelopes delivered"
+        ],
+        "outcome_signals": [
+          "Exactly the valid before/after messages reach the receiving process in order.",
+          "The later valid message retains its trace header.",
+          "Malformed reference cases return errors and deliver nothing."
+        ],
+        "background_component_relations": [],
+        "supports_feature_ids": []
+      },
+      "user_story_documents": [
+        "docs/features/user-stories/F23-US1.md"
+      ],
+      "user_stories": [
+        {
+          "id": "F23-US1",
+          "title": "Keep valid deliveries after an inbound codec failure",
+          "role": "actor application developer",
+          "action": "Receive valid messages sharing a batch with a payload whose decoding or root conversion returns an error.",
+          "benefit": "Continue valid message delivery in order without losing later metadata because of the unrelated payload.",
+          "status": "current",
+          "preconditions": [
+            "Remoting is started, stream admission succeeds and the peer handshake is complete.",
+            "Valid envelopes address a receiving process and use supported codecs; malformed references remain outside the isolation contract."
+          ],
+          "flow": [
+            "Start remoting and establish an admitted Receive stream with a completed peer handshake.",
+            "Receive a batch containing valid envelopes around an envelope whose decoder or root conversion returns an error.",
+            "Validate each envelope's table references before decoding; log and skip the returned codec/root-conversion failure.",
+            "Deliver the valid earlier and later messages in batch order with later application metadata preserved."
+          ],
+          "variants": [
+            "Invalid protobuf, unknown protobuf type, invalid JSON and invalid serializer ID return decode errors.",
+            "A decoded RootSerialized value can return an error from its root conversion."
+          ],
+          "expected_outcome": "Only the failed envelope is skipped; valid earlier and later messages reach the receiving process in order and the later header is preserved.",
+          "failure_behavior": "Returned decode or root-conversion errors are logged with type, serializer ID, target and error; the failed envelope is not delivered. Malformed references still return an error and Receive terminates the stream. Authentication, handshake, member blocking, batch-count and protected-message checks remain enforced.",
+          "recovery": "Later valid envelopes continue without reconnecting solely for a returned codec error. The failed envelope is not retried or acknowledged; applications own any retry and idempotency policy.",
+          "entry_point_refs": [
+            "remoting:grpc:Receive:/remote.Remoting/Receive"
+          ],
+          "source_anchors": [
+            "remote/endpoint_reader.go",
+            "remote/server.go",
+            "remote/remote_grpc.pb.go",
+            "remote/serializer.go",
+            "remote/proto_serializer.go",
+            "remote/json_serializer.go"
+          ],
+          "test_references": [
+            {
+              "path": "remote/endpoint_reader_batch_test.go",
+              "framework": "go",
+              "name": "TestEndpointReaderContinuesAfterCodecFailure",
+              "evidence_type": "direct",
+              "supports": "Records only the valid before/after process deliveries in order and the later trace header across invalid protobuf, unknown protobuf type, invalid JSON, invalid serializer ID and root conversion failure. Source inspected; no execution receipt claimed."
+            },
+            {
+              "path": "remote/endpoint_reader_batch_test.go",
+              "framework": "go",
+              "name": "TestEndpointReaderRejectsInvalidBatchReferences",
+              "evidence_type": "technical",
+              "supports": "Rejects nil batches/envelopes and invalid target, type and sender references with errors and no process delivery. Supports the strict reference boundary, not network stream termination or a mixed codec-error/invalid-reference sequence. Source inspected; no execution receipt claimed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

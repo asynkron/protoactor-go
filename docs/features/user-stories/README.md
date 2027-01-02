@@ -25,6 +25,7 @@ and custom-sender requests.
 `F20` owns [F20-US1](F20-US1.md), Future completion publication before synchronous pipe delivery.
 `F21` owns [F21-US1](F21-US1.md), shared guardian initialization under competing cold lookups.
 `F22` owns [F22-US1](F22-US1.md), authenticated cluster remoting admission.
+`F23` owns [F23-US1](F23-US1.md), inbound remoting codec-error isolation.
 Feature IDs use `F` followed by a positive integer.
 Story IDs belong to their feature and use a positive `US` suffix.
 
@@ -82,6 +83,19 @@ separate. A passing manifest validator cannot promote any of these evidence
 claims.
 
 ## Classification and evidence
+
+F23/F23-US1 were allocated on 2027-01-02 after rechecking the inventory and
+available all-ref feature history; no F23/F24 allocation or removal was found
+in that bounded review. The feature is `background` and the story is `current`.
+`TestEndpointReaderContinuesAfterCodecFailure` directly observes valid
+before/after process deliveries, order and the later header across five
+returned decode/root-conversion failures. The synchronous receiving process
+needs no sleeps or timing assumptions.
+`TestEndpointReaderRejectsInvalidBatchReferences` technically supports strict
+reference rejection with no delivery. These are inspected sources, not
+execution receipts. Network stream continuation/termination, a codec failure
+followed by an invalid reference, arbitrary serializer panics and live
+cross-language behavior have no mapped execution evidence here.
 
 F22/F22-US1 were allocated on 2027-01-01 after rechecking the current inventory
 and available all-ref feature history; no F22 allocation or removal was found

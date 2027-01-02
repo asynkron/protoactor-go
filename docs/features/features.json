@@ -721,6 +721,46 @@
         "remoting:go:Remote.Start:Remote.Start",
         "remoting:grpc:Receive:/remote.Remoting/Receive"
       ]
+    },
+    {
+      "name": "Inbound remoting codec-error isolation",
+      "description": "Skip one incoming envelope when decoding or root conversion returns an error so valid later messages retain delivery order and metadata; preserve strict malformed-reference rejection.",
+      "document": "docs/features/remoting-codec-isolation.md",
+      "reviewed_against_source": "2027-01-02",
+      "route_scope": "Bidirectional gRPC Receive stream; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "remote/endpoint_reader.go",
+          "description": "Receive enforces stream admission and handshake; handleMessageBatch validates references, skips returned decode/root-conversion errors and preserves later delivery order and metadata."
+        },
+        {
+          "path": "remote/server.go",
+          "description": "Remote.Start registers the endpoint reader as the Remoting gRPC service."
+        },
+        {
+          "path": "remote/remote_grpc.pb.go",
+          "description": "Declares the bidirectional /remote.Remoting/Receive stream and its server registration."
+        },
+        {
+          "path": "remote/serializer.go",
+          "description": "Dispatches inbound decoding by transmitted serializer ID and returns errors for invalid IDs."
+        },
+        {
+          "path": "remote/proto_serializer.go",
+          "description": "Reports malformed protobuf and unknown protobuf types as decode errors."
+        },
+        {
+          "path": "remote/json_serializer.go",
+          "description": "Decodes registered protobuf JSON and preserves unknown JSON types as JSONMessage."
+        }
+      ],
+      "slice_refs": [
+        "remoting"
+      ],
+      "entry_point_refs": [
+        "remoting:grpc:Receive:/remote.Remoting/Receive"
+      ]
     }
   ]
 }
