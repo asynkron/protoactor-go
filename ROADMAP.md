@@ -1,6 +1,6 @@
 # Project roadmap
 
-Updated 2027-01-01. This is a dated view of existing Proto.Actor Go work,
+Updated 2027-01-02. This is a dated view of existing Proto.Actor Go work,
 not a delivery schedule. The baseline task states were refreshed through this project's
 Faktorial `get_task` API on 2026-12-24. Historical merge and quality claims below
 retain their dated receipt provenance; live linked PR provider status was not
@@ -13,9 +13,10 @@ fk516 and gh1250's owning task states. The Dec 30 correction refreshes only fk66
 fk669, fk649, fk650, fk671 and fk655. The Dec 31 correction refreshes those
 local owners plus fk724 and fk726. The Jan 1 correction refreshes fk724, fk726,
 fk669, fk649, fk650, fk671 and fk655, and adds the unresolved fk772 owner;
-other entries retain their dates.
+the Jan 2 correction refreshes fk772, fk649 and fk655 and adds the separate
+unresolved fk840 incident. Other entries retain their dates.
 
-## Now — 2027-01-01
+## Now — 2027-01-02
 
 **Proposed focus: actor lifetime and testing.** The saved Product Info
 [canvas](https://protoactor-go.faktorial.ai/projects/protoactor-go/canvases/4c30db76-0156-4284-af79-91098fbd9f50)
@@ -25,6 +26,32 @@ Its Phase 1 sheet also covers event assertions,
 reply metadata and actor-aware analysis. This is a proposed sequence: dates and
 owners remain open in the saved proposal. The dated corrections below record
 completed individual owners without establishing phase completion.
+
+**Local-work status correction — 2027-01-02.** Owning Faktorial `get_task`
+reads on Jan 2 at approximately 06:06 UTC supersede only the Jan 1 classification
+of fk772 as unresolved and refresh the following local-work snapshot:
+
+- [Credential rotation (fk772)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk772)
+  is closed/done, record updated 2027-01-01 11:59:21 UTC. Its retained comment
+  requests operator action without confirming completion; closure does not
+  establish credential rotation or verified remediation.
+- [Separate credential incident (fk840)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk840)
+  remains open in Investigate awaiting operator confirmation of rotation or
+  revocation and secure replacement after the Jan 2 exposure. This separate
+  incident does not reopen fk772 or establish remediation of the earlier incident.
+- [Project-health collection (fk649)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk649)
+  remains open in Build, waiting for retry because unrelated checkout edits
+  are preserved. This lifecycle record does not establish fresh collection results.
+- [Host storage (fk655)](https://protoactor-go.faktorial.ai/projects/protoactor-go/tasks/fk655)
+  remains open awaiting operator-approved C: cleanup. Its retained Dec 29
+  low-space finding does not establish current free space or a disk-caused failure.
+
+Product Info remains at revision 59, version
+`2b0f3d24-32ca-44be-8109-11f612f9c6ea`, confirmed on Jan 2; its overview,
+Phase 1 proposal and Dec 25 cancellation deferral are unchanged. This correction
+adds no Now/Next commitment or phase completion and makes no current provider,
+release, quality or host-health claim. The Jan 1 snapshot and older corrections
+remain below as dated history.
 
 **Local-work status correction — 2027-01-01.** Owning Faktorial `get_task`
 reads on Jan 1 at approximately 05:35 UTC supersede the Dec 31 unresolved
