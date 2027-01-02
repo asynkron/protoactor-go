@@ -1,0 +1,263 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-quality-revision-rollup-hidden-outcomes",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Quality runs",
+  "title": "Every revision can end in a pass while execution outcomes remain missing",
+  "summary": "The two January 2, 2027 collections contain 12 distinct main quality executions at 10 revisions. The latest retained execution at every revision passed, yet two earlier executions still lack quality outcomes. A revision-only latest-result list would show ten passes and omit both unresolved executions.",
+  "why": "A reviewer reconciling missing outcomes cannot use the number of revisions whose latest result is unavailable as the backlog: here that number is zero while two execution outcomes remain unavailable. Count and address the historical executions separately from the latest revision results.",
+  "how": "Keep the ten revision rows for latest-result selection and a separate list of unavailable execution IDs, 14061 and 14108. Both already have later same-source passes in their own saved collection, so another run is unnecessary merely to establish that a later pass exists. To answer what happened in those earlier executions, seek their attributed outcome evidence; a new pass would answer a different execution question.",
+  "derived_from": [
+    "quality-20270102t061623z",
+    "quality-20270102t124825z"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270102t061623z.json"
+    },
+    {
+      "label": "Original saved receipt; supporting evidence",
+      "path": "docs/control-center/evidence/quality/quality-20270102t061623z.json"
+    },
+    {
+      "label": "Direct level-0 observation",
+      "path": "docs/control-center/facts/raw/quality/quality-20270102t124825z.json"
+    },
+    {
+      "label": "Original saved receipt; supporting evidence",
+      "path": "docs/control-center/evidence/quality/quality-20270102t124825z.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-main-quality-stability.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-quality-evidence-selection.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-classified-failure-later-same-source-pass.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-2-quality-diagnostic-selection.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-2-later-pass-earlier-evidence-questions.json"
+    },
+    {
+      "label": "Bounded novelty context; not direct lineage",
+      "path": "docs/control-center/facts/synthesized/level-1-main-checkpoint-task-evidence-separation.json"
+    }
+  ],
+  "body": "Across quality-20270102t061623z and quality-20270102t124825z, each incremental data.runs cohort contains six executions: five passed and one quality_evidence_unavailable. Their disjoint union has twelve executions at ten measured revisions, with ten passed outcomes and two unavailable outcomes. Every revision's latest retained execution is also its last pass. Thus a source-indexed latest-result list contains ten passes and zero unavailable latest results, while an execution-indexed list still contains two unavailable outcomes. These are different denominators, not conflicting observations or evidence that the earlier outcomes were recovered. This is a concrete all-revisions-passing counterexample to using the latest revision list as an inventory of unresolved execution outcomes.\n\nThe first unavailable execution, 14061, finished at 2027-01-02T00:25:06.453408Z; pass 14062 finished at 00:36:32.573782Z on the same revision eadaf82ff94785abfe501fe2af3ad284cf08c9ad. The second, 14108, finished at 08:06:30.347522Z; pass 14110 finished at 08:15:25.884391Z on revision 38252b8a7ae14d7f72e04e562464e28e4f87f2ce. All are main/main-evidence. Each pair finished before its own collection, respectively 06:16:23.963299194Z and 12:48:25.047497099Z. The saved evidence already answers whether a later same-source pass exists in these cohorts. Waiting for another collection or requesting another run solely for that question would add no missing positive observation. Recovering the historical outcome remains a separate proposed check, with no assertion that its logs are still available or that any request is queued.\n\nThe two later passes are positive execution evidence and oppose a blanket claim that these revisions cannot pass. They do not retroactively classify 14061 or 14108 as test failures, explain their missing evidence, or establish that a repair occurred. Every row has unknown parser status; both raw observations record zero parsed_runs and null failed_cases, and both receipts have empty failure_signatures. No test-level diagnosis, complete suite, causal explanation or equivalent suite/configuration/dependency/environment conditions follows. Equal revision and profile alone do not control those conditions.\n\nCounting and identity: the later receipt's retained_main_boundary repeats 14092 from the earlier cohort with matching revision, finish time and duration. It adds zero executions; the earlier boundary 14053 is outside this incremental union. Query totals 44 and 50 describe retained-query metadata rather than incremental counts. Both queries specify days 3, limit 50 and has_more false; neither records pages or deferred_runs. These bounds do not establish complete historical retention or representative sampling. record_id identifies execution, revision measured source, finished_at execution completion and observed_at collection time. Distinct observations share a collector and are not independent controlled experiments. comparison preserves the original episode rows, revision-indexed execution IDs, collection metadata and exact boundary separately.\n\nBounded novelty at Build base 40aeb1f3f7003ed607a6add316f2c5be028c7d98: the synthesis summary inventory and cited nearest bodies were inspected. main-quality-stability already contains an unknown followed by a same-source pass; evidence-selection shows a latest unavailable source result beside a pass on other code; classified-failure-later-same-source-pass preserves a different outcome class; diagnostic-selection chooses the historical question. later-pass-earlier-evidence-questions already says that a later pass, even with latest and last-pass coincident, does not discharge an earlier question. The addition here is the complete ten-revision rollup joined to the two-execution unavailable inventory: zero unavailable latest revision results cannot measure the remaining historical-outcome inventory, even when the needed positive successors were already collected. It supplies both lists for review instead of another isolated later-pass example or a new general acceptance policy. Novelty is an editorial judgment over this bounded inventory and the named bodies, not an exhaustive semantic claim.\n\nExactly the two named level-0 facts are direct inputs, promoted once to level 1. Receipts and nearby syntheses are separate supporting citations. No further adjacent-level conclusion is asserted. Original observations, receipts, checkpoints and existing syntheses remain intact. This comparison makes no claim of present task acceptance, current runtime health, performance improvement, release readiness or full historical coverage. It changes no runtime, collector, automation, Canvas, architecture or prevention policy. Static proofs establish publication shape, lineage and saved receipt fidelity; they cannot establish editorial novelty or causality. Ordinary native quality owns current lint, tests and required service setup.",
+  "comparison": {
+    "collections": [
+      {
+        "fact_id": "quality-20270102t061623z",
+        "observed_at": "2027-01-02T06:16:23.963299194Z",
+        "query": {
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 44
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids": [
+          14061,
+          14062,
+          14070,
+          14075,
+          14079,
+          14092
+        ]
+      },
+      {
+        "fact_id": "quality-20270102t124825z",
+        "observed_at": "2027-01-02T12:48:25.047497099Z",
+        "query": {
+          "days": 3,
+          "has_more": false,
+          "limit": 50,
+          "timing_sample_bytes": 65536,
+          "tool": "faktorial_workspace_read_context",
+          "total_count": 50
+        },
+        "limitations": "Failed cases cover parsed results only. Timings cover complete Go test events in one bounded task log. Parent and child failures may overlap.",
+        "record_ids": [
+          14103,
+          14108,
+          14110,
+          14121,
+          14125,
+          14130
+        ]
+      }
+    ],
+    "run_count": 12,
+    "quality_outcomes": {
+      "passed": 10,
+      "quality_evidence_unavailable": 2
+    },
+    "parser_statuses": {
+      "unknown": 12
+    },
+    "revision_count": 10,
+    "revisions_with_latest_pass": 10,
+    "revision_rollup": [
+      {
+        "revision": "192d557cffc1b0063511926b671555972b161bb8",
+        "record_ids_by_finish": [
+          14121
+        ],
+        "latest_execution_id": 14121,
+        "last_pass_id": 14121
+      },
+      {
+        "revision": "22c0c29be9c7e1756846eb7f4d95b85f8b74d852",
+        "record_ids_by_finish": [
+          14103
+        ],
+        "latest_execution_id": 14103,
+        "last_pass_id": 14103
+      },
+      {
+        "revision": "35f432887c64f8b934808d42f2cddb862063578c",
+        "record_ids_by_finish": [
+          14130
+        ],
+        "latest_execution_id": 14130,
+        "last_pass_id": 14130
+      },
+      {
+        "revision": "38252b8a7ae14d7f72e04e562464e28e4f87f2ce",
+        "record_ids_by_finish": [
+          14108,
+          14110
+        ],
+        "latest_execution_id": 14110,
+        "last_pass_id": 14110
+      },
+      {
+        "revision": "7548835f2a2a2c99daf5db5cf846f3958e551289",
+        "record_ids_by_finish": [
+          14125
+        ],
+        "latest_execution_id": 14125,
+        "last_pass_id": 14125
+      },
+      {
+        "revision": "c7e9bae2e0be83becc46ed9e8e1531464145bd63",
+        "record_ids_by_finish": [
+          14070
+        ],
+        "latest_execution_id": 14070,
+        "last_pass_id": 14070
+      },
+      {
+        "revision": "d7b0a27f941c2565b6f888328629fe1d008b8dc9",
+        "record_ids_by_finish": [
+          14075
+        ],
+        "latest_execution_id": 14075,
+        "last_pass_id": 14075
+      },
+      {
+        "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad",
+        "record_ids_by_finish": [
+          14061,
+          14062
+        ],
+        "latest_execution_id": 14062,
+        "last_pass_id": 14062
+      },
+      {
+        "revision": "eb5b2ca85bcfe417b91f5ef5a56876a5680951cd",
+        "record_ids_by_finish": [
+          14092
+        ],
+        "latest_execution_id": 14092,
+        "last_pass_id": 14092
+      },
+      {
+        "revision": "f5c64226099d3433a518a92e5449d5cddeb6a9fb",
+        "record_ids_by_finish": [
+          14079
+        ],
+        "latest_execution_id": 14079,
+        "last_pass_id": 14079
+      }
+    ],
+    "unavailable_then_pass": [
+      {
+        "unavailable_execution": {
+          "duration_ms": 217163,
+          "finished_at": "2027-01-02T00:25:06.453408Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 14061,
+          "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad",
+          "state": "fail"
+        },
+        "later_pass": {
+          "duration_ms": 625829,
+          "finished_at": "2027-01-02T00:36:32.573782Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 14062,
+          "revision": "eadaf82ff94785abfe501fe2af3ad284cf08c9ad",
+          "state": "pass"
+        }
+      },
+      {
+        "unavailable_execution": {
+          "duration_ms": 117436,
+          "finished_at": "2027-01-02T08:06:30.347522Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "quality_evidence_unavailable",
+          "record_id": 14108,
+          "revision": "38252b8a7ae14d7f72e04e562464e28e4f87f2ce",
+          "state": "fail"
+        },
+        "later_pass": {
+          "duration_ms": 476453,
+          "finished_at": "2027-01-02T08:15:25.884391Z",
+          "parser_status": "unknown",
+          "population": "main",
+          "profile": "main-evidence",
+          "quality_outcome": "passed",
+          "record_id": 14110,
+          "revision": "38252b8a7ae14d7f72e04e562464e28e4f87f2ce",
+          "state": "pass"
+        }
+      }
+    ],
+    "repeated_boundary": {
+      "record_id": 14092,
+      "revision": "eb5b2ca85bcfe417b91f5ef5a56876a5680951cd",
+      "finished_at": "2027-01-02T05:13:09.397372Z",
+      "duration_ms": 811125
+    },
+    "boundary_additional_executions": 0
+  },
+  "limits": {
+    "historical_outcomes_recovered": false,
+    "equivalent_execution_conditions_established": false,
+    "complete_history_established": false,
+    "current_acceptance_established": false,
+    "test_level_diagnosis_available": false
+  }
+}
