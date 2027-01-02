@@ -761,6 +761,49 @@
       "entry_point_refs": [
         "remoting:grpc:Receive:/remote.Remoting/Receive"
       ]
+    },
+    {
+      "name": "Dead-letter logging budget",
+      "description": "Log the first configured number of eligible undeliverable messages, including the final permitted message, suppress excess payload logs and restore the shared ActorSystem budget after asynchronous reset.",
+      "document": "docs/features/dead-letter-log-budget.md",
+      "reviewed_against_source": "2027-01-02",
+      "route_scope": "Go API; no HTTP routes",
+      "routes": [],
+      "code_paths": [
+        {
+          "path": "actor/deadletter.go",
+          "description": "Publishes dead-letter events, attempts sender responses before logging filters and logs all throttle states except Closed."
+        },
+        {
+          "path": "actor/throttler.go",
+          "description": "Counts eligible events, returns Closing for the final permitted event and resets the budget asynchronously."
+        },
+        {
+          "path": "actor/config.go",
+          "description": "Defines defaults of count three, interval one second and request logging enabled."
+        },
+        {
+          "path": "actor/config_opts.go",
+          "description": "Exposes count, interval and request logging configuration options."
+        },
+        {
+          "path": "actor/actor_system.go",
+          "description": "Applies configuration and creates one normal dead-letter process for the ActorSystem."
+        },
+        {
+          "path": "actor/root_context.go",
+          "description": "Provides the public Send entry point used by the reviewed story."
+        }
+      ],
+      "slice_refs": [
+        "actor-runtime"
+      ],
+      "entry_point_refs": [
+        "actor-runtime:go:WithDeadLetterThrottleCount:WithDeadLetterThrottleCount",
+        "actor-runtime:go:WithDeadLetterThrottleInterval:WithDeadLetterThrottleInterval",
+        "actor-runtime:go:WithDeadLetterRequestLogging:WithDeadLetterRequestLogging",
+        "actor-runtime:go:RootContext.Send:RootContext.Send"
+      ]
     }
   ]
 }

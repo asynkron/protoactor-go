@@ -27,7 +27,8 @@ change `86d499f3` (#1626), and Future completion publication before synchronous
 pipe delivery from merged change `ee7a4a8e` (#1640), and shared guardian
 initialization from merged change `307a80cb` (#1633), and authenticated cluster
 remoting from merged change `4f331343` (#1502), and inbound remoting codec-error
-isolation from merged change `043b607b` (#1489). It is not a
+isolation from merged change `043b607b` (#1489), and dead-letter logging budgets
+from merged change `6a3e1710` (#1698). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -59,6 +60,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F21 | [Shared guardian initialization](guardian-initialization.md) | [F21-US1](user-stories/F21-US1.md) |
 | F22 | [Authenticated cluster remoting](authenticated-cluster-remoting.md) | [F22-US1](user-stories/F22-US1.md) |
 | F23 | [Inbound remoting codec-error isolation](remoting-codec-isolation.md) | [F23-US1](user-stories/F23-US1.md) |
+| F24 | [Dead-letter logging budget](dead-letter-log-budget.md) | [F24-US1](user-stories/F24-US1.md) |
 
 ## Manifest structure
 
@@ -176,6 +178,11 @@ The inbound codec-error isolation review allocated `F23` and `F23-US1` on
 2027-01-02 after rechecking the checkout and available all-ref feature history;
 no F23/F24 allocation or removal was found in that bounded review. It reuses
 the existing remoting slice and Receive port without changing published records.
+The dead-letter logging review allocated `F24` and `F24-US1` on 2027-01-02
+after rechecking the checkout and available all-ref feature history. Only prior
+unallocated F24 mentions were found, with no F24/F25 allocation or removal in
+that bounded review. It reuses actor-runtime and the published RootContext.Send
+port, adding the three reviewed configuration ports without changing prior records.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
