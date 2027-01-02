@@ -26,7 +26,8 @@ change `a9fe0104` (#1617), and generated-ID extension registration from merged
 change `86d499f3` (#1626), and Future completion publication before synchronous
 pipe delivery from merged change `ee7a4a8e` (#1640), and shared guardian
 initialization from merged change `307a80cb` (#1633), and authenticated cluster
-remoting from merged change `4f331343` (#1502). It is not a
+remoting from merged change `4f331343` (#1502), and inbound remoting codec-error
+isolation from merged change `043b607b` (#1489). It is not a
 list of every Proto.Actor capability.
 
 The owning feature document is [Kubernetes namespace resolution](kubernetes-namespace.md).
@@ -57,6 +58,7 @@ Its stable feature identity is `F1`, with story `F1-US1` in the
 | F20 | [Future completion publication](future-completion.md) | [F20-US1](user-stories/F20-US1.md) |
 | F21 | [Shared guardian initialization](guardian-initialization.md) | [F21-US1](user-stories/F21-US1.md) |
 | F22 | [Authenticated cluster remoting](authenticated-cluster-remoting.md) | [F22-US1](user-stories/F22-US1.md) |
+| F23 | [Inbound remoting codec-error isolation](remoting-codec-isolation.md) | [F23-US1](user-stories/F23-US1.md) |
 
 ## Manifest structure
 
@@ -170,6 +172,10 @@ The authenticated cluster remoting review allocated `F22` and `F22-US1` on
 2027-01-01 after rechecking the current inventory and available all-ref feature
 history; no F22 allocation or removal was found in that bounded review. It
 reuses remoting and the published cluster-root owner cluster-round-robin.
+The inbound codec-error isolation review allocated `F23` and `F23-US1` on
+2027-01-02 after rechecking the checkout and available all-ref feature history;
+no F23/F24 allocation or removal was found in that bounded review. It reuses
+the existing remoting slice and Receive port without changing published records.
 Keep published IDs stable when renaming prose, moving documentation, or changing
 implementation. Never renumber to close gaps, reuse a removed ID, or resurrect a
 removed record. Consult Git history before allocating the next unused positive
