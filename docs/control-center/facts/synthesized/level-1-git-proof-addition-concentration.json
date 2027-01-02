@@ -1,0 +1,102 @@
+{
+  "schema_version": "fact.v2",
+  "id": "level-1-git-proof-addition-concentration",
+  "state": "synthesized",
+  "kind": "comparison",
+  "level": 1,
+  "component": "Repository",
+  "title": "Proof scripts took a larger share of fewer retained additions",
+  "summary": "In the Git observations ending December 31, 2026 and January 1, 2027, retained additions fell from 7,100 to 3,100. Additions under scripts/proofs/ fell from 4,019 to 2,166, but their share rose from 4,019/7,100 (about 57%) to 2,166/3,100 (about 70%). These counts cover the saved collector projections.",
+  "why": "A reviewer interpreting repository growth needs the composition as well as the total: a majority of retained additions in both intervals were proof-script edits. The lower total therefore gives no direct measure of how much library behavior changed.",
+  "how": "Use the exact share numerators and denominators below when comparing these observations. Before estimating library growth, inspect revision-aligned full diffs and separate proof tooling, documentation, tests, configuration and library behavior; use a net tree comparison for a net-growth question.",
+  "derived_from": [
+    "git-1612330995054d7a0192044420fbe20ee16829f7",
+    "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+  ],
+  "evidence": [
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Original retained-path and line-count receipt",
+      "path": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json"
+    },
+    {
+      "label": "Direct level-0 Git observation",
+      "path": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Original retained-path and line-count receipt",
+      "path": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json"
+    },
+    {
+      "label": "Neighboring synthesis for bounded novelty review; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-activity-composition.json"
+    },
+    {
+      "label": "Neighboring synthesis for bounded novelty review; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-1-git-change-stabilization-limits.json"
+    },
+    {
+      "label": "Neighboring synthesis for bounded novelty review; supporting context only",
+      "path": "docs/control-center/facts/synthesized/level-2-change-activity-structural-review.json"
+    }
+  ],
+  "comparison": {
+    "path_prefix": "scripts/proofs/",
+    "snapshots": [
+      {
+        "input_id": "git-1612330995054d7a0192044420fbe20ee16829f7",
+        "raw_fact": "docs/control-center/facts/raw/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "receipt": "docs/control-center/evidence/git/git-1612330995054d7a0192044420fbe20ee16829f7.json",
+        "observation": {
+          "base_exclusive": "cd8ea39302509dfe6e3bb3ffc960aaa485c7c081",
+          "commit_count": 45,
+          "commits_outside_docs": 38,
+          "distinct_paths": 79,
+          "lines_added": 7100,
+          "lines_deleted": 256,
+          "observed_at": "2026-12-31T12:10:26Z",
+          "through_inclusive": "1612330995054d7a0192044420fbe20ee16829f7"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-29T04:09:23Z",
+        "retained_commit_time_last": "2026-12-31T12:10:26Z",
+        "proof_additions": 4019,
+        "other_additions": 3081,
+        "proof_addition_share": {
+          "numerator": 4019,
+          "denominator": 7100,
+          "percent_rounded": 57
+        }
+      },
+      {
+        "input_id": "git-58b129185b08983f3e58f86bf0c8b75d3536ecdd",
+        "raw_fact": "docs/control-center/facts/raw/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "receipt": "docs/control-center/evidence/git/git-58b129185b08983f3e58f86bf0c8b75d3536ecdd.json",
+        "observation": {
+          "base_exclusive": "1612330995054d7a0192044420fbe20ee16829f7",
+          "commit_count": 23,
+          "commits_outside_docs": 20,
+          "distinct_paths": 43,
+          "lines_added": 3100,
+          "lines_deleted": 82,
+          "observed_at": "2027-01-01T15:51:38Z",
+          "through_inclusive": "58b129185b08983f3e58f86bf0c8b75d3536ecdd"
+        },
+        "policy": "First-parent deltas. Moves count as delete/add. Binary files contribute paths only. Fact, evidence, checkpoint and task lineage proof files are excluded. For oversized diffs, inspect the recorded SHA in Git.",
+        "retained_commit_time_first": "2026-12-31T13:44:49Z",
+        "retained_commit_time_last": "2027-01-01T15:51:38Z",
+        "proof_additions": 2166,
+        "other_additions": 934,
+        "proof_addition_share": {
+          "numerator": 2166,
+          "denominator": 3100,
+          "percent_rounded": 70
+        }
+      }
+    ]
+  },
+  "body": "Decision: report proof-script line-addition concentration alongside total retained additions before interpreting repository growth. A smaller total can coexist with a larger proof-script share: 4,019 of 7,100 earlier additions and 2,166 of 3,100 later additions are under scripts/proofs/. Both shares exceed half; rounded to the nearest whole percent they are 57% and 70%. The remaining additions fall from 3,081 to 934. This is a path-based composition finding for saved asynkron/protoactor-go dev observations, not a classification of production code.\n\nThe contrary evidence matters: proof-script additions themselves fell, so the rising share does not mean more proof code was added in the later interval. Other retained paths also remain. For example, the earlier receipt lists actor/future.go and cluster/rendezvous.go, while the later lists testkit/await.go and testkit/await_test.go. Neither their path names nor the arithmetic establish the semantics, usefulness or effort of those changes. The counts do not establish productivity, waste, stabilization, correctness, defect risk, production-code volume, release readiness or runtime health.\n\nHierarchy and provenance: exactly the two derived_from IDs are direct observed level-0 inputs to this level-1 comparison. Their raw facts cite the original receipts, which support those parents without adding direct lineage. The structured snapshots copy the saved observation boundaries, timestamps and policy and independently project commits[].changes[].added by path prefix. All retained changes contribute to the denominator, including proof changes in mixed-path commits. A commit-category count cannot substitute for this line-weighted measure.\n\nThe earlier revision interval is cd8ea39302509dfe6e3bb3ffc960aaa485c7c081 exclusive through 1612330995054d7a0192044420fbe20ee16829f7 inclusive, with retained commit times 2026-12-29T04:09:23Z through 2026-12-31T12:10:26Z. The later interval starts at that same boundary exclusive and ends at 58b129185b08983f3e58f86bf0c8b75d3536ecdd inclusive, with retained commit times 2026-12-31T13:44:49Z through 2027-01-01T15:51:38Z. The revision intervals are contiguous and their retained SHA sets are disjoint. The time windows and work populations differ, so these are descriptive shares, not normalized rates or a long-term trend. Both records come from the same collector and repository history; distinct parents do not supply independent source-type corroboration.\n\nCollector limits: first-parent deltas count moves as delete/add, binary files as paths only, and exclude fact, evidence, checkpoint and task lineage proof files. The receipts nevertheless retain scripts/proofs/ files. Summed additions count repeated edits repeatedly; they do not measure net tree growth or every change in a full commit. Excluded contents and their semantic significance remain unknown. This synthesis and its committed validator can themselves contribute to future evidence activity; no causal or efficiency inference follows.\n\nBounded novelty: level-1-git-activity-composition compares earlier December 27/28 retained commit categories, including entries listing only proof-script paths. This comparison instead measures line-addition shares in the December 31/January 1 observations, including mixed-path entries. It adds the decision to keep the addition denominator and tooling numerator together when interpreting a smaller growth total. level-1-git-change-stabilization-limits already limits stabilization claims from lower edit counts; level-2-change-activity-structural-review separates activity from structural review. Neither named neighbor supplies this later line-weighted concentration. This is a bounded comparison against those bodies, not an exhaustive novelty guarantee. They are supporting context, not direct parents, and no higher-level conclusion is published.\n\nNext check, proposed only: inspect the full first-parent diffs at the recorded SHAs with exclusions explicit, then compare net tree changes and equivalent work windows if a growth trend is needed. A library-behavior or runtime conclusion would additionally need semantic inspection and identified native execution evidence. No fresh collection, collector or automation change, runtime result or follow-up task is claimed. Original observations, receipts, checkpoints and existing syntheses remain intact. The static validators check publication format and saved-evidence fidelity; editorial novelty and interpretation still require review, and canonical quality remains native-owned."
+}
